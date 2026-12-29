@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compression: what entropy buys you · A4 Information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css">
+<link rel="stylesheet" href="../../theme/site.css">
+</head>
+<body data-root="../../" data-lesson="A4, lesson 3" data-path="background/a4-information-theory/concepts-3.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Background</a><span aria-hidden="true">›</span><a href="index.html">A4 Information theory</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">A4 · Information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li><a href="concepts-1.html"><i>1</i>What information is, and the bit</a></li><li><a href="concepts-2.html"><i>2</i>Entropy, the average doubt of a source</a></li><li><a href="concepts-3.html" aria-current="true"><i>3</i>Compression: what entropy buys you</a></li><li><a href="concepts-4.html"><i>4</i>Two sources at once: what they share</a></li><li><a href="concepts-5.html"><i>5</i>Noisy lines</a></li><li><a href="concepts-6.html"><i>6</i>Fighting noise by repeating</a></li><li><a href="concepts-7.html"><i>7</i>Capacity: the speed limit of a line</a></li><li class="more"><a href="check.html">Check yourself</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson 3 of 7</span>
+<p class="kicker">Concepts</p>
+<h1>Compression: what entropy buys you</h1>
+<p>Entropy would be only a curiosity if all it did was describe doubt. Its first practical use is that it tells you how small a stream of messages can be stored. Go back to the second version of your health check, and imagine your manager asks you to keep every day&rsquo;s lines on disk. A day has 1,440 minutes, so if you write the lines plainly, with one stored bit per line (0 for OK and 1 for FAIL), a day takes 1,440 stored bits. But the lines are so predictable that this is wasteful. You could store only the minutes at which FAIL appeared and let every other minute be understood as OK, and then the file is much smaller and nothing is lost, because you can rebuild the full day of lines from it.</p>
+<p>The general method is to spend few stored bits on common messages and more on rare ones. Morse code did this in the 1840s: E, the most common letter in English, is a single dot, while Q takes four signals. For a small example, let&rsquo;s say a source sends you four letters, where A comes half the time, B a quarter of the time, and C and D an eighth of the time each. The plain way is to give every letter two stored bits, so A is 00, B is 01, C is 10 and D is 11. A smarter way is to give A the single bit 0, B the pair 10, and C and D the triples 110 and 111. Now the letter you see most is the cheapest one, and over a long run the average falls from 2 stored bits per letter to 1.75.</p>
+<p>The natural next thing to ask is how far this can go, and Shannon answered it with the first of his two great results, the source coding theorem. It says the entropy of the source is the limit. Whatever scheme you use, if the receiver must be able to rebuild every message exactly, you cannot use fewer stored bits per message on average than the entropy, and good schemes can get as close to the entropy as you want. For the four letters the entropy is 1.75 bits, so the smart code is already as good as any code can be. For your health check the entropy is 0.469 bits per line, so a day&rsquo;s 1,440 lines can be squeezed to about 675 stored bits on average, and no further.</p>
+<p>This is what happens when you zip a file on your laptop. A text file shrinks a great deal because written language is predictable, for example in English after a q the next letter is almost always u. Shannon&rsquo;s own experiments in 1951 put printed English at roughly one bit of information per letter, although the usual way of storing text spends eight stored bits on each letter. Now let&rsquo;s say you take the zipped file and zip it again. It does not get any smaller, because the first pass already removed the predictability, and what is left behaves the way the first version of your health check does, where every stored bit carries a full bit of information.</p>
+<p>A code has to match the source it was built for. Imagine you use the smart code from above on a source whose four letters are in fact equally likely. Now the codes with three bits come up as often as the code with one bit, so the average becomes 2.25 stored bits per letter, which is a quarter of a bit worse than the plain code. The extra stored bits you pay per message because you assumed the wrong source have a name, the relative entropy between the true source and the one you assumed. It is zero only when your assumption is right, so it measures in bits how wrong an assumption is, and it comes back on the quantum page.</p>
+<p>One doubt comes up here, which is how photos, music and video are made far smaller than any of this allows. Those methods throw information away on purpose, the parts your eye or ear will not miss, so the original cannot be rebuilt exactly. That is a different trade, and the entropy limit only applies when nothing may be lost.</p>
+<div class="pager"><a class="btn slab" href="concepts-2.html">Lesson 2: Entropy</a><a class="btn go slab" href="concepts-4.html">Lesson 4: Two sources at once <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side"><p>Words in this lesson</p><ul><li class="word"><b>compression</b><span>Storing messages in fewer bits by spending few stored bits on common messages and more on rare ones.</span></li><li class="word"><b>source coding theorem</b><span>Shannon&rsquo;s first result. If every message must be rebuilt exactly, no scheme uses fewer stored bits per message, on average, than the entropy.</span></li><li class="word"><b>relative entropy</b><span>The extra stored bits you pay per message because your code assumed the wrong source.</span></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js"></script>
+</body>
+</html>

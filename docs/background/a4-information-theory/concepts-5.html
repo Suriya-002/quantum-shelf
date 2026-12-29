@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noisy lines · A4 Information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css">
+<link rel="stylesheet" href="../../theme/site.css">
+</head>
+<body data-root="../../" data-lesson="A4, lesson 5" data-path="background/a4-information-theory/concepts-5.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Background</a><span aria-hidden="true">›</span><a href="index.html">A4 Information theory</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">A4 · Information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li><a href="concepts-1.html"><i>1</i>What information is, and the bit</a></li><li><a href="concepts-2.html"><i>2</i>Entropy, the average doubt of a source</a></li><li><a href="concepts-3.html"><i>3</i>Compression: what entropy buys you</a></li><li><a href="concepts-4.html"><i>4</i>Two sources at once: what they share</a></li><li><a href="concepts-5.html" aria-current="true"><i>5</i>Noisy lines</a></li><li><a href="concepts-6.html"><i>6</i>Fighting noise by repeating</a></li><li><a href="concepts-7.html"><i>7</i>Capacity: the speed limit of a line</a></li><li class="more"><a href="check.html">Check yourself</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson 5 of 7</span>
+<p class="kicker">Concepts</p>
+<h1>Noisy lines</h1>
+<p>Every way of sending or storing bits makes errors. A radio link picks up interference, and a scratched disc is misread. Information theory puts all of these under one word. Imagine you are sending bits to your friend. Whatever carries them from you to him is called a channel, which means anything that takes a symbol in and hands a symbol out, where what comes out is not always what went in. On this page we call it a line for short. One table describes a line completely: for each thing you could put in, it gives the chance of each thing that could come out.</p>
+<p>Two lines are enough to learn the subject. The first is the bit flip line. You send your friend a 0 or a 1, and with some fixed chance the line flips it into the other value without telling either of you. Let&rsquo;s say the flip chance is one in ten. Your friend gets a stream of bits and he knows that about a tenth of them are wrong, but he does not know which tenth, and that is the whole difficulty. If he knew which bits were wrong, he could flip them back and everything would be repaired.</p>
+<p>The second is the erasure line. Here a bit is lost now and then, and your friend sees a blank in its place, the way a packet sometimes never arrives over the internet. Nothing wrong ever reaches him, and he knows exactly where the holes are, which makes erasures much easier to live with than flips. This point returns in error correction, where knowing the place of an error is worth a great deal.</p>
+<p>To see how much information a noisy line delivers, use lesson 4. What you send and what your friend receives are two things that mostly agree, which is the situation of the two towns. On the bit flip line with a flip chance of one in ten, what he receives matches what you sent nine times in ten, and those are the towns&rsquo; numbers again. If you use 0 and 1 equally often, each bit you put in holds one bit of information, your friend is left with 0.469 bits of doubt about it, and so 0.531 bits get through for every bit you send. The erasure line is easier to count. If one bit in four is lost, three quarters of the information arrives, which is 0.75 bits for every bit you send.</p>
+<p>Be careful about what the 0.531 means. It does not mean your friend can pick 53 bits out of every 100 and trust them. Every bit he receives is still wrong with a chance of one in ten, so he cannot trust any single one. The 0.531 is an amount of information spread thinly across all the bits he receives, and turning it into bits he can rely on takes more work, which is what the last two lessons are about.</p>
+<p>Two special cases are worth a moment. Let&rsquo;s say the flip chance is one half. Then what your friend receives has nothing to do with what you sent, and nothing gets through at all. Now let&rsquo;s say the line flips every single bit. That is not a bad line, because your friend can flip them all back and have a perfect one. So the worst line is the one at one half, where what arrives tells him nothing about what you sent.</p>
+<div class="pager"><a class="btn slab" href="concepts-4.html">Lesson 4: Two sources at once</a><a class="btn go slab" href="concepts-6.html">Lesson 6: Fighting noise by repeating <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side"><p>Words in this lesson</p><ul><li class="word"><b>channel</b><span>Anything that takes a symbol in and hands a symbol out, where what comes out is not always what went in. This page calls it a line.</span></li><li class="word"><b>bit flip line</b><span>A line that, with some fixed chance, flips a bit into the other value without telling anyone.</span></li><li class="word"><b>erasure line</b><span>A line that loses a bit now and then and leaves a blank in its place, so the receiver knows where the holes are.</span></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js"></script>
+</body>
+</html>
