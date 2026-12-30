@@ -1,5 +1,6 @@
 ---
 title: Bits, information and entropy
+tools: 4
 ---
 
 Everything in this part grows from one fact, which is that a yes or no question has two possible answers.

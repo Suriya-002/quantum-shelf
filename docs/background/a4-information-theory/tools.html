@@ -6,8 +6,8 @@
 <title>Maths you need first · A4 Information theory · The Quantum Shelf</title>
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../theme/fonts.css">
-<link rel="stylesheet" href="../../theme/site.css">
+<link rel="stylesheet" href="../../theme/fonts.css?v=77f27fa5">
+<link rel="stylesheet" href="../../theme/site.css?v=094e0f76">
 </head>
 <body data-root="../../">
 <div class="page">
@@ -24,11 +24,11 @@
 <main>
 <div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Background</a><span aria-hidden="true">›</span><a href="index.html">A4 Information theory</a><span aria-hidden="true">›</span><span>Maths you need first</span></nav><p class="title">A4 · Information theory</p></div>
 <div class="cols wrap">
-<aside class="rail"><div class="rail-box slab"><p>Tools</p><ol><li><a href="#tool-1"><i>1</i>Chance</a></li><li><a href="#tool-2"><i>2</i>Average</a></li><li><a href="#tool-3"><i>3</i>Powers of two</a></li><li><a href="#tool-4"><i>4</i>The logarithm to base 2</a></li></ol></div></aside>
-<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html" aria-current="page"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">4 tools</span>
+<aside class="rail"><div class="rail-box slab"><p>Tools</p><ol><li><a href="#tool-1"><i>1</i>Chance</a></li><li><a href="#tool-2"><i>2</i>Average</a></li><li><a href="#tool-3"><i>3</i>Powers of two</a></li><li><a href="#tool-4"><i>4</i>The logarithm to base 2</a></li><li><a href="#tool-5"><i>5</i>Two things at once</a></li><li><a href="#tool-6"><i>6</i>The log of an average</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html" aria-current="page"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">6 tools</span>
 <p class="kicker">Before the maths</p>
 <h1>Maths you need first</h1>
-<p>This part uses four tools: chance, average, powers of two and the logarithm. We build each one from the beginning and check it with small numbers before we use it.</p>
+<p>This page uses six tools. Maths part 1 needs the first four, which are chance, average, powers of two and the logarithm. Maths part 2 adds two more, the table of chances for two things at once and the log of an average. We build each one from the beginning and check it with small numbers before we use it.</p>
 <h2 id="tool-1"><i>Tool 1</i><span>Chance</span></h2>
 <p>Imagine you watch your server&rsquo;s health check for a long time and count the lines. If nine lines out of every ten say OK, we say the chance of OK is 9/10. So a chance is a number that tells you how often something happens over a long run of tries, and it runs from 0 to 1. A chance of 0 means the thing never happens and a chance of 1 means it happens every time, while a chance of 1/2 means it happens in half of the tries and a chance of 1/4 means one try in four. You can write the same chance as a fraction (1/4), as a decimal (0.25) or in words (one time in four), and these sections use whichever is easiest to read.</p>
 <p>We need two rules about chances. Rule 1a says that the chances of all the things that can happen add up to 1. The reason is that on every try exactly one of them does happen, so together they account for every try. For example, if your health check says OK with chance 9/10, it must say FAIL with chance 1/10, and 9/10 + 1/10 = 1. This rule is also the first check you should run on any problem, because if the chances you were given do not add up to 1, something is missing.</p>
@@ -134,14 +134,124 @@
 <div class="slip odd" id="r-C"><span>log<sub>2</sub> x = log x ÷ log 2</span><b>(C)</b></div>
 
 <p>The calculator gives log 2 = 0.30103, so in practice you press log and then divide by 0.30103. You can check it on a value you know, log<sub>2</sub> 8 = 0.90309 ÷ 0.30103 = 3, and then get the value promised above, log<sub>2</sub> 3 = 0.47712 ÷ 0.30103 = 1.585.</p>
+<h2 id="tool-5"><i>Tool 5</i><span>Two things at once</span></h2>
+<p>Imagine you look back over the last 100 nights of your nightly build. Each night two things were written down, which machine ran the build, the old one or the new one, and whether the build passed or failed. So every night gives you a pair, such as old machine and failed, and there are four possible pairs. You count how many nights each pair turned up and put the counts in a table, with one row for each machine and one column for each result.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th></th>
+<th>Passed</th>
+<th>Failed</th>
+<th>Machine alone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Old machine</td>
+<td>8</td>
+<td>12</td>
+<td>20</td>
+</tr>
+<tr>
+<td>New machine</td>
+<td>72</td>
+<td>8</td>
+<td>80</td>
+</tr>
+<tr>
+<td>Result alone</td>
+<td>80</td>
+<td>20</td>
+<td>100</td>
+</tr>
+</tbody>
+</table></div>
+<p>By Tool 1 a chance is how often something happens over a long run, so you divide every count by the 100 nights, and the same table then holds chances.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th></th>
+<th>Passed</th>
+<th>Failed</th>
+<th>Machine alone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Old machine</td>
+<td>0.08</td>
+<td>0.12</td>
+<td>0.2</td>
+</tr>
+<tr>
+<td>New machine</td>
+<td>0.72</td>
+<td>0.08</td>
+<td>0.8</td>
+</tr>
+<tr>
+<td>Result alone</td>
+<td>0.8</td>
+<td>0.2</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>We need three rules about a table like this. Rule 5a says that the chances of all the pairs add up to 1. It is rule 1a again with pairs in place of single things, because on every night exactly one pair happens, and here 0.08 + 0.12 + 0.72 + 0.08 = 1.</p>
+<p>Rule 5b says that the chance of one thing alone is the sum along its row or its column. The old machine ran on every night in the first row, whatever the result was, so its chance is 0.08 + 0.12 = 0.2. In the same way a build passed on every night in the first column, so the chance of a pass is 0.08 + 0.72 = 0.8. These sums are the numbers in the margins of the table.</p>
+<p>Rule 5c is about what you can say once you know one of the two things. Let&rsquo;s say your colleague tells you that last night&rsquo;s build ran on the old machine, and you want the chance that it passed. Now only the 20 nights of the old machine count, and the build passed on 8 of them, so the chance is 8 ÷ 20 = 0.4. We call this the chance of passed given old machine. Written with chances, it is the chance of the pair divided by the chance of the thing you know, 0.08 ÷ 0.2 = 0.4, and for the new machine the same division gives 0.72 ÷ 0.8 = 0.9.</p>
+<div class="slip"><span>chance of B given A = chance of A and B together ÷ chance of A</span></div>
+
+<p>Multiply both sides by the chance of A and the same rule reads the other way round.</p>
+<div class="slip odd" id="r-T5"><span>chance of A and B together = chance of A × chance of B given A</span><b>(T5)</b></div>
+
+<p>In words, the old machine runs on 0.2 of the nights and the build passes on 0.4 of those, and 0.4 of 0.2 is 0.08, which is the number in the table.</p>
+<p>Rule 1b is this rule in one special case. If the result had nothing to do with the machine, knowing the machine would not change the chance of a pass. The chance of passed given old machine would then be the plain chance of a pass, 0.8, and (T5) would give 0.2 × 0.8 = 0.16 for old machine and passed. The table says 0.08, so in this build the two things are linked, and maths part 2 measures how much.</p>
+<h2 id="tool-6"><i>Tool 6</i><span>The log of an average</span></h2>
+<p>Take the numbers 2 and 8. Their average is 5, and log<sub>2</sub> 5 = 0.69897 ÷ 0.30103 = 2.322. Now do it in the other order, logs first. The logs are 1 and 3, and their average is 2. So the log of the average came out bigger than the average of the logs, 2.322 against 2. This tool shows that it always comes out this way round, for any positive numbers and with any chances as weights.</p>
+<p>The table of Tool 4 shows why. Going from 2 to 8 takes two doublings, 2 → 4 → 8, so the number whose log sits halfway between the two logs is 4, the halfway point counted in doublings. The ordinary average, 5, lies above 4. A bigger number has a bigger log, because it takes more doubling to reach, so log<sub>2</sub> 5 is above log<sub>2</sub> 4 = 2. The rest of this tool turns that into a rule in four stages, each one built on the one before. It uses the sign ≥, which is read &ldquo;is at least&rdquo; and says that the left side is bigger than the right side or equal to it. The same sign turned around, ≤, is read &ldquo;is at most&rdquo;.</p>
+<p>The first stage is for two numbers. Take any two positive numbers a and b.</p>
+<ol>
+<li>Subtract one from the other. The difference a − b can be positive, negative or zero. A positive number times itself is positive, and so is a negative number times itself, because minus times minus gives plus. So (a − b) × (a − b) ≥ 0, and it is 0 only when a and b are the same.</li>
+<li>Multiply the left side out, each part of the first bracket with each part of the second: a × a − a × b − b × a + b × b, which is a<sup>2</sup> − 2 × a × b + b<sup>2</sup>. With a = 8 and b = 2 the bracket form gives 6 × 6 = 36 and the long form gives 64 − 32 + 4 = 36.</li>
+<li>So a<sup>2</sup> − 2 × a × b + b<sup>2</sup> ≥ 0. Add 4 × a × b to both sides: a<sup>2</sup> + 2 × a × b + b<sup>2</sup> ≥ 4 × a × b.</li>
+<li>The left side is now (a + b) × (a + b), multiplied out in the same way. With 8 and 2 that is 10 × 10 = 100, and 64 + 32 + 4 = 100. So (a + b) × (a + b) ≥ 4 × a × b.</li>
+<li>Take log<sub>2</sub> of both sides. A bigger number has a bigger log, so the sign keeps its direction, and Rule A splits each product into a sum: log<sub>2</sub>(a + b) + log<sub>2</sub>(a + b) ≥ log<sub>2</sub> 4 + log<sub>2</sub> a + log<sub>2</sub> b.</li>
+<li>The left side is 2 × log<sub>2</sub>(a + b), and log<sub>2</sub> 4 = 2. Divide both sides by 2: log<sub>2</sub>(a + b) ≥ 1 + (log<sub>2</sub> a + log<sub>2</sub> b) ÷ 2.</li>
+<li>Take 1 away from both sides. On the left, log<sub>2</sub>(a + b) − 1 is log<sub>2</sub>((a + b) ÷ 2), because by Rule A log<sub>2</sub>((a + b) ÷ 2) + log<sub>2</sub> 2 = log<sub>2</sub>(a + b), and log<sub>2</sub> 2 = 1.</li>
+</ol>
+<div class="slip" id="r-T6a"><span>log<sub>2</sub>((a + b) ÷ 2) ≥ (log<sub>2</sub> a + log<sub>2</sub> b) ÷ 2</span><b>(T6a)</b></div>
+
+<p>The left side is the log of the average and the right side is the average of the logs. By line 1, the two sides are equal only when a and b are the same number.</p>
+<p>The second stage is for four numbers, a, b, c and d. Call the average of the first pair m<sub>1</sub> = (a + b) ÷ 2 and the average of the second pair m<sub>2</sub> = (c + d) ÷ 2. The average of all four is the average of those two averages, because (a + b + c + d) ÷ 4 = (m<sub>1</sub> + m<sub>2</sub>) ÷ 2.</p>
+<ol>
+<li>Use (T6a) on m<sub>1</sub> and m<sub>2</sub>: log<sub>2</sub>(average of the four) ≥ (log<sub>2</sub> m<sub>1</sub> + log<sub>2</sub> m<sub>2</sub>) ÷ 2.</li>
+<li>Use (T6a) on a and b: log<sub>2</sub> m<sub>1</sub> ≥ (log<sub>2</sub> a + log<sub>2</sub> b) ÷ 2. In the same way, log<sub>2</sub> m<sub>2</sub> ≥ (log<sub>2</sub> c + log<sub>2</sub> d) ÷ 2.</li>
+<li>Put line 2 into the right side of line 1. Replacing log<sub>2</sub> m<sub>1</sub> and log<sub>2</sub> m<sub>2</sub> by something that is no bigger keeps the sign: log<sub>2</sub>(average of the four) ≥ (log<sub>2</sub> a + log<sub>2</sub> b + log<sub>2</sub> c + log<sub>2</sub> d) ÷ 4.</li>
+</ol>
+<p>Check it with 2, 8, 4 and 16. The pair averages are 5 and 10, the average of the four is 7.5, and log<sub>2</sub> 7.5 = 0.87506 ÷ 0.30103 = 2.907, while the logs 1, 3, 2 and 4 average to 2.5. Two groups of four make eight numbers, and the same three lines carry the rule from four to eight, then to sixteen, and on to every power of two.</p>
+<p>The third stage is for any count of numbers. Take three numbers a, b and c and call their average m, so that a + b + c = 3 × m. Three is not a power of two, so add a fourth number, and choose m itself.</p>
+<ol>
+<li>The four numbers a, b, c and m add up to 3 × m + m = 4 × m, so their average is still m.</li>
+<li>By the second stage: log<sub>2</sub> m ≥ (log<sub>2</sub> a + log<sub>2</sub> b + log<sub>2</sub> c + log<sub>2</sub> m) ÷ 4.</li>
+<li>Multiply both sides by 4: 4 × log<sub>2</sub> m ≥ log<sub>2</sub> a + log<sub>2</sub> b + log<sub>2</sub> c + log<sub>2</sub> m.</li>
+<li>Take log<sub>2</sub> m away from both sides: 3 × log<sub>2</sub> m ≥ log<sub>2</sub> a + log<sub>2</sub> b + log<sub>2</sub> c.</li>
+<li>Divide both sides by 3: log<sub>2</sub> m ≥ (log<sub>2</sub> a + log<sub>2</sub> b + log<sub>2</sub> c) ÷ 3.</li>
+</ol>
+<p>Check it with 2, 8 and 32. They add up to 42, so m = 14, and with 14 added the four numbers add up to 56 and still average 14. log<sub>2</sub> 14 = 1.14613 ÷ 0.30103 = 3.807, while the logs 1, 3 and 5 average to 3. The same move works for any count. With ten numbers you add six copies of their average to make sixteen, use the second stage, and take the six copies off again as in lines 3 and 4. So for any count of positive numbers, the log of their average is at least the average of their logs.</p>
+<p>The fourth stage brings in chances as weights. Tool 2 defined the average as each value times its chance, added up. Let&rsquo;s say a value x<sub>1</sub> has chance 9/10 and a value x<sub>2</sub> has chance 1/10. Then 9/10 × x<sub>1</sub> + 1/10 × x<sub>2</sub> is the plain average of ten numbers, nine of them equal to x<sub>1</sub> and one equal to x<sub>2</sub>, and the third stage applies to those ten numbers. Their logs are nine copies of log<sub>2</sub> x<sub>1</sub> and one copy of log<sub>2</sub> x<sub>2</sub>, which average to 9/10 × log<sub>2</sub> x<sub>1</sub> + 1/10 × log<sub>2</sub> x<sub>2</sub>. So the rule holds with the chances as weights. The same works for any chances you can write as fractions, because you can put them over one bottom number and count copies, and every chance written as a decimal is such a fraction. For the rare chance that is no fraction at all, you can come as close to it as you like with fractions, and the rule holds for each of those, so it holds there as well.</p>
+<div class="slip odd" id="r-T6"><span>log<sub>2</sub>(p<sub>1</sub> × x<sub>1</sub> + p<sub>2</sub> × x<sub>2</sub> + …) ≥ p<sub>1</sub> × log<sub>2</sub> x<sub>1</sub> + p<sub>2</sub> × log<sub>2</sub> x<sub>2</sub> + …</span><b>(T6)</b></div>
+
+<p>We call (T6) the averaging rule. Check it with x<sub>1</sub> = 2 and x<sub>2</sub> = 32 and the chances 0.9 and 0.1. The average is 0.9 × 2 + 0.1 × 32 = 5, and log<sub>2</sub> 5 = 2.322. The logs are 1 and 5, and 0.9 × 1 + 0.1 × 5 = 1.4.</p>
+<p>The two sides of (T6) are equal only when all the x&rsquo;s are the same number. That was true in the first stage, by line 1 there, and every later stage is built from the first. If any two of the numbers differ, at least one use of (T6a) along the way has a left side that is strictly bigger, and that carries through to the end.</p>
 <div class="pager"><a class="btn slab" href="check.html">Check yourself</a><a class="btn go slab" href="maths-1.html">The maths <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
-<aside class="side results" data-spy><p>Rules so far</p><ul><li><a href="tools.html#r-T2"><span>average = 10 × 2/4 + 20 × 1/4 + 40 × 1/4 = 5 + 5 + 10 = 20 seconds</span><i>(T2)</i></a></li><li><a href="tools.html#r-T3"><span>2<sup>m</sup> × 2<sup>n</sup> = 2<sup>m + n</sup></span><i>(T3)</i></a></li><li><a href="tools.html#r-T4"><span>if 2<sup>k</sup> = N, then log<sub>2</sub> N = k</span><i>(T4)</i></a></li><li><a href="tools.html#r-A"><span>log<sub>2</sub>(a × b) = log<sub>2</sub> a + log<sub>2</sub> b</span><i>(A)</i></a></li><li><a href="tools.html#r-B"><span>log<sub>2</sub>(1 ÷ a) = −log<sub>2</sub> a</span><i>(B)</i></a></li><li><a href="tools.html#r-C"><span>log<sub>2</sub> x = log x ÷ log 2</span><i>(C)</i></a></li></ul></aside>
+<aside class="side results" data-spy><p>Rules so far</p><ul><li><a href="tools.html#r-T2"><span>average = 10 × 2/4 + 20 × 1/4 + 40 × 1/4 = 5 + 5 + 10 = 20 seconds</span><i>(T2)</i></a></li><li><a href="tools.html#r-T3"><span>2<sup>m</sup> × 2<sup>n</sup> = 2<sup>m + n</sup></span><i>(T3)</i></a></li><li><a href="tools.html#r-T4"><span>if 2<sup>k</sup> = N, then log<sub>2</sub> N = k</span><i>(T4)</i></a></li><li><a href="tools.html#r-A"><span>log<sub>2</sub>(a × b) = log<sub>2</sub> a + log<sub>2</sub> b</span><i>(A)</i></a></li><li><a href="tools.html#r-B"><span>log<sub>2</sub>(1 ÷ a) = −log<sub>2</sub> a</span><i>(B)</i></a></li><li><a href="tools.html#r-C"><span>log<sub>2</sub> x = log x ÷ log 2</span><i>(C)</i></a></li><li><a href="tools.html#r-T5"><span>chance of A and B together = chance of A × chance of B given A</span><i>(T5)</i></a></li><li><a href="tools.html#r-T6a"><span>log<sub>2</sub>((a + b) ÷ 2) ≥ (log<sub>2</sub> a + log<sub>2</sub> b) ÷ 2</span><i>(T6a)</i></a></li><li><a href="tools.html#r-T6"><span>log<sub>2</sub>(p<sub>1</sub> × x<sub>1</sub> + p<sub>2</sub> × x<sub>2</sub> + …) ≥ p<sub>1</sub> × log<sub>2</sub> x<sub>1</sub> + p<sub>2</sub> × log<sub>2</sub> x<sub>2</sub> + …</span><i>(T6)</i></a></li></ul></aside>
 </div>
 </main>
 <footer class="foot">
 <div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
 </footer>
 </div>
-<script src="../../theme/site.js"></script>
+<script src="../../theme/site.js?v=032e4224"></script>
 </body>
 </html>

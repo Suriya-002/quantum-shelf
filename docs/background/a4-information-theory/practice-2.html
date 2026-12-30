@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice, part 2 · A4 Information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=77f27fa5">
+<link rel="stylesheet" href="../../theme/site.css?v=094e0f76">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Background</a><span aria-hidden="true">›</span><a href="index.html">A4 Information theory</a><span aria-hidden="true">›</span><span>Practice</span></nav><p class="title">A4 · Information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Practice, part 2</p><ol><li><a href="#practice-sums"><i></i>Practice sums</a></li><li><a href="#common-mistakes"><i></i>Common mistakes</a></li><li><a href="#all-results-on-one-sheet"><i></i>All results on one sheet</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html" aria-current="page"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 2 of 5</span>
+<p class="kicker">Practice</p>
+<h1>Two sources, relative entropy and Gibbs&#x27; inequality</h1>
+<h2 id="practice-sums">Practice sums</h2>
+<ol class="asks">
+<li><p>You and your colleague each run a test every day. Both tests pass with chance 0.6, only yours passes with chance 0.1, only hers passes with chance 0.2, and both fail with chance 0.1. Find the chance that yours passes, find the chance that hers passes given that yours did, and say whether the two tests are linked.</p><details><summary class="tag">Solution</summary><p>By rule 5b, yours passes with chance 0.6 + 0.1 = 0.7 and hers passes with chance 0.6 + 0.2 = 0.8. By rule 5c, hers passes given that yours did with chance 0.6 ÷ 0.7 = 0.857. If the two tests had nothing to do with each other, rule 1b would give 0.7 × 0.8 = 0.56 for both passing, and the table says 0.6, so they are linked. A pass of yours lifts the chance of hers from 0.8 to 0.857.</p></details></li>
+<li><p>In the nightly build of Tool 5, last night&rsquo;s build failed. What is the chance that it ran on the old machine?</p><details><summary class="tag">Solution</summary><p>By rule 5b the build fails with chance 0.12 + 0.08 = 0.2. By rule 5c, with the failure as the thing you know, the chance of the old machine is 0.12 ÷ 0.2 = 0.6. Before you heard of the failure it was 0.2.</p></details></li>
+<li><p>The two towns have the same weather on seven days out of ten, with even odds in each town. Find H(B given A), I(A ; B) and H(A, B).</p><details><summary class="tag">Solution</summary><p>Repeat Step 1 with 0.7. Each pair that agrees has chance 0.35 and each pair that disagrees has chance 0.15. Given your report, his is the same with chance 0.35 ÷ 0.5 = 0.7, so H(B given A) = 0.881 bits by the table in Step 6 of part 1. Then I(A ; B) = 1 − 0.881 = 0.119 bits by (17), and H(A, B) = 1 + 0.881 = 1.881 bits by (15).</p></details></li>
+<li><p>(Think) Now the two towns have opposite weather on nine days out of ten. How much does your report tell you about his?</p><details><summary class="tag">Solution</summary><p>The cells are now 0.05 where the reports agree and 0.45 where they differ. Given your report, his is the opposite with chance 0.45 ÷ 0.5 = 0.9, which again leaves 0.469 bits, so I(A ; B) = 1 − 0.469 = 0.531 bits, the same as for towns that agree on nine days in ten. Mutual information measures how well one report lets you predict the other, and a report that is nearly always the opposite predicts as well as one that is nearly always the same.</p></details></li>
+<li><p>Source A sends X or Y with even odds. When A sends X, source B always sends 0, and when A sends Y, B sends 0 or 1 with even odds. Find H(B given A), H(B), I(A ; B) and H(A, B).</p><details><summary class="tag">Solution</summary><p>Given X, B is certain, which is 0 bits. Given Y, B is a fair question, which is 1 bit. By (13): H(B given A) = 0.5 × 0 + 0.5 × 1 = 0.5 bits. The cells are 0.5 for X with 0, 0 for X with 1, and 0.25 each for Y with 0 and Y with 1, so by rule 5b B sends 0 with chance 0.75 and 1 with chance 0.25, and H(B) = 0.811 bits (practice sum 3 of part 1). I(A ; B) = 0.811 − 0.5 = 0.311 bits by (17). H(A, B) = 1 + 0.5 = 1.5 bits by (15). Check with (18): 1 + 0.811 − 1.5 = 0.311.</p></details></li>
+<li><p>The truth is even odds between two messages and you planned for the chances 0.8 and 0.2. Find the waste per message. Then find it with the two swapped, where the truth is 0.8 and 0.2 and the plan is even odds.</p><details><summary class="tag">Solution</summary><p>Truth even, plan 0.8 and 0.2: 0.5 ÷ 0.8 = 0.625 and log<sub>2</sub> 0.625 = −0.20412 ÷ 0.30103 = −0.678. 0.5 ÷ 0.2 = 2.5 and log<sub>2</sub> 2.5 = 0.39794 ÷ 0.30103 = 1.322. By (20): 0.5 × (−0.678) + 0.5 × 1.322 = −0.339 + 0.661 = 0.322 bits. With the two swapped, (22) gives 1 − 0.722 = 0.278 bits.</p></details></li>
+<li><p>Three letters have the chances 1/2, 1/4 and 1/4, and you store them with the plain code that spends two stored bits on every letter. Find the waste per letter with (22).</p><details><summary class="tag">Solution</summary><p>The plain code has four words, 00, 01, 10 and 11, so it is a plan for four equally likely messages, and the fourth one has a true chance of 0. H = 1/2 × 1 + 1/4 × 2 + 1/4 × 2 = 1.5 bits. By (22): log<sub>2</sub> 4 − 1.5 = 0.5 stored bits wasted on every letter.</p></details></li>
+<li><p>Someone tells you that a source with five possible messages has an entropy of 2.5 bits. Can that be right?</p><details><summary class="tag">Solution</summary><p>No. By (23) the most that five messages can hold is log<sub>2</sub> 5 = 0.69897 ÷ 0.30103 = 2.322 bits.</p></details></li>
+<li><p>(Think) Why can I(A ; B) never be more than H(B)?</p><details><summary class="tag">Solution</summary><p>By (17), I(A ; B) = H(B) − H(B given A), and by (14) the amount taken away is never below 0. Your report cannot tell you more about his than his report holds.</p></details></li>
+<li><p>(Think) In Step 6 the truth was four equally likely letters, the plan was 1/2, 1/4, 1/8 and 1/8, and the waste came to 0.25 bits. Swap the two, so that the truth is 1/2, 1/4, 1/8 and 1/8 and the plan is four equally likely letters. What is the waste now, and does the answer show that the order in D(p ‖ q) does not matter?</p><details><summary class="tag">Solution</summary><p>By (22) the waste is log<sub>2</sub> 4 − 1.75 = 0.25 bits, the same number as before. That is a coincidence of these particular chances and shows nothing about the order. Worked example 2 has 0.531 one way round and 0.737 the other.</p></details></li>
+<li><p>(Think) You replace your weather report by the single word &ldquo;weather&rdquo; every day. Your friend&rsquo;s phone changes &ldquo;rainy&rdquo; to &ldquo;wet&rdquo; in his report. What does each change do to the mutual information of the two towns?</p><details><summary class="tag">Solution</summary><p>The single word can be worked out from your report and holds no doubt of its own, so it tells you nothing about his report and the mutual information drops to 0, which (28) allows. His change only renames a value and can be undone, so by Step 10 nothing is lost and the mutual information stays at 0.531 bits.</p></details></li>
+<li><p>A bit flip line flips two bits in ten, and you send 0 and 1 equally often. How many bits get through for each bit you send?</p><details><summary class="tag">Solution</summary><p>What arrives matches what was sent eight times in ten, so the table is the table of the two towns with 0.8 in place of 0.9. By (17), 1 − 0.722 = 0.278 bits get through for each bit you send.</p></details></li>
+<li><p>Check the averaging rule (T6) with the values 1 and 16 and the chances 3/4 and 1/4.</p><details><summary class="tag">Solution</summary><p>The average is 3/4 × 1 + 1/4 × 16 = 0.75 + 4 = 4.75, and log<sub>2</sub> 4.75 = 0.67669 ÷ 0.30103 = 2.248. The logs are 0 and 4, and their average is 3/4 × 0 + 1/4 × 4 = 1. So 2.248 ≥ 1, as (T6) says.</p></details></li>
+</ol>
+
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li>Reading H(B given A) as the doubt on one particular day. It is an average over the values of A, and a single value can leave more doubt than you began with, as the old machine does in worked example 1.</li>
+<li>Leaving out the weights in (13). When the values of A are not equally likely, each row&rsquo;s entropy counts with the chance of that row.</li>
+<li>Dividing by the wrong margin in rule 5c. You divide by the chance of the thing you know.</li>
+<li>Writing D(p ‖ q) the wrong way round. The true chances go in front and the planned ones behind.</li>
+<li>Expecting every term of (20) to be positive. Single terms can be negative, and only the total is never below 0.</li>
+<li>Adding H(A) and H(B) for two linked sources. That counts the shared part twice, and (18) takes it off once.</li>
+<li>Reading mutual information as cause. Your weather does not make his.</li>
+<li>Taking the 0.531 bits of a noisy line to mean that 53 bits in every 100 arrive safely. It is an average amount spread over all the bits.</li>
+</ul>
+<h2 id="all-results-on-one-sheet">All results on one sheet</h2>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two things together</td>
+<td>chance of A and B = chance of A × chance of B given A</td>
+</tr>
+<tr>
+<td>The averaging rule</td>
+<td>log<sub>2</sub>(p<sub>1</sub> × x<sub>1</sub> + p<sub>2</sub> × x<sub>2</sub> + …) ≥ p<sub>1</sub> × log<sub>2</sub> x<sub>1</sub> + p<sub>2</sub> × log<sub>2</sub> x<sub>2</sub> + …</td>
+</tr>
+<tr>
+<td>Joint entropy</td>
+<td>H(A, B) = formula (7), with each pair counted as one message</td>
+</tr>
+<tr>
+<td>Conditional entropy</td>
+<td>H(B given A) = each chance of A × the entropy of B given that value, added up</td>
+</tr>
+<tr>
+<td>Chain rule</td>
+<td>H(A, B) = H(A) + H(B given A) = H(B) + H(A given B)</td>
+</tr>
+<tr>
+<td>Mutual information</td>
+<td>I(A ; B) = H(B) − H(B given A) = H(A) + H(B) − H(A, B)</td>
+</tr>
+<tr>
+<td>Cost with the planned chances</td>
+<td>p<sub>1</sub> × log<sub>2</sub>(1 ÷ q<sub>1</sub>) + p<sub>2</sub> × log<sub>2</sub>(1 ÷ q<sub>2</sub>) + …</td>
+</tr>
+<tr>
+<td>Relative entropy</td>
+<td>D(p ‖ q) = p<sub>1</sub> × log<sub>2</sub>(p<sub>1</sub> ÷ q<sub>1</sub>) + p<sub>2</sub> × log<sub>2</sub>(p<sub>2</sub> ÷ q<sub>2</sub>) + …</td>
+</tr>
+<tr>
+<td>Gibbs&rsquo; inequality</td>
+<td>D(p ‖ q) ≥ 0, and 0 only when q is the same as p</td>
+</tr>
+<tr>
+<td>Most entropy for N messages</td>
+<td>H ≤ log<sub>2</sub> N</td>
+</tr>
+<tr>
+<td>What is shared, as a relative entropy</td>
+<td>I(A ; B) = D(real table ‖ unrelated table) ≥ 0</td>
+</tr>
+<tr>
+<td>Knowing more</td>
+<td>H(B given A) ≤ H(B)</td>
+</tr>
+<tr>
+<td>A pair and its parts</td>
+<td>H(A) ≤ H(A, B) ≤ H(A) + H(B)</td>
+</tr>
+<tr>
+<td>Data processing rule</td>
+<td>I(C ; B) ≤ I(A ; B) for a summary C of A</td>
+</tr>
+<tr>
+<td>The two towns, nine days in ten</td>
+<td>0.469 + 0.531 + 0.469 = 1.469 bits</td>
+</tr>
+</tbody>
+</table></div>
+<div class="pager"><a class="btn slab" href="examples-2.html">Worked examples</a><a class="btn go slab" href="index.html">All of A4 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 2</p><ul><li><a href="maths-2.html#r-12"><span>H(A, B) = formula (7), with each pair counted as one message</span><i>(12)</i></a></li><li><a href="maths-2.html#r-13"><span>H(B given A) = for each value of A, its chance × the entropy of B's chances given that value, all added up</span><i>(13)</i></a></li><li><a href="maths-2.html#r-14"><span>H(B given A) ≥ 0</span><i>(14)</i></a></li><li><a href="maths-2.html#r-15"><span>H(A, B) = H(A) + H(B given A)</span><i>(15)</i></a></li><li><a href="maths-2.html#r-16"><span>H(A, B) = H(B) + H(A given B)</span><i>(16)</i></a></li><li><a href="maths-2.html#r-17"><span>I(A ; B) = H(B) − H(B given A)</span><i>(17)</i></a></li><li><a href="maths-2.html#r-18"><span>I(A ; B) = H(A) + H(B) − H(A, B)</span><i>(18)</i></a></li><li><a href="maths-2.html#r-19"><span>average cost with the planned chances = p<sub>1</sub> × log<sub>2</sub>(1 ÷ q<sub>1</sub>) + p<sub>2</sub> × log<sub>2</sub>(1 ÷ q<sub>2</sub>) + …</span><i>(19)</i></a></li><li><a href="maths-2.html#r-20"><span>D(p ‖ q) = p<sub>1</sub> × log<sub>2</sub>(p<sub>1</sub> ÷ q<sub>1</sub>) + p<sub>2</sub> × log<sub>2</sub>(p<sub>2</sub> ÷ q<sub>2</sub>) + …</span><i>(20)</i></a></li><li><a href="maths-2.html#r-21"><span>D(p ‖ q) ≥ 0, and it is 0 only when q is the same as p</span><i>(21)</i></a></li><li><a href="maths-2.html#r-22"><span>D(p ‖ even chances) = log<sub>2</sub> N − H</span><i>(22)</i></a></li><li><a href="maths-2.html#r-23"><span>H ≤ log<sub>2</sub> N, with the two equal only when all N messages are equally likely</span><i>(23)</i></a></li><li><a href="maths-2.html#r-24"><span>I(A ; B) = D(real table ‖ table of two unrelated reports)</span><i>(24)</i></a></li><li><a href="maths-2.html#r-25"><span>I(A ; B) ≥ 0, and it is 0 only when A and B have nothing to do with each other</span><i>(25)</i></a></li><li><a href="maths-2.html#r-26"><span>H(B given A) ≤ H(B)</span><i>(26)</i></a></li><li><a href="maths-2.html#r-27"><span>H(A, B) ≤ H(A) + H(B)</span><i>(27)</i></a></li><li><a href="maths-2.html#r-28"><span>I(C ; B) ≤ I(A ; B), for any summary C worked out from A</span><i>(28)</i></a></li></ul><p>Rules from the tools</p><ul><li><a href="tools.html#r-T2"><span>average = 10 × 2/4 + 20 × 1/4 + 40 × 1/4 = 5 + 5 + 10 = 20 seconds</span><i>(T2)</i></a></li><li><a href="tools.html#r-T3"><span>2<sup>m</sup> × 2<sup>n</sup> = 2<sup>m + n</sup></span><i>(T3)</i></a></li><li><a href="tools.html#r-T4"><span>if 2<sup>k</sup> = N, then log<sub>2</sub> N = k</span><i>(T4)</i></a></li><li><a href="tools.html#r-A"><span>log<sub>2</sub>(a × b) = log<sub>2</sub> a + log<sub>2</sub> b</span><i>(A)</i></a></li><li><a href="tools.html#r-B"><span>log<sub>2</sub>(1 ÷ a) = −log<sub>2</sub> a</span><i>(B)</i></a></li><li><a href="tools.html#r-C"><span>log<sub>2</sub> x = log x ÷ log 2</span><i>(C)</i></a></li><li><a href="tools.html#r-T5"><span>chance of A and B together = chance of A × chance of B given A</span><i>(T5)</i></a></li><li><a href="tools.html#r-T6a"><span>log<sub>2</sub>((a + b) ÷ 2) ≥ (log<sub>2</sub> a + log<sub>2</sub> b) ÷ 2</span><i>(T6a)</i></a></li><li><a href="tools.html#r-T6"><span>log<sub>2</sub>(p<sub>1</sub> × x<sub>1</sub> + p<sub>2</sub> × x<sub>2</sub> + …) ≥ p<sub>1</sub> × log<sub>2</sub> x<sub>1</sub> + p<sub>2</sub> × log<sub>2</sub> x<sub>2</sub> + …</span><i>(T6)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=032e4224"></script>
+</body>
+</html>

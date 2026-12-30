@@ -29,3 +29,15 @@ The worn look of the stamps is a mask image. Browsers refuse to load a mask from
 ## Stop motion is drawn in code (December 2026)
 
 The scenes are HTML and CSS, stepped by a small script. Numbers in them stay exact, a scene is a few kilobytes, and when a lesson changes its scene is edited like any other file. A generated clip would have to be made again each time.
+
+## Formula numbers run through the whole page (December 2026)
+
+The maths parts of a page share one run of numbers, so part 2 of A4 starts at (12). A later part can then point back to (7) without naming the part it is in. The cost is that a formula added to an early part moves every number after it.
+
+## The reader steps through a scene (December 2026)
+
+A scene used to play by itself when it scrolled into view, and it ran too fast to follow. Now it waits. The arrows under it go one step on or one step back, each step plays slowly, and a line under the arrows says what the step shows. The cost is that a reader who never presses the arrow sees only the first stop.
+
+## Theme files carry a fingerprint in their address (December 2026)
+
+A page asks for `site.css?v=094e0f76`, where the eight characters come from what is in the file. A browser keeps a stylesheet or a script for some minutes after a visit, and without the fingerprint a page that had changed could run with the old script for that long. The cost is that a change to the stylesheet or the main script touches every page in `docs/`.

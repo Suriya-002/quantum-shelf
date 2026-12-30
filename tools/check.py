@@ -3,11 +3,13 @@
 
     python tools/check.py
 
-1. every link and every #anchor in docs/ leads somewhere
+1. every link and every #anchor in docs/ leads somewhere, and the fingerprint on a theme file is that of the file
 2. every page has exactly one h1
 3. no Markdown got through unconverted
 4. the lessons keep to the writing rules that a script can check
+5. every formula number that a page points to, such as (7) or (T4), is a formula on that page
 """
+import hashlib
 import re
 import sys
 from pathlib import Path
@@ -38,9 +40,12 @@ for page in pages:
         if link.startswith(('http', 'mailto:', 'data:')):
             continue
         file, _, anchor = link.partition('#')
+        file, _, mark = file.partition('?')          # theme files carry ?v= and a fingerprint of their content
         target = (page.parent / file).resolve() if file else page
         if not target.exists():
             problems.append(f'{name}: link to missing file {link}')
+        elif mark and mark != 'v=' + hashlib.sha256(target.read_bytes()).hexdigest()[:8]:
+            problems.append(f'{name}: the fingerprint on {link} is not that of the file')
         elif anchor and target.suffix == '.html' and anchor not in ids_in(target):
             problems.append(f'{name}: no #{anchor} in {target.relative_to(DOCS)}')
 
@@ -61,6 +66,23 @@ for source in sorted(list((ROOT / 'content').rglob('*.md')) + list((ROOT / 'site
         for line in text.splitlines():
             if re.search(rf'\b{word}\b', line, flags=re.I):
                 problems.append(f'{name}: "{word}" in: {line[:70]}')
+
+# a page's formulas are the numbered slips in its tools.md and maths parts; its text may only point to those
+for folder in sorted({source.parent for source in (ROOT / 'content').rglob('tools.md')}
+                     | {source.parent.parent for source in (ROOT / 'content').rglob('maths/part-*.md')}):
+    files = [f for f in [folder / 'tools.md', *sorted(folder.glob('maths/part-*.md')),
+                         *sorted(folder.glob('examples/part-*.md')), *sorted(folder.glob('practice/part-*.md'))] if f.exists()]
+    numbered = set()
+    for f in files:
+        for label in re.findall(r'^>.*…\s*\((\w+)\)$', f.read_text(encoding='utf-8'), flags=re.M):
+            if label in numbered:
+                problems.append(f'{f.relative_to(ROOT)}: formula ({label}) is numbered twice on this page')
+            numbered.add(label)
+    for f in files:
+        for line in f.read_text(encoding='utf-8').splitlines():
+            for label in re.findall(r'(?<!\w)\((\d{1,3}|T\d\w?)\)', re.sub(r'…\s*\(\w+\)$', '', line)):
+                if label not in numbered:
+                    problems.append(f'{f.relative_to(ROOT)}: points to ({label}), which is not a formula on this page: {line[:60]}')
 
 print(f'{len(pages)} pages checked')
 if problems:

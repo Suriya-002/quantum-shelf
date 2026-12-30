@@ -1,6 +1,7 @@
 // The station with eight lockers (A4, lesson 1).
 // You ask the attendant three yes or no questions and each answer rules out half the doors.
-// Steps: 0 nothing asked yet, then ask and answer for each question, and at 7 the parcel is found.
+// Poses: 0 nothing asked yet, then ask and answer for each question, and at 7 the parcel is found.
+// The scene waits for the reader before the first question and after every answer.
 
 Scenes.lockers = function (fig) {
   var doors = fig.querySelectorAll('.locker');
@@ -33,6 +34,16 @@ Scenes.lockers = function (fig) {
     note.classList.toggle('hide', step < 7);
   }
 
-  // how long each step stays on screen, in milliseconds
-  return { show: show, pace: [700, 1500, 1900, 1500, 1900, 1500, 2100] };
+  return {
+    show: show,
+    stops: [0, 2, 4, 6, 7],                   // the poses where the scene waits for the reader
+    says: [
+      'Your parcel is in one of eight lockers.',
+      'You ask if it is in the top row. She says yes, so lockers 5 to 8 are out.',
+      'You ask if it is in the left half of that row. She says no, so lockers 1 and 2 are out.',
+      'You ask if it is the left one of those two. She says yes, so locker 4 is out.',
+      'It is locker 3. Three questions found it, and that is 3 bits.'
+    ],
+    pace: 2200                                // milliseconds between a question and its answer
+  };
 };

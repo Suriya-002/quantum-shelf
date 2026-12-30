@@ -1,4 +1,4 @@
-This part uses four tools: chance, average, powers of two and the logarithm. We build each one from the beginning and check it with small numbers before we use it.
+This page uses six tools. Maths part 1 needs the first four, which are chance, average, powers of two and the logarithm. Maths part 2 adds two more, the table of chances for two things at once and the log of an average. We build each one from the beginning and check it with small numbers before we use it.
 
 ## Tool 1 · Chance
 
@@ -81,3 +81,83 @@ Rule C is how you get log₂ on a calculator. The log key on most calculators wo
 > log₂ x = log x ÷ log 2 ……… (C)
 
 The calculator gives log 2 = 0.30103, so in practice you press log and then divide by 0.30103. You can check it on a value you know, log₂ 8 = 0.90309 ÷ 0.30103 = 3, and then get the value promised above, log₂ 3 = 0.47712 ÷ 0.30103 = 1.585.
+
+## Tool 5 · Two things at once
+
+Imagine you look back over the last 100 nights of your nightly build. Each night two things were written down, which machine ran the build, the old one or the new one, and whether the build passed or failed. So every night gives you a pair, such as old machine and failed, and there are four possible pairs. You count how many nights each pair turned up and put the counts in a table, with one row for each machine and one column for each result.
+
+| | Passed | Failed | Machine alone |
+|---|---|---|---|
+| Old machine | 8 | 12 | 20 |
+| New machine | 72 | 8 | 80 |
+| Result alone | 80 | 20 | 100 |
+
+By Tool 1 a chance is how often something happens over a long run, so you divide every count by the 100 nights, and the same table then holds chances.
+
+| | Passed | Failed | Machine alone |
+|---|---|---|---|
+| Old machine | 0.08 | 0.12 | 0.2 |
+| New machine | 0.72 | 0.08 | 0.8 |
+| Result alone | 0.8 | 0.2 | 1 |
+
+We need three rules about a table like this. Rule 5a says that the chances of all the pairs add up to 1. It is rule 1a again with pairs in place of single things, because on every night exactly one pair happens, and here 0.08 + 0.12 + 0.72 + 0.08 = 1.
+
+Rule 5b says that the chance of one thing alone is the sum along its row or its column. The old machine ran on every night in the first row, whatever the result was, so its chance is 0.08 + 0.12 = 0.2. In the same way a build passed on every night in the first column, so the chance of a pass is 0.08 + 0.72 = 0.8. These sums are the numbers in the margins of the table.
+
+Rule 5c is about what you can say once you know one of the two things. Let's say your colleague tells you that last night's build ran on the old machine, and you want the chance that it passed. Now only the 20 nights of the old machine count, and the build passed on 8 of them, so the chance is 8 ÷ 20 = 0.4. We call this the chance of passed given old machine. Written with chances, it is the chance of the pair divided by the chance of the thing you know, 0.08 ÷ 0.2 = 0.4, and for the new machine the same division gives 0.72 ÷ 0.8 = 0.9.
+
+> chance of B given A = chance of A and B together ÷ chance of A
+
+Multiply both sides by the chance of A and the same rule reads the other way round.
+
+> chance of A and B together = chance of A × chance of B given A ……… (T5)
+
+In words, the old machine runs on 0.2 of the nights and the build passes on 0.4 of those, and 0.4 of 0.2 is 0.08, which is the number in the table.
+
+Rule 1b is this rule in one special case. If the result had nothing to do with the machine, knowing the machine would not change the chance of a pass. The chance of passed given old machine would then be the plain chance of a pass, 0.8, and (T5) would give 0.2 × 0.8 = 0.16 for old machine and passed. The table says 0.08, so in this build the two things are linked, and maths part 2 measures how much.
+
+## Tool 6 · The log of an average
+
+Take the numbers 2 and 8. Their average is 5, and log₂ 5 = 0.69897 ÷ 0.30103 = 2.322. Now do it in the other order, logs first. The logs are 1 and 3, and their average is 2. So the log of the average came out bigger than the average of the logs, 2.322 against 2. This tool shows that it always comes out this way round, for any positive numbers and with any chances as weights.
+
+The table of Tool 4 shows why. Going from 2 to 8 takes two doublings, 2 → 4 → 8, so the number whose log sits halfway between the two logs is 4, the halfway point counted in doublings. The ordinary average, 5, lies above 4. A bigger number has a bigger log, because it takes more doubling to reach, so log₂ 5 is above log₂ 4 = 2. The rest of this tool turns that into a rule in four stages, each one built on the one before. It uses the sign ≥, which is read "is at least" and says that the left side is bigger than the right side or equal to it. The same sign turned around, ≤, is read "is at most".
+
+The first stage is for two numbers. Take any two positive numbers a and b.
+
+1. Subtract one from the other. The difference a − b can be positive, negative or zero. A positive number times itself is positive, and so is a negative number times itself, because minus times minus gives plus. So (a − b) × (a − b) ≥ 0, and it is 0 only when a and b are the same.
+2. Multiply the left side out, each part of the first bracket with each part of the second: a × a − a × b − b × a + b × b, which is a² − 2 × a × b + b². With a = 8 and b = 2 the bracket form gives 6 × 6 = 36 and the long form gives 64 − 32 + 4 = 36.
+3. So a² − 2 × a × b + b² ≥ 0. Add 4 × a × b to both sides: a² + 2 × a × b + b² ≥ 4 × a × b.
+4. The left side is now (a + b) × (a + b), multiplied out in the same way. With 8 and 2 that is 10 × 10 = 100, and 64 + 32 + 4 = 100. So (a + b) × (a + b) ≥ 4 × a × b.
+5. Take log₂ of both sides. A bigger number has a bigger log, so the sign keeps its direction, and Rule A splits each product into a sum: log₂(a + b) + log₂(a + b) ≥ log₂ 4 + log₂ a + log₂ b.
+6. The left side is 2 × log₂(a + b), and log₂ 4 = 2. Divide both sides by 2: log₂(a + b) ≥ 1 + (log₂ a + log₂ b) ÷ 2.
+7. Take 1 away from both sides. On the left, log₂(a + b) − 1 is log₂((a + b) ÷ 2), because by Rule A log₂((a + b) ÷ 2) + log₂ 2 = log₂(a + b), and log₂ 2 = 1.
+
+> log₂((a + b) ÷ 2) ≥ (log₂ a + log₂ b) ÷ 2 ……… (T6a)
+
+The left side is the log of the average and the right side is the average of the logs. By line 1, the two sides are equal only when a and b are the same number.
+
+The second stage is for four numbers, a, b, c and d. Call the average of the first pair m₁ = (a + b) ÷ 2 and the average of the second pair m₂ = (c + d) ÷ 2. The average of all four is the average of those two averages, because (a + b + c + d) ÷ 4 = (m₁ + m₂) ÷ 2.
+
+1. Use (T6a) on m₁ and m₂: log₂(average of the four) ≥ (log₂ m₁ + log₂ m₂) ÷ 2.
+2. Use (T6a) on a and b: log₂ m₁ ≥ (log₂ a + log₂ b) ÷ 2. In the same way, log₂ m₂ ≥ (log₂ c + log₂ d) ÷ 2.
+3. Put line 2 into the right side of line 1. Replacing log₂ m₁ and log₂ m₂ by something that is no bigger keeps the sign: log₂(average of the four) ≥ (log₂ a + log₂ b + log₂ c + log₂ d) ÷ 4.
+
+Check it with 2, 8, 4 and 16. The pair averages are 5 and 10, the average of the four is 7.5, and log₂ 7.5 = 0.87506 ÷ 0.30103 = 2.907, while the logs 1, 3, 2 and 4 average to 2.5. Two groups of four make eight numbers, and the same three lines carry the rule from four to eight, then to sixteen, and on to every power of two.
+
+The third stage is for any count of numbers. Take three numbers a, b and c and call their average m, so that a + b + c = 3 × m. Three is not a power of two, so add a fourth number, and choose m itself.
+
+1. The four numbers a, b, c and m add up to 3 × m + m = 4 × m, so their average is still m.
+2. By the second stage: log₂ m ≥ (log₂ a + log₂ b + log₂ c + log₂ m) ÷ 4.
+3. Multiply both sides by 4: 4 × log₂ m ≥ log₂ a + log₂ b + log₂ c + log₂ m.
+4. Take log₂ m away from both sides: 3 × log₂ m ≥ log₂ a + log₂ b + log₂ c.
+5. Divide both sides by 3: log₂ m ≥ (log₂ a + log₂ b + log₂ c) ÷ 3.
+
+Check it with 2, 8 and 32. They add up to 42, so m = 14, and with 14 added the four numbers add up to 56 and still average 14. log₂ 14 = 1.14613 ÷ 0.30103 = 3.807, while the logs 1, 3 and 5 average to 3. The same move works for any count. With ten numbers you add six copies of their average to make sixteen, use the second stage, and take the six copies off again as in lines 3 and 4. So for any count of positive numbers, the log of their average is at least the average of their logs.
+
+The fourth stage brings in chances as weights. Tool 2 defined the average as each value times its chance, added up. Let's say a value x₁ has chance 9/10 and a value x₂ has chance 1/10. Then 9/10 × x₁ + 1/10 × x₂ is the plain average of ten numbers, nine of them equal to x₁ and one equal to x₂, and the third stage applies to those ten numbers. Their logs are nine copies of log₂ x₁ and one copy of log₂ x₂, which average to 9/10 × log₂ x₁ + 1/10 × log₂ x₂. So the rule holds with the chances as weights. The same works for any chances you can write as fractions, because you can put them over one bottom number and count copies, and every chance written as a decimal is such a fraction. For the rare chance that is no fraction at all, you can come as close to it as you like with fractions, and the rule holds for each of those, so it holds there as well.
+
+> log₂(p₁ × x₁ + p₂ × x₂ + …) ≥ p₁ × log₂ x₁ + p₂ × log₂ x₂ + … ……… (T6)
+
+We call (T6) the averaging rule. Check it with x₁ = 2 and x₂ = 32 and the chances 0.9 and 0.1. The average is 0.9 × 2 + 0.1 × 32 = 5, and log₂ 5 = 2.322. The logs are 1 and 5, and 0.9 × 1 + 0.1 × 5 = 1.4.
+
+The two sides of (T6) are equal only when all the x's are the same number. That was true in the first stage, by line 1 there, and every later stage is built from the first. If any two of the numbers differ, at least one use of (T6a) along the way has a left side that is strictly bigger, and that carries through to the end.

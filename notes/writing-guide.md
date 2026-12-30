@@ -76,15 +76,21 @@ In the maths files:
 - headings are `## Tool 1 · Chance`, `## Step 1 · ...`, `## Example 1 · ...`
 - a line that starts with `>` is a formula on its own slip
 - a dotted leader and a number at the end of that line numbers it: `> k = log₂ N ……… (3)`
+- the numbers run on through all the maths parts of a page, so part 2 of A4 starts at (12)
+- `tools: 4` at the top of a maths part says that the part needs only the first four tools, and its pages then list only the rules of those
 - powers are typed `2^k` or `2^(m + n)`, subscripts as `log₂`
 - a worked example ends with a line that starts `Answer:`
 - a practice file has `## Practice sums`, then `## Solutions` with the same numbering, then `## Common mistakes` and `## All results on one sheet`
 
 ## Scenes
 
-A scene is a figure that plays like stop motion. `theme/scenes/NAME.html` holds the picture in its finished state, and `theme/scenes/NAME.js` lists the steps that lead up to it. The puppets are in `theme/cast/`.
+A scene is a figure that plays like stop motion, one step at a time. `theme/scenes/NAME.html` holds the picture in its finished state. `theme/scenes/NAME.js` lists the poses that lead up to it, the poses where the scene waits (`stops`), one line for each of those (`says`) and the time from one pose to the next (`pace`). The puppets are in `theme/cast/`.
 
-- Things jump from pose to pose a few times a second and never glide.
-- A scene plays once when it scrolls into view. It has one button, to pause it or play it again.
-- If the reader's system asks for less motion, the scene stays on its finished picture until they press Play.
+- Things jump from pose to pose and never glide, and they jump slowly, about once a second, so that the eye can follow.
+- A scene does not play by itself. It opens on its first stop, and the two arrows under it go one step on or one step back. A step plays and then waits for the next press. A second press while it plays takes it to the end of the step.
+- The line under the arrows says in one or two sentences what the step shows. It follows the rules of the lesson text.
+- Only what comes into view in a pose lands. Pieces that are already there stay still.
+- If the reader's system asks for less motion, a press shows the end of the step at once.
+- Without the script, and on paper, a scene is its finished picture.
 - A number that appears in a scene has to be the same number the lesson gives.
+- A maths, examples or practice file takes `::: scene NAME` lines in the same way as a lesson, and one file can hold several scenes.

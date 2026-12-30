@@ -8,6 +8,7 @@ content/ holds the lessons that are written. A page with nothing in content/ sti
 gets built, showing its plan.
 """
 import base64
+import hashlib
 import html
 import re
 import shutil
@@ -139,6 +140,12 @@ def short(title):
     return re.split(r', |: ', title)[0]
 
 
+def take_scenes(text):
+    """Swap every '::: scene NAME' line for a marker and return (text, the names in order)."""
+    line = re.compile(r'^::: scene (\w+)$', flags=re.M)
+    return line.sub(r'@@scene \1@@', text), line.findall(text)
+
+
 # ---------------------------------------------------------------- the map
 
 def read_shelf(path):
@@ -165,7 +172,7 @@ def read_shelf(path):
 def load(page):
     """Read whatever is written for this page under content/."""
     folder = ROOT / 'content' / page['shelf']['slug'] / page['slug']
-    page.update(lessons=[], check=None, intro='', tools=None, maths=[], examples=[], practice=[], rules=[])
+    page.update(lessons=[], check=None, intro='', tools=None, maths=[], examples=[], practice=[], rules=[], rule_tool={})
     if not folder.exists():
         return
 
@@ -173,11 +180,9 @@ def load(page):
         for path in sorted((folder / 'concepts').glob('[0-9]*.md'), key=lambda p: int(p.name.split('-')[0])):
             meta, text = read(path)
             text, words = take_block(text, 'words')
-            scene = re.search(r'^::: scene (\w+)$', text, flags=re.M)
-            text = re.sub(r'^::: scene (\w+)$', r'@@scene \1@@', text, flags=re.M)
+            text, scenes = take_scenes(text)
             page['lessons'].append({'title': plain(meta['title']), 'html': to_html(text),
-                                    'words': [w.split(': ', 1) for w in words],
-                                    'scene': scene.group(1) if scene else None})
+                                    'words': [w.split(': ', 1) for w in words], 'scenes': scenes})
         if (folder / 'concepts' / 'intro.md').exists():
             page['intro'] = to_html(read(folder / 'concepts' / 'intro.md')[1])
         if (folder / 'concepts' / 'check.md').exists():
@@ -187,11 +192,21 @@ def load(page):
         meta, text = read(folder / 'tools.md')
         body, outline = headed(to_html(text, page['rules']))
         page['tools'] = {'html': body, 'outline': outline}
+        tool = 0                               # which tool each numbered rule sits under
+        for line in text.splitlines():
+            heading = re.match(r'## Tool (\d+) ·', line)
+            rule = re.match(r'>.*…\s*\((\w+)\)$', line)
+            if heading:
+                tool = int(heading.group(1))
+            elif rule:
+                page['rule_tool'][rule.group(1)] = tool
 
     for kind in ('maths', 'examples', 'practice'):
         for path in sorted((folder / kind).glob('part-*.md'), key=part_number):
             meta, text = read(path)
-            part = {'n': part_number(path), 'title': plain(meta.get('title', '')), 'results': []}
+            text, scenes = take_scenes(text)
+            part = {'n': part_number(path), 'title': plain(meta.get('title', '')), 'results': [], 'scenes': scenes,
+                    'tools': int(meta['tools']) if 'tools' in meta else None}     # the last tool the part needs, if it says
             if kind == 'practice':
                 text = sums_with_solutions(text)
             part['html'], part['outline'] = headed(to_html(text, part['results']))
@@ -241,11 +256,22 @@ def first_file(page, key):
 
 # ---------------------------------------------------------------- page parts
 
+def theme(root, name, seen={}):
+    """The address of a file in theme/, with a short fingerprint of what is in it.
+
+    A browser keeps a stylesheet or a script for a while after a visit. The fingerprint
+    changes when the file does, so a page never runs with an older copy of them.
+    """
+    if name not in seen:
+        seen[name] = hashlib.sha256((OUT / 'theme' / name).read_bytes()).hexdigest()[:8]
+    return f'{root}theme/{name}?v={seen[name]}'
+
+
 def frame(root, title, body, lesson=None, scripts=()):
     refs = ''.join(f'<a href="{root}reference/{slug(name)}/index.html">{name}</a>'
                    for name in ('Glossary', 'Stories from history', 'Sources', 'Books and courses', 'Downloads'))
     here = f' data-lesson="{lesson[0]}" data-path="{lesson[1]}"' if lesson else ''
-    extra = ''.join(f'<script src="{root}theme/{s}"></script>\n' for s in scripts)
+    extra = ''.join(f'<script src="{theme(root, s)}"></script>\n' for s in scripts)
     name = SITE if title == SITE else f'{title} · {SITE}'
     return f'''<!doctype html>
 <html lang="en">
@@ -255,8 +281,8 @@ def frame(root, title, body, lesson=None, scripts=()):
 <title>{name}</title>
 <meta name="description" content="{TAGLINE}. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="{root}theme/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{root}theme/fonts.css">
-<link rel="stylesheet" href="{root}theme/site.css">
+<link rel="stylesheet" href="{theme(root, 'fonts.css')}">
+<link rel="stylesheet" href="{theme(root, 'site.css')}">
 </head>
 <body data-root="{root}"{here}>
 <div class="page">
@@ -277,7 +303,7 @@ def frame(root, title, body, lesson=None, scripts=()):
 <div class="wrap"><b>Reference shelf</b>{refs}</div>
 </footer>
 </div>
-<script src="{root}theme/site.js"></script>
+<script src="{theme(root, 'site.js')}"></script>
 {extra}</body>
 </html>
 '''
@@ -352,6 +378,13 @@ def page_shell(page, root, last, inner):
 def scene_html(name):
     part = (ROOT / 'theme' / 'scenes' / f'{name}.html').read_text(encoding='utf-8')
     return re.sub(r'\{\{([\w-]+)\}\}', lambda m: (ROOT / 'theme' / 'cast' / f'{m.group(1)}.svg').read_text().strip(), part)
+
+
+def put_scenes(text, names):
+    """Put each scene where its marker stands. Returns (text, the scripts the page then needs)."""
+    for name in names:
+        text = text.replace(f'<p>@@scene {name}@@</p>', scene_html(name))
+    return text, tuple(f'scenes/{name}.js' for name in dict.fromkeys(names))
 
 
 # ---------------------------------------------------------------- pages
@@ -503,11 +536,7 @@ def build_lessons(page):
         more = '<li class="more"><a href="check.html">Check yourself</a></li>' if page['check'] else ''
         back = (f'Lesson {n - 1}: {short(lessons[n - 2]["title"])}', f'concepts-{n - 1}.html') if n > 1 else (f'All of {page["code"] or page["title"]}', 'index.html')
         on = (f'Lesson {n + 1}: {short(lessons[n]["title"])}', f'concepts-{n + 1}.html') if n < total else after
-        text = lesson['html']
-        scripts = ()
-        if lesson['scene']:
-            text = text.replace(f'<p>@@scene {lesson["scene"]}@@</p>', scene_html(lesson['scene']))
-            scripts = (f'scenes/{lesson["scene"]}.js',)
+        text, scripts = put_scenes(lesson['html'], lesson['scenes'])
         words = ''.join(f'<li class="word"><b>{w}</b><span>{inline(meaning)}</span></li>' for w, meaning in lesson['words'])
         side = f'<aside class="side"><p>Words in this lesson</p><ul>{words}</ul></aside>' if words else ''
         inner = (rail('Lessons in Concepts', items, more) + '\n<div class="mid">' + tabs(page, 'concepts')
@@ -535,7 +564,6 @@ def build_lessons(page):
 def build_maths(page):
     folder = f'{page["shelf"]["slug"]}/{page["slug"]}'
     home = (f'All of {page["code"] or page["title"]}', 'index.html')
-    rules = ('Rules from the tools', 'tools.html', page['rules'])
 
     if page['tools']:
         tools = page['tools']
@@ -557,6 +585,9 @@ def build_maths(page):
             title = part['title'] or (maths['title'] if maths else names[kind])
             stamp = f'Part {n} of {total}' if total > 1 else f'Part {n}'
             results = ('' if kind == 'maths' else f'Results of part {n}', f'maths-{n}.html', maths['results'] if maths else [])
+            # a part can name the last tool it needs (tools: 4 at its top); without that, every rule is listed
+            last = maths['tools'] if maths and maths['tools'] else float('inf')
+            rules = ('Rules from the tools', 'tools.html', [r for r in page['rules'] if page['rule_tool'].get(r[0], 0) <= last])
             if kind == 'maths':
                 back = ('Maths you need first', 'tools.html') if page['tools'] else home
                 on = ('Worked examples', f'examples-{n}.html') if any(p['n'] == n for p in page['examples']) else home
@@ -569,13 +600,16 @@ def build_maths(page):
                 heading = f'Examples in part {n}'
             else:
                 back = ('Worked examples', f'examples-{n}.html')
-                on = home
+                next_part = any(p['n'] == n + 1 for p in page['maths'])     # the practice of one part leads on to the next
+                on = (f'The maths, part {n + 1}', f'maths-{n + 1}.html') if next_part else home
                 side = results_side('Keep these in view', [results, rules])
                 heading = f'Practice, part {n}'
             items = [(num, text, f'#{anchor}', False) for anchor, num, text in part['outline']]
+            body, scripts = put_scenes(part['html'], part['scenes'])
             inner = (rail(heading, items) + '\n<div class="mid">' + tabs(page, kind)
-                     + sheet(stamp, names[kind], title, part['html'], pager(back, on)) + '</div>\n' + side)
-            write(f'{folder}/{kind}-{n}.html', frame('../../', f'{names[kind]}, part {n} · {page["name"]}', page_shell(page, '../../', names[kind], inner)))
+                     + sheet(stamp, names[kind], title, body, pager(back, on)) + '</div>\n' + side)
+            write(f'{folder}/{kind}-{n}.html', frame('../../', f'{names[kind]}, part {n} · {page["name"]}',
+                                                     page_shell(page, '../../', names[kind], inner), scripts=scripts))
 
 
 def build_glossary(page, shelves):

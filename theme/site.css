@@ -542,7 +542,7 @@ details > :last-child { margin-bottom: 8px; }
 
 figure { margin: 0; }
 .paper figure { margin: 36px 0 38px; }
-.hero-scene .qcards, .hero-scene .player, .hero-scene figcaption { display: none; }
+.hero-scene .qcards, .hero-scene figcaption { display: none; }
 figcaption { margin-top: 18px; color: var(--mute); font-size: 15px; line-height: 1.45; }
 
 .scene { position: relative; container-type: inline-size; }
@@ -609,6 +609,7 @@ figcaption { margin-top: 18px; color: var(--mute); font-size: 15px; line-height:
   color: var(--stage-dark);
   font: 700 clamp(10px, 2.5cqi, 16px)/1.2 var(--stencil);
   letter-spacing: .3cqi;
+  white-space: nowrap;
   transform: translateX(-50%) rotate(-1.5deg);
 }
 .lockers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.7cqi; }
@@ -701,11 +702,147 @@ figcaption { margin-top: 18px; color: var(--mute); font-size: 15px; line-height:
 .qcards li:nth-child(2) .stamp { transform: rotate(-7deg); }
 .qcards li:nth-child(3) .stamp { transform: rotate(6deg); }
 
-.player { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
-.player[hidden] { display: none; }
+/* the row under a scene: one step back, where you are, one step on, and a line about the step */
+.player {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 14px;
+  margin-top: 24px;
+}
+.step {
+  display: grid;
+  place-items: center;
+  width: 60px; height: 50px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--kraft) var(--grain) 0 0 / 320px;
+  box-shadow: 0 2px 0 var(--kraft-edge), 0 6px 7px -3px var(--shadow);
+  color: var(--ink);
+  cursor: pointer;
+}
+.step svg { width: 26px; height: 26px; }
+.step[data-step=back] svg { transform: scaleX(-1); }
+.step .again, .step[data-step=on]:not(.go) .arrow { display: none; }     /* at the last step the arrow gives way to "start again" */
+.step[data-step=on]:not(.go) .again { display: block; }
+.step.go {
+  background: var(--red) var(--felt) 0 0 / 200px;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .14), 0 2px 0 var(--red-dark), 0 6px 7px -3px var(--shadow);
+  color: var(--paper);
+}
+.step:hover { filter: brightness(1.06); }
+.step:active { translate: 0 1px; }
+.step[aria-disabled=true] { opacity: .38; filter: none; translate: none; cursor: default; }
+.count { color: var(--stage-dark); font: 700 14px/1.2 var(--stencil); letter-spacing: 1.4px; text-align: center; text-transform: uppercase; }
+.player .says { grid-column: 1 / -1; display: grid; margin: 0; font-size: 17px; line-height: 1.5; }
+.says span { grid-area: 1 / 1; }                    /* the line on show and every other line share one spot */
+.says .ghost { visibility: hidden; user-select: none; }
+
+/* scene: twenty evenings (A4, maths part 2). Each pair is one evening,
+   with your report in the left half and your friend's in the right half. */
+.eves { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6cqi 2cqi; }
+.eve {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: max(1px, .35cqi);
+  aspect-ratio: 2 / 1;
+  padding: max(2px, .5cqi);
+  border-radius: 3px;
+  background: var(--board) var(--rib) 0 0 / 256px;
+  box-shadow: inset 0 0 0 1px rgba(90, 60, 20, .4), 0 2px 3px rgba(20, 10, 0, .5);
+}
+.eve i {                   /* dry: a sun on pale paper */
+  border-radius: 2px;
+  background: radial-gradient(circle, #E0A82E 0 31%, transparent 34%), #FBF1D2;
+}
+.eve.rr i, .eve.rd i:first-child, .eve.dr i:last-child {        /* rainy: strokes on blue */
+  background: repeating-linear-gradient(112deg, transparent 0 14%, rgba(255, 255, 255, .88) 14% 23%, transparent 23% 40%), #557F9E;
+}
+.eve.odd { outline: max(2px, .55cqi) solid var(--red); outline-offset: max(1px, .3cqi); }
+.eve.wait { background: rgba(40, 22, 4, .35); box-shadow: inset 0 0 0 1px rgba(20, 10, 0, .45); }
+.eve.wait i { display: none; }
+
+.tally { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.tally li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0;
+  padding: 13px 14px 11px;
+  border-radius: 3px;
+  background: var(--kraft) var(--grain) 0 0 / 320px;
+  box-shadow: 0 2px 0 var(--kraft-edge), 0 8px 9px -5px var(--shadow);
+  line-height: 1.4;
+}
+.tally li:nth-child(odd) { transform: rotate(-.5deg); }
+.tally li:nth-child(even) { transform: rotate(.4deg); }
+.tally .eve { width: 52px; padding: 2px; gap: 1px; }
+.tally strong { font: 600 30px/1 var(--head); }
+.tally small { grid-column: 1 / -1; color: var(--stage-dark); font: 700 13px/1.35 var(--stencil); letter-spacing: 1.2px; text-transform: uppercase; }
+.tally li > span:last-child { grid-column: 1 / -1; font-size: 15px; }
+.tally li.counting > span:last-child { visibility: hidden; }
+
+/* scene: what two reports share (A4, maths part 2).
+   The full width of .strips stands for 2 bits, so a strip of 1 bit is half of it. */
+.stage.flat { padding: 4.2cqi 4cqi 3.6cqi; }
+.stage.flat::before { display: none; }       /* a board on the wall, with no floor */
+.strips { position: relative; height: 39.6cqi; }
+.strip {
+  position: absolute;
+  width: 50%;
+  height: 7.4cqi;
+  display: flex;
+  align-items: center;
+  padding: 0 1.6cqi;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 2px rgba(40, 22, 4, .35), inset 0 -8px 10px -8px rgba(40, 22, 4, .5), 0 3px 4px rgba(20, 10, 0, .55);
+  color: var(--ink);
+  font: 700 clamp(9px, 2.3cqi, 15px)/1.12 var(--stencil);
+  letter-spacing: .12cqi;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.strip.yours { top: 5.2cqi; background: #E0A82E var(--rib) 0 0 / 256px; }
+.strip.his { top: 18cqi; justify-content: flex-end; text-align: right; background: #2F6F8F var(--rib) 0 0 / 256px; color: var(--paper); }
+.both {                    /* the stretch of both strips that is in both reports */
+  position: absolute;
+  left: 36.725%; width: 26.55%;
+  top: 4.2cqi; height: 22.2cqi;
+  border: max(2px, .45cqi) dashed var(--paper);
+  border-radius: 4px;
+  background: repeating-linear-gradient(135deg, rgba(251, 247, 236, .34) 0 1cqi, transparent 1cqi 2cqi);
+}
+.piece, .whole b {
+  position: absolute;
+  padding: .55cqi 1.5cqi .45cqi;
+  border-radius: 2px;
+  background: var(--paper) var(--grain) 0 0 / 320px;
+  box-shadow: 0 2px 3px rgba(20, 10, 0, .5);
+  color: var(--red-dark);
+  font-weight: 700;
+  font-size: clamp(11px, 2.9cqi, 18px);
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translateX(-50%) rotate(-2deg);
+}
+.apart { left: 50%; top: 0; transform: translateX(-50%) rotate(1.5deg); }     /* shown only while the strips lie end to end */
+.only-yours { left: 25%; top: 0; }           /* the middle of the stretch that is only yours */
+.in-both { left: 50%; top: 13.05cqi; transform: translateX(-50%) rotate(2deg); }
+.only-his { left: 75%; top: 26.2cqi; }
+.whole {                   /* a bracket under the pair, from one end to the other */
+  position: absolute;
+  left: 13.275%; width: 73.45%;
+  top: 31.6cqi; height: 2cqi;
+  border: solid var(--paper);
+  border-width: 0 max(2px, .45cqi) max(2px, .45cqi);
+}
+.whole b { left: 50%; top: 3cqi; transform: translateX(-50%) rotate(-1deg); }
 
 /* ---------- stop motion ----------
-   Things do not glide here. They jump from pose to pose a few times a second,
+   Things do not glide here. They jump from pose to pose, slowly enough to follow,
    the way a puppet moved by hand between photographs does. */
 
 @keyframes boil {
@@ -720,15 +857,16 @@ figcaption { margin-top: 18px; color: var(--mute); font-size: 15px; line-height:
 }
 .hero-scene .actor svg, .scene.playing .actor svg { animation: boil .66s steps(1, end) infinite; }
 .actor:last-child svg { animation-delay: -.33s; }
-.scene.playing .mark, .scene.playing .say, .scene.playing .scene-note,
-.scene.playing .parcel, .scene.playing ~ .qcards .stamp { animation: land .36s steps(1, end); }
+/* while a step plays, the player marks what has come into view as fresh, and these pieces land */
+.mark.fresh, .say.fresh, .scene-note.fresh, .parcel.fresh, .stamp.fresh, .eve i.fresh,
+.strip.fresh, .both.fresh, .piece.fresh, .whole.fresh, .tally span.fresh { animation: land .8s steps(1, end); }
 .qcards li.waiting { opacity: .45; }
 .qcards li.waiting span, .qcards li.asked span { visibility: hidden; }
 .qcards li.waiting .stamp, .qcards li.asked .stamp, .scene .hide { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .actor svg, .scene.playing *, .scene.playing ~ .qcards .stamp { animation: none !important; }
+  .actor svg, .fresh { animation: none !important; }
 }
 
 /* ---------- narrow screens ---------- */
@@ -751,4 +889,10 @@ figcaption { margin-top: 18px; color: var(--mute); font-size: 15px; line-height:
   .box .slip-stamp { top: 20px; right: 2px; }
   .box .slip-stamp .stamp { font-size: 13px; }
   .side, .side.results { position: static; max-height: none; max-width: none; margin-top: 24px; overflow: visible; }
+}
+
+/* ---------- on paper ---------- */
+
+@media print {
+  .player { display: none; }                        /* the scene shows its finished picture, so the arrows have no job */
 }

@@ -8,7 +8,7 @@ Each topic is told as a small story first, with people doing things in it (you t
 
 The site has ten shelves and a page for every topic I plan to cover. Most pages only show their plan for now. Two are written:
 
-- A4 Information theory: seven lessons, and the maths for part 1 of 5
+- A4 Information theory: seven lessons, and the maths for parts 1 and 2 of 5
 - B3 Quantum information theory: seven lessons
 
 Thirteen pages carry a "Moving in" stamp. Their material (Quantum Computing 101, the Bloch sphere, seven of the machines and a few more) was written earlier in a different look and still has to be moved in.
@@ -30,7 +30,7 @@ Thirteen pages carry a "Moving in" stamp. Their material (Quantum Computing 101,
 | `theme/` | The look: stylesheet, fonts, textures, the cardboard puppets and the scenes |
 | `build.py` | Turns the three folders above into `docs/` |
 | `docs/` | The built site. GitHub Pages serves this folder as it is |
-| `tools/check.py` | Checks the links, and the writing rules a script can check |
+| `tools/check.py` | Checks the links, the formula numbers, and the writing rules a script can check |
 | `notes/` | How I write the lessons, and why the site is built this way |
 
 ## Build it

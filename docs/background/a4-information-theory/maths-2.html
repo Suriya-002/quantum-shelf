@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The maths, part 2 · A4 Information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=77f27fa5">
+<link rel="stylesheet" href="../../theme/site.css?v=094e0f76">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Background</a><span aria-hidden="true">›</span><a href="index.html">A4 Information theory</a><span aria-hidden="true">›</span><span>The maths</span></nav><p class="title">A4 · Information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Steps in part 2</p><ol><li><a href="#step-1"><i>1</i>The four chances of the two towns</a></li><li><a href="#step-2"><i>2</i>Joint entropy, the doubt about the pair</a></li><li><a href="#step-3"><i>3</i>Conditional entropy, the doubt that is left</a></li><li><a href="#step-4"><i>4</i>The chain rule</a></li><li><a href="#step-5"><i>5</i>Mutual information, what one report tells you about the other</a></li><li><a href="#step-6"><i>6</i>Relative entropy, the cost of the wrong chances</a></li><li><a href="#step-7"><i>7</i>Gibbs&rsquo; inequality</a></li><li><a href="#step-8"><i>8</i>Even odds give the most entropy</a></li><li><a href="#step-9"><i>9</i>Knowing more never adds to your doubt, on average</a></li><li><a href="#step-10"><i>10</i>The data processing rule</a></li><li><a href="#step-11"><i>11</i>A first look ahead: lines and qubits</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html" aria-current="page"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 2 of 5</span>
+<p class="kicker">The maths</p>
+<h1>Two sources, relative entropy and Gibbs&#x27; inequality</h1>
+<p>This part puts numbers on lesson 4. It works out, for the two towns, the three amounts that lesson named, and then it proves what has been left open so far: that even odds give a source its highest entropy, which part 1 promised, that knowing one report never adds to your doubt about the other on average, and that a summary of a report never tells you more than the report did. It uses Tool 5 and Tool 6 from Maths you need first, and its formulas are numbered on from the eleven of part 1.</p>
+<h2 id="step-1"><i>Step 1</i><span>The four chances of the two towns</span></h2>
+<p>Go back to the two towns of lesson 4. Every evening you write down rainy or dry for town A and your friend does the same for town B, so each day gives a pair of reports, and there are four possible pairs. The lesson gave you two facts about them. In each town a day is rainy or dry with even odds, and on nine days out of ten the two reports say the same. Those two facts are enough to fix the chance of every pair. In the lines below a pair is written with your report first, so (rainy, dry) means rainy in your town and dry in his.</p>
+<ol>
+<li>The reports agree on nine days in ten, so the chance of (rainy, rainy) and the chance of (dry, dry) add up to 0.9.</li>
+<li>By rule 5a all four chances add up to 1, so the two pairs that disagree share what is left, 1 − 0.9 = 0.1.</li>
+<li>Your town is rainy with chance 0.5. By rule 5b that is the chance of (rainy, rainy) plus the chance of (rainy, dry).</li>
+<li>His town is rainy with chance 0.5 as well, and by rule 5b that is the chance of (rainy, rainy) plus the chance of (dry, rainy).</li>
+<li>Lines 3 and 4 both start from the chance of (rainy, rainy) and both come to 0.5, so what is added must be the same in both. The chance of (rainy, dry) equals the chance of (dry, rainy).</li>
+<li>By line 2 those two chances add up to 0.1, so each of them is 0.05.</li>
+<li>Put that into line 3. The chance of (rainy, rainy) is 0.5 − 0.05 = 0.45.</li>
+<li>Put that into line 1. The chance of (dry, dry) is 0.9 − 0.45 = 0.45.</li>
+</ol>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th></th>
+<th>His report: rainy</th>
+<th>His report: dry</th>
+<th>Your report alone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Your report: rainy</td>
+<td>0.45</td>
+<td>0.05</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>Your report: dry</td>
+<td>0.05</td>
+<td>0.45</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>His report alone</td>
+<td>0.5</td>
+<td>0.5</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>If counts are easier to picture than chances, think of 20 evenings. On 9 of them both of you wrote rainy, on 9 both wrote dry, on 1 you wrote rainy and he wrote dry, and on 1 it was the other way round.</p>
+<figure data-scene="evenings">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage">
+<div class="stage-row">
+<span class="actor"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="You" viewBox="0 0 120 190">
+<g class="ply"><rect x="43" y="150" width="13" height="32" rx="5" fill="#4A3820"/><rect x="64" y="150" width="13" height="32" rx="5" fill="#4A3820"/>
+<ellipse cx="47" cy="183" rx="11" ry="5" fill="#2B2118"/><ellipse cx="73" cy="183" rx="11" ry="5" fill="#2B2118"/></g>
+<g class="ply"><path d="M37 94 L24 130" stroke="#B8851C" stroke-width="13" stroke-linecap="round" fill="none"/></g>
+<g class="ply"><path d="M36 94 Q36 79 50 79 H70 Q84 79 84 94 L88 150 Q88 158 80 158 H40 Q32 158 32 150 Z" fill="#E0A82E"/><path d="M38 148 H82" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/></g>
+<g class="ply"><path d="M83 94 L96 130" stroke="#B8851C" stroke-width="13" stroke-linecap="round" fill="none"/></g>
+<g class="ply"><circle cx="60" cy="50" r="30" fill="#E7C592"/></g>
+<g class="ply"><path d="M30 47 Q30 15 60 15 Q90 15 90 47 Q80 29 60 31 Q40 29 30 47 Z" fill="#3A2A1A"/></g>
+<circle cx="42" cy="59" r="4.5" fill="#D98C6A" opacity=".55"/><circle cx="78" cy="59" r="4.5" fill="#D98C6A" opacity=".55"/>
+<circle cx="48" cy="51" r="3.4" fill="#2B2118"/><circle cx="72" cy="51" r="3.4" fill="#2B2118"/>
+<circle cx="49.2" cy="49.8" r="1" fill="#FFFFFF"/><circle cx="73.2" cy="49.8" r="1" fill="#FFFFFF"/>
+
+<path d="M52 63 Q60 69 68 63" stroke="#2B2118" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+</svg><span class="say" data-say="you"></span></span>
+<div class="wall">
+<div class="eves" aria-hidden="true">
+<span class="eve rr"><i></i><i></i></span>
+<span class="eve dd"><i></i><i></i></span>
+<span class="eve dd"><i></i><i></i></span>
+<span class="eve rr"><i></i><i></i></span>
+<span class="eve rd odd"><i></i><i></i></span>
+<span class="eve dd"><i></i><i></i></span>
+<span class="eve rr"><i></i><i></i></span>
+<span class="eve rr"><i></i><i></i></span>
+<span class="eve dd"><i></i><i></i></span>
+<span class="eve rr"><i></i><i></i></span>
+<span class="eve dd"><i></i><i></i></span>
+<span class="eve rr"><i></i><i></i></span>
+<span class="eve dd"><i></i><i></i></span>
+<span class="eve dd"><i></i><i></i></span>
+<span class="eve rr"><i></i><i></i></span>
+<span class="eve dr odd"><i></i><i></i></span>
+<span class="eve rr"><i></i><i></i></span>
+<span class="eve dd"><i></i><i></i></span>
+<span class="eve rr"><i></i><i></i></span>
+<span class="eve dd"><i></i><i></i></span>
+</div>
+<span class="wall-sign">20 EVENINGS</span>
+</div>
+<span class="actor"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Your friend" viewBox="0 0 120 190">
+<g class="ply"><rect x="43" y="150" width="13" height="32" rx="5" fill="#4A3820"/><rect x="64" y="150" width="13" height="32" rx="5" fill="#4A3820"/>
+<ellipse cx="47" cy="183" rx="11" ry="5" fill="#2B2118"/><ellipse cx="73" cy="183" rx="11" ry="5" fill="#2B2118"/></g>
+<g class="ply"><path d="M37 94 L24 130" stroke="#215670" stroke-width="13" stroke-linecap="round" fill="none"/></g>
+<g class="ply"><path d="M36 94 Q36 79 50 79 H70 Q84 79 84 94 L88 150 Q88 158 80 158 H40 Q32 158 32 150 Z" fill="#2F6F8F"/><path d="M38 148 H82" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/></g>
+<g class="ply"><path d="M83 94 L96 130" stroke="#215670" stroke-width="13" stroke-linecap="round" fill="none"/></g>
+<g class="ply"><circle cx="60" cy="50" r="30" fill="#E7C592"/></g>
+<g class="ply"><path d="M29 50 Q26 14 60 15 Q94 14 91 50 Q86 32 66 31 Q52 40 34 34 Q30 40 29 50 Z" fill="#1F1A16"/></g>
+<circle cx="42" cy="59" r="4.5" fill="#D98C6A" opacity=".55"/><circle cx="78" cy="59" r="4.5" fill="#D98C6A" opacity=".55"/>
+<circle cx="48" cy="51" r="3.4" fill="#2B2118"/><circle cx="72" cy="51" r="3.4" fill="#2B2118"/>
+<circle cx="49.2" cy="49.8" r="1" fill="#FFFFFF"/><circle cx="73.2" cy="49.8" r="1" fill="#FFFFFF"/>
+
+<path d="M52 63 Q60 69 68 63" stroke="#2B2118" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+</svg><span class="say right" data-say="him"></span></span>
+</div>
+</div>
+</div>
+<span class="scene-note">Same on 18 of 20</span>
+</div>
+<ol class="tally">
+<li><span class="eve rr" aria-hidden="true"><i></i><i></i></span><strong>9</strong><small>Both rainy</small><span>9 ÷ 20 = 0.45</span></li>
+<li><span class="eve rd" aria-hidden="true"><i></i><i></i></span><strong>1</strong><small>You rainy, he dry</small><span>1 ÷ 20 = 0.05</span></li>
+<li><span class="eve dr" aria-hidden="true"><i></i><i></i></span><strong>1</strong><small>You dry, he rainy</small><span>1 ÷ 20 = 0.05</span></li>
+<li><span class="eve dd" aria-hidden="true"><i></i><i></i></span><strong>9</strong><small>Both dry</small><span>9 ÷ 20 = 0.45</span></li>
+</ol>
+<figcaption>Twenty evenings of reports from the two towns. In each pair the left half is your report and the right half is his. Blue with rain strokes means rainy and pale with a sun means dry. The two pairs in a red frame are the evenings on which your reports differ.</figcaption>
+</figure>
+
+<p>From here on your report is called A and his report is called B, which is how books name two sources.</p>
+<h2 id="step-2"><i>Step 2</i><span>Joint entropy, the doubt about the pair</span></h2>
+<p>Treat each day&rsquo;s pair of reports as one message. That message has four possible values, with the chances 0.45, 0.05, 0.05 and 0.45, and formula (7) of part 1 never asked whether a message was one word or two, so it applies as it stands. The entropy of the pair is called the joint entropy and is written H(A, B).</p>
+<div class="slip" id="r-12"><span>H(A, B) = formula (7), with each pair counted as one message</span><b>(12)</b></div>
+
+<ol>
+<li>Information in a pair with chance 0.45, by (5). 1 ÷ 0.45 = 2.22222. log<sub>2</sub> 2.22222 = 0.34679 ÷ 0.30103 = 1.152 bits.</li>
+<li>Information in a pair with chance 0.05. 1 ÷ 0.05 = 20. log<sub>2</sub> 20 = 1.30103 ÷ 0.30103 = 4.322 bits.</li>
+<li>By (12), with the equal pairs grouped: (0.45 + 0.45) × 1.152 + (0.05 + 0.05) × 4.322 = 0.9 × 1.152 + 0.1 × 4.322 = 1.037 + 0.432 = 1.469 bits.</li>
+</ol>
+<p>Taken alone, each report is a fair yes or no question worth 1 bit, by the even case of formula (9). Two fair questions that had nothing to do with each other would come to 1 + 1 = 2 bits, by Step 4 of part 1. The pair of reports holds 1.469 bits, which is 0.531 less, and the next three steps find out where the 0.531 went.</p>
+<h2 id="step-3"><i>Step 3</i><span>Conditional entropy, the doubt that is left</span></h2>
+<p>Let&rsquo;s say you have written tonight&rsquo;s report and it says rainy. You want to know how much doubt is left about his report, and rule 5c gives you his chances on such a day.</p>
+<ol>
+<li>The chance that his report says rainy, given that yours does, is 0.45 ÷ 0.5 = 0.9.</li>
+<li>The chance that his says dry, given that yours says rainy, is 0.05 ÷ 0.5 = 0.1.</li>
+<li>These are the chances of a source that says one thing nine times in ten. Its entropy is formula (9) with p = 0.9, which the table in Step 6 of part 1 gives as 0.469 bits.</li>
+<li>Now let&rsquo;s say your report says dry. Given dry, his report says rainy with chance 0.05 ÷ 0.5 = 0.1 and dry with chance 0.45 ÷ 0.5 = 0.9. These are the same two chances the other way round, so the doubt left is 0.469 bits again.</li>
+<li>Your report says rainy on half of the days and dry on the other half. By Tool 2, the doubt left on an average day is 0.5 × 0.469 + 0.5 × 0.469 = 0.469 bits.</li>
+</ol>
+<p>That average is the conditional entropy, and it is written H(B given A). Books print a bar where this page writes the word given, so there it looks like H(B | A).</p>
+<div class="slip odd" id="r-13"><span>H(B given A) = for each value of A, its chance × the entropy of B's chances given that value, all added up</span><b>(13)</b></div>
+
+<p>In the two towns both values of A left the same doubt, so the average was easy to take. Worked example 1 has a table where the two rows leave different amounts. One more fact belongs here. Each term of formula (7) is a chance times log<sub>2</sub>(1 ÷ chance), and 1 ÷ chance is at least 1, so its log is at least 0. That means no entropy is ever below 0, and an average of entropies is not below 0 either.</p>
+<div class="slip" id="r-14"><span>H(B given A) ≥ 0</span><b>(14)</b></div>
+
+<h2 id="step-4"><i>Step 4</i><span>The chain rule</span></h2>
+<p>Put the three numbers side by side. Your report alone holds H(A) = 1 bit, his report holds 0.469 bits once yours is known, and the pair holds 1.469 bits, which is 1 + 0.469. It comes out exact for every table of chances, and the reason takes seven lines. Take any pair of values, a for A and b for B.</p>
+<ol>
+<li>By (T5), the chance of the pair is the chance of a × the chance of b given a.</li>
+<li>By (5), the information in the pair is log<sub>2</sub>(1 ÷ (chance of a × chance of b given a)).</li>
+<li>By (6), the log of one over a product splits into a sum, so the information in the pair is log<sub>2</sub>(1 ÷ chance of a) + log<sub>2</sub>(1 ÷ chance of b given a). In words, what the pair tells you is what a tells you, plus what b still tells you once you know a.</li>
+<li>Average both sides over all the pairs, each pair weighted with its own chance, as Tool 2 says.</li>
+<li>On the left, the average of the information in a pair is H(A, B), by (12).</li>
+<li>The first piece on the right, log<sub>2</sub>(1 ÷ chance of a), is the same number for every pair that has this a. By rule 5b the chances of those pairs add up to the chance of a. So the average of this piece is the chance of a × log<sub>2</sub>(1 ÷ chance of a), added over every a, and that is formula (7) for A alone, H(A).</li>
+<li>The second piece is averaged in two rounds. First take only the pairs that have one particular a. By line 1 each of them counts with the weight chance of a × chance of b given a, so together they give the chance of a × the entropy of B&rsquo;s chances given a. Then add over every a, and that is formula (13), H(B given A).</li>
+</ol>
+<div class="slip odd" id="r-15"><span>H(A, B) = H(A) + H(B given A)</span><b>(15)</b></div>
+
+<p>The table runs the same lines on the two towns, with one row for each pair.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>Pair (yours, his)</th>
+<th>Chance of the pair</th>
+<th>Information in the pair</th>
+<th>In your report</th>
+<th>In his, once yours is known</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rainy, rainy</td>
+<td>0.45 = 0.5 × 0.9</td>
+<td>1.152</td>
+<td>1</td>
+<td>0.152</td>
+</tr>
+<tr>
+<td>rainy, dry</td>
+<td>0.05 = 0.5 × 0.1</td>
+<td>4.322</td>
+<td>1</td>
+<td>3.322</td>
+</tr>
+<tr>
+<td>dry, rainy</td>
+<td>0.05 = 0.5 × 0.1</td>
+<td>4.322</td>
+<td>1</td>
+<td>3.322</td>
+</tr>
+<tr>
+<td>dry, dry</td>
+<td>0.45 = 0.5 × 0.9</td>
+<td>1.152</td>
+<td>1</td>
+<td>0.152</td>
+</tr>
+</tbody>
+</table></div>
+<p>In every row the third column is the fourth plus the fifth. Averaged with the chances in the second column, the fourth column gives 1 bit, which is H(A), and the fifth gives 0.9 × 0.152 + 0.1 × 3.322 = 0.137 + 0.332 = 0.469 bits, which is H(B given A).</p>
+<p>Nothing in the seven lines cared which report was called A, so they work with the two swapped as well.</p>
+<div class="slip" id="r-16"><span>H(A, B) = H(B) + H(A given B)</span><b>(16)</b></div>
+
+<p>It makes no difference whose report you read first, because the pair comes to the same total either way. And since (14) says the last piece of (15) and of (16) is never below 0, a pair always holds at least as much doubt as either of its parts.</p>
+<h2 id="step-5"><i>Step 5</i><span>Mutual information, what one report tells you about the other</span></h2>
+<p>Before you looked out of your window, his report held H(B) = 1 bit of doubt for you. Once you knew your own weather it held H(B given A) = 0.469 bits. The drop is what your report told you about his, and it is called the mutual information, written I(A ; B).</p>
+<div class="slip odd" id="r-17"><span>I(A ; B) = H(B) − H(B given A)</span><b>(17)</b></div>
+
+<p>For the two towns that is 1 − 0.469 = 0.531 bits, the amount that was missing in Step 2. The same thing has a second form that is easier to remember.</p>
+<ol>
+<li>Turn (15) around: H(B given A) = H(A, B) − H(A).</li>
+<li>Put that into (17): I(A ; B) = H(B) − (H(A, B) − H(A)).</li>
+<li>Open the bracket. Taking away a minus gives a plus.</li>
+</ol>
+<div class="slip" id="r-18"><span>I(A ; B) = H(A) + H(B) − H(A, B)</span><b>(18)</b></div>
+
+<p>Check it on the towns: 1 + 1 − 1.469 = 0.531. Formula (18) treats A and B in the same way, so swapping them changes nothing, and that proves what lesson 4 said about both directions: what your report tells you about his is what his report tells him about yours. If you start from (16) in place of (15), the same three lines give I(A ; B) = H(A) − H(A given B).</p>
+<figure data-scene="shared">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="strips" aria-hidden="true">
+<span class="strip yours" style="left:13.275%"><b>Yours<br>1 bit</b></span>
+<span class="strip his" style="left:36.725%"><b>His<br>1 bit</b></span>
+<span class="both"></span>
+<span class="piece apart hide">Side by side: 2 bits</span>
+<span class="piece only-yours">0.469</span>
+<span class="piece in-both">0.531</span>
+<span class="piece only-his">0.469</span>
+<span class="whole"><b>The pair: 1.469 bits</b></span>
+</div>
+</div>
+</div>
+<span class="scene-note">1 + 1 − 0.531 = 1.469</span>
+</div>
+<figcaption>Your report is the yellow strip and his is the blue one, and each is 1 bit long. They overlap by the 0.531 bits that are in both reports. That leaves 0.469 bits that are only in yours and 0.469 that are only in his, so the pair is 1.469 bits long from end to end.</figcaption>
+</figure>
+
+<p>Formulas (15), (16) and (18) together cut the pair&rsquo;s 1.469 bits into three pieces.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>In symbols</th>
+<th>Bits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Only in your report</td>
+<td>H(A given B)</td>
+<td>0.469</td>
+</tr>
+<tr>
+<td>In both reports</td>
+<td>I(A ; B)</td>
+<td>0.531</td>
+</tr>
+<tr>
+<td>Only in his report</td>
+<td>H(B given A)</td>
+<td>0.469</td>
+</tr>
+<tr>
+<td>The pair</td>
+<td>H(A, B)</td>
+<td>1.469</td>
+</tr>
+</tbody>
+</table></div>
+<p>Your report is the first two pieces, 0.469 + 0.531 = 1 bit, and his report is the second and third. Adding H(A) and H(B) counts the middle piece twice, which is why (18) takes it off once.</p>
+<p>The three amounts move together when the link between the towns changes. Repeat the eight lines of Step 1 with another number in place of 0.9, and call it s, the chance that the two reports agree. Each pair that agrees then has chance s ÷ 2, each pair that disagrees has chance (1 − s) ÷ 2, and given your report, his is the same with chance (s ÷ 2) ÷ 0.5 = s. So the doubt left is formula (9) with p = s, and the table in Step 6 of part 1 supplies every value.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>Days in ten with the same weather</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>9.9</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Doubt left, H(B given A)</td>
+<td>1.000</td>
+<td>0.971</td>
+<td>0.881</td>
+<td>0.722</td>
+<td>0.469</td>
+<td>0.081</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Shared, I(A ; B)</td>
+<td>0</td>
+<td>0.029</td>
+<td>0.119</td>
+<td>0.278</td>
+<td>0.531</td>
+<td>0.919</td>
+<td>1</td>
+</tr>
+<tr>
+<td>The pair, H(A, B)</td>
+<td>2</td>
+<td>1.971</td>
+<td>1.881</td>
+<td>1.722</td>
+<td>1.469</td>
+<td>1.081</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two ends of the table are the two extreme cases of lesson 4. At 5 days in ten every pair has chance 0.25, which is what rule 1b gives for two reports that have nothing to do with each other, and nothing is shared. At 10 days in ten his report is a copy of yours, so no doubt is left and the whole bit is shared.</p>
+<h2 id="step-6"><i>Step 6</i><span>Relative entropy, the cost of the wrong chances</span></h2>
+<p>In lesson 3 you used the smart code, A = 0, B = 10, C = 110 and D = 111, on a source whose four letters turned out to be equally likely, and it cost you 2.25 stored bits per letter where the plain code spends 2. This step turns that waste into a formula.</p>
+<p>The smart code was built for a source with the chances 1/2, 1/4, 1/8 and 1/8, and Step 8 of part 1 showed that each of its codes has the length log<sub>2</sub>(1 ÷ chance), which is 1, 2, 3 and 3 stored bits. So when you plan for a message to have chance q, you spend log<sub>2</sub>(1 ÷ q) on it, whether you count in stored bits or in yes or no questions. Call the chances you planned for q<sub>1</sub>, q<sub>2</sub> and so on, and call the true chances p<sub>1</sub>, p<sub>2</sub> and so on. Message 1 turns up with its true chance p<sub>1</sub> and costs log<sub>2</sub>(1 ÷ q<sub>1</sub>) each time, and the other messages go the same way, so by Tool 2 the average cost is</p>
+<div class="slip odd" id="r-19"><span>average cost with the planned chances = p<sub>1</sub> × log<sub>2</sub>(1 ÷ q<sub>1</sub>) + p<sub>2</sub> × log<sub>2</sub>(1 ÷ q<sub>2</sub>) + …</span><b>(19)</b></div>
+
+<p>For the four letters that is 1/4 × 1 + 1/4 × 2 + 1/4 × 3 + 1/4 × 3 = 0.25 + 0.5 + 0.75 + 0.75 = 2.25 stored bits, the number from lesson 3. Books call the sum in (19) the cross entropy. The best that any code can do for the true source is its entropy, formula (7), which for four equally likely letters is log<sub>2</sub> 4 = 2 bits. The waste is the cost minus the entropy.</p>
+<ol>
+<li>Subtract (7) from (19) one message at a time. The first message gives p<sub>1</sub> × log<sub>2</sub>(1 ÷ q<sub>1</sub>) − p<sub>1</sub> × log<sub>2</sub>(1 ÷ p<sub>1</sub>), which is p<sub>1</sub> × (log<sub>2</sub>(1 ÷ q<sub>1</sub>) − log<sub>2</sub>(1 ÷ p<sub>1</sub>)).</li>
+<li>By Rule B, −log<sub>2</sub>(1 ÷ p<sub>1</sub>) is log<sub>2</sub> p<sub>1</sub>. So the bracket is log<sub>2</sub>(1 ÷ q<sub>1</sub>) + log<sub>2</sub> p<sub>1</sub>.</li>
+<li>By Rule A, a sum of two logs is the log of the product, and p<sub>1</sub> × (1 ÷ q<sub>1</sub>) = p<sub>1</sub> ÷ q<sub>1</sub>. So the bracket is log<sub>2</sub>(p<sub>1</sub> ÷ q<sub>1</sub>).</li>
+<li>Every other message gives the same thing with its own p and q.</li>
+</ol>
+<div class="slip" id="r-20"><span>D(p ‖ q) = p<sub>1</sub> × log<sub>2</sub>(p<sub>1</sub> ÷ q<sub>1</sub>) + p<sub>2</sub> × log<sub>2</sub>(p<sub>2</sub> ÷ q<sub>2</sub>) + …</span><b>(20)</b></div>
+
+<p>This amount is the relative entropy between the true chances p and the planned chances q. It is written D(p ‖ q), with the true chances always in front. Statisticians call it the Kullback-Leibler divergence, or KL divergence, after Solomon Kullback and Richard Leibler, who published it in 1951. For the four letters the true chances are 1/4 each and the planned ones are 1/2, 1/4, 1/8 and 1/8.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>Letter</th>
+<th>True chance p</th>
+<th>Planned chance q</th>
+<th>p ÷ q</th>
+<th>log<sub>2</sub>(p ÷ q)</th>
+<th>p × log<sub>2</sub>(p ÷ q)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>1/4</td>
+<td>1/2</td>
+<td>1/2</td>
+<td>−1</td>
+<td>−0.25</td>
+</tr>
+<tr>
+<td>B</td>
+<td>1/4</td>
+<td>1/4</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>C</td>
+<td>1/4</td>
+<td>1/8</td>
+<td>2</td>
+<td>1</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>D</td>
+<td>1/4</td>
+<td>1/8</td>
+<td>2</td>
+<td>1</td>
+<td>0.25</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last column adds up to −0.25 + 0 + 0.25 + 0.25 = 0.25 bits, which is the 2.25 − 2 that you paid. The row for A is negative. You planned for A to come more often than it does, so its code of one stored bit is shorter than the two that a letter with chance 1/4 calls for, and on A alone you gain a quarter of a bit. The rows for C and D lose more than A gains.</p>
+<p>Two warnings go with this amount. The order matters, because D(p ‖ q) and D(q ‖ p) are in general two different numbers, and worked example 2 gets 0.531 one way round and 0.737 the other. And if you planned chance 0 for a message that does turn up, p ÷ 0 has no value. That fits the story, because your code then has no word for that message at all, and no number of stored bits covers it.</p>
+<h2 id="step-7"><i>Step 7</i><span>Gibbs&rsquo; inequality</span></h2>
+<p>The row for A raises a doubt. If single rows can be negative, a badly wrong plan might come out ahead on the whole, with a total below zero, and then guessing wrong would beat knowing the truth. Gibbs&rsquo; inequality says this never happens. It carries the name of Josiah Willard Gibbs, the American scientist who first presented it in the nineteenth century, long before Shannon&rsquo;s paper, and Tool 6 does nearly all the work. Use the averaging rule (T6) with one value for each message, x<sub>1</sub> = q<sub>1</sub> ÷ p<sub>1</sub>, x<sub>2</sub> = q<sub>2</sub> ÷ p<sub>2</sub> and so on, and with the true chances p<sub>1</sub>, p<sub>2</sub> and so on as the weights.</p>
+<ol>
+<li>The average of the x&rsquo;s is p<sub>1</sub> × (q<sub>1</sub> ÷ p<sub>1</sub>) + p<sub>2</sub> × (q<sub>2</sub> ÷ p<sub>2</sub>) + … and in each term the p cancels. That leaves q<sub>1</sub> + q<sub>2</sub> + …, which is 1 by rule 1a.</li>
+<li>So the left side of (T6) is log<sub>2</sub> 1, which is 0.</li>
+<li>The right side of (T6) is p<sub>1</sub> × log<sub>2</sub>(q<sub>1</sub> ÷ p<sub>1</sub>) + p<sub>2</sub> × log<sub>2</sub>(q<sub>2</sub> ÷ p<sub>2</sub>) + …, and (T6) says that 0 is at least this sum.</li>
+<li>By Rule B, log<sub>2</sub>(q<sub>1</sub> ÷ p<sub>1</sub>) = −log<sub>2</sub>(p<sub>1</sub> ÷ q<sub>1</sub>), because q<sub>1</sub> ÷ p<sub>1</sub> is one over p<sub>1</sub> ÷ q<sub>1</sub>. So the sum is −D(p ‖ q), by (20), and line 3 says 0 ≥ −D(p ‖ q).</li>
+<li>Multiply both sides by −1. Multiplying by a negative number turns the sign around.</li>
+</ol>
+<div class="slip odd" id="r-21"><span>D(p ‖ q) ≥ 0, and it is 0 only when q is the same as p</span><b>(21)</b></div>
+
+<p>The second half comes from Tool 6 as well. The two sides of (T6) are equal only when all the x&rsquo;s are the same number, say c. Then q<sub>1</sub> = c × p<sub>1</sub>, q<sub>2</sub> = c × p<sub>2</sub> and so on. Add these up, and rule 1a on both sides gives 1 = c × 1, so c = 1 and every q equals its p.</p>
+<p>In the words of Step 6, (21) says that the cost in (19) is never below the entropy in (7). Planning with wrong chances always costs something, and only the true chances reach the entropy.</p>
+<p>One loose end is a message whose true chance is 0. It never turns up, so it is left out of every sum, as in part 1. The planned chances of the messages that remain then add up to 1 or less, the average in line 1 is 1 or less, its log is 0 or less, and lines 3 to 5 go through unchanged.</p>
+<h2 id="step-8"><i>Step 8</i><span>Even odds give the most entropy</span></h2>
+<p>Part 1 said in its Step 7 that a source with N messages has its highest entropy, log<sub>2</sub> N, when all N are equally likely, and it left the proof for this part. Plan for even chances, so that every q is 1 ÷ N, and let the true chances p be anything at all.</p>
+<ol>
+<li>In (20), the first ratio is p<sub>1</sub> ÷ (1 ÷ N) = p<sub>1</sub> × N.</li>
+<li>By Rule A, log<sub>2</sub>(p<sub>1</sub> × N) = log<sub>2</sub> p<sub>1</sub> + log<sub>2</sub> N.</li>
+<li>So the first term of (20) is p<sub>1</sub> × log<sub>2</sub> p<sub>1</sub> + p<sub>1</sub> × log<sub>2</sub> N, and the other terms look the same with their own p.</li>
+<li>Add all the terms. The first pieces together are p<sub>1</sub> × log<sub>2</sub> p<sub>1</sub> + p<sub>2</sub> × log<sub>2</sub> p<sub>2</sub> + …, which is −H by formula (8). The second pieces together are (p<sub>1</sub> + p<sub>2</sub> + …) × log<sub>2</sub> N, which is log<sub>2</sub> N by rule 1a.</li>
+</ol>
+<div class="slip" id="r-22"><span>D(p ‖ even chances) = log<sub>2</sub> N − H</span><b>(22)</b></div>
+
+<p>By (21) the left side is at least 0, and it is 0 only when p is the even one, which settles the promise of part 1.</p>
+<div class="slip odd" id="r-23"><span>H ≤ log<sub>2</sub> N, with the two equal only when all N messages are equally likely</span><b>(23)</b></div>
+
+<p>Check (22) on numbers you know. The four letters of part 1 have H = 1.75 and log<sub>2</sub> 4 = 2, so the gap is 0.25 bits, and that is what the plain two-bit code wastes on them, 2 stored bits against 1.75. Your health check has H = 0.469 and log<sub>2</sub> 2 = 1, so its gap is 0.531 bits.</p>
+<h2 id="step-9"><i>Step 9</i><span>Knowing more never adds to your doubt, on average</span></h2>
+<p>Lesson 4 said that every real case sits between the two extreme ones, so at worst your report tells you nothing about his. That needs a proof as well, because it says the mutual information is never negative, and (17) is a difference that might have gone either way. The proof writes I(A ; B) as a relative entropy.</p>
+<ol>
+<li>By (18), I(A ; B) = H(A) + H(B) − H(A, B).</li>
+<li>Write each of the three as an average over the pairs, as in Step 4. H(A, B) is the average of log<sub>2</sub>(1 ÷ chance of the pair), H(A) is the average of log<sub>2</sub>(1 ÷ chance of a), and H(B) is the average of log<sub>2</sub>(1 ÷ chance of b).</li>
+<li>So I(A ; B) is the average, over the pairs, of log<sub>2</sub>(1 ÷ chance of a) + log<sub>2</sub>(1 ÷ chance of b) − log<sub>2</sub>(1 ÷ chance of the pair).</li>
+<li>By Rule B the last piece is +log<sub>2</sub>(chance of the pair), and by Rule A the three logs join into one, log<sub>2</sub>(chance of the pair ÷ (chance of a × chance of b)).</li>
+<li>The product chance of a × chance of b is the chance the pair would have if the two reports had nothing to do with each other, by rule 1b. So line 4 is formula (20), with the real table as p and, as q, the table of two unrelated reports that have the same margins.</li>
+</ol>
+<div class="slip" id="r-24"><span>I(A ; B) = D(real table ‖ table of two unrelated reports)</span><b>(24)</b></div>
+
+<p>By (21) this is at least 0, and it is 0 only when the real table is the unrelated one.</p>
+<div class="slip odd" id="r-25"><span>I(A ; B) ≥ 0, and it is 0 only when A and B have nothing to do with each other</span><b>(25)</b></div>
+
+<p>Put (25) into (17) and then into (18), and it says two more things.</p>
+<div class="slip" id="r-26"><span>H(B given A) ≤ H(B)</span><b>(26)</b></div>
+
+<div class="slip odd" id="r-27"><span>H(A, B) ≤ H(A) + H(B)</span><b>(27)</b></div>
+
+<p>In words, learning A never adds to your doubt about B on average, and a pair never holds more doubt than its two parts counted separately. Now check (24) on the towns. The unrelated table has 0.5 × 0.5 = 0.25 in every cell.</p>
+<ol>
+<li>Pairs that agree: 0.45 ÷ 0.25 = 1.8. log<sub>2</sub> 1.8 = 0.25527 ÷ 0.30103 = 0.848.</li>
+<li>Pairs that disagree: 0.05 ÷ 0.25 = 0.2. log<sub>2</sub> 0.2 = −0.69897 ÷ 0.30103 = −2.322.</li>
+<li>By (20), with the equal cells grouped: 0.9 × 0.848 + 0.1 × (−2.322) = 0.763 − 0.232 = 0.531 bits.</li>
+</ol>
+<p>That is the 0.531 of Step 5, reached by a third road. The words &ldquo;on average&rdquo; in (26) carry weight. A single value of A can leave you with more doubt about B than you started with, as long as the other values make up for it, and worked example 1 shows one that does.</p>
+<h2 id="step-10"><i>Step 10</i><span>The data processing rule</span></h2>
+<p>Lesson 4 ended with a rule about what you can do to a report afterwards. Let&rsquo;s say you keep only a summary C of your report A, one that you work out from A alone, for example by rounding it off or by merging some of its values. The rule says the summary cannot tell you more about his report B than A did.</p>
+<ol>
+<li>Anyone who knows A can work out C, so knowing A and C together is the same as knowing A. The doubt left about B is the same in both cases: H(B given A and C) = H(B given A).</li>
+<li>Formula (26) holds for every table of chances. So it holds for the table of A and B on the days when the summary has one particular value, and averaging over the values of the summary keeps the sign. That gives H(B given A and C) ≤ H(B given C), which says that once you know C, learning A as well never adds to your doubt about B on average.</li>
+<li>Lines 1 and 2 together: H(B given A) ≤ H(B given C).</li>
+<li>Subtract both sides from H(B). Taking away something bigger leaves something smaller, so the sign turns around: H(B) − H(B given A) ≥ H(B) − H(B given C).</li>
+<li>By (17), the left side is I(A ; B) and the right side is I(C ; B).</li>
+</ol>
+<div class="slip" id="r-28"><span>I(C ; B) ≤ I(A ; B), for any summary C worked out from A</span><b>(28)</b></div>
+
+<p>Worked example 4 rounds a report off and loses 0.054 bits. Sometimes nothing is lost. If you can get A back from C, as when you only rename the values, then A is in turn a summary of C, so (28) holds in both directions and the two amounts are equal.</p>
+<p>The rule also covers processing that uses chance, such as sending your report down a noisy line. Let&rsquo;s say the summary is worked out from A and from a dice roll R, where the dice have nothing to do with the weather in either town. Then C is a summary of the pair (A, R), so by (28) it tells you no more about B than the pair does. The pair in turn tells you what A alone tells you, because on the days with any one value of A the dice still have nothing to do with B, so knowing R as well leaves your doubt about B where it was.</p>
+<h2 id="step-11"><i>Step 11</i><span>A first look ahead: lines and qubits</span></h2>
+<p>Lesson 5 has already used this part once. On the bit flip line that flips one bit in ten, what your friend receives matches what you sent nine times in ten, and when you send 0 and 1 equally often, the table of sent and received bits is the table of Step 1. So the 0.531 bits that get through for each bit you send are the mutual information of Step 5. Maths part 4 starts from there and asks what the best way of using a line is.</p>
+<p>The quantum page uses formulas (15) and (18) with the quantum entropy of its lesson 2 in place of H, and one result of this part does not survive the move. Here, a pair never holds less doubt than one of its parts, by Step 4, and by (14) and (17) the mutual information is at most H(B), so two one-bit reports share at most one bit. Lesson 2 of the quantum page has a perfect entangled pair whose entropy is zero as a whole while each half has one full bit. Put those into (15), and the doubt left about one half given the other comes to 0 − 1 = −1 bit, while (18) gives 1 + 1 − 0 = 2 bits shared. No table of chances can produce a conditional entropy below zero, and page B3 takes up what it means in its second maths part.</p>
+<div class="pager"><a class="btn slab" href="tools.html">Maths you need first</a><a class="btn go slab" href="examples-2.html">Worked examples <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results" data-spy><p>Results so far</p><ul><li><a href="maths-2.html#r-12"><span>H(A, B) = formula (7), with each pair counted as one message</span><i>(12)</i></a></li><li><a href="maths-2.html#r-13"><span>H(B given A) = for each value of A, its chance × the entropy of B's chances given that value, all added up</span><i>(13)</i></a></li><li><a href="maths-2.html#r-14"><span>H(B given A) ≥ 0</span><i>(14)</i></a></li><li><a href="maths-2.html#r-15"><span>H(A, B) = H(A) + H(B given A)</span><i>(15)</i></a></li><li><a href="maths-2.html#r-16"><span>H(A, B) = H(B) + H(A given B)</span><i>(16)</i></a></li><li><a href="maths-2.html#r-17"><span>I(A ; B) = H(B) − H(B given A)</span><i>(17)</i></a></li><li><a href="maths-2.html#r-18"><span>I(A ; B) = H(A) + H(B) − H(A, B)</span><i>(18)</i></a></li><li><a href="maths-2.html#r-19"><span>average cost with the planned chances = p<sub>1</sub> × log<sub>2</sub>(1 ÷ q<sub>1</sub>) + p<sub>2</sub> × log<sub>2</sub>(1 ÷ q<sub>2</sub>) + …</span><i>(19)</i></a></li><li><a href="maths-2.html#r-20"><span>D(p ‖ q) = p<sub>1</sub> × log<sub>2</sub>(p<sub>1</sub> ÷ q<sub>1</sub>) + p<sub>2</sub> × log<sub>2</sub>(p<sub>2</sub> ÷ q<sub>2</sub>) + …</span><i>(20)</i></a></li><li><a href="maths-2.html#r-21"><span>D(p ‖ q) ≥ 0, and it is 0 only when q is the same as p</span><i>(21)</i></a></li><li><a href="maths-2.html#r-22"><span>D(p ‖ even chances) = log<sub>2</sub> N − H</span><i>(22)</i></a></li><li><a href="maths-2.html#r-23"><span>H ≤ log<sub>2</sub> N, with the two equal only when all N messages are equally likely</span><i>(23)</i></a></li><li><a href="maths-2.html#r-24"><span>I(A ; B) = D(real table ‖ table of two unrelated reports)</span><i>(24)</i></a></li><li><a href="maths-2.html#r-25"><span>I(A ; B) ≥ 0, and it is 0 only when A and B have nothing to do with each other</span><i>(25)</i></a></li><li><a href="maths-2.html#r-26"><span>H(B given A) ≤ H(B)</span><i>(26)</i></a></li><li><a href="maths-2.html#r-27"><span>H(A, B) ≤ H(A) + H(B)</span><i>(27)</i></a></li><li><a href="maths-2.html#r-28"><span>I(C ; B) ≤ I(A ; B), for any summary C worked out from A</span><i>(28)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/scenes/evenings.js?v=f0b67d46"></script>
+<script src="../../theme/scenes/shared.js?v=3ed7c290"></script>
+</body>
+</html>
