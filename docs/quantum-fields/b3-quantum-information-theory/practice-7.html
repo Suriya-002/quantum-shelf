@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice, part 7 · B3 Quantum information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>Practice</span></nav><p class="title">B3 · Quantum information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Practice, part 7</p><ol><li><a href="#practice-sums"><i></i>Practice sums</a></li><li><a href="#common-mistakes"><i></i>Common mistakes</a></li><li><a href="#all-results-on-one-sheet"><i></i>All results on one sheet</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html" aria-current="page"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 7 of 7</span>
+<p class="kicker">Practice</p>
+<h1>Sending information: no cloning, Holevo&#x27;s bound, dense coding, teleportation, compression and capacities</h1>
+<h2 id="practice-sums">Practice sums</h2>
+<ol class="asks">
+<li><p>Can one machine copy both plus and minus? Can one machine copy both 0 and <span class="mx" role="img" aria-label="0.6; 0.8" style="--c:1"><i>0.6</i><i>0.8</i></span>?</p><details><summary class="tag">Solution</summary><p>Plus and minus have the overlap 0, so yes. 0 and <span class="mx" role="img" aria-label="0.6; 0.8" style="--c:1"><i>0.6</i><i>0.8</i></span> have the overlap 0.6, which is neither 0 nor 1, so no.</p></details></li>
+<li><p>You send plus or minus with even odds. What is χ, and how does your friend reach it?</p><details><summary class="tag">Solution</summary><p>The average table is <span class="mx" role="img" aria-label="0.5, 0; 0, 0.5" style="--c:2"><i>0.5</i><i>0</i><i>0</i><i>0.5</i></span>, and both states are pure, so χ = 1 bit. He reads along X and learns your bit every time.</p></details></li>
+<li><p>You send 0, 1, plus or minus, each with chance 1/4. The choice holds 2 bits. What is χ?</p><details><summary class="tag">Solution</summary><p>The average table is again <span class="mx" role="img" aria-label="0.5, 0; 0, 0.5" style="--c:2"><i>0.5</i><i>0</i><i>0</i><i>0.5</i></span>, so χ = 1 bit. Half of the 2 bits never reach him, whatever he does.</p></details></li>
+<li><p>You send 0 or plus with even odds, and your friend reads along Z. The four chances are 0.5 for 0 with answer 0, 0 for 0 with answer 1, and 0.25 each for plus with either answer. How many bits does he get?</p><details><summary class="tag">Solution</summary><p>His answers have the chances 0.75 and 0.25, so H of the answer is 0.811 bits. If you sent 0 no doubt is left, and if you sent plus one bit is left, which is 0.5 × 0 + 0.5 × 1 = 0.5 on average. He gets 0.811 − 0.5 = 0.311 bits, less than the 0.399 of the best reading.</p></details></li>
+<li><p>Check that the pair states for the two bits 01 and 11 in Step 4 are opposites.</p><details><summary class="tag">Solution</summary><p><span class="mx" role="img" aria-label="0; 0.7071; 0.7071; 0" style="--c:1"><i>0</i><i>0.7071</i><i>0.7071</i><i>0</i></span> and <span class="mx" role="img" aria-label="0; 0.7071; −0.7071; 0" style="--c:1"><i>0</i><i>0.7071</i><i>−0.7071</i><i>0</i></span> have the overlap 0.5 − 0.5 = 0.</p></details></li>
+<li><p>In teleportation your result is state 3 and the state was <span class="mx" role="img" aria-label="0.8; 0.6" style="--c:1"><i>0.8</i><i>0.6</i></span>. What does your friend hold before he acts, and what does he do?</p><details><summary class="tag">Solution</summary><p>He holds <span class="mx" role="img" aria-label="α; −β" style="--c:1"><i>α</i><i>−β</i></span> = <span class="mx" role="img" aria-label="0.8; −0.6" style="--c:1"><i>0.8</i><i>−0.6</i></span>, and he applies Z.</p></details></li>
+<li><p>(Think) Why does teleportation not send anything faster than light?</p><details><summary class="tag">Solution</summary><p>Until your two bits arrive his qubit has the table <span class="mx" role="img" aria-label="0.5, 0; 0, 0.5" style="--c:2"><i>0.5</i><i>0</i><i>0</i><i>0.5</i></span> whatever you teleported, so nothing can be read from it. The two bits travel by phone, no faster than light.</p></details></li>
+<li><p>A source sends 0 nine times in ten and 1 one time in ten, as qubits. Into how many qubits can you squeeze a run of 10,000?</p><details><summary class="tag">Solution</summary><p>The two states are opposites, so S(ρ) = h(0.9) = 0.469, and a long run needs about 0.469 per emitted qubit, 10,000 × 0.469 = 4,690 qubits and a little room above that.</p></details></li>
+<li><p>A fibre loses three photons in ten. How many bits and how many qubits per photon does it carry?</p><details><summary class="tag">Solution</summary><p>By (77), 0.7 bits and 1 − 0.6 = 0.4 qubits per photon.</p></details></li>
+<li><p>A phase flip channel has f = 0.05. How many qubits and how many bits per use does it carry?</p><details><summary class="tag">Solution</summary><p>By (78), 1 − h(0.05) = 1 − 0.286 = 0.714 qubits and 1 bit per use.</p></details></li>
+<li><p>The two of you share noisy pairs with w = 0.8 instead of perfect ones and use them for dense coding over a perfect line. How many bits per use do you get?</p><details><summary class="tag">Solution</summary><p>The four pair states each arrive as a noisy pair with S = 0.848, and their average is the pair of two random qubits, with S = 2. By (71), χ = 2 − 0.848 = 1.152 bits per use.</p></details></li>
+<li><p>(Think) A salesman offers a fibre that loses 60 percent of its photons, together with a code that he says still carries qubits, with no way to talk back. What is your answer?</p><details><summary class="tag">Solution</summary><p>He is wrong. By (77) no code carries qubits once half or more of the photons are lost. If his code worked, a second receiver with the lost 60 percent could do even better, and both would end up with the state, which (70) forbids.</p></details></li>
+</ol>
+
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li>Reading no cloning as a ban on copying anything. Known states and opposite states can be copied. Unknown ones cannot.</li>
+<li>Taking χ for what a single reading delivers. It is a cap, and for 0 or plus a single reading stops at 0.399.</li>
+<li>Counting only the sent qubit in dense coding. The other half of the pair was delivered before.</li>
+<li>Leaving the two bits out of teleportation. Without them your friend holds a random qubit.</li>
+<li>Using 1 − 2 × e for bits. That is for qubits, and bits get 1 − e.</li>
+<li>Calling (76) the capacity. It is a lower limit for one use at a time, and for the depolarizing channel the true value is not known.</li>
+</ul>
+<h2 id="all-results-on-one-sheet">All results on one sheet</h2>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Copying two states</td>
+<td>only if their overlap is 0 or 1</td>
+</tr>
+<tr>
+<td>Holevo&rsquo;s bound</td>
+<td>bits ≤ χ = S(ρ) − p<sub>1</sub> × S(ρ<sub>1</sub>) − p<sub>2</sub> × S(ρ<sub>2</sub>) − …</td>
+</tr>
+<tr>
+<td>One qubit</td>
+<td>at most 1 bit</td>
+</tr>
+<tr>
+<td>0 or plus</td>
+<td>1 bit known, 0.601 held, 0.399 read</td>
+</tr>
+<tr>
+<td>Dense coding</td>
+<td>a perfect pair + 1 sent qubit carry 2 bits</td>
+</tr>
+<tr>
+<td>Teleportation</td>
+<td>a perfect pair + 2 bits move 1 qubit</td>
+</tr>
+<tr>
+<td>Compression</td>
+<td>S(ρ) stored qubits per emitted qubit</td>
+</tr>
+<tr>
+<td>Qubits through a channel</td>
+<td>at least S(B) − S(A, B) per use</td>
+</tr>
+<tr>
+<td>Loss line</td>
+<td>1 − e bits and 1 − 2 × e qubits, none from e = 0.5 on</td>
+</tr>
+<tr>
+<td>Phase flip channel</td>
+<td>1 − h(f) qubits and 1 bit</td>
+</tr>
+<tr>
+<td>Depolarizing, q = 0.2</td>
+<td>0.531 bits, 1.152 bits with shared pairs, at least 0.152 qubits</td>
+</tr>
+</tbody>
+</table></div>
+<div class="pager"><a class="btn slab" href="examples-7.html">Worked examples</a><a class="btn go slab" href="index.html">All of B3 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 7</p><ul><li><a href="maths-7.html#r-70"><span>a machine can copy two states only if their overlap is 0 or 1</span><i>(70)</i></a></li><li><a href="maths-7.html#r-71"><span>bits he can learn ≤ χ = S(ρ) − p<sub>1</sub> × S(ρ<sub>1</sub>) − p<sub>2</sub> × S(ρ<sub>2</sub>) − …</span><i>(71)</i></a></li><li><a href="maths-7.html#r-72"><span>0 or plus: the device knows 1 bit, the qubit holds 0.601, and one reading delivers 0.399</span><i>(72)</i></a></li><li><a href="maths-7.html#r-73"><span>a perfect pair and one sent qubit carry two bits</span><i>(73)</i></a></li><li><a href="maths-7.html#r-74"><span>one perfect pair and two bits on the phone move one qubit</span><i>(74)</i></a></li><li><a href="maths-7.html#r-75"><span>a long run can be stored in S(ρ) qubits per emitted qubit, and in no fewer</span><i>(75)</i></a></li><li><a href="maths-7.html#r-76"><span>qubits per use ≥ S(B) − S(A, B), for the pair after the channel</span><i>(76)</i></a></li><li><a href="maths-7.html#r-77"><span>loss line: 1 − e bits per photon, and 1 − 2 × e qubits per photon as long as e is at most one half</span><i>(77)</i></a></li><li><a href="maths-7.html#r-78"><span>phase flip channel: 1 − h(f) qubits per use, and 1 bit per use</span><i>(78)</i></a></li><li><a href="maths-7.html#r-79"><span>capacity for qubits = the best value of S(B) − S(A, B) per use, over blocks of any length</span><i>(79)</i></a></li></ul><p>Rules from the tools</p><ul><li><a href="tools.html#r-T1"><span><span class="ket">&#124;0⟩</span> = <span class="mx" role="img" aria-label="1; 0" style="--c:1"><i>1</i><i>0</i></span> and <span class="ket">&#124;1⟩</span> = <span class="mx" role="img" aria-label="0; 1" style="--c:1"><i>0</i><i>1</i></span></span><i>(T1)</i></a></li><li><a href="tools.html#r-T2"><span>√0.5 = 0.7071, and 0.7071 × 0.7071 = 0.5</span><i>(T2)</i></a></li><li><a href="tools.html#r-T3"><span>size squared of a + bi = (a + bi) × (a − bi) = a × a + b × b</span><i>(T3)</i></a></li><li><a href="tools.html#r-T4"><span><span class="ket">⟨a&#124;b⟩</span> = mirror of a<sub>1</sub> × b<sub>1</sub> + mirror of a<sub>2</sub> × b<sub>2</sub></span><i>(T4)</i></a></li><li><a href="tools.html#r-T5"><span><span class="mx" role="img" aria-label="a, b; c, d" style="--c:2"><i>a</i><i>b</i><i>c</i><i>d</i></span> × <span class="mx" role="img" aria-label="e; f" style="--c:1"><i>e</i><i>f</i></span> = <span class="mx" role="img" aria-label="a × e + b × f; c × e + d × f" style="--c:1"><i>a × e + b × f</i><i>c × e + d × f</i></span></span><i>(T5)</i></a></li><li><a href="tools.html#r-T6"><span><span class="mx" role="img" aria-label="a, b; c, d" style="--c:2"><i>a</i><i>b</i><i>c</i><i>d</i></span> × <span class="mx" role="img" aria-label="e, f; g, h" style="--c:2"><i>e</i><i>f</i><i>g</i><i>h</i></span> = <span class="mx" role="img" aria-label="a × e + b × g, a × f + b × h; c × e + d × g, c × f + d × h" style="--c:2"><i>a × e + b × g</i><i>a × f + b × h</i><i>c × e + d × g</i><i>c × f + d × h</i></span></span><i>(T6)</i></a></li><li><a href="tools.html#r-T7"><span>(A × B)† = B† × A†</span><i>(T7)</i></a></li><li><a href="tools.html#r-T8"><span><span class="ket">&#124;a⟩⟨b&#124;</span> = <span class="mx" role="img" aria-label="a1 × b1*, a1 × b2*; a2 × b1*, a2 × b2*" style="--c:2"><i>a<sub>1</sub> × b<sub>1</sub>*</i><i>a<sub>1</sub> × b<sub>2</sub>*</i><i>a<sub>2</sub> × b<sub>1</sub>*</i><i>a<sub>2</sub> × b<sub>2</sub>*</i></span>, with a star for the mirror</span><i>(T8)</i></a></li><li><a href="tools.html#r-T9"><span>Tr(A × B) = Tr(B × A)</span><i>(T9)</i></a></li><li><a href="tools.html#r-T10"><span>λ = t ÷ 2 ± √(t × t ÷ 4 − m), with t = p + u and m = p × u − q × s</span><i>(T10)</i></a></li><li><a href="tools.html#r-T11"><span><span class="mx" role="img" aria-label="a1; a2" style="--c:1"><i>a<sub>1</sub></i><i>a<sub>2</sub></i></span> ⊗ <span class="mx" role="img" aria-label="b1; b2" style="--c:1"><i>b<sub>1</sub></i><i>b<sub>2</sub></i></span> = <span class="mx" role="img" aria-label="a1 × b1; a1 × b2; a2 × b1; a2 × b2" style="--c:1"><i>a<sub>1</sub> × b<sub>1</sub></i><i>a<sub>1</sub> × b<sub>2</sub></i><i>a<sub>2</sub> × b<sub>1</sub></i><i>a<sub>2</sub> × b<sub>2</sub></i></span></span><i>(T11)</i></a></li><li><a href="tools.html#r-T12"><span>h(p) = p × log<sub>2</sub>(1 ÷ p) + (1 − p) × log<sub>2</sub>(1 ÷ (1 − p))</span><i>(T12)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=032e4224"></script>
+</body>
+</html>

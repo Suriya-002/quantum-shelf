@@ -6,8 +6,8 @@
 <title>Sending and storing: the hard limits · B3 Quantum information theory · The Quantum Shelf</title>
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../theme/fonts.css?v=77f27fa5">
-<link rel="stylesheet" href="../../theme/site.css?v=094e0f76">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
 </head>
 <body data-root="../../" data-lesson="B3, lesson 7" data-path="quantum-fields/b3-quantum-information-theory/concepts-7.html">
 <div class="page">
@@ -25,15 +25,47 @@
 <div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">B3 · Quantum information theory</p></div>
 <div class="cols wrap">
 <aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li><a href="concepts-1.html"><i>1</i>A quantum state, pure or mixed</a></li><li><a href="concepts-2.html"><i>2</i>The entropy of a quantum state</a></li><li><a href="concepts-3.html"><i>3</i>Telling two states apart</a></li><li><a href="concepts-4.html"><i>4</i>Channels: anything that can happen to a qubit</a></li><li><a href="concepts-5.html"><i>5</i>Entanglement as something you can count</a></li><li><a href="concepts-6.html"><i>6</i>Resource theories: what is free and what costs</a></li><li><a href="concepts-7.html" aria-current="true"><i>7</i>Sending and storing: the hard limits</a></li><li class="more"><a href="check.html">Check yourself</a></li></ol></div></aside>
-<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson 7 of 7</span>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson 7 of 7</span>
 <p class="kicker">Concepts</p>
 <h1>Sending and storing: the hard limits</h1>
 <p>The last lesson goes back to the two big questions of page A4, compression and capacity, and asks them for qubits. The answers are a set of limits, and two of them have nothing matching them for ordinary bits.</p>
 <p>The first limit is that a quantum state cannot be copied. Imagine your colleague hands you one qubit in a state she has not told you, and you want a second one in the same state as a backup. No machine can take that one qubit in and hand back two qubits in that state. This was proved in 1982 and it is called the no cloning theorem. One way to see that it has to hold is to suppose you had such a machine. You could copy your half of an entangled pair many times, read the copies in different ways, and work out at once what your friend far away had done to the other half, which would be a message faster than light. The ban has three consequences that shape the whole field. You cannot back up unknown quantum data. A spy cannot copy a quantum key on its way and pass the original along unnoticed, which is what quantum key distribution relies on. And you cannot boost a quantum signal along a fibre the way an ordinary signal is boosted, because a booster is a copier, so long quantum links need a different method, built on entanglement and teleportation, called a quantum repeater.</p>
 <p>The second limit is that one qubit delivers at most one bit. This is a surprise, because a qubit&rsquo;s state is set by two continuous dials, the two angles on the Bloch sphere, and an angle has endless digits. Let&rsquo;s say you try to hide a whole book in those digits and send the qubit to your friend. You can write the book in, but he cannot read it out. He has to make a reading, the reading gives him one of two answers, and it wipes out the rest. Alexander Holevo proved in 1973 that no reading scheme, however clever, gets more than one bit out of each qubit sent, and this is called Holevo&rsquo;s bound. For the device from lesson 2 that sends 0 or plus the cap is lower. It works out to the entropy we found there, 0.601 bits, and the best single reading in fact recovers about 0.4 bits of the device&rsquo;s choice of one bit.</p>
+<figure data-scene="funnel">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="lines" aria-hidden="true">
+<div class="line"><b>The device knows</b><span class="rail"></span><span class="load a">1 bit</span></div>
+<div class="line"><b>The qubit holds</b><span class="rail"></span><span class="load b">0.601</span></div>
+<div class="line"><b>One reading gets</b><span class="rail"></span><span class="load c">0.399</span></div>
+</div>
+</div>
+</div>
+<span class="scene-note">1, 0.601, 0.399</span>
+</div>
+<figcaption>The device chooses between 0 and plus with even odds. Its choice is one bit, the qubit it sends holds 0.601 bits of that, and the best single reading delivers 0.399.</figcaption>
+</figure>
+
 <p>The third fact is that a shared entangled pair changes the exchange rate between bits and qubits. Let&rsquo;s say you and your friend already share a perfect pair. In superdense coding you act on your half and send that one qubit to him, and since he now holds both halves, he reads out two bits. In teleportation you make a joint reading on your half and on the qubit you want to send, you phone him with the two bits of the result, and he uses those two bits to turn his half into the complete state of that qubit. Neither of these breaks the limits above. The pair had to be delivered earlier by sending a qubit, and each use destroys it. And in teleportation your own reading destroys the original, so no copy is ever made.</p>
 <p>The fourth is the quantum twin of zipping a file. Imagine a source that emits qubits, where each one is prepared as 0 or as plus with even odds, and you want to store a long run of them. Benjamin Schumacher showed in 1995 that you can squeeze a long run of such qubits into fewer qubits and unpack them later with almost no damage, and that the number of qubits you need per emitted qubit is the entropy of the source&rsquo;s state from lesson 2. For this source that is 0.601, so a thousand qubits squeeze into about 601. The word qubit itself first appeared in that paper. So the entropy that began as a measure of missing knowledge turns out to be a measure of size as well, the same way it did on page A4.</p>
 <p>The fifth is capacity. A noisy quantum channel has a top rate too, with the same meaning on both sides as on page A4: below it, good encoding makes errors as rare as you want, and above it no encoding helps. But where an ordinary line has one capacity, a quantum channel has several, depending on what you are sending and what help you have. There is one for ordinary bits, one for qubits, one for secret bits, and one for bits when you and your friend share entanglement in advance. A simple case shows how different they can be. Imagine you send photons to your friend down a fibre, each photon carries one qubit, and the fibre loses one photon in four. Your friend knows which ones were lost, and he has no way to talk back to you. That fibre carries 0.75 bits per photon, as the erasure line on page A4 did, but it carries only 0.5 qubits per photon. And let&rsquo;s say the fibre gets worse and loses half of its photons. Then it carries no qubits at all, however clever your code is. If it could, a second receiver could collect the lost half, both receivers would end up holding the state, and that would be a copy, which is forbidden.</p>
+<figure data-scene="fibre">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="fibre" aria-hidden="true">
+<span class="pairbars g1"><span class="bars"><em class="bits1" style="height:26.0cqi"></em><em class="qubits1" style="height:26.0cqi"></em></span><i>1</i><i>1</i><b>No loss</b></span>
+<span class="pairbars g2"><span class="bars"><em class="bits1" style="height:19.5cqi"></em><em class="qubits1" style="height:13.0cqi"></em></span><i>0.75</i><i>0.5</i><b>1 in 4 lost</b></span>
+<span class="pairbars g3"><span class="bars"><em class="bits1" style="height:13.0cqi"></em><em class="qubits1 none"></em></span><i>0.5</i><i>0</i><b>Half lost</b></span>
+</div>
+</div>
+</div>
+<span class="scene-note">Half lost, no qubits</span>
+</div>
+<figcaption>What a fibre carries per photon. The yellow bars are bits and the blue ones are qubits. With no loss both are 1. When one photon in four is lost, 0.75 bits and 0.5 qubits get through. When half are lost, half a bit still gets through and no qubit does.</figcaption>
+</figure>
+
 <p>Two open questions show how young this part of the subject is. There is a formula for the capacity to carry qubits, but it involves a limit over more and more uses of the channel taken together, so the exact value is still unknown even for the depolarizing channel from lesson 4. And there are pairs of channels, each of which can carry no qubits at all, that can carry qubits when you use them side by side. Nothing of the kind happens with ordinary lines, where two useless lines are useless together.</p>
 <p>One last doubt leads to the next shelf. If a qubit cannot be copied, it is fair to ask how error correction can protect it, when the repetition code on page A4 works by making copies. A quantum code spreads the state of one qubit across many qubits by entangling them, without making any copy of it, and it checks for errors with readings that reveal which error happened and nothing about the stored state. That is where the error correction pages begin.</p>
 <div class="pager"><a class="btn slab" href="concepts-6.html">Lesson 6: Resource theories</a><a class="btn go slab" href="check.html">Check yourself <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
@@ -45,5 +77,7 @@
 </footer>
 </div>
 <script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/scenes/funnel.js?v=7d1d8da1"></script>
+<script src="../../theme/scenes/fibre.js?v=db6597f2"></script>
 </body>
 </html>

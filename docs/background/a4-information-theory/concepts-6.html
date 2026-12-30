@@ -6,8 +6,8 @@
 <title>Fighting noise by repeating · A4 Information theory · The Quantum Shelf</title>
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../theme/fonts.css?v=77f27fa5">
-<link rel="stylesheet" href="../../theme/site.css?v=094e0f76">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
 </head>
 <body data-root="../../" data-lesson="A4, lesson 6" data-path="background/a4-information-theory/concepts-6.html">
 <div class="page">
@@ -29,6 +29,22 @@
 <p class="kicker">Concepts</p>
 <h1>Fighting noise by repeating</h1>
 <p>The oldest way to fight a noisy line is to say everything more than once. Imagine you and your friend are on the bit flip line with a flip chance of one in ten, and you agree that you will send every bit three times, so 0 goes out as 000 and 1 goes out as 111. Your friend looks at each group of three and takes the majority. If one of the three was flipped on the way, the other two outvote it and he reads the bit correctly. He gets a bit wrong only when two or all three of the copies were flipped, which is much rarer than a single flip, so the chance of a wrong bit falls from 100 in a thousand to 28 in a thousand.</p>
+<figure data-scene="vote">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="votes" aria-hidden="true">
+<b class="k1">You send</b><b class="k3">He receives</b><b class="k5">He reads</b>
+<span class="trio sent r1 k1"><i>1</i><i>1</i><i>1</i></span><span class="arrow r1 k2"></span><span class="trio got r1 k3"><i>1</i><i>0<em class="ring"></em></i><i>1</i></span><span class="arrow r1 k4"></span><span class="read r1 k5"><i>1</i><em class="verdict">Right</em></span>
+<span class="trio sent r2 k1"><i>1</i><i>1</i><i>1</i></span><span class="arrow r2 k2"></span><span class="trio got r2 k3"><i>0<em class="ring"></em></i><i>1</i><i>0<em class="ring"></em></i></span><span class="arrow r2 k4"></span><span class="read r2 k5"><i>0</i><em class="verdict odd">Wrong</em></span>
+</div>
+</div>
+</div>
+<span class="scene-note">28 wrong in 1,000</span>
+</div>
+<figcaption>You send a 1 as three copies, twice. The red frames mark the copies that the line flipped. With one flip the vote still comes out as 1. With two flips it comes out as 0, which is wrong.</figcaption>
+</figure>
+
 <p>More copies help more. With five copies and a majority vote the chance of a wrong bit is about 9 in a thousand, and with seven copies it is about 3 in a thousand. The extra symbols you add so that errors can be caught are called redundancy, and a rule for adding them is called a code, so what you and your friend are using is the repetition code. You meet redundancy every time something is scanned at a shop, because the last digit of a barcode is an extra digit worked out from the others, and it lets the scanner tell when it has misread.</p>
 <p>The price you pay is speed. With three copies the line carries one bit of your message for every three bits you send, and with seven copies it carries one for every seven. The share of the sent bits that is message is called the rate of the code, so here the rates are one third, one fifth and one seventh. If you keep going down this road, every step toward fewer errors is a step toward a slower line, and to make the errors vanish altogether you would have to repeat without end and send nothing.</p>
 <p>Until 1948 engineers took that trade for a law of nature. They believed a noisy line can be reliable or it can be fast, and that perfect reliability costs all of the speed. It sounds sensible, but it is wrong, and the reason comes in lesson 7.</p>
@@ -42,5 +58,6 @@
 </footer>
 </div>
 <script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/scenes/vote.js?v=8397e54d"></script>
 </body>
 </html>

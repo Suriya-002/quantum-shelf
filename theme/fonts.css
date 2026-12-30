@@ -75,3 +75,11 @@
   src: url(fonts/stardos-stencil-latin-700-normal.woff2) format("woff2");
   unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
 }
+/* Greek letters, brackets and signs for the maths, which the three fonts above do not have */
+@font-face {
+  font-family: "Noto Sans Math";
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/noto-sans-math-subset-400-normal.woff2) format("woff2");
+  unicode-range: U+393-394, U+398, U+39B, U+39E, U+3A0, U+3A3, U+3A6, U+3A8-3A9, U+3B1-3B8, U+3BA-3BE, U+3C0-3C1, U+3C3-3C4, U+3C6-3C9, U+2016, U+2020, U+210F, U+2192, U+2208, U+220F, U+2211, U+2218-221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+2295, U+2297, U+27E8-27E9;
+}

@@ -20,7 +20,7 @@ DOCS = ROOT / 'docs'
 # notes/writing-guide.md has the reasons; this is only the part a script can catch
 WORDS_TO_AVOID = ('just simply obviously clearly delve leverage robust seamless unlock holistic synergy utilize '
                   'crucial pivotal tapestry journey empower streamline deliberately genuine genuinely honestly '
-                  'straightforward').split()
+                  'straightforward really').split()
 
 problems = []
 

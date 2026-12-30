@@ -1,4 +1,4 @@
-This page uses six tools. Maths part 1 needs the first four, which are chance, average, powers of two and the logarithm. Maths part 2 adds two more, the table of chances for two things at once and the log of an average. We build each one from the beginning and check it with small numbers before we use it.
+This page uses ten tools. Maths part 1 needs the first four, which are chance, average, powers of two and the logarithm. Maths part 2 adds two more, the table of chances for two things at once and the log of an average. Maths part 3 adds powers below zero and rounding up, and maths part 5 adds counting the ways to choose and the sums of even and odd. We build each one from the beginning and check it with small numbers before we use it.
 
 ## Tool 1 · Chance
 
@@ -161,3 +161,71 @@ The fourth stage brings in chances as weights. Tool 2 defined the average as eac
 We call (T6) the averaging rule. Check it with x₁ = 2 and x₂ = 32 and the chances 0.9 and 0.1. The average is 0.9 × 2 + 0.1 × 32 = 5, and log₂ 5 = 2.322. The logs are 1 and 5, and 0.9 × 1 + 0.1 × 5 = 1.4.
 
 The two sides of (T6) are equal only when all the x's are the same number. That was true in the first stage, by line 1 there, and every later stage is built from the first. If any two of the numbers differ, at least one use of (T6a) along the way has a left side that is strictly bigger, and that carries through to the end.
+
+## Tool 7 · Powers below zero, and powers of other numbers
+
+The table of Tool 3 can be read from right to left. Each step to the left halves the value, 8, 4, 2, and rule 3b took one more step and reached 2⁰ = 1. Nothing stops you from going on, and each further step halves again, so the next values are 1/2, 1/4 and 1/8. The powers that belong to them are below zero.
+
+| Power | 3 | 2 | 1 | 0 | −1 | −2 | −3 |
+|---|---|---|---|---|---|---|---|
+| Value | 8 | 4 | 2 | 1 | 1/2 | 1/4 | 1/8 |
+
+Rule 7a says that a power below zero is one divided by the same power above zero. Rule 3a agrees with it, because 2^3 × 2^(−3) has to be 2^(3 − 3) = 2^0 = 1, and in numbers 8 × 1/8 = 1.
+
+> 2^(−n) = 1 ÷ 2^n ……… (T7)
+
+The logarithm reads this table backwards as well, so log₂(1/8) = −3. That is Rule B at work, because log₂(1 ÷ 8) = −log₂ 8.
+
+Rule 7b says that other numbers have powers too, and they mean the same thing. 0.9^3 is three copies of 0.9 multiplied together, 0.9 × 0.9 × 0.9 = 0.729. When the number is below 1, every further copy makes the value smaller, 0.9, then 0.81, then 0.729. The counting argument of rule 3a did not depend on the number being 2, so powers of the same number still add when you multiply them, and that gives a quick way to a long power. Square your way up first: 0.9^2 = 0.9 × 0.9 = 0.81, 0.9^4 = 0.81 × 0.81 = 0.6561 and 0.9^8 = 0.6561 × 0.6561 = 0.43047. Then put the pieces together, and since 8 + 4 + 2 + 1 = 15, the fifteenth power is 0.9^15 = 0.43047 × 0.6561 × 0.81 × 0.9 = 0.20589.
+
+## Tool 8 · Rounding up to a whole number
+
+A word of a code cannot have 2.3 stored bits. It has 2 or it has 3, so now and then a number has to be moved to a whole number, and when it must not get smaller on the way, you round up. Rounding up takes a number to the next whole number above it, and leaves it alone if it is whole already. So 2.3 rounds up to 3, 3.322 rounds up to 4, and 2 stays 2.
+
+Rule 8 puts a fence on both sides of the result. The rounded number is at least the number you started from, and it is less than that number plus 1, because the next whole number is never a full step away. The sign < is read "is less than", and unlike ≤ it does not allow the two sides to be equal.
+
+> x ≤ x rounded up < x + 1 ……… (T8)
+
+Check it with the three numbers above. 2.3 ≤ 3 < 3.3, then 3.322 ≤ 4 < 4.322, and 2 ≤ 2 < 3.
+
+## Tool 9 · Counting the ways to choose
+
+Maths part 5 keeps asking one kind of question. Out of n bits that were sent, in how many ways can k of them be the ones that got flipped? Start small. Let's say you send three bits and exactly two of them are flipped. The two can be the first and the second, the first and the third, or the second and the third, so there are 3 ways. You found that by listing them, but a list gets long fast, so here is a way to count without one.
+
+Take five bits with two of them flipped, and pick the two flipped places one after the other. The first can be any of the 5 places and the second any of the 4 that are left, which makes 5 × 4 = 20 picks. But the order of picking does not matter here, because places 2 and 5 are the same pair as places 5 and 2. Every pair was counted twice, so the number of pairs is 20 ÷ 2 = 10.
+
+With three flipped places out of seven it goes the same way. There are 7 × 6 × 5 = 210 picks in order. Three places can be put in order in 3 × 2 × 1 = 6 ways, because any of the 3 can come first, either of the other 2 next, and then 1 is left. So every set of three places was counted 6 times, and the number of sets is 210 ÷ 6 = 35.
+
+Rule 9a is the recipe behind both counts. On top, multiply k numbers, starting at n and going down by one each time. Underneath, multiply the whole numbers from k down to 1. This page writes the result as n choose k. Books stack the n above the k inside one tall pair of brackets.
+
+> n choose k = (n × (n − 1) × …, k numbers in all) ÷ (k × (k − 1) × … × 1) ……… (T9)
+
+Rule 9b covers the two ends of the range. There is exactly one way to choose nothing and exactly one way to choose everything, so n choose 0 is 1 and n choose n is 1.
+
+Rule 9c says that choosing which k places to take is the same job as choosing which n − k places to leave. So choosing 4 places out of 7 must come out the same as choosing 3 out of 7, and it does: (7 × 6 × 5 × 4) ÷ (4 × 3 × 2 × 1) = 840 ÷ 24 = 35.
+
+These are the rows that part 5 needs.
+
+| Places chosen | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| Out of 3 | 1 | 3 | 3 | 1 | | | | |
+| Out of 5 | 1 | 5 | 10 | 10 | 5 | 1 | | |
+| Out of 7 | 1 | 7 | 21 | 35 | 35 | 21 | 7 | 1 |
+
+Rule 9d is a check on a whole row. Each of the n places is either chosen or not chosen. One place alone gives 2 possibilities, and every further place doubles the number, so in the words of Tool 3 there are 2^n ways to choose in all, with every number of places from 0 to n among them. That means a row has to add up to 2^n. The first row gives 1 + 3 + 3 + 1 = 8, which is 2^3. The second gives 1 + 5 + 10 + 10 + 5 + 1 = 32, which is 2^5, and the third gives 1 + 7 + 21 + 35 + 35 + 21 + 7 + 1 = 128, which is 2^7.
+
+## Tool 10 · Even and odd
+
+A whole number is even when it splits into two equal whole halves, as 0, 2, 4 and 6 do, and odd when one is left over, as with 1, 3, 5 and 7. Zero counts as even, because it splits into 0 and 0 with nothing left over.
+
+Rule 10a is about adding. Even plus even is even, odd plus odd is even, and even plus odd is odd. The middle one is the one to look at. An odd number is some pairs and one left over, so when you add two odd numbers the two leftovers make a pair of their own, as in 3 + 5 = 8.
+
+Rule 10b turns that into a statement about bits. A bit is 0 or 1, so a row of bits adds up to the number of 1s in it, and the sum is even when the row holds an even number of 1s. The row 1, 0, 1, 1 holds three 1s, so it is odd. The row 1, 0, 1, 0 holds two, so it is even.
+
+Rule 10c says what a flip does. Flipping a bit turns a 0 into a 1 or a 1 into a 0, so the number of 1s goes up by one or down by one, and either way an even row becomes odd and an odd row becomes even. A second flip anywhere in the row changes it back. So an odd number of flips changes whether the row is even or odd, and an even number of flips leaves that as it was.
+
+Rule 10d is the one that the codes of part 5 are built on. For any row of bits there is exactly one extra bit that makes the row even. It is 0 if the row is even already and 1 if the row is odd. That extra bit is called a check bit. Books also call it a parity bit, because parity is the name for whether a number is even or odd.
+
+> check bit = 0 if the bits it guards hold an even number of 1s, and 1 if they hold an odd number ……… (T10)
+
+For the row 1, 0, 1, 1 the check bit is 1, and the five bits 1, 0, 1, 1, 1 together hold four 1s. For the row 1, 0, 1, 0 the check bit is 0, and the five bits hold two 1s as before.

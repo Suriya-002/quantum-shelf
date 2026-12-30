@@ -6,8 +6,8 @@
 <title>A quantum state, pure or mixed · B3 Quantum information theory · The Quantum Shelf</title>
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../theme/fonts.css?v=77f27fa5">
-<link rel="stylesheet" href="../../theme/site.css?v=094e0f76">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
 </head>
 <body data-root="../../" data-lesson="B3, lesson 1" data-path="quantum-fields/b3-quantum-information-theory/concepts-1.html">
 <div class="page">
@@ -25,7 +25,7 @@
 <div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">B3 · Quantum information theory</p></div>
 <div class="cols wrap">
 <aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li><a href="concepts-1.html" aria-current="true"><i>1</i>A quantum state, pure or mixed</a></li><li><a href="concepts-2.html"><i>2</i>The entropy of a quantum state</a></li><li><a href="concepts-3.html"><i>3</i>Telling two states apart</a></li><li><a href="concepts-4.html"><i>4</i>Channels: anything that can happen to a qubit</a></li><li><a href="concepts-5.html"><i>5</i>Entanglement as something you can count</a></li><li><a href="concepts-6.html"><i>6</i>Resource theories: what is free and what costs</a></li><li><a href="concepts-7.html"><i>7</i>Sending and storing: the hard limits</a></li><li class="more"><a href="check.html">Check yourself</a></li></ol></div></aside>
-<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson 1 of 7</span>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson 1 of 7</span>
 <p class="kicker">Concepts</p>
 <h1>A quantum state, pure or mixed</h1>
 <p>Imagine you work in a lab, and your colleague hands you a qubit. You cannot look at it and see its state. All you can do is make a reading (textbooks say measurement), which means you choose a direction, the qubit gives you one of two answers, and the reading changes the qubit. If you read along Z you are asking it &ldquo;0 or 1?&rdquo;, and if you read along X you are asking it &ldquo;plus or minus?&rdquo;. The state of the qubit is the complete list of odds, meaning that for every reading you might choose it gives the chance of each answer. On the Bloch sphere the state is the arrow, and the arrow fixes all of those odds at once.</p>
@@ -33,6 +33,23 @@
 <p>Then your colleague builds a second device. On each run it prepares either 0 or 1, it chooses between them at random with even odds, and it does not tell you which one it made. Here something is unknown in the ordinary sense of page A4, because a fact exists, namely which state was made this time, and you do not have it. The qubit you are handed is in what we call a mixed state. If you read it along Z you get 0 or 1 with even odds, because of the device&rsquo;s choice. If you read it along X you get plus or minus with even odds, because both 0 and 1 give random answers along X. So whatever reading you try, the answer is random, and no reading gives you a certain answer.</p>
 <p>So in this subject there are two different kinds of not being sure, and the rest of this page depends on keeping them apart. The first kind is quantum randomness, where even a perfectly known state gives random answers to some readings. The second kind is ordinary not knowing, where a fact exists and you lack it. A pure state has only the first kind, and a mixed state has the second kind as well.</p>
 <p>People often confuse a mixture with a superposition, so put her two devices side by side. Plus is a superposition of 0 and 1, and when you read it along Z it gives 0 or 1 with even odds. The second device hands out 0 or 1 at random, and when you read those qubits along Z you also get 0 or 1 with even odds. If Z readings were all you had, you could never tell her two devices apart. Now you read along X. The qubits from the first device give plus every time, and the qubits from the second give plus or minus at random. A superposition holds a definite relation between its two parts, the phase from the Bloch sphere page, and the right reading shows it, while a mixture holds no such relation, and the X reading is the experiment that tells the two apart.</p>
+<figure data-scene="devices">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="lines" aria-hidden="true">
+<div class="line"><b>First device, read along Z</b><span class="rail"></span><span class="bits"><i>0</i><i>1</i><i>1</i><i>0</i><i>1</i><i>0</i><i>0</i><i>1</i><i>1</i><i>0</i></span></div>
+<div class="line"><b>Second device, read along Z</b><span class="rail"></span><span class="bits"><i>1</i><i>0</i><i>0</i><i>1</i><i>0</i><i>1</i><i>1</i><i>0</i><i>0</i><i>1</i></span></div>
+<div class="line"><b>First device, read along X</b><span class="rail"></span><span class="bits"><i>+</i><i>+</i><i>+</i><i>+</i><i>+</i><i>+</i><i>+</i><i>+</i><i>+</i><i>+</i></span></div>
+<div class="line"><b>Second device, read along X</b><span class="rail"></span><span class="bits"><i>+</i><i>−</i><i>−</i><i>+</i><i>−</i><i>+</i><i>+</i><i>−</i><i>+</i><i>−</i></span></div>
+</div>
+</div>
+</div>
+<span class="scene-note">X tells them apart</span>
+</div>
+<figcaption>Ten answers from each device for each reading. The first device makes plus every time and the second makes 0 or 1 at random. Along Z both rows look random. Along X the first device answers plus ten times, and the second is random again.</figcaption>
+</figure>
+
 <p>There is a second way to end up with a mixed state, and nothing on page A4 behaves this way. Let&rsquo;s say your colleague prepares two qubits as a perfectly entangled pair (lesson 5 says what that is), gives you one of them and carries the other to another city. The pair as a whole is in an exactly known, pure state. But when you read the qubit she left with you, in any way you choose, the answers are random with even odds, the same as for her second device. Your half, taken alone, is in a mixed state, and in fact the most mixed state a qubit can have. Nobody forgot to tell you anything and no hidden label exists, because what is definite belongs to the pair and not to either half. The information sits in how the two halves match, so if you phone her and put your list of answers next to hers, the two lists line up, though neither list shows any pattern alone.</p>
 <p>On the Bloch sphere all these states have a clear home. Pure states are the points on the surface, the arrows of full length, and mixed states are the points inside, the shorter arrows. The centre, where there is no arrow at all, is the most mixed state, where every reading gives even odds, and both the qubits from her second device and your half of the entangled pair sit there. Any state, pure or mixed, can be stored as a small table of numbers called the density matrix, from which you can work out the odds of any reading, and the maths sections build it step by step. All of this matters in practice because real qubits never stay pure. A qubit on a chip becomes linked with things around it that nobody keeps track of, so its arrow shrinks, and the times T1 and T2 on the machine pages tell you how fast.</p>
 <div class="pager"><a class="btn slab" href="index.html">All of B3</a><a class="btn go slab" href="concepts-2.html">Lesson 2: The entropy of a quantum state <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
@@ -44,5 +61,6 @@
 </footer>
 </div>
 <script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/scenes/devices.js?v=971fb1c0"></script>
 </body>
 </html>

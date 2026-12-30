@@ -6,8 +6,8 @@
 <title>Entanglement as something you can count · B3 Quantum information theory · The Quantum Shelf</title>
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../theme/fonts.css?v=77f27fa5">
-<link rel="stylesheet" href="../../theme/site.css?v=094e0f76">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
 </head>
 <body data-root="../../" data-lesson="B3, lesson 5" data-path="quantum-fields/b3-quantum-information-theory/concepts-5.html">
 <div class="page">
@@ -25,12 +25,28 @@
 <div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">B3 · Quantum information theory</p></div>
 <div class="cols wrap">
 <aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li><a href="concepts-1.html"><i>1</i>A quantum state, pure or mixed</a></li><li><a href="concepts-2.html"><i>2</i>The entropy of a quantum state</a></li><li><a href="concepts-3.html"><i>3</i>Telling two states apart</a></li><li><a href="concepts-4.html"><i>4</i>Channels: anything that can happen to a qubit</a></li><li><a href="concepts-5.html" aria-current="true"><i>5</i>Entanglement as something you can count</a></li><li><a href="concepts-6.html"><i>6</i>Resource theories: what is free and what costs</a></li><li><a href="concepts-7.html"><i>7</i>Sending and storing: the hard limits</a></li><li class="more"><a href="check.html">Check yourself</a></li></ol></div></aside>
-<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson 5 of 7</span>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson 5 of 7</span>
 <p class="kicker">Concepts</p>
 <h1>Entanglement as something you can count</h1>
 <p>Two qubits are entangled when the pair is linked more strongly than any two ordinary objects can be. In the cleanest case the pair as a whole is in a pure state, exactly known, while neither qubit has a pure state of its own, so each qubit alone answers readings at random and yet the two lists of answers are linked. Ordinary things can be linked too, and it helps to see why that is weaker. Imagine you write the same random letter on two cards, seal them in two envelopes, keep one and post the other to your friend in another city. When you open yours you know what is in his, and each envelope alone was random. But the two envelopes match in one respect only, the letter you wrote. Now let&rsquo;s say you and your friend share the best known entangled pair, called the singlet. Whichever reading the two of you choose, as long as you both choose the same one, your answers are opposite every time. And when you choose different readings, your answers agree and disagree in a pattern that no contents written into envelopes in advance can reproduce. That is Bell&rsquo;s theorem, which is covered on the entanglement page under Concepts, and this stronger kind of link is what this lesson counts.</p>
 <p>To count it, start with a pair in a pure state and look at your half alone, using lesson 2. If your half is in a pure state, there is no entanglement and the pair is two separate qubits. If your half is fully mixed, with one bit of entropy, the entanglement is the largest that two qubits can have. That is the perfect pair, and its amount is the unit, which we call one ebit. In between, the pair holds a fraction of an ebit. So for a pair in a pure state, the entanglement is the entropy of one half, and it makes no difference whether you look at your half or your friend&rsquo;s, because both always give the same number.</p>
 <p>This is the right way to count for a practical reason. Let&rsquo;s say you and your friend hold many copies of a partly entangled pair, for example a pair whose Z readings come out as 00 nine times in ten and as 11 one time in ten. Each half has the entropy of a source that says the same thing nine times in ten, which is 0.469 bits, so each pair holds 0.469 ebits. Using only actions on your own qubits and ordinary messages, the two of you can turn a large stock of such pairs into perfect pairs at that rate, close to 469 perfect pairs for every thousand, and you can turn them back at the same rate. So all the entanglement of pure pairs is one kind of stuff, and ebits measure it the way bits measure information.</p>
+<figure data-scene="ebits">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="lines" aria-hidden="true">
+<div class="line"><b>1,000 weak pairs</b><span class="rail"></span><span class="load weak"></span></div>
+<div class="line"><b>Turned into perfect pairs</b><span class="rail"></span><span class="load good">469</span><span class="piece">0.469 ebits each</span></div>
+<div class="line"><b>And back again</b><span class="rail"></span><span class="load weak"></span></div>
+</div>
+</div>
+</div>
+<span class="scene-note">1,000 to 469 and back</span>
+</div>
+<figcaption>The upper bar stands for a thousand weak pairs. The bar in the middle is the 469 perfect pairs they can be turned into. The lower bar shows that the way back leads to a thousand weak pairs again.</figcaption>
+</figure>
+
 <p>Real pairs are noisy, which means the state of the pair is itself mixed. Then the two conversions no longer match, and one number becomes two. The first is the cost to build, which is how many perfect pairs you and your friend need, per copy, to make the state, and the measure used for it is called the entanglement of formation. The second is the yield, which is how many perfect pairs you can get back out, per copy. It is called the distillable entanglement, and the process is called distillation, which is how a quantum network would turn many poor pairs into a few good ones. The yield is never more than the cost. For some states of systems larger than two qubits the yield is zero although the cost is not, so the entanglement went in and cannot be got out, and this is called bound entanglement.</p>
 <p>Two paper tools tell you whether a given state of two qubits is entangled at all, and how strongly. The first is the PPT test. You take the table of numbers that stores the pair&rsquo;s state and, on paper only, you apply the mirror flip from lesson 4 to one half. If the pair is not entangled, the result is still a valid state. If the flipped table gives a negative chance for some reading, the pair is entangled, and how far below zero it goes is a measure called the negativity. (PPT stands for positive partial transpose, which is the textbook name for still valid after the flip.) For two qubits this test never misses an entangled state. The second tool is the concurrence, a formula for two qubits that gives you a number from zero to one. It is zero exactly when the pair is not entangled and one for a perfect pair, and from it you can work out the entanglement of formation exactly.</p>
 <p>Counting only makes sense under rules, and this game has two. You and your friend may each do anything at all to your own qubits, and you may talk to each other over an ordinary line, for example by phone. This set of rules is called LOCC, which stands for local operations and classical communication. Under LOCC you can use entanglement up, as in teleportation. You can pass it along a chain of stations, and you can concentrate it from many weak pairs into a few strong ones. What you can never do is create it or increase it. To make entanglement, qubits have to meet, or one of you has to send a qubit to the other. That is why entanglement is treated as a supply that gets spent, and it is why a quantum internet is hard to build, because the supply has to be delivered physically.</p>
@@ -45,5 +61,6 @@
 </footer>
 </div>
 <script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/scenes/ebits.js?v=9c122c92"></script>
 </body>
 </html>

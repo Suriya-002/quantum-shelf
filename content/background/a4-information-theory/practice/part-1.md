@@ -18,11 +18,11 @@ title: Bits, information and entropy
 
 1. 64 is in the table of Tool 3 at power 6, so log₂ 64 = 6.
 2. 1 ÷ (1/32) = 32, and log₂ 32 = 5 bits.
-3. For 3/4: 1 ÷ 0.75 = 1.3333, and log₂ 1.3333 = 0.12494 ÷ 0.30103 = 0.415 bits. For 1/4: log₂ 4 = 2 bits. H = 0.75 × 0.415 + 0.25 × 2 = 0.311 + 0.5 = 0.811 bits.
+3. For 3/4: 1 ÷ 0.75 = 1.33333, and log₂ 1.33333 = 0.12494 ÷ 0.30103 = 0.415 bits. For 1/4: log₂ 4 = 2 bits. H = 0.75 × 0.415 + 0.25 × 2 = 0.311 + 0.5 = 0.811 bits.
 4. By (11): log₂ 5 = 0.69897 ÷ 0.30103 = 2.322 bits.
 5. H = 1/2 × 1 + 1/4 × 2 + 1/4 × 2 = 0.5 + 0.5 + 0.5 = 1.5 bits. Code: A = 0, B = 10, C = 11. No code is the beginning of another, and its average length is 1/2 × 1 + 1/4 × 2 + 1/4 × 2 = 1.5 stored bits.
 6. The one message has chance 1. H = 1 × log₂ 1 = 1 × 0 = 0 bits.
-7. For 0.99: 1 ÷ 0.99 = 1.0101, and log₂ 1.0101 = 0.004365 ÷ 0.30103 = 0.0145 bits. For 0.01: 1 ÷ 0.01 = 100, and log₂ 100 = 2 ÷ 0.30103 = 6.644 bits. H = 0.99 × 0.0145 + 0.01 × 6.644 = 0.0144 + 0.0664 = 0.081 bits.
+7. For 0.99: 1 ÷ 0.99 = 1.010101, and log₂ 1.010101 = 0.004365 ÷ 0.30103 = 0.0145 bits. For 0.01: 1 ÷ 0.01 = 100, and log₂ 100 = 2 ÷ 0.30103 = 6.644 bits. H = 0.99 × 0.0145 + 0.01 × 6.644 = 0.0144 + 0.0664 = 0.081 bits.
 8. One yes or no question always settles a choice between two options, so the average number of questions you need can never be more than one. The table in Step 6 shows the same thing, because its largest entry is 1.000, at the even split.
 9. Example 1 gave 0.469 bits per line. 1,440 × 0.469 = 675.4, so about 675 stored bits on average, against 1,440 for one stored bit per line.
 

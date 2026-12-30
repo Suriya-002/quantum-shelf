@@ -24,7 +24,7 @@ The worn look of the stamps is a mask image. Browsers refuse to load a mask from
 
 ## Formulas are plain text for now (December 2026)
 
-`2^k` and `log₂` are turned into real superscripts and subscripts, and that covers the information theory pages. Matrices will need a real maths renderer, most likely KaTeX. It goes in with the first lesson that needs one.
+`2^k` and `log₂` are turned into real superscripts and subscripts, and that covers the information theory pages. A power can hold one pair of brackets, which the last maths part of A4 needed for `2^(n × h(f))`, and it stays in one piece at the end of a line. A matrix is typed `[[a, b; c, d]]` and drawn with plain HTML and CSS, which was enough for the whole quantum information page, so there is still no maths renderer on the site. Fractions inside roots or long sums with limits would be the reason to bring one in, most likely KaTeX.
 
 ## Stop motion is drawn in code (December 2026)
 
@@ -41,3 +41,7 @@ A scene used to play by itself when it scrolled into view, and it ran too fast t
 ## Theme files carry a fingerprint in their address (December 2026)
 
 A page asks for `site.css?v=094e0f76`, where the eight characters come from what is in the file. A browser keeps a stylesheet or a script for some minutes after a visit, and without the fingerprint a page that had changed could run with the old script for that long. The cost is that a change to the stylesheet or the main script touches every page in `docs/`.
+
+## A small fourth font for the maths signs (December 2026)
+
+The three fonts of the site have no Greek letters, no pointed brackets and no ≤, so those used to come from whatever font the reader's system had. A cut of Noto Sans Math with 57 signs (7 KB) now covers them. A sign that is not in the cut falls back to the system font again, so a new one has to be added to the cut.

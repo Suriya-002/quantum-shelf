@@ -6,8 +6,8 @@
 <title>Telling two states apart · B3 Quantum information theory · The Quantum Shelf</title>
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../theme/fonts.css?v=77f27fa5">
-<link rel="stylesheet" href="../../theme/site.css?v=094e0f76">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
 </head>
 <body data-root="../../" data-lesson="B3, lesson 3" data-path="quantum-fields/b3-quantum-information-theory/concepts-3.html">
 <div class="page">
@@ -25,12 +25,32 @@
 <div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">B3 · Quantum information theory</p></div>
 <div class="cols wrap">
 <aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li><a href="concepts-1.html"><i>1</i>A quantum state, pure or mixed</a></li><li><a href="concepts-2.html"><i>2</i>The entropy of a quantum state</a></li><li><a href="concepts-3.html" aria-current="true"><i>3</i>Telling two states apart</a></li><li><a href="concepts-4.html"><i>4</i>Channels: anything that can happen to a qubit</a></li><li><a href="concepts-5.html"><i>5</i>Entanglement as something you can count</a></li><li><a href="concepts-6.html"><i>6</i>Resource theories: what is free and what costs</a></li><li><a href="concepts-7.html"><i>7</i>Sending and storing: the hard limits</a></li><li class="more"><a href="check.html">Check yourself</a></li></ol></div></aside>
-<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson 3 of 7</span>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson 3 of 7</span>
 <p class="kicker">Concepts</p>
 <h1>Telling two states apart</h1>
 <p>Imagine you ask a chip for one state and it makes a slightly different one, and your manager wants to know how good the chip was. Every claim about the quality of a gate, a memory or a whole machine needs a number for how different, or how alike, two states are. Two such numbers are standard, and each one comes from a game.</p>
 <p>The first game gives the trace distance. Imagine a referee hands you one qubit. It is in state A or in state B, each equally likely, and she has told you what A and B are. You may make one reading, any reading you choose, and then you must tell her which state it was. Let&rsquo;s say A and B are opposites, such as 0 and 1. You read along Z and you are right every time. Now let&rsquo;s say A and B are the same state. Your reading tells you nothing and you are right half the time by luck. In between, the further apart the two states are, the more often you can be right. The trace distance is a number from zero to one that records this, where zero means you cannot tell the two states apart at all and one means you can tell them apart every time. Your best chance of being right is one half plus half the trace distance, and because the number is defined with the best possible reading, no cleverer trick can beat it.</p>
 <p>For a single qubit the trace distance has a picture, which is half the straight line distance between the two arrow tips on the Bloch sphere. Let&rsquo;s say the referee uses 0 as A and plus as B. One arrow points up and the other points sideways, the straight line between their tips is about 1.41 long on a sphere of radius 1, and so the trace distance is about 0.71. Your best chance of naming the state is one half plus half of 0.71, which comes to about 85 times in 100, and you get it by reading along the direction that runs from one arrow tip to the other.</p>
+<figure data-scene="referee">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="globe" aria-hidden="true">
+<span class="disk"></span><i class="pole up">0</i><i class="pole down">1</i><i class="pole right">+</i><i class="pole left">−</i>
+<span class="arr zero" style="--r:1;--t:-90deg"></span>
+<span class="arr plus" style="--r:1;--t:0deg"></span>
+<span class="chord"></span>
+<span class="axis" style="--t:45deg"></span>
+<span class="piece fact s1">Line 1.41</span>
+<span class="piece fact s2">Half of it 0.71</span>
+</div>
+</div>
+</div>
+<span class="scene-note">Right 85 times in 100</span>
+</div>
+<figcaption>The arrows of 0 and plus. The straight line between the two tips is 1.41 long, and half of that, 0.71, is the trace distance. The dashed line through the centre runs the same way as the line between the tips, and it is the direction of the best reading.</figcaption>
+</figure>
+
 <p>The second game gives the fidelity. Take a pure state A and build the test that A passes every time, which for the state 0 is a reading along Z with 0 as the pass. Now you feed state B into that test many times, and the fraction of times B passes is the fidelity between A and B. A fidelity of one means B behaves exactly as A does in the test, and zero means B always fails, so B is the opposite of A. If you feed plus into the test for 0 it passes half the time, so the fidelity between 0 and plus is one half. When a company reports a gate fidelity of 99.9 percent, this is the kind of statement it is making: averaged over the states the gate might be given, the state it produced passes the test for the intended state 999 times in 1,000.</p>
 <p>There are two numbers because each is good for a different job. Trace distance has the direct meaning of the first game, and it is the one proofs use. Fidelity is far easier to measure in a laboratory, and it is the one experiments report. The two move together, so high fidelity always goes with small distance, and the maths sections give the formulas that bound each by the other.</p>
 <p>Sometimes what you need to compare is two processes and not two states, for example the gate you wanted and the gate you got. A process has to be judged on every input it might meet, so the comparison is a worst case. You play the first game again, but this time you are allowed to choose the input that shows up the difference between the two processes most strongly. One more twist is needed, because the most revealing input may be a qubit that is entangled with a second qubit you keep on the side, and such a pair can expose differences that no single qubit shows. The worst case distance with inputs of that kind allowed is called the diamond norm, and the theorems that say error correction works are stated in this measure.</p>
@@ -44,5 +64,6 @@
 </footer>
 </div>
 <script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/scenes/referee.js?v=c94dcc66"></script>
 </body>
 </html>

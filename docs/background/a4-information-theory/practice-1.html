@@ -6,8 +6,8 @@
 <title>Practice, part 1 · A4 Information theory · The Quantum Shelf</title>
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../theme/fonts.css?v=77f27fa5">
-<link rel="stylesheet" href="../../theme/site.css?v=094e0f76">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
 </head>
 <body data-root="../../">
 <div class="page">
@@ -32,11 +32,11 @@
 <ol class="asks">
 <li><p>Find log<sub>2</sub> 64.</p><details><summary class="tag">Solution</summary><p>64 is in the table of Tool 3 at power 6, so log<sub>2</sub> 64 = 6.</p></details></li>
 <li><p>An outcome has chance 1/32. How many bits does it carry?</p><details><summary class="tag">Solution</summary><p>1 ÷ (1/32) = 32, and log<sub>2</sub> 32 = 5 bits.</p></details></li>
-<li><p>Two outcomes have chances 3/4 and 1/4. Find the entropy.</p><details><summary class="tag">Solution</summary><p>For 3/4: 1 ÷ 0.75 = 1.3333, and log<sub>2</sub> 1.3333 = 0.12494 ÷ 0.30103 = 0.415 bits. For 1/4: log<sub>2</sub> 4 = 2 bits. H = 0.75 × 0.415 + 0.25 × 2 = 0.311 + 0.5 = 0.811 bits.</p></details></li>
+<li><p>Two outcomes have chances 3/4 and 1/4. Find the entropy.</p><details><summary class="tag">Solution</summary><p>For 3/4: 1 ÷ 0.75 = 1.33333, and log<sub>2</sub> 1.33333 = 0.12494 ÷ 0.30103 = 0.415 bits. For 1/4: log<sub>2</sub> 4 = 2 bits. H = 0.75 × 0.415 + 0.25 × 2 = 0.311 + 0.5 = 0.811 bits.</p></details></li>
 <li><p>Five outcomes are equally likely. Find the entropy.</p><details><summary class="tag">Solution</summary><p>By (11): log<sub>2</sub> 5 = 0.69897 ÷ 0.30103 = 2.322 bits.</p></details></li>
 <li><p>Three letters have chances 1/2, 1/4 and 1/4. Find the entropy, and give a code that reaches it.</p><details><summary class="tag">Solution</summary><p>H = 1/2 × 1 + 1/4 × 2 + 1/4 × 2 = 0.5 + 0.5 + 0.5 = 1.5 bits. Code: A = 0, B = 10, C = 11. No code is the beginning of another, and its average length is 1/2 × 1 + 1/4 × 2 + 1/4 × 2 = 1.5 stored bits.</p></details></li>
 <li><p>A source sends the same letter every time. Find the entropy.</p><details><summary class="tag">Solution</summary><p>The one message has chance 1. H = 1 × log<sub>2</sub> 1 = 1 × 0 = 0 bits.</p></details></li>
-<li><p>A qubit is prepared as 0 with chance 0.99 and as 1 with chance 0.01. Find its entropy.</p><details><summary class="tag">Solution</summary><p>For 0.99: 1 ÷ 0.99 = 1.0101, and log<sub>2</sub> 1.0101 = 0.004365 ÷ 0.30103 = 0.0145 bits. For 0.01: 1 ÷ 0.01 = 100, and log<sub>2</sub> 100 = 2 ÷ 0.30103 = 6.644 bits. H = 0.99 × 0.0145 + 0.01 × 6.644 = 0.0144 + 0.0664 = 0.081 bits.</p></details></li>
+<li><p>A qubit is prepared as 0 with chance 0.99 and as 1 with chance 0.01. Find its entropy.</p><details><summary class="tag">Solution</summary><p>For 0.99: 1 ÷ 0.99 = 1.010101, and log<sub>2</sub> 1.010101 = 0.004365 ÷ 0.30103 = 0.0145 bits. For 0.01: 1 ÷ 0.01 = 100, and log<sub>2</sub> 100 = 2 ÷ 0.30103 = 6.644 bits. H = 0.99 × 0.0145 + 0.01 × 6.644 = 0.0144 + 0.0664 = 0.081 bits.</p></details></li>
 <li><p>(Think) Why can a source with two outcomes never have more than 1 bit of entropy?</p><details><summary class="tag">Solution</summary><p>One yes or no question always settles a choice between two options, so the average number of questions you need can never be more than one. The table in Step 6 shows the same thing, because its largest entry is 1.000, at the even split.</p></details></li>
 <li><p>Your health check says OK with chance 0.9 and prints 1,440 lines a day. How few stored bits can hold a day of lines?</p><details><summary class="tag">Solution</summary><p>Example 1 gave 0.469 bits per line. 1,440 × 0.469 = 675.4, so about 675 stored bits on average, against 1,440 for one stored bit per line.</p></details></li>
 </ol>

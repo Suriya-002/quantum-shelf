@@ -6,8 +6,8 @@
 <title>Channels: anything that can happen to a qubit · B3 Quantum information theory · The Quantum Shelf</title>
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../theme/fonts.css?v=77f27fa5">
-<link rel="stylesheet" href="../../theme/site.css?v=094e0f76">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
 </head>
 <body data-root="../../" data-lesson="B3, lesson 4" data-path="quantum-fields/b3-quantum-information-theory/concepts-4.html">
 <div class="page">
@@ -25,7 +25,7 @@
 <div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">B3 · Quantum information theory</p></div>
 <div class="cols wrap">
 <aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li><a href="concepts-1.html"><i>1</i>A quantum state, pure or mixed</a></li><li><a href="concepts-2.html"><i>2</i>The entropy of a quantum state</a></li><li><a href="concepts-3.html"><i>3</i>Telling two states apart</a></li><li><a href="concepts-4.html" aria-current="true"><i>4</i>Channels: anything that can happen to a qubit</a></li><li><a href="concepts-5.html"><i>5</i>Entanglement as something you can count</a></li><li><a href="concepts-6.html"><i>6</i>Resource theories: what is free and what costs</a></li><li><a href="concepts-7.html"><i>7</i>Sending and storing: the hard limits</a></li><li class="more"><a href="check.html">Check yourself</a></li></ol></div></aside>
-<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson 4 of 7</span>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson 4 of 7</span>
 <p class="kicker">Concepts</p>
 <h1>Channels: anything that can happen to a qubit</h1>
 <p>On page A4 a channel was the noisy line between you and your friend. Here the word is wider. A quantum channel is any process that takes a state in and hands a state out. When you apply a gate to a qubit, that is a channel. When your qubit waits on a chip while other qubits are busy, that is a channel. When you send a photon down an optical fibre to your friend, that is a channel, and so is a reading whose result nobody looks at. One description covers all of them, and that is what lets the same mathematics describe storage, transmission and computation.</p>
@@ -34,6 +34,22 @@
 <p>The second is the phase flip channel, and nothing on page A4 matches it, because an ordinary bit has no phase. Now and then the phase between the 0 part and the 1 part of your qubit is flipped (this is the Z gate). The up and down part of every arrow is untouched, so 0 and 1 survive perfectly, but the sideways part shrinks, so superpositions fade into mixtures and the ball is squeezed into a long thin shape standing along Z. On a real chip, the time T2 measures how fast that sideways part of the arrow fades.</p>
 <p>The third is the depolarizing channel, which treats all directions alike. Now and then your qubit&rsquo;s state is thrown away and replaced by the most mixed state, the centre of the ball. Every arrow shrinks by the same factor, so the ball stays round and gets smaller. People who study error correction use it as their standard noise model, because it is the simplest one that damages everything.</p>
 <p>The fourth is the amplitude damping channel, which describes energy leaking out. A qubit in 1 holds a little more energy than a qubit in 0, so now and then it gives that energy up and falls to 0. The ball shrinks and at the same time slides toward the 0 pole, so that if you wait long enough every state has become 0. This is the loss that the time T1 measures. It also eats into the sideways part of the arrow, which is why T2 can never be longer than twice T1.</p>
+<figure data-scene="squeeze">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="balls" aria-hidden="true">
+<span class="squash b1"><span class="ring0"><em style="width:100%;height:40%;margin-top:0%"></em></span><b>Bit flip</b></span>
+<span class="squash b2"><span class="ring0"><em style="width:40%;height:100%;margin-top:0%"></em></span><b>Phase flip</b></span>
+<span class="squash b3"><span class="ring0"><em style="width:50%;height:50%;margin-top:0%"></em></span><b>Depolarizing</b></span>
+<span class="squash b4"><span class="ring0"><em style="width:60%;height:36%;margin-top:-64%"></em></span><b>Energy loss</b></span>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Each circle is the ball of states from the front, with 0 at the top and plus at the right. The filled shape is what the channel makes of the whole ball. It is drawn for a flip chance of 0.3 in the first two, for q = 0.5 in the third, and for a loss chance of 0.64 in the last.</figcaption>
+</figure>
+
 <p>Not every way of moving the points of the ball around is allowed, because every channel has to obey two rules. The first is that after the channel, the chances of the possible answers to any reading still add up to certainty. The second is that no chance ever becomes negative, and this must hold even when your qubit is one half of an entangled pair whose other half sits untouched with your friend.</p>
 <p>The second rule sounds too plain to need saying, but it does real work. Let&rsquo;s say someone offers you a machine that mirror flips the Bloch sphere, which means it reverses one of the three directions and leaves the other two alone. On a single qubit it looks harmless, because every state is sent to another valid state. But now you apply it to your half of a perfect entangled pair and work out the odds for readings on the pair, and one of them comes out negative. A negative chance means nothing, so no physical machine can do a mirror flip. The operation is still useful on paper, because lesson 5 turns it into a test for entanglement.</p>
 <p>You can write the same channel down in three ways, and each one answers a different question. The first way is a list of what might happen to your qubit, for example &ldquo;nine times in ten nothing happens, and one time in ten the qubit is flipped&rdquo;. The channel is that list of possible events together with how much each one weighs. This is called the Kraus picture, and it is the one people use to simulate noise on a computer.</p>
@@ -50,5 +66,6 @@
 </footer>
 </div>
 <script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/scenes/squeeze.js?v=a2258a31"></script>
 </body>
 </html>

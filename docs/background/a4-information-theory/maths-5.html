@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The maths, part 5 · A4 Information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Background</a><span aria-hidden="true">›</span><a href="index.html">A4 Information theory</a><span aria-hidden="true">›</span><span>The maths</span></nav><p class="title">A4 · Information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Steps in part 5</p><ol><li><a href="#step-1"><i>1</i>Three copies and a vote</a></li><li><a href="#step-2"><i>2</i>The chance of exactly k flips among n bits</a></li><li><a href="#step-3"><i>3</i>Five copies, seven copies, and the rate</a></li><li><a href="#step-4"><i>4</i>One check bit finds an error and cannot place it</a></li><li><a href="#step-5"><i>5</i>The Hamming code: three check bits that point at the error</a></li><li><a href="#step-6"><i>6</i>Why three check bits are the right number for seven bits</a></li><li><a href="#step-7"><i>7</i>Codewords, and how far apart they are</a></li><li><a href="#step-8"><i>8</i>How the Hamming code does on a real line</a></li><li><a href="#step-9"><i>9</i>Long blocks: the number of flips keeps to its average</a></li><li><a href="#step-10"><i>10</i>Counting the patterns of flips</a></li><li><a href="#step-11"><i>11</i>The count behind Shannon&rsquo;s limit</a></li><li><a href="#step-12"><i>12</i>Why codes that good exist</a></li><li><a href="#step-13"><i>13</i>A first look ahead: codes for qubits</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html" aria-current="page"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 5 of 5</span>
+<p class="kicker">The maths</p>
+<h1>Codes: repetition, parity checks, the Hamming code, and the idea behind Shannon&#x27;s theorem</h1>
+<p>This part puts numbers on lesson 6 and on the second half of lesson 7. It works out what repeating buys and what it costs, builds the Hamming code and shows why it can find a flipped bit, and then follows the count that stands behind Shannon&rsquo;s theorem. It uses all ten tools, and its formulas are numbered on from the forty-five of parts 1 to 4. As in part 4, h(f) stands for formula (9) with the chance f.</p>
+<h2 id="step-1"><i>Step 1</i><span>Three copies and a vote</span></h2>
+<p>Imagine you and your friend are on the line that flips one bit in ten, and you send every bit three times, as in lesson 6. Your friend takes the majority of each group of three. To find how often he ends up with the wrong bit, list everything the line can do to one group.</p>
+<ol>
+<li>Each copy is flipped with chance 0.1 and comes through with chance 0.9, and what happens to one copy has nothing to do with the others. So by rule 1b the chance of any one pattern is its three chances multiplied.</li>
+<li>No copy is flipped: 0.9 × 0.9 × 0.9 = 0.729.</li>
+<li>One particular copy is flipped and the other two are not: 0.1 × 0.9 × 0.9 = 0.081. The flipped copy can be the first, the second or the third, so by Tool 9 there are 3 such patterns, and together they have the chance 3 × 0.081 = 0.243.</li>
+<li>Two particular copies are flipped and the third is not: 0.1 × 0.1 × 0.9 = 0.009. There are 3 ways to choose the two, which gives 3 × 0.009 = 0.027.</li>
+<li>All three are flipped: 0.1 × 0.1 × 0.1 = 0.001.</li>
+<li>Check with rule 1a: 0.729 + 0.243 + 0.027 + 0.001 = 1.</li>
+</ol>
+<p>The vote comes out right in lines 2 and 3 and wrong in lines 4 and 5, so the chance of a wrong bit is 0.027 + 0.001 = 0.028. That is the 28 in a thousand of lesson 6, down from 100 in a thousand with no code.</p>
+<h2 id="step-2"><i>Step 2</i><span>The chance of exactly k flips among n bits</span></h2>
+<p>Step 1 did one kind of sum four times over, and the same sum works for any number of bits. Let&rsquo;s say you send n bits down a line with flip chance f, and you want the chance that exactly k of them are flipped.</p>
+<ol>
+<li>Fix which k bits are the flipped ones. Each of them is flipped with chance f, and each of the other n − k comes through with chance 1 − f. By rule 1b the chance of this one pattern is f multiplied k times and 1 − f multiplied n − k times, which rule 7b writes as f<sup>k</sup> × (1 − f)<sup>n − k</sup>.</li>
+<li>Every pattern with k flips has that same chance, wherever its flips are.</li>
+<li>By Tool 9 the number of such patterns is n choose k.</li>
+<li>The patterns are different things that can happen to the block, and only one of them does happen, so their chances add, as the cells of a row do in rule 5b.</li>
+</ol>
+<div class="slip" id="r-46"><span>chance of exactly k flips among n bits = (n choose k) × f<sup>k</sup> × (1 − f)<sup>n − k</sup></span><b>(46)</b></div>
+
+<p>With n = 3 and f = 0.1 this gives the lines of Step 1 back. For two flips it reads 3 × 0.1<sup>2</sup> × 0.9<sup>1</sup> = 3 × 0.01 × 0.9 = 0.027.</p>
+<h2 id="step-3"><i>Step 3</i><span>Five copies, seven copies, and the rate</span></h2>
+<p>With n copies, where n is an odd number, the vote goes wrong when more than half of the copies are flipped.</p>
+<div class="slip odd" id="r-47"><span>chance that a vote over n copies goes wrong = formula (46) for every k above half of n, added up</span><b>(47)</b></div>
+
+<p>Take five copies on the same line. The vote fails with 3, 4 or 5 flips.</p>
+<ol>
+<li>Three flips: 5 choose 3 = (5 × 4 × 3) ÷ (3 × 2 × 1) = 60 ÷ 6 = 10, and 10 × 0.1<sup>3</sup> × 0.9<sup>2</sup> = 10 × 0.001 × 0.81 = 0.0081.</li>
+<li>Four flips: 5 × 0.1<sup>4</sup> × 0.9 = 5 × 0.0001 × 0.9 = 0.00045.</li>
+<li>Five flips: 0.1<sup>5</sup> = 0.00001.</li>
+<li>Together: 0.0081 + 0.00045 + 0.00001 = 0.00856, which is about 9 in a thousand.</li>
+</ol>
+<p>Now seven copies. The vote fails with 4, 5, 6 or 7 flips, and the counts are in the last row of the table in Tool 9.</p>
+<ol>
+<li>Four flips: 35 × 0.1<sup>4</sup> × 0.9<sup>3</sup> = 35 × 0.0001 × 0.729 = 0.0025515.</li>
+<li>Five flips: 21 × 0.1<sup>5</sup> × 0.9<sup>2</sup> = 21 × 0.00001 × 0.81 = 0.0001701.</li>
+<li>Six flips: 7 × 0.1<sup>6</sup> × 0.9 = 7 × 0.000001 × 0.9 = 0.0000063.</li>
+<li>Seven flips: 0.1<sup>7</sup> = 0.0000001.</li>
+<li>Together: 0.0025515 + 0.0001701 + 0.0000063 + 0.0000001 = 0.002728, which is about 3 in a thousand.</li>
+</ol>
+<p>Those are the numbers of lesson 6, and the price for them is in the rate.</p>
+<div class="slip" id="r-48"><span>rate of a code = message bits ÷ sent bits</span><b>(48)</b></div>
+
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>Copies</th>
+<th>1</th>
+<th>3</th>
+<th>5</th>
+<th>7</th>
+<th>9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rate</td>
+<td>1</td>
+<td>0.333</td>
+<td>0.2</td>
+<td>0.143</td>
+<td>0.111</td>
+</tr>
+<tr>
+<td>Chance of a wrong bit</td>
+<td>0.1</td>
+<td>0.028</td>
+<td>0.00856</td>
+<td>0.002728</td>
+<td>0.000891</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every two extra copies cut the errors to about a third, and every two extra copies also push the rate further toward 0. Now compare the last column with the capacity of this line, which part 4 found to be 0.531. Nine copies use a ninth of the line and still get about 9 bits in ten thousand wrong. The rest of this part is about how the gap between 0.111 and 0.531 can be closed.</p>
+<h2 id="step-4"><i>Step 4</i><span>One check bit finds an error and cannot place it</span></h2>
+<p>Repeating protects every bit by itself. The other road is to protect several bits together, and the smallest step on that road is one check bit. Let&rsquo;s say you send four message bits and add a fifth bit by rule 10d, so that the five bits always hold an even number of 1s. For the message 1, 0, 1, 1 the check bit is 1, and you send 1, 0, 1, 1, 1.</p>
+<p>Your friend counts the 1s in what arrives. If one bit was flipped on the way, the count is odd, by rule 10c, and he knows that something went wrong. What he does not know is which of the five bits it was, because a flip in any of them makes the count odd in the same way. So one check bit can find an error and cannot repair it. It also has a blind spot. Two flips turn the count even again, and such a block passes his check although it is wrong.</p>
+<p>Formula (46) with n = 5 and f = 0.1 says how often each case comes up.</p>
+<ol>
+<li>No flips: 0.9<sup>5</sup> = 0.59049. The block is right and passes.</li>
+<li>One, three or five flips, which he notices: 5 × 0.1 × 0.9<sup>4</sup> + 10 × 0.1<sup>3</sup> × 0.9<sup>2</sup> + 0.1<sup>5</sup> = 0.32805 + 0.0081 + 0.00001 = 0.33616.</li>
+<li>Two or four flips, which pass unnoticed: 10 × 0.1<sup>2</sup> × 0.9<sup>3</sup> + 5 × 0.1<sup>4</sup> × 0.9 = 0.0729 + 0.00045 = 0.07335.</li>
+<li>Check with rule 1a: 0.59049 + 0.33616 + 0.07335 = 1.</li>
+</ol>
+<p>The rate is 4 ÷ 5 = 0.8, which is high. On a line where your friend can ask you to send a block again, noticing is all he needs, and the last digit of a barcode in lesson 6 is used in that way. But on a line with no way back he has to repair the block himself, and for that he has to learn where the flip is.</p>
+<h2 id="step-5"><i>Step 5</i><span>The Hamming code: three check bits that point at the error</span></h2>
+<p>Richard Hamming&rsquo;s idea was to use several check bits and to let each of them guard a different group of bits, with the groups overlapping. Take four message bits and three check bits, and draw three circles that overlap. Message bit 1 goes where circles 1 and 2 overlap, message bit 2 where circles 1 and 3 overlap, message bit 3 where circles 2 and 3 overlap, and message bit 4 goes in the middle, inside all three. Each circle then has one place left that belongs to it alone, and its check bit goes there.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>Circle</th>
+<th>Message bits inside it</th>
+<th>Its own check bit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Circle 1</td>
+<td>1, 2 and 4</td>
+<td>check bit 1</td>
+</tr>
+<tr>
+<td>Circle 2</td>
+<td>1, 3 and 4</td>
+<td>check bit 2</td>
+</tr>
+<tr>
+<td>Circle 3</td>
+<td>2, 3 and 4</td>
+<td>check bit 3</td>
+</tr>
+</tbody>
+</table></div>
+<p>By (T10) you set each check bit so that its circle holds an even number of 1s. Let&rsquo;s say your message is 1, 0, 1, 1.</p>
+<ol>
+<li>Circle 1 holds message bits 1, 2 and 4, which are 1, 0, 1. That is two 1s, an even number, so check bit 1 is 0.</li>
+<li>Circle 2 holds message bits 1, 3 and 4, which are 1, 1, 1. Three 1s is odd, so check bit 2 is 1.</li>
+<li>Circle 3 holds message bits 2, 3 and 4, which are 0, 1, 1. That is two 1s, so check bit 3 is 0.</li>
+<li>You send the seven bits 1, 0, 1, 1, 0, 1, 0, with the message first and the check bits after it.</li>
+</ol>
+<figure data-scene="circles">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="venn" aria-hidden="true">
+<span class="circle k1"></span>
+<span class="circle k2 odd"></span>
+<span class="circle k3 odd"></span>
+<b class="badge t1">Circle 1<em class="verdict">even</em></b>
+<b class="badge t2">Circle 2<em class="verdict odd">odd</em></b>
+<b class="badge t3">Circle 3<em class="verdict odd">odd</em></b>
+<i class="bit m m1">1</i>
+<i class="bit m m2">0</i>
+<i class="bit m m3 sent hide">1</i>
+<i class="bit m m3 got">0<em class="ring"></em></i>
+<i class="bit m m4">1</i>
+<i class="bit c c1">0</i>
+<i class="bit c c2">1</i>
+<i class="bit c c3">0</i>
+</div>
+</div>
+</div>
+<span class="scene-note">Odd circles find the bit</span>
+</div>
+<figcaption>One block of the Hamming code in its three circles. The four pale tiles are the message bits 1, 0, 1, 1: bit 1 at the upper left, bit 2 at the upper right, bit 3 at the bottom and bit 4 in the middle. The three dark tiles are the check bits, one in each circle. On the line message bit 3 was flipped from 1 to 0. Circle 1 still holds an even number of 1s, and circles 2 and 3 now hold an odd number. The only bit that lies in circles 2 and 3 and outside circle 1 is the flipped one, framed in red.</figcaption>
+</figure>
+
+<p>Now let&rsquo;s say message bit 3 is flipped on the way, so your friend receives 1, 0, 0, 1, 0, 1, 0. He counts the 1s in each circle, with its check bit included.</p>
+<ol>
+<li>Circle 1 holds message bits 1, 2, 4 and check bit 1, which are 1, 0, 1, 0. Two 1s, even.</li>
+<li>Circle 2 holds message bits 1, 3, 4 and check bit 2, which are 1, 0, 1, 1. Three 1s, odd.</li>
+<li>Circle 3 holds message bits 2, 3, 4 and check bit 3, which are 0, 0, 1, 0. One 1, odd.</li>
+</ol>
+<p>By rule 10c a flipped bit turns every circle it sits in from even to odd and leaves the other circles alone. So the flipped bit sits in circles 2 and 3 and not in circle 1, and message bit 3 is the only bit that does. He flips it back and reads 1, 0, 1, 1.</p>
+<p>This works for every bit, because no two of the seven bits sit in the same set of circles.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>Circles that come out odd</th>
+<th>The bit that was flipped</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td>1 only</td>
+<td>check bit 1</td>
+</tr>
+<tr>
+<td>2 only</td>
+<td>check bit 2</td>
+</tr>
+<tr>
+<td>3 only</td>
+<td>check bit 3</td>
+</tr>
+<tr>
+<td>1 and 2</td>
+<td>message bit 1</td>
+</tr>
+<tr>
+<td>1 and 3</td>
+<td>message bit 2</td>
+</tr>
+<tr>
+<td>2 and 3</td>
+<td>message bit 3</td>
+</tr>
+<tr>
+<td>1, 2 and 3</td>
+<td>message bit 4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Whichever single bit is flipped, the pattern of odd circles names it. The code sends 4 message bits in 7, so by (48) its rate is 4 ÷ 7 = 0.571, against 0.333 for three copies. Both repair one flip per block, but a block of the three-copy code is 3 sent bits and a block of this code is 7, so that comparison is not an even one yet. Step 8 does it properly.</p>
+<h2 id="step-6"><i>Step 6</i><span>Why three check bits are the right number for seven bits</span></h2>
+<p>Each of your friend&rsquo;s three circles comes out even or odd, so by formula (1) there are 2<sup>3</sup> = 8 patterns he can see. He needs one pattern that says no flip, and a different pattern for every bit that might have been flipped. With a block of 7 bits that makes 1 + 7 = 8 patterns, and the table of Step 5 uses all eight. Nothing is wasted and nothing is missing.</p>
+<p>The same count works for any number of check bits.</p>
+<div class="slip odd" id="r-49"><span>2<sup>number of check bits</sup> ≥ block length + 1, for a code that can place one flip</span><b>(49)</b></div>
+
+<p>With r check bits the longest block has 2<sup>r</sup> − 1 bits, and the bits that are not check bits carry the message.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>Check bits</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block length</td>
+<td>3</td>
+<td>7</td>
+<td>15</td>
+<td>31</td>
+<td>63</td>
+</tr>
+<tr>
+<td>Message bits</td>
+<td>1</td>
+<td>4</td>
+<td>11</td>
+<td>26</td>
+<td>57</td>
+</tr>
+<tr>
+<td>Rate</td>
+<td>0.333</td>
+<td>0.571</td>
+<td>0.733</td>
+<td>0.839</td>
+<td>0.905</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first column is a code you know already. One message bit with two check bits is the three-copy code of Step 1, because a circle that holds one message bit and one check bit makes the check bit a copy of the message bit. Hamming&rsquo;s paper of 1950 gave the whole family. The rate climbs toward 1 as the blocks get longer, but every block still survives only one flip, and a longer block is hit by two flips more often. So this family alone does not reach Shannon&rsquo;s limit, and Step 8 shows the trouble in numbers.</p>
+<h2 id="step-7"><i>Step 7</i><span>Codewords, and how far apart they are</span></h2>
+<p>The blocks that a code allows you to send are its codewords. The Hamming code has 2<sup>4</sup> = 16 of them, one for each message of four bits, out of the 2<sup>7</sup> = 128 blocks of seven bits that exist. What makes the code work is that any two of its codewords differ in at least 3 places.</p>
+<ol>
+<li>Two codewords cannot differ in 1 place only. If they did, flipping that one bit of a codeword would give another codeword, with all circles even. But every bit sits in at least one circle, and by rule 10c a single flip turns that circle odd.</li>
+<li>They cannot differ in 2 places only either. By the table of Step 5 the two bits sit in different sets of circles, so some circle holds one of them and not the other, and flipping both turns that circle odd.</li>
+<li>So any two codewords differ in at least 3 places. Some differ in exactly 3, for example 0000000 and 1110000, so 3 is the smallest gap.</li>
+</ol>
+<p>Now let&rsquo;s say one bit of your codeword is flipped on the way. What arrives differs from your codeword in 1 place. Every other codeword differs from yours in at least 3 places, and one flip can bring the block at most one place closer to it, so it still differs from what arrived in at least 2. Your codeword is the closest one, and a friend who picks the closest codeword is right. The same argument with more flips gives the general rule.</p>
+<div class="slip" id="r-50"><span>a code whose codewords differ in at least 2 × t + 1 places can repair up to t flips in a block</span><b>(50)</b></div>
+
+<p>The three-copy code has the two codewords 000 and 111, which differ in 3 places, so it repairs 1 flip. The codewords of the five-copy code differ in 5 places, so it repairs 2, and the seven-copy code repairs 3. The Hamming code has a gap of 3 and repairs 1.</p>
+<p>There is one more thing to see in these counts. Give every codeword its own cloud, made of the codeword and the 7 blocks that are one flip away from it, so a cloud holds 1 + 7 = 8 blocks. By line 3 no block can be in two clouds, because two codewords that were both within one flip of it would differ in at most 2 places. So the clouds of the 16 codewords hold 16 × 8 = 128 different blocks, and that is every block of seven bits there is.</p>
+<div class="slip odd" id="r-51"><span>number of codewords × (1 + block length) ≤ 2<sup>block length</sup>, for a code that repairs one flip</span><b>(51)</b></div>
+
+<p>The Hamming code meets (51) with the two sides equal. Whatever arrives lies in exactly one cloud, so your friend always has an answer, and no code of this length that repairs one flip can have more codewords. Shannon&rsquo;s paper of 1948 already shows this code, with the credit to Hamming, as its example of a code that fits its line with nothing to spare.</p>
+<h2 id="step-8"><i>Step 8</i><span>How the Hamming code does on a real line</span></h2>
+<p>On the line that flips one bit in ten, a block of seven is read right when it has no flip or one flip. By (46):</p>
+<ol>
+<li>No flip: 0.9<sup>7</sup> = 0.4783.</li>
+<li>One flip: 7 × 0.1 × 0.9<sup>6</sup> = 7 × 0.1 × 0.5314 = 0.3720.</li>
+<li>The block is right with chance 0.4783 + 0.3720 = 0.8503, and wrong with chance 1 − 0.8503 = 0.1497.</li>
+</ol>
+<p>About 15 blocks in a hundred come out wrong, which is poor. Put that beside two other ways of sending four message bits down the same line. With no code all four arrive right with chance 0.9<sup>4</sup> = 0.6561. With three copies each bit is right with chance 1 − 0.028 = 0.972, by Step 1, and all four with chance 0.972<sup>4</sup> = 0.8926.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>Four message bits sent</th>
+<th>Sent bits</th>
+<th>Rate</th>
+<th>Chance that the four are not all right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>with no code</td>
+<td>4</td>
+<td>1</td>
+<td>0.3439</td>
+</tr>
+<tr>
+<td>as three copies of each</td>
+<td>12</td>
+<td>0.333</td>
+<td>0.1074</td>
+</tr>
+<tr>
+<td>in one Hamming block</td>
+<td>7</td>
+<td>0.571</td>
+<td>0.1497</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Hamming code gets more blocks wrong than three copies do, 15 in a hundred against 11, but it sends the same four bits with 7 sent bits where three copies need 12. So sharing the check bits pays. Still, neither result is good, and the reason is the same for both. On this line two or more flips in a block of seven have the chance 0.1497, and a code that repairs one flip per block is beaten every time that happens.</p>
+<p>On a better line the picture changes. With a flip chance of one in a hundred the same sums give 0.0394 with no code, 0.0012 with three copies and 0.0020 with the Hamming code. Worked example 5 goes through them.</p>
+<h2 id="step-9"><i>Step 9</i><span>Long blocks: the number of flips keeps to its average</span></h2>
+<p>Short blocks fail because the noise in a short block is lumpy. Seven bits on this line carry 0.7 flips on average, and yet two or more turn up in 15 blocks out of a hundred. Lesson 7 said that long blocks behave better, and formula (46) can show it. Let&rsquo;s say you send a block of n bits down the line that flips one in ten, and you ask how likely it is that between 7 and 13 in a hundred of its bits are flipped.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>Block length n</th>
+<th>10</th>
+<th>100</th>
+<th>1,000</th>
+<th>10,000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Numbers of flips that count as close</td>
+<td>1</td>
+<td>7 to 13</td>
+<td>70 to 130</td>
+<td>700 to 1,300</td>
+</tr>
+<tr>
+<td>Chance that the block is that close</td>
+<td>0.387</td>
+<td>0.759</td>
+<td>0.9987</td>
+<td>above 0.999999</td>
+</tr>
+</tbody>
+</table></div>
+<p>For n = 10 the entry is formula (46) used once: 10 × 0.1 × 0.9<sup>9</sup> = 10 × 0.1 × 0.38742 = 0.387. The other entries add up formula (46) over many values of k, 61 of them for n = 1,000, and a computer did that, because the sums are long but not hard. The table says in numbers what lesson 7 said in words. Nobody can say which bits of a long block will be flipped, but how many will be flipped is close to certain, and in a block of a thousand it is close to a hundred.</p>
+<h2 id="step-10"><i>Step 10</i><span>Counting the patterns of flips</span></h2>
+<p>If the line flips about a hundred bits of a thousand, how many different patterns of flips can it produce? Tool 9 could count them one number of flips at a time, and formula (9) gives a short way to the size of the result. Let&rsquo;s say a block has n bits and you count the patterns with at most k flips, where k is at most half of n. Write g for the share k ÷ n, and imagine for a moment a line whose flip chance is exactly g.</p>
+<ol>
+<li>On that line one pattern with exactly k flips has the chance g<sup>k</sup> × (1 − g)<sup>n − k</sup>, by line 1 of Step 2.</li>
+<li>The information in such a pattern is log<sub>2</sub> of 1 divided by its chance, by (5). Rule (A) turns the log of a product into a sum of logs, so the information is k × log<sub>2</sub>(1 ÷ g) + (n − k) × log<sub>2</sub>(1 ÷ (1 − g)).</li>
+<li>Put g × n in place of k and (1 − g) × n in place of n − k. The information is n × (g × log<sub>2</sub>(1 ÷ g) + (1 − g) × log<sub>2</sub>(1 ÷ (1 − g))), and the bracket is formula (9). So the information is n × h(g) bits.</li>
+<li>Turn that around with (T4) and rule 7a. The chance of one such pattern is 2<sup>−n × h(g)</sup>.</li>
+<li>A pattern with fewer flips is at least as likely on that line. Each flip less swaps a factor g for a factor 1 − g, and 1 − g is not the smaller of the two as long as g is at most a half. So every pattern with at most k flips has a chance of at least 2<sup>−n × h(g)</sup>.</li>
+<li>All these patterns are different things that can happen, so by rule 1a their chances add up to at most 1. That gives the number of patterns × 2<sup>−n × h(g)</sup> ≤ 1.</li>
+<li>Multiply both sides by 2<sup>n × h(g)</sup>.</li>
+</ol>
+<div class="slip" id="r-52"><span>number of patterns with at most k flips among n bits ≤ 2<sup>n × h(k ÷ n)</sup>, when k is at most half of n</span><b>(52)</b></div>
+
+<p>Check it on a small case. With n = 10 and k = 1 there are 1 + 10 = 11 patterns, one with no flip and ten with one flip. The right side is 2<sup>10 × 0.469</sup> = 2<sup>4.69</sup>, which lies between 2<sup>4</sup> = 16 and 2<sup>5</sup> = 32, and a calculator gives about 26. So 11 ≤ 26, as (52) says.</p>
+<p>Now the case of lesson 7. With n = 1,000 and k = 100 the right side is 2<sup>1,000 × 0.469</sup> = 2<sup>469</sup>. A computer that adds up the counts of Tool 9 finds that the patterns with at most 100 flips number about 2<sup>465</sup>, so for long blocks the bound sits close to the true count. A number like 2<sup>469</sup> has 142 digits. That is how many ways the line has of spoiling a block of a thousand bits without going over its average, and it is still next to nothing beside the 2<sup>1,000</sup> blocks that exist.</p>
+<h2 id="step-11"><i>Step 11</i><span>The count behind Shannon&rsquo;s limit</span></h2>
+<p>Now put Steps 7, 9 and 10 together for a long block on a line with flip chance f. Whatever codeword you send, what arrives is almost surely one of the blocks that lie about f × n flips away from it, by Step 9. Call those blocks the cloud of the codeword. By Step 10 a cloud holds about 2<sup>n × h(f)</sup> blocks. Your friend can tell your codeword from the others only if its cloud stays clear of theirs, as the clouds of Step 7 stayed clear of each other. There are 2<sup>n</sup> blocks in all, so the clouds of all the codewords together have to fit into 2<sup>n</sup>.</p>
+<div class="slip odd" id="r-53"><span>number of codewords × 2<sup>n × h(f)</sup> ≤ 2<sup>n</sup>, roughly</span><b>(53)</b></div>
+
+<ol>
+<li>Divide both sides by 2<sup>n × h(f)</sup>. By rules 7a and 3a, dividing by a power of two subtracts its power, so the number of codewords is at most 2<sup>n − n × h(f)</sup>.</li>
+<li>By (3), choosing one out of that many codewords takes n − n × h(f) message bits.</li>
+<li>By (48) the rate is the message bits divided by n, which is 1 − h(f).</li>
+</ol>
+<div class="slip" id="r-54"><span>rate ≤ 1 − h(f), which is the capacity (41) of the bit flip line</span><b>(54)</b></div>
+
+<p>So the capacity that part 4 found from mutual information comes out of a count as well. On the line that flips one in ten, a block of 1,000 bits has clouds of about 2<sup>469</sup> blocks, which leaves room for about 2<sup>1,000 − 469</sup> = 2<sup>531</sup> codewords. That is 531 message bits in 1,000 sent bits. Formula (51) was this same count in a case small enough to be done exactly, with clouds of 8 blocks, 128 blocks in all and 16 codewords.</p>
+<p>The word roughly in (53) is there for a reason. The edge of a cloud is not sharp. Step 9 says that the number of flips is close to f × n, not equal to it, so a proof has to say how close and has to count a band of patterns around the average. Shannon showed that for long blocks the band changes the power in (53) by as small a share of n as you want, and this page does not go through that part. What the count does show is the second half of the theorem as lesson 7 stated it. If you try to send at a rate above 1 − h(f), the clouds cannot all fit. They must overlap heavily, and no rule your friend could follow can sort out the overlaps.</p>
+<h2 id="step-12"><i>Step 12</i><span>Why codes that good exist</span></h2>
+<p>The first half of the theorem says that rates below the capacity can be reached, and Shannon&rsquo;s way of showing it is an unusual one. He did not build a code. He picked one at random and showed that it works.</p>
+<p>Let&rsquo;s say you want 2<sup>400</sup> codewords of 1,000 bits each, which is a rate of 0.4 on the line that flips one in ten. You choose every codeword by tossing a fair coin 1,000 times, and you give your friend the whole list. He follows this rule: he looks for a codeword that differs from what arrived in at most 120 places, and if there is exactly one, he takes it. Two things can go wrong.</p>
+<ol>
+<li>The line may flip more than 120 bits, and then your own codeword is out of his reach. Formula (46), added up by computer for every k above 120, puts the chance of that at 0.017.</li>
+<li>Some other codeword may lie within 120 places of what arrived. By (52), the blocks within 120 places of what arrived number at most 2<sup>1,000 × h(0.12)</sup>.</li>
+<li>h(0.12) by formula (9). For 0.12: 1 ÷ 0.12 = 8.33333, and log<sub>2</sub> 8.33333 = 0.92082 ÷ 0.30103 = 3.059. For 0.88: 1 ÷ 0.88 = 1.13636, and log<sub>2</sub> 1.13636 = 0.05552 ÷ 0.30103 = 0.184. So h(0.12) = 0.12 × 3.059 + 0.88 × 0.184 = 0.3671 + 0.1619 = 0.529. To stay on the safe side, take it as at most 0.53, and then at most 2<sup>530</sup> blocks are within his reach.</li>
+<li>Any one other codeword was chosen by coin tosses, so it is equally likely to be each of the 2<sup>1,000</sup> blocks. The chance that it is one of those 2<sup>530</sup> is 2<sup>530</sup> ÷ 2<sup>1,000</sup> = 2<sup>−470</sup>.</li>
+<li>There are fewer than 2<sup>400</sup> other codewords. The chance that at least one of them lands within reach is at most the sum of their chances, because adding counts a case twice when two of them land there and never counts a case too little. The sum is 2<sup>400</sup> × 2<sup>−470</sup> = 2<sup>−70</sup>.</li>
+</ol>
+<div class="slip odd" id="r-55"><span>chance of an error ≤ chance that the line flips more than the reach + number of codewords × blocks within reach ÷ 2<sup>n</sup></span><b>(55)</b></div>
+
+<p>Here that is 0.017 + 2<sup>−70</sup>. The second part is one chance in a number with 22 digits, and the first part is under 2 in a hundred. This was the average over all the lists that the coin could have produced, and an average cannot be below every one of its members, so at least one list does this well or better. So a code with a rate of 0.4 and under 2 wrong blocks in a hundred exists, on a line where nine copies ran at a rate of 0.111.</p>
+<p>Longer blocks shrink the first part as well. Take blocks of 10,000 bits, a reach of 1,100 flips and 2<sup>4,500</sup> codewords, which is a rate of 0.45. The chance that the line flips more than 1,100 bits is 0.0005, again by computer. Worked example 3 of part 4 found that h(0.11) is one half to three places, and it lies a shade under one half, so at most 2<sup>5,000</sup> blocks are within reach and the second part is 2<sup>4,500</sup> × 2<sup>5,000</sup> ÷ 2<sup>10,000</sup> = 2<sup>−500</sup>. As the blocks grow, the reach can be drawn closer to one flip in ten, and the rate can be pushed as near to 0.531 as you want while the errors keep shrinking. That is the first half of the theorem. A full proof needs more care than this page has taken, above all with line 1 for every block length at once, but its plan is the one you see here.</p>
+<p>Two things keep this from being the end of the story. A list of 2<sup>400</sup> random codewords cannot be stored anywhere, and your friend could not search it, so Shannon&rsquo;s code is a proof that good codes exist and not a code you can use. Finding codes that come close to the limit and can be decoded quickly took until the 1990s, as lesson 7 said.</p>
+<h2 id="step-13"><i>Step 13</i><span>A first look ahead: codes for qubits</span></h2>
+<p>The codes of this part lean on two things that a qubit does not allow. The repetition code copies a bit, and a qubit cannot be copied. The Hamming code has your friend read all seven bits and count, and reading a qubit disturbs it. Quantum error correction keeps the ideas and changes how they are carried out.</p>
+<p>The check survives best. A check bit never said what the message bits are. It said only whether a group of bits holds an even or an odd number of 1s. A quantum code measures that kind of fact about a group of qubits, even or odd, without learning any single qubit, and the pattern of odd checks still points at the error, as in Step 5. Topic 2 of the error correction shelf builds the first such code, which protects one qubit with three and is the three-copy code of Step 1 with the copying taken out. Topic 7 builds a quantum code from the Hamming code of this part. It uses the three circles twice, once to find bit flips and once to find the phase flips that the last step of part 4 mentioned, and it stores one qubit in seven. Topic 8 has the quantum twin of the count (51).</p>
+<p>The counting of Steps 10 to 12 moves over as well, and lesson 7 of the quantum page says what comes out of it. A quantum channel has more than one capacity, and for some of them the exact value is still unknown.</p>
+<div class="pager"><a class="btn slab" href="tools.html">Maths you need first</a><a class="btn go slab" href="examples-5.html">Worked examples <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results" data-spy><p>Results so far</p><ul><li><a href="maths-5.html#r-46"><span>chance of exactly k flips among n bits = (n choose k) × f<sup>k</sup> × (1 − f)<sup>n − k</sup></span><i>(46)</i></a></li><li><a href="maths-5.html#r-47"><span>chance that a vote over n copies goes wrong = formula (46) for every k above half of n, added up</span><i>(47)</i></a></li><li><a href="maths-5.html#r-48"><span>rate of a code = message bits ÷ sent bits</span><i>(48)</i></a></li><li><a href="maths-5.html#r-49"><span>2<sup>number of check bits</sup> ≥ block length + 1, for a code that can place one flip</span><i>(49)</i></a></li><li><a href="maths-5.html#r-50"><span>a code whose codewords differ in at least 2 × t + 1 places can repair up to t flips in a block</span><i>(50)</i></a></li><li><a href="maths-5.html#r-51"><span>number of codewords × (1 + block length) ≤ 2<sup>block length</sup>, for a code that repairs one flip</span><i>(51)</i></a></li><li><a href="maths-5.html#r-52"><span>number of patterns with at most k flips among n bits ≤ 2<sup>n × h(k ÷ n)</sup>, when k is at most half of n</span><i>(52)</i></a></li><li><a href="maths-5.html#r-53"><span>number of codewords × 2<sup>n × h(f)</sup> ≤ 2<sup>n</sup>, roughly</span><i>(53)</i></a></li><li><a href="maths-5.html#r-54"><span>rate ≤ 1 − h(f), which is the capacity (41) of the bit flip line</span><i>(54)</i></a></li><li><a href="maths-5.html#r-55"><span>chance of an error ≤ chance that the line flips more than the reach + number of codewords × blocks within reach ÷ 2<sup>n</sup></span><i>(55)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/scenes/circles.js?v=f81edee3"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The maths, part 2 · B3 Quantum information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>The maths</span></nav><p class="title">B3 · Quantum information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Steps in part 2</p><ol><li><a href="#step-1"><i>1</i>The doubt that one reading leaves</a></li><li><a href="#step-2"><i>2</i>The best reading gives the entropy</a></li><li><a href="#step-3"><i>3</i>The entropy of a few devices</a></li><li><a href="#step-4"><i>4</i>Both halves of a pure pair have the same entropy</a></li><li><a href="#step-5"><i>5</i>What a device knows and what a qubit holds</a></li><li><a href="#step-6"><i>6</i>Two systems: the pair, its halves, and what they share</a></li><li><a href="#step-7"><i>7</i>Relative entropy, the cost of a wrong belief</a></li><li><a href="#step-8"><i>8</i>Strong subadditivity</a></li><li><a href="#step-9"><i>9</i>A first look ahead</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html" aria-current="page"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 2 of 7</span>
+<p class="kicker">The maths</p>
+<h1>The entropy of a quantum state, and what two systems share</h1>
+<p>This part puts numbers on lesson 2. It finds the entropy of a qubit from the length of its arrow, explains why a device that chooses between 0 and plus fills a qubit with only 0.601 bits, and then follows the three quantities that are built from the entropy, which are mutual information, relative entropy and strong subadditivity. The formulas are numbered on from the ten of part 1.</p>
+<h2 id="step-1"><i>Step 1</i><span>The doubt that one reading leaves</span></h2>
+<p>Imagine your colleague hands you a qubit whose arrow you know, and you may choose the direction of your reading. How unsure are you of the answer before you read?</p>
+<ol>
+<li>Along Z the chance of 0 is (1 + z) ÷ 2, by (6). The number z is the shadow that the arrow throws on the Z direction, which is how far along that direction its tip lies.</li>
+<li>No direction is special. You can turn the whole ball until the direction you chose points up, and the same line holds with the shadow on your direction in place of z. Call that shadow c.</li>
+<li>The two answers then have the chances (1 + c) ÷ 2 and (1 − c) ÷ 2, and by (T12) the doubt about the answer is the entropy of those two chances.</li>
+</ol>
+<div class="slip" id="r-11"><span>doubt left by a reading = h((1 + c) ÷ 2), where c is the shadow of the arrow on the direction of the reading</span><b>(11)</b></div>
+
+<p>Take the device that makes 0 or plus. Its arrow is (0.5, 0, 0.5), so along Z the shadow is 0.5, the chance of 0 is 0.75, and the doubt is h(0.75) = 0.811 bits.</p>
+<h2 id="step-2"><i>Step 2</i><span>The best reading gives the entropy</span></h2>
+<p>By rule 12a the doubt is largest when the two chances are even, and it falls the further they move apart. So the best reading is the one with the longest shadow. A shadow is never longer than the arrow, and it is as long as the arrow when you read along the arrow itself. That sets c = r.</p>
+<div class="slip odd" id="r-12"><span>S(ρ) = h((1 + r) ÷ 2)</span><b>(12)</b></div>
+
+<p>This is the von Neumann entropy of a qubit, the doubt that is left when you choose the best reading there is. Only the length of the arrow comes into it, as lesson 2 said. For the device that makes 0 or plus, r = 0.7071 and (1 + 0.7071) ÷ 2 = 0.85355, and Tool 12 has h(0.85355) = 0.601 bits.</p>
+<figure data-scene="turning">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="globe" aria-hidden="true">
+<span class="disk"></span><i class="pole up">0</i><i class="pole down">1</i><i class="pole right">+</i><i class="pole left">−</i>
+<span class="arr mix" style="--r:0.7071;--t:-45deg"></span>
+<span class="turn t1 hide"><span class="axis" style="--t:45deg"></span><span class="piece fact s1">Shadow 0</span><span class="piece fact s2">Chance 0.5</span><span class="piece fact s3">Doubt 1 bit</span></span>
+<span class="turn t2 hide"><span class="axis" style="--t:-90deg"></span><span class="shade" style="--r:0.5;--t:-90deg"></span><span class="piece fact s1">Shadow 0.5</span><span class="piece fact s2">Chance 0.75</span><span class="piece fact s3">Doubt 0.811 bits</span></span>
+<span class="turn t3"><span class="axis" style="--t:-45deg"></span><span class="shade" style="--r:0.7071;--t:-45deg"></span><span class="piece fact s1">Shadow 0.7071</span><span class="piece fact s2">Chance 0.854</span><span class="piece fact s3">Doubt 0.601 bits</span></span>
+</div>
+</div>
+</div>
+<span class="scene-note">The best reading</span>
+</div>
+<figcaption>The white arrow is the state from the device that makes 0 or plus. The dashed line is the direction of the reading, and the red bar on it is the shadow of the arrow. When the reading runs along the arrow, the shadow is as long as the arrow, and the doubt is at its smallest, 0.601 bits.</figcaption>
+</figure>
+
+<p>By (8) the two chances in (12) are the two numbers λ of the table. So the entropy can be read off the table without any arrow, and that form also works for a pair of qubits or for anything larger, where the table has more numbers λ and no ball to draw.</p>
+<div class="slip" id="r-13"><span>S(ρ) = λ<sub>1</sub> × log<sub>2</sub>(1 ÷ λ<sub>1</sub>) + λ<sub>2</sub> × log<sub>2</sub>(1 ÷ λ<sub>2</sub>) + …</span><b>(13)</b></div>
+
+<p>It is formula (7) of page A4 with the numbers λ as the chances. Textbooks write it as −Tr(ρ log ρ).</p>
+<h2 id="step-3"><i>Step 3</i><span>The entropy of a few devices</span></h2>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>r</th>
+<th>S in bits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plus every time</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0 nine times in ten, 1 one time in ten</td>
+<td>0.8</td>
+<td>0.469</td>
+</tr>
+<tr>
+<td>0 or plus, even odds</td>
+<td>0.7071</td>
+<td>0.601</td>
+</tr>
+<tr>
+<td>0 three times in four, 1 one time in four</td>
+<td>0.5</td>
+<td>0.811</td>
+</tr>
+<tr>
+<td>0 or 1, even odds</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first line is the reason for choosing the best reading. If you read plus along Z you get a random answer, and yet nothing about the state is unknown, so its entropy has to be 0. The last line is the largest entropy a qubit can have, one bit, because no reading of a qubit has more than two answers.</p>
+<h2 id="step-4"><i>Step 4</i><span>Both halves of a pure pair have the same entropy</span></h2>
+<p>You and your colleague share a pair in a pure state with the four numbers <span class="mx" role="img" aria-label="α; β; γ; δ" style="--c:1"><i>α</i><i>β</i><i>γ</i><i>δ</i></span>. By (10) you know the table of your half. How does its entropy compare with hers? Take ordinary numbers without an i, which keeps the lines short.</p>
+<ol>
+<li>Your table by (10) has α × α + β × β and γ × γ + δ × δ on the diagonal, and α × γ + β × δ in both corners.</li>
+<li>The number m of (T10) is the product of the diagonal minus the product of the corners: m = (α × α + β × β) × (γ × γ + δ × δ) − (α × γ + β × δ) × (α × γ + β × δ).</li>
+<li>Multiply everything out. The products with α, α, γ, γ and with β, β, δ, δ appear once with a plus sign and once with a minus sign, so they cancel.</li>
+<li>What is left is α × α × δ × δ + β × β × γ × γ − 2 × α × β × γ × δ, and that is (α × δ − β × γ) × (α × δ − β × γ).</li>
+<li>For her half, β and γ trade places. The result of line 4 does not change.</li>
+<li>Both tables have the trace 1 and the same m, so by (T10) they have the same two numbers λ, and by (13) the same entropy.</li>
+</ol>
+<div class="slip odd" id="r-14"><span>S(your half) = S(her half), for a pair in a pure state</span><b>(14)</b></div>
+
+<p>The same holds for pure states of systems of any size, and worked example 4 of part 1 is a case with numbers.</p>
+<h2 id="step-5"><i>Step 5</i><span>What a device knows and what a qubit holds</span></h2>
+<p>Her device that makes 0 or plus tosses a fair coin on every run, so the device knows one full bit. The qubit holds only 0.601 bits. Step 4 explains why a qubit can hold less than its device knows and never more.</p>
+<p>Let&rsquo;s say the device makes <span class="ket">&#124;ψ<sub>1</sub>⟩</span> with chance p<sub>1</sub> and <span class="ket">&#124;ψ<sub>2</sub>⟩</span> with chance p<sub>2</sub>, and imagine that it keeps a note of its choice in a second qubit, 0 for the first state and 1 for the second. Imagine further that qubit and note together are in one pure state, the first pair with √p<sub>1</sub> in front of it plus the second pair with √p<sub>2</sub> in front of it.</p>
+<ol>
+<li>For anyone who has only the qubit, nothing has changed. If the note is read along Z, the qubit is <span class="ket">&#124;ψ<sub>1</sub>⟩</span> with chance p<sub>1</sub> and <span class="ket">&#124;ψ<sub>2</sub>⟩</span> with chance p<sub>2</sub>, which is what the device does.</li>
+<li>The two together are pure, so by (14) the entropy of the qubit is the entropy of the note.</li>
+<li>A reading of the note along Z gives 0 with chance p<sub>1</sub>, so it leaves the doubt h(p<sub>1</sub>).</li>
+<li>By Step 2 the entropy is the doubt of the best reading, and the reading along Z cannot be better than the best one. So the entropy of the note is at most h(p<sub>1</sub>).</li>
+</ol>
+<div class="slip" id="r-15"><span>S(ρ) ≤ h(p<sub>1</sub>), for a device that chooses between two pure states with the chances p<sub>1</sub> and p<sub>2</sub></span><b>(15)</b></div>
+
+<p>The two are equal when <span class="ket">&#124;ψ<sub>1</sub>⟩</span> and <span class="ket">&#124;ψ<sub>2</sub>⟩</span> are opposites, because then the note&rsquo;s table has nothing in its corners and Z is its best reading. The more the two states overlap, the less of the choice ends up in the qubit, and if they are the same state nothing does.</p>
+<h2 id="step-6"><i>Step 6</i><span>Two systems: the pair, its halves, and what they share</span></h2>
+<p>A pair of qubits has a table with four rows, and its entropy comes from its four numbers λ by (13). If the two qubits have nothing to do with each other, those four numbers are the products of the numbers of the two halves, and since the log of a product is a sum of logs, the entropies add. That is formula (6) of page A4 again.</p>
+<div class="slip odd" id="r-16"><span>S(A, B) = S(A) + S(B), for two separate systems</span><b>(16)</b></div>
+
+<p>When they are linked, the bookkeeping is the one from the two towns.</p>
+<div class="slip" id="r-17"><span>I(A ; B) = S(A) + S(B) − S(A, B)</span><b>(17)</b></div>
+
+<div class="slip odd" id="r-18"><span>S(A given B) = S(A, B) − S(B)</span><b>(18)</b></div>
+
+<p>Put two pairs next to each other. In the first, you and your friend hold the cards of lesson 5, the same random letter in both envelopes, 0 or 1 with even odds. In the second you hold a perfect pair of qubits.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th></th>
+<th>S(A)</th>
+<th>S(B)</th>
+<th>S(A, B)</th>
+<th>I(A ; B)</th>
+<th>S(A given B)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>two cards with the same letter</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>a perfect pair of qubits</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>−1</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the cards the pair has two equally likely cases, 00 and 11, so S(A, B) = 1. The perfect pair is one pure state, so S(A, B) = 0, although each half alone has the full bit. That gives the 2 shared bits of lesson 2, and it makes S(A given B) come out below zero. On page A4 that was impossible, because a conditional entropy was an average of entropies. A value below zero is a sure sign that the two systems are entangled, and part 7 finds out what the number is good for.</p>
+<h2 id="step-7"><i>Step 7</i><span>Relative entropy, the cost of a wrong belief</span></h2>
+<p>You believe that her device makes the state σ (the letter is called sigma), and in fact it makes ρ. On page A4 the cost of a wrong belief was the average cost with the planned chances minus the entropy. The same idea works here.</p>
+<ol>
+<li>Your belief σ has two special directions with the numbers μ<sub>1</sub> and μ<sub>2</sub> (the letter is called mu). If you were right, a reading along those directions would give its two answers with the chances μ<sub>1</sub> and μ<sub>2</sub>, so you plan to spend log<sub>2</sub>(1 ÷ μ<sub>1</sub>) on the first answer and log<sub>2</sub>(1 ÷ μ<sub>2</sub>) on the second.</li>
+<li>In fact the qubits are in the state ρ, and that reading gives its answers with other chances, p<sub>1</sub> and p<sub>2</sub>, by (2). So you spend p<sub>1</sub> × log<sub>2</sub>(1 ÷ μ<sub>1</sub>) + p<sub>2</sub> × log<sub>2</sub>(1 ÷ μ<sub>2</sub>) on average.</li>
+<li>Someone who knew the state would need only S(ρ).</li>
+</ol>
+<div class="slip" id="r-19"><span>S(ρ ‖ σ) = p<sub>1</sub> × log<sub>2</sub>(1 ÷ μ<sub>1</sub>) + p<sub>2</sub> × log<sub>2</sub>(1 ÷ μ<sub>2</sub>) − S(ρ)</span><b>(19)</b></div>
+
+<p>Let&rsquo;s say you believe the device makes plus nine times in ten and minus one time in ten, and in fact it makes 0 every time. A reading of 0 along X gives plus and minus with even odds, so p<sub>1</sub> = p<sub>2</sub> = 0.5. The planned costs are log<sub>2</sub>(1 ÷ 0.9) = 0.152 and log<sub>2</sub> 10 = 3.322, and S(ρ) = 0. So S(ρ ‖ σ) = 0.5 × 0.152 + 0.5 × 3.322 − 0 = 1.737 bits.</p>
+<p>The result is never below 0, and the reason has two parts that you already have. Write H(p) for the entropy of the two chances p<sub>1</sub> and p<sub>2</sub>, and split (19) into two brackets.</p>
+<ol>
+<li>S(ρ ‖ σ) = (p<sub>1</sub> × log<sub>2</sub>(1 ÷ μ<sub>1</sub>) + p<sub>2</sub> × log<sub>2</sub>(1 ÷ μ<sub>2</sub>) − H(p)) + (H(p) − S(ρ)).</li>
+<li>The first bracket is the relative entropy of page A4 between the chances p and the planned chances μ. By rule 12b it is not below 0.</li>
+<li>The second bracket compares the doubt of one particular reading with the doubt of the best reading. By Step 2 it is not below 0 either.</li>
+</ol>
+<div class="slip odd" id="r-20"><span>S(ρ ‖ σ) ≥ 0, and it is 0 only when σ is the same as ρ</span><b>(20)</b></div>
+
+<p>What does the number tell you in practice? Lesson 2 called it the speed at which evidence against your belief piles up. If you test n qubits and set up the best joint reading, the chance that you still hold on to the wrong belief falls about as fast as 2<sup>−n × S(ρ ‖ σ)</sup>. That statement was proved in two steps, in 1991 and 2000, and it is called the quantum Stein lemma. This page uses it without going through the proof.</p>
+<p>One consequence costs nothing extra. If σ is the state in which A and B have nothing to do with each other, with the same halves as the real pair, then (19) turns into S(A) + S(B) − S(A, B), because the logs of products split into sums. So the mutual information is a relative entropy, and by (20) it cannot be below 0.</p>
+<div class="slip" id="r-21"><span>S(A, B) ≤ S(A) + S(B)</span><b>(21)</b></div>
+
+<h2 id="step-8"><i>Step 8</i><span>Strong subadditivity</span></h2>
+<p>Lesson 2 said that looking at more cannot leave you knowing less. With three systems A, B and C, this is the statement in terms of (17).</p>
+<div class="slip odd" id="r-22"><span>I(A ; B and C) ≥ I(A ; B)</span><b>(22)</b></div>
+
+<p>Books often print it with entropies only. To get there, write both sides out.</p>
+<ol>
+<li>The left side is S(A) + S(B, C) − S(A, B, C).</li>
+<li>The right side is S(A) + S(B) − S(A, B).</li>
+<li>Subtract the right side from the left. S(A) cancels, and S(B, C) − S(A, B, C) − S(B) + S(A, B) is left, which must not be below 0.</li>
+</ol>
+<div class="slip" id="r-23"><span>S(A, B) + S(B, C) ≥ S(A, B, C) + S(B)</span><b>(23)</b></div>
+
+<p>For ordinary chances (23) is the statement that a conditional entropy never goes up when you learn more, and page A4 proved it with Gibbs&rsquo; inequality. For qubits that proof breaks down, because the special directions of the four tables do not fit together. Elliott Lieb and Mary Beth Ruskai found the proof in 1973, and it is long, so this page uses the result and checks it on two cases.</p>
+<p>Take three qubits in the state GHZ, which is 000 and 111 with 0.7071 in front of each. Any one qubit has the entropy 1. Any two of them are 00 or 11 with even odds, which has the entropy 1. All three together are pure, which has the entropy 0. Then I(A ; B) = 1 + 1 − 1 = 1 and I(A ; B and C) = 1 + 1 − 0 = 2, so (22) holds with room to spare. Worked example 5 does the same for the state W.</p>
+<h2 id="step-9"><i>Step 9</i><span>A first look ahead</span></h2>
+<p>Everything on the rest of this page is made of these pieces. The entropy of one half of a pure pair is the amount of entanglement, in part 5. The relative entropy never grows when something happens to both states, and parts 4 and 6 use rules of that kind. The gap between what a device knows and what a qubit holds becomes Holevo&rsquo;s bound in part 7, and the minus sign in the last table becomes the number of qubits that a noisy channel can carry.</p>
+<div class="pager"><a class="btn slab" href="tools.html">Maths you need first</a><a class="btn go slab" href="examples-2.html">Worked examples <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results" data-spy><p>Results so far</p><ul><li><a href="maths-2.html#r-11"><span>doubt left by a reading = h((1 + c) ÷ 2), where c is the shadow of the arrow on the direction of the reading</span><i>(11)</i></a></li><li><a href="maths-2.html#r-12"><span>S(ρ) = h((1 + r) ÷ 2)</span><i>(12)</i></a></li><li><a href="maths-2.html#r-13"><span>S(ρ) = λ<sub>1</sub> × log<sub>2</sub>(1 ÷ λ<sub>1</sub>) + λ<sub>2</sub> × log<sub>2</sub>(1 ÷ λ<sub>2</sub>) + …</span><i>(13)</i></a></li><li><a href="maths-2.html#r-14"><span>S(your half) = S(her half), for a pair in a pure state</span><i>(14)</i></a></li><li><a href="maths-2.html#r-15"><span>S(ρ) ≤ h(p<sub>1</sub>), for a device that chooses between two pure states with the chances p<sub>1</sub> and p<sub>2</sub></span><i>(15)</i></a></li><li><a href="maths-2.html#r-16"><span>S(A, B) = S(A) + S(B), for two separate systems</span><i>(16)</i></a></li><li><a href="maths-2.html#r-17"><span>I(A ; B) = S(A) + S(B) − S(A, B)</span><i>(17)</i></a></li><li><a href="maths-2.html#r-18"><span>S(A given B) = S(A, B) − S(B)</span><i>(18)</i></a></li><li><a href="maths-2.html#r-19"><span>S(ρ ‖ σ) = p<sub>1</sub> × log<sub>2</sub>(1 ÷ μ<sub>1</sub>) + p<sub>2</sub> × log<sub>2</sub>(1 ÷ μ<sub>2</sub>) − S(ρ)</span><i>(19)</i></a></li><li><a href="maths-2.html#r-20"><span>S(ρ ‖ σ) ≥ 0, and it is 0 only when σ is the same as ρ</span><i>(20)</i></a></li><li><a href="maths-2.html#r-21"><span>S(A, B) ≤ S(A) + S(B)</span><i>(21)</i></a></li><li><a href="maths-2.html#r-22"><span>I(A ; B and C) ≥ I(A ; B)</span><i>(22)</i></a></li><li><a href="maths-2.html#r-23"><span>S(A, B) + S(B, C) ≥ S(A, B, C) + S(B)</span><i>(23)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/scenes/turning.js?v=0f5246d1"></script>
+</body>
+</html>

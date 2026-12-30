@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice, part 5 · A4 Information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Background</a><span aria-hidden="true">›</span><a href="index.html">A4 Information theory</a><span aria-hidden="true">›</span><span>Practice</span></nav><p class="title">A4 · Information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Practice, part 5</p><ol><li><a href="#practice-sums"><i></i>Practice sums</a></li><li><a href="#common-mistakes"><i></i>Common mistakes</a></li><li><a href="#all-results-on-one-sheet"><i></i>All results on one sheet</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html" aria-current="page"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 5 of 5</span>
+<p class="kicker">Practice</p>
+<h1>Codes: repetition, parity checks, the Hamming code, and the idea behind Shannon&#x27;s theorem</h1>
+<h2 id="practice-sums">Practice sums</h2>
+<ol class="asks">
+<li><p>You send every bit three times down a line that flips three bits in ten. What is the chance of a wrong bit after the vote?</p><details><summary class="tag">Solution</summary><p>By (47) the vote fails with 2 or 3 flips: 3 × 0.3<sup>2</sup> × 0.7 + 0.3<sup>3</sup> = 0.189 + 0.027 = 0.216. That is down from 0.3 with no code, a small gain for a third of the rate.</p></details></li>
+<li><p>Work out 9 choose 2 and 9 choose 7.</p><details><summary class="tag">Solution</summary><p>By (T9), 9 choose 2 = (9 × 8) ÷ (2 × 1) = 72 ÷ 2 = 36. By rule 9c, choosing 7 places out of 9 is the same job as choosing the 2 to leave, so 9 choose 7 is 36 as well.</p></details></li>
+<li><p>You send every bit four times, and your friend tosses a coin when the vote is tied. Work out the chance of a wrong bit on the line that flips one in ten, and compare it with three copies.</p><details><summary class="tag">Solution</summary><p>Three or four flips are wrong for sure: 4 × 0.1<sup>3</sup> × 0.9 + 0.1<sup>4</sup> = 0.0036 + 0.0001 = 0.0037. Two flips make a tie. There are 4 choose 2 = (4 × 3) ÷ (2 × 1) = 6 ways to place them, so the chance of a tie is 6 × 0.1<sup>2</sup> × 0.9<sup>2</sup> = 6 × 0.01 × 0.81 = 0.0486. The coin gets half of the ties wrong, so the chance of a wrong bit is 0.0037 + 0.0486 ÷ 2 = 0.0037 + 0.0243 = 0.028. That is what three copies gave. The fourth copy bought nothing, which is why the repetition code uses odd numbers of copies.</p></details></li>
+<li><p>What is the chance of exactly two flips in a block of seven bits on the line that flips one in ten?</p><details><summary class="tag">Solution</summary><p>By (46) and the table of Tool 9: 21 × 0.1<sup>2</sup> × 0.9<sup>5</sup> = 21 × 0.01 × 0.59049 = 0.1240.</p></details></li>
+<li><p>Encode the message 1, 1, 0, 1 with the Hamming code.</p><details><summary class="tag">Solution</summary><p>Circle 1 holds message bits 1, 2, 4, which are 1, 1, 1. Three 1s, so check bit 1 is 1. Circle 2 holds message bits 1, 3, 4, which are 1, 0, 1. Two 1s, so check bit 2 is 0. Circle 3 holds message bits 2, 3, 4, which are 1, 0, 1. Two 1s, so check bit 3 is 0. You send 1, 1, 0, 1, 1, 0, 0.</p></details></li>
+<li><p>Your friend receives 0, 1, 0, 1, 1, 0, 0. Which message was sent, if at most one bit was flipped?</p><details><summary class="tag">Solution</summary><p>Circle 1: message bits 1, 2, 4 and check bit 1 are 0, 1, 1, 1. Three 1s, odd. Circle 2: message bits 1, 3, 4 and check bit 2 are 0, 0, 1, 0. One 1, odd. Circle 3: message bits 2, 3, 4 and check bit 3 are 1, 0, 1, 0. Two 1s, even. Circles 1 and 2 are odd, which names message bit 1. Flipped back, the block is 1, 1, 0, 1, 1, 0, 0, the block of sum 5, and the message is 1, 1, 0, 1.</p></details></li>
+<li><p>He receives 1, 1, 1, 1, 1, 1, 0. Which message was sent, if at most one bit was flipped?</p><details><summary class="tag">Solution</summary><p>Circle 1: message bits 1, 2, 4 and check bit 1 are 1, 1, 1, 1. Four 1s, even. Circle 2: message bits 1, 3, 4 and check bit 2 are 1, 1, 1, 1. Four 1s, even. Circle 3: message bits 2, 3, 4 and check bit 3 are 1, 1, 1, 0. Three 1s, odd. Only circle 3 is odd, so check bit 3 was flipped, and the message is 1, 1, 1, 1.</p></details></li>
+<li><p>A code of the Hamming family has 5 check bits. Find its block length, its message bits and its rate.</p><details><summary class="tag">Solution</summary><p>By (49) with its two sides equal, the block length is 2<sup>5</sup> − 1 = 31. The message bits are 31 − 5 = 26, and by (48) the rate is 26 ÷ 31 = 0.839.</p></details></li>
+<li><p>(Think) Can three check bits protect five message bits against one flip?</p><details><summary class="tag">Solution</summary><p>No. The block would have 5 + 3 = 8 bits, so your friend would have to tell 8 + 1 = 9 cases apart, and three circles show only 2<sup>3</sup> = 8 patterns. Formula (49) fails, since 8 is not at least 9. Two different flips would give the same pattern of odd circles, and he could not tell which of them to undo.</p></details></li>
+<li><p>A Hamming block of seven goes down a line that flips five bits in a hundred. What is the chance that it is read wrong?</p><details><summary class="tag">Solution</summary><p>Powers of 0.95: 0.95<sup>2</sup> = 0.9025, then 0.95<sup>4</sup> = 0.9025 × 0.9025 = 0.814506, then 0.95<sup>6</sup> = 0.814506 × 0.9025 = 0.735092, and 0.95<sup>7</sup> = 0.735092 × 0.95 = 0.698337. One flip has the chance 7 × 0.05 × 0.735092 = 0.257282. The block is right with chance 0.698337 + 0.257282 = 0.955619 and wrong with chance 1 − 0.955619 = 0.044381, which is about 44 in a thousand.</p></details></li>
+<li><p>Check formula (52) for a block of 20 bits and at most 2 flips.</p><details><summary class="tag">Solution</summary><p>The count is 1 + 20 + 190 = 211, where 20 choose 2 = (20 × 19) ÷ (2 × 1) = 380 ÷ 2 = 190. The share of flips is 2 ÷ 20 = 0.1, so the right side is 2<sup>20 × 0.469</sup> = 2<sup>9.38</sup>. That lies between 2<sup>9</sup> = 512 and 2<sup>10</sup> = 1,024, and a calculator gives about 666. So 211 ≤ 666, as (52) says.</p></details></li>
+<li><p>On a line that flips five bits in a hundred you use blocks of 1,000 bits. By the count of Step 11, about how many message bits can one block carry at most?</p><details><summary class="tag">Solution</summary><p>Practice sum 2 of part 4 found h(0.05) = 0.286. By Step 10 a cloud holds about 2<sup>1,000 × 0.286</sup> = 2<sup>286</sup> blocks, so by (53) there is room for about 2<sup>1,000 − 286</sup> = 2<sup>714</sup> codewords. That is 714 message bits, a rate of 0.714, which is the capacity (41) of this line.</p></details></li>
+<li><p>In Step 12 your friend keeps the reach of 120 flips, and you raise the number of codewords from 2<sup>400</sup> to 2<sup>450</sup>. What does (55) say now? And what does it say for 2<sup>480</sup> codewords?</p><details><summary class="tag">Solution</summary><p>For 2<sup>450</sup> codewords the second part of (55) is 2<sup>450</sup> × 2<sup>530</sup> ÷ 2<sup>1,000</sup> = 2<sup>−20</sup>, which is about one in a million, since 2<sup>20</sup> = 1,048,576. The first part stays 0.017, so a code with a rate of 0.45 and under 2 wrong blocks in a hundred exists at this block length. For 2<sup>480</sup> codewords the second part is 2<sup>480</sup> × 2<sup>530</sup> ÷ 2<sup>1,000</sup> = 2<sup>10</sup> = 1,024. No chance is above 1, so here (55) says nothing at all. That does not prove that no such code exists. It shows that this reach is too wide for that rate, and that rates nearer to 0.531 need longer blocks and a tighter reach.</p></details></li>
+<li><p>(Think) The seven-copy code and the Hamming code both use blocks of seven bits. Compare what each of them repairs and what each of them carries.</p><details><summary class="tag">Solution</summary><p>The seven-copy code has two codewords, 0000000 and 1111111, which differ in 7 places. By (50) with 7 = 2 × 3 + 1 it repairs up to 3 flips, and it carries 1 message bit per block, a rate of 0.143. The Hamming code has 16 codewords that differ in at least 3 places. It repairs 1 flip and carries 4 message bits, a rate of 0.571. More codewords in the same space have to sit closer together, so in a short block you pay for rate with protection. Long blocks are what lets the codes of Shannon&rsquo;s theorem have enough of both.</p></details></li>
+</ol>
+
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li>Leaving out the number of ways. One flip among three copies has the chance 3 × 0.081, not 0.081, because any of the three can be the flipped one.</li>
+<li>Counting the vote as wrong only when every copy is flipped. A majority of flipped copies is enough.</li>
+<li>Taking a check bit for a repair. One check bit tells your friend that a block is wrong and nothing about where.</li>
+<li>Taking a passed check for proof. Two flips pass a single check bit, and they send the Hamming code to a wrong codeword.</li>
+<li>Setting a check bit from the wrong bits. Check bit 1 is set from the message bits in circle 1, and when your friend counts a circle, its check bit counts too.</li>
+<li>Comparing codes by their errors alone. Seven copies beat the Hamming code on errors and lose badly on rate, and a fair comparison looks at both.</li>
+<li>Reading (53) as an exact count. It is a rough count for long blocks, and of the two only (51) is exact.</li>
+<li>Reading Shannon&rsquo;s theorem as a recipe. It says that good codes exist and how good they can be. It does not say how to find one that your friend can decode.</li>
+</ul>
+<h2 id="all-results-on-one-sheet">All results on one sheet</h2>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exactly k flips among n bits</td>
+<td>(n choose k) × f<sup>k</sup> × (1 − f)<sup>n − k</sup></td>
+</tr>
+<tr>
+<td>A vote over n copies goes wrong</td>
+<td>the line above for every k above half of n, added up</td>
+</tr>
+<tr>
+<td>Rate of a code</td>
+<td>message bits ÷ sent bits</td>
+</tr>
+<tr>
+<td>Three, five and seven copies at one flip in ten</td>
+<td>a wrong bit with chance 0.028, 0.00856 and 0.002728</td>
+</tr>
+<tr>
+<td>Check bits needed to place one flip</td>
+<td>2<sup>check bits</sup> ≥ block length + 1</td>
+</tr>
+<tr>
+<td>The Hamming code</td>
+<td>4 message bits and 3 check bits, rate 0.571, repairs 1 flip</td>
+</tr>
+<tr>
+<td>The gap between codewords</td>
+<td>at least 2 × t + 1 places repairs up to t flips</td>
+</tr>
+<tr>
+<td>Room for a code that repairs one flip</td>
+<td>codewords × (1 + block length) ≤ 2<sup>block length</sup></td>
+</tr>
+<tr>
+<td>Patterns with at most k flips among n bits</td>
+<td>at most 2<sup>n × h(k ÷ n)</sup>, for k up to half of n</td>
+</tr>
+<tr>
+<td>The count behind the capacity</td>
+<td>codewords × 2<sup>n × h(f)</sup> ≤ 2<sup>n</sup>, roughly, so rate ≤ 1 − h(f)</td>
+</tr>
+<tr>
+<td>A code picked at random</td>
+<td>error ≤ chance of more flips than the reach + codewords × blocks within reach ÷ 2<sup>n</sup></td>
+</tr>
+</tbody>
+</table></div>
+<div class="pager"><a class="btn slab" href="examples-5.html">Worked examples</a><a class="btn go slab" href="index.html">All of A4 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 5</p><ul><li><a href="maths-5.html#r-46"><span>chance of exactly k flips among n bits = (n choose k) × f<sup>k</sup> × (1 − f)<sup>n − k</sup></span><i>(46)</i></a></li><li><a href="maths-5.html#r-47"><span>chance that a vote over n copies goes wrong = formula (46) for every k above half of n, added up</span><i>(47)</i></a></li><li><a href="maths-5.html#r-48"><span>rate of a code = message bits ÷ sent bits</span><i>(48)</i></a></li><li><a href="maths-5.html#r-49"><span>2<sup>number of check bits</sup> ≥ block length + 1, for a code that can place one flip</span><i>(49)</i></a></li><li><a href="maths-5.html#r-50"><span>a code whose codewords differ in at least 2 × t + 1 places can repair up to t flips in a block</span><i>(50)</i></a></li><li><a href="maths-5.html#r-51"><span>number of codewords × (1 + block length) ≤ 2<sup>block length</sup>, for a code that repairs one flip</span><i>(51)</i></a></li><li><a href="maths-5.html#r-52"><span>number of patterns with at most k flips among n bits ≤ 2<sup>n × h(k ÷ n)</sup>, when k is at most half of n</span><i>(52)</i></a></li><li><a href="maths-5.html#r-53"><span>number of codewords × 2<sup>n × h(f)</sup> ≤ 2<sup>n</sup>, roughly</span><i>(53)</i></a></li><li><a href="maths-5.html#r-54"><span>rate ≤ 1 − h(f), which is the capacity (41) of the bit flip line</span><i>(54)</i></a></li><li><a href="maths-5.html#r-55"><span>chance of an error ≤ chance that the line flips more than the reach + number of codewords × blocks within reach ÷ 2<sup>n</sup></span><i>(55)</i></a></li></ul><p>Rules from the tools</p><ul><li><a href="tools.html#r-T2"><span>average = 10 × 2/4 + 20 × 1/4 + 40 × 1/4 = 5 + 5 + 10 = 20 seconds</span><i>(T2)</i></a></li><li><a href="tools.html#r-T3"><span>2<sup>m</sup> × 2<sup>n</sup> = 2<sup>m + n</sup></span><i>(T3)</i></a></li><li><a href="tools.html#r-T4"><span>if 2<sup>k</sup> = N, then log<sub>2</sub> N = k</span><i>(T4)</i></a></li><li><a href="tools.html#r-A"><span>log<sub>2</sub>(a × b) = log<sub>2</sub> a + log<sub>2</sub> b</span><i>(A)</i></a></li><li><a href="tools.html#r-B"><span>log<sub>2</sub>(1 ÷ a) = −log<sub>2</sub> a</span><i>(B)</i></a></li><li><a href="tools.html#r-C"><span>log<sub>2</sub> x = log x ÷ log 2</span><i>(C)</i></a></li><li><a href="tools.html#r-T5"><span>chance of A and B together = chance of A × chance of B given A</span><i>(T5)</i></a></li><li><a href="tools.html#r-T6a"><span>log<sub>2</sub>((a + b) ÷ 2) ≥ (log<sub>2</sub> a + log<sub>2</sub> b) ÷ 2</span><i>(T6a)</i></a></li><li><a href="tools.html#r-T6"><span>log<sub>2</sub>(p<sub>1</sub> × x<sub>1</sub> + p<sub>2</sub> × x<sub>2</sub> + …) ≥ p<sub>1</sub> × log<sub>2</sub> x<sub>1</sub> + p<sub>2</sub> × log<sub>2</sub> x<sub>2</sub> + …</span><i>(T6)</i></a></li><li><a href="tools.html#r-T7"><span>2<sup>−n</sup> = 1 ÷ 2<sup>n</sup></span><i>(T7)</i></a></li><li><a href="tools.html#r-T8"><span>x ≤ x rounded up < x + 1</span><i>(T8)</i></a></li><li><a href="tools.html#r-T9"><span>n choose k = (n × (n − 1) × …, k numbers in all) ÷ (k × (k − 1) × … × 1)</span><i>(T9)</i></a></li><li><a href="tools.html#r-T10"><span>check bit = 0 if the bits it guards hold an even number of 1s, and 1 if they hold an odd number</span><i>(T10)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=032e4224"></script>
+</body>
+</html>

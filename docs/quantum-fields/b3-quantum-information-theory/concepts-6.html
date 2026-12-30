@@ -6,8 +6,8 @@
 <title>Resource theories: what is free and what costs · B3 Quantum information theory · The Quantum Shelf</title>
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../theme/fonts.css?v=77f27fa5">
-<link rel="stylesheet" href="../../theme/site.css?v=094e0f76">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
 </head>
 <body data-root="../../" data-lesson="B3, lesson 6" data-path="quantum-fields/b3-quantum-information-theory/concepts-6.html">
 <div class="page">
@@ -25,7 +25,7 @@
 <div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">B3 · Quantum information theory</p></div>
 <div class="cols wrap">
 <aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li><a href="concepts-1.html"><i>1</i>A quantum state, pure or mixed</a></li><li><a href="concepts-2.html"><i>2</i>The entropy of a quantum state</a></li><li><a href="concepts-3.html"><i>3</i>Telling two states apart</a></li><li><a href="concepts-4.html"><i>4</i>Channels: anything that can happen to a qubit</a></li><li><a href="concepts-5.html"><i>5</i>Entanglement as something you can count</a></li><li><a href="concepts-6.html" aria-current="true"><i>6</i>Resource theories: what is free and what costs</a></li><li><a href="concepts-7.html"><i>7</i>Sending and storing: the hard limits</a></li><li class="more"><a href="check.html">Check yourself</a></li></ol></div></aside>
-<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson 6 of 7</span>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson 6 of 7</span>
 <p class="kicker">Concepts</p>
 <h1>Resource theories: what is free and what costs</h1>
 <p>Lesson 5 had a pattern in it that turns out to be general. You and your friend had a set of cheap actions, which were working on your own qubits and talking on the phone. There was something those actions could never create, which was entanglement, and so entanglement became a currency in which you could price tasks. A resource theory is any piece of bookkeeping with this shape. You name the cheap tools, you call whatever they cannot make the resource, and then you ask what every task costs.</p>
@@ -33,6 +33,24 @@
 <p>Quantum information uses this bookkeeping three times. The first is the one you have already met, where the free tools are the LOCC moves, the resource is entanglement and prices are in ebits. For example, teleporting one qubit to your friend costs the two of you one perfect pair.</p>
 <p>The second is the resource theory of coherence. You fix a set of basic states, such as 0 and 1. The free tools are the operations that never create a superposition out of a state that has none, and superposition itself, which is called coherence in this setting, is the resource. This is the bookkeeping behind interference and sensing, where a superposition that keeps its phase does the work and noise of the phase flip kind destroys it.</p>
 <p>The third matters most for building computers. The free tools are the Clifford gates, such as H, S and CNOT, together with qubits prepared and read as 0 or 1. They are free in two senses. Machines with error correction can perform them cheaply, and an ordinary computer can imitate any circuit made only of them, quickly, which is the Gottesman-Knill theorem. So let&rsquo;s say you build a quantum computer that has only these tools. It gives you no speedup at all, however many qubits it has and however entangled they become. The missing ingredient is one more gate, such as the T gate, or else a supply of specially prepared states, called magic states, that do the same job when you feed them into a circuit of Clifford gates. They are the resource, and the quantity is called magic. This is why estimates of what Shor&rsquo;s algorithm needs are quoted as a number of T gates, and why the factories that turn many poor magic states into a few good ones take up a large share of most designs for fault tolerant machines.</p>
+<figure data-scene="pyramid">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="globe above" aria-hidden="true">
+<span class="disk"></span><span class="diamond"></span>
+<i class="pole up">+Y</i><i class="pole down">−Y</i><i class="pole right">+</i><i class="pole left">−</i>
+<span class="arr mix" style="--r:1;--t:-45deg"></span><i class="pole tstate">T</i>
+<span class="piece fact s1">Inside: free</span>
+<span class="piece fact s2">Outside: magic</span>
+</div>
+</div>
+</div>
+<span class="scene-note">T lies outside</span>
+</div>
+<figcaption>The ball of states from above. The four tags on the rim are states that the free tools reach, and the square between them holds everything that coin tosses can mix from them. The T state lies on the rim halfway between two of them, outside the square.</figcaption>
+</figure>
+
 <p>All three ask the same questions. They ask how much of the resource a given state holds, whether you can turn one state into another with the free tools alone, and, when you have many copies at hand, how many copies of one you need per copy of the other. The cost and the yield in lesson 5 were that last question asked about entanglement.</p>
 <p>A fair doubt is whether free is the right word, and it is not meant literally. Clifford gates still take time and still suffer noise, so free only means cheap next to the resource in a given setting. The value of the bookkeeping is that it shows you where the real cost of a computation sits, and so where engineering effort pays off.</p>
 <div class="pager"><a class="btn slab" href="concepts-5.html">Lesson 5: Entanglement as something you can count</a><a class="btn go slab" href="concepts-7.html">Lesson 7: Sending and storing <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
@@ -44,5 +62,6 @@
 </footer>
 </div>
 <script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/scenes/pyramid.js?v=640f78d7"></script>
 </body>
 </html>

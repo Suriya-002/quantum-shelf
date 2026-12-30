@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice, part 3 · A4 Information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Background</a><span aria-hidden="true">›</span><a href="index.html">A4 Information theory</a><span aria-hidden="true">›</span><span>Practice</span></nav><p class="title">A4 · Information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Practice, part 3</p><ol><li><a href="#practice-sums"><i></i>Practice sums</a></li><li><a href="#common-mistakes"><i></i>Common mistakes</a></li><li><a href="#all-results-on-one-sheet"><i></i>All results on one sheet</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html" aria-current="page"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 3 of 5</span>
+<p class="kicker">Practice</p>
+<h1>Compression: why entropy is the limit, and how to build the best code</h1>
+<h2 id="practice-sums">Practice sums</h2>
+<ol class="asks">
+<li><p>Which of these codes can be read as they arrive? The first has the words 0, 10, 110 and 1110. The second has 1, 10 and 100. The third has 00, 01, 100, 101 and 11.</p><details><summary class="tag">Solution</summary><p>In the first code no word is the start of another, so it can be read. In the second, 1 is the start of 10 and of 100, so it cannot be read as it arrives. In the third, no word is the start of another, so it can be read.</p></details></li>
+<li><p>Work out the budget that each of the three codes of sum 1 spends. What does the result for the second code tell you?</p><details><summary class="tag">Solution</summary><p>First code: 1/2 + 1/4 + 1/8 + 1/16 = 0.9375. Second code: 1/2 + 1/4 + 1/8 = 0.875. Third code: 1/4 + 1/4 + 1/8 + 1/8 + 1/4 = 1. The second code stays within the budget and still fails the test of Step 1. So the budget rule tells you that words with the lengths 1, 2 and 3 can be chosen well, for example 0, 10 and 110, and it does not tell you that these three were.</p></details></li>
+<li><p>Read the stored bits 1100101110 with the smart code, A = 0, B = 10, C = 110 and D = 111.</p><details><summary class="tag">Solution</summary><p>110 is C, 0 is A, 10 is B, 111 is D and 0 is A, so the disk held C A B D A.</p></details></li>
+<li><p>Build a code with the lengths 2, 2, 3, 3 and 3. Is there room for a sixth word of three stored bits, and for a seventh?</p><details><summary class="tag">Solution</summary><p>The budget is 1/4 + 1/4 + 1/8 + 1/8 + 1/8 = 0.875, which is within (30). The pieces run from 0 to 1/4, from 1/4 to 1/2, from 1/2 to 5/8, from 5/8 to 3/4 and from 3/4 to 7/8, and the words are 00, 01, 100, 101 and 110. One eighth of the bar is still empty, from 7/8 to 1, so a sixth word of three stored bits fits, and it is 111. After that the bar is full and there is no room for a seventh.</p></details></li>
+<li><p>A source has three messages with the chances 0.7, 0.2 and 0.1. Find the rounded lengths of Step 4, the budget they spend and their average, and check the result against (33).</p><details><summary class="tag">Solution</summary><p>For 0.7: 1 ÷ 0.7 = 1.42857, and log<sub>2</sub> 1.42857 = 0.15490 ÷ 0.30103 = 0.515, which rounds up to 1. For 0.2: log<sub>2</sub> 5 = 2.322, which rounds up to 3. For 0.1: log<sub>2</sub> 10 = 3.322, which rounds up to 4. The budget is 1/2 + 1/8 + 1/16 = 0.6875. The average is 0.7 × 1 + 0.2 × 3 + 0.1 × 4 = 0.7 + 0.6 + 0.4 = 1.7 stored bits. The entropy is 0.7 × 0.515 + 0.2 × 2.322 + 0.1 × 3.322 = 0.3605 + 0.4644 + 0.3322 = 1.157 bits, and 1.157 ≤ 1.7 &lt; 2.157, as (33) says.</p></details></li>
+<li><p>Use Huffman&rsquo;s method on the source of sum 5. Find the average with (36), and say how far it is above the entropy.</p><details><summary class="tag">Solution</summary><p>Merge 0.1 and 0.2 into a card of 0.3, then that card and 0.7 into a card of 1. By (36) the average is 0.3 + 1 = 1.3 stored bits. The words have the lengths 1, 2 and 2, for example 0, 10 and 11. The code is 1.3 − 1.157 = 0.143 above the entropy.</p></details></li>
+<li><p>Split the average of sum 6 into the three parts of formula (31).</p><details><summary class="tag">Solution</summary><p>The lengths 1, 2 and 2 spend 1/2 + 1/4 + 1/4 = 1, so S = 1 and log<sub>2</sub>(1 ÷ S) = 0. The shares q are 0.5, 0.25 and 0.25. For D(p ‖ q): 0.7 ÷ 0.5 = 1.4 and log<sub>2</sub> 1.4 = 0.14613 ÷ 0.30103 = 0.485. 0.2 ÷ 0.25 = 0.8 and log<sub>2</sub> 0.8 = −0.09691 ÷ 0.30103 = −0.322. 0.1 ÷ 0.25 = 0.4 and log<sub>2</sub> 0.4 = −0.39794 ÷ 0.30103 = −1.322. By (20): 0.7 × 0.485 + 0.2 × (−0.322) + 0.1 × (−1.322) = 0.3395 − 0.0644 − 0.1322 = 0.143. So 1.3 = 1.157 + 0.143 + 0. The bar is full, and all of the waste comes from lengths that would suit the chances 0.5, 0.25 and 0.25.</p></details></li>
+<li><p>A die has six equally likely faces. Use Huffman&rsquo;s method to find the best code for one throw and its average. Where have you seen that number before?</p><details><summary class="tag">Solution</summary><p>Six cards of 1/6. Three merges of two such cards make three cards of 1/3. Two of those make a card of 2/3, and that card and the last 1/3 make 1. By (36): 1/3 + 1/3 + 1/3 + 2/3 + 1 = 8/3 = 2.667 stored bits. Two faces get words of two stored bits and four faces get words of three. It is the 2.667 questions of Step 2 of part 1, where you looked for a parcel in six lockers, and it is above log<sub>2</sub> 6 = 2.585 because 6 is not a power of two.</p></details></li>
+<li><p>For two throws of the die at a time, the best code for the 36 pairs has 28 words of five stored bits and 8 words of six. Check that it spends the whole budget, find its average per throw, and check the result against (35).</p><details><summary class="tag">Solution</summary><p>Budget: 28 words own 1/32 each and 8 words own 1/64 each, so 28 ÷ 32 + 8 ÷ 64 = 0.875 + 0.125 = 1. Average per pair, with every pair at chance 1/36: (28 × 5 + 8 × 6) ÷ 36 = 188 ÷ 36 = 5.222 stored bits. Per throw that is 5.222 ÷ 2 = 2.611. By (35) with n = 2 it has to lie between 2.585 and 2.585 + 0.5 = 3.085, and it does. Two throws at a time bring the cost from 2.667 down to 2.611.</p></details></li>
+<li><p>In Step 6, Huffman&rsquo;s code for the build system spent 2.2 stored bits, with the lengths 2, 2, 2, 3 and 3. Split the 2.2 into the three parts of formula (31).</p><details><summary class="tag">Solution</summary><p>The lengths spend 1/4 + 1/4 + 1/4 + 1/8 + 1/8 = 1, so S = 1 and the last part is 0. The shares q are 0.25, 0.25, 0.25, 0.125 and 0.125. 0.4 ÷ 0.25 = 1.6 and log<sub>2</sub> 1.6 = 0.20412 ÷ 0.30103 = 0.678. 0.2 ÷ 0.25 = 0.8 and 0.1 ÷ 0.125 = 0.8, and log<sub>2</sub> 0.8 = −0.322. By (20): 0.4 × 0.678 + 0.2 × (−0.322) + 0.2 × (−0.322) + 0.1 × (−0.322) + 0.1 × (−0.322) = 0.2712 − 0.0644 − 0.0644 − 0.0322 − 0.0322 = 0.078. So 2.2 = 2.122 + 0.078 + 0. Compare worked example 2, where the rounded code for the same source came to 2.122 + 0 + 0.678. Huffman&rsquo;s code fills the bar and is a little off in its proportions, while the rounded code has the right proportions and leaves part of the bar empty.</p></details></li>
+<li><p>(Think) A source has four messages with the chances 0.5, 0.2, 0.2 and 0.1. Your colleague says she has a code for it that spends 1.7 stored bits per message on average. Can that be right?</p><details><summary class="tag">Solution</summary><p>No. The entropy is 0.5 × 1 + 0.2 × 2.322 + 0.2 × 2.322 + 0.1 × 3.322 = 0.5 + 0.4644 + 0.4644 + 0.3322 = 1.761 bits, and by (32) no code spends less than that. Huffman&rsquo;s method merges 0.1 and 0.2 into 0.3, then 0.2 and 0.3 into 0.5, then 0.5 and 0.5 into 1, so the best code spends 0.3 + 0.5 + 1 = 1.8.</p></details></li>
+<li><p>In worked example 5, write each count in three stored bits, with 0 to 6 as counts and 7 as the signal that the count goes on. How many stored bits does a day take now?</p><details><summary class="tag">Solution</summary><p>Seven OK lines in a row have the chance 0.9<sup>7</sup> = 0.9<sup>4</sup> × 0.9<sup>3</sup> = 0.6561 × 0.729 = 0.4783. So G = 1 + 0.4783 × G, which gives 0.5217 × G = 1 and G = 1 ÷ 0.5217 = 1.9168 groups per FAIL. A FAIL costs 3 × 1.9168 = 5.750 stored bits, and a day takes 144 × 5.750 = 828 stored bits. That is worse than the 725 of four stored bits. A group of three is cheaper, but runs of seven or more OK lines are common, so the signal is needed almost every second time.</p></details></li>
+<li><p>(Think) In the best code for blocks of six health check lines, the block of six FAIL lines has a word of 17 stored bits. How many stored bits does a day take on which every line says FAIL, and why is the code still a good one?</p><details><summary class="tag">Solution</summary><p>A day has 1,440 ÷ 6 = 240 blocks, so that day takes 240 × 17 = 4,080 stored bits, nearly three times the 1,440 of the plain code. The code is still good because it was built for a server that says FAIL one time in ten. By rule 1b a day of nothing but FAIL lines has the chance 0.1<sup>1</sup>,440, which is so small that it will never come up, and by Step 8 every code has to be long somewhere. This code puts its long words where they are almost never needed.</p></details></li>
+</ol>
+
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li>Taking the budget rule for a test of the words in front of you. It is a statement about lengths. Words with those lengths can be chosen so that none starts another, but a particular choice can still fail, as the second code of worked example 1 does.</li>
+<li>Rounding the lengths down in Step 4. Lengths below log<sub>2</sub>(1 ÷ p) overspend the budget, and then no code has them.</li>
+<li>Expecting the rounded code to be the best one. It only promises less than one stored bit over the entropy, and Huffman&rsquo;s code is never worse.</li>
+<li>Merging the two biggest cards in Huffman&rsquo;s method. It is the two smallest, every time, and the new card goes back among the others before you look for the two smallest again.</li>
+<li>Adding the chances of the first cards in (36). Only the cards made by a merge are added.</li>
+<li>Reading (35) as the cost of the best code. It is a ceiling that holds for every source, and for a given source the best code is often far below it.</li>
+<li>Thinking that a code at the entropy shortens every file. It shortens the average, and Step 8 shows that some files must get longer.</li>
+<li>Comparing a code with the entropy of the wrong source. The limit in (32) is the entropy of the source that the messages do come from.</li>
+</ul>
+<h2 id="all-results-on-one-sheet">All results on one sheet</h2>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A power below zero</td>
+<td>2<sup>−n</sup> = 1 ÷ 2<sup>n</sup></td>
+</tr>
+<tr>
+<td>Rounding up</td>
+<td>x ≤ x rounded up &lt; x + 1</td>
+</tr>
+<tr>
+<td>Average length of a code</td>
+<td>p<sub>1</sub> × l<sub>1</sub> + p<sub>2</sub> × l<sub>2</sub> + …</td>
+</tr>
+<tr>
+<td>The budget of a code</td>
+<td>1 ÷ 2<sup>l<sub>1</sub></sup> + 1 ÷ 2<sup>l<sub>2</sub></sup> + … ≤ 1</td>
+</tr>
+<tr>
+<td>Where the stored bits go</td>
+<td>average length = H + D(p ‖ q) + log<sub>2</sub>(1 ÷ S)</td>
+</tr>
+<tr>
+<td>The limit</td>
+<td>average length of any code ≥ H</td>
+</tr>
+<tr>
+<td>The best code, one message at a time</td>
+<td>H ≤ average length &lt; H + 1</td>
+</tr>
+<tr>
+<td>A block of n messages</td>
+<td>entropy = n × H, when the messages have nothing to do with each other</td>
+</tr>
+<tr>
+<td>Source coding theorem</td>
+<td>H ≤ stored bits per message with blocks of n &lt; H + 1 ÷ n</td>
+</tr>
+<tr>
+<td>Huffman&rsquo;s average</td>
+<td>the chances on all the merged cards, added up</td>
+</tr>
+<tr>
+<td>One merge</td>
+<td>full code = merged code + the chance on the merged card</td>
+</tr>
+<tr>
+<td>No code shrinks every file</td>
+<td>2<sup>n</sup> files of n stored bits, and only 2<sup>n</sup> − 1 shorter ones</td>
+</tr>
+<tr>
+<td>The health check</td>
+<td>0.469 bits per line, 675 stored bits for a day</td>
+</tr>
+</tbody>
+</table></div>
+<div class="pager"><a class="btn slab" href="examples-3.html">Worked examples</a><a class="btn go slab" href="maths-4.html">The maths, part 4 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 3</p><ul><li><a href="maths-3.html#r-29"><span>average length = p<sub>1</sub> × l<sub>1</sub> + p<sub>2</sub> × l<sub>2</sub> + p<sub>3</sub> × l<sub>3</sub> + …</span><i>(29)</i></a></li><li><a href="maths-3.html#r-30"><span>1 ÷ 2<sup>l<sub>1</sub></sup> + 1 ÷ 2<sup>l<sub>2</sub></sup> + 1 ÷ 2<sup>l<sub>3</sub></sup> + … ≤ 1</span><i>(30)</i></a></li><li><a href="maths-3.html#r-31"><span>average length = H + D(p ‖ q) + log<sub>2</sub>(1 ÷ S)</span><i>(31)</i></a></li><li><a href="maths-3.html#r-32"><span>average length of any code ≥ H</span><i>(32)</i></a></li><li><a href="maths-3.html#r-33"><span>H ≤ average length of the best code < H + 1</span><i>(33)</i></a></li><li><a href="maths-3.html#r-34"><span>entropy of a block of n messages that have nothing to do with each other = n × H</span><i>(34)</i></a></li><li><a href="maths-3.html#r-35"><span>H ≤ stored bits per message, with the best code for blocks of n < H + 1 ÷ n</span><i>(35)</i></a></li><li><a href="maths-3.html#r-36"><span>average length of a Huffman code = the chances on all the merged cards, added up</span><i>(36)</i></a></li><li><a href="maths-3.html#r-37"><span>average length of the full code = average length of the merged code + the chance on the merged card</span><i>(37)</i></a></li></ul><p>Rules from the tools</p><ul><li><a href="tools.html#r-T2"><span>average = 10 × 2/4 + 20 × 1/4 + 40 × 1/4 = 5 + 5 + 10 = 20 seconds</span><i>(T2)</i></a></li><li><a href="tools.html#r-T3"><span>2<sup>m</sup> × 2<sup>n</sup> = 2<sup>m + n</sup></span><i>(T3)</i></a></li><li><a href="tools.html#r-T4"><span>if 2<sup>k</sup> = N, then log<sub>2</sub> N = k</span><i>(T4)</i></a></li><li><a href="tools.html#r-A"><span>log<sub>2</sub>(a × b) = log<sub>2</sub> a + log<sub>2</sub> b</span><i>(A)</i></a></li><li><a href="tools.html#r-B"><span>log<sub>2</sub>(1 ÷ a) = −log<sub>2</sub> a</span><i>(B)</i></a></li><li><a href="tools.html#r-C"><span>log<sub>2</sub> x = log x ÷ log 2</span><i>(C)</i></a></li><li><a href="tools.html#r-T5"><span>chance of A and B together = chance of A × chance of B given A</span><i>(T5)</i></a></li><li><a href="tools.html#r-T6a"><span>log<sub>2</sub>((a + b) ÷ 2) ≥ (log<sub>2</sub> a + log<sub>2</sub> b) ÷ 2</span><i>(T6a)</i></a></li><li><a href="tools.html#r-T6"><span>log<sub>2</sub>(p<sub>1</sub> × x<sub>1</sub> + p<sub>2</sub> × x<sub>2</sub> + …) ≥ p<sub>1</sub> × log<sub>2</sub> x<sub>1</sub> + p<sub>2</sub> × log<sub>2</sub> x<sub>2</sub> + …</span><i>(T6)</i></a></li><li><a href="tools.html#r-T7"><span>2<sup>−n</sup> = 1 ÷ 2<sup>n</sup></span><i>(T7)</i></a></li><li><a href="tools.html#r-T8"><span>x ≤ x rounded up < x + 1</span><i>(T8)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=032e4224"></script>
+</body>
+</html>

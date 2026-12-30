@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The maths, part 4 · B3 Quantum information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>The maths</span></nav><p class="title">B3 · Quantum information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Steps in part 4</p><ol><li><a href="#step-1"><i>1</i>Your chance in the guessing game</a></li><li><a href="#step-2"><i>2</i>The largest difference any test can show</a></li><li><a href="#step-3"><i>3</i>The picture with two arrows</a></li><li><a href="#step-4"><i>4</i>No process makes two states easier to tell apart</a></li><li><a href="#step-5"><i>5</i>Fidelity, the chance of passing the test</a></li><li><a href="#step-6"><i>6</i>How each number holds the other</a></li><li><a href="#step-7"><i>7</i>What a fidelity of 99.9 percent can hide</a></li><li><a href="#step-8"><i>8</i>Comparing two processes</a></li><li><a href="#step-9"><i>9</i>A first look ahead</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html" aria-current="page"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 4 of 7</span>
+<p class="kicker">The maths</p>
+<h1>Distances: trace distance, fidelity, and the diamond norm</h1>
+<p>This part puts numbers on lesson 3. It plays the referee&rsquo;s game with tables, finds the trace distance as half the straight line between two arrow tips, builds the fidelity from its test, and shows how the two hold each other in check. Then it compares whole processes, and there an entangled partner turns out to see more than any single qubit. The formulas are numbered on from the thirty-six of parts 1 to 3.</p>
+<h2 id="step-1"><i>Step 1</i><span>Your chance in the guessing game</span></h2>
+<p>Imagine a referee hands you one qubit. It is in state A or in state B, each with even odds, and she has told you what the two states are. You run any test you like that ends in one of two answers. If the first answer comes up you say A, and if the second one comes up you say B.</p>
+<ol>
+<li>Let a be the chance of the first answer when the state is A, and b the chance of the first answer when it is B.</li>
+<li>If it was A, which happens half of the time, you are right with chance a. If it was B, you are right when the second answer comes up, with chance 1 − b.</li>
+<li>Together that is 0.5 × a + 0.5 × (1 − b).</li>
+</ol>
+<div class="slip" id="r-37"><span>chance of being right = 0.5 + 0.5 × (a − b)</span><b>(37)</b></div>
+
+<p>So the only thing that counts is the difference a − b. A test that treats both states alike has a = b and leaves you at one half, which is a blind guess.</p>
+<h2 id="step-2"><i>Step 2</i><span>The largest difference any test can show</span></h2>
+<p>You want the test with the largest a − b. Chances are worked out from tables, so look at the difference of the two tables, ρ of A minus ρ of B. (Write it Δ, the Greek letter delta.)</p>
+<ol>
+<li>Both tables have the trace 1, so Δ has the trace 0. By rule 10a its two numbers λ add up to 0, so they are D and −D for some number D that is not below 0.</li>
+<li>By rule 10b, Δ = D × <span class="ket">&#124;v<sub>1</sub>⟩⟨v<sub>1</sub>&#124;</span> − D × <span class="ket">&#124;v<sub>2</sub>⟩⟨v<sub>2</sub>&#124;</span>, where <span class="ket">&#124;v<sub>1</sub>⟩</span> and <span class="ket">&#124;v<sub>2</sub>⟩</span> are its two special columns.</li>
+<li>For any test, a − b is therefore D times the chance of the first answer for the state <span class="ket">&#124;v<sub>1</sub>⟩</span>, minus D times the chance of the first answer for the state <span class="ket">&#124;v<sub>2</sub>⟩</span>.</li>
+<li>Both of these chances lie between 0 and 1, so their difference is at most 1, and a − b is at most D.</li>
+<li>The reading that asks for <span class="ket">&#124;v<sub>1</sub>⟩</span> or <span class="ket">&#124;v<sub>2</sub>⟩</span> has the chances 1 and 0, so it reaches D.</li>
+</ol>
+<div class="slip odd" id="r-38"><span>trace distance D = the largest a − b that any test can show = the number λ of Δ that is not below 0</span><b>(38)</b></div>
+
+<div class="slip" id="r-39"><span>best chance of being right = 0.5 + 0.5 × D</span><b>(39)</b></div>
+
+<p>This is the first game of lesson 3. Line 3 holds for every test whatever, also for one that adds helper qubits or lets something happen to the qubit first, because such a test still gives each state a chance for the first answer.</p>
+<h2 id="step-3"><i>Step 3</i><span>The picture with two arrows</span></h2>
+<p>By (6) the table of a state is built from its arrow, so Δ is built from the difference of the two arrows. Let dx, dy and dz be the differences in x, y and z.</p>
+<ol>
+<li>Δ = 0.5 × <span class="mx" role="img" aria-label="dz, dx − dy × i; dx + dy × i, −dz" style="--c:2"><i>dz</i><i>dx − dy × i</i><i>dx + dy × i</i><i>−dz</i></span>. The two 1s of (6) have cancelled.</li>
+<li>The trace is 0, and m = −0.25 × (dz × dz + dx × dx + dy × dy).</li>
+<li>By (T10), λ = 0 ± √(0.25 × (dx × dx + dy × dy + dz × dz)), which is half of the length of the line from one arrow tip to the other.</li>
+</ol>
+<div class="slip odd" id="r-40"><span>D = half of the straight line distance between the two arrow tips</span><b>(40)</b></div>
+
+<p>Let&rsquo;s say the referee uses 0 as A and plus as B. The tips are (0, 0, 1) and (1, 0, 0), and the line between them has the length √(1 + 1) = √2 = 1.4142. So D = 0.7071, and your best chance is 0.5 + 0.5 × 0.7071 = 0.8536, about 85 times in 100.</p>
+<figure data-scene="referee">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="globe" aria-hidden="true">
+<span class="disk"></span><i class="pole up">0</i><i class="pole down">1</i><i class="pole right">+</i><i class="pole left">−</i>
+<span class="arr zero" style="--r:1;--t:-90deg"></span>
+<span class="arr plus" style="--r:1;--t:0deg"></span>
+<span class="chord"></span>
+<span class="axis" style="--t:45deg"></span>
+<span class="piece fact s1">Line 1.41</span>
+<span class="piece fact s2">Half of it 0.71</span>
+</div>
+</div>
+</div>
+<span class="scene-note">Right 85 times in 100</span>
+</div>
+<figcaption>The arrows of 0 and plus. The straight line between the two tips is 1.41 long, and half of that, 0.71, is the trace distance. The dashed line through the centre runs the same way as the line between the tips, and it is the direction of the best reading.</figcaption>
+</figure>
+
+<h2 id="step-4"><i>Step 4</i><span>No process makes two states easier to tell apart</span></h2>
+<p>Let the same process happen to the qubit whether it is A or B, for example one of the channels of part 3. Can the trace distance grow?</p>
+<ol>
+<li>Take the best test for the two states after the process.</li>
+<li>Running the process first and that test afterwards is a test on the original qubit.</li>
+<li>By (38) no test on the original qubit shows more than the original D.</li>
+</ol>
+<div class="slip" id="r-41"><span>D after a process ≤ D before it</span><b>(41)</b></div>
+
+<p>A gate turns both arrows together and keeps the distance of the tips. Noise pulls the tips closer to each other. For 0 and plus, the bit flip channel with f = 0.1 turns the tips into (0, 0, 0.8) and (1, 0, 0), and D falls from 0.7071 to 0.5 × √(0.64 + 1) = 0.5 × √1.64 = 0.6403.</p>
+<p>One more fact comes at no cost. For three states A, B and C and any test, a − c = (a − b) + (b − c). So the distance from A to C is at most the distance from A to B plus the distance from B to C, and small errors at most add up.</p>
+<h2 id="step-5"><i>Step 5</i><span>Fidelity, the chance of passing the test</span></h2>
+<p>The second game of lesson 3 starts from a pure state <span class="ket">&#124;ψ⟩</span> that you want, and it tests what you got. The test asks for <span class="ket">&#124;ψ⟩</span> or its opposite, and <span class="ket">&#124;ψ⟩</span> passes every time.</p>
+<div class="slip odd" id="r-42"><span>F = <span class="ket">⟨ψ&#124;</span> × ρ × <span class="ket">&#124;ψ⟩</span>, the chance that the state ρ passes the test for <span class="ket">&#124;ψ⟩</span></span><b>(42)</b></div>
+
+<p>That is formula (2) with <span class="ket">&#124;ψ⟩</span> as the answer. In the picture of the ball, the test is a reading along the arrow of <span class="ket">&#124;ψ⟩</span>, so by (11) the chance follows from a shadow.</p>
+<div class="slip" id="r-43"><span>F = (1 + c) ÷ 2, where c is the shadow of the arrow of ρ on the arrow of <span class="ket">&#124;ψ⟩</span></span><b>(43)</b></div>
+
+<p>If you want 0 and get plus, the shadow is 0 and F = 0.5. If you want plus and get plus after amplitude damping with g = 0.36, the arrow is (0.8, 0, 0.36), the shadow on plus is 0.8, and F = 0.9.</p>
+<p>When both states are mixed there is no test that one of them always passes, and the definition is a more general one, by Armin Uhlmann in 1976. For two qubits&rsquo; tables ρ and σ it comes out as a short formula, which this page uses without deriving it.</p>
+<div class="slip odd" id="r-44"><span>F = Tr(ρ × σ) + 2 × √(m of ρ × m of σ), with m from (T10)</span><b>(44)</b></div>
+
+<p>If one of the two is pure, its m is 0 and the formula goes back to (42).</p>
+<h2 id="step-6"><i>Step 6</i><span>How each number holds the other</span></h2>
+<p>Let A be the pure state <span class="ket">&#124;ψ⟩</span> and B any state that passes its test with chance F. You can fence D in from both sides.</p>
+<ol>
+<li>The test for <span class="ket">&#124;ψ⟩</span> is one particular test. It gives the first answer with chance 1 for A and with chance F for B, so it shows the difference 1 − F.</li>
+<li>D is the largest difference of all tests, so D is at least 1 − F.</li>
+<li>For the other side, use the arrows. The arrow of A has the length 1, the arrow of B has some length r, and c is the shadow of the second on the first. By Pythagoras the squared distance of the tips is 1 + r × r − 2 × c.</li>
+<li>r is at most 1, so that is at most 2 − 2 × c, and by (43) this is 4 × (1 − F).</li>
+<li>By (40), D is half the root of the squared distance, so D is at most √(1 − F).</li>
+</ol>
+<div class="slip" id="r-45"><span>1 − F ≤ D ≤ √(1 − F), when one of the two states is pure</span><b>(45)</b></div>
+
+<p>In line 4 the two sides are equal when r = 1. So for two pure states nothing is left open.</p>
+<div class="slip odd" id="r-46"><span>D = √(1 − F), for two pure states</span><b>(46)</b></div>
+
+<p>For 0 and plus that gives √(1 − 0.5) = 0.7071, as before. High fidelity and small distance go together, as lesson 3 said, but between the two fences there is a lot of room, and the next step shows why that matters.</p>
+<h2 id="step-7"><i>Step 7</i><span>What a fidelity of 99.9 percent can hide</span></h2>
+<p>Two labs each build a gate that should leave a qubit in 0 alone, and both report F = 0.999 for that input.</p>
+<p>In the first lab the gate does nothing, except that it flips the qubit with chance 0.001. The arrow is (0, 0, 0.998), so D = 0.5 × 0.002 = 0.001.</p>
+<p>In the second lab the gate turns the arrow a little too far, every time by the same angle. The state stays pure, so by (46) D = √0.001 = 0.0316, about 32 times as much.</p>
+<p>Now run each gate ten times in a row.</p>
+<ol>
+<li>In the first lab every gate multiplies the arrow by 0.998. After ten of them it is 0.998<sup>10</sup> = 0.98018 long, and the chance of a wrong answer is (1 − 0.98018) ÷ 2 = 0.0099, about ten times 0.001.</li>
+<li>In the second lab the angles add. One gate has (1 + cos δ) ÷ 2 = 0.999, so cos δ = 0.998 and the angle δ is 3.624 degrees. Ten gates turn by 36.24 degrees, whose cosine is 0.80652, and the chance of a wrong answer is (1 − 0.80652) ÷ 2 = 0.0967, about a hundred times 0.001.</li>
+</ol>
+<p>Both gates had the same fidelity, and the trace distance told them apart from the start. Errors that always push in the same direction pile up much faster than errors that come at random.</p>
+<h2 id="step-8"><i>Step 8</i><span>Comparing two processes</span></h2>
+<p>What you often want to compare is two processes, the gate you asked for and the gate you got. A process has to be judged on its worst input, and the choice of input matters. For the bit flip channel against doing nothing, the input 0 shows D = f, and the input plus shows nothing at all, because plus comes through unharmed.</p>
+<p>Is the best single qubit the best you can do? Take the depolarizing channel with q = 0.2 against doing nothing.</p>
+<ol>
+<li>Any pure input has an arrow of length 1, and the channel makes it 1 − q long. The tips are q apart, so D = q ÷ 2 = 0.1, whichever pure input you choose.</li>
+<li>Now send in one half of a perfect pair and keep the other half. By (29) nothing happens with chance 1 − 3 × q ÷ 4, and X, Y or Z happens with chance q ÷ 4 each.</li>
+<li>X, Y and Z on one half turn the perfect pair into three other pair states. The perfect pair is <span class="mx" role="img" aria-label="0.7071; 0; 0; 0.7071" style="--c:1"><i>0.7071</i><i>0</i><i>0</i><i>0.7071</i></span>. X gives <span class="mx" role="img" aria-label="0; 0.7071; 0.7071; 0" style="--c:1"><i>0</i><i>0.7071</i><i>0.7071</i><i>0</i></span>, Z gives <span class="mx" role="img" aria-label="0.7071; 0; 0; −0.7071" style="--c:1"><i>0.7071</i><i>0</i><i>0</i><i>−0.7071</i></span>, and Y gives <span class="mx" role="img" aria-label="0; −0.7071; 0.7071; 0" style="--c:1"><i>0</i><i>−0.7071</i><i>0.7071</i><i>0</i></span> up to a factor in front. The overlap of any two of these four is 0, so they are opposites.</li>
+<li>The test &ldquo;is it still the perfect pair?&rdquo; is passed with chance 1 if nothing was done, and with chance 1 − 3 × q ÷ 4 after the channel. So it shows the difference 3 × q ÷ 4 = 0.15.</li>
+</ol>
+<div class="slip" id="r-47"><span>depolarizing channel against doing nothing: q ÷ 2 with a single qubit, 3 × q ÷ 4 with half of a perfect pair</span><b>(47)</b></div>
+
+<p>The partner that never went through the channel has made the difference half as large again. That is why the worst case has to include it.</p>
+<div class="slip odd" id="r-48"><span>worst case distance of two channels = the largest D between their outputs, over all inputs, with an untouched partner allowed</span><b>(48)</b></div>
+
+<p>This number is one half of the diamond norm of the difference between the two channels, and some books print the norm without the half. It is the right measure for a gate inside a circuit, because there the qubit is usually entangled with others. By (41) and the last line of Step 4, the errors of a whole circuit then at most add.</p>
+<div class="slip" id="r-49"><span>error of a circuit ≤ sum of the worst case distances of its gates</span><b>(49)</b></div>
+
+<h2 id="step-9"><i>Step 9</i><span>A first look ahead</span></h2>
+<p>The theorems that say error correction works are of the form (49). They ask that every gate be closer to the ideal one than a certain threshold, measured by (48). A lab reports fidelities, so there is a gap to bridge, and Step 7 is the reason why people turn errors of the turning kind into random flips on purpose before they do the bridging.</p>
+<div class="pager"><a class="btn slab" href="tools.html">Maths you need first</a><a class="btn go slab" href="examples-4.html">Worked examples <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results" data-spy><p>Results so far</p><ul><li><a href="maths-4.html#r-37"><span>chance of being right = 0.5 + 0.5 × (a − b)</span><i>(37)</i></a></li><li><a href="maths-4.html#r-38"><span>trace distance D = the largest a − b that any test can show = the number λ of Δ that is not below 0</span><i>(38)</i></a></li><li><a href="maths-4.html#r-39"><span>best chance of being right = 0.5 + 0.5 × D</span><i>(39)</i></a></li><li><a href="maths-4.html#r-40"><span>D = half of the straight line distance between the two arrow tips</span><i>(40)</i></a></li><li><a href="maths-4.html#r-41"><span>D after a process ≤ D before it</span><i>(41)</i></a></li><li><a href="maths-4.html#r-42"><span>F = <span class="ket">⟨ψ&#124;</span> × ρ × <span class="ket">&#124;ψ⟩</span>, the chance that the state ρ passes the test for <span class="ket">&#124;ψ⟩</span></span><i>(42)</i></a></li><li><a href="maths-4.html#r-43"><span>F = (1 + c) ÷ 2, where c is the shadow of the arrow of ρ on the arrow of <span class="ket">&#124;ψ⟩</span></span><i>(43)</i></a></li><li><a href="maths-4.html#r-44"><span>F = Tr(ρ × σ) + 2 × √(m of ρ × m of σ), with m from (T10)</span><i>(44)</i></a></li><li><a href="maths-4.html#r-45"><span>1 − F ≤ D ≤ √(1 − F), when one of the two states is pure</span><i>(45)</i></a></li><li><a href="maths-4.html#r-46"><span>D = √(1 − F), for two pure states</span><i>(46)</i></a></li><li><a href="maths-4.html#r-47"><span>depolarizing channel against doing nothing: q ÷ 2 with a single qubit, 3 × q ÷ 4 with half of a perfect pair</span><i>(47)</i></a></li><li><a href="maths-4.html#r-48"><span>worst case distance of two channels = the largest D between their outputs, over all inputs, with an untouched partner allowed</span><i>(48)</i></a></li><li><a href="maths-4.html#r-49"><span>error of a circuit ≤ sum of the worst case distances of its gates</span><i>(49)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/scenes/referee.js?v=c94dcc66"></script>
+</body>
+</html>

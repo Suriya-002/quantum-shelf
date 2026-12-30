@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The maths, part 1 · B3 Quantum information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>The maths</span></nav><p class="title">B3 · Quantum information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Steps in part 1</p><ol><li><a href="#step-1"><i>1</i>A state is a column, and an overlap gives a chance</a></li><li><a href="#step-2"><i>2</i>The same chance, worked out from a table</a></li><li><a href="#step-3"><i>3</i>A device that picks at random</a></li><li><a href="#step-4"><i>4</i>What each place in the table says</a></li><li><a href="#step-5"><i>5</i>Three rules that every such table obeys</a></li><li><a href="#step-6"><i>6</i>Two devices with one table</a></li><li><a href="#step-7"><i>7</i>From the table to the arrow</a></li><li><a href="#step-8"><i>8</i>The length of the arrow</a></li><li><a href="#step-9"><i>9</i>Half of an entangled pair</a></li><li><a href="#step-10"><i>10</i>A first look ahead</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html" aria-current="page"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 1 of 7</span>
+<p class="kicker">The maths</p>
+<h1>The density matrix, built up from vectors</h1>
+<p>This part puts numbers on lesson 1. It starts from the column that stores a pure state, turns the rule for chances into a table, and shows that the same kind of table also stores a mixture and half of an entangled pair. At the end the table turns into the arrow of the Bloch sphere, so you can go back and forth between the two.</p>
+<h2 id="step-1"><i>Step 1</i><span>A state is a column, and an overlap gives a chance</span></h2>
+<p>Imagine your colleague hands you a qubit in the state <span class="ket">&#124;ψ⟩</span> (the letter is called psi), and you make a reading. A reading asks the qubit to choose between two opposite states. Along Z the two are <span class="ket">&#124;0⟩</span> and <span class="ket">&#124;1⟩</span>. Along X they are plus and minus. Along Y they are <span class="mx" role="img" aria-label="0.7071; 0.7071i" style="--c:1"><i>0.7071</i><i>0.7071i</i></span> and <span class="mx" role="img" aria-label="0.7071; −0.7071i" style="--c:1"><i>0.7071</i><i>−0.7071i</i></span>.</p>
+<p>The rule that connects the column with what you see was found by Max Born in 1926. Take the overlap of the answer&rsquo;s state <span class="ket">&#124;a⟩</span> with the state of the qubit, and take its size squared.</p>
+<div class="slip" id="r-1"><span>chance of the answer a = size squared of <span class="ket">⟨a&#124;ψ⟩</span></span><b>(1)</b></div>
+
+<p>Try it on plus, which is the column <span class="mx" role="img" aria-label="0.7071; 0.7071" style="--c:1"><i>0.7071</i><i>0.7071</i></span>.</p>
+<ol>
+<li>Along Z, the overlap with <span class="ket">&#124;0⟩</span> is 1 × 0.7071 + 0 × 0.7071 = 0.7071, and its size squared is 0.5. So the answer 0 comes with chance one half.</li>
+<li>Along X, the overlap with plus itself is 0.7071 × 0.7071 + 0.7071 × 0.7071 = 0.5 + 0.5 = 1. The answer plus is certain.</li>
+<li>Along X, the overlap with minus is 0.7071 × 0.7071 − 0.7071 × 0.7071 = 0. The answer minus never comes.</li>
+</ol>
+<p>Those are the odds of lesson 1. For any state <span class="mx" role="img" aria-label="α; β" style="--c:1"><i>α</i><i>β</i></span> the reading along Z gives 0 with the size squared of α and 1 with the size squared of β, and that is why those two have to add up to 1.</p>
+<h2 id="step-2"><i>Step 2</i><span>The same chance, worked out from a table</span></h2>
+<p>Rule (1) needs the column of the state, and in lesson 1 you met qubits that have no column of their own. So the rule is rewritten now in a form that can do without one. The rewriting takes four lines and changes no number.</p>
+<ol>
+<li>By (T3) a size squared is the number times its mirror, so the chance is <span class="ket">⟨a&#124;ψ⟩</span> × mirror of <span class="ket">⟨a&#124;ψ⟩</span>.</li>
+<li>By rule 4a the mirror of <span class="ket">⟨a&#124;ψ⟩</span> is <span class="ket">⟨ψ&#124;a⟩</span>. So the chance is <span class="ket">⟨a&#124;ψ⟩</span> × <span class="ket">⟨ψ&#124;a⟩</span>.</li>
+<li>Written out as a chain, that is a row, a column, a row and a column: <span class="ket">⟨a&#124;</span> × <span class="ket">&#124;ψ⟩</span> × <span class="ket">⟨ψ&#124;</span> × <span class="ket">&#124;a⟩</span>.</li>
+<li>By rule 6a you may put the brackets around the two in the middle: <span class="ket">⟨a&#124;</span> × (<span class="ket">&#124;ψ⟩⟨ψ&#124;</span>) × <span class="ket">&#124;a⟩</span>.</li>
+</ol>
+<p>The middle is a column times a row, and by Tool 8 that is a table. Call it ρ, which is the Greek letter rho.</p>
+<div class="slip odd" id="r-2"><span>chance of the answer a = <span class="ket">⟨a&#124;</span> × ρ × <span class="ket">&#124;a⟩</span>, with ρ = <span class="ket">&#124;ψ⟩⟨ψ&#124;</span> for a pure state</span><b>(2)</b></div>
+
+<p>The table ρ is the density matrix of the state. For plus it is the table of Tool 8, with 0.5 in all four places.</p>
+<figure data-scene="table">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="product" aria-hidden="true">
+<i class="factor col1">0.7071</i><i class="factor col2">0.7071</i>
+<i class="factor row1">0.7071</i><i class="factor row2">0.7071</i>
+<i class="cell c11 dg">0.5</i><i class="cell c12">0.5</i><i class="cell c21">0.5</i><i class="cell c22 dg">0.5</i>
+<span class="piece fact p1">Diagonal: 0 or 1</span>
+<span class="piece fact p2">Corners: the relation</span>
+</div>
+</div>
+</div>
+<span class="scene-note">The table of plus</span>
+</div>
+<figcaption>The column of plus stands on the left and its row on top. Every place of the table is one number of the column times one number of the row. The two places on the diagonal, with a yellow ground, are the chances of 0 and 1. The other two hold the relation between the 0 part and the 1 part.</figcaption>
+</figure>
+
+<p>Check (2) on plus with the reading along X. First the table acts on the column: <span class="mx" role="img" aria-label="0.5, 0.5; 0.5, 0.5" style="--c:2"><i>0.5</i><i>0.5</i><i>0.5</i><i>0.5</i></span> × <span class="mx" role="img" aria-label="0.7071; 0.7071" style="--c:1"><i>0.7071</i><i>0.7071</i></span> = <span class="mx" role="img" aria-label="0.7071; 0.7071" style="--c:1"><i>0.7071</i><i>0.7071</i></span>. Then the row meets the result: 0.7071 × 0.7071 + 0.7071 × 0.7071 = 1. The answer plus is certain, as before.</p>
+<h2 id="step-3"><i>Step 3</i><span>A device that picks at random</span></h2>
+<p>Now your colleague switches on her second device. On each run it makes 0 or 1, chosen with even odds, and it does not tell you which. Let&rsquo;s say more generally that a device makes the state <span class="ket">&#124;ψ<sub>1</sub>⟩</span> with chance p<sub>1</sub>, the state <span class="ket">&#124;ψ<sub>2</sub>⟩</span> with chance p<sub>2</sub>, and so on. You want the chance of the answer a.</p>
+<ol>
+<li>If the device made <span class="ket">&#124;ψ<sub>1</sub>⟩</span>, the chance of a is <span class="ket">⟨a&#124;</span> × <span class="ket">&#124;ψ<sub>1</sub>⟩⟨ψ<sub>1</sub>&#124;</span> × <span class="ket">&#124;a⟩</span>, by (2). If it made <span class="ket">&#124;ψ<sub>2</sub>⟩</span>, the same holds with <span class="ket">&#124;ψ<sub>2</sub>⟩</span>.</li>
+<li>You do not know which one it was, so you take the average, each value times its chance: p<sub>1</sub> × <span class="ket">⟨a&#124;</span> × <span class="ket">&#124;ψ<sub>1</sub>⟩⟨ψ<sub>1</sub>&#124;</span> × <span class="ket">&#124;a⟩</span> + p<sub>2</sub> × <span class="ket">⟨a&#124;</span> × <span class="ket">&#124;ψ<sub>2</sub>⟩⟨ψ<sub>2</sub>&#124;</span> × <span class="ket">&#124;a⟩</span> + ….</li>
+<li>Every term begins with <span class="ket">⟨a&#124;</span> and ends with <span class="ket">&#124;a⟩</span>, so both can be taken outside a bracket: <span class="ket">⟨a&#124;</span> × (p<sub>1</sub> × <span class="ket">&#124;ψ<sub>1</sub>⟩⟨ψ<sub>1</sub>&#124;</span> + p<sub>2</sub> × <span class="ket">&#124;ψ<sub>2</sub>⟩⟨ψ<sub>2</sub>&#124;</span> + …) × <span class="ket">&#124;a⟩</span>.</li>
+</ol>
+<p>The chance has the same form as in (2), with a different table in the middle.</p>
+<div class="slip" id="r-3"><span>ρ = p<sub>1</sub> × <span class="ket">&#124;ψ<sub>1</sub>⟩⟨ψ<sub>1</sub>&#124;</span> + p<sub>2</sub> × <span class="ket">&#124;ψ<sub>2</sub>⟩⟨ψ<sub>2</sub>&#124;</span> + …</span><b>(3)</b></div>
+
+<p>This is the step that makes the table worth having. A mixture has no column, and it has a table like any other state. For the second device the table comes out like this.</p>
+<div class="slip odd"><span>0.5 × <span class="mx" role="img" aria-label="1, 0; 0, 0" style="--c:2"><i>1</i><i>0</i><i>0</i><i>0</i></span> + 0.5 × <span class="mx" role="img" aria-label="0, 0; 0, 1" style="--c:2"><i>0</i><i>0</i><i>0</i><i>1</i></span> = <span class="mx" role="img" aria-label="0.5, 0; 0, 0.5" style="--c:2"><i>0.5</i><i>0</i><i>0</i><i>0.5</i></span></span></div>
+
+<h2 id="step-4"><i>Step 4</i><span>What each place in the table says</span></h2>
+<p>Put her two devices side by side. The first makes plus every time, and the second makes 0 or 1 at random.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Table</th>
+<th>Chance of 0 along Z</th>
+<th>Chance of plus along X</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>first, always plus</td>
+<td><span class="mx" role="img" aria-label="0.5, 0.5; 0.5, 0.5" style="--c:2"><i>0.5</i><i>0.5</i><i>0.5</i><i>0.5</i></span></td>
+<td>0.5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>second, 0 or 1 at random</td>
+<td><span class="mx" role="img" aria-label="0.5, 0; 0, 0.5" style="--c:2"><i>0.5</i><i>0</i><i>0</i><i>0.5</i></span></td>
+<td>0.5</td>
+<td>0.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>The diagonal of a table holds the chances of 0 and 1 for the reading along Z, because <span class="ket">⟨0&#124;</span> × ρ × <span class="ket">&#124;0⟩</span> picks out the upper left number and <span class="ket">⟨1&#124;</span> × ρ × <span class="ket">&#124;1⟩</span> picks out the lower right one. The two devices have the same diagonal, so a reading along Z cannot tell them apart.</p>
+<p>The other two places hold the relation between the 0 part and the 1 part. In the table of plus they are 0.5, as large as they can be next to that diagonal, and in the table of the second device they are 0. That is the difference between a superposition and a mixture, and you can read it off the table at a glance. The reading along X uses those two places: <span class="ket">⟨+&#124;</span> × ρ × <span class="ket">&#124;+⟩</span> is one half of the sum of all four numbers, which is 1 for the first device and 0.5 for the second.</p>
+<h2 id="step-5"><i>Step 5</i><span>Three rules that every such table obeys</span></h2>
+<ol>
+<li>The trace is 1. By rule 9c the trace of <span class="ket">&#124;ψ⟩⟨ψ&#124;</span> is <span class="ket">⟨ψ&#124;ψ⟩</span>, which is 1 for a state, and by rule 9a the trace of (3) is p<sub>1</sub> × 1 + p<sub>2</sub> × 1 + …, which is 1 because the chances add up to 1.</li>
+<li>It is a mirror table. Laying <span class="ket">&#124;ψ⟩⟨ψ&#124;</span> on its side gives <span class="ket">&#124;ψ⟩⟨ψ&#124;</span> again by rule 7a, and adding such tables with ordinary numbers in front keeps that.</li>
+<li>No reading ever gives a chance below 0, because <span class="ket">⟨a&#124;</span> × ρ × <span class="ket">&#124;a⟩</span> is an average of sizes squared.</li>
+</ol>
+<div class="slip" id="r-4"><span>Tr(ρ) = 1, ρ† = ρ, and <span class="ket">⟨a&#124;</span> × ρ × <span class="ket">&#124;a⟩</span> ≥ 0 for every <span class="ket">&#124;a⟩</span></span><b>(4)</b></div>
+
+<p>It works the other way round as well. Any table that obeys all three is the density matrix of some device. By rule 10b it can be written as λ<sub>1</sub> × <span class="ket">&#124;v<sub>1</sub>⟩⟨v<sub>1</sub>&#124;</span> + λ<sub>2</sub> × <span class="ket">&#124;v<sub>2</sub>⟩⟨v<sub>2</sub>&#124;</span>. The third rule with <span class="ket">&#124;a⟩</span> = <span class="ket">&#124;v<sub>1</sub>⟩</span> says that λ<sub>1</sub> is not below 0, the same goes for λ<sub>2</sub>, and by the first rule the two add up to 1. So λ<sub>1</sub> and λ<sub>2</sub> are chances, and a device that makes <span class="ket">&#124;v<sub>1</sub>⟩</span> and <span class="ket">&#124;v<sub>2</sub>⟩</span> with those chances has this table.</p>
+<h2 id="step-6"><i>Step 6</i><span>Two devices with one table</span></h2>
+<p>Let&rsquo;s say she builds a third device, which makes plus or minus at random with even odds.</p>
+<div class="slip odd"><span>0.5 × <span class="mx" role="img" aria-label="0.5, 0.5; 0.5, 0.5" style="--c:2"><i>0.5</i><i>0.5</i><i>0.5</i><i>0.5</i></span> + 0.5 × <span class="mx" role="img" aria-label="0.5, −0.5; −0.5, 0.5" style="--c:2"><i>0.5</i><i>−0.5</i><i>−0.5</i><i>0.5</i></span> = <span class="mx" role="img" aria-label="0.5, 0; 0, 0.5" style="--c:2"><i>0.5</i><i>0</i><i>0</i><i>0.5</i></span></span></div>
+
+<p>This is the table of the second device. The two devices make entirely different states, and yet by (2) every reading you could ever choose gives the same chances for both, because the chances are worked out from the table alone. So no experiment on the qubits can tell you which of the two devices they came from. The table holds everything that can be found out about a qubit, and how the mixture was made is not part of it.</p>
+<h2 id="step-7"><i>Step 7</i><span>From the table to the arrow</span></h2>
+<p>The Bloch sphere stores a state as an arrow with three numbers, x, y and z. Each of them compares the two answers of one reading.</p>
+<div class="slip" id="r-5"><span>z = chance of 0 − chance of 1, x = chance of plus − chance of minus, and y in the same way along Y</span><b>(5)</b></div>
+
+<p>You can read all three off the table ρ = <span class="mx" role="img" aria-label="p, q; s, u" style="--c:2"><i>p</i><i>q</i><i>s</i><i>u</i></span>.</p>
+<ol>
+<li>The chances of 0 and 1 are p and u, so z = p − u. With p + u = 1 that gives p = (1 + z) ÷ 2 and u = (1 − z) ÷ 2.</li>
+<li>The chance of plus is one half of p + q + s + u, and the chance of minus is one half of p − q − s + u. The difference is x = q + s.</li>
+<li>In a mirror table s is the mirror of q, so q + s is twice the ordinary part of q, and that part is x ÷ 2.</li>
+<li>The same sum along Y gives twice the i part of s, so the i part of s is y ÷ 2, and the i part of q is −y ÷ 2.</li>
+</ol>
+<div class="slip odd" id="r-6"><span>ρ = 0.5 × <span class="mx" role="img" aria-label="1 + z, x − yi; x + yi, 1 − z" style="--c:2"><i>1 + z</i><i>x − yi</i><i>x + yi</i><i>1 − z</i></span></span><b>(6)</b></div>
+
+<p>For plus, (x, y, z) = (1, 0, 0), and (6) gives 0.5 in all four places. For the second device all three are 0, so there is no arrow, and that is the centre of the ball.</p>
+<p>Since (3) adds tables and (6) turns tables into arrows place by place, mixing two states mixes their arrows.</p>
+<div class="slip" id="r-7"><span>arrow of a mixture = p<sub>1</sub> × arrow of the first state + p<sub>2</sub> × arrow of the second + …</span><b>(7)</b></div>
+
+<p>A device that makes 0 or plus with even odds has the arrow 0.5 × (0, 0, 1) + 0.5 × (1, 0, 0) = (0.5, 0, 0.5). That is the point halfway between the two arrow tips, as lesson 2 says.</p>
+<h2 id="step-8"><i>Step 8</i><span>The length of the arrow</span></h2>
+<p>How far from the centre is that point? Write r for the length of the arrow. By the rule of Pythagoras, r × r = x × x + y × y + z × z. For the device that makes 0 or plus that is 0.25 + 0.25 = 0.5, so r = √0.5 = 0.7071, the 0.71 of lesson 2.</p>
+<p>The length has a second meaning, which you find by asking for the special directions of the table (6).</p>
+<ol>
+<li>The trace is t = 1.</li>
+<li>The other number is m = 0.25 × ((1 + z) × (1 − z) − (x − yi) × (x + yi)). By (T3) the last product is x × x + y × y, and the first is 1 − z × z. So m = (1 − r × r) ÷ 4.</li>
+<li>By (T10), λ = 0.5 ± √(0.25 − (1 − r × r) ÷ 4). Inside the root the two quarters cancel and r × r ÷ 4 is left, and its root is r ÷ 2.</li>
+</ol>
+<div class="slip odd" id="r-8"><span>the two numbers λ of a qubit's table are (1 + r) ÷ 2 and (1 − r) ÷ 2</span><b>(8)</b></div>
+
+<p>By Step 5 neither of them is below 0, so r is never more than 1, and no arrow ever leaves the ball. A pure state <span class="ket">&#124;ψ⟩⟨ψ&#124;</span> has the numbers 1 and 0, because it keeps <span class="ket">&#124;ψ⟩</span> and turns its opposite into nothing. That means r = 1, a point on the surface. The other extreme is r = 0, with both numbers one half.</p>
+<p>There is a quick test that needs no special directions. Multiply the table by itself and take the trace. By rule 10b that gives λ<sub>1</sub> × λ<sub>1</sub> + λ<sub>2</sub> × λ<sub>2</sub>, and with (8) it is ((1 + r) × (1 + r) + (1 − r) × (1 − r)) ÷ 4 = (2 + 2 × r × r) ÷ 4.</p>
+<div class="slip" id="r-9"><span>Tr(ρ × ρ) = (1 + r × r) ÷ 2</span><b>(9)</b></div>
+
+<p>This number is called the purity. It is 1 for a pure state and 0.5 at the centre, and for the device that makes 0 or plus it is (1 + 0.5) ÷ 2 = 0.75.</p>
+<h2 id="step-9"><i>Step 9</i><span>Half of an entangled pair</span></h2>
+<p>The last case of lesson 1 is the qubit your colleague leaves with you while she carries the other one of the pair to another city. The pair is in a pure state with the four numbers <span class="mx" role="img" aria-label="α; β; γ; δ" style="--c:1"><i>α</i><i>β</i><i>γ</i><i>δ</i></span> for 00, 01, 10 and 11, where the first digit is yours. You want the table of your half.</p>
+<ol>
+<li>Let&rsquo;s say she reads her qubit along Z. You are not told the result, and it makes no difference to your chances whether she does it at all, because she could do it after you.</li>
+<li>If she finds 0, the two numbers that go with her 0 are left for you, α and γ. If she finds 1, they are β and δ. So your qubit is in the column <span class="mx" role="img" aria-label="α; γ" style="--c:1"><i>α</i><i>γ</i></span> or in the column <span class="mx" role="img" aria-label="β; δ" style="--c:1"><i>β</i><i>δ</i></span>.</li>
+<li>These two columns are shorter than 1. The size squared of the first, added up, is the chance that she finds 0, and that of the second is the chance that she finds 1. So the chances p<sub>1</sub> and p<sub>2</sub> of (3) are already inside them.</li>
+<li>Put both into (3): your table is the first column times its row plus the second column times its row.</li>
+</ol>
+<div class="slip odd" id="r-10"><span>table of your half = <span class="mx" role="img" aria-label="α; γ" style="--c:1"><i>α</i><i>γ</i></span> times its row + <span class="mx" role="img" aria-label="β; δ" style="--c:1"><i>β</i><i>δ</i></span> times its row</span><b>(10)</b></div>
+
+<p>For the perfect pair α and δ are 0.7071 and the other two are 0.</p>
+<div class="slip"><span><span class="mx" role="img" aria-label="0.7071; 0" style="--c:1"><i>0.7071</i><i>0</i></span> × <span class="mx" role="img" aria-label="0.7071, 0" style="--c:2"><i>0.7071</i><i>0</i></span> + <span class="mx" role="img" aria-label="0; 0.7071" style="--c:1"><i>0</i><i>0.7071</i></span> × <span class="mx" role="img" aria-label="0, 0.7071" style="--c:2"><i>0</i><i>0.7071</i></span> = <span class="mx" role="img" aria-label="0.5, 0; 0, 0.5" style="--c:2"><i>0.5</i><i>0</i><i>0</i><i>0.5</i></span></span></div>
+
+<p>Your half has the table of her second device, the centre of the ball. The pair is known exactly and your half is as mixed as a qubit can be. For the weaker pair of lesson 5, whose Z readings come out as 00 nine times in ten and as 11 one time in ten, α = √0.9 and δ = √0.1, and your half has the table <span class="mx" role="img" aria-label="0.9, 0; 0, 0.1" style="--c:2"><i>0.9</i><i>0</i><i>0</i><i>0.1</i></span>.</p>
+<p>When the pair itself has a table of four rows and four columns, the same rule reads as follows. Cut the table into four blocks of two by two, and put the trace of each block in its place. Textbooks call that the partial trace.</p>
+<h2 id="step-10"><i>Step 10</i><span>A first look ahead</span></h2>
+<p>The two numbers λ of (8) are chances, and they add up to 1. So they have an entropy in the sense of page A4, and part 2 shows that this entropy is the doubt in the state. Everything that can happen to a qubit, from a gate to a loss, becomes an operation on the table ρ in part 3. And formula (6) is used on nearly every page about hardware, where the shrinking of the numbers in the corners is what the time T2 measures.</p>
+<div class="pager"><a class="btn slab" href="tools.html">Maths you need first</a><a class="btn go slab" href="examples-1.html">Worked examples <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results" data-spy><p>Results so far</p><ul><li><a href="maths-1.html#r-1"><span>chance of the answer a = size squared of <span class="ket">⟨a&#124;ψ⟩</span></span><i>(1)</i></a></li><li><a href="maths-1.html#r-2"><span>chance of the answer a = <span class="ket">⟨a&#124;</span> × ρ × <span class="ket">&#124;a⟩</span>, with ρ = <span class="ket">&#124;ψ⟩⟨ψ&#124;</span> for a pure state</span><i>(2)</i></a></li><li><a href="maths-1.html#r-3"><span>ρ = p<sub>1</sub> × <span class="ket">&#124;ψ<sub>1</sub>⟩⟨ψ<sub>1</sub>&#124;</span> + p<sub>2</sub> × <span class="ket">&#124;ψ<sub>2</sub>⟩⟨ψ<sub>2</sub>&#124;</span> + …</span><i>(3)</i></a></li><li><a href="maths-1.html#r-4"><span>Tr(ρ) = 1, ρ† = ρ, and <span class="ket">⟨a&#124;</span> × ρ × <span class="ket">&#124;a⟩</span> ≥ 0 for every <span class="ket">&#124;a⟩</span></span><i>(4)</i></a></li><li><a href="maths-1.html#r-5"><span>z = chance of 0 − chance of 1, x = chance of plus − chance of minus, and y in the same way along Y</span><i>(5)</i></a></li><li><a href="maths-1.html#r-6"><span>ρ = 0.5 × <span class="mx" role="img" aria-label="1 + z, x − yi; x + yi, 1 − z" style="--c:2"><i>1 + z</i><i>x − yi</i><i>x + yi</i><i>1 − z</i></span></span><i>(6)</i></a></li><li><a href="maths-1.html#r-7"><span>arrow of a mixture = p<sub>1</sub> × arrow of the first state + p<sub>2</sub> × arrow of the second + …</span><i>(7)</i></a></li><li><a href="maths-1.html#r-8"><span>the two numbers λ of a qubit's table are (1 + r) ÷ 2 and (1 − r) ÷ 2</span><i>(8)</i></a></li><li><a href="maths-1.html#r-9"><span>Tr(ρ × ρ) = (1 + r × r) ÷ 2</span><i>(9)</i></a></li><li><a href="maths-1.html#r-10"><span>table of your half = <span class="mx" role="img" aria-label="α; γ" style="--c:1"><i>α</i><i>γ</i></span> times its row + <span class="mx" role="img" aria-label="β; δ" style="--c:1"><i>β</i><i>δ</i></span> times its row</span><i>(10)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/scenes/table.js?v=3b9a4ccf"></script>
+</body>
+</html>

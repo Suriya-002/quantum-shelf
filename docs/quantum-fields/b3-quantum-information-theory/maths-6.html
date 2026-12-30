@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The maths, part 6 · B3 Quantum information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>The maths</span></nav><p class="title">B3 · Quantum information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Steps in part 6</p><ol><li><a href="#step-1"><i>1</i>What every bookkeeping needs</a></li><li><a href="#step-2"><i>2</i>One recipe that always works</a></li><li><a href="#step-3"><i>3</i>Entanglement as the first case</a></li><li><a href="#step-4"><i>4</i>Coherence</a></li><li><a href="#step-5"><i>5</i>Magic: which states are free?</a></li><li><a href="#step-6"><i>6</i>The T state lies outside</a></li><li><a href="#step-7"><i>7</i>Spending a T state</a></li><li><a href="#step-8"><i>8</i>Making good T states out of poor ones</a></li><li><a href="#step-9"><i>9</i>The three side by side</a></li><li><a href="#step-10"><i>10</i>A first look ahead</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html" aria-current="page"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 6 of 7</span>
+<p class="kicker">The maths</p>
+<h1>Resource theories: entanglement, coherence, magic</h1>
+<p>This part puts numbers on lesson 6. It writes down what every resource bookkeeping has in common, gives one recipe that puts a price on any state, and then uses it on entanglement and on coherence. For magic, the resource behind quantum speedups, it draws the region of the free states inside the Bloch sphere, shows that the T state lies outside, and follows one T state through the circuit that spends it. The formulas are numbered on from the sixty-two of parts 1 to 5.</p>
+<h2 id="step-1"><i>Step 1</i><span>What every bookkeeping needs</span></h2>
+<p>Imagine you are on the flight of lesson 6, with a list of things you can do at no cost. In a resource theory that list has two parts, the free tools and the free states, which are the states you can make with the free tools alone. Everything else is a resource, and you want a number M that says how much of it a state holds. A useful number has to pass two tests.</p>
+<ol>
+<li>M is 0 for every free state.</li>
+<li>No free tool ever raises M.</li>
+</ol>
+<p>The second test is the one that makes prices possible. If M cannot go up, then a state with M = 1 can never be made from a state with M = 0.5 by free tools, whatever you try.</p>
+<h2 id="step-2"><i>Step 2</i><span>One recipe that always works</span></h2>
+<p>Take the relative entropy of part 2 and measure how far the state is from the free states. That is, try every free state σ as a belief about ρ and keep the one that costs least.</p>
+<div class="slip" id="r-63"><span>M(ρ) = the smallest S(ρ ‖ σ) over all free states σ</span><b>(63)</b></div>
+
+<p>The first test is passed at once: if ρ is free, take σ = ρ, and (20) gives 0. For the second test you need one fact about relative entropy.</p>
+<div class="slip odd" id="r-64"><span>S(ρ ‖ σ) after a process ≤ S(ρ ‖ σ) before it, when the same process acts on both</span><b>(64)</b></div>
+
+<p>This is the relative of (41), with evidence in place of guessing. It says that evidence against a wrong belief cannot grow by processing the qubits first. It is as deep as strong subadditivity, and either of the two can be derived from the other, so this page uses it as it used (23). With it the second test takes three lines.</p>
+<ol>
+<li>Let σ be the free state that is closest to ρ, so M(ρ) = S(ρ ‖ σ).</li>
+<li>A free tool turns ρ into ρ&rsquo; and σ into σ&rsquo;, and σ&rsquo; is free again, because free tools make free states out of free states.</li>
+<li>By (64), S(ρ&rsquo; ‖ σ&rsquo;) is at most M(ρ). The smallest value over all free states is at most this one, so M(ρ&rsquo;) is at most M(ρ).</li>
+</ol>
+<h2 id="step-3"><i>Step 3</i><span>Entanglement as the first case</span></h2>
+<p>The free tools are work on your own qubit, work on your friend&rsquo;s qubit, and the phone. The free states are the mixtures of split pairs (55). For the weak pair with 0.9 and 0.1 the closest free state is the pair of cards with the same odds, 00 nine times in ten and 11 one time in ten.</p>
+<ol>
+<li>The special directions of that σ are 00 and 11, with the numbers 0.9 and 0.1.</li>
+<li>A reading of the weak pair along those directions gives them with the chances 0.9 and 0.1 as well.</li>
+<li>The weak pair is pure, so S(ρ) = 0. By (19), S(ρ ‖ σ) = 0.9 × 0.152 + 0.1 × 3.322 − 0 = 0.1368 + 0.3322 = 0.469.</li>
+</ol>
+<p>So the recipe gives the 0.469 ebits that part 5 found in another way. For every pure pair the two agree.</p>
+<h2 id="step-4"><i>Step 4</i><span>Coherence</span></h2>
+<p>Fix the two basic states 0 and 1. The free states are the tables with nothing in their corners, and the resource is what sits in the corners. Which free state is closest to a given ρ?</p>
+<ol>
+<li>A free σ has the special directions 0 and 1, with some numbers μ<sub>1</sub> and μ<sub>2</sub>. By (19), S(ρ ‖ σ) = p<sub>1</sub> × log<sub>2</sub>(1 ÷ μ<sub>1</sub>) + p<sub>2</sub> × log<sub>2</sub>(1 ÷ μ<sub>2</sub>) − S(ρ), where p<sub>1</sub> and p<sub>2</sub> are the diagonal of ρ.</li>
+<li>Add and subtract the entropy of the diagonal: S(ρ ‖ σ) = (p<sub>1</sub> × log<sub>2</sub>(p<sub>1</sub> ÷ μ<sub>1</sub>) + p<sub>2</sub> × log<sub>2</sub>(p<sub>2</sub> ÷ μ<sub>2</sub>)) + h(p<sub>1</sub>) − S(ρ).</li>
+<li>The bracket is never below 0 by Gibbs&rsquo; inequality, and it is 0 when μ<sub>1</sub> = p<sub>1</sub> and μ<sub>2</sub> = p<sub>2</sub>. So the closest free state is ρ with its corners erased.</li>
+</ol>
+<div class="slip" id="r-65"><span>coherence of ρ = h(p<sub>1</sub>) − S(ρ), where p<sub>1</sub> is the first number on the diagonal</span><b>(65)</b></div>
+
+<p>In words, it is the doubt of a reading along Z minus the doubt that is in the state itself. What is left over is the quantum randomness of lesson 1.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Doubt along Z</th>
+<th>S(ρ)</th>
+<th>Coherence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plus</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0 or plus with even odds</td>
+<td>0.811</td>
+<td>0.601</td>
+<td>0.210</td>
+</tr>
+<tr>
+<td>0 or 1 with even odds</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>plus after a phase flip channel with f = 0.1</td>
+<td>1</td>
+<td>0.469</td>
+<td>0.531</td>
+</tr>
+</tbody>
+</table></div>
+<p>The second and the last line show why noise of the phase flip kind is the enemy here. It leaves the diagonal alone and eats the corners.</p>
+<h2 id="step-5"><i>Step 5</i><span>Magic: which states are free?</span></h2>
+<p>Now the free tools are the Clifford gates, qubits prepared in 0, readings along Z, and coin tosses. For one qubit you can see on the ball what they reach.</p>
+<ol>
+<li>The Hadamard gate H exchanges the x and z of an arrow and turns the sign of y over. The gate S = <span class="mx" role="img" aria-label="1, 0; 0, i" style="--c:2"><i>1</i><i>0</i><i>0</i><i>i</i></span> turns the ball by a quarter turn around Z, so x becomes y and y becomes −x.</li>
+<li>Start with 0, the arrow (0, 0, 1). H makes it (1, 0, 0), S makes that (0, 1, 0), and with X and Z you reach the opposite points too. That gives six arrows, and all of these gates only move them among each other.</li>
+<li>Coin tosses mix the six. Let the chances be p<sub>1</sub> to p<sub>6</sub>. By (7), x is the chance of plus minus the chance of minus, so its size is at most the sum of those two chances. The same holds for y and for z with the other four.</li>
+<li>Add the three sizes. The sum is at most p<sub>1</sub> + … + p<sub>6</sub> = 1.</li>
+</ol>
+<div class="slip odd" id="r-66"><span>free states of one qubit: |x| + |y| + |z| ≤ 1</span><b>(66)</b></div>
+
+<p>These points fill a double pyramid with its six corners on the sphere. Any arrow whose tip lies outside of it cannot be made with the free tools.</p>
+<figure data-scene="pyramid">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="globe above" aria-hidden="true">
+<span class="disk"></span><span class="diamond"></span>
+<i class="pole up">+Y</i><i class="pole down">−Y</i><i class="pole right">+</i><i class="pole left">−</i>
+<span class="arr mix" style="--r:1;--t:-45deg"></span><i class="pole tstate">T</i>
+<span class="piece fact s1">Inside: free</span>
+<span class="piece fact s2">Outside: magic</span>
+</div>
+</div>
+</div>
+<span class="scene-note">T lies outside</span>
+</div>
+<figcaption>The ball of states from above. The four tags on the rim are states that the free tools reach, and the square between them holds everything that coin tosses can mix from them. The T state lies on the rim halfway between two of them, outside the square.</figcaption>
+</figure>
+
+<h2 id="step-6"><i>Step 6</i><span>The T state lies outside</span></h2>
+<p>The T gate is the table <span class="mx" role="img" aria-label="1, 0; 0, w" style="--c:2"><i>1</i><i>0</i><i>0</i><i>w</i></span> with w = 0.7071 + 0.7071i. It turns the ball by an eighth of a full turn around Z. Apply it to plus.</p>
+<ol>
+<li>The column becomes <span class="mx" role="img" aria-label="0.7071; 0.7071 × w" style="--c:1"><i>0.7071</i><i>0.7071 × w</i></span>, and 0.7071 × w = 0.5 + 0.5i.</li>
+<li>The lower left number of the table is (0.5 + 0.5i) × 0.7071 = 0.3536 + 0.3536i. By (6) it is (x + yi) ÷ 2, so x = 0.7071 and y = 0.7071, and z = 0.</li>
+<li>The sum of the sizes is 0.7071 + 0.7071 = 1.4142, which is more than 1.</li>
+</ol>
+<div class="slip" id="r-67"><span>T state: |x| + |y| + |z| = 1.4142, so it holds magic</span><b>(67)</b></div>
+
+<p>Noise pulls the arrow toward the centre. If it shrinks to the factor k of its length, the sum is 1.4142 × k, and the magic is gone when that reaches 1, at k = 0.7071. A phase flip channel with the chance f has k = 1 − 2f, so the T state keeps some magic as long as f is below (1 − 0.7071) ÷ 2 = 0.1464. That number is a target for real machines: raw T states with fewer errors than about 14 in 100 are still worth collecting.</p>
+<h2 id="step-7"><i>Step 7</i><span>Spending a T state</span></h2>
+<p>A T state does the work of a T gate. Your data qubit is <span class="mx" role="img" aria-label="α; β" style="--c:1"><i>α</i><i>β</i></span>, and next to it lies the T state <span class="mx" role="img" aria-label="0.7071; 0.7071 × w" style="--c:1"><i>0.7071</i><i>0.7071 × w</i></span>.</p>
+<ol>
+<li>The pair is 0.7071 × <span class="mx" role="img" aria-label="α; α × w; β; β × w" style="--c:1"><i>α</i><i>α × w</i><i>β</i><i>β × w</i></span>, by (T11).</li>
+<li>Apply CNOT with the data qubit first. It exchanges the last two numbers: 0.7071 × <span class="mx" role="img" aria-label="α; α × w; β × w; β" style="--c:1"><i>α</i><i>α × w</i><i>β × w</i><i>β</i></span>.</li>
+<li>Read the second qubit along Z. The answers 0 and 1 have even odds.</li>
+<li>With the answer 0, the numbers of 00 and 10 are left, so the data qubit is <span class="mx" role="img" aria-label="α; β × w" style="--c:1"><i>α</i><i>β × w</i></span>. That is the T gate applied to it.</li>
+<li>With the answer 1, the numbers of 01 and 11 are left, <span class="mx" role="img" aria-label="α × w; β" style="--c:1"><i>α × w</i><i>β</i></span>. Apply S, which multiplies the lower number by i. Since w × w = i, the result is <span class="mx" role="img" aria-label="α × w; β × w × w" style="--c:1"><i>α × w</i><i>β × w × w</i></span> = w × <span class="mx" role="img" aria-label="α; β × w" style="--c:1"><i>α</i><i>β × w</i></span>. The factor w stands in front of the whole column, and no reading can see it.</li>
+</ol>
+<div class="slip odd" id="r-68"><span>one T state + CNOT + a reading + sometimes an S gate = one T gate</span><b>(68)</b></div>
+
+<p>Every tool in that line except the T state is free. So the price of a circuit is the number of T states it eats, and that is why the cost of an algorithm is quoted in T gates.</p>
+<h2 id="step-8"><i>Step 8</i><span>Making good T states out of poor ones</span></h2>
+<p>Raw T states come with errors. The standard way to clean them takes 15 of them and gives back one, using Clifford gates and a set of checks. Each check looks at whether a certain group of the 15 holds an even number of errors.</p>
+<ol>
+<li>One wrong state, or two, always make some check come out odd. Then all 15 are thrown away.</li>
+<li>Three wrong states can hide. For any two of the 15 there is exactly one third that makes all the checks come out even. There are 15 choose 2 = 105 pairs, and every hidden group of three contains three pairs, so there are 105 ÷ 3 = 35 such groups.</li>
+<li>If each raw state is wrong with a small chance ε (the letter is called epsilon), each group is wrong together with chance ε × ε × ε.</li>
+</ol>
+<div class="slip" id="r-69"><span>chance that the clean state is wrong = about 35 × ε × ε × ε</span><b>(69)</b></div>
+
+<p>With ε = 0.01 that is 35 × 0.000001 = 0.000035. Feed 15 of these clean states into a second round and the chance falls to about 0.0000000000015, at a price of 15 × 15 = 225 raw states for one. This is the factory of lesson 6, and the 225 is why it fills so much of a design.</p>
+<h2 id="step-9"><i>Step 9</i><span>The three side by side</span></h2>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th></th>
+<th>Entanglement</th>
+<th>Coherence</th>
+<th>Magic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Free tools</td>
+<td>work on one side, phone calls</td>
+<td>whatever makes no superposition</td>
+<td>Clifford gates, 0s, readings, coins</td>
+</tr>
+<tr>
+<td>Free states</td>
+<td>mixtures of split pairs</td>
+<td>tables with empty corners</td>
+<td>the double pyramid</td>
+</tr>
+<tr>
+<td>Unit of the resource</td>
+<td>the perfect pair</td>
+<td>plus</td>
+<td>the T state</td>
+</tr>
+<tr>
+<td>What noise does</td>
+<td>w below 1/3 ends it</td>
+<td>f = 0.5 ends it</td>
+<td>f above 0.1464 ends it for the T state</td>
+</tr>
+<tr>
+<td>What it buys</td>
+<td>teleportation, dense coding</td>
+<td>interference, sensing</td>
+<td>quantum speedup</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="step-10"><i>Step 10</i><span>A first look ahead</span></h2>
+<p>Part 7 spends the first resource, a perfect pair, on sending two bits with one qubit and on teleporting a qubit with two bits. On the error correction shelf the third one returns as the most expensive part of a fault tolerant machine, and the 35 of Step 8 is a count of codewords of the same family of codes that page A4 built in its last maths part.</p>
+<div class="pager"><a class="btn slab" href="tools.html">Maths you need first</a><a class="btn go slab" href="examples-6.html">Worked examples <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results" data-spy><p>Results so far</p><ul><li><a href="maths-6.html#r-63"><span>M(ρ) = the smallest S(ρ ‖ σ) over all free states σ</span><i>(63)</i></a></li><li><a href="maths-6.html#r-64"><span>S(ρ ‖ σ) after a process ≤ S(ρ ‖ σ) before it, when the same process acts on both</span><i>(64)</i></a></li><li><a href="maths-6.html#r-65"><span>coherence of ρ = h(p<sub>1</sub>) − S(ρ), where p<sub>1</sub> is the first number on the diagonal</span><i>(65)</i></a></li><li><a href="maths-6.html#r-66"><span>free states of one qubit: |x| + |y| + |z| ≤ 1</span><i>(66)</i></a></li><li><a href="maths-6.html#r-67"><span>T state: |x| + |y| + |z| = 1.4142, so it holds magic</span><i>(67)</i></a></li><li><a href="maths-6.html#r-68"><span>one T state + CNOT + a reading + sometimes an S gate = one T gate</span><i>(68)</i></a></li><li><a href="maths-6.html#r-69"><span>chance that the clean state is wrong = about 35 × ε × ε × ε</span><i>(69)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/scenes/pyramid.js?v=640f78d7"></script>
+</body>
+</html>

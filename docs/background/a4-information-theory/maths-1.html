@@ -6,8 +6,8 @@
 <title>The maths, part 1 · A4 Information theory · The Quantum Shelf</title>
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../theme/fonts.css?v=77f27fa5">
-<link rel="stylesheet" href="../../theme/site.css?v=094e0f76">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
 </head>
 <body data-root="../../">
 <div class="page">
@@ -109,7 +109,7 @@
 </tbody>
 </table></div>
 <p>Read the table from left to right. The rarer the outcome, the more it tells you, and each time the chance halves you get one more bit. At the far left, an outcome that was certain tells you nothing.</p>
-<p>We derived formula (5) for chances of the form 1 ÷ N, and from now on we use it for every chance, including ones where 1 ÷ p is not a whole number. That stretches the formula beyond where we derived it, so it needs a reason. The reason comes in Step 4, Step 5 and Step 8: it is the only way of giving information to chances that makes the information of separate messages add up, and it is the amount that the best codes reach in practice. For example, take the OK line of your health check, which has chance 0.9. Then 1 ÷ 0.9 = 1.1111, and log<sub>2</sub> 1.1111 = 0.04576 ÷ 0.30103 = 0.152 bits. That is a small fraction of a question, which is right, because you were nearly sure already.</p>
+<p>We derived formula (5) for chances of the form 1 ÷ N, and from now on we use it for every chance, including ones where 1 ÷ p is not a whole number. That stretches the formula beyond where we derived it, so it needs a reason. The reason comes in Step 4, Step 5 and Step 8: it is the only way of giving information to chances that makes the information of separate messages add up, and it is the amount that the best codes reach in practice. For example, take the OK line of your health check, which has chance 0.9. Then 1 ÷ 0.9 = 1.11111, and log<sub>2</sub> 1.11111 = 0.04576 ÷ 0.30103 = 0.152 bits. That is a small fraction of a question, which is right, because you were nearly sure already.</p>
 <h2 id="step-4"><i>Step 4</i><span>Two separate messages: their information adds</span></h2>
 <p>Imagine your friend sends you two pages of a report. You would expect two pages to tell you twice what one page does, so whatever formula measures information, the information of two unrelated messages should be the sum of the two. This step checks that (5) behaves that way. Take two outcomes that have nothing to do with each other, with chances p and q.</p>
 <ol>
@@ -185,6 +185,22 @@
 <p>Now count the cost on the typical run of 8 letters from Step 5, with 4 A&rsquo;s, 2 B&rsquo;s, 1 C and 1 D.</p>
 <div class="slip odd"><span>smart code: 4 × 1 + 2 × 2 + 1 × 3 + 1 × 3 = 14 stored bits. Plain code: 8 × 2 = 16 stored bits.</span></div>
 
+<figure data-scene="letters">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="lines" aria-hidden="true">
+<div class="line"><b>Eight letters</b><span class="cells big"><i class="la">A</i><i class="lb">B</i><i class="la">A</i><i class="lc">C</i><i class="la">A</i><i class="lb">B</i><i class="la">A</i><i class="ld">D</i></span></div>
+<div class="line"><b>Plain code</b><span class="rail"></span><span class="cells plain"><i class="la">0</i><i class="la">0</i><i class="lb">0</i><i class="lb">1</i><i class="la">0</i><i class="la">0</i><i class="lc">1</i><i class="lc">0</i><i class="la">0</i><i class="la">0</i><i class="lb">0</i><i class="lb">1</i><i class="la">0</i><i class="la">0</i><i class="ld">1</i><i class="ld">1</i></span><span class="piece">16 stored bits</span></div>
+<div class="line"><b>Smart code</b><span class="rail"></span><span class="cells smart"><i class="la">0</i><i class="lb">1</i><i class="lb">0</i><i class="la">0</i><i class="lc">1</i><i class="lc">1</i><i class="lc">0</i><i class="la">0</i><i class="lb">1</i><i class="lb">0</i><i class="la">0</i><i class="ld">1</i><i class="ld">1</i><i class="ld">1</i></span><span class="piece">14 stored bits</span></div>
+</div>
+</div>
+</div>
+<span class="scene-note">14 ÷ 8 = 1.75</span>
+</div>
+<figcaption>Eight letters from the source, and the same letters in the two codes. Every stored bit has the colour of its letter. The plain code fills all sixteen places and the smart code leaves two of them empty.</figcaption>
+</figure>
+
 <p>Per letter the smart code uses 14 ÷ 8 = 1.75 stored bits, which is exactly H. This is no accident, because the length of each letter&rsquo;s code equals the information in that letter from Step 3 (1, 2, 3 and 3 bits), so the average length is the average information, and the average information is the entropy.</p>
 <p>Shannon proved in 1948 that this holds for every source. No code that can be read back exactly averages fewer stored bits per message than H, and with long messages a code can get as close to H as you want. That is the source coding theorem from lesson 3, and its proof is maths part 3.</p>
 <h2 id="step-9"><i>Step 9</i><span>A first look ahead: the same formula on a qubit</span></h2>
@@ -199,5 +215,6 @@
 </footer>
 </div>
 <script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/scenes/letters.js?v=bb135796"></script>
 </body>
 </html>

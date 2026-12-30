@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The maths, part 3 · B3 Quantum information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>The maths</span></nav><p class="title">B3 · Quantum information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Steps in part 3</p><ol><li><a href="#step-1"><i>1</i>A gate acts on a table from both sides</a></li><li><a href="#step-2"><i>2</i>The bit flip channel</a></li><li><a href="#step-3"><i>3</i>The phase flip channel</a></li><li><a href="#step-4"><i>4</i>The depolarizing channel</a></li><li><a href="#step-5"><i>5</i>Losing energy: amplitude damping</a></li><li><a href="#step-6"><i>6</i>Any channel is a list of events</a></li><li><a href="#step-7"><i>7</i>Two lists for one channel</a></li><li><a href="#step-8"><i>8</i>The environment picture</a></li><li><a href="#step-9"><i>9</i>The fingerprint</a></li><li><a href="#step-10"><i>10</i>Why a mirror flip is not a channel</a></li><li><a href="#step-11"><i>11</i>A first look ahead</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html" aria-current="page"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 3 of 7</span>
+<p class="kicker">The maths</p>
+<h1>Channels: the list of events, the two rules, the environment picture, the fingerprint</h1>
+<p>This part puts numbers on lesson 4. It works out what each of the four noise channels does to the table and to the arrow, writes any channel as a list of events, and then shows the two other ways of describing the same thing, the environment and the fingerprint. At the end the mirror flip of lesson 4 is caught producing a negative chance. The formulas are numbered on from the twenty-three of parts 1 and 2.</p>
+<h2 id="step-1"><i>Step 1</i><span>A gate acts on a table from both sides</span></h2>
+<p>Imagine you apply the gate U to a qubit. A pure state <span class="ket">&#124;ψ⟩</span> becomes U × <span class="ket">&#124;ψ⟩</span>. What happens to its table?</p>
+<ol>
+<li>The new table is the new column times its row: (U × <span class="ket">&#124;ψ⟩</span>) × (U × <span class="ket">&#124;ψ⟩</span>)†.</li>
+<li>By rule 7a the row is <span class="ket">⟨ψ&#124;</span> × U†, so the table is U × <span class="ket">&#124;ψ⟩⟨ψ&#124;</span> × U†.</li>
+<li>A mixture is a sum of such tables, and U acts on each of them in the same way.</li>
+</ol>
+<div class="slip" id="r-24"><span>a gate U turns ρ into U × ρ × U†</span><b>(24)</b></div>
+
+<p>Take the X gate and a table with any four numbers. X × <span class="mx" role="img" aria-label="p, q; s, u" style="--c:2"><i>p</i><i>q</i><i>s</i><i>u</i></span> exchanges the two rows, and × X exchanges the two columns, so the result is <span class="mx" role="img" aria-label="u, s; q, p" style="--c:2"><i>u</i><i>s</i><i>q</i><i>p</i></span>. The two chances on the diagonal have traded places, which is what a bit flip should do. In the arrow, z turns its sign over, and so does y, while x stays as it was.</p>
+<p>For the Z gate the diagonal stays and both corners turn their sign over, <span class="mx" role="img" aria-label="p, −q; −s, u" style="--c:2"><i>p</i><i>−q</i><i>−s</i><i>u</i></span>. In the arrow, x and y turn their sign over and z stays.</p>
+<h2 id="step-2"><i>Step 2</i><span>The bit flip channel</span></h2>
+<p>Your qubit is sitting on the chip, and with chance f something applies X to it and nobody tells you. That is a device that picks at random, so by (3) the two cases are averaged.</p>
+<div class="slip odd" id="r-25"><span>bit flip channel: ρ becomes (1 − f) × ρ + f × X × ρ × X</span><b>(25)</b></div>
+
+<p>Now follow the arrow. By (7) the arrows are averaged in the same way.</p>
+<ol>
+<li>x stays x in both cases, so it stays.</li>
+<li>y becomes (1 − f) × y + f × (−y) = (1 − 2 × f) × y, and the same goes for z.</li>
+</ol>
+<div class="slip" id="r-26"><span>bit flip channel: the arrow (x, y, z) becomes (x, (1 − 2f) × y, (1 − 2f) × z)</span><b>(26)</b></div>
+
+<p>With f = 0.1 the factor is 1 − 0.2 = 0.8. All arrows along X are untouched and everything else shrinks to eight tenths, and that is the ball squeezed into a long thin shape lying along X.</p>
+<figure data-scene="squeeze">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="balls" aria-hidden="true">
+<span class="squash b1"><span class="ring0"><em style="width:100%;height:40%;margin-top:0%"></em></span><b>Bit flip</b></span>
+<span class="squash b2"><span class="ring0"><em style="width:40%;height:100%;margin-top:0%"></em></span><b>Phase flip</b></span>
+<span class="squash b3"><span class="ring0"><em style="width:50%;height:50%;margin-top:0%"></em></span><b>Depolarizing</b></span>
+<span class="squash b4"><span class="ring0"><em style="width:60%;height:36%;margin-top:-64%"></em></span><b>Energy loss</b></span>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Each circle is the ball of states from the front, with 0 at the top and plus at the right. The filled shape is what the channel makes of the whole ball. It is drawn for a flip chance of 0.3 in the first two, for q = 0.5 in the third, and for a loss chance of 0.64 in the last.</figcaption>
+</figure>
+
+<h2 id="step-3"><i>Step 3</i><span>The phase flip channel</span></h2>
+<p>With Z in place of X the same two lines give the phase flip channel.</p>
+<div class="slip odd" id="r-27"><span>phase flip channel: the corners of ρ are multiplied by 1 − 2f, and the arrow becomes ((1 − 2f) × x, (1 − 2f) × y, z)</span><b>(27)</b></div>
+
+<p>The diagonal never changes, so 0 and 1 survive perfectly. At f = 0.5 the factor is 0 and the corners are gone. A superposition has then become the mixture with the same odds, as in Step 4 of part 1.</p>
+<h2 id="step-4"><i>Step 4</i><span>The depolarizing channel</span></h2>
+<p>Here the qubit&rsquo;s state is thrown away with chance q and replaced by the centre of the ball.</p>
+<div class="slip" id="r-28"><span>depolarizing channel: ρ becomes (1 − q) × ρ + q × <span class="mx" role="img" aria-label="0.5, 0; 0, 0.5" style="--c:2"><i>0.5</i><i>0</i><i>0</i><i>0.5</i></span>, and every arrow shrinks to 1 − q of its length</span><b>(28)</b></div>
+
+<p>There is a second way to say the same thing, and error correction uses that one. Take a qubit with the arrow (x, y, z) and do one of four things with even odds: nothing, X, Y or Z.</p>
+<ol>
+<li>The four arrows are (x, y, z), (x, −y, −z), (−x, y, −z) and (−x, −y, z).</li>
+<li>In each place two of the four have a plus sign and two have a minus sign, so the four arrows add up to nothing.</li>
+<li>So picking one of the four at random replaces any state by the centre of the ball.</li>
+</ol>
+<p>That means &ldquo;replace it with chance q&rdquo; is the same as &ldquo;with chance q pick one of the four&rdquo;. One of the four is doing nothing, and it adds to the cases in which nothing happens anyway.</p>
+<div class="slip odd" id="r-29"><span>depolarizing channel: X, Y and Z each with chance q ÷ 4, and nothing with chance 1 − 3 × q ÷ 4</span><b>(29)</b></div>
+
+<p>With q = 0.2 each of the three flips has the chance 0.05, and nothing happens with chance 0.85.</p>
+<h2 id="step-5"><i>Step 5</i><span>Losing energy: amplitude damping</span></h2>
+<p>The fourth channel is not a list of gates. With chance g a qubit that is in 1 gives its energy up and falls to 0, and a qubit in 0 has nothing to give. Two tables describe the two events, and textbooks call them Kraus operators.</p>
+<div class="slip" id="r-30"><span>energy kept: K<sub>0</sub> = <span class="mx" role="img" aria-label="1, 0; 0, √(1 − g)" style="--c:2"><i>1</i><i>0</i><i>0</i><i>√(1 − g)</i></span>, energy lost: K<sub>1</sub> = <span class="mx" role="img" aria-label="0, √g; 0, 0" style="--c:2"><i>0</i><i>√g</i><i>0</i><i>0</i></span></span><b>(30)</b></div>
+
+<p>K<sub>1</sub> takes the 1 part of a state and puts it in the 0 part, with √g in front, so that the chance comes out as g. K<sub>0</sub> is the event in which no energy was seen to leave. It still changes the state, because seeing nothing is also news: it makes 0 a little more likely, and the 1 part gets a little smaller. The new table is the sum of the two cases, ρ becomes K<sub>0</sub> × ρ × K<sub>0</sub>† + K<sub>1</sub> × ρ × K<sub>1</sub>†.</p>
+<p>Take g = 0.36, for which the roots are √0.64 = 0.8 and √0.36 = 0.6, and start with plus.</p>
+<ol>
+<li>K<sub>0</sub> from both sides: <span class="mx" role="img" aria-label="1, 0; 0, 0.8" style="--c:2"><i>1</i><i>0</i><i>0</i><i>0.8</i></span> × <span class="mx" role="img" aria-label="0.5, 0.5; 0.5, 0.5" style="--c:2"><i>0.5</i><i>0.5</i><i>0.5</i><i>0.5</i></span> × <span class="mx" role="img" aria-label="1, 0; 0, 0.8" style="--c:2"><i>1</i><i>0</i><i>0</i><i>0.8</i></span> = <span class="mx" role="img" aria-label="0.5, 0.4; 0.4, 0.32" style="--c:2"><i>0.5</i><i>0.4</i><i>0.4</i><i>0.32</i></span>.</li>
+<li>K<sub>1</sub> from both sides: <span class="mx" role="img" aria-label="0, 0.6; 0, 0" style="--c:2"><i>0</i><i>0.6</i><i>0</i><i>0</i></span> × <span class="mx" role="img" aria-label="0.5, 0.5; 0.5, 0.5" style="--c:2"><i>0.5</i><i>0.5</i><i>0.5</i><i>0.5</i></span> × <span class="mx" role="img" aria-label="0, 0; 0.6, 0" style="--c:2"><i>0</i><i>0</i><i>0.6</i><i>0</i></span> = <span class="mx" role="img" aria-label="0.18, 0; 0, 0" style="--c:2"><i>0.18</i><i>0</i><i>0</i><i>0</i></span>.</li>
+<li>The sum is <span class="mx" role="img" aria-label="0.5, 0.4; 0.4, 0.32" style="--c:2"><i>0.5</i><i>0.4</i><i>0.4</i><i>0.32</i></span> + <span class="mx" role="img" aria-label="0.18, 0; 0, 0" style="--c:2"><i>0.18</i><i>0</i><i>0</i><i>0</i></span> = <span class="mx" role="img" aria-label="0.68, 0.4; 0.4, 0.32" style="--c:2"><i>0.68</i><i>0.4</i><i>0.4</i><i>0.32</i></span>.</li>
+</ol>
+<p>Its trace is 1 and its arrow is (0.8, 0, 0.36). The sideways part has shrunk to 0.8 and the tip has moved up toward 0.</p>
+<div class="slip odd" id="r-31"><span>amplitude damping: (x, y, z) becomes (√(1 − g) × x, √(1 − g) × y, g + (1 − g) × z)</span><b>(31)</b></div>
+
+<p>You can read the rule about T1 and T2 off this line. The chance of finding a 1 shrinks by the factor 1 − g, and that factor belongs to T1. The sideways part shrinks by its root, which is the slower fall: shrinking by a root twice is shrinking by the factor once. So if energy loss is the only noise, T2 is twice T1, and any phase flips on top make it shorter.</p>
+<h2 id="step-6"><i>Step 6</i><span>Any channel is a list of events</span></h2>
+<p>Bit flips, phase flips and energy loss all have the same form, a list of tables K with one table for each thing that might happen.</p>
+<div class="slip" id="r-32"><span>ρ becomes K<sub>1</sub> × ρ × K<sub>1</sub>† + K<sub>2</sub> × ρ × K<sub>2</sub>† + …</span><b>(32)</b></div>
+
+<p>For the bit flip channel the list is √(1 − f) × I and √f × X, because the two roots meet when K stands on both sides, and √f × √f = f. Which lists are allowed? The first rule of lesson 4 says that the chances of all answers still add up to 1, so the trace has to stay 1 for every ρ.</p>
+<ol>
+<li>The trace of K × ρ × K† is the trace of K† × K × ρ, by (T9) with K × ρ as the first table and K† as the second.</li>
+<li>Add that up over the list: Tr((K<sub>1</sub>† × K<sub>1</sub> + K<sub>2</sub>† × K<sub>2</sub> + …) × ρ).</li>
+<li>This has to be Tr(ρ) = 1 for every state ρ, and the only table that does that is I.</li>
+</ol>
+<div class="slip odd" id="r-33"><span>K<sub>1</sub>† × K<sub>1</sub> + K<sub>2</sub>† × K<sub>2</sub> + … = I</span><b>(33)</b></div>
+
+<p>For amplitude damping with g = 0.36 the two terms are <span class="mx" role="img" aria-label="1, 0; 0, 0.64" style="--c:2"><i>1</i><i>0</i><i>0</i><i>0.64</i></span> and <span class="mx" role="img" aria-label="0, 0; 0, 0.36" style="--c:2"><i>0</i><i>0</i><i>0</i><i>0.36</i></span>, and they add up to I.</p>
+<p>The second rule, that no chance goes below 0, needs no condition at all. The chance of an answer a after the event K is <span class="ket">⟨a&#124;</span> × K × ρ × K† × <span class="ket">&#124;a⟩</span>. Write <span class="ket">&#124;b⟩</span> for K† × <span class="ket">&#124;a⟩</span>, and it reads <span class="ket">⟨b&#124;</span> × ρ × <span class="ket">&#124;b⟩</span>, which is not below 0 by (4). The same line works when your qubit is half of a pair and K acts on your half only. So every list that obeys (33) is a channel.</p>
+<h2 id="step-7"><i>Step 7</i><span>Two lists for one channel</span></h2>
+<p>A channel can be written as more than one list. Take the phase flip channel at f = 0.5 and a table with any four numbers.</p>
+<ol>
+<li>The list √0.5 × I and √0.5 × Z gives 0.5 × <span class="mx" role="img" aria-label="p, q; s, u" style="--c:2"><i>p</i><i>q</i><i>s</i><i>u</i></span> + 0.5 × <span class="mx" role="img" aria-label="p, −q; −s, u" style="--c:2"><i>p</i><i>−q</i><i>−s</i><i>u</i></span> = <span class="mx" role="img" aria-label="p, 0; 0, u" style="--c:2"><i>p</i><i>0</i><i>0</i><i>u</i></span>.</li>
+<li>Now read the qubit along Z and throw the result away. The list for that is <span class="ket">&#124;0⟩⟨0&#124;</span> and <span class="ket">&#124;1⟩⟨1&#124;</span>, one table for each answer.</li>
+<li><span class="ket">&#124;0⟩⟨0&#124;</span> from both sides keeps the upper left number and nothing else, and <span class="ket">&#124;1⟩⟨1&#124;</span> keeps the lower right one. The sum is <span class="mx" role="img" aria-label="p, 0; 0, u" style="--c:2"><i>p</i><i>0</i><i>0</i><i>u</i></span>.</li>
+</ol>
+<p>Both lists do the same thing to every state, so no experiment on the qubit can tell them apart. This is the statement of lesson 4 that a reading nobody looks at is the phase flip channel at its strongest setting. Which event happened is not a fact about the qubit. The list is one way of telling the story.</p>
+<h2 id="step-8"><i>Step 8</i><span>The environment picture</span></h2>
+<p>Where does the lost relation between the 0 part and the 1 part go? Let&rsquo;s say your qubit <span class="mx" role="img" aria-label="α; β" style="--c:1"><i>α</i><i>β</i></span> meets one other qubit, a stray one that stands for the environment and starts in 0. The two interact through a CNOT gate, with your qubit as the first one.</p>
+<ol>
+<li>Before the gate the pair is <span class="mx" role="img" aria-label="α; β" style="--c:1"><i>α</i><i>β</i></span> ⊗ <span class="mx" role="img" aria-label="1; 0" style="--c:1"><i>1</i><i>0</i></span> = <span class="mx" role="img" aria-label="α; 0; β; 0" style="--c:1"><i>α</i><i>0</i><i>β</i><i>0</i></span>.</li>
+<li>The CNOT exchanges the last two numbers: <span class="mx" role="img" aria-label="α; 0; 0; β" style="--c:1"><i>α</i><i>0</i><i>0</i><i>β</i></span>. If α and β are both 0.7071, this is the perfect pair.</li>
+<li>The stray qubit drifts away. Your table is now that of half of a pair, by (10): <span class="mx" role="img" aria-label="α; 0" style="--c:1"><i>α</i><i>0</i></span> times its row plus <span class="mx" role="img" aria-label="0; β" style="--c:1"><i>0</i><i>β</i></span> times its row.</li>
+<li>The corners are 0, and the diagonal holds the size squared of α and of β.</li>
+</ol>
+<p>So one CNOT with something you lose track of is enough to wipe the corners out. The environment has read your qubit along Z, and nobody told you.</p>
+<p>Do the same with the interaction behind energy loss. A 0 stays as it is, and a 1 hands its energy over with chance g, so the pair becomes <span class="mx" role="img" aria-label="α; √g × β; √(1 − g) × β; 0" style="--c:1"><i>α</i><i>√g × β</i><i>√(1 − g) × β</i><i>0</i></span>, where the second digit is the environment. By (10) your table is the sum of two terms, one for each state of the environment.</p>
+<ol>
+<li>Environment in 0: the numbers left for you are <span class="mx" role="img" aria-label="α; √(1 − g) × β" style="--c:1"><i>α</i><i>√(1 − g) × β</i></span>, and that is K<sub>0</sub> × <span class="mx" role="img" aria-label="α; β" style="--c:1"><i>α</i><i>β</i></span>.</li>
+<li>Environment in 1: the numbers left for you are <span class="mx" role="img" aria-label="√g × β; 0" style="--c:1"><i>√g × β</i><i>0</i></span>, and that is K<sub>1</sub> × <span class="mx" role="img" aria-label="α; β" style="--c:1"><i>α</i><i>β</i></span>.</li>
+</ol>
+<div class="slip" id="r-34"><span>K<sub>0</sub>, K<sub>1</sub>, … are what a gate on qubit and environment together leaves of your qubit, one table for each state the environment ends in</span><b>(34)</b></div>
+
+<p>So the list of events and the environment are two views of the same thing. Every channel can be written in either way, and the environment picture adds something to the list: the information your qubit lost has not vanished, it sits in the environment.</p>
+<h2 id="step-9"><i>Step 9</i><span>The fingerprint</span></h2>
+<p>Take a perfect pair, keep the first qubit, and send the second one through the channel. The table of the pair before that has 0.5 in its four outer corners and 0 everywhere else. Cut it into four blocks of two by two.</p>
+<ol>
+<li>The upper left block is 0.5 × <span class="ket">&#124;0⟩⟨0&#124;</span>, the lower right one is 0.5 × <span class="ket">&#124;1⟩⟨1&#124;</span>, and the other two are 0.5 × <span class="ket">&#124;0⟩⟨1&#124;</span> and 0.5 × <span class="ket">&#124;1⟩⟨0&#124;</span>.</li>
+<li>The channel acts on the second qubit only, and that means it acts inside each block.</li>
+<li>So afterwards the four blocks are one half of what the channel makes of <span class="ket">&#124;0⟩⟨0&#124;</span>, <span class="ket">&#124;0⟩⟨1&#124;</span>, <span class="ket">&#124;1⟩⟨0&#124;</span> and <span class="ket">&#124;1⟩⟨1&#124;</span>.</li>
+</ol>
+<div class="slip odd" id="r-35"><span>the four blocks of the fingerprint, times 2, are what the channel does to <span class="ket">&#124;0⟩⟨0&#124;</span>, <span class="ket">&#124;0⟩⟨1&#124;</span>, <span class="ket">&#124;1⟩⟨0&#124;</span> and <span class="ket">&#124;1⟩⟨1&#124;</span></span><b>(35)</b></div>
+
+<p>Any table <span class="mx" role="img" aria-label="p, q; s, u" style="--c:2"><i>p</i><i>q</i><i>s</i><i>u</i></span> is p × <span class="ket">&#124;0⟩⟨0&#124;</span> + q × <span class="ket">&#124;0⟩⟨1&#124;</span> + s × <span class="ket">&#124;1⟩⟨0&#124;</span> + u × <span class="ket">&#124;1⟩⟨1&#124;</span>, and the channel treats each term by itself. So the fingerprint tells you what happens to every input. For amplitude damping with g = 0.36 it is this table.</p>
+<div class="slip"><span><span class="mx" role="img" aria-label="0.5, 0, 0, 0.4; 0, 0, 0, 0; 0, 0, 0.18, 0; 0.4, 0, 0, 0.32" style="--c:4"><i>0.5</i><i>0</i><i>0</i><i>0.4</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0.18</i><i>0</i><i>0.4</i><i>0</i><i>0</i><i>0.32</i></span></span></div>
+
+<p>The lower right block times 2 is <span class="mx" role="img" aria-label="0.36, 0; 0, 0.64" style="--c:2"><i>0.36</i><i>0</i><i>0</i><i>0.64</i></span>, and that is what the channel does to a qubit in 1: it falls to 0 with chance 0.36.</p>
+<h2 id="step-10"><i>Step 10</i><span>Why a mirror flip is not a channel</span></h2>
+<p>Someone offers you a machine that turns the sign of y over and leaves x and z alone. By (6) that means it exchanges the two corners of the table. For one qubit nothing goes wrong, because the arrow keeps its length and every state goes to a valid state. Now let the machine act on the second half of a perfect pair.</p>
+<ol>
+<li>The machine works inside each block of the fingerprint and exchanges the corners there.</li>
+<li>The upper left and lower right blocks have empty corners, so they stay as they are.</li>
+<li>The upper right block is 0.5 × <span class="ket">&#124;0⟩⟨1&#124;</span>, with its 0.5 in the upper right corner. It becomes 0.5 × <span class="ket">&#124;1⟩⟨0&#124;</span>, with the 0.5 in the lower left corner. The lower left block changes the other way round.</li>
+</ol>
+<div class="slip odd"><span><span class="mx" role="img" aria-label="0.5, 0, 0, 0; 0, 0, 0.5, 0; 0, 0.5, 0, 0; 0, 0, 0, 0.5" style="--c:4"><i>0.5</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0.5</i><i>0</i><i>0</i><i>0.5</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0.5</i></span></span></div>
+
+<p>Ask this table for the chance of the pair state <span class="mx" role="img" aria-label="0; 0.7071; −0.7071; 0" style="--c:1"><i>0</i><i>0.7071</i><i>−0.7071</i><i>0</i></span>, which is a perfectly good answer to a reading of two qubits. The table turns that column into <span class="mx" role="img" aria-label="0; −0.3536; 0.3536; 0" style="--c:1"><i>0</i><i>−0.3536</i><i>0.3536</i><i>0</i></span>, and the row meets it with −0.7071 × 0.3536 − 0.7071 × 0.3536 = −0.5.</p>
+<div class="slip" id="r-36"><span>the mirror flip of one half of a perfect pair gives a chance of −0.5</span><b>(36)</b></div>
+
+<p>A chance of minus one half means nothing, so no machine can do this. The example is also the general test. A rule that turns tables into tables is a channel when its fingerprint is a valid state, with no number λ below 0, and when it keeps the trace. Man-Duen Choi proved that in 1975.</p>
+<h2 id="step-11"><i>Step 11</i><span>A first look ahead</span></h2>
+<p>The mirror flip comes back in part 5 as a test for entanglement, where the negative chance is the thing you look for. The fingerprint of the depolarizing channel is the noisy pair of worked example 2 in part 2, and part 7 reads a capacity off its entropy. On the error correction shelf the list (29) is the standard noise model, and the reason that it is enough to repair X, Y and Z is that every table K is a mix of I, X, Y and Z.</p>
+<div class="pager"><a class="btn slab" href="tools.html">Maths you need first</a><a class="btn go slab" href="examples-3.html">Worked examples <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results" data-spy><p>Results so far</p><ul><li><a href="maths-3.html#r-24"><span>a gate U turns ρ into U × ρ × U†</span><i>(24)</i></a></li><li><a href="maths-3.html#r-25"><span>bit flip channel: ρ becomes (1 − f) × ρ + f × X × ρ × X</span><i>(25)</i></a></li><li><a href="maths-3.html#r-26"><span>bit flip channel: the arrow (x, y, z) becomes (x, (1 − 2f) × y, (1 − 2f) × z)</span><i>(26)</i></a></li><li><a href="maths-3.html#r-27"><span>phase flip channel: the corners of ρ are multiplied by 1 − 2f, and the arrow becomes ((1 − 2f) × x, (1 − 2f) × y, z)</span><i>(27)</i></a></li><li><a href="maths-3.html#r-28"><span>depolarizing channel: ρ becomes (1 − q) × ρ + q × <span class="mx" role="img" aria-label="0.5, 0; 0, 0.5" style="--c:2"><i>0.5</i><i>0</i><i>0</i><i>0.5</i></span>, and every arrow shrinks to 1 − q of its length</span><i>(28)</i></a></li><li><a href="maths-3.html#r-29"><span>depolarizing channel: X, Y and Z each with chance q ÷ 4, and nothing with chance 1 − 3 × q ÷ 4</span><i>(29)</i></a></li><li><a href="maths-3.html#r-30"><span>energy kept: K<sub>0</sub> = <span class="mx" role="img" aria-label="1, 0; 0, √(1 − g)" style="--c:2"><i>1</i><i>0</i><i>0</i><i>√(1 − g)</i></span>, energy lost: K<sub>1</sub> = <span class="mx" role="img" aria-label="0, √g; 0, 0" style="--c:2"><i>0</i><i>√g</i><i>0</i><i>0</i></span></span><i>(30)</i></a></li><li><a href="maths-3.html#r-31"><span>amplitude damping: (x, y, z) becomes (√(1 − g) × x, √(1 − g) × y, g + (1 − g) × z)</span><i>(31)</i></a></li><li><a href="maths-3.html#r-32"><span>ρ becomes K<sub>1</sub> × ρ × K<sub>1</sub>† + K<sub>2</sub> × ρ × K<sub>2</sub>† + …</span><i>(32)</i></a></li><li><a href="maths-3.html#r-33"><span>K<sub>1</sub>† × K<sub>1</sub> + K<sub>2</sub>† × K<sub>2</sub> + … = I</span><i>(33)</i></a></li><li><a href="maths-3.html#r-34"><span>K<sub>0</sub>, K<sub>1</sub>, … are what a gate on qubit and environment together leaves of your qubit, one table for each state the environment ends in</span><i>(34)</i></a></li><li><a href="maths-3.html#r-35"><span>the four blocks of the fingerprint, times 2, are what the channel does to <span class="ket">&#124;0⟩⟨0&#124;</span>, <span class="ket">&#124;0⟩⟨1&#124;</span>, <span class="ket">&#124;1⟩⟨0&#124;</span> and <span class="ket">&#124;1⟩⟨1&#124;</span></span><i>(35)</i></a></li><li><a href="maths-3.html#r-36"><span>the mirror flip of one half of a perfect pair gives a chance of −0.5</span><i>(36)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/scenes/squeeze.js?v=a2258a31"></script>
+</body>
+</html>

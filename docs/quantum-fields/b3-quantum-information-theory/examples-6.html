@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked examples, part 6 · B3 Quantum information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>Worked examples</span></nav><p class="title">B3 · Quantum information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Examples in part 6</p><ol><li><a href="#example-1"><i>1</i>The coherence of a pure state</a></li><li><a href="#example-2"><i>2</i>Coherence after a loss of energy</a></li><li><a href="#example-3"><i>3</i>Inside or outside the pyramid?</a></li><li><a href="#example-4"><i>4</i>A T gate with numbers</a></li><li><a href="#example-5"><i>5</i>The bill for a computation</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html" aria-current="page"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 6 of 7</span>
+<p class="kicker">Worked examples</p>
+<h1>Resource theories: entanglement, coherence, magic</h1>
+<h2 id="example-1"><i>Example 1</i><span>The coherence of a pure state</span></h2>
+<p>You have the state <span class="mx" role="img" aria-label="0.8; 0.6" style="--c:1"><i>0.8</i><i>0.6</i></span>. You want its coherence.</p>
+<ol>
+<li>The diagonal of its table is 0.64 and 0.36.</li>
+<li>h(0.64) was worked out in practice sum 1 of part 5: 0.943 bits.</li>
+<li>The state is pure, so S(ρ) = 0.</li>
+<li>By (65) the coherence is 0.943 − 0 = 0.943 bits.</li>
+</ol>
+<p class="answer"><b>Answer</b> 0.943 bits, a little less than the full bit of plus, because its two parts are not equally large.</p>
+<h2 id="example-2"><i>Example 2</i><span>Coherence after a loss of energy</span></h2>
+<p>Plus goes through amplitude damping with g = 0.36 and comes out as <span class="mx" role="img" aria-label="0.68, 0.4; 0.4, 0.32" style="--c:2"><i>0.68</i><i>0.4</i><i>0.4</i><i>0.32</i></span>. You want to know how much of its one bit of coherence is left.</p>
+<ol>
+<li>The doubt along Z, with one more place in the logs: 1 ÷ 0.68 = 1.47059, and log<sub>2</sub> 1.47059 = 0.16749 ÷ 0.30103 = 0.5564. 1 ÷ 0.32 = 3.125, and log<sub>2</sub> 3.125 = 0.49485 ÷ 0.30103 = 1.6439. So h(0.68) = 0.68 × 0.5564 + 0.32 × 1.6439 = 0.3784 + 0.5260 = 0.904 bits.</li>
+<li>The arrow is (0.8, 0, 0.36), with the length √(0.64 + 0.1296) = √0.7696 = 0.8773, so the larger λ is (1 + 0.8773) ÷ 2 = 0.9386.</li>
+<li>1 ÷ 0.9386 = 1.06542, and log<sub>2</sub> 1.06542 = 0.02752 ÷ 0.30103 = 0.0914. 1 ÷ 0.0614 = 16.28664, and log<sub>2</sub> 16.28664 = 1.21183 ÷ 0.30103 = 4.0256. So S(ρ) = 0.9386 × 0.0914 + 0.0614 × 4.0256 = 0.0858 + 0.2472 = 0.333 bits.</li>
+<li>The coherence is 0.904 − 0.333 = 0.571 bits.</li>
+</ol>
+<p class="answer"><b>Answer</b> 0.571 bits are left of 1. The loss has raised the entropy of the state and has also made 0 more likely, and both of these cost coherence.</p>
+<h2 id="example-3"><i>Example 3</i><span>Inside or outside the pyramid?</span></h2>
+<p>Three qubits have the arrows (0.5, 0.3, 0.1), (0.6, 0.5, 0.2) and (0.7071, 0, 0.7071). You want to know which of them can be made with the free tools of the magic bookkeeping.</p>
+<ol>
+<li>First: 0.5 + 0.3 + 0.1 = 0.9, which is not more than 1. It is free.</li>
+<li>Second: 0.6 + 0.5 + 0.2 = 1.3. It lies outside the pyramid. Its length squared is 0.36 + 0.25 + 0.04 = 0.65, so it is a valid state inside the ball.</li>
+<li>Third: 0.7071 + 0 + 0.7071 = 1.4142. It lies outside too, and its length is 1.</li>
+<li>The third one is the arrow halfway between the tips of 0 and plus, stretched to full length. H and S move the T state onto it, so it holds as much magic as a T state.</li>
+</ol>
+<p class="answer"><b>Answer</b> the first is free, and the other two hold magic. A state does not have to be pure to hold magic, but its tip has to lie close enough to the surface and away from the six corners.</p>
+<h2 id="example-4"><i>Example 4</i><span>A T gate with numbers</span></h2>
+<p>Your data qubit is <span class="mx" role="img" aria-label="0.6; 0.8" style="--c:1"><i>0.6</i><i>0.8</i></span>, and you spend a T state on it. You want to follow both answers of the reading.</p>
+<ol>
+<li>The gate should produce <span class="mx" role="img" aria-label="0.6; 0.8 × w" style="--c:1"><i>0.6</i><i>0.8 × w</i></span>, and 0.8 × w = 0.5657 + 0.5657i.</li>
+<li>After the CNOT the four numbers are 0.7071 × <span class="mx" role="img" aria-label="0.6; 0.6 × w; 0.8 × w; 0.8" style="--c:1"><i>0.6</i><i>0.6 × w</i><i>0.8 × w</i><i>0.8</i></span>, by Step 7.</li>
+<li>Answer 0 has the chance 0.5 × (0.36 + 0.64) = 0.5 and leaves <span class="mx" role="img" aria-label="0.6; 0.8 × w" style="--c:1"><i>0.6</i><i>0.8 × w</i></span>, the right result.</li>
+<li>Answer 1 has the chance 0.5 × (0.36 + 0.64) = 0.5 and leaves <span class="mx" role="img" aria-label="0.6 × w; 0.8" style="--c:1"><i>0.6 × w</i><i>0.8</i></span>.</li>
+<li>The S gate turns that into <span class="mx" role="img" aria-label="0.6 × w; 0.8 × i" style="--c:1"><i>0.6 × w</i><i>0.8 × i</i></span>. Take the factor w out in front: 0.8 × i = 0.8 × w × w, so the column is w × <span class="mx" role="img" aria-label="0.6; 0.8 × w" style="--c:1"><i>0.6</i><i>0.8 × w</i></span>.</li>
+</ol>
+<p class="answer"><b>Answer</b> the same state in both cases. You learn the answer of the reading, and it tells you only whether an S is needed. It says nothing about the 0.6 and the 0.8.</p>
+<h2 id="example-5"><i>Example 5</i><span>The bill for a computation</span></h2>
+<p>An algorithm needs 100 million T gates. Raw T states are wrong with chance 0.001. You want to know how many rounds of cleaning you need and how many raw states that takes.</p>
+<ol>
+<li>For the whole run to have a fair chance, the 100 million T gates together should fail rarely, say with chance 0.01. That allows 0.01 ÷ 100,000,000 = 0.0000000001 for each.</li>
+<li>One round gives 35 × 0.001 × 0.001 × 0.001 = 0.000000035, which is too much by a factor of 350.</li>
+<li>A second round gives 35 times the third power of that number, a chance that starts with 20 zeros after the point. That is far more than enough.</li>
+<li>Two rounds take 15 × 15 = 225 raw states for each clean one, so the run takes 225 × 100,000,000 = 22,500,000,000 raw states.</li>
+</ol>
+<p class="answer"><b>Answer</b> two rounds and about 22.5 billion raw T states. The Clifford gates of the algorithm do not even appear in the bill, and that is what lesson 6 meant by free.</p>
+<div class="pager"><a class="btn slab" href="maths-6.html">The maths</a><a class="btn go slab" href="practice-6.html">Practice <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 6</p><ul><li><a href="maths-6.html#r-63"><span>M(ρ) = the smallest S(ρ ‖ σ) over all free states σ</span><i>(63)</i></a></li><li><a href="maths-6.html#r-64"><span>S(ρ ‖ σ) after a process ≤ S(ρ ‖ σ) before it, when the same process acts on both</span><i>(64)</i></a></li><li><a href="maths-6.html#r-65"><span>coherence of ρ = h(p<sub>1</sub>) − S(ρ), where p<sub>1</sub> is the first number on the diagonal</span><i>(65)</i></a></li><li><a href="maths-6.html#r-66"><span>free states of one qubit: |x| + |y| + |z| ≤ 1</span><i>(66)</i></a></li><li><a href="maths-6.html#r-67"><span>T state: |x| + |y| + |z| = 1.4142, so it holds magic</span><i>(67)</i></a></li><li><a href="maths-6.html#r-68"><span>one T state + CNOT + a reading + sometimes an S gate = one T gate</span><i>(68)</i></a></li><li><a href="maths-6.html#r-69"><span>chance that the clean state is wrong = about 35 × ε × ε × ε</span><i>(69)</i></a></li></ul><p>Rules from the tools</p><ul><li><a href="tools.html#r-T1"><span><span class="ket">&#124;0⟩</span> = <span class="mx" role="img" aria-label="1; 0" style="--c:1"><i>1</i><i>0</i></span> and <span class="ket">&#124;1⟩</span> = <span class="mx" role="img" aria-label="0; 1" style="--c:1"><i>0</i><i>1</i></span></span><i>(T1)</i></a></li><li><a href="tools.html#r-T2"><span>√0.5 = 0.7071, and 0.7071 × 0.7071 = 0.5</span><i>(T2)</i></a></li><li><a href="tools.html#r-T3"><span>size squared of a + bi = (a + bi) × (a − bi) = a × a + b × b</span><i>(T3)</i></a></li><li><a href="tools.html#r-T4"><span><span class="ket">⟨a&#124;b⟩</span> = mirror of a<sub>1</sub> × b<sub>1</sub> + mirror of a<sub>2</sub> × b<sub>2</sub></span><i>(T4)</i></a></li><li><a href="tools.html#r-T5"><span><span class="mx" role="img" aria-label="a, b; c, d" style="--c:2"><i>a</i><i>b</i><i>c</i><i>d</i></span> × <span class="mx" role="img" aria-label="e; f" style="--c:1"><i>e</i><i>f</i></span> = <span class="mx" role="img" aria-label="a × e + b × f; c × e + d × f" style="--c:1"><i>a × e + b × f</i><i>c × e + d × f</i></span></span><i>(T5)</i></a></li><li><a href="tools.html#r-T6"><span><span class="mx" role="img" aria-label="a, b; c, d" style="--c:2"><i>a</i><i>b</i><i>c</i><i>d</i></span> × <span class="mx" role="img" aria-label="e, f; g, h" style="--c:2"><i>e</i><i>f</i><i>g</i><i>h</i></span> = <span class="mx" role="img" aria-label="a × e + b × g, a × f + b × h; c × e + d × g, c × f + d × h" style="--c:2"><i>a × e + b × g</i><i>a × f + b × h</i><i>c × e + d × g</i><i>c × f + d × h</i></span></span><i>(T6)</i></a></li><li><a href="tools.html#r-T7"><span>(A × B)† = B† × A†</span><i>(T7)</i></a></li><li><a href="tools.html#r-T8"><span><span class="ket">&#124;a⟩⟨b&#124;</span> = <span class="mx" role="img" aria-label="a1 × b1*, a1 × b2*; a2 × b1*, a2 × b2*" style="--c:2"><i>a<sub>1</sub> × b<sub>1</sub>*</i><i>a<sub>1</sub> × b<sub>2</sub>*</i><i>a<sub>2</sub> × b<sub>1</sub>*</i><i>a<sub>2</sub> × b<sub>2</sub>*</i></span>, with a star for the mirror</span><i>(T8)</i></a></li><li><a href="tools.html#r-T9"><span>Tr(A × B) = Tr(B × A)</span><i>(T9)</i></a></li><li><a href="tools.html#r-T10"><span>λ = t ÷ 2 ± √(t × t ÷ 4 − m), with t = p + u and m = p × u − q × s</span><i>(T10)</i></a></li><li><a href="tools.html#r-T11"><span><span class="mx" role="img" aria-label="a1; a2" style="--c:1"><i>a<sub>1</sub></i><i>a<sub>2</sub></i></span> ⊗ <span class="mx" role="img" aria-label="b1; b2" style="--c:1"><i>b<sub>1</sub></i><i>b<sub>2</sub></i></span> = <span class="mx" role="img" aria-label="a1 × b1; a1 × b2; a2 × b1; a2 × b2" style="--c:1"><i>a<sub>1</sub> × b<sub>1</sub></i><i>a<sub>1</sub> × b<sub>2</sub></i><i>a<sub>2</sub> × b<sub>1</sub></i><i>a<sub>2</sub> × b<sub>2</sub></i></span></span><i>(T11)</i></a></li><li><a href="tools.html#r-T12"><span>h(p) = p × log<sub>2</sub>(1 ÷ p) + (1 − p) × log<sub>2</sub>(1 ÷ (1 − p))</span><i>(T12)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=032e4224"></script>
+</body>
+</html>

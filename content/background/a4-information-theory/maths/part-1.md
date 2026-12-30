@@ -60,7 +60,7 @@ By Rule B you can also write this as −log₂ p, which is the form most books p
 
 Read the table from left to right. The rarer the outcome, the more it tells you, and each time the chance halves you get one more bit. At the far left, an outcome that was certain tells you nothing.
 
-We derived formula (5) for chances of the form 1 ÷ N, and from now on we use it for every chance, including ones where 1 ÷ p is not a whole number. That stretches the formula beyond where we derived it, so it needs a reason. The reason comes in Step 4, Step 5 and Step 8: it is the only way of giving information to chances that makes the information of separate messages add up, and it is the amount that the best codes reach in practice. For example, take the OK line of your health check, which has chance 0.9. Then 1 ÷ 0.9 = 1.1111, and log₂ 1.1111 = 0.04576 ÷ 0.30103 = 0.152 bits. That is a small fraction of a question, which is right, because you were nearly sure already.
+We derived formula (5) for chances of the form 1 ÷ N, and from now on we use it for every chance, including ones where 1 ÷ p is not a whole number. That stretches the formula beyond where we derived it, so it needs a reason. The reason comes in Step 4, Step 5 and Step 8: it is the only way of giving information to chances that makes the information of separate messages add up, and it is the amount that the best codes reach in practice. For example, take the OK line of your health check, which has chance 0.9. Then 1 ÷ 0.9 = 1.11111, and log₂ 1.11111 = 0.04576 ÷ 0.30103 = 0.152 bits. That is a small fraction of a question, which is right, because you were nearly sure already.
 
 ## Step 4 · Two separate messages: their information adds
 
@@ -138,6 +138,8 @@ First you have to make sure your friend can read the smart code back, because he
 Now count the cost on the typical run of 8 letters from Step 5, with 4 A's, 2 B's, 1 C and 1 D.
 
 > smart code: 4 × 1 + 2 × 2 + 1 × 3 + 1 × 3 = 14 stored bits. Plain code: 8 × 2 = 16 stored bits.
+
+::: scene letters
 
 Per letter the smart code uses 14 ÷ 8 = 1.75 stored bits, which is exactly H. This is no accident, because the length of each letter's code equals the information in that letter from Step 3 (1, 2, 3 and 3 bits), so the average length is the average information, and the average information is the entropy.
 

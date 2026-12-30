@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked examples, part 5 · B3 Quantum information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>Worked examples</span></nav><p class="title">B3 · Quantum information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Examples in part 5</p><ol><li><a href="#example-1"><i>1</i>The entanglement of a pair from its four numbers</a></li><li><a href="#example-2"><i>2</i>Can this pair be split?</a></li><li><a href="#example-3"><i>3</i>Filtering one weak pair</a></li><li><a href="#example-4"><i>4</i>Cost and yield of a noisy pair</a></li><li><a href="#example-5"><i>5</i>Climbing with the two for one method</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html" aria-current="page"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 5 of 7</span>
+<p class="kicker">Worked examples</p>
+<h1>Entanglement: ebits, concurrence, the PPT test, cost and yield, GHZ, W and graph states</h1>
+<h2 id="example-1"><i>Example 1</i><span>The entanglement of a pair from its four numbers</span></h2>
+<p>You share the pair <span class="mx" role="img" aria-label="0.8; 0; 0.36; 0.48" style="--c:1"><i>0.8</i><i>0</i><i>0.36</i><i>0.48</i></span> of part 1. You want its concurrence and its ebits.</p>
+<ol>
+<li>α × δ = 0.8 × 0.48 = 0.384 and β × γ = 0, so C = 2 × 0.384 = 0.768.</li>
+<li>√(1 − 0.768 × 0.768) = √(1 − 0.5898) = √0.4102 = 0.6405.</li>
+<li>The larger λ is (1 + 0.6405) ÷ 2 = 0.8202.</li>
+<li>Worked example 1 of part 3 found h(0.8202) = 0.680.</li>
+</ol>
+<p class="answer"><b>Answer</b> C = 0.768 and E = 0.680 ebits. The length 0.640 of the arrow in line 2 is the one that both halves had in worked example 4 of part 1.</p>
+<h2 id="example-2"><i>Example 2</i><span>Can this pair be split?</span></h2>
+<p>Two pairs lie in front of you, <span class="mx" role="img" aria-label="0.48; 0.36; 0.64; 0.48" style="--c:1"><i>0.48</i><i>0.36</i><i>0.64</i><i>0.48</i></span> and <span class="mx" role="img" aria-label="0.48; 0.36; 0.64; −0.48" style="--c:1"><i>0.48</i><i>0.36</i><i>0.64</i><i>−0.48</i></span>. You want to know which of them is entangled.</p>
+<ol>
+<li>First pair: α × δ = 0.48 × 0.48 = 0.2304 and β × γ = 0.36 × 0.64 = 0.2304. The difference is 0, so C = 0.</li>
+<li>It can be split: <span class="mx" role="img" aria-label="0.6; 0.8" style="--c:1"><i>0.6</i><i>0.8</i></span> ⊗ <span class="mx" role="img" aria-label="0.8; 0.6" style="--c:1"><i>0.8</i><i>0.6</i></span> = <span class="mx" role="img" aria-label="0.48; 0.36; 0.64; 0.48" style="--c:1"><i>0.48</i><i>0.36</i><i>0.64</i><i>0.48</i></span>.</li>
+<li>Second pair: α × δ = −0.2304 and β × γ = 0.2304. The difference is −0.4608, so C = 2 × 0.4608 = 0.9216.</li>
+<li>√(1 − 0.9216 × 0.9216) = √(1 − 0.8493) = √0.1507 = 0.3882, and the larger λ is (1 + 0.3882) ÷ 2 = 0.6941.</li>
+</ol>
+<p class="answer"><b>Answer</b> the first pair is two separate qubits, and the second is strongly entangled, with C = 0.92. One minus sign makes the difference, and no reading along Z would show it, because both pairs have the same four chances.</p>
+<h2 id="example-3"><i>Example 3</i><span>Filtering one weak pair</span></h2>
+<p>Your pair is <span class="mx" role="img" aria-label="√0.8; 0; 0; √0.2" style="--c:1"><i>√0.8</i><i>0</i><i>0</i><i>√0.2</i></span>. You want a perfect pair out of it, and you want to know your odds.</p>
+<ol>
+<li>The larger number is √0.8 = 2 × √0.2, so the event K<sub>1</sub> = <span class="mx" role="img" aria-label="0.5, 0; 0, 1" style="--c:2"><i>0.5</i><i>0</i><i>0</i><i>1</i></span> makes the two equal.</li>
+<li>The other event is K<sub>2</sub> = <span class="mx" role="img" aria-label="√0.75, 0; 0, 0" style="--c:2"><i>√0.75</i><i>0</i><i>0</i><i>0</i></span>, since 0.25 + 0.75 = 1 obeys (33).</li>
+<li>After K<sub>1</sub> both numbers are √0.2, so the chance is 0.2 + 0.2 = 0.4.</li>
+<li>The average entanglement afterwards is 0.4 × 1 = 0.4 ebits. Before, it was h(0.8) = 0.722 ebits.</li>
+</ol>
+<p class="answer"><b>Answer</b> a perfect pair two times in five. The average has dropped from 0.722 to 0.4, as (54) allows, and the difference is the price of working on one pair at a time.</p>
+<h2 id="example-4"><i>Example 4</i><span>Cost and yield of a noisy pair</span></h2>
+<p>A machine makes pairs that are perfect with chance w = 0.8 and random otherwise. You want the negativity, the cost and a lower limit for the yield.</p>
+<ol>
+<li>By (57) the lowest number of the flipped table is (1 − 2.4) ÷ 4 = −0.35, so the negativity is 0.35.</li>
+<li>By (58), C = (2.4 − 1) ÷ 2 = 0.7, and the larger λ is (1 + √(1 − 0.49)) ÷ 2 = 0.8571.</li>
+<li>The logs, with one more place: 1 ÷ 0.8571 = 1.16673, and log<sub>2</sub> 1.16673 = 0.06697 ÷ 0.30103 = 0.2225. 1 ÷ 0.1429 = 6.9979, and log<sub>2</sub> 6.9979 = 0.84497 ÷ 0.30103 = 2.8069.</li>
+<li>The cost is h(0.8571) = 0.8571 × 0.2225 + 0.1429 × 2.8069 = 0.1907 + 0.4011 = 0.592 ebits.</li>
+<li>The yield by (59) is at least 1 − 0.848 = 0.152 ebits.</li>
+</ol>
+<p class="answer"><b>Answer</b> 0.592 ebits to build each pair, and at least 0.152 back out. For pure pairs the two numbers would be equal.</p>
+<h2 id="example-5"><i>Example 5</i><span>Climbing with the two for one method</span></h2>
+<p>You start with noisy pairs that are good with chance F = 0.85. You want to know how good they get and how many you use up.</p>
+<ol>
+<li>Round 1: F goes from 0.85 to 0.725 ÷ 0.82 = 0.8841. Two pairs go in and one comes out with chance 0.82, so each kept pair has used 2 ÷ 0.82 = 2.44 pairs.</li>
+<li>Before the next round you both shake the noise even again with random gates that you agree on by phone, so that the three wrong states have equal chances. Now e = (1 − 0.8841) ÷ 3 = 0.0386.</li>
+<li>Round 2: the upper part is 0.7816 + 0.0015 = 0.7831, and the lower part is 0.7816 + 0.0683 + 0.0074 = 0.8573. So F = 0.7831 ÷ 0.8573 = 0.9134.</li>
+<li>Each kept pair has now used 2.44 × 2 ÷ 0.8573 = 5.69 of the first pairs.</li>
+</ol>
+<p class="answer"><b>Answer</b> 88 good pairs in 100 after one round and 91 after two, for about 5.7 raw pairs each. The climb is slow and costly, which is why real designs mix this method with the block method of (59).</p>
+<div class="pager"><a class="btn slab" href="maths-5.html">The maths</a><a class="btn go slab" href="practice-5.html">Practice <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 5</p><ul><li><a href="maths-5.html#r-50"><span>entanglement of a pure pair E = S(your half)</span><i>(50)</i></a></li><li><a href="maths-5.html#r-51"><span>concurrence of a pure pair C = 2 × |α × δ − β × γ|</span><i>(51)</i></a></li><li><a href="maths-5.html#r-52"><span>E = h((1 + √(1 − C × C)) ÷ 2)</span><i>(52)</i></a></li><li><a href="maths-5.html#r-53"><span>S(q<sub>1</sub> × ρ<sub>1</sub> + q<sub>2</sub> × ρ<sub>2</sub>) ≥ q<sub>1</sub> × S(ρ<sub>1</sub>) + q<sub>2</sub> × S(ρ<sub>2</sub>)</span><i>(53)</i></a></li><li><a href="maths-5.html#r-54"><span>average entanglement after work on either side ≤ entanglement before</span><i>(54)</i></a></li><li><a href="maths-5.html#r-55"><span>not entangled: ρ = p<sub>1</sub> × (split pair 1) + p<sub>2</sub> × (split pair 2) + …</span><i>(55)</i></a></li><li><a href="maths-5.html#r-56"><span>if the mirror flip of one half gives a number λ below 0, the pair is entangled</span><i>(56)</i></a></li><li><a href="maths-5.html#r-57"><span>lowest number of the flipped noisy pair = (1 − 3 × w) ÷ 4</span><i>(57)</i></a></li><li><a href="maths-5.html#r-58"><span>C = (3 × w − 1) ÷ 2 for the noisy pair, and 0 when w is one third or less</span><i>(58)</i></a></li><li><a href="maths-5.html#r-59"><span>yield per pair ≥ S(B) − S(A, B)</span><i>(59)</i></a></li><li><a href="maths-5.html#r-60"><span>F after one round = (F × F + e × e) ÷ (F × F + 2 × F × e + 5 × e × e), with e = (1 − F) ÷ 3</span><i>(60)</i></a></li><li><a href="maths-5.html#r-61"><span>after losing one qubit, GHZ leaves no entanglement and W leaves some</span><i>(61)</i></a></li><li><a href="maths-5.html#r-62"><span>two dots with one line are a perfect pair, up to a gate on one side</span><i>(62)</i></a></li></ul><p>Rules from the tools</p><ul><li><a href="tools.html#r-T1"><span><span class="ket">&#124;0⟩</span> = <span class="mx" role="img" aria-label="1; 0" style="--c:1"><i>1</i><i>0</i></span> and <span class="ket">&#124;1⟩</span> = <span class="mx" role="img" aria-label="0; 1" style="--c:1"><i>0</i><i>1</i></span></span><i>(T1)</i></a></li><li><a href="tools.html#r-T2"><span>√0.5 = 0.7071, and 0.7071 × 0.7071 = 0.5</span><i>(T2)</i></a></li><li><a href="tools.html#r-T3"><span>size squared of a + bi = (a + bi) × (a − bi) = a × a + b × b</span><i>(T3)</i></a></li><li><a href="tools.html#r-T4"><span><span class="ket">⟨a&#124;b⟩</span> = mirror of a<sub>1</sub> × b<sub>1</sub> + mirror of a<sub>2</sub> × b<sub>2</sub></span><i>(T4)</i></a></li><li><a href="tools.html#r-T5"><span><span class="mx" role="img" aria-label="a, b; c, d" style="--c:2"><i>a</i><i>b</i><i>c</i><i>d</i></span> × <span class="mx" role="img" aria-label="e; f" style="--c:1"><i>e</i><i>f</i></span> = <span class="mx" role="img" aria-label="a × e + b × f; c × e + d × f" style="--c:1"><i>a × e + b × f</i><i>c × e + d × f</i></span></span><i>(T5)</i></a></li><li><a href="tools.html#r-T6"><span><span class="mx" role="img" aria-label="a, b; c, d" style="--c:2"><i>a</i><i>b</i><i>c</i><i>d</i></span> × <span class="mx" role="img" aria-label="e, f; g, h" style="--c:2"><i>e</i><i>f</i><i>g</i><i>h</i></span> = <span class="mx" role="img" aria-label="a × e + b × g, a × f + b × h; c × e + d × g, c × f + d × h" style="--c:2"><i>a × e + b × g</i><i>a × f + b × h</i><i>c × e + d × g</i><i>c × f + d × h</i></span></span><i>(T6)</i></a></li><li><a href="tools.html#r-T7"><span>(A × B)† = B† × A†</span><i>(T7)</i></a></li><li><a href="tools.html#r-T8"><span><span class="ket">&#124;a⟩⟨b&#124;</span> = <span class="mx" role="img" aria-label="a1 × b1*, a1 × b2*; a2 × b1*, a2 × b2*" style="--c:2"><i>a<sub>1</sub> × b<sub>1</sub>*</i><i>a<sub>1</sub> × b<sub>2</sub>*</i><i>a<sub>2</sub> × b<sub>1</sub>*</i><i>a<sub>2</sub> × b<sub>2</sub>*</i></span>, with a star for the mirror</span><i>(T8)</i></a></li><li><a href="tools.html#r-T9"><span>Tr(A × B) = Tr(B × A)</span><i>(T9)</i></a></li><li><a href="tools.html#r-T10"><span>λ = t ÷ 2 ± √(t × t ÷ 4 − m), with t = p + u and m = p × u − q × s</span><i>(T10)</i></a></li><li><a href="tools.html#r-T11"><span><span class="mx" role="img" aria-label="a1; a2" style="--c:1"><i>a<sub>1</sub></i><i>a<sub>2</sub></i></span> ⊗ <span class="mx" role="img" aria-label="b1; b2" style="--c:1"><i>b<sub>1</sub></i><i>b<sub>2</sub></i></span> = <span class="mx" role="img" aria-label="a1 × b1; a1 × b2; a2 × b1; a2 × b2" style="--c:1"><i>a<sub>1</sub> × b<sub>1</sub></i><i>a<sub>1</sub> × b<sub>2</sub></i><i>a<sub>2</sub> × b<sub>1</sub></i><i>a<sub>2</sub> × b<sub>2</sub></i></span></span><i>(T11)</i></a></li><li><a href="tools.html#r-T12"><span>h(p) = p × log<sub>2</sub>(1 ÷ p) + (1 − p) × log<sub>2</sub>(1 ÷ (1 − p))</span><i>(T12)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=032e4224"></script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 ---
 title: Two sources, relative entropy and Gibbs' inequality
+tools: 6
 ---
 
 This part puts numbers on lesson 4. It works out, for the two towns, the three amounts that lesson named, and then it proves what has been left open so far: that even odds give a source its highest entropy, which part 1 promised, that knowing one report never adds to your doubt about the other on average, and that a summary of a report never tells you more than the report did. It uses Tool 5 and Tool 6 from Maths you need first, and its formulas are numbered on from the eleven of part 1.

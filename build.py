@@ -53,12 +53,25 @@ def slug(text):
     return re.sub(r'[^a-z0-9]+', '-', text).strip('-')
 
 
+def table_of_numbers(m):
+    """[[1, 0; 0, 1]] is a table of numbers between brackets: commas between the columns, semicolons between the rows."""
+    rows = [[cell.strip() for cell in row.split(',')] for row in m.group(1).split(';')]
+    assert len({len(row) for row in rows}) == 1, f'rows of different lengths in {m.group(0)}'
+    words = '; '.join(', '.join(re.sub(r'<[^>]+>', '', cell) for cell in row) for row in rows)
+    cells = ''.join(f'<i>{cell}</i>' for row in rows for cell in row)
+    return f'<span class="mx" role="img" aria-label="{words}" style="--c:{len(rows[0])}">{cells}</span>'
+
+
 def marks(text):
-    """2^k, 2^(m + n), x² and log₂ become real superscripts and subscripts."""
-    text = re.sub(r'\^\(([^()]+)\)', r'<sup>\1</sup>', text)
+    """2^k, 2^(m + n), x² and log₂ become real superscripts and subscripts, and [[a, b; c, d]] becomes a table of numbers."""
+    # |0⟩, ⟨0| and |0⟩⟨0| stay in one piece, and their bar is not taken for the edge of a column in a Markdown table
+    text = re.sub(r'(?:⟨[^|⟨⟩\n]{1,9}\|(?:[^|⟨⟩\n]{1,9}⟩)?|\|[^|⟨⟩\n]{1,9}⟩)+',
+                  lambda m: '<span class="ket">' + m.group().replace('|', '&#124;') + '</span>', text)
+    text = re.sub(r'\^\(((?:[^()]|\([^()]*\))+)\)', r'<sup>\1</sup>', text)     # the power may hold one pair of brackets, as in 2^(n × h(f))
     text = re.sub(r'\^([A-Za-z0-9]+(?:\.\d+)?)', r'<sup>\1</sup>', text)
     text = re.sub(r'[⁰¹²³⁴-⁹ⁿ]+', lambda m: '<sup>' + m.group().translate(SUP) + '</sup>', text)
-    return re.sub(r'[₀-₉]+', lambda m: '<sub>' + m.group().translate(SUB) + '</sub>', text)
+    text = re.sub(r'[₀-₉]+', lambda m: '<sub>' + m.group().translate(SUB) + '</sub>', text)
+    return re.sub(r'\[\[([^\[\]]+)\]\]', table_of_numbers, text)
 
 
 def plain(text):

@@ -6,8 +6,8 @@
 <title>The entropy of a quantum state · B3 Quantum information theory · The Quantum Shelf</title>
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../theme/fonts.css?v=77f27fa5">
-<link rel="stylesheet" href="../../theme/site.css?v=094e0f76">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
 </head>
 <body data-root="../../" data-lesson="B3, lesson 2" data-path="quantum-fields/b3-quantum-information-theory/concepts-2.html">
 <div class="page">
@@ -25,7 +25,7 @@
 <div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">B3 · Quantum information theory</p></div>
 <div class="cols wrap">
 <aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li><a href="concepts-1.html"><i>1</i>A quantum state, pure or mixed</a></li><li><a href="concepts-2.html" aria-current="true"><i>2</i>The entropy of a quantum state</a></li><li><a href="concepts-3.html"><i>3</i>Telling two states apart</a></li><li><a href="concepts-4.html"><i>4</i>Channels: anything that can happen to a qubit</a></li><li><a href="concepts-5.html"><i>5</i>Entanglement as something you can count</a></li><li><a href="concepts-6.html"><i>6</i>Resource theories: what is free and what costs</a></li><li><a href="concepts-7.html"><i>7</i>Sending and storing: the hard limits</a></li><li class="more"><a href="check.html">Check yourself</a></li></ol></div></aside>
-<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson 2 of 7</span>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson 2 of 7</span>
 <p class="kicker">Concepts</p>
 <h1>The entropy of a quantum state</h1>
 <p>On page A4 we measured doubt in bits and called it entropy. Now your colleague hands you a qubit, and we want the doubt in its state. There is a catch straight away. Even a pure state gives random answers to most readings, and that randomness must not be counted, because in a pure state nothing is unknown. If we did count it, plus would have an entropy of one bit when you read along Z and zero when you read along X, and a quantity that depends on how you choose to look cannot be a measure of the state.</p>
@@ -33,9 +33,30 @@
 <p>Three cases show how it works. Let&rsquo;s say she hands you a qubit in a pure state such as plus. Your best reading is along X, its answer is certain, and no doubt is left, so the entropy is zero, and the same is true for every pure state. Now let&rsquo;s say the qubit comes from her second device, the one that hands out 0 or 1 with even odds. The best you can do is read along Z, which is a fair yes or no question, so the entropy is one bit, and no single qubit can have more than that, because a reading has only two answers. Last, let&rsquo;s say she changes the device so that it hands out 0 nine times in ten and 1 one time in ten. When you read along Z you are looking at the same thing as your health check from page A4 that said OK nine times in ten, so the entropy is 0.469 bits.</p>
 <p>So far this is the old entropy under a new name. Something new happens when the states being mixed are not opposites. Let&rsquo;s say she builds a device that hands out 0 or plus, chosen with even odds. The device&rsquo;s own choice is a fair yes or no question, so the device holds one full bit, and you would expect the qubit to carry one bit of doubt as well. It carries only 0.601 bits. The reason is that 0 and plus overlap, which means no reading can sort them cleanly, because a qubit prepared as plus answers 0 half the time when you ask it &ldquo;0 or 1?&rdquo;. Two states that you cannot fully tell apart cannot hold a full bit of difference between them.</p>
 <p>The Bloch sphere shows where the number comes from. The arrow for 0 points up and the arrow for plus points sideways, and when you mix the two evenly you get the point halfway between the two arrow tips. That point is inside the sphere, about 0.71 of the way from the centre to the surface. The centre would mean one full bit and the surface would mean zero, so a point in between holds an amount in between, which here is 0.601 bits. For a single qubit this is a general rule, because the entropy depends only on the length of the arrow. An arrow of full length means zero entropy, no arrow means one bit, and the direction of the arrow makes no difference.</p>
+<figure data-scene="halfway">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="globe" aria-hidden="true">
+<span class="disk"></span><i class="pole up">0</i><i class="pole down">1</i><i class="pole right">+</i><i class="pole left">−</i>
+<span class="arr zero" style="--r:1;--t:-90deg"></span>
+<span class="arr plus" style="--r:1;--t:0deg"></span>
+<span class="chord"></span>
+<span class="arr mix" style="--r:0.7071;--t:-45deg"></span>
+<span class="spot"></span>
+<span class="piece fact s1">Length 0.71</span>
+<span class="piece fact s2">Entropy 0.601</span>
+</div>
+</div>
+</div>
+<span class="scene-note">Halfway between 0 and +</span>
+</div>
+<figcaption>The ball of states from the front, with 0 at the top and plus at the right. The yellow arrow is 0 and the blue one is plus. The point halfway between their tips is the mixture of the two, and the white arrow to it is 0.71 long.</figcaption>
+</figure>
+
 <p>This has a strange consequence. Her device knew one bit and the qubit holds 0.601 bits, so the rest of what the device knew cannot be read out of the qubit by anyone, with any reading. Lesson 7 turns this into a hard limit on communication.</p>
 <p>Three more quantities are built from this entropy, and each one is the quantum twin of something on page A4. The first is mutual information, the amount two systems share, which for you and your friend in the two towns was 0.531 bits. The bookkeeping is unchanged: you take the entropy of one, add the entropy of the other and subtract the entropy of the pair, using the quantum entropy throughout. What is new is how it behaves. Go back to the perfect entangled pair that you and your colleague share. Each half has one bit of entropy and the pair has zero, so the mutual information is two bits, while two ordinary bits can share at most one.</p>
-<p>The second is relative entropy, the cost of a wrong assumption. On page A4 it was the extra stored bits you paid for building a code with the wrong source in mind. Here the story is told with a device. Let&rsquo;s say you believe her device makes one state, and it really makes another. Every reading you take gives you a little evidence that you are wrong, and the relative entropy says how fast that evidence piles up. If it is large you find out within a few readings, and if it is zero the two states are the same, so no number of readings will show a difference.</p>
+<p>The second is relative entropy, the cost of a wrong assumption. On page A4 it was the extra stored bits you paid for building a code with the wrong source in mind. Here the story is told with a device. Let&rsquo;s say you believe her device makes one state, and in fact it makes another. Every reading you take gives you a little evidence that you are wrong, and the relative entropy says how fast that evidence piles up. If it is large you find out within a few readings, and if it is zero the two states are the same, so no number of readings will show a difference.</p>
 <p>The third is a rule and not a quantity, and it is called strong subadditivity. It is about any three systems, and in plain words it says that what one system shares with two others taken together is at least what it shares with one of them alone, so looking at more cannot leave you knowing less. For ordinary information that is easy to prove. For quantum systems it was conjectured in 1968 and proved only in 1973, by Elliott Lieb and Mary Beth Ruskai, and a large share of the proofs in this subject lean on it.</p>
 <p>One fact from this lesson breaks a rule you would never have thought to question. The perfect entangled pair you share with your colleague has zero entropy as a whole, while each half alone has one full bit. With ordinary information that cannot happen, because a whole document is never more certain than one of its pages, but with qubits the whole can be fully known while each half, taken alone, is fully unknown.</p>
 <div class="pager"><a class="btn slab" href="concepts-1.html">Lesson 1: A quantum state</a><a class="btn go slab" href="concepts-3.html">Lesson 3: Telling two states apart <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
@@ -47,5 +68,6 @@
 </footer>
 </div>
 <script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/scenes/halfway.js?v=4644f3ef"></script>
 </body>
 </html>

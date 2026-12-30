@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maths you need first · B3 Quantum information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>Maths you need first</span></nav><p class="title">B3 · Quantum information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Tools</p><ol><li><a href="#tool-1"><i>1</i>Columns of numbers</a></li><li><a href="#tool-2"><i>2</i>Square roots, and the number 0.7071</a></li><li><a href="#tool-3"><i>3</i>Numbers with an i in them</a></li><li><a href="#tool-4"><i>4</i>The overlap of two columns</a></li><li><a href="#tool-5"><i>5</i>A table acting on a column</a></li><li><a href="#tool-6"><i>6</i>One table after another</a></li><li><a href="#tool-7"><i>7</i>A table laid on its side</a></li><li><a href="#tool-8"><i>8</i>A column times a row</a></li><li><a href="#tool-9"><i>9</i>The trace</a></li><li><a href="#tool-10"><i>10</i>The special directions of a table</a></li><li><a href="#tool-11"><i>11</i>Two systems in one column</a></li><li><a href="#tool-12"><i>12</i>What you take along from page A4</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html" aria-current="page"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">12 tools</span>
+<p class="kicker">Before the maths</p>
+<h1>Maths you need first</h1>
+<p>This page uses twelve tools, and each of them is built here from the beginning. The first eleven are about columns and tables of numbers, because that is how the state of a qubit is written down. The last one collects what you take along from page A4. Maths part 1 needs the first eleven, and from part 2 on you need all twelve.</p>
+<h2 id="tool-1"><i>Tool 1</i><span>Columns of numbers</span></h2>
+<p>Imagine you keep two numbers together because each of them answers its own question, and you write them under each other with brackets around them. That is a column. The place of a number in the column carries a meaning, so 2 above 3 is not the same column as 3 above 2.</p>
+<p>Rule 1a says that you add two columns place by place.</p>
+<div class="slip"><span><span class="mx" role="img" aria-label="2; 3" style="--c:1"><i>2</i><i>3</i></span> + <span class="mx" role="img" aria-label="1; 4" style="--c:1"><i>1</i><i>4</i></span> = <span class="mx" role="img" aria-label="2 + 1; 3 + 4" style="--c:1"><i>2 + 1</i><i>3 + 4</i></span> = <span class="mx" role="img" aria-label="3; 7" style="--c:1"><i>3</i><i>7</i></span></span></div>
+
+<p>Rule 1b says that a number in front of a column multiplies every place in it.</p>
+<div class="slip odd"><span>2 × <span class="mx" role="img" aria-label="1; 4" style="--c:1"><i>1</i><i>4</i></span> = <span class="mx" role="img" aria-label="2 × 1; 2 × 4" style="--c:1"><i>2 × 1</i><i>2 × 4</i></span> = <span class="mx" role="img" aria-label="2; 8" style="--c:1"><i>2</i><i>8</i></span></span></div>
+
+<p>The state of a qubit is a column of two numbers. The upper one belongs to the answer 0 and the lower one to the answer 1, for a reading along Z. Textbooks put the name of a state between a bar and a pointed bracket, so <span class="ket">&#124;0⟩</span> is the state 0, and people say &ldquo;ket zero&rdquo;.</p>
+<div class="slip" id="r-T1"><span><span class="ket">&#124;0⟩</span> = <span class="mx" role="img" aria-label="1; 0" style="--c:1"><i>1</i><i>0</i></span> and <span class="ket">&#124;1⟩</span> = <span class="mx" role="img" aria-label="0; 1" style="--c:1"><i>0</i><i>1</i></span></span><b>(T1)</b></div>
+
+<h2 id="tool-2"><i>Tool 2</i><span>Square roots, and the number 0.7071</span></h2>
+<p>The square root of a number, written √, is the number that gives it back when you multiply it by itself. So √0.25 = 0.5, because 0.5 × 0.5 = 0.25, and rule 2a says it for every number: √a × √a = a.</p>
+<p>Rule 2b says that the root of a product is the product of the roots, √(a × b) = √a × √b. To see why, multiply the right side by itself. The four roots can be put in any order, so you get √a × √a × √b × √b, which is a × b, and that is what a root of a × b has to give.</p>
+<p>One root turns up on every page about qubits. It is the root of one half, and to four places it is 0.7071.</p>
+<div class="slip odd" id="r-T2"><span>√0.5 = 0.7071, and 0.7071 × 0.7071 = 0.5</span><b>(T2)</b></div>
+
+<p>It has a second name. By rule 2b, √0.5 × √2 = √1 = 1, so √0.5 is also 1 ÷ √2, and textbooks print it that way. When this page prints 0.7071 it means the exact root, so the product of two of them is taken as exactly one half.</p>
+<h2 id="tool-3"><i>Tool 3</i><span>Numbers with an i in them</span></h2>
+<p>Multiply any ordinary number by itself and the result is never below zero, since 2 × 2 = 4 and (−2) × (−2) = 4 as well. Qubits need a number whose square is below zero, so one is added to the ordinary ones. It is called i, and everything about it follows from one line: i × i = −1.</p>
+<p>A number can now have two parts, an ordinary part and an i part, such as 3 + 4i. You add two of them part by part, so (1 + 2i) + (3 − i) = 4 + i. You multiply them by multiplying the brackets out and putting −1 wherever i × i appears.</p>
+<ol>
+<li>(1 + 2i) × (3 − i) has four products: 1 × 3 = 3, then 1 × (−i) = −i, then 2i × 3 = 6i, and 2i × (−i) = −2 × i × i = 2.</li>
+<li>Together that is 3 + 2 for the ordinary part and −i + 6i = 5i for the i part, so the result is 5 + 5i.</li>
+</ol>
+<p>The mirror of a number is the same number with the sign of its i part turned over. The mirror of 3 + 4i is 3 − 4i, and an ordinary number is its own mirror. (Textbooks say complex conjugate and write a star.) Rule 3a says what the mirror is for: a number times its own mirror has no i left in it and is never below zero.</p>
+<ol>
+<li>(3 + 4i) × (3 − 4i) = 3 × 3 − 3 × 4i + 4i × 3 − 4i × 4i.</li>
+<li>The two middle products cancel.</li>
+<li>The last one is −16 × i × i = 16, so the result is 9 + 16 = 25.</li>
+</ol>
+<p>That result is called the size squared of the number.</p>
+<div class="slip" id="r-T3"><span>size squared of a + bi = (a + bi) × (a − bi) = a × a + b × b</span><b>(T3)</b></div>
+
+<p>For an ordinary number the size squared is its square. Rule 3b says that the mirror of a product is the product of the mirrors, because turning the sign of i over everywhere before you multiply gives the same as turning it over at the end. Most examples on this page use ordinary numbers only, and the i is needed for the third direction of the Bloch sphere, Y.</p>
+<h2 id="tool-4"><i>Tool 4</i><span>The overlap of two columns</span></h2>
+<p>The overlap of two columns says how much they have in common, and nearly every number on this page comes out of one. Take the mirror of each number in the first column, multiply it by the number at the same place in the second column, and add the products up. The sign for it is <span class="ket">⟨a&#124;b⟩</span>.</p>
+<div class="slip odd" id="r-T4"><span><span class="ket">⟨a&#124;b⟩</span> = mirror of a<sub>1</sub> × b<sub>1</sub> + mirror of a<sub>2</sub> × b<sub>2</sub></span><b>(T4)</b></div>
+
+<p>Take the state plus, which is <span class="ket">&#124;+⟩</span> = <span class="mx" role="img" aria-label="0.7071; 0.7071" style="--c:1"><i>0.7071</i><i>0.7071</i></span>. Its overlap with <span class="ket">&#124;0⟩</span> is <span class="ket">⟨0&#124;+⟩</span> = 1 × 0.7071 + 0 × 0.7071 = 0.7071.</p>
+<p>The overlap of a column with itself adds up the size squared of each of its numbers. For plus that is 0.5 + 0.5 = 1, and every state of a qubit has to pass this test, because those two numbers turn out to be the chances of the two answers.</p>
+<p>Two states with overlap 0 are called opposites on this page (textbooks say orthogonal). <span class="ket">&#124;0⟩</span> and <span class="ket">&#124;1⟩</span> are opposites, since 1 × 0 + 0 × 1 = 0, and so are plus and minus, where <span class="ket">&#124;−⟩</span> = <span class="mx" role="img" aria-label="0.7071; −0.7071" style="--c:1"><i>0.7071</i><i>−0.7071</i></span>, since 0.5 − 0.5 = 0.</p>
+<p>Rule 4a says that swapping the two columns gives the mirror of the overlap, so <span class="ket">⟨b&#124;a⟩</span> is the mirror of <span class="ket">⟨a&#124;b⟩</span>. That follows from rule 3b, because each product then has its mirror on the other factor.</p>
+<p>The left half <span class="ket">⟨a&#124;</span> can also stand alone. It is the column a with every number mirrored and laid on its side as a row, so <span class="ket">⟨+&#124;</span> = <span class="mx" role="img" aria-label="0.7071, 0.7071" style="--c:2"><i>0.7071</i><i>0.7071</i></span>, and an overlap is a row times a column.</p>
+<h2 id="tool-5"><i>Tool 5</i><span>A table acting on a column</span></h2>
+<p>A table with two rows and two columns turns a column into a new column. The upper number of the result comes from the upper row and the lower number from the lower row, and each time you multiply place by place and add.</p>
+<div class="slip" id="r-T5"><span><span class="mx" role="img" aria-label="a, b; c, d" style="--c:2"><i>a</i><i>b</i><i>c</i><i>d</i></span> × <span class="mx" role="img" aria-label="e; f" style="--c:1"><i>e</i><i>f</i></span> = <span class="mx" role="img" aria-label="a × e + b × f; c × e + d × f" style="--c:1"><i>a × e + b × f</i><i>c × e + d × f</i></span></span><b>(T5)</b></div>
+
+<p>Gates are tables of this kind. The X gate exchanges the two numbers of a state, so it turns <span class="ket">&#124;0⟩</span> into <span class="ket">&#124;1⟩</span>.</p>
+<div class="slip odd"><span><span class="mx" role="img" aria-label="0, 1; 1, 0" style="--c:2"><i>0</i><i>1</i><i>1</i><i>0</i></span> × <span class="mx" role="img" aria-label="1; 0" style="--c:1"><i>1</i><i>0</i></span> = <span class="mx" role="img" aria-label="0 × 1 + 1 × 0; 1 × 1 + 0 × 0" style="--c:1"><i>0 × 1 + 1 × 0</i><i>1 × 1 + 0 × 0</i></span> = <span class="mx" role="img" aria-label="0; 1" style="--c:1"><i>0</i><i>1</i></span></span></div>
+
+<p>These are the tables with names of their own that you meet on this page.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Table</th>
+<th>What it does to a state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I</td>
+<td><span class="mx" role="img" aria-label="1, 0; 0, 1" style="--c:2"><i>1</i><i>0</i><i>0</i><i>1</i></span></td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>X</td>
+<td><span class="mx" role="img" aria-label="0, 1; 1, 0" style="--c:2"><i>0</i><i>1</i><i>1</i><i>0</i></span></td>
+<td>exchanges the two numbers, a bit flip</td>
+</tr>
+<tr>
+<td>Z</td>
+<td><span class="mx" role="img" aria-label="1, 0; 0, −1" style="--c:2"><i>1</i><i>0</i><i>0</i><i>−1</i></span></td>
+<td>turns the sign of the lower number over, a phase flip</td>
+</tr>
+<tr>
+<td>Y</td>
+<td><span class="mx" role="img" aria-label="0, −i; i, 0" style="--c:2"><i>0</i><i>−i</i><i>i</i><i>0</i></span></td>
+<td>both at once, up to a factor i</td>
+</tr>
+<tr>
+<td>H</td>
+<td><span class="mx" role="img" aria-label="0.7071, 0.7071; 0.7071, −0.7071" style="--c:2"><i>0.7071</i><i>0.7071</i><i>0.7071</i><i>−0.7071</i></span></td>
+<td>turns <span class="ket">&#124;0⟩</span> into plus and <span class="ket">&#124;1⟩</span> into minus</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tool-6"><i>Tool 6</i><span>One table after another</span></h2>
+<p>Let&rsquo;s say a table B acts on a column first and a table A acts on the result. You can put the two together into one table beforehand, and it is written A × B, with the one that acts first on the right. Its columns are the columns of B after A has acted on them, so rule (T5) is used once for each column.</p>
+<div class="slip" id="r-T6"><span><span class="mx" role="img" aria-label="a, b; c, d" style="--c:2"><i>a</i><i>b</i><i>c</i><i>d</i></span> × <span class="mx" role="img" aria-label="e, f; g, h" style="--c:2"><i>e</i><i>f</i><i>g</i><i>h</i></span> = <span class="mx" role="img" aria-label="a × e + b × g, a × f + b × h; c × e + d × g, c × f + d × h" style="--c:2"><i>a × e + b × g</i><i>a × f + b × h</i><i>c × e + d × g</i><i>c × f + d × h</i></span></span><b>(T6)</b></div>
+
+<p>The order matters, which is new if you are used to numbers.</p>
+<div class="slip odd"><span>X × Z = <span class="mx" role="img" aria-label="0, 1; 1, 0" style="--c:2"><i>0</i><i>1</i><i>1</i><i>0</i></span> × <span class="mx" role="img" aria-label="1, 0; 0, −1" style="--c:2"><i>1</i><i>0</i><i>0</i><i>−1</i></span> = <span class="mx" role="img" aria-label="0, −1; 1, 0" style="--c:2"><i>0</i><i>−1</i><i>1</i><i>0</i></span></span></div>
+
+<div class="slip"><span>Z × X = <span class="mx" role="img" aria-label="1, 0; 0, −1" style="--c:2"><i>1</i><i>0</i><i>0</i><i>−1</i></span> × <span class="mx" role="img" aria-label="0, 1; 1, 0" style="--c:2"><i>0</i><i>1</i><i>1</i><i>0</i></span> = <span class="mx" role="img" aria-label="0, 1; −1, 0" style="--c:2"><i>0</i><i>1</i><i>−1</i><i>0</i></span></span></div>
+
+<p>Rule 6a says that brackets can be moved, so (A × B) × C = A × (B × C). Both sides mean that C acts first, then B, then A. A row and a column can be part of such a chain too, and the whole of maths part 1 grows out of moving one pair of brackets.</p>
+<h2 id="tool-7"><i>Tool 7</i><span>A table laid on its side</span></h2>
+<p>Swap the rows and the columns of a table and take the mirror of every number. The result is called the dagger of the table and is written with the sign †.</p>
+<div class="slip odd"><span><span class="mx" role="img" aria-label="1, 2i; 3, 4" style="--c:2"><i>1</i><i>2i</i><i>3</i><i>4</i></span>† = <span class="mx" role="img" aria-label="1, 3; −2i, 4" style="--c:2"><i>1</i><i>3</i><i>−2i</i><i>4</i></span></span></div>
+
+<p>Rule 7a says what happens to a product, and the order turns around.</p>
+<div class="slip" id="r-T7"><span>(A × B)† = B† × A†</span><b>(T7)</b></div>
+
+<p>To see why, look at one number of A × B. It is a row of A times a column of B. After the dagger that column of B has become a row and that row of A has become a column, so the row of B† has to stand on the left for the same numbers to meet.</p>
+<p>A gate U can always be undone, and the table that undoes it is its dagger, so U† × U = I. Rule 7b follows from that: a gate changes no overlap. The overlap of U<span class="ket">&#124;a⟩</span> and U<span class="ket">&#124;b⟩</span> is <span class="ket">⟨a&#124;</span> × U† × U × <span class="ket">&#124;b⟩</span> = <span class="ket">⟨a&#124;b⟩</span>.</p>
+<p>A table that is equal to its own dagger is called a mirror table on this page (textbooks say Hermitian). Its diagonal holds ordinary numbers, and its other two numbers are mirrors of each other. X, Y and Z are mirror tables, and so is every density matrix.</p>
+<h2 id="tool-8"><i>Tool 8</i><span>A column times a row</span></h2>
+<p>A row times a column gives one number, the overlap. A column times a row gives a whole table, and it is the most important table on this page. Every number of the column meets every number of the row.</p>
+<div class="slip odd" id="r-T8"><span><span class="ket">&#124;a⟩⟨b&#124;</span> = <span class="mx" role="img" aria-label="a1 × b1*, a1 × b2*; a2 × b1*, a2 × b2*" style="--c:2"><i>a<sub>1</sub> × b<sub>1</sub>*</i><i>a<sub>1</sub> × b<sub>2</sub>*</i><i>a<sub>2</sub> × b<sub>1</sub>*</i><i>a<sub>2</sub> × b<sub>2</sub>*</i></span>, with a star for the mirror</span><b>(T8)</b></div>
+
+<p>For the state 0 that gives <span class="mx" role="img" aria-label="1; 0" style="--c:1"><i>1</i><i>0</i></span> × <span class="mx" role="img" aria-label="1, 0" style="--c:2"><i>1</i><i>0</i></span> = <span class="mx" role="img" aria-label="1, 0; 0, 0" style="--c:2"><i>1</i><i>0</i><i>0</i><i>0</i></span>, and for plus it gives this.</p>
+<div class="slip"><span><span class="ket">&#124;+⟩⟨+&#124;</span> = <span class="mx" role="img" aria-label="0.7071; 0.7071" style="--c:1"><i>0.7071</i><i>0.7071</i></span> × <span class="mx" role="img" aria-label="0.7071, 0.7071" style="--c:2"><i>0.7071</i><i>0.7071</i></span> = <span class="mx" role="img" aria-label="0.5, 0.5; 0.5, 0.5" style="--c:2"><i>0.5</i><i>0.5</i><i>0.5</i><i>0.5</i></span></span></div>
+
+<p>Rule 8a says what the table <span class="ket">&#124;a⟩⟨b&#124;</span> does to a state <span class="ket">&#124;c⟩</span>. Move the brackets by rule 6a, and <span class="ket">&#124;a⟩⟨b&#124;</span> × <span class="ket">&#124;c⟩</span> = <span class="ket">&#124;a⟩</span> × <span class="ket">⟨b&#124;c⟩</span>. So the result always points along <span class="ket">&#124;a⟩</span>, and its length is set by how much <span class="ket">&#124;c⟩</span> has in common with <span class="ket">&#124;b⟩</span>.</p>
+<h2 id="tool-9"><i>Tool 9</i><span>The trace</span></h2>
+<p>The trace of a table is the sum of the numbers on its diagonal, from the upper left to the lower right. It is written Tr. The trace of <span class="mx" role="img" aria-label="0.75, 0.25; 0.25, 0.25" style="--c:2"><i>0.75</i><i>0.25</i><i>0.25</i><i>0.25</i></span> is 0.75 + 0.25 = 1.</p>
+<p>Rule 9a says that the trace of a sum is the sum of the traces, because you add the diagonals either way. Rule 9b is less plain to see. It says that the two orders of a product have the same trace, even when the products themselves differ.</p>
+<div class="slip odd" id="r-T9"><span>Tr(A × B) = Tr(B × A)</span><b>(T9)</b></div>
+
+<p>Read it off (T6). The diagonal of the first order adds up to a × e + b × g + c × f + d × h. In the other order the letters of the two tables trade places, and the diagonal adds up to e × a + f × c + g × b + h × d. These are the same four products.</p>
+<p>Rule 9c is the case with a column and a row. The diagonal of <span class="ket">&#124;a⟩⟨b&#124;</span> adds up to a<sub>1</sub> × mirror of b<sub>1</sub> + a<sub>2</sub> × mirror of b<sub>2</sub>, which is the overlap <span class="ket">⟨b&#124;a⟩</span>. So Tr(<span class="ket">&#124;a⟩⟨b&#124;</span>) = <span class="ket">⟨b&#124;a⟩</span>.</p>
+<h2 id="tool-10"><i>Tool 10</i><span>The special directions of a table</span></h2>
+<p>Most columns come out of a table pointing in a new direction. A few keep their direction and only grow or shrink, and they tell you all there is to know about the table. For such a special column the table acts as one number would, and that number is written λ, a Greek letter called lambda.</p>
+<div class="slip"><span>table × special column = λ × special column</span></div>
+
+<p>(Textbooks say eigenvector and eigenvalue.) A table with two rows has two such numbers. To find them for the table <span class="mx" role="img" aria-label="p, q; s, u" style="--c:2"><i>p</i><i>q</i><i>s</i><i>u</i></span>, write the special column as <span class="mx" role="img" aria-label="e; f" style="--c:1"><i>e</i><i>f</i></span>.</p>
+<ol>
+<li>By (T5) the upper line says p × e + q × f = λ × e, so (p − λ) × e = −q × f.</li>
+<li>The lower line says s × e + u × f = λ × f, so (u − λ) × f = −s × e.</li>
+<li>Multiply the two lines with each other: (p − λ) × (u − λ) × e × f = q × s × e × f.</li>
+<li>Divide by e × f. That leaves (p − λ) × (u − λ) = q × s. (If e or f is 0 the table has a 0 in a corner, and the line holds as well.)</li>
+<li>Multiply the brackets out: λ × λ − (p + u) × λ + p × u − q × s = 0.</li>
+<li>Give two of these amounts a name. The trace is t = p + u, and m = p × u − q × s. The line now reads λ × λ − t × λ = −m.</li>
+<li>Add t × t ÷ 4 to both sides. The left side becomes (λ − t ÷ 2) × (λ − t ÷ 2), and the right side is t × t ÷ 4 − m.</li>
+<li>Take the root of both sides. It can have either sign.</li>
+</ol>
+<div class="slip odd" id="r-T10"><span>λ = t ÷ 2 ± √(t × t ÷ 4 − m), with t = p + u and m = p × u − q × s</span><b>(T10)</b></div>
+
+<p>Take the table <span class="mx" role="img" aria-label="0.75, 0.25; 0.25, 0.25" style="--c:2"><i>0.75</i><i>0.25</i><i>0.25</i><i>0.25</i></span>. Here t = 1 and m = 0.75 × 0.25 − 0.25 × 0.25 = 0.125, so the root is √(0.25 − 0.125) = √0.125 = 0.35355. The two numbers are 0.5 + 0.35355 = 0.85355 and 0.5 − 0.35355 = 0.14645.</p>
+<p>Rule 10a says that the two numbers add up to t and multiply to m. The first is plain from (T10), because the root cancels. For the second, (t ÷ 2 + root) × (t ÷ 2 − root) = t × t ÷ 4 − (t × t ÷ 4 − m) = m.</p>
+<p>Rule 10b is about mirror tables. Their two numbers λ<sub>1</sub> and λ<sub>2</sub> are ordinary numbers, their special columns <span class="ket">&#124;v<sub>1</sub>⟩</span> and <span class="ket">&#124;v<sub>2</sub>⟩</span> are opposites, and the table can be put together again from them.</p>
+<div class="slip"><span>mirror table = λ<sub>1</sub> × <span class="ket">&#124;v<sub>1</sub>⟩⟨v<sub>1</sub>&#124;</span> + λ<sub>2</sub> × <span class="ket">&#124;v<sub>2</sub>⟩⟨v<sub>2</sub>&#124;</span></span></div>
+
+<p>Each of the three claims has a short reason. Write A for the table and <span class="ket">&#124;v⟩</span> for a special column of length 1.</p>
+<ol>
+<li><span class="ket">⟨v&#124;</span> × A × <span class="ket">&#124;v⟩</span> = λ × <span class="ket">⟨v&#124;v⟩</span> = λ. Laying that product on its side by rule 7a gives the same product again, since A is its own dagger. So λ is its own mirror, which means that it has no i in it.</li>
+<li>Work out <span class="ket">⟨v<sub>2</sub>&#124;</span> × A × <span class="ket">&#124;v<sub>1</sub>⟩</span> in two ways. Letting A act to the right gives λ<sub>1</sub> × <span class="ket">⟨v<sub>2</sub>&#124;v<sub>1</sub>⟩</span>, and letting it act to the left gives λ<sub>2</sub> × <span class="ket">⟨v<sub>2</sub>&#124;v<sub>1</sub>⟩</span>. When λ<sub>1</sub> and λ<sub>2</sub> differ, the two can be equal only if <span class="ket">⟨v<sub>2</sub>&#124;v<sub>1</sub>⟩</span> = 0.</li>
+<li>By rule 8a both sides of the line above do the same thing to <span class="ket">&#124;v<sub>1</sub>⟩</span>, and the same thing to <span class="ket">&#124;v<sub>2</sub>⟩</span>, and every column is a mix of those two.</li>
+</ol>
+<p>The X gate shows it. Its special columns are plus with λ = 1 and minus with λ = −1, and <span class="mx" role="img" aria-label="0.5, 0.5; 0.5, 0.5" style="--c:2"><i>0.5</i><i>0.5</i><i>0.5</i><i>0.5</i></span> − <span class="mx" role="img" aria-label="0.5, −0.5; −0.5, 0.5" style="--c:2"><i>0.5</i><i>−0.5</i><i>−0.5</i><i>0.5</i></span> = <span class="mx" role="img" aria-label="0, 1; 1, 0" style="--c:2"><i>0</i><i>1</i><i>1</i><i>0</i></span>.</p>
+<h2 id="tool-11"><i>Tool 11</i><span>Two systems in one column</span></h2>
+<p>Let&rsquo;s say you hold a qubit in the state <span class="ket">&#124;a⟩</span> and your friend holds one in the state <span class="ket">&#124;b⟩</span>. The pair is written as one column of four numbers, in the order 00, 01, 10, 11, where your answer comes first and his second. Each number is the product of one of yours and one of his.</p>
+<div class="slip odd" id="r-T11"><span><span class="mx" role="img" aria-label="a1; a2" style="--c:1"><i>a<sub>1</sub></i><i>a<sub>2</sub></i></span> ⊗ <span class="mx" role="img" aria-label="b1; b2" style="--c:1"><i>b<sub>1</sub></i><i>b<sub>2</sub></i></span> = <span class="mx" role="img" aria-label="a1 × b1; a1 × b2; a2 × b1; a2 × b2" style="--c:1"><i>a<sub>1</sub> × b<sub>1</sub></i><i>a<sub>1</sub> × b<sub>2</sub></i><i>a<sub>2</sub> × b<sub>1</sub></i><i>a<sub>2</sub> × b<sub>2</sub></i></span></span><b>(T11)</b></div>
+
+<p>With your qubit in 0 and his in plus, the pair is <span class="mx" role="img" aria-label="1; 0" style="--c:1"><i>1</i><i>0</i></span> ⊗ <span class="mx" role="img" aria-label="0.7071; 0.7071" style="--c:1"><i>0.7071</i><i>0.7071</i></span> = <span class="mx" role="img" aria-label="0.7071; 0.7071; 0; 0" style="--c:1"><i>0.7071</i><i>0.7071</i><i>0</i><i>0</i></span>.</p>
+<p>Rule 11a says that when you act on your qubit with A and he acts on his with B, each of the two columns changes by itself, so the pair becomes (A<span class="ket">&#124;a⟩</span>) ⊗ (B<span class="ket">&#124;b⟩</span>). Rule 11b says that the overlap of two such pairs is the overlap of your halves times the overlap of his, because multiplying out the two overlaps gives the same four products.</p>
+<p>Not every column of four numbers can be split in this way, and those that cannot are the reason for this whole subject. Take the perfect pair, <span class="mx" role="img" aria-label="0.7071; 0; 0; 0.7071" style="--c:1"><i>0.7071</i><i>0</i><i>0</i><i>0.7071</i></span>. If it could be split, a<sub>1</sub> × b<sub>2</sub> = 0 would mean that a<sub>1</sub> or b<sub>2</sub> is 0. But a<sub>1</sub> × b<sub>1</sub> = 0.7071 rules out the first and a<sub>2</sub> × b<sub>2</sub> = 0.7071 rules out the second. So neither qubit has a column of its own, and the two are entangled.</p>
+<p>A gate can also act on both qubits at once. The CNOT gate flips the second qubit when the first one is 1, so it exchanges the last two of the four numbers, the ones for 10 and 11.</p>
+<h2 id="tool-12"><i>Tool 12</i><span>What you take along from page A4</span></h2>
+<p>Page A4 built the tools for chances, and this page uses them as they are: the chances of all the answers add up to 1, separate chances multiply, an average is each value times its chance, and log<sub>2</sub> asks for the power of two. The logs are taken on a calculator in the same way, log<sub>2</sub> x = log x ÷ 0.30103.</p>
+<p>The formula you need most is the entropy of a source with two messages.</p>
+<div class="slip" id="r-T12"><span>h(p) = p × log<sub>2</sub>(1 ÷ p) + (1 − p) × log<sub>2</sub>(1 ÷ (1 − p))</span><b>(T12)</b></div>
+
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>p</th>
+<th>0.5</th>
+<th>0.6</th>
+<th>0.7</th>
+<th>0.75</th>
+<th>0.8</th>
+<th>0.85355</th>
+<th>0.9</th>
+<th>0.95</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>h(p) in bits</td>
+<td>1</td>
+<td>0.971</td>
+<td>0.881</td>
+<td>0.811</td>
+<td>0.722</td>
+<td>0.601</td>
+<td>0.469</td>
+<td>0.286</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Swapping p and 1 − p changes nothing, so h(0.1) is 0.469 as well. One column is new, and it is worked out here once. 1 ÷ 0.85355 = 1.17158, and log<sub>2</sub> 1.17158 = 0.06877 ÷ 0.30103 = 0.228. 1 ÷ 0.14645 = 6.82827, and log<sub>2</sub> 6.82827 = 0.83431 ÷ 0.30103 = 2.772. So h(0.85355) = 0.85355 × 0.228 + 0.14645 × 2.772 = 0.1946 + 0.4060 = 0.601.</p>
+<p>Four results of page A4 come back under these names. Rule 12a says that h(p) is largest at p = 0.5 and falls as p moves away from it in either direction. Rule 12b, Gibbs&rsquo; inequality, says that p<sub>1</sub> × log<sub>2</sub>(p<sub>1</sub> ÷ q<sub>1</sub>) + p<sub>2</sub> × log<sub>2</sub>(p<sub>2</sub> ÷ q<sub>2</sub>) + … is never below 0 for two lists of chances. Rule 12c says that the log of an average is at least the average of the logs. Rule 12d, the data processing rule, says that nothing you do to a message afterwards can raise its mutual information with the original.</p>
+<div class="pager"><a class="btn slab" href="check.html">Check yourself</a><a class="btn go slab" href="maths-1.html">The maths <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results" data-spy><p>Rules so far</p><ul><li><a href="tools.html#r-T1"><span><span class="ket">&#124;0⟩</span> = <span class="mx" role="img" aria-label="1; 0" style="--c:1"><i>1</i><i>0</i></span> and <span class="ket">&#124;1⟩</span> = <span class="mx" role="img" aria-label="0; 1" style="--c:1"><i>0</i><i>1</i></span></span><i>(T1)</i></a></li><li><a href="tools.html#r-T2"><span>√0.5 = 0.7071, and 0.7071 × 0.7071 = 0.5</span><i>(T2)</i></a></li><li><a href="tools.html#r-T3"><span>size squared of a + bi = (a + bi) × (a − bi) = a × a + b × b</span><i>(T3)</i></a></li><li><a href="tools.html#r-T4"><span><span class="ket">⟨a&#124;b⟩</span> = mirror of a<sub>1</sub> × b<sub>1</sub> + mirror of a<sub>2</sub> × b<sub>2</sub></span><i>(T4)</i></a></li><li><a href="tools.html#r-T5"><span><span class="mx" role="img" aria-label="a, b; c, d" style="--c:2"><i>a</i><i>b</i><i>c</i><i>d</i></span> × <span class="mx" role="img" aria-label="e; f" style="--c:1"><i>e</i><i>f</i></span> = <span class="mx" role="img" aria-label="a × e + b × f; c × e + d × f" style="--c:1"><i>a × e + b × f</i><i>c × e + d × f</i></span></span><i>(T5)</i></a></li><li><a href="tools.html#r-T6"><span><span class="mx" role="img" aria-label="a, b; c, d" style="--c:2"><i>a</i><i>b</i><i>c</i><i>d</i></span> × <span class="mx" role="img" aria-label="e, f; g, h" style="--c:2"><i>e</i><i>f</i><i>g</i><i>h</i></span> = <span class="mx" role="img" aria-label="a × e + b × g, a × f + b × h; c × e + d × g, c × f + d × h" style="--c:2"><i>a × e + b × g</i><i>a × f + b × h</i><i>c × e + d × g</i><i>c × f + d × h</i></span></span><i>(T6)</i></a></li><li><a href="tools.html#r-T7"><span>(A × B)† = B† × A†</span><i>(T7)</i></a></li><li><a href="tools.html#r-T8"><span><span class="ket">&#124;a⟩⟨b&#124;</span> = <span class="mx" role="img" aria-label="a1 × b1*, a1 × b2*; a2 × b1*, a2 × b2*" style="--c:2"><i>a<sub>1</sub> × b<sub>1</sub>*</i><i>a<sub>1</sub> × b<sub>2</sub>*</i><i>a<sub>2</sub> × b<sub>1</sub>*</i><i>a<sub>2</sub> × b<sub>2</sub>*</i></span>, with a star for the mirror</span><i>(T8)</i></a></li><li><a href="tools.html#r-T9"><span>Tr(A × B) = Tr(B × A)</span><i>(T9)</i></a></li><li><a href="tools.html#r-T10"><span>λ = t ÷ 2 ± √(t × t ÷ 4 − m), with t = p + u and m = p × u − q × s</span><i>(T10)</i></a></li><li><a href="tools.html#r-T11"><span><span class="mx" role="img" aria-label="a1; a2" style="--c:1"><i>a<sub>1</sub></i><i>a<sub>2</sub></i></span> ⊗ <span class="mx" role="img" aria-label="b1; b2" style="--c:1"><i>b<sub>1</sub></i><i>b<sub>2</sub></i></span> = <span class="mx" role="img" aria-label="a1 × b1; a1 × b2; a2 × b1; a2 × b2" style="--c:1"><i>a<sub>1</sub> × b<sub>1</sub></i><i>a<sub>1</sub> × b<sub>2</sub></i><i>a<sub>2</sub> × b<sub>1</sub></i><i>a<sub>2</sub> × b<sub>2</sub></i></span></span><i>(T11)</i></a></li><li><a href="tools.html#r-T12"><span>h(p) = p × log<sub>2</sub>(1 ÷ p) + (1 − p) × log<sub>2</sub>(1 ÷ (1 − p))</span><i>(T12)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=032e4224"></script>
+</body>
+</html>

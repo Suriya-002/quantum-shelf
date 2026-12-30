@@ -6,8 +6,8 @@
 <title>Compression: what entropy buys you · A4 Information theory · The Quantum Shelf</title>
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../theme/fonts.css?v=77f27fa5">
-<link rel="stylesheet" href="../../theme/site.css?v=094e0f76">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
 </head>
 <body data-root="../../" data-lesson="A4, lesson 3" data-path="background/a4-information-theory/concepts-3.html">
 <div class="page">
@@ -28,8 +28,24 @@
 <div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson 3 of 7</span>
 <p class="kicker">Concepts</p>
 <h1>Compression: what entropy buys you</h1>
-<p>Entropy would be only a curiosity if all it did was describe doubt. Its first practical use is that it tells you how small a stream of messages can be stored. Go back to the second version of your health check, and imagine your manager asks you to keep every day&rsquo;s lines on disk. A day has 1,440 minutes, so if you write the lines plainly, with one stored bit per line (0 for OK and 1 for FAIL), a day takes 1,440 stored bits. But the lines are so predictable that this is wasteful. You could store only the minutes at which FAIL appeared and let every other minute be understood as OK, and then the file is much smaller and nothing is lost, because you can rebuild the full day of lines from it.</p>
+<p>Entropy would be only a curiosity if all it did was describe doubt. Its first practical use is that it tells you how small a stream of messages can be stored. Go back to the second version of your health check, and imagine your manager asks you to keep every day&rsquo;s lines on disk. A day has 1,440 minutes, so if you write the lines plainly, with one stored bit per line (0 for OK and 1 for FAIL), a day takes 1,440 stored bits. But the lines are so predictable that this is wasteful. You could store only how many OK lines came before each FAIL. Those counts are small numbers, so the file shrinks to about half its size, and nothing is lost, because you can rebuild the full day of lines from them.</p>
 <p>The general method is to spend few stored bits on common messages and more on rare ones. Morse code did this in the 1840s: E, the most common letter in English, is a single dot, while Q takes four signals. For a small example, let&rsquo;s say a source sends you four letters, where A comes half the time, B a quarter of the time, and C and D an eighth of the time each. The plain way is to give every letter two stored bits, so A is 00, B is 01, C is 10 and D is 11. A smarter way is to give A the single bit 0, B the pair 10, and C and D the triples 110 and 111. Now the letter you see most is the cheapest one, and over a long run the average falls from 2 stored bits per letter to 1.75.</p>
+<figure data-scene="letters">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="lines" aria-hidden="true">
+<div class="line"><b>Eight letters</b><span class="cells big"><i class="la">A</i><i class="lb">B</i><i class="la">A</i><i class="lc">C</i><i class="la">A</i><i class="lb">B</i><i class="la">A</i><i class="ld">D</i></span></div>
+<div class="line"><b>Plain code</b><span class="rail"></span><span class="cells plain"><i class="la">0</i><i class="la">0</i><i class="lb">0</i><i class="lb">1</i><i class="la">0</i><i class="la">0</i><i class="lc">1</i><i class="lc">0</i><i class="la">0</i><i class="la">0</i><i class="lb">0</i><i class="lb">1</i><i class="la">0</i><i class="la">0</i><i class="ld">1</i><i class="ld">1</i></span><span class="piece">16 stored bits</span></div>
+<div class="line"><b>Smart code</b><span class="rail"></span><span class="cells smart"><i class="la">0</i><i class="lb">1</i><i class="lb">0</i><i class="la">0</i><i class="lc">1</i><i class="lc">1</i><i class="lc">0</i><i class="la">0</i><i class="lb">1</i><i class="lb">0</i><i class="la">0</i><i class="ld">1</i><i class="ld">1</i><i class="ld">1</i></span><span class="piece">14 stored bits</span></div>
+</div>
+</div>
+</div>
+<span class="scene-note">14 ÷ 8 = 1.75</span>
+</div>
+<figcaption>Eight letters from the source, and the same letters in the two codes. Every stored bit has the colour of its letter. The plain code fills all sixteen places and the smart code leaves two of them empty.</figcaption>
+</figure>
+
 <p>The natural next thing to ask is how far this can go, and Shannon answered it with the first of his two great results, the source coding theorem. It says the entropy of the source is the limit. Whatever scheme you use, if the receiver must be able to rebuild every message exactly, you cannot use fewer stored bits per message on average than the entropy, and good schemes can get as close to the entropy as you want. For the four letters the entropy is 1.75 bits, so the smart code is already as good as any code can be. For your health check the entropy is 0.469 bits per line, so a day&rsquo;s 1,440 lines can be squeezed to about 675 stored bits on average, and no further.</p>
 <p>This is what happens when you zip a file on your laptop. A text file shrinks a great deal because written language is predictable, for example in English after a q the next letter is almost always u. Shannon&rsquo;s own experiments in 1951 put printed English at roughly one bit of information per letter, although the usual way of storing text spends eight stored bits on each letter. Now let&rsquo;s say you take the zipped file and zip it again. It does not get any smaller, because the first pass already removed the predictability, and what is left behaves the way the first version of your health check does, where every stored bit carries a full bit of information.</p>
 <p>A code has to match the source it was built for. Imagine you use the smart code from above on a source whose four letters are in fact equally likely. Now the codes with three bits come up as often as the code with one bit, so the average becomes 2.25 stored bits per letter, which is a quarter of a bit worse than the plain code. The extra stored bits you pay per message because you assumed the wrong source have a name, the relative entropy between the true source and the one you assumed. It is zero only when your assumption is right, so it measures in bits how wrong an assumption is, and it comes back on the quantum page.</p>
@@ -43,5 +59,6 @@
 </footer>
 </div>
 <script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/scenes/letters.js?v=bb135796"></script>
 </body>
 </html>

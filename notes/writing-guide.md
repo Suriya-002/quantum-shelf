@@ -78,7 +78,9 @@ In the maths files:
 - a dotted leader and a number at the end of that line numbers it: `> k = log₂ N ……… (3)`
 - the numbers run on through all the maths parts of a page, so part 2 of A4 starts at (12)
 - `tools: 4` at the top of a maths part says that the part needs only the first four tools, and its pages then list only the rules of those
-- powers are typed `2^k` or `2^(m + n)`, subscripts as `log₂`
+- powers are typed `2^k` or `2^(m + n)`, subscripts as `log₂`. A power may hold one pair of brackets, as in `2^(n × h(f))`, and a number with a comma needs brackets around it: `2^(1,000)`
+- a table of numbers is typed `[[1, 0; 0, 1]]`, with commas between the columns and semicolons between the rows, and a column is `[[1; 0]]`
+- states are typed `|0⟩` and `⟨0|`. In a Markdown table a bar that is not part of a state needs a backslash: `\|x\|`
 - a worked example ends with a line that starts `Answer:`
 - a practice file has `## Practice sums`, then `## Solutions` with the same numbering, then `## Common mistakes` and `## All results on one sheet`
 
@@ -89,7 +91,7 @@ A scene is a figure that plays like stop motion, one step at a time. `theme/scen
 - Things jump from pose to pose and never glide, and they jump slowly, about once a second, so that the eye can follow.
 - A scene does not play by itself. It opens on its first stop, and the two arrows under it go one step on or one step back. A step plays and then waits for the next press. A second press while it plays takes it to the end of the step.
 - The line under the arrows says in one or two sentences what the step shows. It follows the rules of the lesson text.
-- Only what comes into view in a pose lands. Pieces that are already there stay still.
+- Only what comes into view in a pose lands. Pieces that are already there stay still. A new kind of piece lands only once its class is added to the `land` rule in the stop motion block of `site.css`.
 - If the reader's system asks for less motion, a press shows the end of the step at once.
 - Without the script, and on paper, a scene is its finished picture.
 - A number that appears in a scene has to be the same number the lesson gives.

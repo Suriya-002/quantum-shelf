@@ -8,8 +8,8 @@ Each topic is told as a small story first, with people doing things in it (you t
 
 The site has ten shelves and a page for every topic I plan to cover. Most pages only show their plan for now. Two are written:
 
-- A4 Information theory: seven lessons, and the maths for parts 1 and 2 of 5
-- B3 Quantum information theory: seven lessons
+- A4 Information theory: seven lessons and all five maths parts, each with worked examples and practice sums
+- B3 Quantum information theory: seven lessons and all seven maths parts, each with worked examples and practice sums
 
 Thirteen pages carry a "Moving in" stamp. Their material (Quantum Computing 101, the Bloch sphere, seven of the machines and a few more) was written earlier in a different look and still has to be moved in.
 
@@ -58,4 +58,4 @@ GitHub Pages serves the `docs/` folder of the `main` branch (Settings, Pages, De
 
 ## Fonts
 
-Fredoka, Atkinson Hyperlegible and Stardos Stencil, all under the SIL Open Font License. The licence files sit next to the fonts in `theme/fonts/`.
+Fredoka, Atkinson Hyperlegible and Stardos Stencil, and a small cut of Noto Sans Math for the Greek letters and signs, all under the SIL Open Font License. The licence files sit next to the fonts in `theme/fonts/`.

@@ -6,8 +6,8 @@
 <title>A4 Information theory · The Quantum Shelf</title>
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../theme/fonts.css?v=77f27fa5">
-<link rel="stylesheet" href="../../theme/site.css?v=094e0f76">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
 </head>
 <body data-root="../../">
 <div class="page">
@@ -25,19 +25,19 @@
 <div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Background</a><span aria-hidden="true">›</span><span>A4 Information theory</span></nav></div>
 <div class="cols front wrap">
 <aside class="rail"><div class="rail-box slab"><p>On this page</p><ol><li><a href="#concepts"><i>1</i>Concepts</a></li><li><a href="#tools"><i>2</i>Maths you need first</a></li><li><a href="#maths"><i>3</i>The maths</a></li><li><a href="#examples"><i>4</i>Worked examples</a></li><li><a href="#practice"><i>5</i>Practice</a></li></ol></div></aside>
-<div class="mid"><div class="sheet"><article class="paper"><span class="stamp">Part written</span>
+<div class="mid"><div class="sheet"><article class="paper"><span class="stamp">Written</span>
 <p class="kicker">Background</p>
 <h1>A4 · Information theory</h1>
 <h2 class="sec" id="concepts"><span class="num">1</span>Concepts</h2>
 <p>Imagine it is 1948 and you are an engineer at a telephone company. Your job is to send speech, telegrams and pictures down wires, and each of them is treated as a different problem with its own tricks. That year Claude Shannon, an engineer at Bell Labs, published a paper showing that all of them carry the same thing, information, and that it can be measured the way you measure length or weight. The subject that grew out of his paper answers three questions, and this page takes them in the same order. It asks how much a message tells you, how small a message can be packed without losing anything, and how fast a noisy line can carry it without errors. There are seven lessons, each one uses only the ones before it, and no formulas appear until the maths sections.</p><ol class="toc"><li><i>1</i><a href="concepts-1.html">What information is, and the bit</a></li><li><i>2</i><a href="concepts-2.html">Entropy, the average doubt of a source</a></li><li><i>3</i><a href="concepts-3.html">Compression: what entropy buys you</a></li><li><i>4</i><a href="concepts-4.html">Two sources at once: what they share</a></li><li><i>5</i><a href="concepts-5.html">Noisy lines</a></li><li><i>6</i><a href="concepts-6.html">Fighting noise by repeating</a></li><li><i>7</i><a href="concepts-7.html">Capacity: the speed limit of a line</a></li><li><i></i><a href="check.html">Check yourself</a></li></ol>
 <h2 class="sec" id="tools"><span class="num">2</span>Maths you need first</h2>
-<ol class="toc"><li><i>1</i><a href="tools.html#tool-1">Chance</a></li><li><i>2</i><a href="tools.html#tool-2">Average</a></li><li><i>3</i><a href="tools.html#tool-3">Powers of two</a></li><li><i>4</i><a href="tools.html#tool-4">The logarithm to base 2</a></li><li><i>5</i><a href="tools.html#tool-5">Two things at once</a></li><li><i>6</i><a href="tools.html#tool-6">The log of an average</a></li></ol>
+<ol class="toc"><li><i>1</i><a href="tools.html#tool-1">Chance</a></li><li><i>2</i><a href="tools.html#tool-2">Average</a></li><li><i>3</i><a href="tools.html#tool-3">Powers of two</a></li><li><i>4</i><a href="tools.html#tool-4">The logarithm to base 2</a></li><li><i>5</i><a href="tools.html#tool-5">Two things at once</a></li><li><i>6</i><a href="tools.html#tool-6">The log of an average</a></li><li><i>7</i><a href="tools.html#tool-7">Powers below zero, and powers of other numbers</a></li><li><i>8</i><a href="tools.html#tool-8">Rounding up to a whole number</a></li><li><i>9</i><a href="tools.html#tool-9">Counting the ways to choose</a></li><li><i>10</i><a href="tools.html#tool-10">Even and odd</a></li></ol>
 <h2 class="sec" id="maths"><span class="num">3</span>The maths</h2>
-<ol class="toc"><li><i>1</i><a href="maths-1.html">Bits, information and entropy</a></li><li><i>2</i><a href="maths-2.html">Two sources, relative entropy and Gibbs&#x27; inequality</a></li><li class="todo"><i>3</i><span>Compression: why entropy is the limit, and how to build the best code</span><small>planned</small></li><li class="todo"><i>4</i><span>Noisy lines: the bit flip line, the erasure line, and their capacities</span><small>planned</small></li><li class="todo"><i>5</i><span>Codes: repetition, parity checks, the Hamming code, and the idea behind Shannon&#x27;s theorem</span><small>planned</small></li></ol>
+<ol class="toc"><li><i>1</i><a href="maths-1.html">Bits, information and entropy</a></li><li><i>2</i><a href="maths-2.html">Two sources, relative entropy and Gibbs&#x27; inequality</a></li><li><i>3</i><a href="maths-3.html">Compression: why entropy is the limit, and how to build the best code</a></li><li><i>4</i><a href="maths-4.html">Noisy lines: the bit flip line, the erasure line, and their capacities</a></li><li><i>5</i><a href="maths-5.html">Codes: repetition, parity checks, the Hamming code, and the idea behind Shannon&#x27;s theorem</a></li></ol>
 <h2 class="sec" id="examples"><span class="num">4</span>Worked examples</h2>
-<ol class="toc"><li><i>1</i><a href="examples-1.html">Bits, information and entropy</a></li><li><i>2</i><a href="examples-2.html">Two sources, relative entropy and Gibbs&#x27; inequality</a></li></ol>
+<ol class="toc"><li><i>1</i><a href="examples-1.html">Bits, information and entropy</a></li><li><i>2</i><a href="examples-2.html">Two sources, relative entropy and Gibbs&#x27; inequality</a></li><li><i>3</i><a href="examples-3.html">Compression: why entropy is the limit, and how to build the best code</a></li><li><i>4</i><a href="examples-4.html">Noisy lines: the bit flip line, the erasure line, and their capacities</a></li><li><i>5</i><a href="examples-5.html">Codes: repetition, parity checks, the Hamming code, and the idea behind Shannon&#x27;s theorem</a></li></ol>
 <h2 class="sec" id="practice"><span class="num">5</span>Practice</h2>
-<ol class="toc"><li><i>1</i><a href="practice-1.html">Bits, information and entropy</a></li><li><i>2</i><a href="practice-2.html">Two sources, relative entropy and Gibbs&#x27; inequality</a></li></ol>
+<ol class="toc"><li><i>1</i><a href="practice-1.html">Bits, information and entropy</a></li><li><i>2</i><a href="practice-2.html">Two sources, relative entropy and Gibbs&#x27; inequality</a></li><li><i>3</i><a href="practice-3.html">Compression: why entropy is the limit, and how to build the best code</a></li><li><i>4</i><a href="practice-4.html">Noisy lines: the bit flip line, the erasure line, and their capacities</a></li><li><i>5</i><a href="practice-5.html">Codes: repetition, parity checks, the Hamming code, and the idea behind Shannon&#x27;s theorem</a></li></ol>
 
 </article></div></div>
 </div>

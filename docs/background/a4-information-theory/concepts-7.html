@@ -6,8 +6,8 @@
 <title>Capacity: the speed limit of a line · A4 Information theory · The Quantum Shelf</title>
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../theme/fonts.css?v=77f27fa5">
-<link rel="stylesheet" href="../../theme/site.css?v=094e0f76">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
 </head>
 <body data-root="../../" data-lesson="A4, lesson 7" data-path="background/a4-information-theory/concepts-7.html">
 <div class="page">
@@ -32,6 +32,24 @@
 <p>The capacity is the largest mutual information the line can deliver between what you send and what your friend receives, where you are free to choose how often you use each input. On the bit flip line the best choice is to use 0 and 1 equally often, so with a flip chance of one in ten the capacity is the 0.531 from lesson 5. Compare that with what you and your friend managed by repeating. Sending every bit seven times runs at a rate of one seventh, about 0.14, and still gets 3 bits in a thousand wrong. Shannon&rsquo;s theorem says the same line can carry a little over half a bit of message for every bit sent, which is almost four times as fast, with errors as rare as you care to demand.</p>
 <p>A few more values show how capacity behaves. If the flip chance is one in a hundred, the capacity is 0.919, so only about 8 percent of what you send has to be redundancy. If the flip chance is eleven in a hundred, the capacity is one half. If the flip chance is one half, the capacity is zero, which is the dead line from lesson 5. For the erasure line the capacity is the share of bits that survive, so it is 0.75 when a quarter of them are lost.</p>
 <p>The way to make errors rare without slowing toward zero is to stop protecting bits one at a time and to protect long blocks. Imagine you send your friend a block of a thousand bits on the line that flips one bit in ten. Neither of you can say which bits will be flipped, but both of you can be nearly sure how many, which is close to a hundred. The longer the block, the more closely the noise keeps to its average, so although every single bit is unreliable, the noise on a long block is predictable in bulk. A good code picks the blocks you are allowed to send, called codewords, so that they are very different from one another, different enough that about a hundred flips cannot turn one codeword into something that looks more like another. Your friend then picks the codeword closest to what arrived, and he is almost always right. The capacity is the answer to a counting question, which is how many codewords you can choose while keeping them that far apart.</p>
+<figure data-scene="clouds">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="space" aria-hidden="true">
+<span class="cloud" style="left:15.55%;top:13.5cqi"></span><span class="cloud" style="left:50.00%;top:13.5cqi"></span><span class="cloud" style="left:84.45%;top:13.5cqi"></span><span class="cloud" style="left:32.72%;top:38.7cqi"></span><span class="cloud" style="left:67.28%;top:38.7cqi"></span>
+<span class="cloud extra" style="left:50.00%;top:30.0cqi"></span><span class="cloud extra" style="left:15.55%;top:36.0cqi"></span><span class="cloud extra" style="left:84.45%;top:36.0cqi"></span>
+<span class="dot" style="left:15.55%;top:13.5cqi"></span><span class="dot" style="left:50.00%;top:13.5cqi"></span><span class="dot" style="left:84.45%;top:13.5cqi"></span><span class="dot" style="left:32.72%;top:38.7cqi"></span><span class="dot" style="left:67.28%;top:38.7cqi"></span>
+<span class="dot extra" style="left:50.00%;top:30.0cqi"></span><span class="dot extra" style="left:15.55%;top:36.0cqi"></span><span class="dot extra" style="left:84.45%;top:36.0cqi"></span>
+<span class="dot came" style="left:56.45%;top:20.0cqi"><em class="ring"></em></span>
+</div>
+</div>
+</div>
+<span class="scene-note">Only so many fit</span>
+</div>
+<figcaption>The board stands for all the blocks of bits there are. Each pale dot is a codeword, and the circle around it is the cloud of blocks that the line is likely to turn it into. The five solid clouds stay apart. The three dashed ones belong to codewords that were squeezed in, and the block in the red frame now lies in two clouds at once.</figcaption>
+</figure>
+
 <p>Shannon proved that such codes exist without showing how to build one, and for decades the codes people could build fell well short of the limit. Codes that come close were found, or found again, from the 1990s on. They are called turbo codes, LDPC codes (low density parity check codes) and polar codes, and today they run in mobile phones, in Wi-Fi and in deep space probes, within a small margin of the capacity.</p>
 <p>There is a reason this whole page comes before anything quantum. Every idea here has a quantum twin, and quantum error correction is the same fight against noise under harder rules. Entropy becomes the entropy of a quantum state, the noisy line becomes the quantum channel, and capacity splits into several capacities. Two rules of the game also change. A qubit cannot be copied, so you and your friend cannot use the repetition code the way it is written above, and a qubit cannot be read without being disturbed, so your friend cannot look at a block and take a vote. The quantum page starts from there.</p>
 <div class="pager"><a class="btn slab" href="concepts-6.html">Lesson 6: Fighting noise by repeating</a><a class="btn go slab" href="check.html">Check yourself <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
@@ -43,5 +61,6 @@
 </footer>
 </div>
 <script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/scenes/clouds.js?v=4761c6e2"></script>
 </body>
 </html>

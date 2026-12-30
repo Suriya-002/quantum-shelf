@@ -8,6 +8,8 @@ Two lines are enough to learn the subject. The first is the bit flip line. You s
 
 The second is the erasure line. Here a bit is lost now and then, and your friend sees a blank in its place, the way a packet sometimes never arrives over the internet. Nothing wrong ever reaches him, and he knows exactly where the holes are, which makes erasures much easier to live with than flips. This point returns in error correction, where knowing the place of an error is worth a great deal.
 
+::: scene pipes
+
 To see how much information a noisy line delivers, use lesson 4. What you send and what your friend receives are two things that mostly agree, which is the situation of the two towns. On the bit flip line with a flip chance of one in ten, what he receives matches what you sent nine times in ten, and those are the towns' numbers again. If you use 0 and 1 equally often, each bit you put in holds one bit of information, your friend is left with 0.469 bits of doubt about it, and so 0.531 bits get through for every bit you send. The erasure line is easier to count. If one bit in four is lost, three quarters of the information arrives, which is 0.75 bits for every bit you send.
 
 Be careful about what the 0.531 means. It does not mean your friend can pick 53 bits out of every 100 and trust them. Every bit he receives is still wrong with a chance of one in ten, so he cannot trust any single one. The 0.531 is an amount of information spread thinly across all the bits he receives, and turning it into bits he can rely on takes more work, which is what the last two lessons are about.

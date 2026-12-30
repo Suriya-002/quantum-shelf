@@ -29,9 +29,9 @@
   --squares: linear-gradient(rgba(70, 110, 160, .17) 1px, transparent 1px),
              linear-gradient(90deg, rgba(70, 110, 160, .17) 1px, transparent 1px);
 
-  --head: Fredoka, "Trebuchet MS", sans-serif;
-  --text: "Atkinson Hyperlegible", Verdana, sans-serif;
-  --stencil: "Stardos Stencil", "Arial Black", sans-serif;
+  --head: Fredoka, "Noto Sans Math", "Trebuchet MS", sans-serif;
+  --text: "Atkinson Hyperlegible", "Noto Sans Math", Verdana, sans-serif;
+  --stencil: "Stardos Stencil", "Noto Sans Math", "Arial Black", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -41,7 +41,27 @@ a { color: var(--ink); }
 a:hover { color: var(--red-dark); }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 ::selection { background: rgba(224, 168, 46, .45); }
-sup, sub { font-size: .72em; line-height: 0; }
+sup, sub { font-size: .72em; line-height: 0; white-space: nowrap; }      /* a power stays in one piece at the end of a line */
+
+/* a table of numbers between brackets, in a line of text or on a formula slip */
+.mx {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(var(--c), auto);
+  gap: .05em .85em;
+  margin: .3em .1em;
+  padding: .12em .5em;
+  font-size: .94em;
+  line-height: 1.4;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.mx::before, .mx::after { content: ""; position: absolute; top: 0; bottom: 0; width: .3em; border: .11em solid; }
+.mx::before { left: 0; border-right: 0; }
+.mx::after { right: 0; border-left: 0; }
+.mx i { font-style: normal; }
+.ket { white-space: nowrap; }
 [hidden] { display: none !important; }
 
 /* ---------- the desk ---------- */
@@ -440,6 +460,7 @@ a.card:hover { color: var(--ink); filter: brightness(1.03); }
 
 .slip {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -457,6 +478,7 @@ a.card:hover { color: var(--ink); filter: brightness(1.03); }
   scroll-margin-top: 16px;
 }
 .slip.odd { transform: rotate(.3deg); }
+.slip > span { flex: 1 1 0; min-width: min-content; }       /* a formula too wide to share the line sends its number to the next one */
 .slip b {
   flex: none;
   min-width: 44px;
@@ -481,6 +503,7 @@ table {
   box-shadow: 0 0 0 2px rgba(90, 60, 20, .4), 0 8px 9px -6px var(--shadow);
   font-size: 17px;
 }
+table:not(:has(th:nth-child(3))) { min-width: 0; }      /* two columns fit on a phone without scrolling sideways */
 th, td { padding: 11px 12px; border-right: 1px solid rgba(90, 60, 20, .28); border-bottom: 1px solid rgba(90, 60, 20, .28); text-align: center; }
 th:first-child, td:first-child { padding-left: 14px; text-align: left; font-weight: 700; }
 thead th { border-bottom: 2px solid rgba(90, 60, 20, .45); }
@@ -492,6 +515,7 @@ tbody tr:last-child > * { border-bottom: 0; }
 .side.results ul + p { margin-top: 28px; }
 .side.results a {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
@@ -506,6 +530,9 @@ tbody tr:last-child > * { border-bottom: 0; }
   line-height: 1.35;
   text-decoration: none;
 }
+.side.results a > span { flex: 1 1 0; min-width: min-content; }
+.side.results a > i { margin-left: auto; }
+.side.results .mx { font-size: .84em; column-gap: .6em; }
 .side.results a i { flex: none; color: var(--mute); font-style: normal; font-size: 14px; }
 .side.results li:nth-child(3n+1) a { transform: rotate(.8deg); }
 .side.results li:nth-child(3n+2) a { transform: rotate(-.6deg); }
@@ -841,6 +868,502 @@ figcaption { margin-top: 18px; color: var(--mute); font-size: 15px; line-height:
 }
 .whole b { left: 50%; top: 3cqi; transform: translateX(-50%) rotate(-1deg); }
 
+/* the budget bar (A4, maths part 3): every word of a code owns a piece of a bar of length 1 */
+.bar { position: relative; height: 30cqi; }
+.bar .rail {                /* the bar while it is still empty */
+  position: absolute;
+  left: 0; right: 0;
+  top: 10.5cqi; height: 10cqi;
+  border-radius: 3px;
+  background: rgba(40, 22, 4, .35);
+  box-shadow: inset 0 0 0 1px rgba(20, 10, 0, .45);
+}
+.part {
+  position: absolute;
+  top: 10.5cqi; height: 10cqi;
+  display: grid;
+  place-items: center;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 2px rgba(40, 22, 4, .35), inset 0 -8px 10px -8px rgba(40, 22, 4, .5), 0 3px 4px rgba(20, 10, 0, .55);
+  color: var(--ink);
+}
+.part b { font: 700 clamp(13px, 4.6cqi, 30px)/1 var(--head); }
+.part i {                   /* the word, under its piece */
+  position: absolute;
+  left: 50%; top: calc(100% + 1.8cqi);
+  color: var(--paper);
+  font: normal 700 clamp(10px, 3cqi, 19px)/1 var(--stencil);
+  letter-spacing: .15cqi;
+  transform: translateX(-50%);
+}
+.part.a { left: 0; width: 50%; background: #E0A82E var(--rib) 0 0 / 256px; }
+.part.b { left: 50%; width: 25%; background: #2F6F8F var(--rib) 0 0 / 256px; color: var(--paper); }
+.part.c { left: 75%; width: 12.5%; background: #C9603F var(--rib) 0 0 / 256px; }
+.part.d { left: 87.5%; width: 12.5%; background: #6F9A58 var(--rib) 0 0 / 256px; }
+.bar .piece { top: 2.4cqi; }                 /* how much of the bar the piece is, on a sticker above it */
+.share-a { left: 25%; }
+.share-b { left: 62.5%; transform: translateX(-50%) rotate(2deg); }
+.share-c { left: 81.25%; }
+.share-d { left: 93.75%; transform: translateX(-50%) rotate(2deg); }
+
+/* two lines (A4, maths part 4): the same ten bits after an erasure line and after a bit flip line */
+.lines { display: grid; gap: 3.2cqi; }
+.line { position: relative; height: 11cqi; }
+.line > b, .venn .badge {
+  position: absolute;
+  color: var(--paper);
+  font: 700 clamp(10px, 2.6cqi, 16px)/1 var(--stencil);
+  letter-spacing: .15cqi;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.line > b { left: 0; top: 0; }
+.line .rail, .bits { position: absolute; left: 0; right: 0; top: 4.4cqi; height: 6.6cqi; }
+.line .rail {               /* the place of a row before its bits have arrived */
+  border-radius: 3px;
+  background: rgba(40, 22, 4, .35);
+  box-shadow: inset 0 0 0 1px rgba(20, 10, 0, .45);
+}
+.bits { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 1cqi; }
+.bits i, .venn .bit {       /* one bit on a paper tile */
+  display: grid;
+  place-items: center;
+  border-radius: 2px;
+  background: var(--paper) var(--grain) 0 0 / 320px;
+  box-shadow: 0 2px 3px rgba(20, 10, 0, .5);
+  color: var(--ink);
+  font: normal 700 clamp(12px, 3.8cqi, 24px)/1 var(--head);
+}
+.bits i { position: relative; }
+.bits i.gone {              /* a lost bit: its place is there and the bit is not */
+  background: none;
+  box-shadow: inset 0 0 0 max(2px, .4cqi) rgba(251, 247, 236, .6);
+}
+.ring {                     /* a red frame around the one bit that was flipped */
+  position: absolute;
+  inset: -.6cqi;
+  border: max(2px, .6cqi) solid var(--red);
+  border-radius: 4px;
+}
+.line .piece { left: auto; right: 0; top: -1.2cqi; transform: rotate(2deg); }
+
+/* three circles (A4, maths part 5): the seven bits of one Hamming block, each in its own set of circles */
+.venn { position: relative; height: 70cqi; }
+.venn .circle {
+  position: absolute;
+  width: 40cqi; height: 40cqi;
+  border: max(2px, .6cqi) solid;
+  border-radius: 50%;
+}
+.venn .k1 { left: calc(50% - 20cqi); top: 1cqi; border-color: #E0A82E; background: rgba(224, 168, 46, .2); }
+.venn .k2 { left: calc(50% - 32cqi); top: 21cqi; border-color: #8FBBD3; background: rgba(143, 187, 211, .2); }
+.venn .k3 { left: calc(50% - 8cqi); top: 21cqi; border-color: #A9CB8F; background: rgba(169, 203, 143, .2); }
+.venn .circle.odd { border-color: #F08A72; border-style: dashed; }      /* a circle that holds an odd number of 1s */
+.venn .bit { position: absolute; width: 6.8cqi; height: 6.8cqi; margin: -3.4cqi 0 0 -3.4cqi; }
+.venn .bit.c {              /* a check bit */
+  background: var(--ink);
+  box-shadow: 0 2px 3px rgba(20, 10, 0, .5), inset 0 0 0 1px rgba(251, 247, 236, .4);
+  color: var(--paper);
+}
+.venn .m1 { left: calc(50% - 10.8cqi); top: 28.3cqi; }
+.venn .m2 { left: calc(50% + 10.8cqi); top: 28.3cqi; }
+.venn .m3 { left: 50%; top: 47cqi; }
+.venn .m4 { left: 50%; top: 34.3cqi; }
+.venn .c1 { left: 50%; top: 9cqi; }
+.venn .c2 { left: calc(50% - 21cqi); top: 47cqi; }
+.venn .c3 { left: calc(50% + 21cqi); top: 47cqi; }
+.venn .badge {              /* the name of a circle on a piece of card, with the count under it */
+  display: grid;
+  gap: .9cqi;
+  padding: 1.1cqi 1.6cqi 1.2cqi;
+  border-radius: 3px;
+  background: var(--kraft) var(--grain) 0 0 / 320px;
+  box-shadow: 0 2px 0 var(--kraft-edge), 0 4px 5px -2px rgba(20, 10, 0, .6);
+  color: var(--ink);
+}
+.venn .t1 { left: calc(50% + 19cqi); top: 0; justify-items: start; transform: rotate(1.5deg); }
+.venn .t2 { left: 0; bottom: 0; justify-items: start; transform: rotate(-1.5deg); }
+.venn .t3 { right: 0; bottom: 0; justify-items: end; transform: rotate(1deg); }
+.verdict {                  /* what your friend finds when he counts the 1s in a circle */
+  padding: .5cqi 1.2cqi .35cqi;
+  border: max(2px, .4cqi) solid;
+  border-radius: 3px;
+  background: var(--paper) var(--grain) 0 0 / 320px;
+  color: var(--stage-dark);
+  font: inherit;
+  font-style: normal;
+  transform: rotate(-4deg);
+}
+.verdict.odd { color: var(--red); }
+.venn .verdict.hide { display: block; visibility: hidden; }     /* its place on the card is kept, so the name above it never moves */
+
+/* ten lines of the health check (A4, lesson 2): a block stands on every line, 11cqi high for one bit */
+.chart { position: relative; height: 47cqi; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 1.1cqi; }
+.col { display: flex; flex-direction: column; justify-content: flex-end; gap: .7cqi; }
+.col em {
+  height: 1.672cqi;         /* 0.152 bits */
+  border-radius: 2px;
+  background: #6F9A58 var(--rib) 0 0 / 256px;
+  box-shadow: inset 0 0 0 1px rgba(40, 22, 4, .35), 0 2px 3px rgba(20, 10, 0, .5);
+}
+.col.fail em { height: 36.542cqi; background: #C9603F var(--rib) 0 0 / 256px; }      /* 3.322 bits */
+.col i {
+  height: 5.4cqi;
+  display: grid;
+  place-items: center;
+  border-radius: 2px;
+  background: var(--paper) var(--grain) 0 0 / 320px;
+  box-shadow: 0 2px 3px rgba(20, 10, 0, .5);
+  color: var(--stage-dark);
+  font: normal 700 clamp(9px, 2.6cqi, 17px)/1 var(--stencil);
+}
+.col.fail i { color: var(--red); }
+.level {                    /* 0.469 bits, counted from the foot of the blocks */
+  position: absolute;
+  left: -1.6cqi; right: -1.6cqi;
+  bottom: calc(5.4cqi + .7cqi + 5.159cqi);
+  border-top: max(2px, .5cqi) dashed var(--paper);
+}
+.chart .low { left: 23%; bottom: 13.6cqi; }
+.chart .high { left: 62%; top: 1cqi; transform: rotate(2deg); }
+.chart .sum { left: 23%; top: 3cqi; transform: translateX(-50%) rotate(1.5deg); }
+.chart .even { left: auto; right: 0; bottom: 13.2cqi; transform: rotate(1.5deg); }
+
+/* letters and stored bits (A4, lesson 3): sixteen places in a row, each bit in the colour of its letter */
+.cells {
+  position: absolute;
+  left: 0; right: 0;
+  top: 4.4cqi; height: 6.6cqi;
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: .5cqi;
+}
+.cells i {
+  display: grid;
+  place-items: center;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(40, 22, 4, .35), 0 2px 3px rgba(20, 10, 0, .5);
+  color: var(--ink);
+  font: normal 700 clamp(11px, 3.5cqi, 23px)/1 var(--head);
+}
+.cells.big i { grid-column: span 2; }
+.cells .la { background: #E0A82E var(--rib) 0 0 / 256px; }
+.cells .lb { background: #2F6F8F var(--rib) 0 0 / 256px; color: var(--paper); }
+.cells .lc { background: #D9795A var(--rib) 0 0 / 256px; }
+.cells .ld { background: #8DB877 var(--rib) 0 0 / 256px; }
+
+/* two reports and a bar of doubt (A4, lesson 4): the full bar is 1 bit */
+.reports { display: grid; grid-template-columns: 1fr 1fr; gap: 3cqi; }
+.report {
+  position: relative;
+  display: grid;
+  gap: 1cqi;
+  justify-items: center;
+  padding: 1.3cqi 1.6cqi 1.6cqi;
+  border-radius: 3px;
+  background: var(--paper) var(--grain) 0 0 / 320px;
+  box-shadow: 0 3px 4px rgba(20, 10, 0, .5);
+}
+.report.yours { transform: rotate(-1deg); }
+.report.his { transform: rotate(1deg); }
+.report small { color: var(--stage-dark); font: 700 clamp(10px, 2.5cqi, 16px)/1.1 var(--stencil); letter-spacing: .15cqi; text-transform: uppercase; }
+.report i {
+  width: 100%; height: 9.6cqi;
+  display: grid;
+  place-items: center;
+  border-radius: 2px;
+  background: rgba(82, 54, 24, .14);
+  color: var(--stage-dark);
+  font: normal 700 clamp(15px, 6cqi, 38px)/1 var(--head);
+}
+.report i.rain { background: repeating-linear-gradient(112deg, transparent 0 9%, rgba(255, 255, 255, .88) 9% 14%, transparent 14% 25%), #557F9E; }
+.report i.guess { opacity: .5; }
+.report .piece { left: 50%; bottom: 3.9cqi; font-style: normal; }
+.doubt { position: relative; height: 12.6cqi; margin-top: 3.4cqi; }
+.doubt > b, .pipe > b, .votes > b {
+  color: var(--paper);
+  font: 700 clamp(10px, 2.6cqi, 16px)/1 var(--stencil);
+  letter-spacing: .15cqi;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.doubt > b, .pipe > b { position: absolute; left: 0; top: 0; }
+.doubt .rail, .lump { position: absolute; top: 4.4cqi; height: 8.2cqi; border-radius: 3px; }
+.doubt .rail { left: 0; right: 0; background: rgba(40, 22, 4, .35); box-shadow: inset 0 0 0 1px rgba(20, 10, 0, .45); }
+.lump {
+  display: grid;
+  place-items: center;
+  color: var(--paper);
+  font: 700 clamp(12px, 3.4cqi, 22px)/1 var(--text);
+}
+.lump.full, .lump.rest { background: #2F6F8F var(--rib) 0 0 / 256px; box-shadow: inset 0 0 0 2px rgba(40, 22, 4, .35), 0 3px 4px rgba(20, 10, 0, .55); }
+.lump.full { left: 0; right: 0; }
+.lump.rest { right: 0; width: 46.9%; }
+.lump.told { left: 0; width: 53.1%; border: max(2px, .45cqi) dashed #E0A82E; background: rgba(224, 168, 46, .16); }
+
+/* two lines from you to your friend (A4, lesson 5): the bit goes in on the left, through the noise, and out on the right */
+.pipes { display: grid; gap: 3cqi; min-height: 28cqi; align-content: start; }
+.pipe { position: relative; height: 12.5cqi; }
+.pipe .tube {
+  position: absolute;
+  left: 0; right: 0;
+  top: 4.4cqi; height: 8.1cqi;
+  border-radius: 4px;
+  background: rgba(40, 22, 4, .42);
+  box-shadow: inset 0 3px 5px rgba(20, 10, 0, .6), inset 0 0 0 1px rgba(20, 10, 0, .45);
+}
+.pipe i {
+  position: absolute;
+  left: 0; top: 5.15cqi;
+  width: 6.6cqi; height: 6.6cqi;
+  display: grid;
+  place-items: center;
+  border-radius: 2px;
+  background: var(--paper) var(--grain) 0 0 / 320px;
+  box-shadow: 0 2px 3px rgba(20, 10, 0, .5);
+  color: var(--ink);
+  font: normal 700 clamp(12px, 3.8cqi, 24px)/1 var(--head);
+}
+.pipe i.sent { opacity: .38; }                /* what you put in stays readable at your end */
+.pipe i.gone { background: none; box-shadow: inset 0 0 0 max(2px, .4cqi) rgba(251, 247, 236, .75); }
+.noise {                    /* a cardboard box over the middle of the line, and what happens inside it cannot be seen */
+  position: absolute;
+  left: 50%; top: 3.4cqi;
+  width: 15cqi; height: 10cqi;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: var(--board) var(--rib) 0 0 / 256px;
+  box-shadow: inset 0 0 0 2px rgba(90, 60, 20, .4), 0 3px 4px rgba(20, 10, 0, .55);
+  color: var(--stage-dark);
+  font: 700 clamp(9px, 2.5cqi, 16px)/1 var(--stencil);
+  letter-spacing: .15cqi;
+  text-transform: uppercase;
+  transform: translateX(-50%) rotate(-1deg);
+}
+
+/* three copies and a vote (A4, lesson 6) */
+.votes {
+  display: grid;
+  grid-template: auto 9cqi 9cqi / 25cqi 4.6cqi 25cqi 4.6cqi minmax(0, 1fr);
+  column-gap: 1.7cqi;
+  row-gap: 2.6cqi;
+  align-items: center;
+}
+.votes .r1 { grid-row: 2; }
+.votes .r2 { grid-row: 3; }
+.votes .k1 { grid-column: 1; }
+.votes .k2 { grid-column: 2; }
+.votes .k3 { grid-column: 3; }
+.votes .k4 { grid-column: 4; }
+.votes .k5 { grid-column: 5; }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1cqi; }
+.trio i, .read i {
+  position: relative;
+  height: 9cqi;
+  display: grid;
+  place-items: center;
+  border-radius: 2px;
+  background: var(--paper) var(--grain) 0 0 / 320px;
+  box-shadow: 0 2px 3px rgba(20, 10, 0, .5);
+  color: var(--ink);
+  font: normal 700 clamp(14px, 4.6cqi, 29px)/1 var(--head);
+}
+.votes .arrow { height: 4.4cqi; background: var(--paper); clip-path: polygon(0 36%, 52% 36%, 52% 0, 100% 50%, 52% 100%, 52% 64%, 0 64%); }
+.read { display: flex; align-items: center; gap: 1.2cqi; }
+.read i { flex: none; width: 7.7cqi; background: #E0A82E var(--rib) 0 0 / 256px; }
+.read .verdict { font: 700 clamp(9px, 2.4cqi, 15px)/1 var(--stencil); letter-spacing: .1cqi; text-transform: uppercase; }
+
+/* codewords and their clouds (A4, lesson 7) */
+.space { position: relative; height: 52.2cqi; }
+.cloud {
+  position: absolute;
+  width: 26cqi; height: 26cqi;
+  margin: -13cqi 0 0 -13cqi;
+  border: max(2px, .5cqi) solid rgba(251, 247, 236, .75);
+  border-radius: 50%;
+  background: rgba(251, 247, 236, .15);
+}
+.cloud.extra { border: max(2px, .5cqi) dashed #F08A72; background: rgba(240, 138, 114, .15); }
+.dot {
+  position: absolute;
+  width: 3.6cqi; height: 3.6cqi;
+  margin: -1.8cqi 0 0 -1.8cqi;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 2px 3px rgba(20, 10, 0, .6);
+}
+.dot.extra { background: #F08A72; }
+.dot.came { border-radius: 2px; background: var(--ink); }
+.dot.came .ring { inset: -1cqi; }
+
+/* the ball of states from the front (B3): its centre is at 28cqi, 26.5cqi and its radius is 25cqi */
+.globe { position: relative; height: 53cqi; }
+.globe .disk {
+  position: absolute;
+  left: 3cqi; top: 1.5cqi;
+  width: 50cqi; height: 50cqi;
+  border: max(2px, .5cqi) solid rgba(251, 247, 236, .8);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 34%, rgba(251, 247, 236, .3), rgba(251, 247, 236, .1) 70%);
+}
+.pole {                     /* a state on the rim, named on a round tag */
+  position: absolute;
+  z-index: 1;
+  min-width: 5.4cqi; height: 5.4cqi;
+  padding: 0 .8cqi;
+  display: grid;
+  place-items: center;
+  border-radius: 5.4cqi;
+  background: var(--paper) var(--grain) 0 0 / 320px;
+  box-shadow: 0 2px 3px rgba(20, 10, 0, .5);
+  color: var(--stage-dark);
+  font: normal 700 clamp(11px, 3.2cqi, 20px)/1 var(--head);
+  transform: translate(-50%, -50%);
+}
+.pole.up { left: 28cqi; top: 1.7cqi; }
+.pole.down { left: 28cqi; top: 51.3cqi; }
+.pole.right { left: 53cqi; top: 26.5cqi; }
+.pole.left { left: 3cqi; top: 26.5cqi; }
+.pole.tstate { left: 45.7cqi; top: 8.8cqi; background: #F08A72; color: var(--ink); }
+.arr {                      /* an arrow from the centre: --r is its length, --t its direction */
+  position: absolute;
+  left: 28cqi; top: 26.5cqi;
+  width: calc(var(--r) * 25cqi - 5.4cqi); height: 1.1cqi;
+  margin-top: -.55cqi;
+  z-index: 1;
+  border-radius: 1cqi;
+  background: var(--paper);
+  transform-origin: 0 50%;
+  transform: rotate(var(--t));
+}
+.arr::after {
+  content: "";
+  position: absolute;
+  right: -2.4cqi; top: 50%;
+  width: 3.4cqi; height: 3.6cqi;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transform: translateY(-50%);
+}
+.arr.mix { width: calc(var(--r) * 25cqi - 2.2cqi); }
+.arr.zero { background: #E0A82E; }
+.arr.plus { background: #8FBBD3; }
+.above .arr.mix { width: calc(var(--r) * 25cqi - 5.4cqi); }
+.chord {                    /* the straight line from the tip of 0 to the tip of plus */
+  position: absolute;
+  left: 28cqi; top: 1.5cqi;
+  width: 35.36cqi;
+  border-top: max(2px, .6cqi) solid #F08A72;
+  transform-origin: 0 0;
+  transform: rotate(45deg);
+}
+.spot { position: absolute; left: 40.5cqi; top: 14cqi; width: 3cqi; height: 3cqi; margin: -1.5cqi 0 0 -1.5cqi; border-radius: 50%; background: #F08A72; box-shadow: 0 2px 3px rgba(20, 10, 0, .5); }
+.axis {                     /* the direction of a reading, through the centre */
+  position: absolute;
+  left: -1cqi; top: 26.5cqi;
+  width: 58cqi;
+  border-top: max(2px, .45cqi) dashed var(--paper);
+  transform: rotate(var(--t));
+}
+.shade { position: absolute; left: 28cqi; top: 26.5cqi; width: calc(var(--r) * 25cqi); height: 3.4cqi; margin-top: -1.7cqi; border-radius: 2px; background: #C9603F; transform-origin: 0 50%; transform: rotate(var(--t)); }
+.piece.fact { left: 60cqi; transform: rotate(-1deg); }
+.piece.fact.s1 { top: 9cqi; }
+.piece.fact.s2 { top: 18cqi; transform: rotate(1deg); }
+.piece.fact.s3 { top: 27cqi; }
+.turn .piece.fact { left: 59cqi; }
+.diamond { position: absolute; left: 3cqi; top: 1.5cqi; width: 50cqi; height: 50cqi; background: rgba(141, 184, 119, .5); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+
+/* four channels and the ball (B3): a circle for the ball before, a filled shape for the ball after */
+.balls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4cqi; }
+.squash { display: grid; gap: 2cqi; justify-items: center; }
+.squash .ring0 {
+  width: 19cqi; height: 19cqi;
+  display: grid;
+  place-items: center;
+  border: max(2px, .4cqi) dashed rgba(251, 247, 236, .8);
+  border-radius: 50%;
+  background: rgba(251, 247, 236, .08);
+}
+.squash em { border-radius: 50%; background: #8FBBD3 var(--rib) 0 0 / 256px; box-shadow: 0 2px 4px rgba(20, 10, 0, .5); }
+.squash b { color: var(--paper); font: 700 clamp(9px, 2.45cqi, 15px)/1.15 var(--stencil); letter-spacing: .05cqi; text-align: center; text-transform: uppercase; }
+
+/* bars that show an amount as a share of the full row (B3) */
+.load {
+  position: absolute;
+  left: 0; top: 4.4cqi;
+  height: 6.6cqi;
+  display: grid;
+  place-items: center;
+  border-radius: 3px;
+  background: #2F6F8F var(--rib) 0 0 / 256px;
+  box-shadow: inset 0 0 0 2px rgba(40, 22, 4, .35), 0 3px 4px rgba(20, 10, 0, .55);
+  color: var(--paper);
+  font: 700 clamp(12px, 3.4cqi, 22px)/1 var(--text);
+}
+.load.weak { width: 100%; background: #D9795A var(--rib) 0 0 / 256px; }
+.load.good { width: 46.9%; background: #E0A82E var(--rib) 0 0 / 256px; color: var(--ink); }
+.load.a { width: 100%; background: #E0A82E var(--rib) 0 0 / 256px; color: var(--ink); }
+.load.b { width: 60.1%; }
+.load.c { width: 39.9%; background: #8DB877 var(--rib) 0 0 / 256px; color: var(--ink); }
+
+/* a column times a row (B3, maths part 1) */
+.product { position: relative; height: 47cqi; }
+.product i {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 3px;
+  box-shadow: 0 2px 3px rgba(20, 10, 0, .5);
+  color: var(--ink);
+  font: normal 700 clamp(11px, 3.4cqi, 22px)/1 var(--head);
+}
+.product .factor { width: 14cqi; height: 7.4cqi; background: #8FBBD3 var(--rib) 0 0 / 256px; }
+.product .cell { width: 15cqi; height: 15cqi; background: var(--paper) var(--grain) 0 0 / 320px; font-size: clamp(14px, 4.8cqi, 30px); }
+.product .cell.dg { background: #E0A82E var(--rib) 0 0 / 256px; }
+.product .col1 { left: 0; top: 14.8cqi; }
+.product .col2 { left: 0; top: 31.3cqi; }
+.product .row1 { left: 17.5cqi; top: 0; }
+.product .row2 { left: 34cqi; top: 0; }
+.product .c11 { left: 17cqi; top: 11cqi; }
+.product .c12 { left: 33.5cqi; top: 11cqi; }
+.product .c21 { left: 17cqi; top: 27.5cqi; }
+.product .c22 { left: 33.5cqi; top: 27.5cqi; }
+.product .fact { left: 52.5cqi; font-size: clamp(10px, 2.6cqi, 17px); }
+.product .p1 { top: 15cqi; }
+.product .p2 { top: 29cqi; transform: rotate(1.5deg); }
+
+/* a number above or below zero (B3, maths part 5): 34cqi for one */
+.depth { position: relative; height: 44cqi; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3cqi; }
+.depth .zero { position: absolute; left: -1.6cqi; right: -1.6cqi; top: 17cqi; border-top: max(2px, .5cqi) solid var(--paper); }
+.dcol { position: relative; }
+.dcol b {
+  position: absolute;
+  left: 50%; top: 3cqi;
+  padding: 1cqi 1.6cqi .8cqi;
+  border-radius: 3px;
+  background: var(--kraft) var(--grain) 0 0 / 320px;
+  color: var(--ink);
+  font: 700 clamp(11px, 3cqi, 19px)/1 var(--head);
+  transform: translateX(-50%);
+}
+.dcol em { position: absolute; left: 12%; right: 12%; top: 17.4cqi; border-radius: 0 0 3px 3px; background: #D9795A var(--rib) 0 0 / 256px; box-shadow: 0 3px 4px rgba(20, 10, 0, .5); }
+.dcol.above em { top: auto; bottom: 27cqi; border-radius: 3px 3px 0 0; background: #8DB877 var(--rib) 0 0 / 256px; }
+.dcol i { position: absolute; left: 50%; bottom: 2cqi; color: var(--paper); font: normal 700 clamp(11px, 3.2cqi, 20px)/1 var(--text); transform: translateX(-50%); }
+.dcol.d5 i, .dcol.d4 i { bottom: 21cqi; }
+
+/* bits and qubits through a fibre (B3, maths part 7): 26cqi for one */
+.fibre { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5cqi; }
+.pairbars { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2cqi 2cqi; text-align: center; }
+.pairbars .bars { grid-column: 1 / -1; height: 26cqi; display: grid; grid-template-columns: 1fr 1fr; gap: 2cqi; align-items: end; border-bottom: max(2px, .5cqi) solid var(--paper); }
+.pairbars em { border-radius: 3px 3px 0 0; background: #E0A82E var(--rib) 0 0 / 256px; box-shadow: 0 -1px 4px rgba(20, 10, 0, .4); }
+.pairbars .qubits1 { background: #2F6F8F var(--rib) 0 0 / 256px; }
+.pairbars .none { height: 0; box-shadow: none; }
+.pairbars i { color: var(--paper); font: normal 700 clamp(12px, 3.4cqi, 21px)/1 var(--text); }
+.pairbars b { grid-column: 1 / -1; color: var(--paper); font: 700 clamp(10px, 2.6cqi, 16px)/1 var(--stencil); letter-spacing: .1cqi; text-transform: uppercase; white-space: nowrap; }
+.pairbars .bars em:first-child { grid-column: 1; }
+.pairbars .bars em + em { grid-column: 2; }
+
 /* ---------- stop motion ----------
    Things do not glide here. They jump from pose to pose, slowly enough to follow,
    the way a puppet moved by hand between photographs does. */
@@ -859,7 +1382,11 @@ figcaption { margin-top: 18px; color: var(--mute); font-size: 15px; line-height:
 .actor:last-child svg { animation-delay: -.33s; }
 /* while a step plays, the player marks what has come into view as fresh, and these pieces land */
 .mark.fresh, .say.fresh, .scene-note.fresh, .parcel.fresh, .stamp.fresh, .eve i.fresh,
-.strip.fresh, .both.fresh, .piece.fresh, .whole.fresh, .tally span.fresh { animation: land .8s steps(1, end); }
+.strip.fresh, .both.fresh, .piece.fresh, .whole.fresh, .tally span.fresh, .part.fresh,
+.bits i.fresh, .ring.fresh, .bit.fresh, .verdict.fresh, .col em.fresh, .level.fresh, .cells i.fresh, .report i.fresh, .lump.fresh,
+.pipe i.fresh, .trio i.fresh, .read i.fresh, .arrow.fresh, .cloud.fresh, .dot.fresh,
+.arr.fresh, .chord.fresh, .spot.fresh, .axis.fresh, .shade.fresh, .pole.fresh, .diamond.fresh, .squash em.fresh, .load.fresh,
+.product i.fresh, .dcol em.fresh, .dcol i.fresh, .pairbars em.fresh, .pairbars i.fresh { animation: land .8s steps(1, end); }
 .qcards li.waiting { opacity: .45; }
 .qcards li.waiting span, .qcards li.asked span { visibility: hidden; }
 .qcards li.waiting .stamp, .qcards li.asked .stamp, .scene .hide { display: none; }

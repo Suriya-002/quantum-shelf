@@ -6,8 +6,8 @@
 <title>Noisy lines · A4 Information theory · The Quantum Shelf</title>
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../theme/fonts.css?v=77f27fa5">
-<link rel="stylesheet" href="../../theme/site.css?v=094e0f76">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
 </head>
 <body data-root="../../" data-lesson="A4, lesson 5" data-path="background/a4-information-theory/concepts-5.html">
 <div class="page">
@@ -31,6 +31,53 @@
 <p>Every way of sending or storing bits makes errors. A radio link picks up interference, and a scratched disc is misread. Information theory puts all of these under one word. Imagine you are sending bits to your friend. Whatever carries them from you to him is called a channel, which means anything that takes a symbol in and hands a symbol out, where what comes out is not always what went in. On this page we call it a line for short. One table describes a line completely: for each thing you could put in, it gives the chance of each thing that could come out.</p>
 <p>Two lines are enough to learn the subject. The first is the bit flip line. You send your friend a 0 or a 1, and with some fixed chance the line flips it into the other value without telling either of you. Let&rsquo;s say the flip chance is one in ten. Your friend gets a stream of bits and he knows that about a tenth of them are wrong, but he does not know which tenth, and that is the whole difficulty. If he knew which bits were wrong, he could flip them back and everything would be repaired.</p>
 <p>The second is the erasure line. Here a bit is lost now and then, and your friend sees a blank in its place, the way a packet sometimes never arrives over the internet. Nothing wrong ever reaches him, and he knows exactly where the holes are, which makes erasures much easier to live with than flips. This point returns in error correction, where knowing the place of an error is worth a great deal.</p>
+<figure data-scene="pipes">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage">
+<div class="stage-row">
+<span class="actor"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="You" viewBox="0 0 120 190">
+<g class="ply"><rect x="43" y="150" width="13" height="32" rx="5" fill="#4A3820"/><rect x="64" y="150" width="13" height="32" rx="5" fill="#4A3820"/>
+<ellipse cx="47" cy="183" rx="11" ry="5" fill="#2B2118"/><ellipse cx="73" cy="183" rx="11" ry="5" fill="#2B2118"/></g>
+<g class="ply"><path d="M37 94 L24 130" stroke="#B8851C" stroke-width="13" stroke-linecap="round" fill="none"/></g>
+<g class="ply"><path d="M36 94 Q36 79 50 79 H70 Q84 79 84 94 L88 150 Q88 158 80 158 H40 Q32 158 32 150 Z" fill="#E0A82E"/><path d="M38 148 H82" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/></g>
+<g class="ply"><path d="M83 94 L96 130" stroke="#B8851C" stroke-width="13" stroke-linecap="round" fill="none"/></g>
+<g class="ply"><circle cx="60" cy="50" r="30" fill="#E7C592"/></g>
+<g class="ply"><path d="M30 47 Q30 15 60 15 Q90 15 90 47 Q80 29 60 31 Q40 29 30 47 Z" fill="#3A2A1A"/></g>
+<circle cx="42" cy="59" r="4.5" fill="#D98C6A" opacity=".55"/><circle cx="78" cy="59" r="4.5" fill="#D98C6A" opacity=".55"/>
+<circle cx="48" cy="51" r="3.4" fill="#2B2118"/><circle cx="72" cy="51" r="3.4" fill="#2B2118"/>
+<circle cx="49.2" cy="49.8" r="1" fill="#FFFFFF"/><circle cx="73.2" cy="49.8" r="1" fill="#FFFFFF"/>
+
+<path d="M52 63 Q60 69 68 63" stroke="#2B2118" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+</svg></span>
+<div class="wall">
+<div class="pipes" aria-hidden="true">
+<div class="pipe flips"><b>Bit flip line</b><span class="tube"></span><i class="sent">1</i><i class="go" style="left:calc((100% - 6.6cqi) * 1)">0</i><span class="noise">Noise</span></div>
+<div class="pipe loses"><b>Erasure line</b><span class="tube"></span><i class="sent">1</i><i class="go gone" style="left:calc((100% - 6.6cqi) * 1)"></i><span class="noise">Noise</span></div>
+</div>
+</div>
+<span class="actor"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Your friend" viewBox="0 0 120 190">
+<g class="ply"><rect x="43" y="150" width="13" height="32" rx="5" fill="#4A3820"/><rect x="64" y="150" width="13" height="32" rx="5" fill="#4A3820"/>
+<ellipse cx="47" cy="183" rx="11" ry="5" fill="#2B2118"/><ellipse cx="73" cy="183" rx="11" ry="5" fill="#2B2118"/></g>
+<g class="ply"><path d="M37 94 L24 130" stroke="#215670" stroke-width="13" stroke-linecap="round" fill="none"/></g>
+<g class="ply"><path d="M36 94 Q36 79 50 79 H70 Q84 79 84 94 L88 150 Q88 158 80 158 H40 Q32 158 32 150 Z" fill="#2F6F8F"/><path d="M38 148 H82" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/></g>
+<g class="ply"><path d="M83 94 L96 130" stroke="#215670" stroke-width="13" stroke-linecap="round" fill="none"/></g>
+<g class="ply"><circle cx="60" cy="50" r="30" fill="#E7C592"/></g>
+<g class="ply"><path d="M29 50 Q26 14 60 15 Q94 14 91 50 Q86 32 66 31 Q52 40 34 34 Q30 40 29 50 Z" fill="#1F1A16"/></g>
+<circle cx="42" cy="59" r="4.5" fill="#D98C6A" opacity=".55"/><circle cx="78" cy="59" r="4.5" fill="#D98C6A" opacity=".55"/>
+<circle cx="48" cy="51" r="3.4" fill="#2B2118"/><circle cx="72" cy="51" r="3.4" fill="#2B2118"/>
+<circle cx="49.2" cy="49.8" r="1" fill="#FFFFFF"/><circle cx="73.2" cy="49.8" r="1" fill="#FFFFFF"/>
+
+<path d="M52 63 Q60 69 68 63" stroke="#2B2118" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+</svg><span class="say right" data-say="him">Lost</span></span>
+</div>
+</div>
+</div>
+<span class="scene-note">Wrong or missing</span>
+</div>
+<figcaption>You put a 1 into each line. The bit flip line has turned it into a 0 on the way, and your friend cannot see that. The erasure line has lost it, and he sees an empty place where a bit should be.</figcaption>
+</figure>
+
 <p>To see how much information a noisy line delivers, use lesson 4. What you send and what your friend receives are two things that mostly agree, which is the situation of the two towns. On the bit flip line with a flip chance of one in ten, what he receives matches what you sent nine times in ten, and those are the towns&rsquo; numbers again. If you use 0 and 1 equally often, each bit you put in holds one bit of information, your friend is left with 0.469 bits of doubt about it, and so 0.531 bits get through for every bit you send. The erasure line is easier to count. If one bit in four is lost, three quarters of the information arrives, which is 0.75 bits for every bit you send.</p>
 <p>Be careful about what the 0.531 means. It does not mean your friend can pick 53 bits out of every 100 and trust them. Every bit he receives is still wrong with a chance of one in ten, so he cannot trust any single one. The 0.531 is an amount of information spread thinly across all the bits he receives, and turning it into bits he can rely on takes more work, which is what the last two lessons are about.</p>
 <p>Two special cases are worth a moment. Let&rsquo;s say the flip chance is one half. Then what your friend receives has nothing to do with what you sent, and nothing gets through at all. Now let&rsquo;s say the line flips every single bit. That is not a bad line, because your friend can flip them all back and have a perfect one. So the worst line is the one at one half, where what arrives tells him nothing about what you sent.</p>
@@ -43,5 +90,6 @@
 </footer>
 </div>
 <script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/scenes/pipes.js?v=54b86a86"></script>
 </body>
 </html>

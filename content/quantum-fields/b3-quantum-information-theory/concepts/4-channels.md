@@ -14,6 +14,8 @@ The third is the depolarizing channel, which treats all directions alike. Now an
 
 The fourth is the amplitude damping channel, which describes energy leaking out. A qubit in 1 holds a little more energy than a qubit in 0, so now and then it gives that energy up and falls to 0. The ball shrinks and at the same time slides toward the 0 pole, so that if you wait long enough every state has become 0. This is the loss that the time T1 measures. It also eats into the sideways part of the arrow, which is why T2 can never be longer than twice T1.
 
+::: scene squeeze
+
 Not every way of moving the points of the ball around is allowed, because every channel has to obey two rules. The first is that after the channel, the chances of the possible answers to any reading still add up to certainty. The second is that no chance ever becomes negative, and this must hold even when your qubit is one half of an entangled pair whose other half sits untouched with your friend.
 
 The second rule sounds too plain to need saying, but it does real work. Let's say someone offers you a machine that mirror flips the Bloch sphere, which means it reverses one of the three directions and leaves the other two alone. On a single qubit it looks harmless, because every state is sent to another valid state. But now you apply it to your half of a perfect entangled pair and work out the odds for readings on the pair, and one of them comes out negative. A negative chance means nothing, so no physical machine can do a mirror flip. The operation is still useful on paper, because lesson 5 turns it into a test for entanglement.

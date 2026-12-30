@@ -11,6 +11,7 @@
 
 ## B3 Quantum information theory
 - Concepts: A quantum state, pure or mixed · The entropy of a quantum state · Telling two states apart · Channels: anything that can happen to a qubit · Entanglement as something you can count · Resource theories: what is free and what costs · Sending and storing: the hard limits
+- Maths you need first: columns of numbers · square roots, and the number 0.7071 · numbers with an i in them · the overlap of two columns · a table acting on a column · one table after another · a table laid on its side · a column times a row · the trace · the special directions of a table · two systems in one column · what you take along from page A4
 - Maths parts: 1 The density matrix, built up from vectors · 2 The entropy of a quantum state, relative entropy, mutual information, strong subadditivity · 3 Channels: the list of events, the two rules, the environment picture, the fingerprint · 4 Distances: trace distance, fidelity, diamond norm · 5 Entanglement: ebits, concurrence, the PPT test and negativity, cost and yield, GHZ, W and graph states · 6 Resource theories: entanglement, coherence, magic · 7 Sending information: the no cloning proof, Holevo's bound, Schumacher compression, capacities
 
 ## B4 Quantum algorithms and complexity

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice, part 4 · A4 Information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Background</a><span aria-hidden="true">›</span><a href="index.html">A4 Information theory</a><span aria-hidden="true">›</span><span>Practice</span></nav><p class="title">A4 · Information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Practice, part 4</p><ol><li><a href="#practice-sums"><i></i>Practice sums</a></li><li><a href="#common-mistakes"><i></i>Common mistakes</a></li><li><a href="#all-results-on-one-sheet"><i></i>All results on one sheet</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html" aria-current="page"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 4 of 5</span>
+<p class="kicker">Practice</p>
+<h1>Noisy lines: the bit flip line, the erasure line, and their capacities</h1>
+<h2 id="practice-sums">Practice sums</h2>
+<ol class="asks">
+<li><p>A bit flip line flips three bits in ten. What is its capacity?</p><details><summary class="tag">Solution</summary><p>By (41) and the table of Step 4, the capacity is 1 − h(0.3) = 1 − 0.881 = 0.119 bits per bit sent.</p></details></li>
+<li><p>A line flips 95 bits in every 100. What is its capacity, and what should your friend do with the bits he receives?</p><details><summary class="tag">Solution</summary><p>Formula (9) gives the same value for 0.95 and for 0.05. For 0.05: log<sub>2</sub> 20 = 4.322. For 0.95: 1 ÷ 0.95 = 1.05263, and log<sub>2</sub> 1.05263 = 0.02228 ÷ 0.30103 = 0.074. So h(0.05) = 0.05 × 4.322 + 0.95 × 0.074 = 0.2161 + 0.0703 = 0.286, and the capacity is 1 − 0.286 = 0.714. Your friend should flip every bit he receives. After that only 5 in 100 are wrong, and he has a line with f = 0.05.</p></details></li>
+<li><p>On the line that flips one bit in ten, you send a 1 only one time in ten. Find the chance b that a 1 arrives and the information that gets through, and compare with Step 3.</p><details><summary class="tag">Solution</summary><p>By (38) with a = 0.1 and f = 0.1: b = 0.1 × 0.9 + 0.9 × 0.1 = 0.09 + 0.09 = 0.18. Then h(0.18) = h(0.82) = 0.680, from Step 3, and by (39) I(A ; B) = 0.680 − 0.469 = 0.211 bits. That is the same as in Step 3, where you sent a 1 nine times in ten. The line treats 0 and 1 alike, so a stream that is nearly all 0s does as badly as one that is nearly all 1s.</p></details></li>
+<li><p>An erasure line loses half of the bits. What is its capacity, and how many times do you send a bit on average if you send again after every blank?</p><details><summary class="tag">Solution</summary><p>By (43) the capacity is 1 − 0.5 = 0.5 bits per bit sent. By (44) you send each bit 1 ÷ (1 − 0.5) = 2 times on average.</p></details></li>
+<li><p>On the erasure line that loses half of the bits, you send a 1 four times in five. How much gets through for each bit you send?</p><details><summary class="tag">Solution</summary><p>By the table of part 1, H(A) = h(0.8) = 0.722 bits. By (42), I(A ; B) = (1 − 0.5) × 0.722 = 0.361 bits.</p></details></li>
+<li><p>Two bit flip lines stand in a row. The first flips two bits in ten and the second flips three in ten. Find the flip chance of the pair and its capacity, and compare the capacity with those of the two lines alone.</p><details><summary class="tag">Solution</summary><p>By (45): 0.2 × 0.7 + 0.8 × 0.3 = 0.14 + 0.24 = 0.38. For h(0.38): 1 ÷ 0.38 = 2.63158, and log<sub>2</sub> 2.63158 = 0.42022 ÷ 0.30103 = 1.396. 1 ÷ 0.62 = 1.6129, and log<sub>2</sub> 1.6129 = 0.20761 ÷ 0.30103 = 0.690. So h(0.38) = 0.38 × 1.396 + 0.62 × 0.690 = 0.5305 + 0.4278 = 0.958, and the capacity is 1 − 0.958 = 0.042 bits. Alone, the first line has 0.278 and the second has 0.119. The pair has less than the worse of the two, as the data processing rule (28) says.</p></details></li>
+<li><p>A bit flip line with any flip chance f is followed by a line that flips half of the bits. What is the flip chance of the pair, and what is its capacity?</p><details><summary class="tag">Solution</summary><p>By (45): f × 0.5 + (1 − f) × 0.5 = 0.5 × (f + 1 − f) = 0.5, whatever f is. By (41) the capacity is 1 − h(0.5) = 0. A line that flips half of the bits wipes out whatever came before it.</p></details></li>
+<li><p>(Think) A line takes one bit in at a time. Why can its capacity never be more than 1 bit, however good the line is?</p><details><summary class="tag">Solution</summary><p>By Step 5, I(A ; B) = H(A) − H(A given B). By (14) no conditional entropy is below 0, so I(A ; B) is at most H(A). And by (23), a bit you send holds at most log<sub>2</sub> 2 = 1 bit. The line cannot deliver more than you put in.</p></details></li>
+<li><p>A line takes two bits in at a time, so it has four inputs, and it never changes them. What is its capacity for each use of the line?</p><details><summary class="tag">Solution</summary><p>Nothing is ever changed, so no doubt is left about what you sent, and I(A ; B) = H(A). With four inputs the most that H(A) can be is log<sub>2</sub> 4 = 2 bits, by (23), with all four pairs sent equally often. The capacity is 2 bits for each use.</p></details></li>
+<li><p>A line first loses one bit in five, and your friend sees a blank for those. Of the bits that do arrive it flips one in ten, and he cannot see which. You send 0 and 1 equally often. How much gets through for each bit you send?</p><details><summary class="tag">Solution</summary><p>From your friend&rsquo;s side, as in Step 5. A blank comes with chance 0.2 and leaves the full doubt of 1 bit. Something else arrives with chance 0.8, and then he is on the bit flip line with f = 0.1 and even inputs, which leaves 0.469 bits of doubt, by Step 3 of part 2. By (13), H(A given B) = 0.2 × 1 + 0.8 × 0.469 = 0.2 + 0.3752 = 0.575 bits. So I(A ; B) = 1 − 0.575 = 0.425 bits, which is 0.8 × 0.531. The loss takes its share first, and the flips take theirs from what is left.</p></details></li>
+<li><p>(Think) On the lopsided line of worked example 4, why does sending the 0 more often give more than even inputs do?</p><details><summary class="tag">Solution</summary><p>The doubt the line puts in is a, the chance of sending a 1, by line 2 of the example, because only a 1 can be damaged. Every 0 you send in place of a 1 lowers that doubt. It also makes what arrives a little more lopsided, which lowers H(B). Near even inputs the first gain is the bigger one, so the best choice lies a little toward the 0. Further on, H(B) falls faster than the doubt, and the total drops again.</p></details></li>
+<li><p>You send a message of 900 bits over an erasure line that loses one bit in ten, and you send again after every blank. How many sends does that take on average?</p><details><summary class="tag">Solution</summary><p>By (44) one bit takes 1 ÷ (1 − 0.1) = 1 ÷ 0.9 = 1.111 sends on average, so 900 bits take 900 ÷ 0.9 = 1,000 sends. That is 900 bits of message in 1,000 sends, a rate of 0.9, which is the capacity (43).</p></details></li>
+<li><p>(Think) Your friend receives 1,000 bits over the line that flips one bit in ten, and a colleague tells him that 531 of them can be trusted because the capacity is 0.531. What is wrong with that?</p><details><summary class="tag">Solution</summary><p>About 900 of the 1,000 bits are right, not 531, but he cannot tell which 900, so he cannot trust any single one. The 0.531 is not a count of good bits. It says that with a good code you could have carried a message of 531 bits in those 1,000 and read it back almost without error, which is the subject of part 5.</p></details></li>
+</ol>
+
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li>Reading a line&rsquo;s table as a table of pairs. The line&rsquo;s table gives the chances of what arrives given what was sent, and each of its rows adds up to 1. The table of pairs needs your input chances as well, and all of its cells together add up to 1.</li>
+<li>Taking 1 − f for the capacity of the bit flip line. That is the share of bits that arrive right. The capacity is 1 − h(f), which is much lower, because your friend does not know which bits are the right ones.</li>
+<li>Forgetting that (41) and (43) are for the best inputs. With other inputs less gets through, and (39) and (42) say how much.</li>
+<li>Thinking that the worst bit flip line is the one that flips every bit. That line is perfect once your friend flips everything back. The dead line is at one half.</li>
+<li>Adding the flip chances of lines in a row. Two flips cancel, so (45) gives 0.18 for two lines of 0.1, not 0.2.</li>
+<li>Assuming that even inputs are always the best. They are for the two lines of this part, which treat 0 and 1 alike. Worked example 4 has a line where they are not.</li>
+<li>Reading a capacity of 0.531 as 531 good bits in every 1,000. It is the amount of message that a good code can carry in 1,000 sent bits.</li>
+</ul>
+<h2 id="all-results-on-one-sheet">All results on one sheet</h2>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chance that a 1 arrives on the bit flip line</td>
+<td>b = a × (1 − f) + (1 − a) × f</td>
+</tr>
+<tr>
+<td>The doubt a bit flip line puts in</td>
+<td>H(B given A) = h(f), which is formula (9) with p = f</td>
+</tr>
+<tr>
+<td>What gets through the bit flip line</td>
+<td>I(A ; B) = h(b) − h(f)</td>
+</tr>
+<tr>
+<td>Capacity of any line</td>
+<td>the largest I(A ; B) over all choices of the input chances</td>
+</tr>
+<tr>
+<td>Capacity of the bit flip line</td>
+<td>1 − h(f), with 0 and 1 sent equally often</td>
+</tr>
+<tr>
+<td>What gets through the erasure line</td>
+<td>I(A ; B) = (1 − e) × H(A)</td>
+</tr>
+<tr>
+<td>Capacity of the erasure line</td>
+<td>1 − e</td>
+</tr>
+<tr>
+<td>Sending again after a blank</td>
+<td>1 ÷ (1 − e) sends for one bit, on average</td>
+</tr>
+<tr>
+<td>Two bit flip lines in a row</td>
+<td>flip chance f<sub>1</sub> × (1 − f<sub>2</sub>) + (1 − f<sub>1</sub>) × f<sub>2</sub></td>
+</tr>
+<tr>
+<td>The line that flips one bit in ten</td>
+<td>capacity 0.531</td>
+</tr>
+<tr>
+<td>The line that loses one bit in four</td>
+<td>capacity 0.75</td>
+</tr>
+</tbody>
+</table></div>
+<div class="pager"><a class="btn slab" href="examples-4.html">Worked examples</a><a class="btn go slab" href="maths-5.html">The maths, part 5 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 4</p><ul><li><a href="maths-4.html#r-38"><span>b = a × (1 − f) + (1 − a) × f</span><i>(38)</i></a></li><li><a href="maths-4.html#r-39"><span>I(A ; B) on the bit flip line = h(b) − h(f)</span><i>(39)</i></a></li><li><a href="maths-4.html#r-40"><span>capacity of a line = the largest I(A ; B) that any choice of the input chances can give</span><i>(40)</i></a></li><li><a href="maths-4.html#r-41"><span>capacity of the bit flip line = 1 − h(f)</span><i>(41)</i></a></li><li><a href="maths-4.html#r-42"><span>I(A ; B) on the erasure line = (1 − e) × H(A)</span><i>(42)</i></a></li><li><a href="maths-4.html#r-43"><span>capacity of the erasure line = 1 − e</span><i>(43)</i></a></li><li><a href="maths-4.html#r-44"><span>average number of sends for one bit = 1 ÷ (1 − e)</span><i>(44)</i></a></li><li><a href="maths-4.html#r-45"><span>two bit flip lines in a row flip a bit with chance f<sub>1</sub> × (1 − f<sub>2</sub>) + (1 − f<sub>1</sub>) × f<sub>2</sub></span><i>(45)</i></a></li></ul><p>Rules from the tools</p><ul><li><a href="tools.html#r-T2"><span>average = 10 × 2/4 + 20 × 1/4 + 40 × 1/4 = 5 + 5 + 10 = 20 seconds</span><i>(T2)</i></a></li><li><a href="tools.html#r-T3"><span>2<sup>m</sup> × 2<sup>n</sup> = 2<sup>m + n</sup></span><i>(T3)</i></a></li><li><a href="tools.html#r-T4"><span>if 2<sup>k</sup> = N, then log<sub>2</sub> N = k</span><i>(T4)</i></a></li><li><a href="tools.html#r-A"><span>log<sub>2</sub>(a × b) = log<sub>2</sub> a + log<sub>2</sub> b</span><i>(A)</i></a></li><li><a href="tools.html#r-B"><span>log<sub>2</sub>(1 ÷ a) = −log<sub>2</sub> a</span><i>(B)</i></a></li><li><a href="tools.html#r-C"><span>log<sub>2</sub> x = log x ÷ log 2</span><i>(C)</i></a></li><li><a href="tools.html#r-T5"><span>chance of A and B together = chance of A × chance of B given A</span><i>(T5)</i></a></li><li><a href="tools.html#r-T6a"><span>log<sub>2</sub>((a + b) ÷ 2) ≥ (log<sub>2</sub> a + log<sub>2</sub> b) ÷ 2</span><i>(T6a)</i></a></li><li><a href="tools.html#r-T6"><span>log<sub>2</sub>(p<sub>1</sub> × x<sub>1</sub> + p<sub>2</sub> × x<sub>2</sub> + …) ≥ p<sub>1</sub> × log<sub>2</sub> x<sub>1</sub> + p<sub>2</sub> × log<sub>2</sub> x<sub>2</sub> + …</span><i>(T6)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=032e4224"></script>
+</body>
+</html>

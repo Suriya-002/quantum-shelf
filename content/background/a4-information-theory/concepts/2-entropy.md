@@ -8,6 +8,8 @@ In the first version, let's say the server is so unstable that OK and FAIL are e
 
 In the second version the server is healthy most of the time, so the line says OK nine minutes out of ten. Now the two kinds of line are worth different amounts. When OK arrives you expected it, so it takes away very little doubt, and the maths section works it out as 0.152 bits, a small fraction of one question. When FAIL arrives you are surprised, and it carries 3.322 bits, which is more than three questions' worth. So the rarer a message is, the more information it carries. But the FAIL line comes only one time in ten, so over a long run the average is pulled down by all the OK lines you expected, and it comes to 0.469 bits per line, less than half of what the first version gives you.
 
+::: scene health
+
 In the third version the line always says OK. You have no doubt before a line arrives and you learn nothing from it, so every line carries zero bits, because a source that can never surprise you has nothing to tell you.
 
 That long run average, the information per message, is what we call the entropy of the source, and we measure it in bits per message. A source that is hard to predict has high entropy and a source that is easy to predict has low entropy. For your health check, which has two possible messages, the entropy goes from zero when one message is certain up to one bit when the two are equally likely, and the even split is where it is highest. The same holds when there are more possible messages: the entropy is highest when all of them are equally likely, and any lean toward some of them brings it down.

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The maths, part 7 · B3 Quantum information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>The maths</span></nav><p class="title">B3 · Quantum information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Steps in part 7</p><ol><li><a href="#step-1"><i>1</i>No machine copies an unknown state</a></li><li><a href="#step-2"><i>2</i>Holevo&rsquo;s bound</a></li><li><a href="#step-3"><i>3</i>What a reading in fact gets</a></li><li><a href="#step-4"><i>4</i>Two bits with one qubit</a></li><li><a href="#step-5"><i>5</i>Teleportation, number by number</a></li><li><a href="#step-6"><i>6</i>Squeezing a run of qubits</a></li><li><a href="#step-7"><i>7</i>How many qubits a noisy line carries</a></li><li><a href="#step-8"><i>8</i>The depolarizing channel, and an open question</a></li><li><a href="#step-9"><i>9</i>Where this leads</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html" aria-current="page"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 7 of 7</span>
+<p class="kicker">The maths</p>
+<h1>Sending information: no cloning, Holevo&#x27;s bound, dense coding, teleportation, compression and capacities</h1>
+<p>This part puts numbers on lesson 7. It proves in three lines that an unknown state cannot be copied, finds the cap on the bits that a qubit can deliver, follows superdense coding and teleportation number by number, squeezes a long run of qubits, and ends with what a noisy quantum line can carry. The formulas are numbered on from the sixty-nine of parts 1 to 6.</p>
+<h2 id="step-1"><i>Step 1</i><span>No machine copies an unknown state</span></h2>
+<p>Imagine someone sells you a copying machine. You put in a qubit in a state <span class="ket">&#124;ψ⟩</span> that nobody has told you, together with a blank qubit in 0, and out come two qubits, both in <span class="ket">&#124;ψ⟩</span>. By Step 8 of part 3 anything a machine does is a gate U on the qubits and some environment, and to keep the lines short let the environment be part of the blank.</p>
+<ol>
+<li>The machine works for every state, so it works for two states <span class="ket">&#124;ψ⟩</span> and <span class="ket">&#124;φ⟩</span> (phi): U turns <span class="ket">&#124;ψ⟩</span> ⊗ <span class="ket">&#124;0⟩</span> into <span class="ket">&#124;ψ⟩</span> ⊗ <span class="ket">&#124;ψ⟩</span> and <span class="ket">&#124;φ⟩</span> ⊗ <span class="ket">&#124;0⟩</span> into <span class="ket">&#124;φ⟩</span> ⊗ <span class="ket">&#124;φ⟩</span>.</li>
+<li>By rule 7b a gate changes no overlap. Before the gate the overlap of the two inputs is <span class="ket">⟨ψ&#124;φ⟩</span> × <span class="ket">⟨0&#124;0⟩</span> = <span class="ket">⟨ψ&#124;φ⟩</span>, by rule 11b. Afterwards it is <span class="ket">⟨ψ&#124;φ⟩</span> × <span class="ket">⟨ψ&#124;φ⟩</span>.</li>
+<li>Call the overlap s. Then s = s × s, and the only numbers with that property are 0 and 1.</li>
+</ol>
+<div class="slip" id="r-70"><span>a machine can copy two states only if their overlap is 0 or 1</span><b>(70)</b></div>
+
+<p>Overlap 1 means that the two are the same state, and overlap 0 means that they are opposites. So a machine can copy 0 and 1, as every computer does, but it cannot copy both 0 and plus, whose overlap is 0.7071. If the machine leaves something different behind in its environment for each state, line 2 only gets worse, because that adds a further factor that is at most 1.</p>
+<h2 id="step-2"><i>Step 2</i><span>Holevo&rsquo;s bound</span></h2>
+<p>You send your friend a message by choosing among qubit states: <span class="ket">&#124;ψ<sub>1</sub>⟩</span> or any table ρ<sub>1</sub> with chance p<sub>1</sub>, ρ<sub>2</sub> with chance p<sub>2</sub>, and so on. He reads each qubit in the best way he can think of. How many bits per qubit can he get? Use the note of part 2 again, a label N that records your choice.</p>
+<ol>
+<li>Label and qubit together have the table p<sub>1</sub> × (label 1 with ρ<sub>1</sub>) + p<sub>2</sub> × (label 2 with ρ<sub>2</sub>) + …. Its numbers λ are the numbers of ρ<sub>1</sub> times p<sub>1</sub>, the numbers of ρ<sub>2</sub> times p<sub>2</sub>, and so on.</li>
+<li>The entropy of such a list splits as in the chain rule of page A4: S(N, qubit) = H(p) + p<sub>1</sub> × S(ρ<sub>1</sub>) + p<sub>2</sub> × S(ρ<sub>2</sub>) + ….</li>
+<li>The label alone has the entropy H(p), and the qubit alone has the average table ρ = p<sub>1</sub> × ρ<sub>1</sub> + p<sub>2</sub> × ρ<sub>2</sub> + ….</li>
+<li>By (17), I(N ; qubit) = H(p) + S(ρ) − S(N, qubit) = S(ρ) − p<sub>1</sub> × S(ρ<sub>1</sub>) − p<sub>2</sub> × S(ρ<sub>2</sub>) − ….</li>
+<li>His reading is something that happens to the qubit, and the answer is all he keeps. By (64), used with mutual information as a relative entropy, that cannot raise what he shares with the label.</li>
+</ol>
+<div class="slip odd" id="r-71"><span>bits he can learn ≤ χ = S(ρ) − p<sub>1</sub> × S(ρ<sub>1</sub>) − p<sub>2</sub> × S(ρ<sub>2</sub>) − …</span><b>(71)</b></div>
+
+<p>(The letter is called chi.) When the states you send are pure, the entropies that are subtracted are 0 and χ = S(ρ). And since no qubit has more than one bit of entropy, χ is never more than 1. That is the statement of lesson 7: one qubit delivers at most one bit.</p>
+<p>For the device that sends 0 or plus, χ = 0.601 bits, although its choice is a full bit.</p>
+<h2 id="step-3"><i>Step 3</i><span>What a reading in fact gets</span></h2>
+<p>How close can your friend come to 0.601? His best reading for telling 0 from plus is the one from the referee&rsquo;s game in part 4.</p>
+<ol>
+<li>If you sent 0, it gives the first answer with chance 0.85355. If you sent plus, it gives the second answer with chance 0.85355.</li>
+<li>So the two of you have a bit flip line of page A4, on which a bit is flipped with chance 0.14645.</li>
+<li>With even odds such a line carries 1 − h(0.14645) = 1 − 0.601 = 0.399 bits.</li>
+</ol>
+<div class="slip" id="r-72"><span>0 or plus: the device knows 1 bit, the qubit holds 0.601, and one reading delivers 0.399</span><b>(72)</b></div>
+
+<p>For two pure states with even odds no reading of single qubits does better than this one. The gap up to 0.601 can be closed only by reading long blocks of qubits together.</p>
+<figure data-scene="funnel">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="lines" aria-hidden="true">
+<div class="line"><b>The device knows</b><span class="rail"></span><span class="load a">1 bit</span></div>
+<div class="line"><b>The qubit holds</b><span class="rail"></span><span class="load b">0.601</span></div>
+<div class="line"><b>One reading gets</b><span class="rail"></span><span class="load c">0.399</span></div>
+</div>
+</div>
+</div>
+<span class="scene-note">1, 0.601, 0.399</span>
+</div>
+<figcaption>The device chooses between 0 and plus with even odds. Its choice is one bit, the qubit it sends holds 0.601 bits of that, and the best single reading delivers 0.399.</figcaption>
+</figure>
+
+<h2 id="step-4"><i>Step 4</i><span>Two bits with one qubit</span></h2>
+<p>Now let the two of you share a perfect pair beforehand. You want to send two bits, and you do it by acting on your half with one of four gates.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>Your two bits</th>
+<th>Your gate</th>
+<th>The pair afterwards</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00</td>
+<td>nothing</td>
+<td><span class="mx" role="img" aria-label="0.7071; 0; 0; 0.7071" style="--c:1"><i>0.7071</i><i>0</i><i>0</i><i>0.7071</i></span></td>
+</tr>
+<tr>
+<td>01</td>
+<td>X</td>
+<td><span class="mx" role="img" aria-label="0; 0.7071; 0.7071; 0" style="--c:1"><i>0</i><i>0.7071</i><i>0.7071</i><i>0</i></span></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Z</td>
+<td><span class="mx" role="img" aria-label="0.7071; 0; 0; −0.7071" style="--c:1"><i>0.7071</i><i>0</i><i>0</i><i>−0.7071</i></span></td>
+</tr>
+<tr>
+<td>11</td>
+<td>X, then Z</td>
+<td><span class="mx" role="img" aria-label="0; 0.7071; −0.7071; 0" style="--c:1"><i>0</i><i>0.7071</i><i>−0.7071</i><i>0</i></span></td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li>X on the first qubit exchanges the numbers of 00 and 10, and those of 01 and 11. Z on it turns the sign of the numbers of 10 and 11 over.</li>
+<li>Take the overlap of any two of the four columns. It is 0 each time, either because their numbers stand in different places or because one product is 0.5 and the other is −0.5.</li>
+<li>You send your half to your friend. He holds both qubits now, and since the four states are opposites of each other, one reading tells him which one it is.</li>
+</ol>
+<div class="slip odd" id="r-73"><span>a perfect pair and one sent qubit carry two bits</span><b>(73)</b></div>
+
+<p>Holevo&rsquo;s bound is not broken. Your friend reads two qubits, and two qubits may deliver two bits. The first of them reached him earlier, when the pair was handed out.</p>
+<h2 id="step-5"><i>Step 5</i><span>Teleportation, number by number</span></h2>
+<p>You hold a qubit <span class="mx" role="img" aria-label="α; β" style="--c:1"><i>α</i><i>β</i></span> in a state that you do not know, and the two of you share a perfect pair. You want him to have that state, and you have only a phone. Write the three qubits in the order: the one to send, your half, his half.</p>
+<ol>
+<li>The perfect pair is 0.7071 × (00 + 11). Together with the first qubit that makes 0.7071 × (α × 000 + α × 011 + β × 100 + β × 111).</li>
+<li>You make a joint reading of your two qubits that asks which of the four pair states of Step 4 they are in. Write the four states as pairs: 00 + 11 (call it state 1), 01 + 10 (state 2), 00 − 11 (state 3) and 01 − 10 (state 4), each with 0.7071 in front.</li>
+<li>Then 00 is 0.7071 × (state 1 + state 3), and 11 is 0.7071 × (state 1 − state 3). In the same way 01 is 0.7071 × (state 2 + state 4), and 10 is 0.7071 × (state 2 − state 4).</li>
+<li>Put these into line 1 and sort by your two qubits. The factor in front becomes 0.7071 × 0.7071 = 0.5.</li>
+</ol>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>Your result</th>
+<th>Chance</th>
+<th>His qubit</th>
+<th>What he does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>state 1</td>
+<td>1/4</td>
+<td><span class="mx" role="img" aria-label="α; β" style="--c:1"><i>α</i><i>β</i></span></td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>state 2</td>
+<td>1/4</td>
+<td><span class="mx" role="img" aria-label="β; α" style="--c:1"><i>β</i><i>α</i></span></td>
+<td>X</td>
+</tr>
+<tr>
+<td>state 3</td>
+<td>1/4</td>
+<td><span class="mx" role="img" aria-label="α; −β" style="--c:1"><i>α</i><i>−β</i></span></td>
+<td>Z</td>
+</tr>
+<tr>
+<td>state 4</td>
+<td>1/4</td>
+<td><span class="mx" role="img" aria-label="−β; α" style="--c:1"><i>−β</i><i>α</i></span></td>
+<td>X, then Z</td>
+</tr>
+</tbody>
+</table></div>
+<div class="slip" id="r-74"><span>one perfect pair and two bits on the phone move one qubit</span><b>(74)</b></div>
+
+<p>Check the last line of the table. X turns <span class="mx" role="img" aria-label="−β; α" style="--c:1"><i>−β</i><i>α</i></span> into <span class="mx" role="img" aria-label="α; −β" style="--c:1"><i>α</i><i>−β</i></span>, and Z turns that into <span class="mx" role="img" aria-label="α; β" style="--c:1"><i>α</i><i>β</i></span>.</p>
+<p>Two things are worth a look. Before you phone him, his qubit is one of the four with even odds, and the average of their tables is <span class="mx" role="img" aria-label="0.5, 0; 0, 0.5" style="--c:2"><i>0.5</i><i>0</i><i>0</i><i>0.5</i></span> whatever α and β are, so he can learn nothing until your message arrives. And your own two qubits end in one of the four pair states, which holds no trace of α and β. The state has moved, and no copy was made.</p>
+<h2 id="step-6"><i>Step 6</i><span>Squeezing a run of qubits</span></h2>
+<p>A source sends you qubits, each of them 0 or plus with even odds, and you want to store 1,000 of them in as few qubits as you can. By now you know the table of one of them, <span class="mx" role="img" aria-label="0.75, 0.25; 0.25, 0.25" style="--c:2"><i>0.75</i><i>0.25</i><i>0.25</i><i>0.25</i></span>, with the numbers 0.85355 and 0.14645 and its two special states <span class="ket">&#124;v<sub>1</sub>⟩</span> and <span class="ket">&#124;v<sub>2</sub>⟩</span>.</p>
+<ol>
+<li>The table of the whole run is the table of one qubit next to itself, a thousand times. Its special columns are all the patterns of <span class="ket">&#124;v<sub>1</sub>⟩</span> and <span class="ket">&#124;v<sub>2</sub>⟩</span>, and the number λ of a pattern is the product of the thousand numbers.</li>
+<li>So the run behaves like 1,000 flips of a coin that shows <span class="ket">&#124;v<sub>2</sub>⟩</span> with chance 0.14645. By what page A4 found about long blocks, nearly all of the weight lies on patterns with about 146 of them.</li>
+<li>Page A4 also counted such patterns. The number of patterns with at most a share g of the second kind is at most 2<sup>1,000 × h(g)</sup>, and h(0.14645) = 0.601.</li>
+<li>Keep only the space of those patterns, and number them. About 2<sup>601</sup> patterns need 601 qubits.</li>
+</ol>
+<div class="slip odd" id="r-75"><span>a long run can be stored in S(ρ) qubits per emitted qubit, and in no fewer</span><b>(75)</b></div>
+
+<p>As on page A4, a real block needs a little room above the average. If you keep all patterns with at most 180 of the second kind, the chance that a run falls outside is 0.0015, and you need 1,000 × h(0.18) = 680 qubits. For blocks of 10,000 qubits, keeping up to 1,600 leaves out only 0.00007 and needs 10,000 × h(0.16), about 0.634 per qubit, and the number goes down toward 0.601 as the blocks grow. That it cannot go below S(ρ) follows from Holevo&rsquo;s bound: long blocks deliver χ = 0.601 bits per emitted qubit, and fewer stored qubits could not hold that.</p>
+<h2 id="step-7"><i>Step 7</i><span>How many qubits a noisy line carries</span></h2>
+<p>Send one half of a perfect pair down a channel, and look at what the pair is worth afterwards. The receiver holds B and you hold A. Part 5 had the yield S(B) − S(A, B) for turning noisy pairs into perfect ones, and with perfect pairs and a phone you can teleport qubits. A code can do the same without the phone, and that gives a lower limit for every channel.</p>
+<div class="slip" id="r-76"><span>qubits per use ≥ S(B) − S(A, B), for the pair after the channel</span><b>(76)</b></div>
+
+<p>Try it on the fibre that loses a photon with chance e, where the receiver sees which ones are missing.</p>
+<ol>
+<li>With chance 1 − e the pair arrives whole. Then B alone has the entropy 1, and the pair has 0.</li>
+<li>With chance e the receiver gets a blank. Then B alone has the entropy 0, and the pair has 1, which is the entropy of your lonely half.</li>
+<li>Whether it was lost is itself a source with the entropy h(e), and it adds the same amount to both S(B) and S(A, B). It cancels.</li>
+<li>What is left is (1 − e) × 1 − e × 1.</li>
+</ol>
+<div class="slip odd" id="r-77"><span>loss line: 1 − e bits per photon, and 1 − 2 × e qubits per photon as long as e is at most one half</span><b>(77)</b></div>
+
+<p>With e = 0.25 that is 0.75 bits and 0.5 qubits, the numbers of lesson 7. With e = 0.5 it is 0 qubits, and there is a second way to see that this has to be so. The lost half of the photons could go to a second receiver, who would then be in exactly the same position as the first. If one of them could rebuild your state, both could, and (70) forbids that.</p>
+<figure data-scene="fibre">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="fibre" aria-hidden="true">
+<span class="pairbars g1"><span class="bars"><em class="bits1" style="height:26.0cqi"></em><em class="qubits1" style="height:26.0cqi"></em></span><i>1</i><i>1</i><b>No loss</b></span>
+<span class="pairbars g2"><span class="bars"><em class="bits1" style="height:19.5cqi"></em><em class="qubits1" style="height:13.0cqi"></em></span><i>0.75</i><i>0.5</i><b>1 in 4 lost</b></span>
+<span class="pairbars g3"><span class="bars"><em class="bits1" style="height:13.0cqi"></em><em class="qubits1 none"></em></span><i>0.5</i><i>0</i><b>Half lost</b></span>
+</div>
+</div>
+</div>
+<span class="scene-note">Half lost, no qubits</span>
+</div>
+<figcaption>What a fibre carries per photon. The yellow bars are bits and the blue ones are qubits. With no loss both are 1. When one photon in four is lost, 0.75 bits and 0.5 qubits get through. When half are lost, half a bit still gets through and no qubit does.</figcaption>
+</figure>
+
+<p>For the phase flip channel with the chance f, the pair ends in one of two opposite pair states with the chances 1 − f and f, so S(A, B) = h(f), and B alone still has the entropy 1.</p>
+<div class="slip" id="r-78"><span>phase flip channel: 1 − h(f) qubits per use, and 1 bit per use</span><b>(78)</b></div>
+
+<p>It carries a full bit because 0 and 1 pass unharmed.</p>
+<h2 id="step-8"><i>Step 8</i><span>The depolarizing channel, and an open question</span></h2>
+<p>The pair after the depolarizing channel is the noisy pair, with the four numbers 1 − 3 × q ÷ 4 and three times q ÷ 4. For q = 0.2 that was S(A, B) = 0.848 bits.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>What you send</th>
+<th>Per use, for q = 0.2</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bits</td>
+<td>0.531</td>
+<td>with 0 and 1 it is a bit flip line with the flip chance q ÷ 2 = 0.1</td>
+</tr>
+<tr>
+<td>bits, with perfect pairs shared beforehand</td>
+<td>1.152</td>
+<td>2 − S(A, B), dense coding with noise</td>
+</tr>
+<tr>
+<td>qubits</td>
+<td>at least 0.152</td>
+<td>1 − S(A, B), by (76)</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the first two lines these are the exact capacities, by theorems of Christopher King from 2003 and of Charles Bennett, Peter Shor, John Smolin and Ashish Thapliyal from 2002. The third line is only a lower limit. The exact number would be the limit of (76) over more and more uses of the channel taken together, and codes that work on several uses at once are known to beat 1 − S(A, B) when the noise is strong. So the capacity of the simplest noise model for qubits is still an open problem.</p>
+<div class="slip odd" id="r-79"><span>capacity for qubits = the best value of S(B) − S(A, B) per use, over blocks of any length</span><b>(79)</b></div>
+
+<p>Page A4 needed no such limit. There the best choice for one use of a line was also the best for many.</p>
+<h2 id="step-9"><i>Step 9</i><span>Where this leads</span></h2>
+<p>You now have every number of the seven lessons in your hands. The next shelf begins where Step 7 stops. A code that carries qubits through noise has to exist, by (76), and error correction builds such codes one after another, starting with three qubits that protect one.</p>
+<div class="pager"><a class="btn slab" href="tools.html">Maths you need first</a><a class="btn go slab" href="examples-7.html">Worked examples <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results" data-spy><p>Results so far</p><ul><li><a href="maths-7.html#r-70"><span>a machine can copy two states only if their overlap is 0 or 1</span><i>(70)</i></a></li><li><a href="maths-7.html#r-71"><span>bits he can learn ≤ χ = S(ρ) − p<sub>1</sub> × S(ρ<sub>1</sub>) − p<sub>2</sub> × S(ρ<sub>2</sub>) − …</span><i>(71)</i></a></li><li><a href="maths-7.html#r-72"><span>0 or plus: the device knows 1 bit, the qubit holds 0.601, and one reading delivers 0.399</span><i>(72)</i></a></li><li><a href="maths-7.html#r-73"><span>a perfect pair and one sent qubit carry two bits</span><i>(73)</i></a></li><li><a href="maths-7.html#r-74"><span>one perfect pair and two bits on the phone move one qubit</span><i>(74)</i></a></li><li><a href="maths-7.html#r-75"><span>a long run can be stored in S(ρ) qubits per emitted qubit, and in no fewer</span><i>(75)</i></a></li><li><a href="maths-7.html#r-76"><span>qubits per use ≥ S(B) − S(A, B), for the pair after the channel</span><i>(76)</i></a></li><li><a href="maths-7.html#r-77"><span>loss line: 1 − e bits per photon, and 1 − 2 × e qubits per photon as long as e is at most one half</span><i>(77)</i></a></li><li><a href="maths-7.html#r-78"><span>phase flip channel: 1 − h(f) qubits per use, and 1 bit per use</span><i>(78)</i></a></li><li><a href="maths-7.html#r-79"><span>capacity for qubits = the best value of S(B) − S(A, B) per use, over blocks of any length</span><i>(79)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/scenes/funnel.js?v=7d1d8da1"></script>
+<script src="../../theme/scenes/fibre.js?v=db6597f2"></script>
+</body>
+</html>

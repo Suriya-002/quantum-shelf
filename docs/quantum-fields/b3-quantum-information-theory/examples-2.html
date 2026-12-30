@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked examples, part 2 · B3 Quantum information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>Worked examples</span></nav><p class="title">B3 · Quantum information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Examples in part 2</p><ol><li><a href="#example-1"><i>1</i>A device with uneven odds</a></li><li><a href="#example-2"><i>2</i>A noisy pair</a></li><li><a href="#example-3"><i>3</i>How soon do you find out that you are wrong?</a></li><li><a href="#example-4"><i>4</i>The right odds along the wrong direction</a></li><li><a href="#example-5"><i>5</i>Three qubits in the state W</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html" aria-current="page"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 2 of 7</span>
+<p class="kicker">Worked examples</p>
+<h1>The entropy of a quantum state, and what two systems share</h1>
+<h2 id="example-1"><i>Example 1</i><span>A device with uneven odds</span></h2>
+<p>The device of worked example 3 in part 1 makes 0 one time in four and plus three times in four. You want the entropy of the qubit, and you want to compare it with what the device knows.</p>
+<ol>
+<li>Its arrow (0.75, 0, 0.25) has the length r = √0.625 = 0.7906.</li>
+<li>By (8) the numbers λ are (1 + 0.7906) ÷ 2 = 0.8953 and (1 − 0.7906) ÷ 2 = 0.1047.</li>
+<li>For the first: 1 ÷ 0.8953 = 1.11694, and log<sub>2</sub> 1.11694 = 0.04803 ÷ 0.30103 = 0.160. For the second: 1 ÷ 0.1047 = 9.5511, and log<sub>2</sub> 9.5511 = 0.98005 ÷ 0.30103 = 3.256.</li>
+<li>By (13), S = 0.8953 × 0.160 + 0.1047 × 3.256 = 0.1432 + 0.3409 = 0.484 bits.</li>
+<li>The device&rsquo;s own choice has the entropy h(0.75) = 0.811 bits.</li>
+</ol>
+<p class="answer"><b>Answer</b> the qubit holds 0.484 bits of the 0.811 that the device knows, as (15) allows. The other 0.327 bits cannot be read out of the qubit by anyone, because 0 and plus overlap.</p>
+<h2 id="example-2"><i>Example 2</i><span>A noisy pair</span></h2>
+<p>A machine tries to make perfect pairs. Eight times in ten it succeeds, and two times in ten it hands out two random qubits. You want the entropy of the pair and the information its halves share.</p>
+<ol>
+<li>The table is 0.8 times the table of the perfect pair plus 0.2 times the table of two random qubits. Two random qubits have four numbers λ of 0.25 each.</li>
+<li>The perfect pair is a special column of both tables, so the numbers λ add up column by column. For the perfect pair itself: 0.8 + 0.2 × 0.25 = 0.85. For each of the three opposite pair states: 0.2 × 0.25 = 0.05.</li>
+<li>Check: 0.85 + 3 × 0.05 = 1.</li>
+<li>The logs, with one more place because the result lies close to a rounding edge: 1 ÷ 0.85 = 1.17647, and log<sub>2</sub> 1.17647 = 0.07058 ÷ 0.30103 = 0.2345. For 0.05: log<sub>2</sub> 20 = 1.30103 ÷ 0.30103 = 4.3219.</li>
+<li>S(A, B) = 0.85 × 0.2345 + 3 × 0.05 × 4.3219 = 0.1993 + 0.6483 = 0.848 bits.</li>
+<li>Each half alone is still the centre of the ball, so S(A) = S(B) = 1.</li>
+<li>By (17), I(A ; B) = 1 + 1 − 0.848 = 1.152 bits. By (18), S(A given B) = 0.848 − 1 = −0.152 bits.</li>
+</ol>
+<p class="answer"><b>Answer</b> the noise has pushed the shared information from 2 bits down to 1.152. That is still more than the one bit that two ordinary cards could share, and the conditional entropy is still below zero, so the pair is still entangled.</p>
+<h2 id="example-3"><i>Example 3</i><span>How soon do you find out that you are wrong?</span></h2>
+<p>You believe that a device makes 0 with chance 0.8 and 1 with chance 0.2. In fact the chances are 0.9 and 0.1. You want the relative entropy and a feeling for what it means.</p>
+<ol>
+<li>Both tables have nothing in their corners, so the special directions of both are along Z, and the reading along Z gives p<sub>1</sub> = 0.9 and p<sub>2</sub> = 0.1.</li>
+<li>The planned costs: 1 ÷ 0.8 = 1.25, and log<sub>2</sub> 1.25 = 0.09691 ÷ 0.30103 = 0.322. 1 ÷ 0.2 = 5, and log<sub>2</sub> 5 = 0.69897 ÷ 0.30103 = 2.322.</li>
+<li>The average cost is 0.9 × 0.322 + 0.1 × 2.322 = 0.2898 + 0.2322 = 0.522 bits.</li>
+<li>S(ρ) = h(0.9) = 0.469 bits.</li>
+<li>By (19), S(ρ ‖ σ) = 0.522 − 0.469 = 0.053 bits.</li>
+</ol>
+<p class="answer"><b>Answer</b> 0.053 bits per qubit. By the Stein lemma the chance of still being fooled falls like 2<sup>−0.053 × n</sup>, so it takes about 1 ÷ 0.053 = 18.9 qubits, call it nineteen, to cut that chance in half once. The two devices are very alike, and it takes a long run to tell them apart.</p>
+<h2 id="example-4"><i>Example 4</i><span>The right odds along the wrong direction</span></h2>
+<p>You believe that a device makes plus with chance 0.9 and minus with chance 0.1. In fact it makes 0 with chance 0.9 and 1 with chance 0.1. The odds are right and the direction is wrong.</p>
+<ol>
+<li>The special directions of your belief are along X, with μ<sub>1</sub> = 0.9 and μ<sub>2</sub> = 0.1.</li>
+<li>The real table is <span class="mx" role="img" aria-label="0.9, 0; 0, 0.1" style="--c:2"><i>0.9</i><i>0</i><i>0</i><i>0.1</i></span>. Its corners are 0, so a reading along X gives plus and minus with even odds: p<sub>1</sub> = p<sub>2</sub> = 0.5.</li>
+<li>The average cost is 0.5 × 0.152 + 0.5 × 3.322 = 1.737 bits.</li>
+<li>S(ρ) = 0.469 bits, so S(ρ ‖ σ) = 1.737 − 0.469 = 1.268 bits.</li>
+</ol>
+<p class="answer"><b>Answer</b> 1.268 bits per qubit, about 24 times as much as in example 3. Believing in the wrong direction is a far bigger mistake here than believing in slightly wrong odds, and you find out within a few qubits.</p>
+<h2 id="example-5"><i>Example 5</i><span>Three qubits in the state W</span></h2>
+<p>Three people hold one qubit each of the state W, which is 001, 010 and 100 with the same number √(1 ÷ 3) in front of each. You want to check (22) on it.</p>
+<ol>
+<li>Any one qubit is 1 in one case out of three and 0 in two cases out of three. The two cases with a 0 leave the other two qubits in states that are opposites of the one with a 1, so its table has empty corners and the numbers λ are 0.6667 and 0.3333.</li>
+<li>S(A) = h(0.6667). 1 ÷ 0.6667 = 1.49993, and log<sub>2</sub> 1.49993 = 0.17607 ÷ 0.30103 = 0.585. 1 ÷ 0.3333 = 3.0003, and log<sub>2</sub> 3.0003 = 0.47716 ÷ 0.30103 = 1.585. So S(A) = 0.6667 × 0.585 + 0.3333 × 1.585 = 0.3900 + 0.5283 = 0.918 bits.</li>
+<li>All three together are pure, so S(A, B, C) = 0.</li>
+<li>Two of them are what is left of a pure state when the third is taken away, so by (14) their entropy is that of the third: S(A, B) = S(B, C) = 0.918 bits.</li>
+<li>I(A ; B) = 0.918 + 0.918 − 0.918 = 0.918 bits.</li>
+<li>I(A ; B and C) = 0.918 + 0.918 − 0 = 1.836 bits.</li>
+</ol>
+<p class="answer"><b>Answer</b> A shares 0.918 bits with B alone and 1.836 bits with B and C together, so (22) holds. A second look at line 4 shows how useful (14) is: it gave the entropy of two qubits without writing down their table.</p>
+<div class="pager"><a class="btn slab" href="maths-2.html">The maths</a><a class="btn go slab" href="practice-2.html">Practice <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 2</p><ul><li><a href="maths-2.html#r-11"><span>doubt left by a reading = h((1 + c) ÷ 2), where c is the shadow of the arrow on the direction of the reading</span><i>(11)</i></a></li><li><a href="maths-2.html#r-12"><span>S(ρ) = h((1 + r) ÷ 2)</span><i>(12)</i></a></li><li><a href="maths-2.html#r-13"><span>S(ρ) = λ<sub>1</sub> × log<sub>2</sub>(1 ÷ λ<sub>1</sub>) + λ<sub>2</sub> × log<sub>2</sub>(1 ÷ λ<sub>2</sub>) + …</span><i>(13)</i></a></li><li><a href="maths-2.html#r-14"><span>S(your half) = S(her half), for a pair in a pure state</span><i>(14)</i></a></li><li><a href="maths-2.html#r-15"><span>S(ρ) ≤ h(p<sub>1</sub>), for a device that chooses between two pure states with the chances p<sub>1</sub> and p<sub>2</sub></span><i>(15)</i></a></li><li><a href="maths-2.html#r-16"><span>S(A, B) = S(A) + S(B), for two separate systems</span><i>(16)</i></a></li><li><a href="maths-2.html#r-17"><span>I(A ; B) = S(A) + S(B) − S(A, B)</span><i>(17)</i></a></li><li><a href="maths-2.html#r-18"><span>S(A given B) = S(A, B) − S(B)</span><i>(18)</i></a></li><li><a href="maths-2.html#r-19"><span>S(ρ ‖ σ) = p<sub>1</sub> × log<sub>2</sub>(1 ÷ μ<sub>1</sub>) + p<sub>2</sub> × log<sub>2</sub>(1 ÷ μ<sub>2</sub>) − S(ρ)</span><i>(19)</i></a></li><li><a href="maths-2.html#r-20"><span>S(ρ ‖ σ) ≥ 0, and it is 0 only when σ is the same as ρ</span><i>(20)</i></a></li><li><a href="maths-2.html#r-21"><span>S(A, B) ≤ S(A) + S(B)</span><i>(21)</i></a></li><li><a href="maths-2.html#r-22"><span>I(A ; B and C) ≥ I(A ; B)</span><i>(22)</i></a></li><li><a href="maths-2.html#r-23"><span>S(A, B) + S(B, C) ≥ S(A, B, C) + S(B)</span><i>(23)</i></a></li></ul><p>Rules from the tools</p><ul><li><a href="tools.html#r-T1"><span><span class="ket">&#124;0⟩</span> = <span class="mx" role="img" aria-label="1; 0" style="--c:1"><i>1</i><i>0</i></span> and <span class="ket">&#124;1⟩</span> = <span class="mx" role="img" aria-label="0; 1" style="--c:1"><i>0</i><i>1</i></span></span><i>(T1)</i></a></li><li><a href="tools.html#r-T2"><span>√0.5 = 0.7071, and 0.7071 × 0.7071 = 0.5</span><i>(T2)</i></a></li><li><a href="tools.html#r-T3"><span>size squared of a + bi = (a + bi) × (a − bi) = a × a + b × b</span><i>(T3)</i></a></li><li><a href="tools.html#r-T4"><span><span class="ket">⟨a&#124;b⟩</span> = mirror of a<sub>1</sub> × b<sub>1</sub> + mirror of a<sub>2</sub> × b<sub>2</sub></span><i>(T4)</i></a></li><li><a href="tools.html#r-T5"><span><span class="mx" role="img" aria-label="a, b; c, d" style="--c:2"><i>a</i><i>b</i><i>c</i><i>d</i></span> × <span class="mx" role="img" aria-label="e; f" style="--c:1"><i>e</i><i>f</i></span> = <span class="mx" role="img" aria-label="a × e + b × f; c × e + d × f" style="--c:1"><i>a × e + b × f</i><i>c × e + d × f</i></span></span><i>(T5)</i></a></li><li><a href="tools.html#r-T6"><span><span class="mx" role="img" aria-label="a, b; c, d" style="--c:2"><i>a</i><i>b</i><i>c</i><i>d</i></span> × <span class="mx" role="img" aria-label="e, f; g, h" style="--c:2"><i>e</i><i>f</i><i>g</i><i>h</i></span> = <span class="mx" role="img" aria-label="a × e + b × g, a × f + b × h; c × e + d × g, c × f + d × h" style="--c:2"><i>a × e + b × g</i><i>a × f + b × h</i><i>c × e + d × g</i><i>c × f + d × h</i></span></span><i>(T6)</i></a></li><li><a href="tools.html#r-T7"><span>(A × B)† = B† × A†</span><i>(T7)</i></a></li><li><a href="tools.html#r-T8"><span><span class="ket">&#124;a⟩⟨b&#124;</span> = <span class="mx" role="img" aria-label="a1 × b1*, a1 × b2*; a2 × b1*, a2 × b2*" style="--c:2"><i>a<sub>1</sub> × b<sub>1</sub>*</i><i>a<sub>1</sub> × b<sub>2</sub>*</i><i>a<sub>2</sub> × b<sub>1</sub>*</i><i>a<sub>2</sub> × b<sub>2</sub>*</i></span>, with a star for the mirror</span><i>(T8)</i></a></li><li><a href="tools.html#r-T9"><span>Tr(A × B) = Tr(B × A)</span><i>(T9)</i></a></li><li><a href="tools.html#r-T10"><span>λ = t ÷ 2 ± √(t × t ÷ 4 − m), with t = p + u and m = p × u − q × s</span><i>(T10)</i></a></li><li><a href="tools.html#r-T11"><span><span class="mx" role="img" aria-label="a1; a2" style="--c:1"><i>a<sub>1</sub></i><i>a<sub>2</sub></i></span> ⊗ <span class="mx" role="img" aria-label="b1; b2" style="--c:1"><i>b<sub>1</sub></i><i>b<sub>2</sub></i></span> = <span class="mx" role="img" aria-label="a1 × b1; a1 × b2; a2 × b1; a2 × b2" style="--c:1"><i>a<sub>1</sub> × b<sub>1</sub></i><i>a<sub>1</sub> × b<sub>2</sub></i><i>a<sub>2</sub> × b<sub>1</sub></i><i>a<sub>2</sub> × b<sub>2</sub></i></span></span><i>(T11)</i></a></li><li><a href="tools.html#r-T12"><span>h(p) = p × log<sub>2</sub>(1 ÷ p) + (1 − p) × log<sub>2</sub>(1 ÷ (1 − p))</span><i>(T12)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=032e4224"></script>
+</body>
+</html>

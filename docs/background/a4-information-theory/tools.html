@@ -6,8 +6,8 @@
 <title>Maths you need first · A4 Information theory · The Quantum Shelf</title>
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../theme/fonts.css?v=77f27fa5">
-<link rel="stylesheet" href="../../theme/site.css?v=094e0f76">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
 </head>
 <body data-root="../../">
 <div class="page">
@@ -24,11 +24,11 @@
 <main>
 <div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Background</a><span aria-hidden="true">›</span><a href="index.html">A4 Information theory</a><span aria-hidden="true">›</span><span>Maths you need first</span></nav><p class="title">A4 · Information theory</p></div>
 <div class="cols wrap">
-<aside class="rail"><div class="rail-box slab"><p>Tools</p><ol><li><a href="#tool-1"><i>1</i>Chance</a></li><li><a href="#tool-2"><i>2</i>Average</a></li><li><a href="#tool-3"><i>3</i>Powers of two</a></li><li><a href="#tool-4"><i>4</i>The logarithm to base 2</a></li><li><a href="#tool-5"><i>5</i>Two things at once</a></li><li><a href="#tool-6"><i>6</i>The log of an average</a></li></ol></div></aside>
-<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html" aria-current="page"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">6 tools</span>
+<aside class="rail"><div class="rail-box slab"><p>Tools</p><ol><li><a href="#tool-1"><i>1</i>Chance</a></li><li><a href="#tool-2"><i>2</i>Average</a></li><li><a href="#tool-3"><i>3</i>Powers of two</a></li><li><a href="#tool-4"><i>4</i>The logarithm to base 2</a></li><li><a href="#tool-5"><i>5</i>Two things at once</a></li><li><a href="#tool-6"><i>6</i>The log of an average</a></li><li><a href="#tool-7"><i>7</i>Powers below zero, and powers of other numbers</a></li><li><a href="#tool-8"><i>8</i>Rounding up to a whole number</a></li><li><a href="#tool-9"><i>9</i>Counting the ways to choose</a></li><li><a href="#tool-10"><i>10</i>Even and odd</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html" aria-current="page"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">10 tools</span>
 <p class="kicker">Before the maths</p>
 <h1>Maths you need first</h1>
-<p>This page uses six tools. Maths part 1 needs the first four, which are chance, average, powers of two and the logarithm. Maths part 2 adds two more, the table of chances for two things at once and the log of an average. We build each one from the beginning and check it with small numbers before we use it.</p>
+<p>This page uses ten tools. Maths part 1 needs the first four, which are chance, average, powers of two and the logarithm. Maths part 2 adds two more, the table of chances for two things at once and the log of an average. Maths part 3 adds powers below zero and rounding up, and maths part 5 adds counting the ways to choose and the sums of even and odd. We build each one from the beginning and check it with small numbers before we use it.</p>
 <h2 id="tool-1"><i>Tool 1</i><span>Chance</span></h2>
 <p>Imagine you watch your server&rsquo;s health check for a long time and count the lines. If nine lines out of every ten say OK, we say the chance of OK is 9/10. So a chance is a number that tells you how often something happens over a long run of tries, and it runs from 0 to 1. A chance of 0 means the thing never happens and a chance of 1 means it happens every time, while a chance of 1/2 means it happens in half of the tries and a chance of 1/4 means one try in four. You can write the same chance as a fraction (1/4), as a decimal (0.25) or in words (one time in four), and these sections use whichever is easiest to read.</p>
 <p>We need two rules about chances. Rule 1a says that the chances of all the things that can happen add up to 1. The reason is that on every try exactly one of them does happen, so together they account for every try. For example, if your health check says OK with chance 9/10, it must say FAIL with chance 1/10, and 9/10 + 1/10 = 1. This rule is also the first check you should run on any problem, because if the chances you were given do not add up to 1, something is missing.</p>
@@ -244,8 +244,117 @@
 
 <p>We call (T6) the averaging rule. Check it with x<sub>1</sub> = 2 and x<sub>2</sub> = 32 and the chances 0.9 and 0.1. The average is 0.9 × 2 + 0.1 × 32 = 5, and log<sub>2</sub> 5 = 2.322. The logs are 1 and 5, and 0.9 × 1 + 0.1 × 5 = 1.4.</p>
 <p>The two sides of (T6) are equal only when all the x&rsquo;s are the same number. That was true in the first stage, by line 1 there, and every later stage is built from the first. If any two of the numbers differ, at least one use of (T6a) along the way has a left side that is strictly bigger, and that carries through to the end.</p>
+<h2 id="tool-7"><i>Tool 7</i><span>Powers below zero, and powers of other numbers</span></h2>
+<p>The table of Tool 3 can be read from right to left. Each step to the left halves the value, 8, 4, 2, and rule 3b took one more step and reached 2<sup>0</sup> = 1. Nothing stops you from going on, and each further step halves again, so the next values are 1/2, 1/4 and 1/8. The powers that belong to them are below zero.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>Power</th>
+<th>3</th>
+<th>2</th>
+<th>1</th>
+<th>0</th>
+<th>−1</th>
+<th>−2</th>
+<th>−3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>8</td>
+<td>4</td>
+<td>2</td>
+<td>1</td>
+<td>1/2</td>
+<td>1/4</td>
+<td>1/8</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rule 7a says that a power below zero is one divided by the same power above zero. Rule 3a agrees with it, because 2<sup>3</sup> × 2<sup>−3</sup> has to be 2<sup>3 − 3</sup> = 2<sup>0</sup> = 1, and in numbers 8 × 1/8 = 1.</p>
+<div class="slip" id="r-T7"><span>2<sup>−n</sup> = 1 ÷ 2<sup>n</sup></span><b>(T7)</b></div>
+
+<p>The logarithm reads this table backwards as well, so log<sub>2</sub>(1/8) = −3. That is Rule B at work, because log<sub>2</sub>(1 ÷ 8) = −log<sub>2</sub> 8.</p>
+<p>Rule 7b says that other numbers have powers too, and they mean the same thing. 0.9<sup>3</sup> is three copies of 0.9 multiplied together, 0.9 × 0.9 × 0.9 = 0.729. When the number is below 1, every further copy makes the value smaller, 0.9, then 0.81, then 0.729. The counting argument of rule 3a did not depend on the number being 2, so powers of the same number still add when you multiply them, and that gives a quick way to a long power. Square your way up first: 0.9<sup>2</sup> = 0.9 × 0.9 = 0.81, 0.9<sup>4</sup> = 0.81 × 0.81 = 0.6561 and 0.9<sup>8</sup> = 0.6561 × 0.6561 = 0.43047. Then put the pieces together, and since 8 + 4 + 2 + 1 = 15, the fifteenth power is 0.9<sup>15</sup> = 0.43047 × 0.6561 × 0.81 × 0.9 = 0.20589.</p>
+<h2 id="tool-8"><i>Tool 8</i><span>Rounding up to a whole number</span></h2>
+<p>A word of a code cannot have 2.3 stored bits. It has 2 or it has 3, so now and then a number has to be moved to a whole number, and when it must not get smaller on the way, you round up. Rounding up takes a number to the next whole number above it, and leaves it alone if it is whole already. So 2.3 rounds up to 3, 3.322 rounds up to 4, and 2 stays 2.</p>
+<p>Rule 8 puts a fence on both sides of the result. The rounded number is at least the number you started from, and it is less than that number plus 1, because the next whole number is never a full step away. The sign &lt; is read &ldquo;is less than&rdquo;, and unlike ≤ it does not allow the two sides to be equal.</p>
+<div class="slip odd" id="r-T8"><span>x ≤ x rounded up < x + 1</span><b>(T8)</b></div>
+
+<p>Check it with the three numbers above. 2.3 ≤ 3 &lt; 3.3, then 3.322 ≤ 4 &lt; 4.322, and 2 ≤ 2 &lt; 3.</p>
+<h2 id="tool-9"><i>Tool 9</i><span>Counting the ways to choose</span></h2>
+<p>Maths part 5 keeps asking one kind of question. Out of n bits that were sent, in how many ways can k of them be the ones that got flipped? Start small. Let&rsquo;s say you send three bits and exactly two of them are flipped. The two can be the first and the second, the first and the third, or the second and the third, so there are 3 ways. You found that by listing them, but a list gets long fast, so here is a way to count without one.</p>
+<p>Take five bits with two of them flipped, and pick the two flipped places one after the other. The first can be any of the 5 places and the second any of the 4 that are left, which makes 5 × 4 = 20 picks. But the order of picking does not matter here, because places 2 and 5 are the same pair as places 5 and 2. Every pair was counted twice, so the number of pairs is 20 ÷ 2 = 10.</p>
+<p>With three flipped places out of seven it goes the same way. There are 7 × 6 × 5 = 210 picks in order. Three places can be put in order in 3 × 2 × 1 = 6 ways, because any of the 3 can come first, either of the other 2 next, and then 1 is left. So every set of three places was counted 6 times, and the number of sets is 210 ÷ 6 = 35.</p>
+<p>Rule 9a is the recipe behind both counts. On top, multiply k numbers, starting at n and going down by one each time. Underneath, multiply the whole numbers from k down to 1. This page writes the result as n choose k. Books stack the n above the k inside one tall pair of brackets.</p>
+<div class="slip" id="r-T9"><span>n choose k = (n × (n − 1) × …, k numbers in all) ÷ (k × (k − 1) × … × 1)</span><b>(T9)</b></div>
+
+<p>Rule 9b covers the two ends of the range. There is exactly one way to choose nothing and exactly one way to choose everything, so n choose 0 is 1 and n choose n is 1.</p>
+<p>Rule 9c says that choosing which k places to take is the same job as choosing which n − k places to leave. So choosing 4 places out of 7 must come out the same as choosing 3 out of 7, and it does: (7 × 6 × 5 × 4) ÷ (4 × 3 × 2 × 1) = 840 ÷ 24 = 35.</p>
+<p>These are the rows that part 5 needs.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>Places chosen</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Out of 3</td>
+<td>1</td>
+<td>3</td>
+<td>3</td>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Out of 5</td>
+<td>1</td>
+<td>5</td>
+<td>10</td>
+<td>10</td>
+<td>5</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Out of 7</td>
+<td>1</td>
+<td>7</td>
+<td>21</td>
+<td>35</td>
+<td>35</td>
+<td>21</td>
+<td>7</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rule 9d is a check on a whole row. Each of the n places is either chosen or not chosen. One place alone gives 2 possibilities, and every further place doubles the number, so in the words of Tool 3 there are 2<sup>n</sup> ways to choose in all, with every number of places from 0 to n among them. That means a row has to add up to 2<sup>n</sup>. The first row gives 1 + 3 + 3 + 1 = 8, which is 2<sup>3</sup>. The second gives 1 + 5 + 10 + 10 + 5 + 1 = 32, which is 2<sup>5</sup>, and the third gives 1 + 7 + 21 + 35 + 35 + 21 + 7 + 1 = 128, which is 2<sup>7</sup>.</p>
+<h2 id="tool-10"><i>Tool 10</i><span>Even and odd</span></h2>
+<p>A whole number is even when it splits into two equal whole halves, as 0, 2, 4 and 6 do, and odd when one is left over, as with 1, 3, 5 and 7. Zero counts as even, because it splits into 0 and 0 with nothing left over.</p>
+<p>Rule 10a is about adding. Even plus even is even, odd plus odd is even, and even plus odd is odd. The middle one is the one to look at. An odd number is some pairs and one left over, so when you add two odd numbers the two leftovers make a pair of their own, as in 3 + 5 = 8.</p>
+<p>Rule 10b turns that into a statement about bits. A bit is 0 or 1, so a row of bits adds up to the number of 1s in it, and the sum is even when the row holds an even number of 1s. The row 1, 0, 1, 1 holds three 1s, so it is odd. The row 1, 0, 1, 0 holds two, so it is even.</p>
+<p>Rule 10c says what a flip does. Flipping a bit turns a 0 into a 1 or a 1 into a 0, so the number of 1s goes up by one or down by one, and either way an even row becomes odd and an odd row becomes even. A second flip anywhere in the row changes it back. So an odd number of flips changes whether the row is even or odd, and an even number of flips leaves that as it was.</p>
+<p>Rule 10d is the one that the codes of part 5 are built on. For any row of bits there is exactly one extra bit that makes the row even. It is 0 if the row is even already and 1 if the row is odd. That extra bit is called a check bit. Books also call it a parity bit, because parity is the name for whether a number is even or odd.</p>
+<div class="slip odd" id="r-T10"><span>check bit = 0 if the bits it guards hold an even number of 1s, and 1 if they hold an odd number</span><b>(T10)</b></div>
+
+<p>For the row 1, 0, 1, 1 the check bit is 1, and the five bits 1, 0, 1, 1, 1 together hold four 1s. For the row 1, 0, 1, 0 the check bit is 0, and the five bits hold two 1s as before.</p>
 <div class="pager"><a class="btn slab" href="check.html">Check yourself</a><a class="btn go slab" href="maths-1.html">The maths <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
-<aside class="side results" data-spy><p>Rules so far</p><ul><li><a href="tools.html#r-T2"><span>average = 10 × 2/4 + 20 × 1/4 + 40 × 1/4 = 5 + 5 + 10 = 20 seconds</span><i>(T2)</i></a></li><li><a href="tools.html#r-T3"><span>2<sup>m</sup> × 2<sup>n</sup> = 2<sup>m + n</sup></span><i>(T3)</i></a></li><li><a href="tools.html#r-T4"><span>if 2<sup>k</sup> = N, then log<sub>2</sub> N = k</span><i>(T4)</i></a></li><li><a href="tools.html#r-A"><span>log<sub>2</sub>(a × b) = log<sub>2</sub> a + log<sub>2</sub> b</span><i>(A)</i></a></li><li><a href="tools.html#r-B"><span>log<sub>2</sub>(1 ÷ a) = −log<sub>2</sub> a</span><i>(B)</i></a></li><li><a href="tools.html#r-C"><span>log<sub>2</sub> x = log x ÷ log 2</span><i>(C)</i></a></li><li><a href="tools.html#r-T5"><span>chance of A and B together = chance of A × chance of B given A</span><i>(T5)</i></a></li><li><a href="tools.html#r-T6a"><span>log<sub>2</sub>((a + b) ÷ 2) ≥ (log<sub>2</sub> a + log<sub>2</sub> b) ÷ 2</span><i>(T6a)</i></a></li><li><a href="tools.html#r-T6"><span>log<sub>2</sub>(p<sub>1</sub> × x<sub>1</sub> + p<sub>2</sub> × x<sub>2</sub> + …) ≥ p<sub>1</sub> × log<sub>2</sub> x<sub>1</sub> + p<sub>2</sub> × log<sub>2</sub> x<sub>2</sub> + …</span><i>(T6)</i></a></li></ul></aside>
+<aside class="side results" data-spy><p>Rules so far</p><ul><li><a href="tools.html#r-T2"><span>average = 10 × 2/4 + 20 × 1/4 + 40 × 1/4 = 5 + 5 + 10 = 20 seconds</span><i>(T2)</i></a></li><li><a href="tools.html#r-T3"><span>2<sup>m</sup> × 2<sup>n</sup> = 2<sup>m + n</sup></span><i>(T3)</i></a></li><li><a href="tools.html#r-T4"><span>if 2<sup>k</sup> = N, then log<sub>2</sub> N = k</span><i>(T4)</i></a></li><li><a href="tools.html#r-A"><span>log<sub>2</sub>(a × b) = log<sub>2</sub> a + log<sub>2</sub> b</span><i>(A)</i></a></li><li><a href="tools.html#r-B"><span>log<sub>2</sub>(1 ÷ a) = −log<sub>2</sub> a</span><i>(B)</i></a></li><li><a href="tools.html#r-C"><span>log<sub>2</sub> x = log x ÷ log 2</span><i>(C)</i></a></li><li><a href="tools.html#r-T5"><span>chance of A and B together = chance of A × chance of B given A</span><i>(T5)</i></a></li><li><a href="tools.html#r-T6a"><span>log<sub>2</sub>((a + b) ÷ 2) ≥ (log<sub>2</sub> a + log<sub>2</sub> b) ÷ 2</span><i>(T6a)</i></a></li><li><a href="tools.html#r-T6"><span>log<sub>2</sub>(p<sub>1</sub> × x<sub>1</sub> + p<sub>2</sub> × x<sub>2</sub> + …) ≥ p<sub>1</sub> × log<sub>2</sub> x<sub>1</sub> + p<sub>2</sub> × log<sub>2</sub> x<sub>2</sub> + …</span><i>(T6)</i></a></li><li><a href="tools.html#r-T7"><span>2<sup>−n</sup> = 1 ÷ 2<sup>n</sup></span><i>(T7)</i></a></li><li><a href="tools.html#r-T8"><span>x ≤ x rounded up < x + 1</span><i>(T8)</i></a></li><li><a href="tools.html#r-T9"><span>n choose k = (n × (n − 1) × …, k numbers in all) ÷ (k × (k − 1) × … × 1)</span><i>(T9)</i></a></li><li><a href="tools.html#r-T10"><span>check bit = 0 if the bits it guards hold an even number of 1s, and 1 if they hold an odd number</span><i>(T10)</i></a></li></ul></aside>
 </div>
 </main>
 <footer class="foot">
