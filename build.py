@@ -16,6 +16,8 @@ from pathlib import Path
 
 import markdown
 
+import stage
+
 ROOT = Path(__file__).parent
 OUT = ROOT / 'docs'
 SITE = 'The Quantum Shelf'
@@ -218,7 +220,8 @@ def load(page):
         for path in sorted((folder / kind).glob('part-*.md'), key=part_number):
             meta, text = read(path)
             text, scenes = take_scenes(text)
-            part = {'n': part_number(path), 'title': plain(meta.get('title', '')), 'results': [], 'scenes': scenes,
+            text, steps = stage.take_steps(text, inline)
+            part = {'n': part_number(path), 'title': plain(meta.get('title', '')), 'results': [], 'scenes': scenes, 'steps': steps,
                     'tools': int(meta['tools']) if 'tools' in meta else None}     # the last tool the part needs, if it says
             if kind == 'practice':
                 text = sums_with_solutions(text)
@@ -393,11 +396,13 @@ def scene_html(name):
     return re.sub(r'\{\{([\w-]+)\}\}', lambda m: (ROOT / 'theme' / 'cast' / f'{m.group(1)}.svg').read_text().strip(), part)
 
 
-def put_scenes(text, names):
+def put_scenes(text, names, steps=()):
     """Put each scene where its marker stands. Returns (text, the scripts the page then needs)."""
     for name in names:
         text = text.replace(f'<p>@@scene {name}@@</p>', scene_html(name))
-    return text, tuple(f'scenes/{name}.js' for name in dict.fromkeys(names))
+    for n, figure in enumerate(steps, 1):      # the scenes of the worked examples, which share one script
+        text = text.replace(f'<p>@@steps {n}@@</p>', figure)
+    return text, tuple(f'scenes/{name}.js' for name in dict.fromkeys(names + ['steps'] * bool(steps)))
 
 
 # ---------------------------------------------------------------- pages
@@ -445,7 +450,7 @@ def build_shelf(shelf):
         lists = page['lists']
         items = lists.get('Concepts') or next(iter(lists.values()), [])
         about = marks(plain(' · '.join(items)).replace(' (built)', '')) or page.get('note', '')
-        code = f'<small>{page["code"]}</small>' if page['code'] else ''
+        code = f'<small>{page["code"]}</small> ' if page['code'] else ''
         state = status(page)
         quiet = ' quiet' if state == 'Planned' else ''
         cards += (f'<li><a class="card" href="{page["slug"]}/index.html"><b>{code}{page["title"]}</b>'
@@ -618,7 +623,7 @@ def build_maths(page):
                 side = results_side('Keep these in view', [results, rules])
                 heading = f'Practice, part {n}'
             items = [(num, text, f'#{anchor}', False) for anchor, num, text in part['outline']]
-            body, scripts = put_scenes(part['html'], part['scenes'])
+            body, scripts = put_scenes(part['html'], part['scenes'], part['steps'])
             inner = (rail(heading, items) + '\n<div class="mid">' + tabs(page, kind)
                      + sheet(stamp, names[kind], title, body, pager(back, on)) + '</div>\n' + side)
             write(f'{folder}/{kind}-{n}.html', frame('../../', f'{names[kind]}, part {n} · {page["name"]}',

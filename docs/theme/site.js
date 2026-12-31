@@ -85,7 +85,7 @@ var Scenes = {};   // each file in scenes/ adds its own scene here
     function name(button, text) { button.title = text; button.setAttribute('aria-label', text); }
     function label() {
       var again = at === last && !moving;    // at the end the red arrow turns into "start again"
-      count.textContent = 'Step ' + (at + 1) + ' of ' + stops.length;
+      count.textContent = scene.names ? scene.names[at] : 'Step ' + (at + 1) + ' of ' + stops.length;
       line.textContent = scene.says[at];
       back.setAttribute('aria-disabled', at === 0 && !moving);
       on.classList.toggle('go', !again);

@@ -7,7 +7,7 @@
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
-<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
+<link rel="stylesheet" href="../../theme/site.css?v=244473ee">
 </head>
 <body data-root="../../">
 <div class="page">
@@ -30,6 +30,59 @@
 <h1>Codes: repetition, parity checks, the Hamming code, and the idea behind Shannon&#x27;s theorem</h1>
 <h2 id="example-1"><i>Example 1</i><span>Five copies on a worse line</span></h2>
 <p>Let&rsquo;s say the line flips two bits in ten, and you send every bit five times. You want the chance that your friend&rsquo;s vote goes wrong, and you want to compare it with three copies.</p>
+<figure data-scene="steps" id="scene-1" data-stops="0 3 5 7 9 10 11 12">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:60.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">five copies of a 0, and what may arrive</span>
+<span class="k-box c-y hide" data-on="0 0" style="left:0cqi;top:4.6cqi;width:5.6cqi;height:5.6cqi">0</span>
+<span class="k-box c-y hide" data-on="0 0" style="left:6.4cqi;top:4.6cqi;width:5.6cqi;height:5.6cqi">0</span>
+<span class="k-box c-y hide" data-on="0 0" style="left:12.8cqi;top:4.6cqi;width:5.6cqi;height:5.6cqi">0</span>
+<span class="k-box c-y hide" data-on="0 0" style="left:19.2cqi;top:4.6cqi;width:5.6cqi;height:5.6cqi">0</span>
+<span class="k-box c-y hide" data-on="0 0" style="left:25.6cqi;top:4.6cqi;width:5.6cqi;height:5.6cqi">0</span>
+<span class="k-box c-r" data-on="1" style="left:0cqi;top:4.6cqi;width:5.6cqi;height:5.6cqi">1</span>
+<span class="k-box c-r" data-on="1" style="left:6.4cqi;top:4.6cqi;width:5.6cqi;height:5.6cqi">1</span>
+<span class="k-box c-r" data-on="1" style="left:12.8cqi;top:4.6cqi;width:5.6cqi;height:5.6cqi">1</span>
+<span class="k-box c-y" data-on="1" style="left:19.2cqi;top:4.6cqi;width:5.6cqi;height:5.6cqi">0</span>
+<span class="k-box c-y" data-on="1" style="left:25.6cqi;top:4.6cqi;width:5.6cqi;height:5.6cqi">0</span>
+<span class="k-box c-r" data-on="2" style="left:0cqi;top:12cqi;width:5.6cqi;height:5.6cqi">1</span>
+<span class="k-box c-r" data-on="2" style="left:6.4cqi;top:12cqi;width:5.6cqi;height:5.6cqi">1</span>
+<span class="k-box c-r" data-on="2" style="left:12.8cqi;top:12cqi;width:5.6cqi;height:5.6cqi">1</span>
+<span class="k-box c-r" data-on="2" style="left:19.2cqi;top:12cqi;width:5.6cqi;height:5.6cqi">1</span>
+<span class="k-box c-y" data-on="2" style="left:25.6cqi;top:12cqi;width:5.6cqi;height:5.6cqi">0</span>
+<span class="k-box c-r" data-on="3" style="left:0cqi;top:19.4cqi;width:5.6cqi;height:5.6cqi">1</span>
+<span class="k-box c-r" data-on="3" style="left:6.4cqi;top:19.4cqi;width:5.6cqi;height:5.6cqi">1</span>
+<span class="k-box c-r" data-on="3" style="left:12.8cqi;top:19.4cqi;width:5.6cqi;height:5.6cqi">1</span>
+<span class="k-box c-r" data-on="3" style="left:19.2cqi;top:19.4cqi;width:5.6cqi;height:5.6cqi">1</span>
+<span class="k-box c-r" data-on="3" style="left:25.6cqi;top:19.4cqi;width:5.6cqi;height:5.6cqi">1</span>
+<span class="k-word" data-on="1" style="left:35cqi;top:5.8cqi">3 flips</span>
+<span class="k-word" data-on="2" style="left:35cqi;top:13.2cqi">4 flips</span>
+<span class="k-word" data-on="3" style="left:35cqi;top:20.6cqi">5 flips</span>
+<span class="k-word" data-on="4" style="left:52cqi;top:5.8cqi">10 patterns</span>
+<span class="k-word k-end" data-on="5" style="left:86.8cqi;top:5.8cqi">0.0512</span>
+<span class="k-word" data-on="6" style="left:52cqi;top:13.2cqi">5 patterns</span>
+<span class="k-word k-end" data-on="7" style="left:86.8cqi;top:13.2cqi">0.0064</span>
+<span class="k-word" data-on="8" style="left:52cqi;top:20.6cqi">1 pattern</span>
+<span class="k-word k-end" data-on="9" style="left:86.8cqi;top:20.6cqi">0.00032</span>
+<span class="k-word" data-on="10" style="left:0cqi;top:29cqi">five copies</span>
+<span class="k-rail" data-on="10" style="left:0cqi;top:32.6cqi;width:86.8cqi"></span>
+<span class="k-part c-g" data-on="10" style="left:0cqi;top:32.6cqi;width:22.85cqi">0.05792</span>
+<span class="k-word" data-on="11" style="left:0cqi;top:39.4cqi">three copies</span>
+<span class="k-rail" data-on="11" style="left:0cqi;top:43cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="11" style="left:0cqi;top:43cqi;width:41.03cqi">0.104</span>
+<span class="k-word" data-on="12" style="left:0cqi;top:49.8cqi">no code</span>
+<span class="k-rail" data-on="12" style="left:0cqi;top:53.4cqi;width:86.8cqi"></span>
+<span class="k-part c-r" data-on="12" style="left:0cqi;top:53.4cqi;width:78.91cqi">0.2</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">chance that the vote goes wrong = ?</span><span class="k-sum hide" data-on="1 3">f = 0.2 and 1 − f = 0.8</span><span class="k-sum hide" data-on="4 5">10 × 0.008 × 0.64 = 0.0512</span><span class="k-sum hide" data-on="6 7">5 × 0.0016 × 0.8 = 0.0064</span><span class="k-sum hide" data-on="8 9"><span>0.2<sup>5</sup> = 0.00032</span></span><span class="k-sum hide" data-on="10 10">0.0512 + 0.0064 + 0.00032 = 0.05792</span><span class="k-sum hide" data-on="11 11">0.096 + 0.008 = 0.104</span><span class="k-sum" data-on="12">in 1,000 bits: 58 wrong, or 104, or 200 with no code</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="12">58 wrong in 1,000</span>
+</div>
+<ol class="script" hidden><li>The line flips two bits in ten. You send every bit five times, and your friend takes a vote.</li><li>The vote goes wrong when three, four or all five copies are flipped. So you need the chances of these three cases.</li><li>There are 10 ways to choose which three are flipped. Together they have the chance 0.0512.</li><li>Four flips leave one copy right, and that can be any of the five. It comes to 0.0064.</li><li>All five flipped is a single pattern, with the chance 0.00032.</li><li>Add the three, and the vote goes wrong with the chance 0.05792.</li><li>Three copies fail with two or three flips. That has the chance 0.104, nearly twice as much.</li><li>Five copies cut the errors to between a third and a quarter. On the line that flips one in ten it was about a twelfth, so repeating helps less the worse the line is.</li></ol>
+<figcaption>Red tiles are flipped copies. The three bars show the chance that a bit is read wrong.</figcaption>
+</figure>
 <ol>
 <li>Here f = 0.2 and 1 − f = 0.8. By (47) the vote over five copies fails with 3, 4 or 5 flips.</li>
 <li>Three flips, by (46): 10 × 0.2<sup>3</sup> × 0.8<sup>2</sup> = 10 × 0.008 × 0.64 = 0.0512.</li>
@@ -41,6 +94,49 @@
 <p class="answer"><b>Answer</b> about 58 wrong bits in a thousand with five copies, against 104 with three copies and 200 with no code. On the line that flips one in ten, five copies cut the errors to about a twelfth. Here they cut them to between a third and a quarter. Repeating helps less the worse the line is, and at a flip chance of one half it does not help at all, because then every copy is a coin toss and so is the vote.</p>
 <h2 id="example-2"><i>Example 2</i><span>Encoding a message with the Hamming code</span></h2>
 <p>You want to send the message 0, 1, 1, 0 with the code of Step 5.</p>
+<figure data-scene="steps" id="scene-2" data-stops="0 2 4 6 7 10 11">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:66.0cqi">
+<span class="k-word" data-on="0" style="left:16.4cqi;top:0cqi">message</span>
+<span class="k-word k-end" data-on="0" style="left:71.2cqi;top:0cqi">check bits</span>
+<span class="k-box c-p" data-on="0" style="left:15.9cqi;top:4cqi;width:7cqi;height:7cqi">0</span>
+<span class="k-box c-p" data-on="0" style="left:23.9cqi;top:4cqi;width:7cqi;height:7cqi">1</span>
+<span class="k-box c-p" data-on="0" style="left:31.9cqi;top:4cqi;width:7cqi;height:7cqi">1</span>
+<span class="k-box c-p" data-on="0" style="left:39.9cqi;top:4cqi;width:7cqi;height:7cqi">0</span>
+<span class="k-box c-_ hide" data-on="0 0" style="left:47.9cqi;top:4cqi;width:7cqi;height:7cqi">?</span>
+<span class="k-box c-_ hide" data-on="0 2" style="left:55.9cqi;top:4cqi;width:7cqi;height:7cqi">?</span>
+<span class="k-box c-_ hide" data-on="0 4" style="left:63.9cqi;top:4cqi;width:7cqi;height:7cqi">?</span>
+<span class="k-box c-i" data-on="2" style="left:47.9cqi;top:4cqi;width:7cqi;height:7cqi">1</span>
+<span class="k-box c-i" data-on="4" style="left:55.9cqi;top:4cqi;width:7cqi;height:7cqi">1</span>
+<span class="k-box c-i" data-on="6" style="left:63.9cqi;top:4cqi;width:7cqi;height:7cqi">0</span>
+<span class="k-circle c-y" data-on="0" data-lit="y:1:2" style="left:26.4cqi;top:13.6cqi;width:34cqi;height:34cqi"></span>
+<span class="k-circle c-l" data-on="0" data-lit="y:3:4" style="left:16.2cqi;top:30.6cqi;width:34cqi;height:34cqi"></span>
+<span class="k-circle c-g" data-on="0" data-lit="y:5:6" style="left:36.6cqi;top:30.6cqi;width:34cqi;height:34cqi"></span>
+<span class="k-word" data-on="0" style="left:61cqi;top:16cqi">circle 1</span>
+<span class="k-word k-end" data-on="0" style="left:15.4cqi;top:57cqi">circle 2</span>
+<span class="k-word" data-on="0" style="left:71.4cqi;top:57cqi">circle 3</span>
+<span class="k-bit" data-on="0" style="left:31.07cqi;top:33.66cqi;width:6.29cqi;height:6.29cqi">0</span>
+<span class="k-bit" data-on="0" style="left:49.43cqi;top:33.66cqi;width:6.29cqi;height:6.29cqi">1</span>
+<span class="k-bit" data-on="0" style="left:40.25cqi;top:49.55cqi;width:6.29cqi;height:6.29cqi">1</span>
+<span class="k-bit" data-on="0" style="left:40.25cqi;top:38.76cqi;width:6.29cqi;height:6.29cqi">0</span>
+<span class="k-bit check" data-on="2" style="left:40.25cqi;top:17.25cqi;width:6.29cqi;height:6.29cqi">1</span>
+<span class="k-bit check" data-on="4" style="left:22.41cqi;top:49.55cqi;width:6.29cqi;height:6.29cqi">1</span>
+<span class="k-bit check" data-on="6" style="left:58.1cqi;top:49.55cqi;width:6.29cqi;height:6.29cqi">0</span>
+<span class="k-box c-_" data-on="7" style="left:15.1cqi;top:3.2cqi;width:56.6cqi;height:8.6cqi"></span>
+<span class="k-word" data-on="8" style="left:61cqi;top:20cqi">two 1s</span>
+<span class="k-word k-end" data-on="9" style="left:15.4cqi;top:61cqi">two 1s</span>
+<span class="k-word" data-on="10" style="left:71.4cqi;top:61cqi">two 1s</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">three check bits = ?</span><span class="k-sum hide" data-on="1 2">circle 1 holds 0, 1, 0: one 1, so check bit 1 is 1</span><span class="k-sum hide" data-on="3 4">circle 2 holds 0, 1, 0: one 1, so check bit 2 is 1</span><span class="k-sum hide" data-on="5 6">circle 3 holds 1, 1, 0: two 1s, so check bit 3 is 0</span><span class="k-sum hide" data-on="7 7">the block is 0, 1, 1, 0, 1, 1, 0</span><span class="k-sum hide" data-on="8 10">0, 1, 0, 1 and 0, 1, 0, 1 and 1, 1, 0, 0</span><span class="k-sum" data-on="11">four message bits and three check bits</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="11">You send 0110110</span>
+</div>
+<ol class="script" hidden><li>You want to send 0, 1, 1, 0. Every message bit sits where circles overlap, and each circle still needs its own check bit.</li><li>Circle 1 holds message bits 1, 2 and 4. That is a single 1, an odd number, so the check bit has to be a 1.</li><li>Circle 2 holds message bits 1, 3 and 4. One 1 again, so its check bit is a 1 too.</li><li>Circle 3 holds message bits 2, 3 and 4. Two 1s are even already, so its check bit is a 0.</li><li>Put the check bits after the message, and you have the block of seven bits.</li><li>Count again with the check bits included. Every circle holds two 1s, so all of them are even.</li><li>The message stands at the front as it is. The other three bits are worked out from it, so they tell your friend nothing new. They are there for the repair.</li></ol>
+<figcaption>White tiles are message bits and black tiles are check bits. Bit 1 is at the upper left, bit 2 at the upper right, bit 3 at the bottom and bit 4 in the middle.</figcaption>
+</figure>
 <ol>
 <li>Circle 1 holds message bits 1, 2 and 4, which are 0, 1, 0. That is one 1, an odd number, so by (T10) check bit 1 is 1.</li>
 <li>Circle 2 holds message bits 1, 3 and 4, which are 0, 1, 0. One 1 again, so check bit 2 is 1.</li>
@@ -51,6 +147,72 @@
 <p class="answer"><b>Answer</b> you send 0110110. Four of the seven bits are your message as it stands, and the other three are worked out from it, so they tell your friend nothing new. They are redundancy in the sense of lesson 6.</p>
 <h2 id="example-3"><i>Example 3</i><span>Repairing two blocks</span></h2>
 <p>Your friend receives the block 1, 1, 1, 0, 1, 1, 0 and after it the block 1, 0, 1, 1, 0, 1, 1. He wants the two messages.</p>
+<figure data-scene="steps" id="scene-3" data-stops="0 2 4 6 7 9 11 13 14 15">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:59.0cqi">
+<span class="k-word" data-on="0" style="left:29.6cqi;top:13cqi">circle 1</span>
+<span class="k-word" data-on="0" style="left:0cqi;top:50.4cqi">circle 2</span>
+<span class="k-word k-end" data-on="0" style="left:39.7cqi;top:50.4cqi">circle 3</span>
+<span class="k-word" data-on="0" style="left:76cqi;top:13cqi">circle 1</span>
+<span class="k-word" data-on="0" style="left:47.1cqi;top:50.4cqi">circle 2</span>
+<span class="k-word k-end" data-on="0" style="left:86.8cqi;top:50.4cqi">circle 3</span>
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">first block</span>
+<span class="k-word" data-on="0" style="left:47.1cqi;top:0cqi">second block</span>
+<span class="k-box c-p hide" data-on="0 6" style="left:0cqi;top:4cqi;width:5cqi;height:5cqi">1</span>
+<span class="k-box c-p" data-on="0" style="left:5.4cqi;top:4cqi;width:5cqi;height:5cqi">1</span>
+<span class="k-box c-p" data-on="0" style="left:10.8cqi;top:4cqi;width:5cqi;height:5cqi">1</span>
+<span class="k-box c-p" data-on="0" style="left:16.2cqi;top:4cqi;width:5cqi;height:5cqi">0</span>
+<span class="k-box c-i" data-on="0" style="left:21.6cqi;top:4cqi;width:5cqi;height:5cqi">1</span>
+<span class="k-box c-i" data-on="0" style="left:27cqi;top:4cqi;width:5cqi;height:5cqi">1</span>
+<span class="k-box c-i" data-on="0" style="left:32.4cqi;top:4cqi;width:5cqi;height:5cqi">0</span>
+<span class="k-box c-p" data-on="0" style="left:47.1cqi;top:4cqi;width:5cqi;height:5cqi">1</span>
+<span class="k-box c-p" data-on="0" style="left:52.5cqi;top:4cqi;width:5cqi;height:5cqi">0</span>
+<span class="k-box c-p" data-on="0" style="left:57.9cqi;top:4cqi;width:5cqi;height:5cqi">1</span>
+<span class="k-box c-p" data-on="0" style="left:63.3cqi;top:4cqi;width:5cqi;height:5cqi">1</span>
+<span class="k-box c-i" data-on="0" style="left:68.7cqi;top:4cqi;width:5cqi;height:5cqi">0</span>
+<span class="k-box c-i" data-on="0" style="left:74.1cqi;top:4cqi;width:5cqi;height:5cqi">1</span>
+<span class="k-box c-i hide" data-on="0 13" style="left:79.5cqi;top:4cqi;width:5cqi;height:5cqi">1</span>
+<span class="k-box c-y" data-on="7" style="left:0cqi;top:4cqi;width:5cqi;height:5cqi">0</span>
+<span class="k-box c-y" data-on="14" style="left:79.5cqi;top:4cqi;width:5cqi;height:5cqi">0</span>
+<span class="k-circle c-y lit-r" data-on="0" data-lit="y:1:2 r:2:15" style="left:7.44cqi;top:12.4cqi;width:24.8cqi;height:24.8cqi"></span>
+<span class="k-circle c-l lit-r" data-on="0" data-lit="y:3:4 r:4:15" style="left:0cqi;top:24.8cqi;width:24.8cqi;height:24.8cqi"></span>
+<span class="k-circle c-g" data-on="0" data-lit="y:5:6" style="left:14.88cqi;top:24.8cqi;width:24.8cqi;height:24.8cqi"></span>
+<span class="k-bit hide" data-on="0 6" style="left:10.85cqi;top:27.03cqi;width:4.59cqi;height:4.59cqi">1</span>
+<span class="k-bit" data-on="0" style="left:24.24cqi;top:27.03cqi;width:4.59cqi;height:4.59cqi">1</span>
+<span class="k-bit" data-on="0" style="left:17.55cqi;top:38.63cqi;width:4.59cqi;height:4.59cqi">1</span>
+<span class="k-bit" data-on="0" style="left:17.55cqi;top:30.75cqi;width:4.59cqi;height:4.59cqi">0</span>
+<span class="k-bit check" data-on="0" style="left:17.55cqi;top:15.07cqi;width:4.59cqi;height:4.59cqi">1</span>
+<span class="k-bit check" data-on="0" style="left:4.53cqi;top:38.63cqi;width:4.59cqi;height:4.59cqi">1</span>
+<span class="k-bit check" data-on="0" style="left:30.57cqi;top:38.63cqi;width:4.59cqi;height:4.59cqi">0</span>
+<span class="k-bit lit-y" data-on="7" data-lit="y:7:15" style="left:10.85cqi;top:27.03cqi;width:4.59cqi;height:4.59cqi">0</span>
+<span class="k-circle c-y" data-on="0" data-lit="y:8:9" style="left:54.54cqi;top:12.4cqi;width:24.8cqi;height:24.8cqi"></span>
+<span class="k-circle c-l" data-on="0" data-lit="y:10:11" style="left:47.1cqi;top:24.8cqi;width:24.8cqi;height:24.8cqi"></span>
+<span class="k-circle c-g lit-r" data-on="0" data-lit="y:12:13 r:13:15" style="left:61.98cqi;top:24.8cqi;width:24.8cqi;height:24.8cqi"></span>
+<span class="k-bit" data-on="0" style="left:57.95cqi;top:27.03cqi;width:4.59cqi;height:4.59cqi">1</span>
+<span class="k-bit" data-on="0" style="left:71.34cqi;top:27.03cqi;width:4.59cqi;height:4.59cqi">0</span>
+<span class="k-bit" data-on="0" style="left:64.65cqi;top:38.63cqi;width:4.59cqi;height:4.59cqi">1</span>
+<span class="k-bit" data-on="0" style="left:64.65cqi;top:30.75cqi;width:4.59cqi;height:4.59cqi">1</span>
+<span class="k-bit check" data-on="0" style="left:64.65cqi;top:15.07cqi;width:4.59cqi;height:4.59cqi">0</span>
+<span class="k-bit check" data-on="0" style="left:51.63cqi;top:38.63cqi;width:4.59cqi;height:4.59cqi">1</span>
+<span class="k-bit check hide" data-on="0 13" style="left:77.67cqi;top:38.63cqi;width:4.59cqi;height:4.59cqi">1</span>
+<span class="k-bit check lit-y" data-on="14" data-lit="y:14:15" style="left:77.67cqi;top:38.63cqi;width:4.59cqi;height:4.59cqi">0</span>
+<span class="k-word" data-on="2" style="left:31cqi;top:16.6cqi">odd</span>
+<span class="k-word" data-on="4" style="left:0cqi;top:54cqi">odd</span>
+<span class="k-word k-end" data-on="6" style="left:39.7cqi;top:54cqi">even</span>
+<span class="k-word" data-on="9" style="left:78cqi;top:16.6cqi">even</span>
+<span class="k-word" data-on="11" style="left:47.1cqi;top:54cqi">even</span>
+<span class="k-word k-end" data-on="13" style="left:86.8cqi;top:54cqi">odd</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">What were the two messages?</span><span class="k-sum hide" data-on="1 2">circle 1 holds 1, 1, 0, 1: three 1s, odd</span><span class="k-sum hide" data-on="3 4">circle 2 holds 1, 1, 0, 1: three 1s, odd</span><span class="k-sum hide" data-on="5 6">circle 3 holds 1, 1, 0, 0: two 1s, even</span><span class="k-sum hide" data-on="7 7">circles 1 and 2 are odd: message bit 1</span><span class="k-sum hide" data-on="8 9">circle 1 holds 1, 0, 1, 0: two 1s, even</span><span class="k-sum hide" data-on="10 11">circle 2 holds 1, 1, 1, 1: four 1s, even</span><span class="k-sum hide" data-on="12 13">circle 3 holds 0, 1, 1, 1: three 1s, odd</span><span class="k-sum hide" data-on="14 14">only circle 3 is odd: check bit 3</span><span class="k-sum" data-on="15">first block: 0, 1, 1, 0, second block: 1, 0, 1, 1</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="15">0110 and 1011</span>
+</div>
+<ol class="script" hidden><li>Your friend has received two blocks and puts each of them into the three circles.</li><li>He starts with the first block and counts the 1s in circle 1. There are three, an odd number, so something is wrong here.</li><li>Circle 2 has three 1s as well, so it is odd too.</li><li>Circle 3 has two 1s and is even.</li><li>Only message bit 1 lies in circles 1 and 2 and outside circle 3. He flips it, and the message is 0, 1, 1, 0.</li><li>Now the second block. Circle 1 has two 1s and is even.</li><li>Circle 2 has four 1s, and four is even as well.</li><li>Circle 3 has three 1s and is odd.</li><li>The one bit that lies in circle 3 alone is its check bit. The message was never touched and reads 1, 0, 1, 1.</li><li>In the second block the flip hit a check bit. The code handles that the same way, because every one of the seven bits has its own pattern of circles.</li></ol>
+<figcaption>A circle with a dashed red frame holds an odd number of 1s. The yellow tile is the bit that your friend flips back.</figcaption>
+</figure>
 <ol>
 <li>First block, circle 1: message bits 1, 2, 4 and check bit 1 are 1, 1, 0, 1. Three 1s, odd.</li>
 <li>Circle 2: message bits 1, 3, 4 and check bit 2 are 1, 1, 0, 1. Three 1s, odd.</li>
@@ -64,6 +226,63 @@
 <p class="answer"><b>Answer</b> 0110 and 1011. In the second block the flip hit a check bit, and the code handles that the same way as a flip in the message, because every one of the seven bits has its own pattern of circles.</p>
 <h2 id="example-4"><i>Example 4</i><span>Two flips fool the code</span></h2>
 <p>You send 1, 0, 1, 1, 0, 1, 0, the block of Step 5. This time the line flips two bits, message bit 1 and check bit 2, and your friend receives 0, 0, 1, 1, 0, 0, 0.</p>
+<figure data-scene="steps" id="scene-4" data-stops="0 2 4 6 7 8 9">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:53.0cqi">
+<span class="k-word" data-on="0" style="left:34.4cqi;top:1cqi">circle 1</span>
+<span class="k-word" data-on="0" style="left:0cqi;top:44.8cqi">circle 2</span>
+<span class="k-word k-end" data-on="0" style="left:46cqi;top:44.8cqi">circle 3</span>
+<span class="k-circle c-y" data-on="0" data-lit="y:1:2 r:2:7" style="left:8.64cqi;top:0.6cqi;width:28.8cqi;height:28.8cqi"></span>
+<span class="k-circle c-l" data-on="0" data-lit="y:3:4" style="left:0cqi;top:15cqi;width:28.8cqi;height:28.8cqi"></span>
+<span class="k-circle c-g" data-on="0" data-lit="y:5:6" style="left:17.28cqi;top:15cqi;width:28.8cqi;height:28.8cqi"></span>
+<span class="k-bit" data-on="0" style="left:12.6cqi;top:17.59cqi;width:5.33cqi;height:5.33cqi">0</span>
+<span class="k-bit" data-on="0" style="left:28.15cqi;top:17.59cqi;width:5.33cqi;height:5.33cqi">0</span>
+<span class="k-bit" data-on="0" style="left:20.38cqi;top:31.06cqi;width:5.33cqi;height:5.33cqi">1</span>
+<span class="k-bit" data-on="0" style="left:20.38cqi;top:21.91cqi;width:5.33cqi;height:5.33cqi">1</span>
+<span class="k-bit check hide" data-on="0 6" style="left:20.38cqi;top:3.7cqi;width:5.33cqi;height:5.33cqi">0</span>
+<span class="k-bit check" data-on="0" style="left:5.26cqi;top:31.06cqi;width:5.33cqi;height:5.33cqi">0</span>
+<span class="k-bit check" data-on="0" style="left:35.5cqi;top:31.06cqi;width:5.33cqi;height:5.33cqi">0</span>
+<span class="k-bit check lit-y" data-on="7" data-lit="y:7:9" style="left:20.38cqi;top:3.7cqi;width:5.33cqi;height:5.33cqi">1</span>
+<span class="k-word" data-on="0" style="left:52cqi;top:0cqi">you send</span>
+<span class="k-box c-p lit-r" data-on="0" data-lit="r:9:9" style="left:52cqi;top:3.8cqi;width:4.5cqi;height:5cqi">1</span>
+<span class="k-box c-p" data-on="0" style="left:57cqi;top:3.8cqi;width:4.5cqi;height:5cqi">0</span>
+<span class="k-box c-p" data-on="0" style="left:62cqi;top:3.8cqi;width:4.5cqi;height:5cqi">1</span>
+<span class="k-box c-p" data-on="0" style="left:67cqi;top:3.8cqi;width:4.5cqi;height:5cqi">1</span>
+<span class="k-box c-i lit-r" data-on="0" data-lit="r:9:9" style="left:72cqi;top:3.8cqi;width:4.5cqi;height:5cqi">0</span>
+<span class="k-box c-i lit-r" data-on="0" data-lit="r:9:9" style="left:77cqi;top:3.8cqi;width:4.5cqi;height:5cqi">1</span>
+<span class="k-box c-i" data-on="0" style="left:82cqi;top:3.8cqi;width:4.5cqi;height:5cqi">0</span>
+<span class="k-word" data-on="0" style="left:52cqi;top:12.4cqi">he receives</span>
+<span class="k-box c-r" data-on="0" style="left:52cqi;top:16.2cqi;width:4.5cqi;height:5cqi">0</span>
+<span class="k-box c-p" data-on="0" style="left:57cqi;top:16.2cqi;width:4.5cqi;height:5cqi">0</span>
+<span class="k-box c-p" data-on="0" style="left:62cqi;top:16.2cqi;width:4.5cqi;height:5cqi">1</span>
+<span class="k-box c-p" data-on="0" style="left:67cqi;top:16.2cqi;width:4.5cqi;height:5cqi">1</span>
+<span class="k-box c-i" data-on="0" style="left:72cqi;top:16.2cqi;width:4.5cqi;height:5cqi">0</span>
+<span class="k-box c-r" data-on="0" style="left:77cqi;top:16.2cqi;width:4.5cqi;height:5cqi">0</span>
+<span class="k-box c-i" data-on="0" style="left:82cqi;top:16.2cqi;width:4.5cqi;height:5cqi">0</span>
+<span class="k-word hide" data-on="2 7" style="left:35.6cqi;top:4.6cqi">odd</span>
+<span class="k-word" data-on="4" style="left:0cqi;top:48.4cqi">even</span>
+<span class="k-word k-end" data-on="6" style="left:46cqi;top:48.4cqi">even</span>
+<span class="k-word" data-on="7" style="left:52cqi;top:24.8cqi">he ends up with</span>
+<span class="k-box c-p lit-r" data-on="7" data-lit="r:9:9" style="left:52cqi;top:28.6cqi;width:4.5cqi;height:5cqi">0</span>
+<span class="k-box c-p" data-on="7" style="left:57cqi;top:28.6cqi;width:4.5cqi;height:5cqi">0</span>
+<span class="k-box c-p" data-on="7" style="left:62cqi;top:28.6cqi;width:4.5cqi;height:5cqi">1</span>
+<span class="k-box c-p" data-on="7" style="left:67cqi;top:28.6cqi;width:4.5cqi;height:5cqi">1</span>
+<span class="k-box c-y lit-r" data-on="7" data-lit="r:9:9" style="left:72cqi;top:28.6cqi;width:4.5cqi;height:5cqi">1</span>
+<span class="k-box c-i lit-r" data-on="7" data-lit="r:9:9" style="left:77cqi;top:28.6cqi;width:4.5cqi;height:5cqi">0</span>
+<span class="k-box c-i" data-on="7" style="left:82cqi;top:28.6cqi;width:4.5cqi;height:5cqi">0</span>
+<span class="k-word" data-on="8" style="left:35.6cqi;top:4.6cqi">even</span>
+<span class="k-word" data-on="9" style="left:52cqi;top:36.8cqi">three places differ</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">two flips in one block</span><span class="k-sum hide" data-on="1 2">circle 1 holds 0, 0, 1, 0: one 1, odd</span><span class="k-sum hide" data-on="3 4">circle 2 holds 0, 1, 1, 0: two 1s, even</span><span class="k-sum hide" data-on="5 6">circle 3 holds 0, 1, 1, 0: two 1s, even</span><span class="k-sum hide" data-on="7 7">only circle 1 is odd: check bit 1</span><span class="k-sum hide" data-on="8 8">he reads 0, 0, 1, 1 and you sent 1, 0, 1, 1</span><span class="k-sum" data-on="9">two flips by the line and one by himself</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="9">Wrong, and he cannot know</span>
+</div>
+<ol class="script" hidden><li>This time the line flips two bits of your block, message bit 1 and check bit 2. Your friend sees the lower row and does not know which bits are wrong.</li><li>He counts. Circle 1 has a single 1 and is odd.</li><li>Both flipped bits sit in circle 2. Two flips cancel out there, and the circle is even.</li><li>Circle 3 is even too.</li><li>Only circle 1 is odd, so the table points at check bit 1. He flips it.</li><li>Now all three circles are even, and nothing tells him that anything is wrong. His message has a wrong first bit.</li><li>His block differs from yours in three places. It is another codeword, so every check passes. The code repairs one flip, and two flips fool it.</li></ol>
+<figcaption>The red tiles are the two bits that the line flipped, and the yellow one is the bit that your friend flips himself.</figcaption>
+</figure>
 <ol>
 <li>Circle 1: message bits 1, 2, 4 and check bit 1 are 0, 0, 1, 0. One 1, odd.</li>
 <li>Circle 2: message bits 1, 3, 4 and check bit 2 are 0, 1, 1, 0. Two 1s, even. Both flipped bits sit in this circle, and by rule 10c two flips leave a circle even.</li>
@@ -74,6 +293,39 @@
 <p class="answer"><b>Answer</b> the message comes out wrong in its first bit, and he cannot know it. The block he ends up with differs from yours in three places, the two that the line flipped and the one he flipped himself, and it is another codeword. This is rule (50) seen from the other side. With a gap of 3 the code repairs one flip, and a second flip carries the block into the cloud of a neighbouring codeword. By Step 8 two or more flips hit about 15 blocks in a hundred on the line that flips one in ten.</p>
 <h2 id="example-5"><i>Example 5</i><span>Four message bits on a line that flips one bit in a hundred</span></h2>
 <p>Step 8 gave three numbers for this line without showing the work. Here f = 0.01 and 1 − f = 0.99.</p>
+<figure data-scene="steps" id="scene-5" data-stops="0 1 2 3 4 6 7 8">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:65.0cqi">
+<span class="k-word k-mid" data-on="0" style="left:13.9cqi;top:0cqi">no code</span>
+<span class="k-grid" data-on="0" style="left:5.5cqi;top:4cqi;width:16.8cqi;height:3.6cqi"><i class="k-dot c-l" style="left:0cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-l" style="left:4.4cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-l" style="left:8.8cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-l" style="left:13.2cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i></span>
+<span class="k-word k-mid" data-on="0" style="left:43.4cqi;top:0cqi">three copies</span>
+<span class="k-grid" data-on="0" style="left:35cqi;top:4cqi;width:16.8cqi;height:12.4cqi"><i class="k-dot c-l" style="left:0cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-l" style="left:4.4cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-l" style="left:8.8cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-l" style="left:13.2cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-k" style="left:0cqi;top:4.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-k" style="left:4.4cqi;top:4.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-k" style="left:8.8cqi;top:4.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-k" style="left:13.2cqi;top:4.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-k" style="left:0cqi;top:8.8cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-k" style="left:4.4cqi;top:8.8cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-k" style="left:8.8cqi;top:8.8cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-k" style="left:13.2cqi;top:8.8cqi;width:3.6cqi;height:3.6cqi"></i></span>
+<span class="k-word k-mid" data-on="0" style="left:72.9cqi;top:0cqi">Hamming code</span>
+<span class="k-grid" data-on="0" style="left:64.5cqi;top:4cqi;width:16.8cqi;height:8cqi"><i class="k-dot c-l" style="left:0cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-l" style="left:4.4cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-l" style="left:8.8cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-l" style="left:13.2cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-k" style="left:0cqi;top:4.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-k" style="left:4.4cqi;top:4.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-k" style="left:8.8cqi;top:4.4cqi;width:3.6cqi;height:3.6cqi"></i></span>
+<span class="k-floor" data-on="1" style="left:-0.8cqi;top:44.4cqi;width:88.4cqi"></span>
+<span class="k-col c-r" data-on="2" style="left:0cqi;top:26.57cqi;width:27.87cqi;height:17.83cqi"><span class="k-top">0.0394</span></span>
+<span class="k-word k-mid" data-on="1" style="left:13.93cqi;top:45.5cqi">4 sent bits</span>
+<span class="k-col c-y" data-on="4" style="left:29.47cqi;top:43.86cqi;width:27.87cqi;height:0.54cqi"><span class="k-top">0.0012</span></span>
+<span class="k-word k-mid" data-on="1" style="left:43.4cqi;top:45.5cqi">12 sent bits</span>
+<span class="k-col c-g" data-on="7" style="left:58.93cqi;top:43.48cqi;width:27.87cqi;height:0.92cqi"><span class="k-top">0.0020</span></span>
+<span class="k-word k-mid" data-on="1" style="left:72.87cqi;top:45.5cqi">7 sent bits</span>
+<span class="k-word" data-on="5" style="left:0cqi;top:55.4cqi">one Hamming block</span>
+<span class="k-rail" data-on="5" style="left:0cqi;top:59cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="5" style="left:0cqi;top:59cqi;width:80.9cqi">no flip: 0.932065</span>
+<span class="k-part c-l" data-on="6" style="left:80.9cqi;top:59cqi;width:5.72cqi"></span>
+<span class="k-part c-r" data-on="7" style="left:86.62cqi;top:59cqi;width:0.18cqi"></span>
+<span class="k-word k-end" data-on="6" style="left:86.8cqi;top:55.4cqi">one flip: 0.065904</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">How often do four message bits arrive wrong?</span><span class="k-sum hide" data-on="1 1"><span>0.99<sup>4</sup> = 0.960596 and 0.99<sup>7</sup> = 0.932065</span></span><span class="k-sum hide" data-on="2 2">1 − 0.960596 = 0.039404</span><span class="k-sum hide" data-on="3 3">0.000297 + 0.000001 = 0.000298</span><span class="k-sum hide" data-on="4 4"><span>1 − 0.999702<sup>4</sup> = 1 − 0.998808 = 0.001192</span></span><span class="k-sum hide" data-on="5 6">7 × 0.01 × 0.94148 = 0.065904</span><span class="k-sum hide" data-on="7 7">1 − 0.932065 − 0.065904 = 0.002031</span><span class="k-sum" data-on="8">wrong in 1,000: 39, then 1, then 2</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="8">39 in 1,000 down to 2</span>
+</div>
+<ol class="script" hidden><li>Four message bits, sent in three ways, on a line that flips one bit in a hundred. The brown tiles are the extra bits.</li><li>First the powers of 0.99, the chance that a bit comes through. You get them by squaring.</li><li>With no code all four have to come through on their own. The chance that they do not is 0.0394.</li><li>With three copies one vote goes wrong when two or three copies are flipped. That is a chance of 0.000298.</li><li>All four votes have to be right. The chance that one of them is not is 0.0012.</li><li>The Hamming code reads the block right with no flip and with one flip. These two cases have the chances 0.932065 and 0.065904.</li><li>What is left is the chance of two flips or more, 0.0020. At the end of the bar it is almost too thin to see.</li><li>Three copies do a little better, but they need 12 sent bits for the same four. The Hamming code needs 7.</li></ol>
+<figcaption>The columns show how often the four message bits are not all right. Below each one stands the number of bits that you send for them.</figcaption>
+</figure>
 <ol>
 <li>Powers of 0.99, by squaring as in rule 7b: 0.99<sup>2</sup> = 0.9801, and 0.99<sup>4</sup> = 0.9801 × 0.9801 = 0.960596. Then 0.99<sup>6</sup> = 0.960596 × 0.9801 = 0.94148, and 0.99<sup>7</sup> = 0.94148 × 0.99 = 0.932065.</li>
 <li>With no code all four bits are right with chance 0.99<sup>4</sup> = 0.960596, so the chance that they are not all right is 1 − 0.960596 = 0.039404.</li>
@@ -115,6 +367,43 @@
 <p class="answer"><b>Answer</b> on this line the Hamming code cuts the wrong blocks from 39 in a thousand to 2 in a thousand and still sends 4 message bits in every 7. Three copies get down to about 1 in a thousand and need 12 sent bits for the same 4. Part 4 found the capacity of this line to be 0.919, so both codes still run far below what the line allows.</p>
 <h2 id="example-6"><i>Example 6</i><span>Will the clouds fit?</span></h2>
 <p>Someone offers you a code for the line that flips one bit in ten. It has blocks of 1,000 bits, and each block carries 600 message bits. You want to know whether it can work, and what the count says about 500 message bits.</p>
+<figure data-scene="steps" id="scene-6" data-stops="0 1 2 3 5 7 8">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:63.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">all blocks of 1,000 bits</span>
+<span class="k-rail" data-on="0" style="left:0cqi;top:3.6cqi;width:86.8cqi"></span>
+<span class="k-part c-k" data-on="0" style="left:0cqi;top:3.6cqi;width:78.91cqi"><span>2<sup>1,000</sup></span></span>
+<span class="k-stick c-p dash" data-on="0" style="left:78.91cqi;top:2.8cqi;width:38.2cqi;--t:90.00deg"></span>
+<span class="k-word" data-on="1" style="left:0cqi;top:11cqi">600 message bits</span>
+<span class="k-rail" data-on="1" style="left:0cqi;top:14.6cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="1" style="left:0cqi;top:14.6cqi;width:47.35cqi"><span>2<sup>600</sup> codewords</span></span>
+<span class="k-part c-r" data-on="2" style="left:47.35cqi;top:14.6cqi;width:36.61cqi"><span>2<sup>464</sup> per cloud</span></span>
+<span class="k-word" data-on="3" style="left:0cqi;top:20.8cqi">2<sup>1,064</sup> blocks needed</span>
+<span class="k-box c-r" data-on="4" style="left:78.91cqi;top:14.6cqi;width:5.05cqi;height:5.2cqi"></span>
+<span class="k-word k-end" data-on="5" style="left:77.6cqi;top:20.8cqi">too long by 64</span>
+<span class="k-word" data-on="6" style="left:0cqi;top:31.6cqi">500 message bits</span>
+<span class="k-rail" data-on="6" style="left:0cqi;top:35.2cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="6" style="left:0cqi;top:35.2cqi;width:39.45cqi"><span>2<sup>500</sup> codewords</span></span>
+<span class="k-part c-g" data-on="7" style="left:39.45cqi;top:35.2cqi;width:36.61cqi"><span>2<sup>464</sup> per cloud</span></span>
+<span class="k-floor" data-on="8" style="left:8cqi;top:56.6cqi;width:70cqi"></span>
+<span class="k-tick" data-on="8" style="left:8cqi;top:56.6cqi"><b>0.4</b></span>
+<span class="k-tick" data-on="8" style="left:31.33cqi;top:56.6cqi"><b>0.5</b></span>
+<span class="k-tick" data-on="8" style="left:54.67cqi;top:56.6cqi"><b>0.6</b></span>
+<span class="k-tick" data-on="8" style="left:78cqi;top:56.6cqi"><b>0.7</b></span>
+<span class="k-flag c-g" data-on="8" style="left:31.33cqi;top:54cqi;height:2.6cqi"><span class="k-card k-mid">500 bits</span></span>
+<span class="k-flag c-r" data-on="8" style="left:54.67cqi;top:54cqi;height:2.6cqi"><span class="k-card k-mid">600 bits</span></span>
+<span class="k-flag c-p" data-on="8" style="left:38.57cqi;top:48cqi;height:8.6cqi"><span class="k-card k-mid">capacity 0.531</span></span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">Do the clouds of 600 message bits fit?</span><span class="k-sum hide" data-on="1 1"><span>600 message bits: 2<sup>600</sup> codewords</span></span><span class="k-sum hide" data-on="2 2"><span>1,000 choose 100 is about 2<sup>464</sup></span></span><span class="k-sum hide" data-on="3 3"><span>2<sup>600</sup> × 2<sup>464</sup> = 2<sup>1,064</sup></span></span><span class="k-sum hide" data-on="4 5"><span>2<sup>1,064</sup> ÷ 2<sup>1,000</sup> = 2<sup>64</sup></span></span><span class="k-sum hide" data-on="6 7"><span>2<sup>500</sup> × 2<sup>464</sup> = 2<sup>964</sup></span></span><span class="k-sum" data-on="8">rate 0.6 is above 0.531 and rate 0.5 is below it</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="8">600 cannot work</span>
+</div>
+<ol class="script" hidden><li>Every codeword needs a cloud of blocks around it, and the clouds must not overlap. On these bars the length is the power of two, so laying two pieces end to end multiplies the numbers.</li><li>With 600 message bits there are two to the power 600 codewords.</li><li>A likely block lies about 100 flips away from its codeword. There are about two to the power 464 such blocks around each one.</li><li>Codewords times cloud size is the number of blocks you need in all. The powers add, so it is two to the power 1,064.</li><li>The bar runs past the dashed line. The clouds ask for two to the power 64 times as many blocks as there are.</li><li>With 500 message bits the bar ends before the dashed line. The count leaves room.</li><li>The rate 0.6 lies above the capacity, and the count shows why no cleverness helps. For 500 message bits the count has no objection, but it does not hand you a code either.</li></ol>
+<figcaption>The dashed line is the number of blocks there are. The line at the bottom shows the two rates and the capacity of this line.</figcaption>
+</figure>
 <ol>
 <li>A code with 600 message bits has 2<sup>600</sup> codewords, by formula (1).</li>
 <li>Each codeword needs a cloud of the blocks that the line is likely to turn it into. Take only the blocks that lie exactly 100 flips away. Their number is 1,000 choose 100, and a computer finds it to be about 2<sup>464</sup>. Formula (52) agrees, since it puts the patterns with at most 100 flips at no more than 2<sup>469</sup>.</li>
@@ -131,6 +420,7 @@
 <div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
 </footer>
 </div>
-<script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=b99fd96f"></script>
 </body>
 </html>

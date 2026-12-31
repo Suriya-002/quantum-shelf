@@ -7,7 +7,7 @@
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
-<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
+<link rel="stylesheet" href="../../theme/site.css?v=244473ee">
 </head>
 <body data-root="../../">
 <div class="page">
@@ -30,6 +30,38 @@
 <h1>The density matrix, built up from vectors</h1>
 <h2 id="example-1"><i>Example 1</i><span>The table of a tilted state</span></h2>
 <p>Your colleague&rsquo;s device makes the state <span class="mx" role="img" aria-label="0.6; 0.8" style="--c:1"><i>0.6</i><i>0.8</i></span> every time. You want its table, the chances of a reading along X, and its arrow.</p>
+<figure data-scene="steps" id="scene-1" data-stops="0 1 7 8 9 10 11 12">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:49.0cqi">
+<span class="k-tab" data-on="0" style="left:0cqi;top:11cqi;width:11.4cqi;height:14cqi"><i class="k-tile" data-lit="y:1:1" style="left:1.8cqi;top:0cqi;width:7.8cqi">0.6</i><i class="k-tile" data-lit="y:1:1" style="left:1.8cqi;top:7.4cqi;width:7.8cqi">0.8</i></span>
+<span class="k-ball" data-on="0" style="left:49.5cqi;top:5cqi;width:34cqi;height:34cqi"></span>
+<span class="k-pole" data-on="0" style="left:66.5cqi;top:5cqi">0</span>
+<span class="k-pole" data-on="0" style="left:66.5cqi;top:39cqi">1</span>
+<span class="k-pole" data-on="0" style="left:83.5cqi;top:22cqi">+</span>
+<span class="k-pole" data-on="0" style="left:49.5cqi;top:22cqi">−</span>
+<span class="k-tab" data-on="2" style="left:13.4cqi;top:1cqi;width:24.4cqi;height:6.6cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:10cqi">0.6</i><i class="k-tile" style="left:12.6cqi;top:0cqi;width:10cqi">0.8</i></span>
+<span class="k-tab" data-on="3" style="left:13.4cqi;top:11cqi;width:24.4cqi;height:14cqi"><i class="k-tile" data-on="4" data-lit="y:8:8 y:9:9" style="left:1.8cqi;top:0cqi;width:10cqi">0.36</i><i class="k-tile" data-on="5" data-lit="y:9:9" style="left:12.6cqi;top:0cqi;width:10cqi">0.48</i><i class="k-tile" data-on="6" data-lit="y:9:9" style="left:1.8cqi;top:7.4cqi;width:10cqi">0.48</i><i class="k-tile" data-on="7" data-lit="y:8:8 y:9:9" style="left:12.6cqi;top:7.4cqi;width:10cqi">0.64</i></span>
+<span class="k-word" data-on="8" style="left:0cqi;top:29cqi">along Z</span>
+<span class="k-rail" data-on="8" style="left:0cqi;top:32.6cqi;width:38cqi"></span>
+<span class="k-part c-y" data-on="8" style="left:0cqi;top:32.6cqi;width:13.68cqi">0.36</span>
+<span class="k-part c-b" data-on="8" style="left:13.68cqi;top:32.6cqi;width:24.32cqi">0.64</span>
+<span class="k-word" data-on="9" style="left:0cqi;top:39.6cqi">along X</span>
+<span class="k-rail" data-on="9" style="left:0cqi;top:43.2cqi;width:38cqi"></span>
+<span class="k-part c-l" data-on="9" style="left:0cqi;top:43.2cqi;width:37.24cqi">0.98</span>
+<span class="k-part c-r" data-on="9" style="left:37.24cqi;top:43.2cqi;width:0.76cqi"></span>
+<span class="k-arr c-p" data-on="10" style="left:66.5cqi;top:22cqi;width:14.4cqi;--t:16.26deg"></span>
+<span class="k-ring" data-on="11" style="left:49.5cqi;top:5cqi;width:34cqi;height:34cqi"></span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">table = ?, chance of plus = ?, arrow = ?</span><span class="k-sum hide" data-on="1 1">0.6 × 0.6 + 0.8 × 0.8 = 0.36 + 0.64 = 1</span><span class="k-sum hide" data-on="2 7"><span><span class="mx" role="img" aria-label="0.6; 0.8" style="--c:1"><i>0.6</i><i>0.8</i></span> × <span class="mx" role="img" aria-label="0.6, 0.8" style="--c:2"><i>0.6</i><i>0.8</i></span> = <span class="mx" role="img" aria-label="0.36, 0.48; 0.48, 0.64" style="--c:2"><i>0.36</i><i>0.48</i><i>0.48</i><i>0.64</i></span></span></span><span class="k-sum hide" data-on="8 8">0.36 for 0 and 0.64 for 1</span><span class="k-sum hide" data-on="9 9">0.5 × (0.36 + 0.48 + 0.48 + 0.64) = 0.5 × 1.96 = 0.98</span><span class="k-sum hide" data-on="10 10">z = 0.36 − 0.64 = −0.28 and x = 0.48 + 0.48 = 0.96</span><span class="k-sum hide" data-on="11 11">0.96 × 0.96 + 0.28 × 0.28 = 0.9216 + 0.0784 = 1</span><span class="k-sum" data-on="12">plus: 0.98, arrow: (0.96, 0, −0.28), length: 1</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="12">A pure state</span>
+</div>
+<ol class="script" hidden><li>Your colleague's device makes this column every time. You want its table, its chances along X and its arrow.</li><li>The two squares add up to 1, so the column is a state.</li><li>Lay the column on its side and multiply each number on the left by each number on top. That is the table.</li><li>A reading along Z uses the diagonal. It gives 0 with chance 0.36 and 1 with chance 0.64.</li><li>A reading along X adds all four numbers and takes half of the sum. Plus comes up 98 times in 100.</li><li>The arrow is read off the same table. It points far to the right, toward plus, and a little down, toward 1.</li><li>Its length is 1, so the tip touches the surface of the ball.</li><li>A device that makes the same column every time gives a pure state, and a pure state has an arrow of full length.</li></ol>
+<figcaption>The column stands on the left, its row on top and the table between them. In the bars yellow is 0, dark blue is 1 and light blue is plus.</figcaption>
+</figure>
 <ol>
 <li>Check that it is a state: 0.6 × 0.6 + 0.8 × 0.8 = 0.36 + 0.64 = 1.</li>
 <li>The table, by Tool 8: <span class="mx" role="img" aria-label="0.6; 0.8" style="--c:1"><i>0.6</i><i>0.8</i></span> × <span class="mx" role="img" aria-label="0.6, 0.8" style="--c:2"><i>0.6</i><i>0.8</i></span> = <span class="mx" role="img" aria-label="0.36, 0.48; 0.48, 0.64" style="--c:2"><i>0.36</i><i>0.48</i><i>0.48</i><i>0.64</i></span>.</li>
@@ -41,6 +73,51 @@
 <p class="answer"><b>Answer</b> the table is <span class="mx" role="img" aria-label="0.36, 0.48; 0.48, 0.64" style="--c:2"><i>0.36</i><i>0.48</i><i>0.48</i><i>0.64</i></span>, plus comes up 98 times in 100, and the arrow (0.96, 0, −0.28) has full length, as it must for a pure state.</p>
 <h2 id="example-2"><i>Example 2</i><span>The device that makes 0 or plus</span></h2>
 <p>Her device makes 0 or plus with even odds. You want the table, its two numbers λ, and the reading that is easiest to predict.</p>
+<figure data-scene="steps" id="scene-2" data-stops="0 3 5 6 8 9 10">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:60.0cqi">
+<span class="k-ball" data-on="0" style="left:4.5cqi;top:26.5cqi;width:31cqi;height:31cqi"></span>
+<span class="k-pole" data-on="0" style="left:20cqi;top:26.5cqi">0</span>
+<span class="k-pole" data-on="0" style="left:20cqi;top:57.5cqi">1</span>
+<span class="k-pole" data-on="0" style="left:35.5cqi;top:42cqi">+</span>
+<span class="k-pole" data-on="0" style="left:4.5cqi;top:42cqi">−</span>
+<span class="k-arr c-y" data-on="0" style="left:20cqi;top:42cqi;width:10.5cqi;--t:-90.00deg"></span>
+<span class="k-arr c-l" data-on="0" style="left:20cqi;top:42cqi;width:10.5cqi;--t:0.00deg"></span>
+<span class="k-tab" data-on="1" style="left:7.5cqi;top:3.8cqi;width:16.8cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:6.2cqi">1</i><i class="k-tile" style="left:8.8cqi;top:0cqi;width:6.2cqi">0</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:6.2cqi">0</i><i class="k-tile" style="left:8.8cqi;top:7.4cqi;width:6.2cqi">0</i></span>
+<span class="k-word k-mid" data-on="1" style="left:15.9cqi;top:-0.5cqi">half of 0</span>
+<span class="k-sign k-mid" data-on="2" style="left:27.05cqi;top:8.2cqi">+</span>
+<span class="k-tab" data-on="2" style="left:29.8cqi;top:3.8cqi;width:20cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:7.8cqi">0.5</i><i class="k-tile" style="left:10.4cqi;top:0cqi;width:7.8cqi">0.5</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:7.8cqi">0.5</i><i class="k-tile" style="left:10.4cqi;top:7.4cqi;width:7.8cqi">0.5</i></span>
+<span class="k-word k-mid" data-on="2" style="left:39.8cqi;top:-0.5cqi">half of plus</span>
+<span class="k-sign k-mid" data-on="3" style="left:52.55cqi;top:8.2cqi">=</span>
+<span class="k-tab" data-on="3" style="left:55.3cqi;top:3.8cqi;width:24cqi;height:14cqi"><i class="k-tile" data-lit="y:4:5" style="left:1.8cqi;top:0cqi;width:9.8cqi">0.75</i><i class="k-tile" style="left:12.4cqi;top:0cqi;width:9.8cqi">0.25</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:9.8cqi">0.25</i><i class="k-tile" style="left:12.4cqi;top:7.4cqi;width:9.8cqi">0.25</i></span>
+<span class="k-word k-mid" data-on="3" style="left:67.3cqi;top:-0.5cqi">the mixture</span>
+<span class="k-word" data-on="4" style="left:44cqi;top:21cqi">along Z</span>
+<span class="k-rail" data-on="4" style="left:44cqi;top:24.6cqi;width:42.8cqi"></span>
+<span class="k-part c-y" data-on="4" style="left:44cqi;top:24.6cqi;width:32.1cqi">0.75</span>
+<span class="k-part c-b" data-on="4" style="left:76.1cqi;top:24.6cqi;width:10.7cqi">0.25</span>
+<span class="k-word" data-on="5" style="left:44cqi;top:32cqi">along X</span>
+<span class="k-rail" data-on="5" style="left:44cqi;top:35.6cqi;width:42.8cqi"></span>
+<span class="k-part c-l" data-on="5" style="left:44cqi;top:35.6cqi;width:32.1cqi">0.75</span>
+<span class="k-part c-r" data-on="5" style="left:76.1cqi;top:35.6cqi;width:10.7cqi">0.25</span>
+<span class="k-word hide" data-on="6 8" style="left:44cqi;top:43cqi">the two numbers λ</span>
+<span class="k-rail" data-on="6" style="left:44cqi;top:46.6cqi;width:42.8cqi"></span>
+<span class="k-part c-p" data-on="6" style="left:44cqi;top:46.6cqi;width:36.53cqi">0.85355</span>
+<span class="k-part c-k" data-on="6" style="left:80.53cqi;top:46.6cqi;width:6.27cqi"></span>
+<span class="k-stick c-r" data-on="7" style="left:20cqi;top:26.5cqi;width:21.92cqi;--t:45.00deg"></span>
+<span class="k-arr c-p" data-on="8" style="left:20cqi;top:42cqi;width:8.36cqi;--t:-45.00deg"></span>
+<span class="k-stick c-p dash" data-on="9" style="left:7.72cqi;top:54.28cqi;width:34.72cqi;--t:-45.00deg"></span>
+<span class="k-word" data-on="9" style="left:44cqi;top:43cqi">along the arrow</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0"><span>table = ?, λ<sub>1</sub> = ?, best reading = ?</span></span><span class="k-sum hide" data-on="1 3"><span>0.5 × <span class="mx" role="img" aria-label="1, 0; 0, 0" style="--c:2"><i>1</i><i>0</i><i>0</i><i>0</i></span> + 0.5 × <span class="mx" role="img" aria-label="0.5, 0.5; 0.5, 0.5" style="--c:2"><i>0.5</i><i>0.5</i><i>0.5</i><i>0.5</i></span> = <span class="mx" role="img" aria-label="0.75, 0.25; 0.25, 0.25" style="--c:2"><i>0.75</i><i>0.25</i><i>0.25</i><i>0.25</i></span></span></span><span class="k-sum hide" data-on="4 5">0.5 × (0.75 + 0.25 + 0.25 + 0.25) = 0.75</span><span class="k-sum hide" data-on="6 6"><span>λ<sub>1</sub> = 0.85355 and λ<sub>2</sub> = 0.14645</span></span><span class="k-sum hide" data-on="7 8">(1 + 0.7071) ÷ 2 = 0.85355 and (1 − 0.7071) ÷ 2 = 0.14645</span><span class="k-sum hide" data-on="9 9"><span><span class="ket">⟨v<sub>1</sub>&#124;</span> × ρ × <span class="ket">&#124;v<sub>1</sub>⟩</span> = λ<sub>1</sub> = 0.85355</span></span><span class="k-sum" data-on="10">along Z or X: 0.75, along the arrow: 0.85355</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="10">85 times in 100</span>
+</div>
+<ol class="script" hidden><li>Her device makes 0, the yellow arrow, or plus, the blue one, with even odds. Which reading is easiest to predict?</li><li>Take half of the table of 0 and half of the table of plus, and add them.</li><li>Along Z the answer 0 has the chance 0.75. Along X the answer plus has the same chance.</li><li>Tool 10 gave the two numbers λ of this table. One of them is larger than 0.75.</li><li>The arrow of the mixture ends halfway between the two tips and is 0.7071 long. Its length gives the same two numbers.</li><li>Read along the arrow itself, and the first answer comes with the chance 0.85355.</li><li>Along Z or X you can predict 75 answers in 100. Along the arrow it is about 85, and no direction does better.</li></ol>
+<figcaption>The white arrow is the mixture of 0 and plus. The dashed line is the reading that runs along it.</figcaption>
+</figure>
 <ol>
 <li>The table, by (3): 0.5 × <span class="mx" role="img" aria-label="1, 0; 0, 0" style="--c:2"><i>1</i><i>0</i><i>0</i><i>0</i></span> + 0.5 × <span class="mx" role="img" aria-label="0.5, 0.5; 0.5, 0.5" style="--c:2"><i>0.5</i><i>0.5</i><i>0.5</i><i>0.5</i></span> = <span class="mx" role="img" aria-label="0.75, 0.25; 0.25, 0.25" style="--c:2"><i>0.75</i><i>0.25</i><i>0.25</i><i>0.25</i></span>.</li>
 <li>Along Z the answer 0 has the chance 0.75. Along X the answer plus has the chance 0.5 × (0.75 + 0.25 + 0.25 + 0.25) = 0.75 as well.</li>
@@ -51,6 +128,51 @@
 <p class="answer"><b>Answer</b> along Z or X you can predict the answer 75 times in 100, and along the direction of the arrow about 85 times in 100. No direction does better, which part 2 shows.</p>
 <h2 id="example-3"><i>Example 3</i><span>A mixture with uneven odds</span></h2>
 <p>A device makes 0 one time in four and plus three times in four. You want its table, its arrow and its purity.</p>
+<figure data-scene="steps" id="scene-3" data-stops="0 3 4 8 9 10 11 12">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:60.0cqi">
+<span class="k-ball" data-on="0" style="left:4.5cqi;top:26.5cqi;width:31cqi;height:31cqi"></span>
+<span class="k-pole" data-on="0" style="left:20cqi;top:26.5cqi">0</span>
+<span class="k-pole" data-on="0" style="left:20cqi;top:57.5cqi">1</span>
+<span class="k-pole" data-on="0" style="left:35.5cqi;top:42cqi">+</span>
+<span class="k-pole" data-on="0" style="left:4.5cqi;top:42cqi">−</span>
+<span class="k-arr c-y" data-on="0" style="left:20cqi;top:42cqi;width:10.5cqi;--t:-90.00deg"></span>
+<span class="k-arr c-l" data-on="0" style="left:20cqi;top:42cqi;width:10.5cqi;--t:0.00deg"></span>
+<span class="k-tab" data-on="1" style="left:5.5cqi;top:3.8cqi;width:16.8cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:6.2cqi">1</i><i class="k-tile" style="left:8.8cqi;top:0cqi;width:6.2cqi">0</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:6.2cqi">0</i><i class="k-tile" style="left:8.8cqi;top:7.4cqi;width:6.2cqi">0</i></span>
+<span class="k-word k-mid" data-on="1" style="left:13.9cqi;top:-0.5cqi">0.25 of 0</span>
+<span class="k-sign k-mid" data-on="2" style="left:25.05cqi;top:8.2cqi">+</span>
+<span class="k-tab" data-on="2" style="left:27.8cqi;top:3.8cqi;width:20cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:7.8cqi">0.5</i><i class="k-tile" style="left:10.4cqi;top:0cqi;width:7.8cqi">0.5</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:7.8cqi">0.5</i><i class="k-tile" style="left:10.4cqi;top:7.4cqi;width:7.8cqi">0.5</i></span>
+<span class="k-word k-mid" data-on="2" style="left:37.8cqi;top:-0.5cqi">0.75 of plus</span>
+<span class="k-sign k-mid" data-on="3" style="left:50.55cqi;top:8.2cqi">=</span>
+<span class="k-tab" data-on="3" style="left:53.3cqi;top:3.8cqi;width:28cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:11.8cqi">0.625</i><i class="k-tile" style="left:14.4cqi;top:0cqi;width:11.8cqi">0.375</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:11.8cqi">0.375</i><i class="k-tile" style="left:14.4cqi;top:7.4cqi;width:11.8cqi">0.375</i></span>
+<span class="k-word k-mid" data-on="3" style="left:67.3cqi;top:-0.5cqi">the mixture</span>
+<span class="k-arr c-p" data-on="4" style="left:20cqi;top:42cqi;width:9.65cqi;--t:-18.43deg"></span>
+<span class="k-stick c-r" data-on="5" style="left:20cqi;top:26.5cqi;width:21.92cqi;--t:45.00deg"></span>
+<span class="k-tip c-r" data-on="6" style="left:23.88cqi;top:30.38cqi"></span>
+<span class="k-tip c-r" data-on="7" style="left:27.75cqi;top:34.25cqi"></span>
+<span class="k-tip c-r" data-on="8" style="left:31.62cqi;top:38.12cqi"></span>
+<span class="k-word" data-on="9" style="left:44cqi;top:21cqi">length squared</span>
+<span class="k-rail" data-on="9" style="left:44cqi;top:24.6cqi;width:42.8cqi"></span>
+<span class="k-part c-l" data-on="9" style="left:44cqi;top:24.6cqi;width:24.07cqi">0.5625</span>
+<span class="k-part c-y" data-on="9" style="left:68.08cqi;top:24.6cqi;width:2.67cqi"></span>
+<span class="k-word" data-on="10" style="left:44cqi;top:32cqi">purity, from the arrow</span>
+<span class="k-rail" data-on="10" style="left:44cqi;top:35.6cqi;width:42.8cqi"></span>
+<span class="k-part c-p" data-on="10" style="left:44cqi;top:35.6cqi;width:34.77cqi">0.8125</span>
+<span class="k-word" data-on="11" style="left:44cqi;top:43cqi">purity, from the table</span>
+<span class="k-rail" data-on="11" style="left:44cqi;top:46.6cqi;width:42.8cqi"></span>
+<span class="k-part c-p" data-on="11" style="left:44cqi;top:46.6cqi;width:22.74cqi">0.53125</span>
+<span class="k-part c-k" data-on="11" style="left:66.74cqi;top:46.6cqi;width:12.04cqi"></span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">table = ?, arrow = ?, purity = ?</span><span class="k-sum hide" data-on="1 3"><span>0.25 × <span class="mx" role="img" aria-label="1, 0; 0, 0" style="--c:2"><i>1</i><i>0</i><i>0</i><i>0</i></span> + 0.75 × <span class="mx" role="img" aria-label="0.5, 0.5; 0.5, 0.5" style="--c:2"><i>0.5</i><i>0.5</i><i>0.5</i><i>0.5</i></span> = <span class="mx" role="img" aria-label="0.625, 0.375; 0.375, 0.375" style="--c:2"><i>0.625</i><i>0.375</i><i>0.375</i><i>0.375</i></span></span></span><span class="k-sum hide" data-on="4 4">z = 0.625 − 0.375 = 0.25 and x = 0.375 + 0.375 = 0.75</span><span class="k-sum hide" data-on="5 8">0.25 × (0, 0, 1) + 0.75 × (1, 0, 0) = (0.75, 0, 0.25)</span><span class="k-sum hide" data-on="9 9">0.75 × 0.75 + 0.25 × 0.25 = 0.5625 + 0.0625 = 0.625</span><span class="k-sum hide" data-on="10 10">(1 + 0.625) ÷ 2 = 0.8125</span><span class="k-sum hide" data-on="11 11">0.53125 + 0.28125 = 0.8125</span><span class="k-sum" data-on="12">arrow: (0.75, 0, 0.25), purity: 0.8125</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="12">Purity 0.8125</span>
+</div>
+<ol class="script" hidden><li>The device makes 0 one time in four and plus three times in four.</li><li>The table of plus counts three times as much as the table of 0.</li><li>The diagonal of the new table gives the height of the arrow, and the corners give its sideways part.</li><li>Now the other way. Walk along the straight line from the tip of 0 to the tip of plus and stop after three quarters. You stand at the same point.</li><li>The length squared of the arrow is 0.625.</li><li>Add 1 and halve, and you have the purity.</li><li>The table times itself has 0.53125 and 0.28125 on its diagonal. They add up to 0.8125 as well.</li><li>Both routes agree. The centre of the ball would have the purity 0.5 and the surface has 1.</li></ol>
+<figcaption>The three dots divide the line between the two tips into quarters. The white arrow ends at the third one.</figcaption>
+</figure>
 <ol>
 <li>The table: 0.25 × <span class="mx" role="img" aria-label="1, 0; 0, 0" style="--c:2"><i>1</i><i>0</i><i>0</i><i>0</i></span> + 0.75 × <span class="mx" role="img" aria-label="0.5, 0.5; 0.5, 0.5" style="--c:2"><i>0.5</i><i>0.5</i><i>0.5</i><i>0.5</i></span> = <span class="mx" role="img" aria-label="0.625, 0.375; 0.375, 0.375" style="--c:2"><i>0.625</i><i>0.375</i><i>0.375</i><i>0.375</i></span>.</li>
 <li>The arrow, from the table: z = 0.625 − 0.375 = 0.25 and x = 0.375 + 0.375 = 0.75.</li>
@@ -62,6 +184,42 @@
 <p class="answer"><b>Answer</b> the arrow is (0.75, 0, 0.25) and the purity is 0.8125, by both routes. The point lies three quarters of the way along the straight line from the tip of 0 to the tip of plus.</p>
 <h2 id="example-4"><i>Example 4</i><span>Half of a pair that is linked, but not perfectly</span></h2>
 <p>You and your colleague share the pair <span class="mx" role="img" aria-label="0.8; 0; 0.36; 0.48" style="--c:1"><i>0.8</i><i>0</i><i>0.36</i><i>0.48</i></span>. You want the table of your half and the table of hers.</p>
+<figure data-scene="steps" id="scene-4" data-stops="0 1 3 4 5 7 9 11 12 13">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:60.0cqi">
+<span class="k-tab" data-on="0" style="left:6cqi;top:4.5cqi;width:13.4cqi;height:28.8cqi"><i class="k-tile" data-lit="y:1:1 y:2:3 y:4:4 y:8:9" style="left:1.8cqi;top:0cqi;width:9.8cqi">0.8</i><i class="k-tile" data-lit="y:1:1 l:3:3 l:5:5 y:8:9" style="left:1.8cqi;top:7.4cqi;width:9.8cqi">0</i><i class="k-tile" data-lit="y:1:1 y:2:3 y:4:4 l:9:9" style="left:1.8cqi;top:14.8cqi;width:9.8cqi">0.36</i><i class="k-tile" data-lit="y:1:1 l:3:3 l:5:5 l:9:9" style="left:1.8cqi;top:22.2cqi;width:9.8cqi">0.48</i></span>
+<span class="k-word" data-on="0" style="left:0cqi;top:6.1cqi">00</span>
+<span class="k-word" data-on="0" style="left:0cqi;top:13.5cqi">01</span>
+<span class="k-word" data-on="0" style="left:0cqi;top:20.9cqi">10</span>
+<span class="k-word" data-on="0" style="left:0cqi;top:28.3cqi">11</span>
+<span class="k-ball" data-on="0" style="left:30.5cqi;top:26cqi;width:31cqi;height:31cqi"></span>
+<span class="k-pole" data-on="0" style="left:46cqi;top:26cqi">0</span>
+<span class="k-pole" data-on="0" style="left:46cqi;top:57cqi">1</span>
+<span class="k-pole" data-on="0" style="left:61.5cqi;top:41.5cqi">+</span>
+<span class="k-pole" data-on="0" style="left:30.5cqi;top:41.5cqi">−</span>
+<span class="k-tab hide" data-on="4 5" style="left:26cqi;top:4.5cqi;width:30cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:11.8cqi">0.64</i><i class="k-tile" style="left:14.4cqi;top:0cqi;width:13.8cqi">0.288</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:11.8cqi">0.288</i><i class="k-tile" style="left:14.4cqi;top:7.4cqi;width:13.8cqi">0.1296</i></span>
+<span class="k-word k-mid hide" data-on="4 5" style="left:41cqi;top:0.2cqi">from her 0</span>
+<span class="k-sign k-mid hide" data-on="5 5" style="left:60.2cqi;top:8.9cqi">+</span>
+<span class="k-tab hide" data-on="5 5" style="left:63.4cqi;top:4.5cqi;width:24.4cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:6.2cqi">0</i><i class="k-tile" style="left:8.8cqi;top:0cqi;width:13.8cqi">0</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:6.2cqi">0</i><i class="k-tile" style="left:8.8cqi;top:7.4cqi;width:13.8cqi">0.2304</i></span>
+<span class="k-word k-mid hide" data-on="5 5" style="left:75.6cqi;top:0.2cqi">from her 1</span>
+<span class="k-tab" data-on="6" style="left:26cqi;top:4.5cqi;width:28cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:11.8cqi">0.64</i><i class="k-tile" style="left:14.4cqi;top:0cqi;width:11.8cqi">0.288</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:11.8cqi">0.288</i><i class="k-tile" style="left:14.4cqi;top:7.4cqi;width:11.8cqi">0.36</i></span>
+<span class="k-word k-mid" data-on="6" style="left:40cqi;top:0.2cqi">your half</span>
+<span class="k-arr c-y" data-on="7" style="left:46cqi;top:41.5cqi;width:7.33cqi;--t:-25.92deg"></span>
+<span class="k-tab" data-on="10" style="left:57cqi;top:4.5cqi;width:32cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:13.8cqi">0.7696</i><i class="k-tile" style="left:16.4cqi;top:0cqi;width:13.8cqi">0.1728</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:13.8cqi">0.1728</i><i class="k-tile" style="left:16.4cqi;top:7.4cqi;width:13.8cqi">0.2304</i></span>
+<span class="k-word k-mid" data-on="10" style="left:73cqi;top:0.2cqi">her half</span>
+<span class="k-arr c-l" data-on="11" style="left:46cqi;top:41.5cqi;width:7.33cqi;--t:-57.34deg"></span>
+<span class="k-ring" data-on="12" style="left:36.07cqi;top:31.57cqi;width:19.86cqi;height:19.86cqi"></span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">table of your half = ?, table of hers = ?</span><span class="k-sum hide" data-on="1 1">0.64 + 0 + 0.1296 + 0.2304 = 1</span><span class="k-sum hide" data-on="2 3">α and γ: 0.8 and 0.36, β and δ: 0 and 0.48</span><span class="k-sum hide" data-on="4 4"><span><span class="mx" role="img" aria-label="0.8; 0.36" style="--c:1"><i>0.8</i><i>0.36</i></span> × <span class="mx" role="img" aria-label="0.8, 0.36" style="--c:2"><i>0.8</i><i>0.36</i></span> = <span class="mx" role="img" aria-label="0.64, 0.288; 0.288, 0.1296" style="--c:2"><i>0.64</i><i>0.288</i><i>0.288</i><i>0.1296</i></span></span></span><span class="k-sum hide" data-on="5 5"><span><span class="mx" role="img" aria-label="0; 0.48" style="--c:1"><i>0</i><i>0.48</i></span> × <span class="mx" role="img" aria-label="0, 0.48" style="--c:2"><i>0</i><i>0.48</i></span> = <span class="mx" role="img" aria-label="0, 0; 0, 0.2304" style="--c:2"><i>0</i><i>0</i><i>0</i><i>0.2304</i></span></span></span><span class="k-sum hide" data-on="6 7"><span><span class="mx" role="img" aria-label="0.64, 0.288; 0.288, 0.1296" style="--c:2"><i>0.64</i><i>0.288</i><i>0.288</i><i>0.1296</i></span> + <span class="mx" role="img" aria-label="0, 0; 0, 0.2304" style="--c:2"><i>0</i><i>0</i><i>0</i><i>0.2304</i></span> = <span class="mx" role="img" aria-label="0.64, 0.288; 0.288, 0.36" style="--c:2"><i>0.64</i><i>0.288</i><i>0.288</i><i>0.36</i></span></span></span><span class="k-sum hide" data-on="8 9"><span><span class="mx" role="img" aria-label="α; β" style="--c:1"><i>α</i><i>β</i></span> = <span class="mx" role="img" aria-label="0.8; 0" style="--c:1"><i>0.8</i><i>0</i></span> and <span class="mx" role="img" aria-label="γ; δ" style="--c:1"><i>γ</i><i>δ</i></span> = <span class="mx" role="img" aria-label="0.36; 0.48" style="--c:1"><i>0.36</i><i>0.48</i></span></span></span><span class="k-sum hide" data-on="10 11"><span><span class="mx" role="img" aria-label="0.8; 0" style="--c:1"><i>0.8</i><i>0</i></span> × <span class="mx" role="img" aria-label="0.8, 0" style="--c:2"><i>0.8</i><i>0</i></span> + <span class="mx" role="img" aria-label="0.36; 0.48" style="--c:1"><i>0.36</i><i>0.48</i></span> × <span class="mx" role="img" aria-label="0.36, 0.48" style="--c:2"><i>0.36</i><i>0.48</i></span> = <span class="mx" role="img" aria-label="0.7696, 0.1728; 0.1728, 0.2304" style="--c:2"><i>0.7696</i><i>0.1728</i><i>0.1728</i><i>0.2304</i></span></span></span><span class="k-sum hide" data-on="12 12">0.3318 + 0.0784 = 0.4102 and 0.1194 + 0.2907 = 0.4101</span><span class="k-sum" data-on="13">√0.4102 = 0.640 and √0.4101 = 0.640</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="13">Both 0.640 long</span>
+</div>
+<ol class="script" hidden><li>You and your colleague share this pair. The first digit is your answer and the second is hers.</li><li>The four squares add up to 1, so the pair is a state.</li><li>For your half, sort the four numbers by her answer. The yellow ones belong to her 0 and the blue ones to her 1.</li><li>The two yellow numbers as a column times a row give the first table.</li><li>The two blue numbers give the second table.</li><li>Add the two, and you have the table of your half. The yellow arrow belongs to it.</li><li>For her half, sort by your answer. Now the first two numbers belong together, and so do the last two.</li><li>The same two products and one sum give the table of her half, with the blue arrow.</li><li>The two arrows point in different directions, and both end on the same circle.</li><li>The arrows are equally long. Neither half can be more mixed than the other.</li></ol>
+<figcaption>The yellow arrow is your half and the blue one is hers. The dashed circle has the radius 0.640.</figcaption>
+</figure>
 <ol>
 <li>Check the pair: 0.64 + 0 + 0.1296 + 0.2304 = 1.</li>
 <li>Your half, by (10): α and γ are 0.8 and 0.36, and β and δ are 0 and 0.48.</li>
@@ -75,6 +233,32 @@
 <p class="answer"><b>Answer</b> the two tables differ, and the arrows point in different directions, but they have the same length, 0.640. That is no accident. Part 5 shows that the two halves of a pure pair always have the same numbers λ, so neither half can be more mixed than the other.</p>
 <h2 id="example-5"><i>Example 5</i><span>Is this table a state?</span></h2>
 <p>A program gives you the table <span class="mx" role="img" aria-label="0.7, 0.5; 0.5, 0.3" style="--c:2"><i>0.7</i><i>0.5</i><i>0.5</i><i>0.3</i></span> and calls it the state of a qubit. You want to know whether it can be one.</p>
+<figure data-scene="steps" id="scene-5" data-stops="0 2 3 6 7">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:44.0cqi">
+<span class="k-tab" data-on="0" style="left:8cqi;top:5cqi;width:20cqi;height:14cqi"><i class="k-tile" data-lit="y:1:2" style="left:1.8cqi;top:0cqi;width:7.8cqi">0.7</i><i class="k-tile" data-lit="l:2:2" style="left:10.4cqi;top:0cqi;width:7.8cqi">0.5</i><i class="k-tile" data-lit="l:2:2" style="left:1.8cqi;top:7.4cqi;width:7.8cqi">0.5</i><i class="k-tile" data-lit="y:1:2" style="left:10.4cqi;top:7.4cqi;width:7.8cqi">0.3</i></span>
+<span class="k-ball" data-on="0" style="left:46cqi;top:4cqi;width:36cqi;height:36cqi"></span>
+<span class="k-pole" data-on="0" style="left:64cqi;top:4cqi">0</span>
+<span class="k-pole" data-on="0" style="left:64cqi;top:40cqi">1</span>
+<span class="k-pole" data-on="0" style="left:82cqi;top:22cqi">+</span>
+<span class="k-pole" data-on="0" style="left:46cqi;top:22cqi">−</span>
+<span class="k-arr c-p" data-on="3" style="left:64cqi;top:22cqi;width:16.79cqi;--t:-21.80deg"></span>
+<span class="k-floor" data-on="4" style="left:3cqi;top:32cqi;width:34cqi"></span>
+<span class="k-tick" data-on="4" style="left:5.83cqi;top:32cqi"><b>0</b></span>
+<span class="k-tick" data-on="4" style="left:34.17cqi;top:32cqi"><b>1</b></span>
+<span class="k-flag c-y" data-on="5" style="left:35.26cqi;top:29cqi;height:3cqi"><span class="k-card k-mid">1.0385</span></span>
+<span class="k-flag c-r" data-on="6" style="left:4.74cqi;top:29cqi;height:3cqi"><span class="k-card k-mid">−0.0385</span></span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">Can this table be a state?</span><span class="k-sum hide" data-on="1 2">0.7 + 0.3 = 1 and 0.5 = 0.5</span><span class="k-sum hide" data-on="3 3">x = 1, z = 0.4 and r = √1.16 = 1.0770</span><span class="k-sum hide" data-on="4 6">(1 + 1.0770) ÷ 2 = 1.0385 and (1 − 1.0770) ÷ 2 = −0.0385</span><span class="k-sum" data-on="7">a corner can be at most √(0.7 × 0.3) = √0.21 = 0.4583</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="7">Not a state</span>
+</div>
+<ol class="script" hidden><li>A program gives you this table and calls it the state of a qubit.</li><li>The diagonal adds up to 1 and the two corners are equal. So far it looks like a state.</li><li>The arrow is 1.0770 long, so its tip sticks out of the ball.</li><li>The two numbers λ should be chances between 0 and 1. One lies above 1 and the other below 0.</li><li>No qubit has this table. The corners are too large for that diagonal.</li></ol>
+<figcaption>The line at the lower left runs from 0 to 1, and the two numbers λ of the table lie outside it.</figcaption>
+</figure>
 <ol>
 <li>The trace is 0.7 + 0.3 = 1, and the table is its own mirror. Both rules hold.</li>
 <li>The arrow: x = 0.5 + 0.5 = 1 and z = 0.7 − 0.3 = 0.4. The length squared is 1 + 0.16 = 1.16, so r = √1.16 = 1.0770.</li>
@@ -89,6 +273,7 @@
 <div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
 </footer>
 </div>
-<script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=b99fd96f"></script>
 </body>
 </html>

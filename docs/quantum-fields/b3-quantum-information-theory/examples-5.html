@@ -7,7 +7,7 @@
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
-<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
+<link rel="stylesheet" href="../../theme/site.css?v=244473ee">
 </head>
 <body data-root="../../">
 <div class="page">
@@ -30,6 +30,39 @@
 <h1>Entanglement: ebits, concurrence, the PPT test, cost and yield, GHZ, W and graph states</h1>
 <h2 id="example-1"><i>Example 1</i><span>The entanglement of a pair from its four numbers</span></h2>
 <p>You share the pair <span class="mx" role="img" aria-label="0.8; 0; 0.36; 0.48" style="--c:1"><i>0.8</i><i>0</i><i>0.36</i><i>0.48</i></span> of part 1. You want its concurrence and its ebits.</p>
+<figure data-scene="steps" id="scene-1" data-stops="0 3 5 6 7 8">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:56.0cqi">
+<span class="k-tab" data-on="0" style="left:6cqi;top:1.4cqi;width:13.4cqi;height:28.8cqi"><i class="k-tile" data-lit="y:1:3" style="left:1.8cqi;top:0cqi;width:9.8cqi">0.8</i><i class="k-tile" data-lit="l:2:3" style="left:1.8cqi;top:7.4cqi;width:9.8cqi">0</i><i class="k-tile" data-lit="l:2:3" style="left:1.8cqi;top:14.8cqi;width:9.8cqi">0.36</i><i class="k-tile" data-lit="y:1:3" style="left:1.8cqi;top:22.2cqi;width:9.8cqi">0.48</i></span>
+<span class="k-word" data-on="0" style="left:0cqi;top:2.9cqi">00</span>
+<span class="k-word" data-on="0" style="left:0cqi;top:10.3cqi">01</span>
+<span class="k-word" data-on="0" style="left:0cqi;top:17.7cqi">10</span>
+<span class="k-word" data-on="0" style="left:0cqi;top:25.1cqi">11</span>
+<span class="k-stick c-r" data-on="3" style="left:38cqi;top:28cqi;width:26cqi;--t:0.00deg"></span>
+<span class="k-card k-mid" data-on="3" style="left:51cqi;top:29.4cqi">C = 0.768</span>
+<span class="k-stick c-y" data-on="4" style="left:64cqi;top:28cqi;width:21.68cqi;--t:-90.00deg"></span>
+<span class="k-stick c-p" data-on="5" style="left:38cqi;top:28cqi;width:33.85cqi;--t:-39.82deg"></span>
+<span class="k-card" data-on="5" style="left:65.6cqi;top:14.6cqi">r = 0.6405</span>
+<span class="k-word k-end" data-on="5" style="left:49cqi;top:13cqi">long side 1</span>
+<span class="k-word" data-on="6" style="left:0cqi;top:36.6cqi">the numbers λ of one half</span>
+<span class="k-rail" data-on="6" style="left:0cqi;top:40.2cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="6" style="left:0cqi;top:40.2cqi;width:71.19cqi">0.8202</span>
+<span class="k-part c-b" data-on="6" style="left:71.19cqi;top:40.2cqi;width:15.61cqi">0.1798</span>
+<span class="k-word" data-on="7" style="left:0cqi;top:47cqi">ebits</span>
+<span class="k-rail" data-on="7" style="left:0cqi;top:50.6cqi;width:86.8cqi"></span>
+<span class="k-part c-g" data-on="7" style="left:0cqi;top:50.6cqi;width:59.02cqi">0.680</span>
+<span class="k-part c-_" data-on="7" style="left:59.02cqi;top:50.6cqi;width:27.78cqi"></span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">concurrence = ?, ebits = ?</span><span class="k-sum hide" data-on="1 3">2 × (0.8 × 0.48 − 0 × 0.36) = 2 × 0.384 = 0.768</span><span class="k-sum hide" data-on="4 5">√(1 − 0.768 × 0.768) = √(1 − 0.5898) = 0.6405</span><span class="k-sum hide" data-on="6 6">(1 + 0.6405) ÷ 2 = 0.8202</span><span class="k-sum hide" data-on="7 7">E = h(0.8202) = 0.680</span><span class="k-sum" data-on="8">C = 0.768 and E = 0.680</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="8">0.680 ebits</span>
+</div>
+<ol class="script" hidden><li>You share this pair. You want to know how much entanglement it holds.</li><li>Multiply the first by the last, the yellow ones, and take away the product of the middle two. Twice that is the concurrence, 0.768.</li><li>Draw the concurrence as one side of a triangle whose long side is 1. The third side is the length of the arrow of either half.</li><li>An arrow of that length gives the larger number λ, 0.8202.</li><li>The doubt about such a half is 0.680 bits, and for a pure pair that is the number of ebits.</li><li>A perfect pair holds 1 ebit and this one holds 0.680. The arrow is as long as the two arrows in worked example 4 of part 1.</li></ol>
+<figcaption>The triangle has the concurrence as its lower side and the length of the arrow of one half as its upright side.</figcaption>
+</figure>
 <ol>
 <li>α × δ = 0.8 × 0.48 = 0.384 and β × γ = 0, so C = 2 × 0.384 = 0.768.</li>
 <li>√(1 − 0.768 × 0.768) = √(1 − 0.5898) = √0.4102 = 0.6405.</li>
@@ -39,6 +72,37 @@
 <p class="answer"><b>Answer</b> C = 0.768 and E = 0.680 ebits. The length 0.640 of the arrow in line 2 is the one that both halves had in worked example 4 of part 1.</p>
 <h2 id="example-2"><i>Example 2</i><span>Can this pair be split?</span></h2>
 <p>Two pairs lie in front of you, <span class="mx" role="img" aria-label="0.48; 0.36; 0.64; 0.48" style="--c:1"><i>0.48</i><i>0.36</i><i>0.64</i><i>0.48</i></span> and <span class="mx" role="img" aria-label="0.48; 0.36; 0.64; −0.48" style="--c:1"><i>0.48</i><i>0.36</i><i>0.64</i><i>−0.48</i></span>. You want to know which of them is entangled.</p>
+<figure data-scene="steps" id="scene-2" data-stops="0 3 5 8 9 10">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:50.0cqi">
+<span class="k-tab" data-on="0" style="left:12.4cqi;top:8.2cqi;width:24cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:9.8cqi">0.48</i><i class="k-tile" style="left:12.4cqi;top:0cqi;width:9.8cqi">0.36</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:9.8cqi">0.64</i><i class="k-tile" style="left:12.4cqi;top:7.4cqi;width:9.8cqi">0.48</i></span>
+<span class="k-word k-mid hide" data-on="0 3" style="left:24.4cqi;top:3.9cqi">first pair</span>
+<span class="k-tab" data-on="0" style="left:12.4cqi;top:30.6cqi;width:26cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:9.8cqi">0.48</i><i class="k-tile" style="left:12.4cqi;top:0cqi;width:11.8cqi">0.36</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:9.8cqi">0.64</i><i class="k-tile" style="left:12.4cqi;top:7.4cqi;width:11.8cqi">−0.48</i></span>
+<span class="k-word k-mid" data-on="0" style="left:25.4cqi;top:26.3cqi">second pair</span>
+<span class="k-stick c-p" data-on="1" style="left:64cqi;top:7cqi;width:16.4cqi;--t:90.00deg"></span>
+<span class="k-box c-y" data-on="1" style="left:64cqi;top:8.6cqi;width:20cqi;height:5.4cqi">0.2304</span>
+<span class="k-word k-end" data-on="1" style="left:62.6cqi;top:9.4cqi">first × last</span>
+<span class="k-box c-l" data-on="2" style="left:64cqi;top:16.2cqi;width:20cqi;height:5.4cqi">0.2304</span>
+<span class="k-word k-end" data-on="2" style="left:62.6cqi;top:17cqi">middle two</span>
+<span class="k-card k-mid" data-on="3" style="left:74cqi;top:2.2cqi">C = 0</span>
+<span class="k-tab" data-on="4" style="left:0cqi;top:8.2cqi;width:11.4cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:7.8cqi">0.6</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:7.8cqi">0.8</i></span>
+<span class="k-tab" data-on="5" style="left:12.4cqi;top:0.4cqi;width:24cqi;height:6.6cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:9.8cqi">0.8</i><i class="k-tile" style="left:12.4cqi;top:0cqi;width:9.8cqi">0.6</i></span>
+<span class="k-stick c-p" data-on="6" style="left:64cqi;top:29.4cqi;width:16.4cqi;--t:90.00deg"></span>
+<span class="k-box c-r" data-on="6" style="left:44cqi;top:31cqi;width:20cqi;height:5.4cqi">−0.2304</span>
+<span class="k-box c-l" data-on="7" style="left:64cqi;top:38.6cqi;width:20cqi;height:5.4cqi">0.2304</span>
+<span class="k-card k-mid" data-on="8" style="left:74cqi;top:31.6cqi">C = 0.9216</span>
+<span class="k-word" data-on="9" style="left:44cqi;top:45.9cqi">arrow of each half: 0.3882</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">Which pair is entangled?</span><span class="k-sum hide" data-on="1 3">0.48 × 0.48 = 0.2304 and 0.36 × 0.64 = 0.2304</span><span class="k-sum hide" data-on="4 5">0.6 × 0.8 = 0.48, 0.6 × 0.6 = 0.36, 0.8 × 0.8 = 0.64 and 0.8 × 0.6 = 0.48</span><span class="k-sum hide" data-on="6 8">2 × (0.2304 + 0.2304) = 2 × 0.4608 = 0.9216</span><span class="k-sum hide" data-on="9 9">√(1 − 0.8493) = 0.3882 and (1 + 0.3882) ÷ 2 = 0.6941</span><span class="k-sum" data-on="10">first pair: C = 0, second pair: C = 0.9216</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="10">One minus sign</span>
+</div>
+<ol class="script" hidden><li>Two pairs lie in front of you, each with its four numbers in a square. They differ in one minus sign.</li><li>Take the first pair. The first times the last gives 0.2304, and so do the middle two. The difference is 0, and so is the concurrence.</li><li>It can be split. Your qubit stands on the left and the other one on top, and their products are the four numbers.</li><li>In the second pair the minus sign turns the first product to the other side. Now the two are 0.4608 apart, and twice that is the concurrence.</li><li>Each half of the second pair has an arrow of only 0.3882, and its larger number λ is 0.6941.</li><li>The first pair is two separate qubits and the second is strongly entangled. No reading along Z would show it, because both pairs have the same four chances.</li></ol>
+<figcaption>The bars to the right of the white line are positive products and the red bar on the left is a negative one. The gap between their ends is half of the concurrence.</figcaption>
+</figure>
 <ol>
 <li>First pair: α × δ = 0.48 × 0.48 = 0.2304 and β × γ = 0.36 × 0.64 = 0.2304. The difference is 0, so C = 0.</li>
 <li>It can be split: <span class="mx" role="img" aria-label="0.6; 0.8" style="--c:1"><i>0.6</i><i>0.8</i></span> ⊗ <span class="mx" role="img" aria-label="0.8; 0.6" style="--c:1"><i>0.8</i><i>0.6</i></span> = <span class="mx" role="img" aria-label="0.48; 0.36; 0.64; 0.48" style="--c:1"><i>0.48</i><i>0.36</i><i>0.64</i><i>0.48</i></span>.</li>
@@ -48,6 +112,50 @@
 <p class="answer"><b>Answer</b> the first pair is two separate qubits, and the second is strongly entangled, with C = 0.92. One minus sign makes the difference, and no reading along Z would show it, because both pairs have the same four chances.</p>
 <h2 id="example-3"><i>Example 3</i><span>Filtering one weak pair</span></h2>
 <p>Your pair is <span class="mx" role="img" aria-label="√0.8; 0; 0; √0.2" style="--c:1"><i>√0.8</i><i>0</i><i>0</i><i>√0.2</i></span>. You want a perfect pair out of it, and you want to know your odds.</p>
+<figure data-scene="steps" id="scene-3" data-stops="0 2 4 5 7 8">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:57.0cqi">
+<span class="k-floor" data-on="0" style="left:1.2cqi;top:31cqi;width:23.6cqi"></span>
+<span class="k-col c-y hide" data-on="0 1" style="left:2cqi;top:9.89cqi;width:10.2cqi;height:21.11cqi"><span class="k-top">√0.8</span></span>
+<span class="k-word k-mid" data-on="0" style="left:7.1cqi;top:32.1cqi">00</span>
+<span class="k-col c-b" data-on="0" style="left:13.8cqi;top:20.45cqi;width:10.2cqi;height:10.55cqi"><span class="k-top">√0.2</span></span>
+<span class="k-word k-mid" data-on="0" style="left:18.9cqi;top:32.1cqi">11</span>
+<span class="k-word" data-on="1" style="left:0cqi;top:0cqi">K<sub>1</sub> halves the 00</span>
+<span class="k-box c-_" data-on="2" style="left:2cqi;top:9.89cqi;width:10.2cqi;height:10.55cqi"></span>
+<span class="k-box c-y" data-on="2" style="left:2cqi;top:20.44cqi;width:10.2cqi;height:10.56cqi"></span>
+<span class="k-word k-mid" data-on="2" style="left:7.1cqi;top:15.9cqi">√0.2</span>
+<span class="k-word" data-on="3" style="left:36cqi;top:0cqi">what happens to the 00</span>
+<span class="k-rail" data-on="3" style="left:36cqi;top:3.6cqi;width:50.8cqi"></span>
+<span class="k-part c-y" data-on="3" style="left:36cqi;top:3.6cqi;width:12.7cqi">0.25</span>
+<span class="k-part c-k" data-on="4" style="left:48.7cqi;top:3.6cqi;width:38.1cqi"><span>K<sub>2</sub>: 0.75</span></span>
+<span class="k-word" data-on="5" style="left:36cqi;top:12.6cqi">ten tries</span>
+<span class="k-pair linked" data-on="5" style="left:36cqi;top:17.6cqi;width:6.6cqi"></span>
+<span class="k-pair linked" data-on="5" style="left:44.2cqi;top:17.6cqi;width:6.6cqi"></span>
+<span class="k-pair linked" data-on="5" style="left:52.4cqi;top:17.6cqi;width:6.6cqi"></span>
+<span class="k-pair linked" data-on="5" style="left:60.6cqi;top:17.6cqi;width:6.6cqi"></span>
+<span class="k-pair loose" data-on="5" style="left:68.8cqi;top:17.6cqi;width:6.6cqi"></span>
+<span class="k-pair loose" data-on="5" style="left:36cqi;top:22.6cqi;width:6.6cqi"></span>
+<span class="k-pair loose" data-on="5" style="left:44.2cqi;top:22.6cqi;width:6.6cqi"></span>
+<span class="k-pair loose" data-on="5" style="left:52.4cqi;top:22.6cqi;width:6.6cqi"></span>
+<span class="k-pair loose" data-on="5" style="left:60.6cqi;top:22.6cqi;width:6.6cqi"></span>
+<span class="k-pair loose" data-on="5" style="left:68.8cqi;top:22.6cqi;width:6.6cqi"></span>
+<span class="k-word" data-on="6" style="left:0cqi;top:38cqi">ebits before</span>
+<span class="k-rail" data-on="6" style="left:0cqi;top:41.6cqi;width:86.8cqi"></span>
+<span class="k-part c-l" data-on="6" style="left:0cqi;top:41.6cqi;width:62.67cqi">0.722</span>
+<span class="k-word" data-on="7" style="left:0cqi;top:48.2cqi">ebits after, on average</span>
+<span class="k-rail" data-on="7" style="left:0cqi;top:51.8cqi;width:86.8cqi"></span>
+<span class="k-part c-g" data-on="7" style="left:0cqi;top:51.8cqi;width:34.72cqi">0.4</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">How often do you get a perfect pair?</span><span class="k-sum hide" data-on="1 2"><span>√0.8 = 2 × √0.2 and K<sub>1</sub> = <span class="mx" role="img" aria-label="0.5, 0; 0, 1" style="--c:2"><i>0.5</i><i>0</i><i>0</i><i>1</i></span></span></span><span class="k-sum hide" data-on="3 4"><span>0.25 + 0.75 = 1 and K<sub>2</sub> = <span class="mx" role="img" aria-label="√0.75, 0; 0, 0" style="--c:2"><i>√0.75</i><i>0</i><i>0</i><i>0</i></span></span></span><span class="k-sum hide" data-on="5 5">0.2 + 0.2 = 0.4</span><span class="k-sum hide" data-on="6 7">0.4 × 1 = 0.4 and h(0.8) = 0.722</span><span class="k-sum" data-on="8">0.722 before, 0.4 after</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="8">Two times in five</span>
+</div>
+<ol class="script" hidden><li>Your pair has a large number in front of 00 and a small one in front of 11. A perfect pair would have two equal ones.</li><li>The large number is twice the small one. The event K₁ halves the first and leaves the other alone, so the two become equal.</li><li>K₁ keeps 0.25 of the chance of 00. The other event, K₂, has to take the remaining 0.75.</li><li>After K₁ both numbers are √0.2, so a perfect pair comes out four times in ten.</li><li>On average you now hold 0.4 ebits. Before the filter it was 0.722.</li><li>You get a perfect pair two times in five. The average may only go down, and the difference is the price of working on one pair at a time.</li></ol>
+<figcaption>The yellow column is the number in front of 00 and the blue one the number in front of 11. The dashed piece is what the filter takes away.</figcaption>
+</figure>
 <ol>
 <li>The larger number is √0.8 = 2 × √0.2, so the event K<sub>1</sub> = <span class="mx" role="img" aria-label="0.5, 0; 0, 1" style="--c:2"><i>0.5</i><i>0</i><i>0</i><i>1</i></span> makes the two equal.</li>
 <li>The other event is K<sub>2</sub> = <span class="mx" role="img" aria-label="√0.75, 0; 0, 0" style="--c:2"><i>√0.75</i><i>0</i><i>0</i><i>0</i></span>, since 0.25 + 0.75 = 1 obeys (33).</li>
@@ -57,6 +165,49 @@
 <p class="answer"><b>Answer</b> a perfect pair two times in five. The average has dropped from 0.722 to 0.4, as (54) allows, and the difference is the price of working on one pair at a time.</p>
 <h2 id="example-4"><i>Example 4</i><span>Cost and yield of a noisy pair</span></h2>
 <p>A machine makes pairs that are perfect with chance w = 0.8 and random otherwise. You want the negativity, the cost and a lower limit for the yield.</p>
+<figure data-scene="steps" id="scene-4" data-stops="0 2 3 5 6 7 8">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:60.0cqi">
+<span class="k-pair linked" data-on="0" style="left:0cqi;top:24.6cqi;width:6.6cqi"></span>
+<span class="k-pair linked" data-on="0" style="left:8.2cqi;top:24.6cqi;width:6.6cqi"></span>
+<span class="k-pair linked" data-on="0" style="left:16.4cqi;top:24.6cqi;width:6.6cqi"></span>
+<span class="k-pair linked" data-on="0" style="left:24.6cqi;top:24.6cqi;width:6.6cqi"></span>
+<span class="k-pair linked" data-on="0" style="left:32.8cqi;top:24.6cqi;width:6.6cqi"></span>
+<span class="k-pair linked" data-on="0" style="left:0cqi;top:29.6cqi;width:6.6cqi"></span>
+<span class="k-pair linked" data-on="0" style="left:8.2cqi;top:29.6cqi;width:6.6cqi"></span>
+<span class="k-pair linked" data-on="0" style="left:16.4cqi;top:29.6cqi;width:6.6cqi"></span>
+<span class="k-pair loose" data-on="0" style="left:24.6cqi;top:29.6cqi;width:6.6cqi"></span>
+<span class="k-pair loose" data-on="0" style="left:32.8cqi;top:29.6cqi;width:6.6cqi"></span>
+<span class="k-word" data-on="1" style="left:0cqi;top:0cqi">lowest number after the flip</span>
+<span class="k-floor" data-on="1" style="left:2cqi;top:13cqi;width:34cqi"></span>
+<span class="k-tick" data-on="1" style="left:2cqi;top:13cqi"><b>−0.5</b></span>
+<span class="k-tick" data-on="1" style="left:19cqi;top:13cqi"><b>0</b></span>
+<span class="k-tick" data-on="1" style="left:36cqi;top:13cqi"><b>0.5</b></span>
+<span class="k-flag c-r" data-on="2" style="left:7.1cqi;top:11.4cqi;height:1.6cqi"><span class="k-card k-mid">−0.35</span></span>
+<span class="k-rail" data-on="3" style="left:48cqi;top:26.6cqi;width:34cqi"></span>
+<span class="k-part c-y" data-on="3" style="left:48cqi;top:26.6cqi;width:29.14cqi">0.8571</span>
+<span class="k-part c-b" data-on="3" style="left:77.14cqi;top:26.6cqi;width:4.86cqi"></span>
+<span class="k-word k-mid" data-on="3" style="left:79.6cqi;top:32.4cqi">0.1429</span>
+<span class="k-col c-y" data-on="4" style="left:48cqi;top:24.18cqi;width:29.14cqi;height:1.62cqi"><span class="k-top">0.2225</span></span>
+<span class="k-col c-b" data-on="5" style="left:77.14cqi;top:5.4cqi;width:4.86cqi;height:20.4cqi"><span class="k-top">2.8069</span></span>
+<span class="k-word" data-on="6" style="left:0cqi;top:40.4cqi">cost of a pair</span>
+<span class="k-rail" data-on="6" style="left:0cqi;top:44cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="6" style="left:0cqi;top:44cqi;width:16.55cqi">0.1907</span>
+<span class="k-part c-b" data-on="6" style="left:16.55cqi;top:44cqi;width:34.82cqi">0.4011</span>
+<span class="k-word" data-on="7" style="left:0cqi;top:50.8cqi">what you can get back, at least</span>
+<span class="k-rail" data-on="7" style="left:0cqi;top:54.4cqi;width:86.8cqi"></span>
+<span class="k-part c-g" data-on="7" style="left:0cqi;top:54.4cqi;width:13.19cqi">0.152</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">cost = ?, yield = ?</span><span class="k-sum hide" data-on="1 2">(1 − 3 × 0.8) ÷ 4 = −0.35</span><span class="k-sum hide" data-on="3 3">C = (3 × 0.8 − 1) ÷ 2 = 0.7 and (1 + √0.51) ÷ 2 = 0.8571</span><span class="k-sum hide" data-on="4 5"><span>log<sub>2</sub> 1.16673 = 0.2225 and log<sub>2</sub> 6.9979 = 2.8069</span></span><span class="k-sum hide" data-on="6 6">0.8571 × 0.2225 + 0.1429 × 2.8069 = 0.1907 + 0.4011 = 0.592</span><span class="k-sum hide" data-on="7 7">1 − 0.848 = 0.152</span><span class="k-sum" data-on="8">cost: 0.592, yield: at least 0.152</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="8">In 0.592, out 0.152</span>
+</div>
+<ol class="script" hidden><li>A machine makes pairs that are perfect eight times in ten and random otherwise.</li><li>Flip one half on paper, and the lowest number of the table is −0.35. It is below zero, so the pair is entangled, and the negativity is 0.35.</li><li>The concurrence is 0.7. It gives the two numbers 0.8571 and 0.1429.</li><li>The likely case removes 0.2225 bits of doubt and the rare one 2.8069.</li><li>The areas of the blocks add up to the cost. To build such a pair you need 0.592 ebits.</li><li>The other way round, a pair gives back at least 0.152 ebits.</li><li>For pure pairs the two numbers would be equal. With noise, what you put in and what is sure to come back are far apart.</li></ol>
+<figcaption>The two bars at the bottom use one scale, on which the full width is 1 ebit.</figcaption>
+</figure>
 <ol>
 <li>By (57) the lowest number of the flipped table is (1 − 2.4) ÷ 4 = −0.35, so the negativity is 0.35.</li>
 <li>By (58), C = (2.4 − 1) ÷ 2 = 0.7, and the larger λ is (1 + √(1 − 0.49)) ÷ 2 = 0.8571.</li>
@@ -67,6 +218,46 @@
 <p class="answer"><b>Answer</b> 0.592 ebits to build each pair, and at least 0.152 back out. For pure pairs the two numbers would be equal.</p>
 <h2 id="example-5"><i>Example 5</i><span>Climbing with the two for one method</span></h2>
 <p>You start with noisy pairs that are good with chance F = 0.85. You want to know how good they get and how many you use up.</p>
+<figure data-scene="steps" id="scene-5" data-stops="0 3 7 8 9 10">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:53.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">share of good pairs</span>
+<span class="k-floor" data-on="0" style="left:0.2cqi;top:34.4cqi;width:38.6cqi"></span>
+<span class="k-col c-y" data-on="0" style="left:1cqi;top:28.15cqi;width:11.27cqi;height:6.25cqi"><span class="k-top">0.85</span></span>
+<span class="k-word k-mid" data-on="0" style="left:6.63cqi;top:35.5cqi">start</span>
+<span class="k-col c-y" data-on="2" style="left:13.87cqi;top:23.89cqi;width:11.27cqi;height:10.51cqi"><span class="k-top">0.8841</span></span>
+<span class="k-word k-mid" data-on="0" style="left:19.5cqi;top:35.5cqi">1</span>
+<span class="k-col c-y" data-on="8" style="left:26.73cqi;top:20.23cqi;width:11.27cqi;height:14.17cqi"><span class="k-top">0.9134</span></span>
+<span class="k-word k-mid" data-on="0" style="left:32.37cqi;top:35.5cqi">2</span>
+<span class="k-stick c-p dash" data-on="0" style="left:0.2cqi;top:9.4cqi;width:38.6cqi;--t:0.00deg"></span>
+<span class="k-word" data-on="0" style="left:40cqi;top:7.4cqi">1</span>
+<span class="k-word" data-on="0" style="left:40cqi;top:32.4cqi">0.8</span>
+<span class="k-word" data-on="0" style="left:50cqi;top:0cqi">first pairs used up</span>
+<span class="k-floor" data-on="0" style="left:50.2cqi;top:34.4cqi;width:36.6cqi"></span>
+<span class="k-col c-l" data-on="0" style="left:51cqi;top:30.23cqi;width:10.6cqi;height:4.17cqi"><span class="k-top">1</span></span>
+<span class="k-word k-mid" data-on="0" style="left:56.3cqi;top:35.5cqi">start</span>
+<span class="k-col c-l" data-on="3" style="left:63.2cqi;top:24.23cqi;width:10.6cqi;height:10.17cqi"><span class="k-top">2.44</span></span>
+<span class="k-word k-mid" data-on="0" style="left:68.5cqi;top:35.5cqi">1</span>
+<span class="k-col c-l" data-on="9" style="left:75.4cqi;top:10.69cqi;width:10.6cqi;height:23.71cqi"><span class="k-top">5.69</span></span>
+<span class="k-word k-mid" data-on="0" style="left:80.7cqi;top:35.5cqi">2</span>
+<span class="k-word" data-on="4" style="left:0cqi;top:43.6cqi">after shaking the noise even</span>
+<span class="k-rail" data-on="4" style="left:0cqi;top:47.2cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="4" style="left:0cqi;top:47.2cqi;width:76.74cqi">0.8841</span>
+<span class="k-part c-r" data-on="5" style="left:76.74cqi;top:47.2cqi;width:3.35cqi"></span>
+<span class="k-part c-r" data-on="6" style="left:80.09cqi;top:47.2cqi;width:3.35cqi"></span>
+<span class="k-part c-r" data-on="7" style="left:83.44cqi;top:47.2cqi;width:3.35cqi"></span>
+<span class="k-word k-end" data-on="5" style="left:86.8cqi;top:43.6cqi">0.0386 each</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">How good do the pairs get?</span><span class="k-sum hide" data-on="1 3">0.725 ÷ 0.82 = 0.8841 and 2 ÷ 0.82 = 2.44</span><span class="k-sum hide" data-on="4 7">e = (1 − 0.8841) ÷ 3 = 0.0386</span><span class="k-sum hide" data-on="8 8">0.7831 ÷ 0.8573 = 0.9134</span><span class="k-sum hide" data-on="9 9">2.44 × 2 ÷ 0.8573 = 5.69</span><span class="k-sum" data-on="10">good pairs in 100: 85, then 88, then 91</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="10">85 to 91 in 100</span>
+</div>
+<ol class="script" hidden><li>You start with noisy pairs that are good with chance 0.85. The left columns stand on 0.8, so that you can see small steps.</li><li>In round 1 two pairs go in and one comes out, with chance 0.82. The good share climbs to 0.8841, and each kept pair has used up 2.44 of the first ones.</li><li>Before the next round you both shake the noise even, so that the three wrong states have equal chances, 0.0386 each.</li><li>Round 2 lifts the good share to 0.9134.</li><li>Each pair that is left has now used up 5.69 of the first ones.</li><li>The climb is slow and costly. Real designs mix this method with the block method for that reason.</li></ol>
+<figcaption>The left columns begin at 0.8 and the dashed line is 1. The right columns count how many of the first pairs went into each pair that is left.</figcaption>
+</figure>
 <ol>
 <li>Round 1: F goes from 0.85 to 0.725 ÷ 0.82 = 0.8841. Two pairs go in and one comes out with chance 0.82, so each kept pair has used 2 ÷ 0.82 = 2.44 pairs.</li>
 <li>Before the next round you both shake the noise even again with random gates that you agree on by phone, so that the three wrong states have equal chances. Now e = (1 − 0.8841) ÷ 3 = 0.0386.</li>
@@ -82,6 +273,7 @@
 <div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
 </footer>
 </div>
-<script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=b99fd96f"></script>
 </body>
 </html>

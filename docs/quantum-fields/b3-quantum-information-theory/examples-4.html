@@ -7,7 +7,7 @@
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
-<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
+<link rel="stylesheet" href="../../theme/site.css?v=244473ee">
 </head>
 <body data-root="../../">
 <div class="page">
@@ -30,6 +30,41 @@
 <h1>Distances: trace distance, fidelity, and the diamond norm</h1>
 <h2 id="example-1"><i>Example 1</i><span>A pure state against a mixture</span></h2>
 <p>The referee uses 0 as A and her second device, which makes 0 or 1 at random, as B. You want your best chance of being right, and the test that gives it.</p>
+<figure data-scene="steps" id="scene-1" data-stops="0 1 3 4 7 8">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:49.0cqi">
+<span class="k-ball" data-on="0" style="left:1.5cqi;top:4cqi;width:31cqi;height:31cqi"></span>
+<span class="k-pole" data-on="0" style="left:17cqi;top:4cqi">0</span>
+<span class="k-pole" data-on="0" style="left:17cqi;top:35cqi">1</span>
+<span class="k-pole" data-on="0" style="left:32.5cqi;top:19.5cqi">+</span>
+<span class="k-pole" data-on="0" style="left:1.5cqi;top:19.5cqi">−</span>
+<span class="k-arr c-y" data-on="0" style="left:17cqi;top:19.5cqi;width:10.5cqi;--t:-90.00deg"></span>
+<span class="k-tip c-b" data-on="0" style="left:17cqi;top:19.5cqi"></span>
+<span class="k-word k-mid" data-on="0" style="left:52.5cqi;top:0cqi">if it was A</span>
+<span class="k-word k-mid" data-on="0" style="left:75.5cqi;top:0cqi">if it was B</span>
+<span class="k-box c-_" data-on="0" style="left:42cqi;top:4.6cqi;width:21cqi;height:28cqi"></span>
+<span class="k-box c-_" data-on="0" style="left:65cqi;top:4.6cqi;width:21cqi;height:28cqi"></span>
+<span class="k-stick c-r" data-on="1" style="left:17cqi;top:19.5cqi;width:15.5cqi;--t:-90.00deg"></span>
+<span class="k-card" data-on="1" style="left:19cqi;top:9.6cqi">1 long</span>
+<span class="k-word" data-on="2" style="left:0cqi;top:39.6cqi">your best chance</span>
+<span class="k-rail" data-on="2" style="left:0cqi;top:43.2cqi;width:86.8cqi"></span>
+<span class="k-part c-p" data-on="2" style="left:0cqi;top:43.2cqi;width:43.4cqi">a guess: 0.5</span>
+<span class="k-part c-g" data-on="3" style="left:43.4cqi;top:43.2cqi;width:21.7cqi"><span class="k-out">D adds 0.25</span></span>
+<span class="k-stick c-p dash" data-on="4" style="left:17cqi;top:36.86cqi;width:34.72cqi;--t:-90.00deg"></span>
+<span class="k-box c-g" data-on="5" style="left:42cqi;top:4.6cqi;width:21cqi;height:28cqi"><span>you see 0<br>and say A:<br>right</span></span>
+<span class="k-box c-r" data-on="6" style="left:65cqi;top:4.6cqi;width:21cqi;height:13.6cqi"><span>you see 0:<br>wrong</span></span>
+<span class="k-box c-g" data-on="7" style="left:65cqi;top:19cqi;width:21cqi;height:13.6cqi"><span>you see 1:<br>right</span></span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">best chance = ?, best test = ?</span><span class="k-sum hide" data-on="1 1">D = 0.5 × 1 = 0.5</span><span class="k-sum hide" data-on="2 3">0.5 + 0.5 × 0.5 = 0.75</span><span class="k-sum hide" data-on="4 4"><span><span class="mx" role="img" aria-label="1, 0; 0, 0" style="--c:2"><i>1</i><i>0</i><i>0</i><i>0</i></span> − <span class="mx" role="img" aria-label="0.5, 0; 0, 0.5" style="--c:2"><i>0.5</i><i>0</i><i>0</i><i>0.5</i></span> = <span class="mx" role="img" aria-label="0.5, 0; 0, −0.5" style="--c:2"><i>0.5</i><i>0</i><i>0</i><i>−0.5</i></span></span></span><span class="k-sum hide" data-on="5 7">0.5 × 1 + 0.5 × 0.5 = 0.75</span><span class="k-sum" data-on="8">chance of being right: 0.75</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="8">Right 75 in 100</span>
+</div>
+<ol class="script" hidden><li>The referee uses 0 as A, the yellow arrow, and a random 0 or 1 as B, the dot at the centre.</li><li>The line from B to the tip of A is 1 long, and the trace distance is half of it.</li><li>A blind guess is right half of the time. The distance adds half of 0.5 to that.</li><li>The difference of the two tables has the special columns 0 and 1, so the best test is a reading along Z.</li><li>Now play it. If it was A, you see 0 and are always right. If it was B, you see 1 half of the time and are right then.</li><li>The answer 1 proves that it was B. The answer 0 leaves you unsure.</li></ol>
+<figcaption>The two tall boxes are the two halves of the game, one for each state, and the green area is where you are right.</figcaption>
+</figure>
 <ol>
 <li>The arrow tips are (0, 0, 1) and (0, 0, 0), so the line between them has the length 1 and D = 0.5.</li>
 <li>By (39) the best chance is 0.5 + 0.5 × 0.5 = 0.75.</li>
@@ -39,6 +74,52 @@
 <p class="answer"><b>Answer</b> 75 times in 100, with a reading along Z. The answer 1 proves that the state was B, and the answer 0 leaves you unsure.</p>
 <h2 id="example-2"><i>Example 2</i><span>Finding the best reading for 0 against plus</span></h2>
 <p>You want the table Δ for 0 against plus, its number D, and the chances that the best reading gives.</p>
+<figure data-scene="steps" id="scene-2" data-stops="0 3 5 6 8 10 11 12">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:63.0cqi">
+<span class="k-ball" data-on="0" style="left:4cqi;top:27cqi;width:32cqi;height:32cqi"></span>
+<span class="k-pole" data-on="0" style="left:20cqi;top:27cqi">0</span>
+<span class="k-pole" data-on="0" style="left:20cqi;top:59cqi">1</span>
+<span class="k-pole" data-on="0" style="left:36cqi;top:43cqi">+</span>
+<span class="k-pole" data-on="0" style="left:4cqi;top:43cqi">−</span>
+<span class="k-arr c-y" data-on="0" style="left:20cqi;top:43cqi;width:11cqi;--t:-90.00deg"></span>
+<span class="k-arr c-l" data-on="0" style="left:20cqi;top:43cqi;width:11cqi;--t:0.00deg"></span>
+<span class="k-tab" data-on="1" style="left:7.5cqi;top:4.3cqi;width:16.8cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:6.2cqi">1</i><i class="k-tile" style="left:8.8cqi;top:0cqi;width:6.2cqi">0</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:6.2cqi">0</i><i class="k-tile" style="left:8.8cqi;top:7.4cqi;width:6.2cqi">0</i></span>
+<span class="k-word k-mid" data-on="1" style="left:15.9cqi;top:0cqi">0</span>
+<span class="k-sign k-mid" data-on="2" style="left:27.05cqi;top:8.7cqi">−</span>
+<span class="k-tab" data-on="2" style="left:29.8cqi;top:4.3cqi;width:20cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:7.8cqi">0.5</i><i class="k-tile" style="left:10.4cqi;top:0cqi;width:7.8cqi">0.5</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:7.8cqi">0.5</i><i class="k-tile" style="left:10.4cqi;top:7.4cqi;width:7.8cqi">0.5</i></span>
+<span class="k-word k-mid" data-on="2" style="left:39.8cqi;top:0cqi">plus</span>
+<span class="k-sign k-mid" data-on="3" style="left:52.55cqi;top:8.7cqi">=</span>
+<span class="k-tab" data-on="3" style="left:55.3cqi;top:4.3cqi;width:24cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:9.8cqi">0.5</i><i class="k-tile" style="left:12.4cqi;top:0cqi;width:9.8cqi">−0.5</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:9.8cqi">−0.5</i><i class="k-tile" style="left:12.4cqi;top:7.4cqi;width:9.8cqi">−0.5</i></span>
+<span class="k-word k-mid" data-on="3" style="left:67.3cqi;top:0cqi">the difference Δ</span>
+<span class="k-stick c-r" data-on="4" style="left:36cqi;top:43cqi;width:22.63cqi;--t:-135.00deg"></span>
+<span class="k-word" data-on="5" style="left:44cqi;top:21cqi">distance D</span>
+<span class="k-rail" data-on="5" style="left:44cqi;top:24.6cqi;width:42.8cqi"></span>
+<span class="k-part c-r" data-on="5" style="left:44cqi;top:24.6cqi;width:30.26cqi">0.7071</span>
+<span class="k-stick c-p dash" data-on="6" style="left:32.67cqi;top:55.67cqi;width:35.84cqi;--t:-135.00deg"></span>
+<span class="k-stick thick c-y" data-on="7" style="left:20cqi;top:43cqi;width:11.31cqi;--t:-135.00deg"></span>
+<span class="k-word" data-on="8" style="left:44cqi;top:31.4cqi">first answer, from 0</span>
+<span class="k-rail" data-on="8" style="left:44cqi;top:35cqi;width:42.8cqi"></span>
+<span class="k-part c-y" data-on="8" style="left:44cqi;top:35cqi;width:36.53cqi">0.85355</span>
+<span class="k-stick thick c-l" data-on="9" style="left:20cqi;top:43cqi;width:11.31cqi;--t:45.00deg"></span>
+<span class="k-word" data-on="10" style="left:44cqi;top:41.8cqi">first answer, from plus</span>
+<span class="k-rail" data-on="10" style="left:44cqi;top:45.4cqi;width:42.8cqi"></span>
+<span class="k-part c-l" data-on="10" style="left:44cqi;top:45.4cqi;width:6.27cqi"><span class="k-out">0.14645</span></span>
+<span class="k-word" data-on="11" style="left:44cqi;top:52.2cqi">the difference</span>
+<span class="k-rail" data-on="11" style="left:44cqi;top:55.8cqi;width:42.8cqi"></span>
+<span class="k-part c-_" data-on="11" style="left:44cqi;top:55.8cqi;width:6.27cqi"></span>
+<span class="k-part c-r" data-on="11" style="left:50.27cqi;top:55.8cqi;width:30.26cqi">0.7071</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">Δ = ?, D = ?, best reading = ?</span><span class="k-sum hide" data-on="1 3"><span><span class="mx" role="img" aria-label="1, 0; 0, 0" style="--c:2"><i>1</i><i>0</i><i>0</i><i>0</i></span> − <span class="mx" role="img" aria-label="0.5, 0.5; 0.5, 0.5" style="--c:2"><i>0.5</i><i>0.5</i><i>0.5</i><i>0.5</i></span> = <span class="mx" role="img" aria-label="0.5, −0.5; −0.5, −0.5" style="--c:2"><i>0.5</i><i>−0.5</i><i>−0.5</i><i>−0.5</i></span></span></span><span class="k-sum hide" data-on="4 5">m = 0.5 × (−0.5) − 0.5 × 0.5 = −0.5 and D = √0.5 = 0.7071</span><span class="k-sum hide" data-on="6 6">direction: (−0.7071, 0, 0.7071)</span><span class="k-sum hide" data-on="7 8">(1 + 0.7071) ÷ 2 = 0.85355</span><span class="k-sum hide" data-on="9 10">(1 − 0.7071) ÷ 2 = 0.14645</span><span class="k-sum hide" data-on="11 11">0.85355 − 0.14645 = 0.7071</span><span class="k-sum" data-on="12">0.5 × 0.85355 + 0.5 × 0.85355 = 0.85355</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="12">Right 85 in 100</span>
+</div>
+<ol class="script" hidden><li>The two states are 0, the yellow arrow, and plus, the blue one. You look for the reading that tells them apart best.</li><li>Take the table of plus away from the table of 0.</li><li>The special numbers of the difference are 0.7071 and −0.7071, so D is 0.7071. That is half of the red line between the two tips.</li><li>The best reading runs in the same direction as the red line, moved to the centre of the ball.</li><li>The arrow of 0 throws the shadow 0.7071 on this direction. So 0 gives the first answer with chance 0.85355.</li><li>The arrow of plus throws its shadow the other way, −0.7071. So plus gives the first answer with chance 0.14645.</li><li>The two chances differ by 0.7071, which is D again.</li><li>Say 0 when the first answer comes and plus when the second one comes. You are right about 85 times in 100, whichever state it was.</li></ol>
+<figcaption>The dashed line is the best reading. The two shadows on it are equally long and point in opposite directions.</figcaption>
+</figure>
 <ol>
 <li>Δ = <span class="mx" role="img" aria-label="1, 0; 0, 0" style="--c:2"><i>1</i><i>0</i><i>0</i><i>0</i></span> − <span class="mx" role="img" aria-label="0.5, 0.5; 0.5, 0.5" style="--c:2"><i>0.5</i><i>0.5</i><i>0.5</i><i>0.5</i></span> = <span class="mx" role="img" aria-label="0.5, −0.5; −0.5, −0.5" style="--c:2"><i>0.5</i><i>−0.5</i><i>−0.5</i><i>−0.5</i></span>.</li>
 <li>The trace is 0 and m = 0.5 × (−0.5) − 0.5 × 0.5 = −0.5. By (T10), λ = 0 ± √0.5, so D = 0.7071.</li>
@@ -50,6 +131,40 @@
 <p class="answer"><b>Answer</b> read along the direction from one tip to the other. You are right 0.5 × 0.85355 + 0.5 × 0.85355 of the time, about 85 times in 100, whichever state it was.</p>
 <h2 id="example-3"><i>Example 3</i><span>Plus after a loss of energy</span></h2>
 <p>Plus has gone through amplitude damping with g = 0.36. You want its fidelity with plus, the trace distance from plus, and a check of the fences (45).</p>
+<figure data-scene="steps" id="scene-3" data-stops="0 1 3 5 7 8">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:45.0cqi">
+<span class="k-ball" data-on="0" style="left:2.5cqi;top:3.5cqi;width:35cqi;height:35cqi"></span>
+<span class="k-pole" data-on="0" style="left:20cqi;top:3.5cqi">0</span>
+<span class="k-pole" data-on="0" style="left:20cqi;top:38.5cqi">1</span>
+<span class="k-pole" data-on="0" style="left:37.5cqi;top:21cqi">+</span>
+<span class="k-pole" data-on="0" style="left:2.5cqi;top:21cqi">−</span>
+<span class="k-arr c-l" data-on="0" style="left:20cqi;top:21cqi;width:12.5cqi;--t:0.00deg"></span>
+<span class="k-arr c-p" data-on="0" style="left:20cqi;top:21cqi;width:12.75cqi;--t:-24.23deg"></span>
+<span class="k-card" data-on="1" style="left:37.8cqi;top:12.4cqi">(0.8, 0, 0.36)</span>
+<span class="k-stick thick c-g" data-on="2" style="left:20cqi;top:21cqi;width:14cqi;--t:0.00deg"></span>
+<span class="k-word" data-on="3" style="left:46cqi;top:2cqi">fidelity with plus</span>
+<span class="k-rail" data-on="3" style="left:46cqi;top:5.6cqi;width:40.8cqi"></span>
+<span class="k-part c-g" data-on="3" style="left:46cqi;top:5.6cqi;width:36.72cqi">0.9</span>
+<span class="k-stick c-r" data-on="4" style="left:37.5cqi;top:21cqi;width:7.21cqi;--t:-119.05deg"></span>
+<span class="k-floor" data-on="5" style="left:47cqi;top:33cqi;width:38cqi"></span>
+<span class="k-tick" data-on="5" style="left:47cqi;top:33cqi"><b>0</b></span>
+<span class="k-tick" data-on="5" style="left:66cqi;top:33cqi"><b>0.2</b></span>
+<span class="k-tick" data-on="5" style="left:85cqi;top:33cqi"><b>0.4</b></span>
+<span class="k-flag c-r" data-on="5" style="left:66.57cqi;top:25cqi;height:8cqi"><span class="k-card k-mid">D = 0.206</span></span>
+<span class="k-flag c-y" data-on="6" style="left:56.5cqi;top:31cqi;height:2cqi"><span class="k-card k-mid">0.1</span></span>
+<span class="k-flag c-y" data-on="7" style="left:77.02cqi;top:31cqi;height:2cqi"><span class="k-card k-mid">0.316</span></span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">fidelity = ?, trace distance = ?</span><span class="k-sum hide" data-on="1 1">arrow: (0.8, 0, 0.36)</span><span class="k-sum hide" data-on="2 3">F = (1 + 0.8) ÷ 2 = 0.9</span><span class="k-sum hide" data-on="4 5">D = 0.5 × √0.1696 = 0.5 × 0.4118 = 0.2059</span><span class="k-sum hide" data-on="6 7">1 − F = 0.1 and √0.1 = 0.3162</span><span class="k-sum" data-on="8">0.1 is less than 0.206, and 0.206 is less than 0.316</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="8">Between the fences</span>
+</div>
+<ol class="script" hidden><li>Plus, the blue arrow, has lost some energy. The white arrow is what came out.</li><li>The new arrow is a little shorter than the old one and tilted up toward 0.</li><li>Its shadow on the arrow of plus is 0.8 long, the green bar. That gives the fidelity 0.9.</li><li>The red line between the two tips is 0.4118 long, and half of it is the trace distance.</li><li>The fidelity puts two fences around the distance, at 0.1 and at 0.316.</li><li>The distance lies between the fences. The fidelity did not notice the tilt toward 0, and the trace distance did.</li></ol>
+<figcaption>The white arrow is plus after the loss. The green bar is its shadow on plus, and the red line is its distance from plus.</figcaption>
+</figure>
 <ol>
 <li>The arrow is (0.8, 0, 0.36), from Step 5 of part 3.</li>
 <li>The shadow on plus is 0.8, so F = (1 + 0.8) ÷ 2 = 0.9.</li>
@@ -59,6 +174,47 @@
 <p class="answer"><b>Answer</b> F = 0.9 and D = 0.206, which lies between 0.1 and 0.316 as (45) says. The fidelity did not notice the shift toward 0, and the trace distance did.</p>
 <h2 id="example-4"><i>Example 4</i><span>Two mixed states</span></h2>
 <p>One device makes 0 with chance 0.9 and 1 with chance 0.1. Another one has the chances 0.8 and 0.2. You want D and F.</p>
+<figure data-scene="steps" id="scene-4" data-stops="0 1 3 4 5 6">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:61.0cqi">
+<span class="k-ball" data-on="0" style="left:1.5cqi;top:3.5cqi;width:34cqi;height:34cqi"></span>
+<span class="k-pole" data-on="0" style="left:18.5cqi;top:3.5cqi">0</span>
+<span class="k-pole" data-on="0" style="left:18.5cqi;top:37.5cqi">1</span>
+<span class="k-pole" data-on="0" style="left:35.5cqi;top:20.5cqi">+</span>
+<span class="k-pole" data-on="0" style="left:1.5cqi;top:20.5cqi">−</span>
+<span class="k-tip c-y" data-on="0" style="left:18.5cqi;top:6.9cqi"></span>
+<span class="k-tip c-b" data-on="0" style="left:18.5cqi;top:10.3cqi"></span>
+<span class="k-word" data-on="0" style="left:42cqi;top:2cqi">first device</span>
+<span class="k-rail" data-on="0" style="left:42cqi;top:5.6cqi;width:44.8cqi"></span>
+<span class="k-part c-y" data-on="0" style="left:42cqi;top:5.6cqi;width:40.32cqi">0.9</span>
+<span class="k-part c-b" data-on="0" style="left:82.32cqi;top:5.6cqi;width:4.48cqi"></span>
+<span class="k-word" data-on="0" style="left:42cqi;top:12.4cqi">second device</span>
+<span class="k-rail" data-on="0" style="left:42cqi;top:16cqi;width:44.8cqi"></span>
+<span class="k-part c-y" data-on="0" style="left:42cqi;top:16cqi;width:35.84cqi">0.8</span>
+<span class="k-part c-b" data-on="0" style="left:77.84cqi;top:16cqi;width:8.96cqi">0.2</span>
+<span class="k-stick c-r" data-on="1" style="left:18.5cqi;top:6.9cqi;width:3.4cqi;--t:90.00deg"></span>
+<span class="k-card" data-on="1" style="left:42cqi;top:25.4cqi">D = 0.1</span>
+<span class="k-word" data-on="2" style="left:0cqi;top:41.4cqi">fidelity F</span>
+<span class="k-rail" data-on="2" style="left:0cqi;top:45cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="2" style="left:0cqi;top:45cqi;width:62.5cqi">0.72</span>
+<span class="k-part c-b" data-on="3" style="left:62.5cqi;top:45cqi;width:1.74cqi"></span>
+<span class="k-part c-g" data-on="4" style="left:64.23cqi;top:45cqi;width:10.42cqi">0.12</span>
+<span class="k-part c-g" data-on="5" style="left:74.65cqi;top:45cqi;width:10.42cqi">0.12</span>
+<span class="k-word" data-on="6" style="left:0cqi;top:51.6cqi">right in the game</span>
+<span class="k-rail" data-on="6" style="left:0cqi;top:55.2cqi;width:86.8cqi"></span>
+<span class="k-part c-p" data-on="6" style="left:0cqi;top:55.2cqi;width:43.4cqi">a guess: 0.5</span>
+<span class="k-part c-g" data-on="6" style="left:43.4cqi;top:55.2cqi;width:4.34cqi"><span class="k-out">0.05</span></span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">D = ?, F = ?</span><span class="k-sum hide" data-on="1 1">D = 0.5 × 0.2 = 0.1</span><span class="k-sum hide" data-on="2 3">0.9 × 0.8 + 0.1 × 0.2 = 0.72 + 0.02 = 0.74</span><span class="k-sum hide" data-on="4 4">√(0.09 × 0.16) = √0.0144 = 0.12</span><span class="k-sum hide" data-on="5 5">0.74 + 2 × 0.12 = 0.98</span><span class="k-sum" data-on="6">0.5 + 0.5 × 0.1 = 0.55</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="6">Very alike</span>
+</div>
+<ol class="script" hidden><li>Two devices make 0 and 1 at random, one with the chances 0.9 and 0.1 and the other with 0.8 and 0.2.</li><li>The tips of the two arrows lie 0.8 and 0.6 above the centre. The gap is 0.2, and half of it is D.</li><li>For the fidelity, multiply the chances that belong together. The two products give 0.74.</li><li>Each table has a number m, 0.9 × 0.1 = 0.09 and 0.8 × 0.2 = 0.16. The root of their product is 0.12.</li><li>That number counts twice, and the bar is almost full.</li><li>In the game you would be right 55 times in 100, little better than guessing.</li></ol>
+<figcaption>The yellow dot is the tip of the first arrow and the blue dot is the tip of the second.</figcaption>
+</figure>
 <ol>
 <li>The arrows are (0, 0, 0.8) and (0, 0, 0.6), so D = 0.5 × 0.2 = 0.1.</li>
 <li>Tr(ρ × σ) = 0.9 × 0.8 + 0.1 × 0.2 = 0.72 + 0.02 = 0.74.</li>
@@ -68,6 +224,38 @@
 <p class="answer"><b>Answer</b> D = 0.1 and F = 0.98. In the game you would be right 55 times in 100, little better than guessing, and that fits worked example 3 of part 2, where it took about nineteen qubits to gather one bit of evidence between these two devices.</p>
 <h2 id="example-5"><i>Example 5</i><span>A circuit with a thousand gates</span></h2>
 <p>Each gate of a circuit is within 0.0001 of the ideal gate, measured by the worst case distance (48). The circuit has 1,000 gates and ends in a reading. You want to know how far the chances of the answers can be off.</p>
+<figure data-scene="steps" id="scene-5" data-stops="0 2 3 4 5">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:46.0cqi">
+<span class="k-stick c-p" data-on="0" style="left:0cqi;top:26cqi;width:40cqi;--t:0.00deg"></span>
+<span class="k-word" data-on="0" style="left:0cqi;top:27cqi">gate 1</span>
+<span class="k-word k-end" data-on="0" style="left:40cqi;top:27cqi">gate 1,000</span>
+<span class="k-word" data-on="0" style="left:47cqi;top:0cqi">right in the ideal circuit</span>
+<span class="k-rail" data-on="0" style="left:47cqi;top:3.6cqi;width:39.8cqi"></span>
+<span class="k-part c-g" data-on="0" style="left:47cqi;top:3.6cqi;width:31.84cqi">0.8</span>
+<span class="k-wedge c-r" data-on="1" style="left:0cqi;top:7cqi;width:40cqi;height:19cqi"></span>
+<span class="k-card k-end" data-on="2" style="left:40cqi;top:1.6cqi">up to 0.1</span>
+<span class="k-word" data-on="3" style="left:47cqi;top:10.4cqi">off by at most</span>
+<span class="k-rail" data-on="3" style="left:47cqi;top:14cqi;width:39.8cqi"></span>
+<span class="k-part c-r" data-on="3" style="left:47cqi;top:14cqi;width:3.98cqi"><span class="k-out">0.1</span></span>
+<span class="k-word" data-on="4" style="left:47cqi;top:20.8cqi">right in the real circuit</span>
+<span class="k-rail" data-on="4" style="left:47cqi;top:24.4cqi;width:39.8cqi"></span>
+<span class="k-part c-g" data-on="4" style="left:47cqi;top:24.4cqi;width:27.86cqi">at least 0.7</span>
+<span class="k-part c-_" data-on="4" style="left:74.86cqi;top:24.4cqi;width:3.98cqi"></span>
+<span class="k-word" data-on="5" style="left:0cqi;top:36cqi">the same sum for 10,000 gates</span>
+<span class="k-rail" data-on="5" style="left:0cqi;top:39.6cqi;width:86.8cqi"></span>
+<span class="k-part c-r" data-on="5" style="left:0cqi;top:39.6cqi;width:86.8cqi">1</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">How far off can the chances be?</span><span class="k-sum hide" data-on="1 2">1,000 × 0.0001 = 0.1</span><span class="k-sum hide" data-on="3 3">0.1 at most</span><span class="k-sum hide" data-on="4 4">0.8 − 0.1 = 0.7</span><span class="k-sum" data-on="5">10,000 × 0.0001 = 1</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="5">At most 0.1</span>
+</div>
+<ol class="script" hidden><li>A circuit has 1,000 gates, and each one is within 0.0001 of the ideal gate.</li><li>The distances of the gates add up along the circuit. After the last gate the state is at most 0.1 away from the ideal one.</li><li>No test shows a larger difference than that, so the chance of any answer is off by at most 0.1.</li><li>If the ideal circuit is right with chance 0.8, the real one is right with chance 0.7 at least.</li><li>With ten thousand such gates the sum is 1, and nothing is guaranteed any more. That is why long computations need error correction.</li></ol>
+<figcaption>The wedge shows how far from the ideal circuit the real one can be after each gate.</figcaption>
+</figure>
 <ol>
 <li>By (49) the state at the end is within 1,000 × 0.0001 = 0.1 of the ideal one.</li>
 <li>By (38) no test shows a larger difference than D, so the chance of any answer is off by at most 0.1.</li>
@@ -82,6 +270,7 @@
 <div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
 </footer>
 </div>
-<script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=b99fd96f"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
-<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
+<link rel="stylesheet" href="../../theme/site.css?v=244473ee">
 </head>
 <body data-root="../../">
 <div class="page">
@@ -30,6 +30,35 @@
 <h1>Bits, information and entropy</h1>
 <h2 id="example-1"><i>Example 1</i><span>The health check</span></h2>
 <p>Your health check says OK with chance 0.9 and FAIL with chance 0.1, and you want the entropy per line. The plan is formula (9): you find the information in each message with (5), weight each by its chance, and add.</p>
+<figure data-scene="steps" id="scene-1" data-stops="0 1 2 3 4 5">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:62.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">OK</span>
+<span class="k-rail" data-on="0" style="left:0cqi;top:3.6cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="0" style="left:0cqi;top:3.6cqi;width:78.12cqi">0.9</span>
+<span class="k-part c-r" data-on="0" style="left:78.12cqi;top:3.6cqi;width:8.68cqi">0.1</span>
+<span class="k-word k-end" data-on="0" style="left:86.8cqi;top:0cqi">FAIL</span>
+<span class="k-col c-y" data-on="1" style="left:0cqi;top:35.62cqi;width:78.12cqi;height:0.98cqi"><span class="k-top">0.152</span></span>
+<span class="k-col c-r" data-on="2" style="left:78.12cqi;top:15.15cqi;width:8.68cqi;height:21.45cqi"><span class="k-top">3.322</span></span>
+<span class="k-word" data-on="3" style="left:0cqi;top:42cqi">chance times information</span>
+<span class="k-rail" data-on="3" style="left:0cqi;top:45.6cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="3" style="left:0cqi;top:45.6cqi;width:11.89cqi">0.137</span>
+<span class="k-part c-r" data-on="3" style="left:11.89cqi;top:45.6cqi;width:28.82cqi">0.332</span>
+<span class="k-word" data-on="4" style="left:0cqi;top:52.4cqi">one line on average</span>
+<span class="k-rail" data-on="4" style="left:0cqi;top:56cqi;width:86.8cqi"></span>
+<span class="k-part c-g" data-on="4" style="left:0cqi;top:56cqi;width:40.71cqi">0.469</span>
+<span class="k-part c-_" data-on="5" style="left:40.71cqi;top:56cqi;width:46.09cqi">saved</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">entropy of one line = ?</span><span class="k-sum hide" data-on="1 1"><span>log<sub>2</sub> 1.11111 = 0.04576 ÷ 0.30103 = 0.152</span></span><span class="k-sum hide" data-on="2 2"><span>log<sub>2</sub> 10 = 1 ÷ 0.30103 = 3.322</span></span><span class="k-sum hide" data-on="3 3">0.9 × 0.152 = 0.137 and 0.1 × 3.322 = 0.332</span><span class="k-sum hide" data-on="4 4">0.137 + 0.332 = 0.469</span><span class="k-sum" data-on="5">1,000 lines hold about 469 bits</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="5">0.469 bits per line</span>
+</div>
+<ol class="script" hidden><li>Nine lines in ten say OK and one says FAIL. How much does a line tell you on average?</li><li>Every message gets a block as high as the information in it. You expect an OK, so its block is only 0.152 bits high.</li><li>A FAIL is rare, so it tells you far more, 3.322 bits.</li><li>Each block is as wide as the chance of its message, so its area is chance times information. OK comes to 0.137 and FAIL to 0.332.</li><li>Add the two areas, and you have the entropy, 0.469 bits per line.</li><li>The plain code spends a whole stored bit on every line, which is the full width here. A good compressor needs about 469 stored bits for 1,000 lines.</li></ol>
+<figcaption>The blocks are as wide as the chance of a message and as high as the information in it, so the area is what the message adds to the average.</figcaption>
+</figure>
 <ol>
 <li>Information in OK. 1 ÷ 0.9 = 1.11111. log<sub>2</sub> 1.11111 = 0.04576 ÷ 0.30103 = 0.152 bits.</li>
 <li>Information in FAIL. 1 ÷ 0.1 = 10. log<sub>2</sub> 10 = 1 ÷ 0.30103 = 3.322 bits.</li>
@@ -38,10 +67,85 @@
 </ol>
 <p class="answer"><b>Answer</b> 0.469 bits per line. In practice this means that 1,000 lines hold about 469 bits of information, so a good compressor can store them in about 469 stored bits and not 1,000.</p>
 <h2 id="example-2"><i>Example 2</i><span>Six equal options</span></h2>
-<p>Let&rsquo;s say the station has six lockers and your parcel is equally likely to be in any of them, and you want the entropy. All outcomes have the same chance, so formula (11) applies: H = log<sub>2</sub> 6 = 0.77815 ÷ 0.30103 = 2.585 bits.</p>
-<p class="answer"><b>Answer</b> 2.585 bits, the number you met in Step 2.</p>
+<p>Let&rsquo;s say the station has six lockers and your parcel is equally likely to be in any of them, and you want the entropy of the locker number.</p>
+<figure data-scene="steps" id="scene-2" data-stops="0 3 4 5">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:45.0cqi">
+<span class="k-box c-l" data-on="0" style="left:0cqi;top:0cqi;width:12.8cqi;height:9.4cqi">1</span>
+<span class="k-box c-l" data-on="0" style="left:14.8cqi;top:0cqi;width:12.8cqi;height:9.4cqi">2</span>
+<span class="k-box c-l" data-on="0" style="left:29.6cqi;top:0cqi;width:12.8cqi;height:9.4cqi">3</span>
+<span class="k-box c-l" data-on="0" style="left:44.4cqi;top:0cqi;width:12.8cqi;height:9.4cqi">4</span>
+<span class="k-box c-l" data-on="0" style="left:59.2cqi;top:0cqi;width:12.8cqi;height:9.4cqi">5</span>
+<span class="k-box c-l" data-on="0" style="left:74cqi;top:0cqi;width:12.8cqi;height:9.4cqi">6</span>
+<span class="k-word k-mid" data-on="0" style="left:43.4cqi;top:11.2cqi">each with the same chance</span>
+<span class="k-floor" data-on="1" style="left:6cqi;top:38.6cqi;width:70cqi"></span>
+<span class="k-tick" data-on="1" style="left:6cqi;top:38.6cqi"><b>0</b></span>
+<span class="k-tick" data-on="1" style="left:29.33cqi;top:38.6cqi"><b>1</b></span>
+<span class="k-tick" data-on="1" style="left:52.67cqi;top:38.6cqi"><b>2</b></span>
+<span class="k-tick" data-on="1" style="left:76cqi;top:38.6cqi"><b>3</b></span>
+<span class="k-flag c-l" data-on="2" style="left:52.67cqi;top:35.2cqi;height:3.4cqi"><span class="k-card k-mid">4 lockers</span></span>
+<span class="k-flag c-l" data-on="3" style="left:76cqi;top:35.2cqi;height:3.4cqi"><span class="k-card k-mid">8 lockers</span></span>
+<span class="k-flag c-y" data-on="4" style="left:66.32cqi;top:27.2cqi;height:11.4cqi"><span class="k-card k-mid">6 lockers: 2.585</span></span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">entropy = ?</span><span class="k-sum hide" data-on="1 3"><span>H = log<sub>2</sub> 6</span></span><span class="k-sum hide" data-on="4 4"><span>log<sub>2</sub> 6 = 0.77815 ÷ 0.30103 = 2.585</span></span><span class="k-sum" data-on="5">2.585 questions per parcel, on average</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="5">2.585 bits</span>
+</div>
+<ol class="script" hidden><li>Your parcel lies in one of six lockers, and each is as likely as the next. How much does the locker number tell you?</li><li>The chances are all the same, so the entropy is the logarithm of the number of lockers. Four lockers take 2 questions and eight take 3, so six must lie in between.</li><li>Two logarithms from the calculator put the number at 2.585.</li><li>You cannot ask 0.585 of a question. The number is an average over many parcels, for somebody who asks as well as possible.</li></ol>
+<figcaption>The line at the bottom counts questions, or bits.</figcaption>
+</figure>
+<ol>
+<li>All six outcomes have the same chance, so formula (11) applies and H = log<sub>2</sub> 6.</li>
+<li>Rule C turns this into two logarithms that a calculator has: log<sub>2</sub> 6 = 0.77815 ÷ 0.30103 = 2.585 bits.</li>
+</ol>
+<p class="answer"><b>Answer</b> 2.585 bits, the number you met in Step 2. You cannot ask the attendant 0.585 of a question, so it is an average over many parcels.</p>
 <h2 id="example-3"><i>Example 3</i><span>Two sources together</span></h2>
 <p>Let&rsquo;s say you watch two things at once that have nothing to do with each other: your health check from example 1, and a separate source that sends A or B with equal chance. You want the entropy of the pair. The plan is to list every joint outcome with its chance and then use (7).</p>
+<figure data-scene="steps" id="scene-3" data-stops="0 5 7 9 10 12 13">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:64.0cqi">
+<span class="k-word" data-on="0" style="left:48cqi;top:0cqi">health check</span>
+<span class="k-rail" data-on="0" style="left:48cqi;top:3.6cqi;width:38.8cqi"></span>
+<span class="k-part c-y" data-on="0" style="left:48cqi;top:3.6cqi;width:34.92cqi">OK 0.9</span>
+<span class="k-part c-r" data-on="0" style="left:82.92cqi;top:3.6cqi;width:3.88cqi"></span>
+<span class="k-word k-end" data-on="0" style="left:86.8cqi;top:0cqi">FAIL 0.1</span>
+<span class="k-word" data-on="0" style="left:48cqi;top:10.4cqi">other source</span>
+<span class="k-rail" data-on="0" style="left:48cqi;top:14cqi;width:38.8cqi"></span>
+<span class="k-part c-l" data-on="0" style="left:48cqi;top:14cqi;width:19.4cqi">A 0.5</span>
+<span class="k-part c-b" data-on="0" style="left:67.4cqi;top:14cqi;width:19.4cqi">B 0.5</span>
+<span class="k-word k-end" data-on="0" style="left:10cqi;top:6.1cqi">OK</span>
+<span class="k-word k-end" data-on="0" style="left:10cqi;top:13.5cqi">FAIL</span>
+<span class="k-word k-mid" data-on="0" style="left:18.8cqi;top:0.2cqi">A</span>
+<span class="k-word k-mid" data-on="0" style="left:31.6cqi;top:0.2cqi">B</span>
+<span class="k-tab hide" data-on="0 0" style="left:11cqi;top:4.5cqi;width:28.4cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:12cqi">?</i><i class="k-tile" style="left:14.6cqi;top:0cqi;width:12cqi">?</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:12cqi">?</i><i class="k-tile" style="left:14.6cqi;top:7.4cqi;width:12cqi">?</i></span>
+<span class="k-tab" data-on="1" style="left:11cqi;top:4.5cqi;width:28.4cqi;height:14cqi"><i class="k-tile" data-on="2" data-lit="y:6:7" style="left:1.8cqi;top:0cqi;width:12cqi">0.45</i><i class="k-tile" data-on="3" data-lit="y:6:7" style="left:14.6cqi;top:0cqi;width:12cqi">0.45</i><i class="k-tile" data-on="4" data-lit="r:8:9" style="left:1.8cqi;top:7.4cqi;width:12cqi">0.05</i><i class="k-tile" data-on="5" data-lit="r:8:9" style="left:14.6cqi;top:7.4cqi;width:12cqi">0.05</i></span>
+<span class="k-col c-y" data-on="6" style="left:0cqi;top:36.79cqi;width:39.06cqi;height:3.61cqi"><span class="k-top">1.152</span></span>
+<span class="k-col c-y" data-on="7" style="left:39.06cqi;top:36.79cqi;width:39.06cqi;height:3.61cqi"><span class="k-top">1.152</span></span>
+<span class="k-col c-r" data-on="8" style="left:78.12cqi;top:26.87cqi;width:4.34cqi;height:13.53cqi"></span>
+<span class="k-col c-r" data-on="9" style="left:82.46cqi;top:26.87cqi;width:4.34cqi;height:13.53cqi"></span>
+<span class="k-word k-end" data-on="8" style="left:77cqi;top:26.4cqi">4.322 each</span>
+<span class="k-word" data-on="10" style="left:0cqi;top:43.6cqi">both sources together</span>
+<span class="k-rail" data-on="10" style="left:0cqi;top:47.2cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="10" style="left:0cqi;top:47.2cqi;width:60.01cqi">1.037</span>
+<span class="k-part c-r" data-on="10" style="left:60.01cqi;top:47.2cqi;width:25cqi">0.432</span>
+<span class="k-word" data-on="11" style="left:0cqi;top:54cqi">one at a time</span>
+<span class="k-rail" data-on="11" style="left:0cqi;top:57.6cqi;width:86.8cqi"></span>
+<span class="k-part c-p" data-on="11" style="left:0cqi;top:57.6cqi;width:27.14cqi">check 0.469</span>
+<span class="k-part c-l" data-on="12" style="left:27.14cqi;top:57.6cqi;width:57.87cqi">A or B: 1</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">entropy of the pair = ?</span><span class="k-sum hide" data-on="1 5">0.9 × 0.5 = 0.45 and 0.1 × 0.5 = 0.05</span><span class="k-sum hide" data-on="6 7"><span>log<sub>2</sub> 2.22222 = 1.152</span></span><span class="k-sum hide" data-on="8 9"><span>log<sub>2</sub> 20 = 4.322</span></span><span class="k-sum hide" data-on="10 10">0.9 × 1.152 + 0.1 × 4.322 = 1.037 + 0.432 = 1.469</span><span class="k-sum hide" data-on="11 12">0.469 + 1 = 1.469</span><span class="k-sum" data-on="13">1.469 bits both ways</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="13">The entropies add</span>
+</div>
+<ol class="script" hidden><li>You watch two sources that have nothing to do with each other. One is your health check, and the other sends A or B with equal chance.</li><li>Because they have nothing to do with each other, the chances multiply. That gives four pairs, and their chances add up to 1.</li><li>The two pairs with an OK are the common ones. Each of them tells you 1.152 bits.</li><li>The two pairs with a FAIL are rare, and each of them tells you 4.322 bits.</li><li>The four areas add up to 1.469 bits for the pair.</li><li>Now take the sources one at a time, 0.469 bits for the check and 1 bit for A or B. Laid end to end they come to the same length.</li><li>When two sources have nothing to do with each other, nothing is counted twice, and the entropy of the pair is the sum of the two.</li></ol>
+<figcaption>The two long bars at the bottom use one scale.</figcaption>
+</figure>
 <ol>
 <li>List the joint outcomes with rule 1b. OK with A: 0.9 × 0.5 = 0.45. OK with B: 0.45. FAIL with A: 0.1 × 0.5 = 0.05. FAIL with B: 0.05. Check with rule 1a: 0.45 + 0.45 + 0.05 + 0.05 = 1.</li>
 <li>Information in a 0.45 outcome. 1 ÷ 0.45 = 2.22222. log<sub>2</sub> 2.22222 = 0.34679 ÷ 0.30103 = 1.152 bits.</li>
@@ -52,6 +156,59 @@
 <p class="answer"><b>Answer</b> 1.469 bits. The entropies of separate sources add, which is Step 4 at work. You and your friend in the two towns of lesson 4 got 1.469 as well, because your four joint chances are the same four numbers. The difference is in how the total splits. Here it is 0.469 + 1, for two separate sources, and there it was 1 + 1 − 0.531, for two linked ones. Maths part 2 works that through.</p>
 <h2 id="example-4"><i>Example 4</i><span>A qubit</span></h2>
 <p>Your colleague&rsquo;s device prepares a qubit as 0 with chance 0.8 and as 1 with chance 0.2, and you want its entropy. By Step 9, formula (9) applies with p = 0.8.</p>
+<figure data-scene="steps" id="scene-4" data-stops="0 1 2 3 4">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:66.0cqi">
+<span class="k-who" data-on="0" style="left:0cqi;top:0cqi;width:13cqi"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Your colleague" viewBox="0 0 120 190">
+<g class="ply"><rect x="43" y="150" width="13" height="32" rx="5" fill="#4A3820"/><rect x="64" y="150" width="13" height="32" rx="5" fill="#4A3820"/>
+<ellipse cx="47" cy="183" rx="11" ry="5" fill="#2B2118"/><ellipse cx="73" cy="183" rx="11" ry="5" fill="#2B2118"/></g>
+<g class="ply"><path d="M37 94 L24 130" stroke="#CFC8B4" stroke-width="13" stroke-linecap="round" fill="none"/></g>
+<g class="ply"><path d="M36 94 Q36 79 50 79 H70 Q84 79 84 94 L88 150 Q88 158 80 158 H40 Q32 158 32 150 Z" fill="#F3EEE0"/><path d="M60 82 L52 104 M60 82 L68 104 M60 104 V156" stroke="#CFC8B4" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
+<g class="ply"><path d="M83 94 L96 130" stroke="#CFC8B4" stroke-width="13" stroke-linecap="round" fill="none"/></g>
+<g class="ply"><circle cx="60" cy="50" r="30" fill="#E7C592"/></g>
+<g class="ply"><circle cx="60" cy="14" r="11" fill="#5A3A22"/><path d="M29 48 Q28 17 60 17 Q92 17 91 48 Q82 30 60 31 Q38 30 29 48 Z" fill="#5A3A22"/></g>
+<circle cx="42" cy="59" r="4.5" fill="#D98C6A" opacity=".55"/><circle cx="78" cy="59" r="4.5" fill="#D98C6A" opacity=".55"/>
+<circle cx="48" cy="51" r="3.4" fill="#2B2118"/><circle cx="72" cy="51" r="3.4" fill="#2B2118"/>
+<circle cx="49.2" cy="49.8" r="1" fill="#FFFFFF"/><circle cx="73.2" cy="49.8" r="1" fill="#FFFFFF"/>
+<g fill="rgba(255,255,255,.4)" stroke="#2B2118" stroke-width="2.2"><circle cx="48" cy="51" r="8"/><circle cx="72" cy="51" r="8"/></g><path d="M56 51 H64" stroke="#2B2118" stroke-width="2.2"/>
+<path d="M52 63 Q60 69 68 63" stroke="#2B2118" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+</svg></span>
+<span class="k-word" data-on="0" style="left:18cqi;top:3cqi">her device makes</span>
+<span class="k-rail" data-on="0" style="left:18cqi;top:6.6cqi;width:68.8cqi"></span>
+<span class="k-part c-y" data-on="0" style="left:18cqi;top:6.6cqi;width:55.04cqi">0, eight in ten</span>
+<span class="k-part c-b" data-on="0" style="left:73.04cqi;top:6.6cqi;width:13.76cqi">1</span>
+<span class="k-col c-y" data-on="1" style="left:18cqi;top:27.51cqi;width:55.04cqi;height:1.49cqi"><span class="k-top">0.322</span></span>
+<span class="k-col c-b" data-on="2" style="left:73.04cqi;top:18.28cqi;width:13.76cqi;height:10.72cqi"><span class="k-top">2.322</span></span>
+<span class="k-word" data-on="3" style="left:18cqi;top:32cqi">on average</span>
+<span class="k-rail" data-on="3" style="left:18cqi;top:35.6cqi;width:68.8cqi"></span>
+<span class="k-part c-y" data-on="3" style="left:18cqi;top:35.6cqi;width:17.75cqi">0.258</span>
+<span class="k-part c-b" data-on="3" style="left:35.75cqi;top:35.6cqi;width:31.92cqi">0.464</span>
+<span class="k-floor" data-on="4" style="left:-0.8cqi;top:60.4cqi;width:88.4cqi"></span>
+<span class="k-col c-k" data-on="4" style="left:0cqi;top:49cqi;width:11.03cqi;height:11.4cqi"><span class="k-top">1</span></span>
+<span class="k-word k-mid" data-on="4" style="left:5.51cqi;top:61.5cqi">0.5</span>
+<span class="k-col c-k" data-on="4" style="left:12.63cqi;top:49.33cqi;width:11.03cqi;height:11.07cqi"><span class="k-top">0.971</span></span>
+<span class="k-word k-mid" data-on="4" style="left:18.14cqi;top:61.5cqi">0.6</span>
+<span class="k-col c-k" data-on="4" style="left:25.26cqi;top:50.36cqi;width:11.03cqi;height:10.04cqi"><span class="k-top">0.881</span></span>
+<span class="k-word k-mid" data-on="4" style="left:30.77cqi;top:61.5cqi">0.7</span>
+<span class="k-col c-y" data-on="4" style="left:37.89cqi;top:52.17cqi;width:11.03cqi;height:8.23cqi"><span class="k-top">0.722</span></span>
+<span class="k-word k-mid" data-on="4" style="left:43.4cqi;top:61.5cqi">0.8</span>
+<span class="k-col c-k" data-on="4" style="left:50.51cqi;top:55.05cqi;width:11.03cqi;height:5.35cqi"><span class="k-top">0.469</span></span>
+<span class="k-word k-mid" data-on="4" style="left:56.03cqi;top:61.5cqi">0.9</span>
+<span class="k-col c-k" data-on="4" style="left:63.14cqi;top:59.48cqi;width:11.03cqi;height:0.92cqi"><span class="k-top">0.081</span></span>
+<span class="k-word k-mid" data-on="4" style="left:68.66cqi;top:61.5cqi">0.99</span>
+<span class="k-col c-k" data-on="4" style="left:75.77cqi;top:60.4cqi;width:11.03cqi;height:0cqi"><span class="k-top">0</span></span>
+<span class="k-word k-mid" data-on="4" style="left:81.29cqi;top:61.5cqi">1</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">entropy of the qubit = ?</span><span class="k-sum hide" data-on="1 1"><span>log<sub>2</sub> 1.25 = 0.09691 ÷ 0.30103 = 0.322</span></span><span class="k-sum hide" data-on="2 2"><span>log<sub>2</sub> 5 = 0.69897 ÷ 0.30103 = 2.322</span></span><span class="k-sum hide" data-on="3 3">0.8 × 0.322 + 0.2 × 2.322 = 0.258 + 0.464 = 0.722</span><span class="k-sum" data-on="4">H = 0.722 bits at the chance 0.8</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="4">0.722 bits</span>
+</div>
+<ol class="script" hidden><li>Your colleague's device makes a 0 eight times in ten and a 1 two times in ten. How much doubt does its qubit hold?</li><li>A 0 is no surprise, so it tells you 0.322 bits.</li><li>A 1 comes less often and tells you 2.322 bits.</li><li>Weigh each block by its chance and add. The entropy is 0.722 bits.</li><li>The columns are the table of Step 6, with the chance of the likelier answer below each one. Your colleague's device is the yellow one.</li></ol>
+<figcaption>The columns at the bottom are the entropies of a source with two outcomes. The more lopsided the source is, the lower the column.</figcaption>
+</figure>
 <ol>
 <li>1 ÷ 0.8 = 1.25. log<sub>2</sub> 1.25 = 0.09691 ÷ 0.30103 = 0.322 bits.</li>
 <li>1 ÷ 0.2 = 5. log<sub>2</sub> 5 = 0.69897 ÷ 0.30103 = 2.322 bits.</li>
@@ -66,6 +223,7 @@
 <div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
 </footer>
 </div>
-<script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=b99fd96f"></script>
 </body>
 </html>

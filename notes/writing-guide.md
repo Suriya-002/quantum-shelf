@@ -96,3 +96,56 @@ A scene is a figure that plays like stop motion, one step at a time. `theme/scen
 - Without the script, and on paper, a scene is its finished picture.
 - A number that appears in a scene has to be the same number the lesson gives.
 - A maths, examples or practice file takes `::: scene NAME` lines in the same way as a lesson, and one file can hold several scenes.
+
+## Scenes of the worked examples
+
+Every worked example gets a scene that goes through it line by line. The scene is written in the examples file itself, in a `::: steps` block between the opening paragraph and line 1, and `stage.py` draws it. No HTML and no script are needed for it.
+
+```
+::: steps 42
+0 ball 17 20 15.5
+0 arrow 0.96 0.28
+0 sum coherence = ?
+0 says You have a pure state, and its arrow points mostly toward plus and a little toward 0.
+1 bar 42 0 44.8 | a reading along Z | 0.64 y ; 0.36 b
+1 sum 0.8 × 0.8 = 0.64 and 0.6 × 0.6 = 0.36
+1 says The diagonal of its table holds the chances along Z, 0.64 for 0 and 0.36 for 1.
+...
+A note 0.943 bits
+A says Plus has a full bit. This state has a little less, because its two parts are not equally large.
+cap The arrow is the state with the numbers 0.8 and 0.6.
+:::
+```
+
+The number after `steps` is the height of the picture. Each line then says when a piece comes, what it is, where it stands and what is on it.
+
+When it comes: `0` is the question, `1`, `2`, `3` are the numbered lines of the example, and `A` is the answer. A piece stays until the end unless a last step is given, so `3-5` is there from line 3 to line 5. `3.1` and `3.2` come one after the other while line 3 plays. The build stops if a step has no `says` line.
+
+Where it stands: all sizes are hundredths of the width of the scene, counted from the top left corner. The picture is 86.8 wide. A place written `~43` is a middle and `<86.8` is a right edge.
+
+Colours: `y` yellow, `b` blue, `l` light blue, `r` red, `g` green, `k` brown, `p` paper, `i` ink, `_` a dashed outline.
+
+| Piece | How it is written |
+|---|---|
+| The line under the arrows | `1 says Two short sentences.` |
+| The sum on the slip | `1 sum 0.5 + 0.5 = 1` |
+| The slip in the corner | `A note A pure state` |
+| The caption | `cap One or two sentences.` |
+| Words, a paper sticker, a sign | `1 word 0 4 along Z`, `1 card ~20 4 length 1`, `1 sign 30 8 +` |
+| A table of numbers | `1 tab 0 5 [[1, 0; 0, 1]]`, with a name after a bar and `seq` to lay its numbers one by one |
+| Tables in a row | `1 eq ~43.4 4.3 [[..]]"name" + [[..]] = [[..]]@2`, where the last one waits for line 2 |
+| Coloured places in a table | `1 tab#t ...` gives it a name, then `2 lit t y 11 22` |
+| A bar | `1 bar 0 40 86.8/2 \| name \| 0.8 y ; 0.2 b`, where the full width stands for 2 |
+| Columns | `1 cols 2 8 20 25 \| 0.8 y 0.8 / bits ; 0.6 b 0.6 / qubits` |
+| Blocks, as wide as a chance and as high as its bits | `1 blocks 46 4 36 26/3.5 \| 0.9 0.15 y 0.15 ; 0.1 3.32 b 3.32` |
+| Small tiles, pairs of qubits | `1 grid 0 5 10 2/.3 \| y80 _20`, `1 pairs 0 3 5 \| linked8 loose2` |
+| The ball of states from the front | `0 ball 17 20 15.5`, then `arrow`, `tip`, `axis`, `shadow`, `seg`, `ring` and `diamond` on it |
+| A line of numbers with flags | `1 scale 2 13 34 0 1 \| 0 0.5 1`, then `mark 0.35 2 r 0.35` |
+| The three circles of the Hamming code | `0 venn#v 16 13 .85`, then `0 bit m1 0` and `1 bit c1 1` for the bits in them. `2 lit v y 2` fills circle 2 and `2 lit v r 2` frames it as odd |
+| Boxes and straight lines, for a line with noise or a tree of merges | `1 box#a 0 4 9 6 y 0.5`, `1 stick 9 7 20 14 r dash`, and `2 lit a y` for a frame around the box |
+| A wedge, a puppet | `wedge`, `who` |
+
+- The picture takes its lengths and angles from the numbers on the line, so a bar of 0.36 is 0.36 long and nobody has to draw it.
+- While a line plays, the same line is marked in the text under the scene. A table may stand between two lines.
+- The sum on the slip is copied from the line it belongs to.
+- After a change, look at the scene on a phone as well. Letters have a smallest size there and need more room.

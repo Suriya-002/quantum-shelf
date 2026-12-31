@@ -7,7 +7,7 @@
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
-<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
+<link rel="stylesheet" href="../../theme/site.css?v=244473ee">
 </head>
 <body data-root="../../">
 <div class="page">
@@ -30,6 +30,47 @@
 <h1>Channels: the list of events, the two rules, the environment picture, the fingerprint</h1>
 <h2 id="example-1"><i>Example 1</i><span>A bit flip on the state between 0 and plus</span></h2>
 <p>A qubit from the device that makes 0 or plus goes through the bit flip channel with f = 0.1. You want its new table and its new entropy.</p>
+<figure data-scene="steps" id="scene-1" data-stops="0 1 2 4 6 8 9">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:60.0cqi">
+<span class="k-tab" data-on="0" style="left:1.9cqi;top:4.3cqi;width:24cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:9.8cqi">0.75</i><i class="k-tile" style="left:12.4cqi;top:0cqi;width:9.8cqi">0.25</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:9.8cqi">0.25</i><i class="k-tile" style="left:12.4cqi;top:7.4cqi;width:9.8cqi">0.25</i></span>
+<span class="k-word k-mid" data-on="0" style="left:13.9cqi;top:0cqi">0.9 as it was</span>
+<span class="k-sign k-mid" data-on="1" style="left:28.65cqi;top:8.7cqi">+</span>
+<span class="k-tab" data-on="1" style="left:31.4cqi;top:4.3cqi;width:24cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:9.8cqi">0.25</i><i class="k-tile" style="left:12.4cqi;top:0cqi;width:9.8cqi">0.25</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:9.8cqi">0.25</i><i class="k-tile" style="left:12.4cqi;top:7.4cqi;width:9.8cqi">0.75</i></span>
+<span class="k-word k-mid" data-on="1" style="left:43.4cqi;top:0cqi">0.1 flipped</span>
+<span class="k-sign k-mid" data-on="2" style="left:58.15cqi;top:8.7cqi">=</span>
+<span class="k-tab" data-on="2" style="left:60.9cqi;top:4.3cqi;width:24cqi;height:14cqi"><i class="k-tile" data-lit="y:2:2 y:3:4" style="left:1.8cqi;top:0cqi;width:9.8cqi">0.7</i><i class="k-tile" data-lit="y:2:2" style="left:12.4cqi;top:0cqi;width:9.8cqi">0.25</i><i class="k-tile" data-lit="y:2:2" style="left:1.8cqi;top:7.4cqi;width:9.8cqi">0.25</i><i class="k-tile" data-lit="y:2:2 y:3:4" style="left:12.4cqi;top:7.4cqi;width:9.8cqi">0.3</i></span>
+<span class="k-word k-mid" data-on="2" style="left:72.9cqi;top:0cqi">after</span>
+<span class="k-ball" data-on="0" style="left:4.5cqi;top:26cqi;width:31cqi;height:31cqi"></span>
+<span class="k-pole" data-on="0" style="left:20cqi;top:26cqi">0</span>
+<span class="k-pole" data-on="0" style="left:20cqi;top:57cqi">1</span>
+<span class="k-pole" data-on="0" style="left:35.5cqi;top:41.5cqi">+</span>
+<span class="k-pole" data-on="0" style="left:4.5cqi;top:41.5cqi">−</span>
+<span class="k-arr c-l" data-on="0" style="left:20cqi;top:41.5cqi;width:8.36cqi;--t:-45.00deg"></span>
+<span class="k-arr c-p" data-on="4" style="left:20cqi;top:41.5cqi;width:7.32cqi;--t:-38.66deg"></span>
+<span class="k-word" data-on="5" style="left:44cqi;top:20.6cqi">length before</span>
+<span class="k-rail" data-on="5" style="left:44cqi;top:24.2cqi;width:42.8cqi"></span>
+<span class="k-part c-l" data-on="5" style="left:44cqi;top:24.2cqi;width:30.26cqi">0.7071</span>
+<span class="k-word" data-on="6" style="left:44cqi;top:30.2cqi">length after</span>
+<span class="k-rail" data-on="6" style="left:44cqi;top:33.8cqi;width:42.8cqi"></span>
+<span class="k-part c-p" data-on="6" style="left:44cqi;top:33.8cqi;width:27.4cqi">0.6403</span>
+<span class="k-word" data-on="7" style="left:44cqi;top:40.4cqi">entropy before</span>
+<span class="k-rail" data-on="7" style="left:44cqi;top:44cqi;width:42.8cqi"></span>
+<span class="k-part c-l" data-on="7" style="left:44cqi;top:44cqi;width:25.72cqi">0.601</span>
+<span class="k-word" data-on="8" style="left:44cqi;top:50cqi">entropy after</span>
+<span class="k-rail" data-on="8" style="left:44cqi;top:53.6cqi;width:42.8cqi"></span>
+<span class="k-part c-p" data-on="8" style="left:44cqi;top:53.6cqi;width:29.1cqi">0.680</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">new table = ?, new entropy = ?</span><span class="k-sum hide" data-on="1 1"><span><span class="mx" role="img" aria-label="0.75, 0.25; 0.25, 0.25" style="--c:2"><i>0.75</i><i>0.25</i><i>0.25</i><i>0.25</i></span> becomes <span class="mx" role="img" aria-label="0.25, 0.25; 0.25, 0.75" style="--c:2"><i>0.25</i><i>0.25</i><i>0.25</i><i>0.75</i></span></span></span><span class="k-sum hide" data-on="2 2"><span>0.9 × <span class="mx" role="img" aria-label="0.75, 0.25; 0.25, 0.25" style="--c:2"><i>0.75</i><i>0.25</i><i>0.25</i><i>0.25</i></span> + 0.1 × <span class="mx" role="img" aria-label="0.25, 0.25; 0.25, 0.75" style="--c:2"><i>0.25</i><i>0.25</i><i>0.25</i><i>0.75</i></span> = <span class="mx" role="img" aria-label="0.7, 0.25; 0.25, 0.3" style="--c:2"><i>0.7</i><i>0.25</i><i>0.25</i><i>0.3</i></span></span></span><span class="k-sum hide" data-on="3 4">z = 0.7 − 0.3 = 0.4 and 0.8 × 0.5 = 0.4</span><span class="k-sum hide" data-on="5 6">√(0.25 + 0.16) = √0.41 = 0.6403</span><span class="k-sum hide" data-on="7 8">0.8202 × 0.286 + 0.1798 × 2.476 = 0.2346 + 0.4452 = 0.680</span><span class="k-sum" data-on="9">arrow: (0.5, 0, 0.4), entropy: 0.680 bits</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="9">0.601 to 0.680 bits</span>
+</div>
+<ol class="script" hidden><li>A qubit from the device that makes 0 or plus goes through a channel that flips one qubit in ten.</li><li>A flip swaps 0 and 1, so the two numbers on the diagonal change places.</li><li>Nine qubits in ten come through as they were and one in ten is flipped. Weigh the two tables and add them.</li><li>The arrow keeps its sideways part, 0.5. Its height shrinks from 0.5 to 0.4.</li><li>So the new arrow is a little shorter, 0.6403 instead of 0.7071.</li><li>A shorter arrow means more doubt. The entropy goes up from 0.601 to 0.680 bits.</li><li>The part of the arrow toward plus came through unharmed, and the part toward 0 paid.</li></ol>
+<figcaption>Light blue is the qubit before the channel and white is the qubit after it.</figcaption>
+</figure>
 <ol>
 <li>The table before is <span class="mx" role="img" aria-label="0.75, 0.25; 0.25, 0.25" style="--c:2"><i>0.75</i><i>0.25</i><i>0.25</i><i>0.25</i></span>. X from both sides turns it into <span class="mx" role="img" aria-label="0.25, 0.25; 0.25, 0.75" style="--c:2"><i>0.25</i><i>0.25</i><i>0.25</i><i>0.75</i></span>.</li>
 <li>By (25): 0.9 × <span class="mx" role="img" aria-label="0.75, 0.25; 0.25, 0.25" style="--c:2"><i>0.75</i><i>0.25</i><i>0.25</i><i>0.25</i></span> + 0.1 × <span class="mx" role="img" aria-label="0.25, 0.25; 0.25, 0.75" style="--c:2"><i>0.25</i><i>0.25</i><i>0.25</i><i>0.75</i></span> = <span class="mx" role="img" aria-label="0.7, 0.25; 0.25, 0.3" style="--c:2"><i>0.7</i><i>0.25</i><i>0.25</i><i>0.3</i></span>.</li>
@@ -40,6 +81,48 @@
 <p class="answer"><b>Answer</b> the table is <span class="mx" role="img" aria-label="0.7, 0.25; 0.25, 0.3" style="--c:2"><i>0.7</i><i>0.25</i><i>0.25</i><i>0.3</i></span>, and the entropy has risen from 0.601 to 0.680 bits. The x part of the arrow came through unharmed and the z part paid.</p>
 <h2 id="example-2"><i>Example 2</i><span>Waiting twice as long</span></h2>
 <p>A qubit in the state 1 waits on a chip, and in each microsecond it loses its energy with chance 0.36. You want to know what two microseconds do to it, and what they do to plus.</p>
+<figure data-scene="steps" id="scene-2" data-stops="0 2 4 7 8 9">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:46.0cqi">
+<span class="k-ball" data-on="0" style="left:1.5cqi;top:5.5cqi;width:31cqi;height:31cqi"></span>
+<span class="k-pole" data-on="0" style="left:17cqi;top:5.5cqi">0</span>
+<span class="k-pole" data-on="0" style="left:17cqi;top:36.5cqi">1</span>
+<span class="k-pole" data-on="0" style="left:32.5cqi;top:21cqi">+</span>
+<span class="k-pole" data-on="0" style="left:1.5cqi;top:21cqi">−</span>
+<span class="k-arr c-r hide" data-on="0 0" style="left:17cqi;top:21cqi;width:10.5cqi;--t:90.00deg"></span>
+<span class="k-word" data-on="0" style="left:38cqi;top:0cqi">still a 1</span>
+<span class="k-floor" data-on="0" style="left:37.2cqi;top:35.4cqi;width:22.6cqi"></span>
+<span class="k-col c-r" data-on="0" style="left:38cqi;top:8.4cqi;width:5.93cqi;height:27cqi"><span class="k-top">1</span></span>
+<span class="k-word k-mid" data-on="0" style="left:40.97cqi;top:36.5cqi">0</span>
+<span class="k-col c-r lit-y" data-on="2" data-lit="y:9:9" style="left:45.53cqi;top:18.12cqi;width:5.93cqi;height:17.28cqi"><span class="k-top">0.64</span></span>
+<span class="k-word k-mid" data-on="0" style="left:48.5cqi;top:36.5cqi">1</span>
+<span class="k-col c-r" data-on="4" style="left:53.07cqi;top:24.34cqi;width:5.93cqi;height:11.06cqi"><span class="k-top">0.41</span></span>
+<span class="k-word k-mid" data-on="0" style="left:56.03cqi;top:36.5cqi">2</span>
+<span class="k-word" data-on="0" style="left:63cqi;top:0cqi">plus, sideways</span>
+<span class="k-floor" data-on="0" style="left:62.2cqi;top:35.4cqi;width:22.6cqi"></span>
+<span class="k-col c-l" data-on="0" style="left:63cqi;top:8.4cqi;width:5.93cqi;height:27cqi"><span class="k-top">1</span></span>
+<span class="k-word k-mid" data-on="0" style="left:65.97cqi;top:36.5cqi">0</span>
+<span class="k-col c-l" data-on="6" style="left:70.53cqi;top:13.8cqi;width:5.93cqi;height:21.6cqi"><span class="k-top">0.8</span></span>
+<span class="k-word k-mid" data-on="0" style="left:73.5cqi;top:36.5cqi">1</span>
+<span class="k-col c-l lit-y" data-on="7" data-lit="y:9:9" style="left:78.07cqi;top:18.12cqi;width:5.93cqi;height:17.28cqi"><span class="k-top">0.64</span></span>
+<span class="k-word k-mid" data-on="0" style="left:81.03cqi;top:36.5cqi">2</span>
+<span class="k-word k-mid" data-on="0" style="left:48.5cqi;top:41cqi">microseconds</span>
+<span class="k-word k-mid" data-on="0" style="left:73.5cqi;top:41cqi">microseconds</span>
+<span class="k-arr c-r hide" data-on="1 2" style="left:17cqi;top:21cqi;width:1.74cqi;--t:90.00deg"></span>
+<span class="k-arr c-r" data-on="3" style="left:17cqi;top:21cqi;width:0.2cqi;--t:-90.00deg"></span>
+<span class="k-arr c-l" data-on="5" style="left:17cqi;top:21cqi;width:10.9cqi;--t:-42.69deg"></span>
+<span class="k-box c-_" data-on="8" style="left:53cqi;top:8.4cqi;width:5.93cqi;height:15.94cqi"></span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">after two microseconds: a 1 = ?, plus = ?</span><span class="k-sum hide" data-on="1 2">0.36 + 0.64 × (−1) = −0.28</span><span class="k-sum hide" data-on="3 4">0.64 × 0.64 = 0.4096</span><span class="k-sum hide" data-on="5 7">0.8 × 0.8 = 0.64</span><span class="k-sum hide" data-on="8 8">g = 1 − 0.4096 = 0.5904 and √0.4096 = 0.64</span><span class="k-sum" data-on="9">a 1 after 1 microsecond: 0.64, plus after 2 microseconds: 0.64</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="9">T2 is twice T1</span>
+</div>
+<ol class="script" hidden><li>A qubit in the state 1 waits on a chip. In each microsecond it loses its energy with chance 0.36.</li><li>After one microsecond it is still a 1 with chance 0.64. Its arrow has climbed from the lowest point to −0.28.</li><li>The second microsecond leaves 0.64 of what was left, so a 1 is still a 1 with chance 0.4096.</li><li>For plus, look at the sideways part. It shrinks by 0.8 in each microsecond, so 0.64 is left after two.</li><li>Two rounds act like one longer round that loses 0.5904, the dashed piece. The root of what is left, 0.4096, gives the sideways part 0.64 again.</li><li>The two framed columns are equally high. The sideways part takes twice as long to fall as far, and that is what T2 = 2 × T1 says.</li></ol>
+<figcaption>The columns show what is left after 0, 1 and 2 microseconds. On the ball the red arrow is the qubit that started in 1 and the blue one started in plus.</figcaption>
+</figure>
 <ol>
 <li>After one microsecond the chance of a 1 is 0.64. By (31), z goes from −1 to 0.36 + 0.64 × (−1) = −0.28, and (1 − (−0.28)) ÷ 2 = 0.64 agrees.</li>
 <li>After the second one the chance of a 1 is 0.64 × 0.64 = 0.4096.</li>
@@ -49,6 +132,51 @@
 <p class="answer"><b>Answer</b> after two microseconds a 1 is still a 1 with chance 0.41, and plus has kept 0.64 of its sideways part. The sideways part after two microseconds equals the chance of a 1 after one, which is the statement that T2 is twice T1 when energy loss is the only noise.</p>
 <h2 id="example-3"><i>Example 3</i><span>Is this list a channel?</span></h2>
 <p>A colleague describes a loss process with two tables, <span class="mx" role="img" aria-label="1, 0; 0, 0.8" style="--c:2"><i>1</i><i>0</i><i>0</i><i>0.8</i></span> and <span class="mx" role="img" aria-label="0, 0.6; 0, 0" style="--c:2"><i>0</i><i>0.6</i><i>0</i><i>0</i></span>. Another one uses <span class="mx" role="img" aria-label="1, 0; 0, 0.8" style="--c:2"><i>1</i><i>0</i><i>0</i><i>0.8</i></span> and <span class="mx" role="img" aria-label="0, 0.5; 0, 0" style="--c:2"><i>0</i><i>0.5</i><i>0</i><i>0</i></span>. You want to know which of the two is a channel.</p>
+<figure data-scene="steps" id="scene-3" data-stops="0 1 3 4 8 9">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:62.0cqi">
+<span class="k-tab hide" data-on="0 0" style="left:0cqi;top:4.3cqi;width:18.4cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:6.2cqi">1</i><i class="k-tile" style="left:8.8cqi;top:0cqi;width:7.8cqi">0</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:6.2cqi">0</i><i class="k-tile" style="left:8.8cqi;top:7.4cqi;width:7.8cqi">0.8</i></span>
+<span class="k-word k-mid hide" data-on="0 0" style="left:9.2cqi;top:0cqi">first list</span>
+<span class="k-tab hide" data-on="0 0" style="left:25.9cqi;top:4.3cqi;width:18.4cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:6.2cqi">0</i><i class="k-tile" style="left:8.8cqi;top:0cqi;width:7.8cqi">0.6</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:6.2cqi">0</i><i class="k-tile" style="left:8.8cqi;top:7.4cqi;width:7.8cqi">0</i></span>
+<span class="k-tab hide" data-on="0 4" style="left:0cqi;top:25.6cqi;width:18.4cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:6.2cqi">1</i><i class="k-tile" style="left:8.8cqi;top:0cqi;width:7.8cqi">0</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:6.2cqi">0</i><i class="k-tile" style="left:8.8cqi;top:7.4cqi;width:7.8cqi">0.8</i></span>
+<span class="k-word k-mid hide" data-on="0 4" style="left:9.2cqi;top:21.3cqi">second list</span>
+<span class="k-tab hide" data-on="0 4" style="left:25.9cqi;top:25.6cqi;width:18.4cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:6.2cqi">0</i><i class="k-tile" style="left:8.8cqi;top:0cqi;width:7.8cqi">0.5</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:6.2cqi">0</i><i class="k-tile" style="left:8.8cqi;top:7.4cqi;width:7.8cqi">0</i></span>
+<span class="k-tab" data-on="1" style="left:0cqi;top:4.3cqi;width:20.4cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:6.2cqi">1</i><i class="k-tile" style="left:8.8cqi;top:0cqi;width:9.8cqi">0</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:6.2cqi">0</i><i class="k-tile" style="left:8.8cqi;top:7.4cqi;width:9.8cqi">0.64</i></span>
+<span class="k-word k-mid" data-on="1" style="left:10.2cqi;top:0cqi">stays</span>
+<span class="k-sign k-mid" data-on="2" style="left:23.15cqi;top:8.7cqi">+</span>
+<span class="k-tab" data-on="2" style="left:25.9cqi;top:4.3cqi;width:20.4cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:6.2cqi">0</i><i class="k-tile" style="left:8.8cqi;top:0cqi;width:9.8cqi">0</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:6.2cqi">0</i><i class="k-tile" style="left:8.8cqi;top:7.4cqi;width:9.8cqi">0.36</i></span>
+<span class="k-word k-mid" data-on="2" style="left:36.1cqi;top:0cqi">falls</span>
+<span class="k-sign k-mid" data-on="4" style="left:49.05cqi;top:8.7cqi">=</span>
+<span class="k-tab" data-on="4" style="left:51.8cqi;top:4.3cqi;width:16.8cqi;height:14cqi"><i class="k-tile" data-lit="y:4:4" style="left:1.8cqi;top:0cqi;width:6.2cqi">1</i><i class="k-tile" data-lit="y:4:4" style="left:8.8cqi;top:0cqi;width:6.2cqi">0</i><i class="k-tile" data-lit="y:4:4" style="left:1.8cqi;top:7.4cqi;width:6.2cqi">0</i><i class="k-tile" data-lit="y:4:4" style="left:8.8cqi;top:7.4cqi;width:6.2cqi">1</i></span>
+<span class="k-word k-mid" data-on="4" style="left:60.2cqi;top:0cqi">first list</span>
+<span class="k-word" data-on="1" style="left:0cqi;top:42.6cqi">first list, a qubit in 1</span>
+<span class="k-rail" data-on="1" style="left:0cqi;top:46.2cqi;width:86.8cqi"></span>
+<span class="k-part c-r" data-on="1" style="left:0cqi;top:46.2cqi;width:55.55cqi">stays 0.64</span>
+<span class="k-part c-y" data-on="3" style="left:55.55cqi;top:46.2cqi;width:31.25cqi">falls 0.36</span>
+<span class="k-tab" data-on="5" style="left:0cqi;top:25.6cqi;width:20.4cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:6.2cqi">1</i><i class="k-tile" style="left:8.8cqi;top:0cqi;width:9.8cqi">0</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:6.2cqi">0</i><i class="k-tile" style="left:8.8cqi;top:7.4cqi;width:9.8cqi">0.64</i></span>
+<span class="k-word k-mid" data-on="5" style="left:10.2cqi;top:21.3cqi">stays</span>
+<span class="k-sign k-mid" data-on="6" style="left:23.15cqi;top:30cqi">+</span>
+<span class="k-tab" data-on="6" style="left:25.9cqi;top:25.6cqi;width:20.4cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:6.2cqi">0</i><i class="k-tile" style="left:8.8cqi;top:0cqi;width:9.8cqi">0</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:6.2cqi">0</i><i class="k-tile" style="left:8.8cqi;top:7.4cqi;width:9.8cqi">0.25</i></span>
+<span class="k-word k-mid" data-on="6" style="left:36.1cqi;top:21.3cqi">falls</span>
+<span class="k-sign k-mid" data-on="7" style="left:49.05cqi;top:30cqi">=</span>
+<span class="k-tab" data-on="7" style="left:51.8cqi;top:25.6cqi;width:20.4cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:6.2cqi">1</i><i class="k-tile" style="left:8.8cqi;top:0cqi;width:9.8cqi">0</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:6.2cqi">0</i><i class="k-tile lit-r" data-lit="r:9:9" style="left:8.8cqi;top:7.4cqi;width:9.8cqi">0.89</i></span>
+<span class="k-word k-mid" data-on="7" style="left:62cqi;top:21.3cqi">second list</span>
+<span class="k-word" data-on="8" style="left:0cqi;top:52.8cqi">second list, a qubit in 1</span>
+<span class="k-rail" data-on="8" style="left:0cqi;top:56.4cqi;width:86.8cqi"></span>
+<span class="k-part c-r" data-on="8" style="left:0cqi;top:56.4cqi;width:55.55cqi">stays 0.64</span>
+<span class="k-part c-y" data-on="8" style="left:55.55cqi;top:56.4cqi;width:21.7cqi">falls 0.25</span>
+<span class="k-part c-_" data-on="9" style="left:77.25cqi;top:56.4cqi;width:9.55cqi">?</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">Is every event on the list?</span><span class="k-sum hide" data-on="1 1"><span><span class="mx" role="img" aria-label="1, 0; 0, 0.8" style="--c:2"><i>1</i><i>0</i><i>0</i><i>0.8</i></span> × <span class="mx" role="img" aria-label="1, 0; 0, 0.8" style="--c:2"><i>1</i><i>0</i><i>0</i><i>0.8</i></span> = <span class="mx" role="img" aria-label="1, 0; 0, 0.64" style="--c:2"><i>1</i><i>0</i><i>0</i><i>0.64</i></span></span></span><span class="k-sum hide" data-on="2 3"><span><span class="mx" role="img" aria-label="0, 0; 0.6, 0" style="--c:2"><i>0</i><i>0</i><i>0.6</i><i>0</i></span> × <span class="mx" role="img" aria-label="0, 0.6; 0, 0" style="--c:2"><i>0</i><i>0.6</i><i>0</i><i>0</i></span> = <span class="mx" role="img" aria-label="0, 0; 0, 0.36" style="--c:2"><i>0</i><i>0</i><i>0</i><i>0.36</i></span></span></span><span class="k-sum hide" data-on="4 4"><span><span class="mx" role="img" aria-label="1, 0; 0, 0.64" style="--c:2"><i>1</i><i>0</i><i>0</i><i>0.64</i></span> + <span class="mx" role="img" aria-label="0, 0; 0, 0.36" style="--c:2"><i>0</i><i>0</i><i>0</i><i>0.36</i></span> = <span class="mx" role="img" aria-label="1, 0; 0, 1" style="--c:2"><i>1</i><i>0</i><i>0</i><i>1</i></span></span></span><span class="k-sum hide" data-on="5 8"><span><span class="mx" role="img" aria-label="0, 0; 0.5, 0" style="--c:2"><i>0</i><i>0</i><i>0.5</i><i>0</i></span> × <span class="mx" role="img" aria-label="0, 0.5; 0, 0" style="--c:2"><i>0</i><i>0.5</i><i>0</i><i>0</i></span> = <span class="mx" role="img" aria-label="0, 0; 0, 0.25" style="--c:2"><i>0</i><i>0</i><i>0</i><i>0.25</i></span> and 0.64 + 0.25 = 0.89</span></span><span class="k-sum" data-on="9">1 − 0.89 = 0.11</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="9">An event is missing</span>
+</div>
+<ol class="script" hidden><li>Two colleagues describe a loss process with two tables each. The tables differ in one number, 0.6 or 0.5.</li><li>The first table of the first list, with its dagger in front, gives the chances of the first event. A qubit in 1 stays there with chance 0.64.</li><li>The second table gives the other event. A qubit in 1 falls to 0 with chance 0.36.</li><li>Added up, the two events cover every qubit. The sum is the table I, as the rule asks.</li><li>The second list goes the same way, but its two events add up to 0.89 only.</li><li>The first list is a channel. The second is not, because for 11 qubits in 100 it does not say what happens to them.</li></ol>
+<figcaption>The two bars follow a qubit that starts in 1. The first list accounts for all of it, and the second leaves a gap.</figcaption>
+</figure>
 <ol>
 <li>The first table is its own dagger, and <span class="mx" role="img" aria-label="1, 0; 0, 0.8" style="--c:2"><i>1</i><i>0</i><i>0</i><i>0.8</i></span> × <span class="mx" role="img" aria-label="1, 0; 0, 0.8" style="--c:2"><i>1</i><i>0</i><i>0</i><i>0.8</i></span> = <span class="mx" role="img" aria-label="1, 0; 0, 0.64" style="--c:2"><i>1</i><i>0</i><i>0</i><i>0.64</i></span>.</li>
 <li>The second table of the first list, laid on its side, is <span class="mx" role="img" aria-label="0, 0; 0.6, 0" style="--c:2"><i>0</i><i>0</i><i>0.6</i><i>0</i></span>, and <span class="mx" role="img" aria-label="0, 0; 0.6, 0" style="--c:2"><i>0</i><i>0</i><i>0.6</i><i>0</i></span> × <span class="mx" role="img" aria-label="0, 0.6; 0, 0" style="--c:2"><i>0</i><i>0.6</i><i>0</i><i>0</i></span> = <span class="mx" role="img" aria-label="0, 0; 0, 0.36" style="--c:2"><i>0</i><i>0</i><i>0</i><i>0.36</i></span>.</li>
@@ -58,6 +186,49 @@
 <p class="answer"><b>Answer</b> the first list is a channel and the second is not. With the second one, a qubit in 1 would end up somewhere with a total chance of only 0.89, so an event is missing from the list.</p>
 <h2 id="example-4"><i>Example 4</i><span>Depolarizing plus in two ways</span></h2>
 <p>Plus goes through the depolarizing channel with q = 0.2. You want the result from (28) and from (29).</p>
+<figure data-scene="steps" id="scene-4" data-stops="0 3 7 9 12 13">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:62.0cqi">
+<span class="k-tab hide" data-on="0 0" style="left:33.4cqi;top:24cqi;width:20cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:7.8cqi">0.5</i><i class="k-tile" style="left:10.4cqi;top:0cqi;width:7.8cqi">0.5</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:7.8cqi">0.5</i><i class="k-tile" style="left:10.4cqi;top:7.4cqi;width:7.8cqi">0.5</i></span>
+<span class="k-word k-mid hide" data-on="0 0" style="left:43.4cqi;top:19.7cqi">plus goes in</span>
+<span class="k-tab" data-on="1" style="left:7.9cqi;top:4.3cqi;width:20cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:7.8cqi">0.5</i><i class="k-tile" style="left:10.4cqi;top:0cqi;width:7.8cqi">0.5</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:7.8cqi">0.5</i><i class="k-tile" style="left:10.4cqi;top:7.4cqi;width:7.8cqi">0.5</i></span>
+<span class="k-word k-mid" data-on="1" style="left:17.9cqi;top:0cqi">0.8 of plus</span>
+<span class="k-sign k-mid" data-on="2" style="left:30.65cqi;top:8.7cqi">+</span>
+<span class="k-tab" data-on="2" style="left:33.4cqi;top:4.3cqi;width:20cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:7.8cqi">0.5</i><i class="k-tile" style="left:10.4cqi;top:0cqi;width:7.8cqi">0</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:7.8cqi">0</i><i class="k-tile" style="left:10.4cqi;top:7.4cqi;width:7.8cqi">0.5</i></span>
+<span class="k-word k-mid" data-on="2" style="left:43.4cqi;top:0cqi">0.2 of noise</span>
+<span class="k-sign k-mid" data-on="3" style="left:56.15cqi;top:8.7cqi">=</span>
+<span class="k-tab" data-on="3" style="left:58.9cqi;top:4.3cqi;width:20cqi;height:14cqi"><i class="k-tile lit-y" data-lit="y:13:13" style="left:1.8cqi;top:0cqi;width:7.8cqi">0.5</i><i class="k-tile lit-y" data-lit="y:13:13" style="left:10.4cqi;top:0cqi;width:7.8cqi">0.4</i><i class="k-tile lit-y" data-lit="y:13:13" style="left:1.8cqi;top:7.4cqi;width:7.8cqi">0.4</i><i class="k-tile lit-y" data-lit="y:13:13" style="left:10.4cqi;top:7.4cqi;width:7.8cqi">0.5</i></span>
+<span class="k-word k-mid" data-on="3" style="left:68.9cqi;top:0cqi">first route</span>
+<span class="k-word" data-on="4" style="left:0cqi;top:21.6cqi">what happens to a qubit</span>
+<span class="k-rail" data-on="4" style="left:0cqi;top:25.2cqi;width:86.8cqi"></span>
+<span class="k-part c-p" data-on="4" style="left:0cqi;top:25.2cqi;width:73.78cqi">nothing: 0.85</span>
+<span class="k-part c-l" data-on="5" style="left:73.78cqi;top:25.2cqi;width:4.34cqi">X</span>
+<span class="k-part c-r" data-on="6" style="left:78.12cqi;top:25.2cqi;width:4.34cqi">Y</span>
+<span class="k-part c-r" data-on="7" style="left:82.46cqi;top:25.2cqi;width:4.34cqi">Z</span>
+<span class="k-word" data-on="8" style="left:0cqi;top:31.8cqi">what you have then</span>
+<span class="k-rail" data-on="8" style="left:0cqi;top:35.4cqi;width:86.8cqi"></span>
+<span class="k-part c-l" data-on="8" style="left:0cqi;top:35.4cqi;width:78.12cqi">plus: 0.9</span>
+<span class="k-part c-r" data-on="9" style="left:78.12cqi;top:35.4cqi;width:8.68cqi"></span>
+<span class="k-word k-end" data-on="9" style="left:86.8cqi;top:31.8cqi">minus: 0.1</span>
+<span class="k-tab" data-on="10" style="left:5.9cqi;top:47cqi;width:20cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:7.8cqi">0.5</i><i class="k-tile" style="left:10.4cqi;top:0cqi;width:7.8cqi">0.5</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:7.8cqi">0.5</i><i class="k-tile" style="left:10.4cqi;top:7.4cqi;width:7.8cqi">0.5</i></span>
+<span class="k-word k-mid" data-on="10" style="left:15.9cqi;top:42.7cqi">0.9 of plus</span>
+<span class="k-sign k-mid" data-on="11" style="left:28.65cqi;top:51.4cqi">+</span>
+<span class="k-tab" data-on="11" style="left:31.4cqi;top:47cqi;width:24cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:9.8cqi">0.5</i><i class="k-tile" style="left:12.4cqi;top:0cqi;width:9.8cqi">−0.5</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:9.8cqi">−0.5</i><i class="k-tile" style="left:12.4cqi;top:7.4cqi;width:9.8cqi">0.5</i></span>
+<span class="k-word k-mid" data-on="11" style="left:43.4cqi;top:42.7cqi">0.1 of minus</span>
+<span class="k-sign k-mid" data-on="12" style="left:58.15cqi;top:51.4cqi">=</span>
+<span class="k-tab" data-on="12" style="left:60.9cqi;top:47cqi;width:20cqi;height:14cqi"><i class="k-tile lit-y" data-lit="y:13:13" style="left:1.8cqi;top:0cqi;width:7.8cqi">0.5</i><i class="k-tile lit-y" data-lit="y:13:13" style="left:10.4cqi;top:0cqi;width:7.8cqi">0.4</i><i class="k-tile lit-y" data-lit="y:13:13" style="left:1.8cqi;top:7.4cqi;width:7.8cqi">0.4</i><i class="k-tile lit-y" data-lit="y:13:13" style="left:10.4cqi;top:7.4cqi;width:7.8cqi">0.5</i></span>
+<span class="k-word k-mid" data-on="12" style="left:70.9cqi;top:42.7cqi">second route</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">What comes out when q = 0.2?</span><span class="k-sum hide" data-on="1 3"><span>0.8 × <span class="mx" role="img" aria-label="0.5, 0.5; 0.5, 0.5" style="--c:2"><i>0.5</i><i>0.5</i><i>0.5</i><i>0.5</i></span> + 0.2 × <span class="mx" role="img" aria-label="0.5, 0; 0, 0.5" style="--c:2"><i>0.5</i><i>0</i><i>0</i><i>0.5</i></span> = <span class="mx" role="img" aria-label="0.5, 0.4; 0.4, 0.5" style="--c:2"><i>0.5</i><i>0.4</i><i>0.4</i><i>0.5</i></span></span></span><span class="k-sum hide" data-on="4 7">0.85 + 3 × 0.05 = 1</span><span class="k-sum hide" data-on="8 9">0.85 + 0.05 = 0.9 and 0.05 + 0.05 = 0.1</span><span class="k-sum hide" data-on="10 12"><span>0.9 × <span class="mx" role="img" aria-label="0.5, 0.5; 0.5, 0.5" style="--c:2"><i>0.5</i><i>0.5</i><i>0.5</i><i>0.5</i></span> + 0.1 × <span class="mx" role="img" aria-label="0.5, −0.5; −0.5, 0.5" style="--c:2"><i>0.5</i><i>−0.5</i><i>−0.5</i><i>0.5</i></span> = <span class="mx" role="img" aria-label="0.5, 0.4; 0.4, 0.5" style="--c:2"><i>0.5</i><i>0.4</i><i>0.4</i><i>0.5</i></span></span></span><span class="k-sum" data-on="13">arrow: (0.8, 0, 0)</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="13">The same table</span>
+</div>
+<ol class="script" hidden><li>Plus goes through the depolarizing channel. You work out the result by two routes.</li><li>First route: 0.8 of plus stays, and the rest is replaced by the centre of the ball.</li><li>Second route: nothing happens with chance 0.85, and X, Y and Z come with chance 0.05 each.</li><li>X leaves plus as it is, so it counts with the 0.85. Y and Z both turn plus into minus.</li><li>Nine parts of plus and one part of minus make this table.</li><li>Both routes end at the same table. A reading along X still says plus nine times in ten.</li></ol>
+<figcaption>The first route is on top and the second one below it. Light blue stands for plus and red for minus.</figcaption>
+</figure>
 <ol>
 <li>From (28): 0.8 × <span class="mx" role="img" aria-label="0.5, 0.5; 0.5, 0.5" style="--c:2"><i>0.5</i><i>0.5</i><i>0.5</i><i>0.5</i></span> + 0.2 × <span class="mx" role="img" aria-label="0.5, 0; 0, 0.5" style="--c:2"><i>0.5</i><i>0</i><i>0</i><i>0.5</i></span> = <span class="mx" role="img" aria-label="0.5, 0.4; 0.4, 0.5" style="--c:2"><i>0.5</i><i>0.4</i><i>0.4</i><i>0.5</i></span>.</li>
 <li>From (29), nothing happens with chance 0.85, and each of X, Y and Z has the chance 0.05.</li>
@@ -67,6 +238,35 @@
 <p class="answer"><b>Answer</b> the same table by both routes, with the arrow (0.8, 0, 0). A reading along X gives the answer plus nine times in ten.</p>
 <h2 id="example-5"><i>Example 5</i><span>Reading a fingerprint</span></h2>
 <p>A lab sends half of a perfect pair through an unknown channel and finds the table <span class="mx" role="img" aria-label="0.5, 0, 0, 0.4; 0, 0, 0, 0; 0, 0, 0, 0; 0.4, 0, 0, 0.5" style="--c:4"><i>0.5</i><i>0</i><i>0</i><i>0.4</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0.4</i><i>0</i><i>0</i><i>0.5</i></span>. You want to know which channel it is.</p>
+<figure data-scene="steps" id="scene-5" data-stops="0 2 4 6 8 9">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:56.0cqi">
+<span class="k-tab" data-on="0" style="left:0cqi;top:4.3cqi;width:37.2cqi;height:28.8cqi"><i class="k-tile" data-lit="y:1:2" style="left:1.8cqi;top:0cqi;width:7.8cqi">0.5</i><i class="k-tile" data-lit="y:1:2" style="left:10.4cqi;top:0cqi;width:7.8cqi">0</i><i class="k-tile" data-lit="y:5:6" style="left:19cqi;top:0cqi;width:7.8cqi">0</i><i class="k-tile" data-lit="y:5:6" style="left:27.6cqi;top:0cqi;width:7.8cqi">0.4</i><i class="k-tile" data-lit="y:1:2" style="left:1.8cqi;top:7.4cqi;width:7.8cqi">0</i><i class="k-tile" data-lit="y:1:2" style="left:10.4cqi;top:7.4cqi;width:7.8cqi">0</i><i class="k-tile" data-lit="y:5:6" style="left:19cqi;top:7.4cqi;width:7.8cqi">0</i><i class="k-tile" data-lit="y:5:6" style="left:27.6cqi;top:7.4cqi;width:7.8cqi">0</i><i class="k-tile" style="left:1.8cqi;top:14.8cqi;width:7.8cqi">0</i><i class="k-tile" style="left:10.4cqi;top:14.8cqi;width:7.8cqi">0</i><i class="k-tile" data-lit="y:3:4" style="left:19cqi;top:14.8cqi;width:7.8cqi">0</i><i class="k-tile" data-lit="y:3:4" style="left:27.6cqi;top:14.8cqi;width:7.8cqi">0</i><i class="k-tile" style="left:1.8cqi;top:22.2cqi;width:7.8cqi">0.4</i><i class="k-tile" style="left:10.4cqi;top:22.2cqi;width:7.8cqi">0</i><i class="k-tile" data-lit="y:3:4" style="left:19cqi;top:22.2cqi;width:7.8cqi">0</i><i class="k-tile" data-lit="y:3:4" style="left:27.6cqi;top:22.2cqi;width:7.8cqi">0.5</i></span>
+<span class="k-word k-mid" data-on="0" style="left:18.6cqi;top:0cqi">what the lab finds</span>
+<span class="k-stick c-y dash" data-on="0" style="left:18.6cqi;top:3.4cqi;width:30.6cqi;--t:90.00deg"></span>
+<span class="k-stick c-y dash" data-on="0" style="left:0.8cqi;top:18.7cqi;width:35.6cqi;--t:0.00deg"></span>
+<span class="k-tab" data-on="2" style="left:2cqi;top:41.7cqi;width:16.8cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:6.2cqi">1</i><i class="k-tile" style="left:8.8cqi;top:0cqi;width:6.2cqi">0</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:6.2cqi">0</i><i class="k-tile" style="left:8.8cqi;top:7.4cqi;width:6.2cqi">0</i></span>
+<span class="k-word k-mid" data-on="2" style="left:10.4cqi;top:37.4cqi">0 turns into</span>
+<span class="k-tab" data-on="4" style="left:31cqi;top:41.7cqi;width:16.8cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:6.2cqi">0</i><i class="k-tile" style="left:8.8cqi;top:0cqi;width:6.2cqi">0</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:6.2cqi">0</i><i class="k-tile" style="left:8.8cqi;top:7.4cqi;width:6.2cqi">1</i></span>
+<span class="k-word k-mid" data-on="4" style="left:39.4cqi;top:37.4cqi">1 turns into</span>
+<span class="k-tab" data-on="6" style="left:60cqi;top:41.7cqi;width:18.4cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:6.2cqi">0</i><i class="k-tile" style="left:8.8cqi;top:0cqi;width:7.8cqi">0.8</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:6.2cqi">0</i><i class="k-tile" style="left:8.8cqi;top:7.4cqi;width:7.8cqi">0</i></span>
+<span class="k-word k-mid" data-on="6" style="left:69.2cqi;top:37.4cqi">the corner turns into</span>
+<span class="k-word" data-on="7" style="left:44cqi;top:6cqi">what is left of a corner</span>
+<span class="k-rail" data-on="7" style="left:44cqi;top:9.6cqi;width:42.8cqi"></span>
+<span class="k-part c-p" data-on="7" style="left:44cqi;top:9.6cqi;width:34.24cqi">0.8</span>
+<span class="k-part c-r" data-on="7" style="left:78.24cqi;top:9.6cqi;width:8.56cqi"></span>
+<span class="k-card" data-on="8" style="left:44cqi;top:18.6cqi">flip chance f = 0.1</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">Which channel is it?</span><span class="k-sum hide" data-on="1 2"><span>2 × <span class="mx" role="img" aria-label="0.5, 0; 0, 0" style="--c:2"><i>0.5</i><i>0</i><i>0</i><i>0</i></span> = <span class="mx" role="img" aria-label="1, 0; 0, 0" style="--c:2"><i>1</i><i>0</i><i>0</i><i>0</i></span></span></span><span class="k-sum hide" data-on="3 4"><span>2 × <span class="mx" role="img" aria-label="0, 0; 0, 0.5" style="--c:2"><i>0</i><i>0</i><i>0</i><i>0.5</i></span> = <span class="mx" role="img" aria-label="0, 0; 0, 1" style="--c:2"><i>0</i><i>0</i><i>0</i><i>1</i></span></span></span><span class="k-sum hide" data-on="5 6"><span>2 × <span class="mx" role="img" aria-label="0, 0.4; 0, 0" style="--c:2"><i>0</i><i>0.4</i><i>0</i><i>0</i></span> = <span class="mx" role="img" aria-label="0, 0.8; 0, 0" style="--c:2"><i>0</i><i>0.8</i><i>0</i><i>0</i></span></span></span><span class="k-sum hide" data-on="7 8">1 − 2 × 0.1 = 0.8</span><span class="k-sum" data-on="9">1 − 2f = 0.8, so f = 0.1</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="9">Phase flip, 1 in 10</span>
+</div>
+<ol class="script" hidden><li>A lab sends half of a perfect pair through an unknown channel and finds this table. Read it block by block.</li><li>The upper left block, times 2, shows what becomes of a 0. It stays a 0.</li><li>The lower right block shows what becomes of a 1. It stays a 1.</li><li>The upper right block belongs to the corner of a table. Only 0.8 of the corner comes through.</li><li>A channel that keeps the diagonal and multiplies the corners by 1 − 2f is the phase flip channel. Here f is 0.1.</li><li>One state, measured often enough, has told you what the channel does to every input.</li></ol>
+<figcaption>The dashed lines cut the large table into its four blocks. The three small tables are twice the blocks.</figcaption>
+</figure>
 <ol>
 <li>The upper left block times 2 is <span class="mx" role="img" aria-label="1, 0; 0, 0" style="--c:2"><i>1</i><i>0</i><i>0</i><i>0</i></span>. By (35) the channel leaves a qubit in 0 as it is.</li>
 <li>The lower right block times 2 is <span class="mx" role="img" aria-label="0, 0; 0, 1" style="--c:2"><i>0</i><i>0</i><i>0</i><i>1</i></span>. A qubit in 1 stays as it is too.</li>
@@ -82,6 +282,7 @@
 <div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
 </footer>
 </div>
-<script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=b99fd96f"></script>
 </body>
 </html>

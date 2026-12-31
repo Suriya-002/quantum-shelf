@@ -45,3 +45,7 @@ A page asks for `site.css?v=094e0f76`, where the eight characters come from what
 ## A small fourth font for the maths signs (December 2026)
 
 The three fonts of the site have no Greek letters, no pointed brackets and no ≤, so those used to come from whatever font the reader's system had. A cut of Noto Sans Math with 57 signs (7 KB) now covers them. A sign that is not in the cut falls back to the system font again, so a new one has to be added to the cut.
+
+## The scenes of the worked examples are written as text (December 2026)
+
+I find a worked example much easier to follow when I can watch it, so each one gets a scene with one step for each of its lines. Drawing every scene by hand, as I do for the lessons, would mean two files for each example and hundreds of files in the end. So these scenes are a list of pieces inside the examples file, next to the lines they belong to, and `stage.py` turns the list into a picture. The lengths and angles come from the numbers in the list. The cost is that a scene can only show what `stage.py` knows how to draw, and a new kind of piece means a change to that file and to the stylesheet.

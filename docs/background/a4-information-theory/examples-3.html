@@ -7,7 +7,7 @@
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
-<link rel="stylesheet" href="../../theme/site.css?v=daca00bc">
+<link rel="stylesheet" href="../../theme/site.css?v=244473ee">
 </head>
 <body data-root="../../">
 <div class="page">
@@ -30,6 +30,46 @@
 <h1>Compression: why entropy is the limit, and how to build the best code</h1>
 <h2 id="example-1"><i>Example 1</i><span>Which of these codes can be read?</span></h2>
 <p>Your colleague shows you three codes and asks which of them she can use. The first has the words 0, 10 and 11. The second has the words 0, 01 and 11. The third has five words, 00, 01, 10, 110 and 111. For each one you want to know whether it can be read as it arrives, and how much of the budget it spends.</p>
+<figure data-scene="steps" id="scene-1" data-stops="0 3 8 9 14 15">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:54.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">first code: 0, 10, 11</span>
+<span class="k-rail" data-on="0" style="left:0cqi;top:3.6cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="1" style="left:0cqi;top:3.6cqi;width:43.4cqi">0</span>
+<span class="k-part c-l" data-on="2" style="left:43.4cqi;top:3.6cqi;width:21.7cqi">10</span>
+<span class="k-part c-b" data-on="3" style="left:65.1cqi;top:3.6cqi;width:21.7cqi">11</span>
+<span class="k-word" data-on="0" style="left:0cqi;top:11.4cqi">second code: 0, 01, 11</span>
+<span class="k-rail" data-on="0" style="left:0cqi;top:15cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="4" style="left:0cqi;top:15cqi;width:43.4cqi">0</span>
+<span class="k-part c-_" data-on="9" style="left:43.4cqi;top:15cqi;width:21.7cqi">empty</span>
+<span class="k-part c-b" data-on="6" style="left:65.1cqi;top:15cqi;width:21.7cqi">11</span>
+<span class="k-word" data-on="0" style="left:0cqi;top:28.4cqi">third code: 00, 01, 10, 110, 111</span>
+<span class="k-rail" data-on="0" style="left:0cqi;top:32cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="10" style="left:0cqi;top:32cqi;width:21.7cqi">00</span>
+<span class="k-part c-r" data-on="11" style="left:21.7cqi;top:32cqi;width:21.7cqi">01</span>
+<span class="k-part c-l" data-on="12" style="left:43.4cqi;top:32cqi;width:21.7cqi">10</span>
+<span class="k-part c-g" data-on="13" style="left:65.1cqi;top:32cqi;width:10.85cqi">110</span>
+<span class="k-part c-b" data-on="14" style="left:75.95cqi;top:32cqi;width:10.85cqi">111</span>
+<span class="k-box c-r" data-on="5" style="left:21.7cqi;top:20.8cqi;width:21.7cqi;height:5.2cqi">01</span>
+<span class="k-word" data-on="7" style="left:0cqi;top:41.6cqi">0 and four 1s</span>
+<span class="k-box c-y" data-on="7" style="left:26cqi;top:40.4cqi;width:5.4cqi;height:5.4cqi">0</span>
+<span class="k-box c-b" data-on="7" style="left:32.2cqi;top:40.4cqi;width:10.8cqi;height:5.4cqi">11</span>
+<span class="k-box c-b" data-on="7" style="left:43.8cqi;top:40.4cqi;width:10.8cqi;height:5.4cqi">11</span>
+<span class="k-word" data-on="8" style="left:0cqi;top:49cqi">0 and five 1s</span>
+<span class="k-box c-r" data-on="8" style="left:26cqi;top:47.8cqi;width:10.8cqi;height:5.4cqi">01</span>
+<span class="k-box c-b" data-on="8" style="left:37.6cqi;top:47.8cqi;width:10.8cqi;height:5.4cqi">11</span>
+<span class="k-box c-b" data-on="8" style="left:49.2cqi;top:47.8cqi;width:10.8cqi;height:5.4cqi">11</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">Which of them can be read as they arrive?</span><span class="k-sum hide" data-on="1 3">1/2 + 1/4 + 1/4 = 1</span><span class="k-sum hide" data-on="4 8">0 is the start of 01</span><span class="k-sum hide" data-on="9 9">1/2 + 1/4 + 1/4 = 1</span><span class="k-sum hide" data-on="10 14">1/4 + 1/4 + 1/4 + 1/8 + 1/8 = 1</span><span class="k-sum" data-on="15">all three spend a budget of 1</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="15">First and third: yes</span>
+</div>
+<ol class="script" hidden><li>Your colleague shows you three codes. Every word owns a piece of the bar, as in Step 2.</li><li>In the first code no word is the start of another. The three pieces lie side by side and fill the bar, so it can be read.</li><li>In the second code 0 is the start of 01, so the piece of 01 lies under the piece of 0. Your friend reads a 0 and then 1s, and he cannot name the first letter before he has counted them all.</li><li>The budget of the second code is 1 as well. One quarter of its bar is used twice, and another quarter stays empty.</li><li>In the third code the five pieces lie side by side again. It can be read, and it spends the whole budget too.</li><li>A budget of 1 says that words with these lengths can be chosen well. It does not say that every choice is a good one.</li></ol>
+<figcaption>The two rows at the bottom show what your friend may have in front of him. Both start with a 0 and go on with 1s, and only the number of 1s tells the two messages apart.</figcaption>
+</figure>
 <ol>
 <li>First code. None of 0, 10 and 11 is the start of another, so by Step 1 it can be read. Its budget is 1/2 + 1/4 + 1/4 = 1.</li>
 <li>Second code. The word 0 is the start of the word 01, so it fails the test of Step 1. Let&rsquo;s say your friend reads a 0 and then a long run of 1s. If the run has an even number of 1s, the disk held the first word and then the third word again and again. If the run has an odd number of 1s, it held the second word and then the third word again and again. So he cannot name even the first letter until he has counted the run to its end.</li>
@@ -39,6 +79,75 @@
 <p class="answer"><b>Answer</b> the first and the third code can be read as they arrive, and the second cannot, although all three spend a budget of exactly 1. Lines 2 and 3 show what the budget rule (30) does and does not say. It says that words with the lengths 1, 2 and 2 can be chosen so that none starts another, and the first code is such a choice. It does not say that every choice of words with those lengths works. On the bar, the second code puts the piece of 01 inside the piece of 0 and leaves the piece of 10 empty.</p>
 <h2 id="example-2"><i>Example 2</i><span>A code from its lengths</span></h2>
 <p>In Step 4 the five lines of your build system got the rounded lengths 2, 3, 3, 4 and 4. You want the words that go with those lengths, and you want to see with formula (31) where the 2.8 stored bits of that code go.</p>
+<figure data-scene="steps" id="scene-2" data-stops="0 1 6 9 12 18 19 20 21 22 23 24">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:65.0cqi">
+<span class="k-box c-y" data-on="0" style="left:0cqi;top:0cqi;width:16.4cqi;height:6.6cqi">PASS</span>
+<span class="k-box c-l" data-on="0" style="left:17.6cqi;top:0cqi;width:16.4cqi;height:6.6cqi">SKIP</span>
+<span class="k-box c-b" data-on="0" style="left:35.2cqi;top:0cqi;width:16.4cqi;height:6.6cqi">FLAKY</span>
+<span class="k-box c-r" data-on="0" style="left:52.8cqi;top:0cqi;width:16.4cqi;height:6.6cqi">FAIL</span>
+<span class="k-box c-g" data-on="0" style="left:70.4cqi;top:0cqi;width:16.4cqi;height:6.6cqi">TIMEOUT</span>
+<span class="k-word k-mid hide" data-on="0 0" style="left:8.2cqi;top:7.9cqi">2 bits</span>
+<span class="k-word k-mid hide" data-on="0 0" style="left:25.8cqi;top:7.9cqi">3 bits</span>
+<span class="k-word k-mid hide" data-on="0 0" style="left:43.4cqi;top:7.9cqi">3 bits</span>
+<span class="k-word k-mid hide" data-on="0 0" style="left:61cqi;top:7.9cqi">4 bits</span>
+<span class="k-word k-mid hide" data-on="0 0" style="left:78.6cqi;top:7.9cqi">4 bits</span>
+<span class="k-word k-mid hide" data-on="1 6" style="left:8.2cqi;top:7.9cqi">1/4</span>
+<span class="k-word k-mid hide" data-on="1 12" style="left:25.8cqi;top:7.9cqi">1/8</span>
+<span class="k-word k-mid hide" data-on="1 9" style="left:43.4cqi;top:7.9cqi">1/8</span>
+<span class="k-word k-mid hide" data-on="1 16" style="left:61cqi;top:7.9cqi">1/16</span>
+<span class="k-word k-mid hide" data-on="1 17" style="left:78.6cqi;top:7.9cqi">1/16</span>
+<span class="k-rail" data-on="2" style="left:0cqi;top:34cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="2" data-lit="y:7:9 y:19:19" style="left:0cqi;top:34cqi;width:21.7cqi"></span>
+<span class="k-part c-l" data-on="3" data-lit="y:13:18 y:19:19" style="left:21.7cqi;top:34cqi;width:10.85cqi"></span>
+<span class="k-part c-b" data-on="4" data-lit="y:10:12 y:19:19" style="left:32.55cqi;top:34cqi;width:10.85cqi"></span>
+<span class="k-part c-r" data-on="5" data-lit="y:15:18 y:19:19" style="left:43.4cqi;top:34cqi;width:5.42cqi"></span>
+<span class="k-part c-g" data-on="6" data-lit="y:15:18 y:19:19" style="left:48.82cqi;top:34cqi;width:5.42cqi"></span>
+<span class="k-word" data-on="2" style="left:0cqi;top:40.2cqi">0</span>
+<span class="k-word k-mid" data-on="2" style="left:21.7cqi;top:40.2cqi">1/4</span>
+<span class="k-word k-mid" data-on="4" style="left:43.4cqi;top:40.2cqi">1/2</span>
+<span class="k-word k-mid" data-on="6" style="left:54.9cqi;top:40.2cqi">5/8</span>
+<span class="k-word k-end" data-on="2" style="left:86.8cqi;top:40.2cqi">1</span>
+<span class="k-box c-p" data-on="7" data-lit="y:10:12" style="left:0cqi;top:14cqi;width:43cqi;height:4.4cqi">0</span>
+<span class="k-box c-p" data-on="8" style="left:0cqi;top:19cqi;width:21.3cqi;height:4.4cqi">0</span>
+<span class="k-card k-mid" data-on="9" style="left:8.2cqi;top:7.4cqi">00</span>
+<span class="k-box c-p" data-on="10" style="left:21.7cqi;top:19cqi;width:21.3cqi;height:4.4cqi">1</span>
+<span class="k-box c-p" data-on="11" style="left:32.55cqi;top:24cqi;width:10.45cqi;height:4.4cqi">1</span>
+<span class="k-card k-mid" data-on="12" style="left:43.4cqi;top:7.4cqi">011</span>
+<span class="k-box c-p" data-on="13" style="left:21.7cqi;top:24cqi;width:10.45cqi;height:4.4cqi">0</span>
+<span class="k-card k-mid" data-on="13" style="left:25.8cqi;top:7.4cqi">010</span>
+<span class="k-box c-p" data-on="14" style="left:43.4cqi;top:14cqi;width:43cqi;height:4.4cqi">1</span>
+<span class="k-box c-p" data-on="15" style="left:43.4cqi;top:19cqi;width:21.3cqi;height:4.4cqi">0</span>
+<span class="k-box c-p" data-on="15" style="left:43.4cqi;top:24cqi;width:10.45cqi;height:4.4cqi">0</span>
+<span class="k-box c-p" data-on="16" style="left:43.4cqi;top:29cqi;width:5.1cqi;height:4.4cqi">0</span>
+<span class="k-card k-mid" data-on="17" style="left:61cqi;top:7.4cqi">1000</span>
+<span class="k-box c-p" data-on="17" style="left:48.83cqi;top:29cqi;width:5.1cqi;height:4.4cqi">1</span>
+<span class="k-card k-mid" data-on="18" style="left:78.6cqi;top:7.4cqi">1001</span>
+<span class="k-word" data-on="20" style="left:0cqi;top:45.4cqi">shares of the filled part</span>
+<span class="k-rail" data-on="20" style="left:0cqi;top:49cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="20" data-lit="y:21:21" style="left:0cqi;top:49cqi;width:34.72cqi">0.4</span>
+<span class="k-part c-l" data-on="20" data-lit="y:21:21" style="left:34.72cqi;top:49cqi;width:17.36cqi">0.2</span>
+<span class="k-part c-b" data-on="20" data-lit="y:21:21" style="left:52.08cqi;top:49cqi;width:17.36cqi">0.2</span>
+<span class="k-part c-r" data-on="20" data-lit="y:21:21" style="left:69.44cqi;top:49cqi;width:8.68cqi">0.1</span>
+<span class="k-part c-g" data-on="20" data-lit="y:21:21" style="left:78.12cqi;top:49cqi;width:8.68cqi">0.1</span>
+<span class="k-word k-end" data-on="21" style="left:86.8cqi;top:45.4cqi">the true chances</span>
+<span class="k-rail" data-on="22" style="left:54.25cqi;top:34cqi;width:32.55cqi"></span>
+<span class="k-part c-_" data-on="22" style="left:54.25cqi;top:34cqi;width:32.55cqi">empty</span>
+<span class="k-word" data-on="23" style="left:0cqi;top:55.8cqi">stored bits per line</span>
+<span class="k-rail" data-on="23" style="left:0cqi;top:59.4cqi;width:86.8cqi"></span>
+<span class="k-part c-p" data-on="23" style="left:0cqi;top:59.4cqi;width:65.78cqi">2.122</span>
+<span class="k-part c-k" data-on="23" style="left:65.78cqi;top:59.4cqi;width:21.02cqi">0.678</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">five words = ?, where do the 2.8 stored bits go?</span><span class="k-sum hide" data-on="1 1"><span>1 ÷ 2<sup>2</sup> = 1/4, 1 ÷ 2<sup>3</sup> = 1/8 and 1 ÷ 2<sup>4</sup> = 1/16</span></span><span class="k-sum hide" data-on="2 6">the pieces end at 1/4, 3/8, 1/2, 9/16 and 5/8</span><span class="k-sum hide" data-on="7 9">left, left: PASS = 00</span><span class="k-sum hide" data-on="10 12">left, right, right: FLAKY = 011</span><span class="k-sum hide" data-on="13 18">SKIP = 010, FAIL = 1000, TIMEOUT = 1001</span><span class="k-sum hide" data-on="19 19">1/4 + 1/8 + 1/8 + 1/16 + 1/16 = 0.625</span><span class="k-sum hide" data-on="20 20">0.25 ÷ 0.625 = 0.4 and 0.125 ÷ 0.625 = 0.2</span><span class="k-sum hide" data-on="21 21">D(p ‖ q) = 0</span><span class="k-sum hide" data-on="22 22"><span>log<sub>2</sub> (1 ÷ 0.625) = log<sub>2</sub> 1.6 = 0.678</span></span><span class="k-sum hide" data-on="23 23">2.122 + 0 + 0.678 = 2.8</span><span class="k-sum" data-on="24">00, 010, 011, 1000 and 1001</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="24">All waste from the gap</span>
+</div>
+<ol class="script" hidden><li>Five lines, and for each one the length of its word is known. You want the words themselves.</li><li>Every stored bit halves the piece once more. A word of 2 stored bits owns 1/4 of the bar, a word of 3 owns 1/8 and a word of 4 owns 1/16.</li><li>Lay the five pieces on the bar from the left, the longest one first and each touching the one before it.</li><li>Now read a word off its piece by halving. PASS lies in the left half of the bar, and in the left half of that. Left is 0, so the word is 00.</li><li>The piece of FLAKY lies in the left half, then in the right half of that, and then in the right half again. Its word is 011.</li><li>The other three go the same way. Every word is the path down to its piece.</li><li>The five pieces spend 0.625 of the budget.</li><li>Stretch the filled part to the full width, and each line has its share of it.</li><li>These shares are exactly the true chances of the five lines. So the lengths fit the source, and nothing is wasted here.</li><li>The rest of the bar stays empty, and that costs 0.678 stored bits per line.</li><li>The entropy, the waste from wrong shares and the cost of the empty part add up to 2.8 stored bits.</li><li>The proportions are right and the bar is not full. All of the 0.678 stored bits that this code wastes come from the empty end.</li></ol>
+<figcaption>The white strips halve the bar again and again, 0 for left and 1 for right. A word is what you read on the way down to its piece.</figcaption>
+</figure>
 <ol>
 <li>The lengths are sorted already. By Step 2 their pieces have the lengths 1/4, 1/8, 1/8, 1/16 and 1/16.</li>
 <li>Lay them on the bar from the left. The first runs from 0 to 1/4. The second runs from 1/4 to 3/8, the third from 3/8 to 1/2, the fourth from 1/2 to 9/16 and the fifth from 9/16 to 5/8.</li>
@@ -54,6 +163,63 @@
 <p class="answer"><b>Answer</b> the words are 00, 010, 011, 1000 and 1001, and the code spends 2.8 stored bits per line. Line 8 shows that the rounded lengths have exactly the right proportions for this source. All of the 0.678 stored bits that the code wastes come from the three eighths of the bar that it leaves empty, from 5/8 to 1.</p>
 <h2 id="example-3"><i>Example 3</i><span>The answers of a web server</span></h2>
 <p>Your web server writes one status into its log for every request. Let&rsquo;s say 200 comes with chance 0.5, 304 with 0.2, 404 with 0.125, 301 with 0.1, 500 with 0.05 and 503 with 0.025. With six different statuses the plain code needs three stored bits for each, because two stored bits tell only four things apart. You want the best code, its average, and the entropy to compare it with.</p>
+<figure data-scene="steps" id="scene-3" data-stops="0 5 11 13 14 15 16 17">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:67.0cqi">
+<span class="k-stick c-p" data-on="1" style="left:63cqi;top:50.2cqi;width:12cqi;--t:156.43deg"></span>
+<span class="k-stick c-p" data-on="1" style="left:63cqi;top:50.2cqi;width:12.92cqi;--t:21.80deg"></span>
+<span class="k-stick c-p" data-on="2" style="left:52cqi;top:39.2cqi;width:12cqi;--t:156.43deg"></span>
+<span class="k-stick c-p" data-on="2" style="left:52cqi;top:39.2cqi;width:12cqi;--t:23.57deg"></span>
+<span class="k-stick c-p" data-on="3" style="left:41cqi;top:28.2cqi;width:12cqi;--t:156.43deg"></span>
+<span class="k-stick c-p" data-on="3" style="left:41cqi;top:28.2cqi;width:12cqi;--t:23.57deg"></span>
+<span class="k-stick c-p" data-on="4" style="left:30cqi;top:17.2cqi;width:12cqi;--t:156.43deg"></span>
+<span class="k-stick c-p" data-on="4" style="left:30cqi;top:17.2cqi;width:12cqi;--t:23.57deg"></span>
+<span class="k-stick c-p" data-on="5" style="left:19cqi;top:6.2cqi;width:11.45cqi;--t:155.22deg"></span>
+<span class="k-stick c-p" data-on="5" style="left:19cqi;top:6.2cqi;width:12cqi;--t:23.57deg"></span>
+<span class="k-box c-l" data-on="0" data-lit="y:14:14 y:15:15" style="left:0.4cqi;top:11cqi;width:16.4cqi;height:6.2cqi">200: 0.5</span>
+<span class="k-box c-l" data-on="0" data-lit="y:14:14 y:15:15" style="left:10.8cqi;top:22cqi;width:16.4cqi;height:6.2cqi">304: 0.2</span>
+<span class="k-box c-l" data-on="0" data-lit="y:14:14 y:15:15" style="left:20.8cqi;top:33cqi;width:18.4cqi;height:6.2cqi">404: 0.125</span>
+<span class="k-box c-l" data-on="0" data-lit="y:14:14 y:15:15" style="left:32.8cqi;top:44cqi;width:16.4cqi;height:6.2cqi">301: 0.1</span>
+<span class="k-box c-l" data-on="0" data-lit="y:14:14 y:15:15" style="left:43cqi;top:55cqi;width:17.6cqi;height:6.2cqi">500: 0.05</span>
+<span class="k-box c-l" data-on="0" data-lit="y:14:14 y:15:15" style="left:65.4cqi;top:55cqi;width:19.2cqi;height:6.2cqi">503: 0.025</span>
+<span class="k-box c-y" data-on="1" data-lit="y:12:13" style="left:57.4cqi;top:44cqi;width:11.2cqi;height:6.2cqi">0.075</span>
+<span class="k-box c-y" data-on="2" data-lit="y:12:13" style="left:46.4cqi;top:33cqi;width:11.2cqi;height:6.2cqi">0.175</span>
+<span class="k-box c-y" data-on="3" data-lit="y:12:13" style="left:35.4cqi;top:22cqi;width:11.2cqi;height:6.2cqi">0.3</span>
+<span class="k-box c-y" data-on="4" data-lit="y:12:13" style="left:24.4cqi;top:11cqi;width:11.2cqi;height:6.2cqi">0.5</span>
+<span class="k-box c-y" data-on="5" data-lit="y:12:13" style="left:13.4cqi;top:0cqi;width:11.2cqi;height:6.2cqi">1</span>
+<span class="k-word k-mid" data-on="6" style="left:11cqi;top:4.6cqi">0</span>
+<span class="k-word k-mid" data-on="6" style="left:27.4cqi;top:4.6cqi">1</span>
+<span class="k-card k-mid" data-on="6" style="left:6.6cqi;top:17.9cqi">0</span>
+<span class="k-word k-mid" data-on="7" style="left:21.6cqi;top:15.6cqi">0</span>
+<span class="k-word k-mid" data-on="7" style="left:38.4cqi;top:15.6cqi">1</span>
+<span class="k-card k-mid" data-on="7" style="left:16.6cqi;top:28.9cqi">10</span>
+<span class="k-word k-mid" data-on="8" style="left:32.6cqi;top:26.6cqi">0</span>
+<span class="k-word k-mid" data-on="8" style="left:49.4cqi;top:26.6cqi">1</span>
+<span class="k-card k-mid" data-on="8" style="left:27cqi;top:39.9cqi">110</span>
+<span class="k-word k-mid" data-on="9" style="left:43.6cqi;top:37.6cqi">0</span>
+<span class="k-word k-mid" data-on="9" style="left:60.4cqi;top:37.6cqi">1</span>
+<span class="k-card k-mid" data-on="9" style="left:37.4cqi;top:50.9cqi">1110</span>
+<span class="k-word k-mid" data-on="10" style="left:54.6cqi;top:48.6cqi">0</span>
+<span class="k-word k-mid" data-on="10" style="left:72cqi;top:48.6cqi">1</span>
+<span class="k-card k-mid" data-on="10" style="left:51.8cqi;top:61.9cqi">11110</span>
+<span class="k-card k-mid" data-on="11" style="left:75cqi;top:61.9cqi">11111</span>
+<span class="k-word" data-on="13" style="left:50cqi;top:0cqi">stored bits, out of 3</span>
+<span class="k-rail" data-on="13" style="left:50cqi;top:3.6cqi;width:36.8cqi"></span>
+<span class="k-part c-g" data-on="13" style="left:50cqi;top:3.6cqi;width:25.15cqi">2.05</span>
+<span class="k-word" data-on="16" style="left:50cqi;top:10.4cqi">the entropy</span>
+<span class="k-rail" data-on="16" style="left:50cqi;top:14cqi;width:36.8cqi"></span>
+<span class="k-part c-k" data-on="16" style="left:50cqi;top:14cqi;width:24.79cqi">2.021</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">the best code = ?, the entropy = ?</span><span class="k-sum hide" data-on="1 5">0.025 + 0.05 = 0.075, then 0.175, 0.3, 0.5 and 1</span><span class="k-sum hide" data-on="6 11">left is 0 and right is 1</span><span class="k-sum hide" data-on="12 13">0.075 + 0.175 + 0.3 + 0.5 + 1 = 2.05</span><span class="k-sum hide" data-on="14 14">0.5 + 0.4 + 0.375 + 0.4 + 0.25 + 0.125 = 2.05</span><span class="k-sum hide" data-on="15 15">1, 2.322, 3, 3.322, 4.322 and 5.322 bits</span><span class="k-sum hide" data-on="16 16">0.5 + 0.4644 + 0.375 + 0.3322 + 0.2161 + 0.13305 = 2.021</span><span class="k-sum" data-on="17">2.05 − 2.021 = 0.029</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="17">2.05 stored bits</span>
+</div>
+<ol class="script" hidden><li>Your web server writes one of six statuses for every request. The number behind each one is its chance.</li><li>Huffman's method joins the two smallest cards into one and writes the sum of their chances on it. Then it takes the two smallest again, until one card is left.</li><li>Now go down from the top and take the cards apart again. Every branch to the left adds a 0 to the word and every branch to the right a 1.</li><li>The average is the sum of the five yellow cards, 2.05 stored bits. The plain code would spend 3.</li><li>Check it the long way. Take the chance of every status times the length of its word, and add. It is 2.05 again.</li><li>Now the limit. The information in the six statuses runs from 1 bit for 200 to 5.322 bits for 503.</li><li>Weigh them by the chances and add. The entropy is 2.021 bits.</li><li>The best code is 0.029 above the limit. As long as you handle one status at a time, nothing closes that gap.</li></ol>
+<figcaption>The blue cards are the statuses and the yellow ones come from the merges. Under each status stands its word.</figcaption>
+</figure>
 <ol>
 <li>Huffman&rsquo;s method, from Step 6. The table lists the merges.</li>
 </ol>
@@ -109,6 +275,67 @@
 <p class="answer"><b>Answer</b> the words are 0, 10, 110, 1110, 11110 and 11111, and the code spends 2.05 stored bits per status where the plain code spends 3. The entropy is 2.021 bits, so the best code is 0.029 above the limit, and by (32) nothing that handles one status at a time can close that gap.</p>
 <h2 id="example-4"><i>Example 4</i><span>Three health check lines at a time</span></h2>
 <p>Step 5 gave 0.533 stored bits per line for blocks of three health check lines. You want to see where that number comes from. Write O for OK and F for FAIL.</p>
+<figure data-scene="steps" id="scene-4" data-stops="0 4 5 12 14 15 18 19 20">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:60.0cqi">
+<span class="k-stick c-p" data-on="6" style="left:76cqi;top:46cqi;width:6.8cqi;--t:143.97deg"></span>
+<span class="k-stick c-p" data-on="6" style="left:76cqi;top:46cqi;width:6.8cqi;--t:36.03deg"></span>
+<span class="k-stick c-p" data-on="7" style="left:54.5cqi;top:46cqi;width:6.4cqi;--t:141.34deg"></span>
+<span class="k-stick c-p" data-on="7" style="left:54.5cqi;top:46cqi;width:6.4cqi;--t:38.66deg"></span>
+<span class="k-stick c-p" data-on="8" style="left:65cqi;top:36cqi;width:11.24cqi;--t:159.15deg"></span>
+<span class="k-stick c-p" data-on="8" style="left:65cqi;top:36cqi;width:11.7cqi;--t:19.98deg"></span>
+<span class="k-stick c-p" data-on="9" style="left:56cqi;top:26cqi;width:9.85cqi;--t:156.04deg"></span>
+<span class="k-stick c-p" data-on="9" style="left:56cqi;top:26cqi;width:9.85cqi;--t:23.96deg"></span>
+<span class="k-stick c-p" data-on="10" style="left:23cqi;top:26cqi;width:8.94cqi;--t:153.43deg"></span>
+<span class="k-stick c-p" data-on="10" style="left:23cqi;top:26cqi;width:8.94cqi;--t:26.57deg"></span>
+<span class="k-stick c-p" data-on="11" style="left:40cqi;top:16cqi;width:17.46cqi;--t:166.76deg"></span>
+<span class="k-stick c-p" data-on="11" style="left:40cqi;top:16cqi;width:16.49cqi;--t:14.04deg"></span>
+<span class="k-stick c-p" data-on="12" style="left:24.5cqi;top:6cqi;width:16.01cqi;--t:165.53deg"></span>
+<span class="k-stick c-p" data-on="12" style="left:24.5cqi;top:6cqi;width:16.01cqi;--t:14.47deg"></span>
+<span class="k-box c-l lit-y" data-on="0" data-lit="y:5:5 y:16:18 y:19:19 y:20:20" style="left:3cqi;top:10cqi;width:12cqi;height:6cqi">OOO</span>
+<span class="k-box c-l" data-on="0" data-lit="y:5:5 y:19:19" style="left:10cqi;top:30cqi;width:10cqi;height:6cqi">OOF</span>
+<span class="k-box c-l" data-on="0" data-lit="y:5:5 y:19:19" style="left:26cqi;top:30cqi;width:10cqi;height:6cqi">OFO</span>
+<span class="k-box c-l" data-on="0" data-lit="y:5:5 y:19:19" style="left:42cqi;top:30cqi;width:10cqi;height:6cqi">FOO</span>
+<span class="k-box c-b" data-on="0" data-lit="y:5:5 y:19:19" style="left:45cqi;top:50cqi;width:9cqi;height:6cqi">OFF</span>
+<span class="k-box c-b" data-on="0" data-lit="y:5:5 y:19:19" style="left:55cqi;top:50cqi;width:9cqi;height:6cqi">FOF</span>
+<span class="k-box c-b" data-on="0" data-lit="y:5:5 y:19:19" style="left:66cqi;top:50cqi;width:9cqi;height:6cqi">FFO</span>
+<span class="k-box c-b" data-on="0" data-lit="y:5:5 y:19:19" style="left:77cqi;top:50cqi;width:9cqi;height:6cqi">FFF</span>
+<span class="k-word k-mid" data-on="1" style="left:9cqi;top:16.6cqi">0.729</span>
+<span class="k-word k-mid" data-on="2" style="left:15cqi;top:36.6cqi">0.081</span>
+<span class="k-word k-mid" data-on="2" style="left:31cqi;top:36.6cqi">0.081</span>
+<span class="k-word k-mid" data-on="2" style="left:46.6cqi;top:36.6cqi">0.081</span>
+<span class="k-word k-mid" data-on="3" style="left:49.5cqi;top:56.6cqi">0.009</span>
+<span class="k-word k-mid" data-on="3" style="left:59.5cqi;top:56.6cqi">0.009</span>
+<span class="k-word k-mid" data-on="3" style="left:70.5cqi;top:56.6cqi">0.009</span>
+<span class="k-word k-mid" data-on="4" style="left:81.5cqi;top:56.6cqi">0.001</span>
+<span class="k-box c-y" data-on="6" data-lit="y:13:14" style="left:70.4cqi;top:40cqi;width:11.2cqi;height:6cqi">0.010</span>
+<span class="k-box c-y" data-on="7" data-lit="y:13:14" style="left:48.9cqi;top:40cqi;width:11.2cqi;height:6cqi">0.018</span>
+<span class="k-box c-y" data-on="8" data-lit="y:13:14" style="left:59.4cqi;top:30cqi;width:11.2cqi;height:6cqi">0.028</span>
+<span class="k-box c-y" data-on="9" data-lit="y:13:14" style="left:50.4cqi;top:20cqi;width:11.2cqi;height:6cqi">0.109</span>
+<span class="k-box c-y" data-on="10" data-lit="y:13:14" style="left:17.4cqi;top:20cqi;width:11.2cqi;height:6cqi">0.162</span>
+<span class="k-box c-y" data-on="11" data-lit="y:13:14" style="left:34.4cqi;top:10cqi;width:11.2cqi;height:6cqi">0.271</span>
+<span class="k-box c-y" data-on="12" data-lit="y:13:14" style="left:18.9cqi;top:0cqi;width:11.2cqi;height:6cqi">1</span>
+<span class="k-word" data-on="14" style="left:52cqi;top:0cqi">one block, out of 3</span>
+<span class="k-rail" data-on="14" style="left:52cqi;top:3.6cqi;width:34.8cqi"></span>
+<span class="k-part c-g" data-on="14" style="left:52cqi;top:3.6cqi;width:18.54cqi">1.598</span>
+<span class="k-word" data-on="15" style="left:52cqi;top:9.2cqi">one line, out of 1</span>
+<span class="k-rail" data-on="15" style="left:52cqi;top:12.8cqi;width:34.8cqi"></span>
+<span class="k-part c-g" data-on="15" style="left:52cqi;top:12.8cqi;width:18.55cqi">0.533</span>
+<span class="k-part c-_" data-on="20" style="left:70.55cqi;top:12.8cqi;width:16.25cqi">saved</span>
+<span class="k-card" data-on="16" style="left:0cqi;top:42.8cqi">OOO: 1 stored bit</span>
+<span class="k-card" data-on="17" style="left:0cqi;top:48.6cqi">one F: 3 stored bits</span>
+<span class="k-card" data-on="18" style="left:0cqi;top:54.4cqi">the others: 5</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">stored bits per line = ?</span><span class="k-sum hide" data-on="1 4">0.9 × 0.9 × 0.9 = 0.729 and 0.9 × 0.9 × 0.1 = 0.081</span><span class="k-sum hide" data-on="5 5">0.729 + 3 × 0.081 + 3 × 0.009 + 0.001 = 1</span><span class="k-sum hide" data-on="6 12">0.001 + 0.009 = 0.010 is the first of seven merges</span><span class="k-sum hide" data-on="13 14">0.010 + 0.018 + 0.028 + 0.109 + 0.162 + 0.271 + 1 = 1.598</span><span class="k-sum hide" data-on="15 15">1.598 ÷ 3 = 0.533</span><span class="k-sum hide" data-on="16 18">lengths: 1, 3, 3, 3, 5, 5, 5 and 5</span><span class="k-sum hide" data-on="19 19">0.729 + 0.729 + 0.135 + 0.005 = 1.598</span><span class="k-sum" data-on="20">480 × 1.598 = 767.04 stored bits a day</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="20">0.533 per line</span>
+</div>
+<ol class="script" hidden><li>You give words to three lines of the health check at once. O is an OK and F is a FAIL, and there are eight kinds of block.</li><li>The chances multiply. Three OKs in a row have the chance 0.729, and every F in a block makes it nine times rarer.</li><li>The eight chances add up to 1.</li><li>Huffman's method again. Join the two smallest cards, and go on until one card is left. With eight cards that takes seven merges.</li><li>Add up the seven yellow cards, and you have the cost of a block, 1.598 stored bits on average.</li><li>A block has three lines, so one line costs 0.533 stored bits.</li><li>The length of a word is the number of merges above it. OOO has one, the blocks with one F have three, and the dark ones have five.</li><li>Chance times length, added over the eight blocks, gives 1.598 once more.</li><li>The quiet block OOO comes 729 times in a thousand and costs one stored bit. That one cheap word is where most of the saving comes from.</li></ol>
+<figcaption>The number under a block is its chance. The yellow cards come from the merges, the rarest blocks first.</figcaption>
+</figure>
 <ol>
 <li>The chances of the blocks, by rule 1b. OOO has 0.9 × 0.9 × 0.9 = 0.729. A block with one F, which is OOF, OFO or FOO, has 0.9 × 0.9 × 0.1 = 0.081. A block with two Fs, which is OFF, FOF or FFO, has 0.9 × 0.1 × 0.1 = 0.009. FFF has 0.1 × 0.1 × 0.1 = 0.001.</li>
 <li>Check with rule 1a: 0.729 + 3 × 0.081 + 3 × 0.009 + 0.001 = 0.729 + 0.243 + 0.027 + 0.001 = 1.</li>
@@ -168,7 +395,64 @@
 </ol>
 <p class="answer"><b>Answer</b> 1.598 stored bits per block of three, which is 0.533 per line, against an entropy of 0.469. A day has 1,440 ÷ 3 = 480 blocks, and 480 × 1.598 = 767.04, so it takes about 767 stored bits. The quiet block OOO turns up 729 times in a thousand and costs a single stored bit, and that one cheap word is where most of the saving comes from.</p>
 <h2 id="example-5"><i>Example 5</i><span>Counting the OK lines between two FAILs</span></h2>
-<p>Lesson 3 said you could store how many OK lines came before each FAIL. Let&rsquo;s say you write each count in four stored bits. Four stored bits can hold the numbers from 0 to 15, by (1), so you use 0 to 14 as counts and keep 15 as a signal that means &ldquo;fifteen OK lines, and the count goes on in the next four stored bits&rdquo;. You want the stored bits this takes for a day.</p>
+<p>Lesson 3 said you could store how many OK lines came before each FAIL. Let&rsquo;s say you write each count in four stored bits. Four stored bits can hold the numbers from 0 to 15, by (1), so you use 0 to 14 as counts and keep 15 as a signal that means &ldquo;fifteen OK lines, and the count goes on in the next four stored bits&rdquo;. If seven OK lines come before a FAIL, you write 0111. If seventeen come before it, you write 1111 for the first fifteen and 0010 for the other two. You want the stored bits this takes for a day.</p>
+<figure data-scene="steps" id="scene-5" data-stops="0 1 3 4 5 6 7 8 9">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:65.0cqi">
+<span class="k-grid" data-on="0" style="left:0cqi;top:0cqi;width:86.3cqi;height:2.2cqi"><i class="k-dot c-y" style="left:0cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:2.9cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:5.8cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:8.7cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:11.6cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:14.5cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:17.4cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-r" style="left:20.3cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:23.2cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:26.1cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:29cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:31.9cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:34.8cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:37.7cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:40.6cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:43.5cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:46.4cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:49.3cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:52.2cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:55.1cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:58cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:60.9cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:63.8cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:66.7cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:69.6cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-r" style="left:72.5cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:75.4cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:78.3cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:81.2cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i><i class="k-dot c-y" style="left:84.1cqi;top:0cqi;width:2.2cqi;height:2.2cqi"></i></span>
+<span class="k-box c-l" data-on="0" style="left:5.6cqi;top:4.4cqi;width:14cqi;height:5.4cqi">0111</span>
+<span class="k-box c-l" data-on="0" style="left:42.6cqi;top:4.4cqi;width:14cqi;height:5.4cqi">1111</span>
+<span class="k-box c-l" data-on="0" style="left:57.4cqi;top:4.4cqi;width:14cqi;height:5.4cqi">0010</span>
+<span class="k-floor" data-on="1" style="left:-0.8cqi;top:26.4cqi;width:88.4cqi"></span>
+<span class="k-col c-y" data-on="1" style="left:0cqi;top:14.4cqi;width:3.92cqi;height:12cqi"></span>
+<span class="k-word k-mid" data-on="1" style="left:1.96cqi;top:27.5cqi">0</span>
+<span class="k-col c-y" data-on="1" style="left:5.53cqi;top:15.6cqi;width:3.92cqi;height:10.8cqi"></span>
+<span class="k-col c-y" data-on="1" style="left:11.05cqi;top:16.68cqi;width:3.92cqi;height:9.72cqi"></span>
+<span class="k-col c-y" data-on="1" style="left:16.58cqi;top:17.65cqi;width:3.92cqi;height:8.75cqi"></span>
+<span class="k-col c-y" data-on="1" style="left:22.1cqi;top:18.53cqi;width:3.92cqi;height:7.87cqi"></span>
+<span class="k-col c-y" data-on="1" style="left:27.62cqi;top:19.31cqi;width:3.92cqi;height:7.09cqi"></span>
+<span class="k-word k-mid" data-on="1" style="left:29.59cqi;top:27.5cqi">5</span>
+<span class="k-col c-y" data-on="1" style="left:33.15cqi;top:20.02cqi;width:3.92cqi;height:6.38cqi"></span>
+<span class="k-col c-y" data-on="1" style="left:38.68cqi;top:20.66cqi;width:3.92cqi;height:5.74cqi"></span>
+<span class="k-col c-y" data-on="1" style="left:44.2cqi;top:21.23cqi;width:3.92cqi;height:5.17cqi"></span>
+<span class="k-col c-y" data-on="1" style="left:49.73cqi;top:21.75cqi;width:3.92cqi;height:4.65cqi"></span>
+<span class="k-col c-y" data-on="1" style="left:55.25cqi;top:22.22cqi;width:3.92cqi;height:4.18cqi"></span>
+<span class="k-word k-mid" data-on="1" style="left:57.21cqi;top:27.5cqi">10</span>
+<span class="k-col c-y" data-on="1" style="left:60.78cqi;top:22.63cqi;width:3.92cqi;height:3.77cqi"></span>
+<span class="k-col c-y" data-on="1" style="left:66.3cqi;top:23.01cqi;width:3.92cqi;height:3.39cqi"></span>
+<span class="k-col c-y" data-on="1" style="left:71.83cqi;top:23.35cqi;width:3.92cqi;height:3.05cqi"></span>
+<span class="k-col c-y" data-on="1" style="left:77.35cqi;top:23.65cqi;width:3.92cqi;height:2.75cqi"></span>
+<span class="k-col c-r" data-on="1" style="left:82.88cqi;top:23.93cqi;width:3.92cqi;height:2.47cqi"></span>
+<span class="k-word k-mid" data-on="1" style="left:84.84cqi;top:27.5cqi">15</span>
+<span class="k-word k-end" data-on="1" style="left:86.8cqi;top:13.4cqi">chance that the run is at least this long</span>
+<span class="k-word k-end" data-on="1" style="left:86.8cqi;top:20cqi">0.20589</span>
+<span class="k-word" data-on="2" style="left:0cqi;top:33.4cqi">groups for one FAIL, on average G</span>
+<span class="k-rail" data-on="2" style="left:0cqi;top:37cqi;width:86.8cqi"></span>
+<span class="k-part c-l" data-on="2" data-lit="y:4:4" style="left:0cqi;top:37cqi;width:43.4cqi">1</span>
+<span class="k-part c-_ hide" data-on="3 4" style="left:43.4cqi;top:37cqi;width:11.25cqi"><span class="k-out">0.20589 × G</span></span>
+<span class="k-box c-l" data-on="5" style="left:43.4cqi;top:37cqi;width:11.25cqi;height:5.2cqi"></span>
+<span class="k-word" data-on="5" style="left:56.4cqi;top:38cqi">G = 1.2593</span>
+<span class="k-word" data-on="6" style="left:0cqi;top:44cqi">stored bits for one FAIL</span>
+<span class="k-rail" data-on="6" style="left:0cqi;top:47.6cqi;width:86.8cqi"></span>
+<span class="k-part c-l" data-on="6" style="left:0cqi;top:47.6cqi;width:43.4cqi">4</span>
+<span class="k-part c-l" data-on="6" style="left:43.4cqi;top:47.6cqi;width:11.25cqi">1.037</span>
+<span class="k-word k-end" data-on="7" style="left:86.8cqi;top:44cqi">144 FAIL lines a day</span>
+<span class="k-word" data-on="8" style="left:0cqi;top:54.6cqi">stored bits for a day, out of 1,440</span>
+<span class="k-rail" data-on="8" style="left:0cqi;top:58.2cqi;width:86.8cqi"></span>
+<span class="k-part c-g" data-on="8" style="left:0cqi;top:58.2cqi;width:43.72cqi">725.3</span>
+<span class="k-stick c-p dash" data-on="9" style="left:40.71cqi;top:57.4cqi;width:6.8cqi;--t:90.00deg"></span>
+<span class="k-word" data-on="9" style="left:46cqi;top:59.2cqi">the limit: 675</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">stored bits for a day = ?</span><span class="k-sum hide" data-on="1 1"><span>0.9<sup>15</sup> = 0.20589</span></span><span class="k-sum hide" data-on="2 3">G = 1 + 0.20589 × G</span><span class="k-sum hide" data-on="4 4">0.79411 × G = 1</span><span class="k-sum hide" data-on="5 5">G = 1 ÷ 0.79411 = 1.2593</span><span class="k-sum hide" data-on="6 6">4 × 1.2593 = 5.037</span><span class="k-sum hide" data-on="7 7">1,440 × 0.1 = 144</span><span class="k-sum hide" data-on="8 8">144 × 5.037 = 725.3</span><span class="k-sum" data-on="9">5.037 ÷ 10 = 0.504 per line</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="9">About 725 for a day</span>
+</div>
+<ol class="script" hidden><li>You store how many OK lines came before each FAIL. Seven OK lines are 0111. Seventeen are too many for one group, so it is 1111 for fifteen of them and 0010 for the other two.</li><li>How often does a run reach fifteen? Every further OK line multiplies the chance by 0.9, and after fifteen of them it is 0.20589.</li><li>Every FAIL takes one group. With the chance 0.20589 that group was the signal 15, and then you start over and need G more.</li><li>Take 0.20589 × G off both sides. What is left says that 0.79411 of G is one group.</li><li>Divide, and you have 1.2593 groups for one FAIL.</li><li>Each group has four stored bits, so a FAIL costs 5.037 of them.</li><li>One line in ten is a FAIL. That makes 144 on an average day.</li><li>So a day takes 725.3 stored bits.</li><li>That is half of what the plain code spends and 50 above the limit, and it needs no table of code words.</li></ol>
+<figcaption>The top row is a stretch of the day, yellow for OK and red for FAIL. Below it stand the groups of four stored bits that you write for it.</figcaption>
+</figure>
 <ol>
 <li>The chance that a run of OK lines is at least fifteen long. Each line says OK with chance 0.9 and the lines have nothing to do with each other, so by rule 1b the chance of fifteen OK lines in a row is 0.9<sup>15</sup> = 0.20589, the power worked out in Tool 7.</li>
 <li>Call the average number of four-bit groups per FAIL G. Every FAIL takes one group. With chance 0.20589 that group was the signal 15, and then you stand where you started, with a run of OK lines of unknown length ahead and G more groups to come on average. So G = 1 + 0.20589 × G.</li>
@@ -187,6 +471,7 @@
 <div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
 </footer>
 </div>
-<script src="../../theme/site.js?v=032e4224"></script>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=b99fd96f"></script>
 </body>
 </html>
