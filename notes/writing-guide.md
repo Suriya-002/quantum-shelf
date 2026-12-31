@@ -96,6 +96,7 @@ A scene is a figure that plays like stop motion, one step at a time. `theme/scen
 - Without the script, and on paper, a scene is its finished picture.
 - A number that appears in a scene has to be the same number the lesson gives.
 - A maths, examples or practice file takes `::: scene NAME` lines in the same way as a lesson, and one file can hold several scenes.
+- Most scenes need no files of their own. They are written inside the Markdown file and drawn by `stage.py`, as the next two sections show.
 
 ## Scenes of the worked examples
 
@@ -137,9 +138,11 @@ Colours: `y` yellow, `b` blue, `l` light blue, `r` red, `g` green, `k` brown, `p
 | Coloured places in a table | `1 tab#t ...` gives it a name, then `2 lit t y 11 22` |
 | A bar | `1 bar 0 40 86.8/2 \| name \| 0.8 y ; 0.2 b`, where the full width stands for 2 |
 | Columns | `1 cols 2 8 20 25 \| 0.8 y 0.8 / bits ; 0.6 b 0.6 / qubits` |
+| A part of a bar or of columns that comes later | `1 bar 0 40 86.8 \| name \| 0.3 r repair ; 2:0.3 k spy ; 3:0.4 g key` |
 | Blocks, as wide as a chance and as high as its bits | `1 blocks 46 4 36 26/3.5 \| 0.9 0.15 y 0.15 ; 0.1 3.32 b 3.32` |
 | Small tiles, pairs of qubits | `1 grid 0 5 10 2/.3 \| y80 _20`, `1 pairs 0 3 5 \| linked8 loose2` |
 | The ball of states from the front | `0 ball 17 20 15.5`, then `arrow`, `tip`, `axis`, `shadow`, `seg`, `ring` and `diamond` on it |
+| A map of two scores, each from −1 to 1 | `0 map 25 22.6 20`, then `tip`, `seg`, `diamond` and `arrow` on it. They belong to the last ball or map above them |
 | A line of numbers with flags | `1 scale 2 13 34 0 1 \| 0 0.5 1`, then `mark 0.35 2 r 0.35` |
 | The three circles of the Hamming code | `0 venn#v 16 13 .85`, then `0 bit m1 0` and `1 bit c1 1` for the bits in them. `2 lit v y 2` fills circle 2 and `2 lit v r 2` frames it as odd |
 | Boxes and straight lines, for a line with noise or a tree of merges | `1 box#a 0 4 9 6 y 0.5`, `1 stick 9 7 20 14 r dash`, and `2 lit a y` for a frame around the box |
@@ -147,5 +150,24 @@ Colours: `y` yellow, `b` blue, `l` light blue, `r` red, `g` green, `k` brown, `p
 
 - The picture takes its lengths and angles from the numbers on the line, so a bar of 0.36 is 0.36 long and nobody has to draw it.
 - While a line plays, the same line is marked in the text under the scene. A table may stand between two lines.
-- The sum on the slip is copied from the line it belongs to.
+- The sum on the slip is copied from the line it belongs to. A scene without any `sum` line has no slip.
 - After a change, look at the scene on a phone as well. Letters have a smallest size there and need more room.
+
+## Story scenes in lessons and maths parts
+
+A lesson or a maths part can carry a scene of the same kind. It is written in a `::: story` block at the spot where it belongs, with the same pieces.
+
+```
+::: story 48
+0 map 25 22.6 20
+0 word ~25 43.8 score along X, to the right
+0 says Every device has its place on this map.
+1 tip 0 1 y
+1 says Here is a device that makes both qubits in 0.
+...
+cap The tilted square holds everything that can be done without entanglement.
+:::
+```
+
+- The steps are counted from 0, and the last one is the highest number that has a `says` line. There is no question and no answer, so the player shows "Step 1 of 6" in place of the line numbers.
+- No line of the text is marked while it plays, because a story has no numbered lines to follow.

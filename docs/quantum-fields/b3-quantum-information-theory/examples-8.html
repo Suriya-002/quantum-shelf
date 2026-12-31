@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked examples, part 8 · B3 Quantum information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=799f54c2">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>Worked examples</span></nav><p class="title">B3 · Quantum information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Examples in part 8</p><ol><li><a href="#example-1"><i>1</i>A partner for a tilted state</a></li><li><a href="#example-2"><i>2</i>The Schmidt form of a pair without zeros</a></li><li><a href="#example-3"><i>3</i>Calling up a list from the other side</a></li><li><a href="#example-4"><i>4</i>One qubit against two</a></li><li><a href="#example-5"><i>5</i>The partner of two matching cards</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html" aria-current="page"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 8 of 12</span>
+<p class="kicker">Worked examples</p>
+<h1>Purification and the Schmidt form: a partner for every table, one list for every pair</h1>
+<h2 id="example-1"><i>Example 1</i><span>A partner for a tilted state</span></h2>
+<p>A qubit on your desk has the table <span class="mx" role="img" aria-label="0.5392, 0.1344; 0.1344, 0.4608" style="--c:2"><i>0.5392</i><i>0.1344</i><i>0.1344</i><i>0.4608</i></span>. You want a pair in a pure state that has this qubit as one half.</p>
+<figure data-scene="steps" id="scene-1" data-stops="0 2 3 5 7 11 12">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:59.0cqi">
+<span class="k-tab" data-on="0" style="left:0cqi;top:4.3cqi;width:32cqi;height:14cqi"><i class="k-tile" data-lit="y:1:2" style="left:1.8cqi;top:0cqi;width:13.8cqi">0.5392</i><i class="k-tile" data-lit="l:2:2" style="left:16.4cqi;top:0cqi;width:13.8cqi">0.1344</i><i class="k-tile" data-lit="l:2:2" style="left:1.8cqi;top:7.4cqi;width:13.8cqi">0.1344</i><i class="k-tile" data-lit="y:1:2" style="left:16.4cqi;top:7.4cqi;width:13.8cqi">0.4608</i></span>
+<span class="k-word k-mid" data-on="0" style="left:16cqi;top:0cqi">your qubit</span>
+<span class="k-word" data-on="3" style="left:40cqi;top:1cqi">its two numbers λ</span>
+<span class="k-rail" data-on="3" style="left:40cqi;top:4.6cqi;width:46.8cqi"></span>
+<span class="k-part c-y" data-on="3" style="left:40cqi;top:4.6cqi;width:29.95cqi">0.64</span>
+<span class="k-part c-b" data-on="3" style="left:69.95cqi;top:4.6cqi;width:16.85cqi">0.36</span>
+<span class="k-tab" data-on="4" style="left:49cqi;top:16.5cqi;width:11.4cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:7.8cqi">0.8</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:7.8cqi">0.6</i></span>
+<span class="k-word k-mid" data-on="4" style="left:54.7cqi;top:12.2cqi">first column</span>
+<span class="k-tab" data-on="5" style="left:71cqi;top:16.5cqi;width:13.4cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:9.8cqi">0.6</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:9.8cqi">−0.8</i></span>
+<span class="k-word k-mid" data-on="5" style="left:77.7cqi;top:12.2cqi">second column</span>
+<span class="k-card k-mid" data-on="6" style="left:54.7cqi;top:32.4cqi">× 0.8</span>
+<span class="k-tab" data-on="6" style="left:48cqi;top:43.6cqi;width:13.4cqi;height:14cqi"><i class="k-tile" data-lit="y:8:11" style="left:1.8cqi;top:0cqi;width:9.8cqi">0.64</i><i class="k-tile" data-lit="y:10:11" style="left:1.8cqi;top:7.4cqi;width:9.8cqi">0.48</i></span>
+<span class="k-word k-mid" data-on="6" style="left:54.7cqi;top:39.3cqi">partner 0</span>
+<span class="k-card k-mid" data-on="7" style="left:77.7cqi;top:32.4cqi">× 0.6</span>
+<span class="k-tab" data-on="7" style="left:70cqi;top:43.6cqi;width:15.4cqi;height:14cqi"><i class="k-tile" data-lit="y:9:11" style="left:1.8cqi;top:0cqi;width:11.8cqi">0.36</i><i class="k-tile" data-lit="y:11:11" style="left:1.8cqi;top:7.4cqi;width:11.8cqi">−0.48</i></span>
+<span class="k-word k-mid" data-on="7" style="left:77.7cqi;top:39.3cqi">partner 1</span>
+<span class="k-tab" data-on="8" style="left:14cqi;top:28.8cqi;width:15.4cqi;height:28.8cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:11.8cqi">0.64</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:11.8cqi">0.36</i><i class="k-tile" style="left:1.8cqi;top:14.8cqi;width:11.8cqi">0.48</i><i class="k-tile" style="left:1.8cqi;top:22.2cqi;width:11.8cqi">−0.48</i></span>
+<span class="k-word k-mid" data-on="8" style="left:21.7cqi;top:24.5cqi">the pair</span>
+<span class="k-word k-end" data-on="8" style="left:12.8cqi;top:31cqi">00</span>
+<span class="k-word k-end" data-on="8" style="left:12.8cqi;top:38.4cqi">01</span>
+<span class="k-word k-end" data-on="8" style="left:12.8cqi;top:45.8cqi">10</span>
+<span class="k-word k-end" data-on="8" style="left:12.8cqi;top:53.2cqi">11</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">a pure pair with this half = ?</span><span class="k-sum hide" data-on="1 2">m = 0.5392 × 0.4608 − 0.1344 × 0.1344 = 0.2304</span><span class="k-sum hide" data-on="3 3">λ = 0.5 ± √(0.25 − 0.2304) = 0.5 ± 0.14</span><span class="k-sum hide" data-on="4 5"><span>f = 0.75 × e, so <span class="mx" role="img" aria-label="0.8; 0.6" style="--c:1"><i>0.8</i><i>0.6</i></span> and its opposite <span class="mx" role="img" aria-label="0.6; −0.8" style="--c:1"><i>0.6</i><i>−0.8</i></span></span></span><span class="k-sum hide" data-on="6 7"><span>0.8 × <span class="mx" role="img" aria-label="0.8; 0.6" style="--c:1"><i>0.8</i><i>0.6</i></span> = <span class="mx" role="img" aria-label="0.64; 0.48" style="--c:1"><i>0.64</i><i>0.48</i></span> and 0.6 × <span class="mx" role="img" aria-label="0.6; −0.8" style="--c:1"><i>0.6</i><i>−0.8</i></span> = <span class="mx" role="img" aria-label="0.36; −0.48" style="--c:1"><i>0.36</i><i>−0.48</i></span></span></span><span class="k-sum hide" data-on="8 11"><span>the pair is <span class="mx" role="img" aria-label="0.64; 0.36; 0.48; −0.48" style="--c:1"><i>0.64</i><i>0.36</i><i>0.48</i><i>−0.48</i></span></span></span><span class="k-sum" data-on="12">check: 0.4096 + 0.1296 = 0.5392 and 0.3072 − 0.1728 = 0.1344</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="12">A pure pair</span>
+</div>
+<ol class="script" hidden><li>This is the table of your qubit. You are looking for a partner that makes the two of them pure.</li><li>Multiply the yellow numbers, multiply the blue ones, and take the second product off the first.</li><li>Together with the trace that gives the two numbers of the table, 0.64 and 0.36.</li><li>Each number has its own column, and the two columns are opposites.</li><li>Multiply each column by the root of its number. The first goes with a 0 on the partner and the second goes with a 1.</li><li>Read the four numbers in the order 00, 01, 10, 11. Your digit comes first and the digit of the partner second.</li><li>Cover up the partner, and the two columns times their rows add up to the table you started from.</li></ol>
+<figcaption>The two bars at the top are the numbers λ. Each column under them is multiplied by the root of its number.</figcaption>
+</figure>
+<ol>
+<li>The trace is 1, and m = 0.5392 × 0.4608 − 0.1344 × 0.1344 = 0.2485 − 0.0181 = 0.2304.</li>
+<li>By (T10), λ = 0.5 ± √(0.25 − 0.2304) = 0.5 ± √0.0196 = 0.5 ± 0.14. So λ<sub>1</sub> = 0.64 and λ<sub>2</sub> = 0.36.</li>
+<li>For λ<sub>1</sub> the upper line says 0.5392 × e + 0.1344 × f = 0.64 × e, so f = 0.1008 ÷ 0.1344 × e = 0.75 × e. With the length 1 that is <span class="ket">&#124;v<sub>1</sub>⟩</span> = <span class="mx" role="img" aria-label="0.8; 0.6" style="--c:1"><i>0.8</i><i>0.6</i></span>, and its opposite is <span class="ket">&#124;v<sub>2</sub>⟩</span> = <span class="mx" role="img" aria-label="0.6; −0.8" style="--c:1"><i>0.6</i><i>−0.8</i></span>.</li>
+<li>The roots are √0.64 = 0.8 and √0.36 = 0.6. Next to a 0 on the partner stands 0.8 × <span class="mx" role="img" aria-label="0.8; 0.6" style="--c:1"><i>0.8</i><i>0.6</i></span> = <span class="mx" role="img" aria-label="0.64; 0.48" style="--c:1"><i>0.64</i><i>0.48</i></span>, and next to a 1 stands 0.6 × <span class="mx" role="img" aria-label="0.6; −0.8" style="--c:1"><i>0.6</i><i>−0.8</i></span> = <span class="mx" role="img" aria-label="0.36; −0.48" style="--c:1"><i>0.36</i><i>−0.48</i></span>.</li>
+<li>In the order 00, 01, 10, 11 the pair is <span class="mx" role="img" aria-label="0.64; 0.36; 0.48; −0.48" style="--c:1"><i>0.64</i><i>0.36</i><i>0.48</i><i>−0.48</i></span>.</li>
+</ol>
+<p class="answer"><b>Answer</b> <span class="mx" role="img" aria-label="0.64; 0.36; 0.48; −0.48" style="--c:1"><i>0.64</i><i>0.36</i><i>0.48</i><i>−0.48</i></span> is such a pair. Check it with (10). The first column times its row plus the second times its row has 0.4096 + 0.1296 = 0.5392 in the upper left place and 0.3072 − 0.1728 = 0.1344 in the corner.</p>
+<h2 id="example-2"><i>Example 2</i><span>The Schmidt form of a pair without zeros</span></h2>
+<p>You and your friend share the pair <span class="mx" role="img" aria-label="0.672; 0.296; −0.096; 0.672" style="--c:1"><i>0.672</i><i>0.296</i><i>−0.096</i><i>0.672</i></span>. All four answers can come up when you both read along Z. You want the list of the pair and the two columns on each side.</p>
+<figure data-scene="steps" id="scene-2" data-stops="0 1 2 3 4 6 7">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:57.0cqi">
+<span class="k-tab" data-on="0" style="left:14cqi;top:4.3cqi;width:30cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:13.8cqi">0.672</i><i class="k-tile" style="left:16.4cqi;top:0cqi;width:11.8cqi">0.296</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:13.8cqi">−0.096</i><i class="k-tile" style="left:16.4cqi;top:7.4cqi;width:11.8cqi">0.672</i></span>
+<span class="k-word k-mid" data-on="0" style="left:29cqi;top:0cqi">the pair, his digit on top</span>
+<span class="k-word k-end" data-on="0" style="left:12.8cqi;top:6.5cqi">your 0</span>
+<span class="k-word k-end" data-on="0" style="left:12.8cqi;top:13.9cqi">your 1</span>
+<span class="k-tab" data-on="1" style="left:54.8cqi;top:4.3cqi;width:32cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:13.8cqi">0.5392</i><i class="k-tile" style="left:16.4cqi;top:0cqi;width:13.8cqi">0.1344</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:13.8cqi">0.1344</i><i class="k-tile" style="left:16.4cqi;top:7.4cqi;width:13.8cqi">0.4608</i></span>
+<span class="k-word k-mid" data-on="1" style="left:70.8cqi;top:0cqi">your table</span>
+<span class="k-word" data-on="2" style="left:0cqi;top:21.6cqi">the list</span>
+<span class="k-rail" data-on="2" style="left:0cqi;top:25.2cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="2" style="left:0cqi;top:25.2cqi;width:55.55cqi">0.64</span>
+<span class="k-part c-b" data-on="2" style="left:55.55cqi;top:25.2cqi;width:31.25cqi">0.36</span>
+<span class="k-tab" data-on="2" style="left:11cqi;top:41cqi;width:11.4cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:7.8cqi">0.8</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:7.8cqi">0.6</i></span>
+<span class="k-word k-mid" data-on="2" style="left:16.7cqi;top:36.7cqi">yours</span>
+<span class="k-tab" data-on="2" style="left:57cqi;top:41cqi;width:13.4cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:9.8cqi">0.6</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:9.8cqi">−0.8</i></span>
+<span class="k-word k-mid" data-on="2" style="left:63.7cqi;top:36.7cqi">yours</span>
+<span class="k-tab hide" data-on="3 4" style="left:30cqi;top:41cqi;width:13.4cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:9.8cqi">0.48</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:9.8cqi">0.64</i></span>
+<span class="k-word k-mid hide" data-on="3 4" style="left:36.7cqi;top:36.7cqi">his, too short</span>
+<span class="k-tab hide" data-on="4 4" style="left:71.4cqi;top:41cqi;width:15.4cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:11.8cqi">0.48</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:11.8cqi">−0.36</i></span>
+<span class="k-word k-mid hide" data-on="4 4" style="left:79.1cqi;top:36.7cqi">his, too short</span>
+<span class="k-tab" data-on="5" style="left:30cqi;top:41cqi;width:11.4cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:7.8cqi">0.6</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:7.8cqi">0.8</i></span>
+<span class="k-word k-mid" data-on="5" style="left:35.7cqi;top:36.7cqi">his</span>
+<span class="k-tab" data-on="6" style="left:72.4cqi;top:41cqi;width:13.4cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:9.8cqi">0.8</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:9.8cqi">−0.6</i></span>
+<span class="k-word k-mid" data-on="6" style="left:79.1cqi;top:36.7cqi">his</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">the list = ?</span><span class="k-sum hide" data-on="1 1">0.4516 + 0.0876 = 0.5392 and −0.0645 + 0.1989 = 0.1344</span><span class="k-sum hide" data-on="2 2"><span>λ<sub>1</sub> = 0.64 with <span class="mx" role="img" aria-label="0.8; 0.6" style="--c:1"><i>0.8</i><i>0.6</i></span>, λ<sub>2</sub> = 0.36 with <span class="mx" role="img" aria-label="0.6; −0.8" style="--c:1"><i>0.6</i><i>−0.8</i></span></span></span><span class="k-sum hide" data-on="3 3">0.8 × 0.672 − 0.6 × 0.096 = 0.48 and 0.8 × 0.296 + 0.6 × 0.672 = 0.64</span><span class="k-sum hide" data-on="4 4">0.6 × 0.672 + 0.8 × 0.096 = 0.48 and 0.6 × 0.296 − 0.8 × 0.672 = −0.36</span><span class="k-sum hide" data-on="5 6"><span><span class="mx" role="img" aria-label="0.48; 0.64" style="--c:1"><i>0.48</i><i>0.64</i></span> ÷ 0.8 = <span class="mx" role="img" aria-label="0.6; 0.8" style="--c:1"><i>0.6</i><i>0.8</i></span> and <span class="mx" role="img" aria-label="0.48; −0.36" style="--c:1"><i>0.48</i><i>−0.36</i></span> ÷ 0.6 = <span class="mx" role="img" aria-label="0.8; −0.6" style="--c:1"><i>0.8</i><i>−0.6</i></span></span></span><span class="k-sum" data-on="7">E = h(0.64) = 0.943 ebits and C = 2 × 0.8 × 0.6 = 0.96</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="7">0.64 and 0.36</span>
+</div>
+<ol class="script" hidden><li>The four numbers stand in a square, with your digit at the side and your friend's digit on top.</li><li>Each of the two columns times its row, added up, gives your table. It is the one from worked example 1.</li><li>So the list and your own two columns are known already.</li><li>Lay your first column on the two columns of the square, one after the other. The two overlaps are your friend's part of the first term.</li><li>Do the same with your second column for the second term.</li><li>Divide by the roots 0.8 and 0.6, and his two columns have the length 1. They are opposites as well.</li><li>When you read along your two columns and he reads along his, only two things ever happen, one with the chance 0.64 and one with 0.36.</li></ol>
+<figcaption>Under the yellow bar stand the two columns that go together with the chance 0.64, and under the blue bar those that go together with the chance 0.36.</figcaption>
+</figure>
+<ol>
+<li>By (10) your table is <span class="mx" role="img" aria-label="0.672; −0.096" style="--c:1"><i>0.672</i><i>−0.096</i></span> times its row plus <span class="mx" role="img" aria-label="0.296; 0.672" style="--c:1"><i>0.296</i><i>0.672</i></span> times its row. That is <span class="mx" role="img" aria-label="0.4516, −0.0645; −0.0645, 0.0092" style="--c:2"><i>0.4516</i><i>−0.0645</i><i>−0.0645</i><i>0.0092</i></span> + <span class="mx" role="img" aria-label="0.0876, 0.1989; 0.1989, 0.4516" style="--c:2"><i>0.0876</i><i>0.1989</i><i>0.1989</i><i>0.4516</i></span> = <span class="mx" role="img" aria-label="0.5392, 0.1344; 0.1344, 0.4608" style="--c:2"><i>0.5392</i><i>0.1344</i><i>0.1344</i><i>0.4608</i></span>.</li>
+<li>This is the table of worked example 1. So the list is 0.64 and 0.36, and your columns are <span class="ket">&#124;v<sub>1</sub>⟩</span> = <span class="mx" role="img" aria-label="0.8; 0.6" style="--c:1"><i>0.8</i><i>0.6</i></span> and <span class="ket">&#124;v<sub>2</sub>⟩</span> = <span class="mx" role="img" aria-label="0.6; −0.8" style="--c:1"><i>0.6</i><i>−0.8</i></span>.</li>
+<li>The overlap of <span class="ket">&#124;v<sub>1</sub>⟩</span> with the two numbers next to his 0 is 0.8 × 0.672 − 0.6 × 0.096 = 0.48, and with those next to his 1 it is 0.8 × 0.296 + 0.6 × 0.672 = 0.64. So <span class="ket">&#124;f<sub>1</sub>⟩</span> = <span class="mx" role="img" aria-label="0.48; 0.64" style="--c:1"><i>0.48</i><i>0.64</i></span>.</li>
+<li>For <span class="ket">&#124;v<sub>2</sub>⟩</span> the overlaps are 0.6 × 0.672 + 0.8 × 0.096 = 0.48 and 0.6 × 0.296 − 0.8 × 0.672 = −0.36. So <span class="ket">&#124;f<sub>2</sub>⟩</span> = <span class="mx" role="img" aria-label="0.48; −0.36" style="--c:1"><i>0.48</i><i>−0.36</i></span>.</li>
+<li>Divide by the roots: <span class="ket">&#124;w<sub>1</sub>⟩</span> = <span class="mx" role="img" aria-label="0.48; 0.64" style="--c:1"><i>0.48</i><i>0.64</i></span> ÷ 0.8 = <span class="mx" role="img" aria-label="0.6; 0.8" style="--c:1"><i>0.6</i><i>0.8</i></span> and <span class="ket">&#124;w<sub>2</sub>⟩</span> = <span class="mx" role="img" aria-label="0.48; −0.36" style="--c:1"><i>0.48</i><i>−0.36</i></span> ÷ 0.6 = <span class="mx" role="img" aria-label="0.8; −0.6" style="--c:1"><i>0.8</i><i>−0.6</i></span>.</li>
+</ol>
+<p class="answer"><b>Answer</b> the pair is 0.8 × <span class="mx" role="img" aria-label="0.8; 0.6" style="--c:1"><i>0.8</i><i>0.6</i></span> ⊗ <span class="mx" role="img" aria-label="0.6; 0.8" style="--c:1"><i>0.6</i><i>0.8</i></span> + 0.6 × <span class="mx" role="img" aria-label="0.6; −0.8" style="--c:1"><i>0.6</i><i>−0.8</i></span> ⊗ <span class="mx" role="img" aria-label="0.8; −0.6" style="--c:1"><i>0.8</i><i>−0.6</i></span>. Its list is 0.64 and 0.36, so it holds h(0.64) = 0.943 ebits, and C = 2 × 0.8 × 0.6 = 0.96.</p>
+<h2 id="example-3"><i>Example 3</i><span>Calling up a list from the other side</span></h2>
+<p>Your colleague holds the partner of your qubit, and the two are in the pair of Step 2, <span class="mx" role="img" aria-label="0.85355; 0.14645; 0.35355; −0.35355" style="--c:1"><i>0.85355</i><i>0.14645</i><i>0.35355</i><i>−0.35355</i></span>. She wants your qubit to end up in 0 or in plus. Which reading does she have to make?</p>
+<figure data-scene="steps" id="scene-3" data-stops="0 1 2 3 4 5">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:42.0cqi">
+<span class="k-ball" data-on="0" style="left:1.5cqi;top:4.5cqi;width:31cqi;height:31cqi"></span>
+<span class="k-pole" data-on="0" style="left:17cqi;top:4.5cqi">0</span>
+<span class="k-pole" data-on="0" style="left:17cqi;top:35.5cqi">1</span>
+<span class="k-pole" data-on="0" style="left:32.5cqi;top:20cqi">+</span>
+<span class="k-pole" data-on="0" style="left:1.5cqi;top:20cqi">−</span>
+<span class="k-arr c-p" data-on="0" style="left:17cqi;top:20cqi;width:8.36cqi;--t:-45.00deg"></span>
+<span class="k-arr c-y hide" data-on="1 1" style="left:17cqi;top:20cqi;width:12.9cqi;--t:-45.00deg"></span>
+<span class="k-arr c-b hide" data-on="1 1" style="left:17cqi;top:20cqi;width:12.9cqi;--t:135.00deg"></span>
+<span class="k-word" data-on="1" style="left:42cqi;top:1cqi">she reads along Z</span>
+<span class="k-rail" data-on="1" style="left:42cqi;top:4.6cqi;width:44.8cqi"></span>
+<span class="k-part c-y" data-on="1" style="left:42cqi;top:4.6cqi;width:38.24cqi">0.854</span>
+<span class="k-part c-b" data-on="1" style="left:80.24cqi;top:4.6cqi;width:6.56cqi"></span>
+<span class="k-arr c-y" data-on="2" style="left:17cqi;top:20cqi;width:10.5cqi;--t:-90.00deg"></span>
+<span class="k-word" data-on="2" style="left:42cqi;top:13cqi">she reads along X</span>
+<span class="k-rail" data-on="2" style="left:42cqi;top:16.6cqi;width:44.8cqi"></span>
+<span class="k-part c-y" data-on="2" style="left:42cqi;top:16.6cqi;width:22.4cqi">0</span>
+<span class="k-part c-l" data-on="3" style="left:64.4cqi;top:16.6cqi;width:22.4cqi">plus</span>
+<span class="k-arr c-l" data-on="3" style="left:17cqi;top:20cqi;width:10.5cqi;--t:0.00deg"></span>
+<span class="k-stick c-r" data-on="4" style="left:17cqi;top:4.5cqi;width:21.92cqi;--t:45.00deg"></span>
+<span class="k-tip c-r" data-on="4" style="left:24.75cqi;top:12.25cqi"></span>
+<span class="k-word" data-on="4" style="left:42cqi;top:25cqi">your arrow until she calls</span>
+<span class="k-rail" data-on="4" style="left:42cqi;top:28.6cqi;width:44.8cqi"></span>
+<span class="k-part c-k" data-on="4" style="left:42cqi;top:28.6cqi;width:31.68cqi">0.7071</span>
+<span class="k-part c-_" data-on="4" style="left:73.68cqi;top:28.6cqi;width:13.12cqi"></span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">Which reading leaves you with 0 or plus?</span><span class="k-sum hide" data-on="1 1">chances 0.854 and 0.146</span><span class="k-sum hide" data-on="2 2">0.7071 × (0.85355 + 0.14645) = 0.7071 and 0.7071 × 0 = 0</span><span class="k-sum hide" data-on="3 3">0.7071 × 0.7071 = 0.5 and 0.7071 × 0.7071 = 0.5</span><span class="k-sum hide" data-on="4 4">0.5 × (0, 0, 1) + 0.5 × (1, 0, 0) = (0.5, 0, 0.5)</span><span class="k-sum" data-on="5">along Z: the list 0.854 and 0.146, along X: 0 or plus</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="5">She reads along X</span>
+</div>
+<ol class="script" hidden><li>The arrow of your qubit lies halfway between 0 and plus and is shorter than 1. Your colleague is about to read the partner.</li><li>If she reads along Z, your qubit ends up along its own direction, pointing one way or the other. That is not what she wants.</li><li>She reads along X and finds plus. The two numbers on your side are now 0.7071 and 0, so your qubit is in 0.</li><li>If she finds minus, both numbers are 0.5, and your qubit is in plus. Each case comes with the chance one half.</li><li>As long as she does not call you, your state is the average of the two, and that is the arrow you had all along.</li><li>Her reading picks the list, and a phone call tells you which state of the list you have.</li></ol>
+<figcaption>The white arrow is your state as long as you have not heard from her. The coloured arrows are what you have once she calls.</figcaption>
+</figure>
+<ol>
+<li>Along Z, a 0 leaves your qubit with <span class="mx" role="img" aria-label="0.85355; 0.35355" style="--c:1"><i>0.85355</i><i>0.35355</i></span> and a 1 leaves it with <span class="mx" role="img" aria-label="0.14645; −0.35355" style="--c:1"><i>0.14645</i><i>−0.35355</i></span>. The sizes squared are 0.854 and 0.146. These are the two special columns of your table, so along Z she calls up the list of Step 1, and that is not the one she wants.</li>
+<li>Along X, if she finds plus, your qubit keeps 0.7071 × (0.85355 + 0.14645) = 0.7071 and 0.7071 × (0.35355 − 0.35355) = 0. That is 0.7071 × <span class="mx" role="img" aria-label="1; 0" style="--c:1"><i>1</i><i>0</i></span>, the state 0, with the chance 0.5.</li>
+<li>If she finds minus, it keeps 0.7071 × (0.85355 − 0.14645) = 0.5 and 0.7071 × (0.35355 + 0.35355) = 0.5. That is 0.7071 × <span class="mx" role="img" aria-label="0.7071; 0.7071" style="--c:1"><i>0.7071</i><i>0.7071</i></span>, the state plus, also with the chance 0.5.</li>
+<li>The average of the two arrows is 0.5 × (0, 0, 1) + 0.5 × (1, 0, 0) = (0.5, 0, 0.5), which is your arrow from before.</li>
+</ol>
+<p class="answer"><b>Answer</b> she reads along X. Your qubit is then in 0 or in plus with even odds and she knows which. Until she calls you, your table is what it was.</p>
+<h2 id="example-4"><i>Example 4</i><span>One qubit against two</span></h2>
+<p>Three qubits are in the state W, which is 001, 010 and 100 with √(1/3) in front of each. You hold the first one and two other people hold the rest. How strongly is your qubit linked with the two others together?</p>
+<figure data-scene="steps" id="scene-4" data-stops="0 1 3 4 5 6 7">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:58.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">the three parts of W, your digit first</span>
+<span class="k-rail" data-on="0" style="left:0cqi;top:3.6cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="0" style="left:0cqi;top:3.6cqi;width:28.93cqi">001</span>
+<span class="k-part c-y" data-on="0" style="left:28.93cqi;top:3.6cqi;width:28.93cqi">010</span>
+<span class="k-part c-b" data-on="0" style="left:57.86cqi;top:3.6cqi;width:28.93cqi">100</span>
+<span class="k-word" data-on="1" style="left:0cqi;top:11.6cqi">sorted by your digit</span>
+<span class="k-rail" data-on="1" style="left:0cqi;top:15.2cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="1" style="left:0cqi;top:15.2cqi;width:57.87cqi">your 0</span>
+<span class="k-part c-b" data-on="1" style="left:57.87cqi;top:15.2cqi;width:28.93cqi">your 1</span>
+<span class="k-box c-p" data-on="2" style="left:0cqi;top:27.4cqi;width:57.4cqi;height:6.4cqi">01 and 10, a perfect pair</span>
+<span class="k-box c-p" data-on="3" style="left:58.4cqi;top:27.4cqi;width:28.4cqi;height:6.4cqi">00</span>
+<span class="k-word" data-on="2" style="left:0cqi;top:23.4cqi">what the other two hold</span>
+<span class="k-card k-mid" data-on="4" style="left:28.7cqi;top:36cqi">2/3</span>
+<span class="k-card k-mid" data-on="4" style="left:72.6cqi;top:36cqi">1/3</span>
+<span class="k-word" data-on="5" style="left:0cqi;top:42.6cqi">ebits with the two together</span>
+<span class="k-rail" data-on="5" style="left:0cqi;top:46.2cqi;width:86.8cqi"></span>
+<span class="k-part c-g" data-on="5" style="left:0cqi;top:46.2cqi;width:79.68cqi">0.918</span>
+<span class="k-part c-_" data-on="5" style="left:79.68cqi;top:46.2cqi;width:7.12cqi"></span>
+<span class="k-word k-end" data-on="6" style="left:86.8cqi;top:54.6cqi">concurrence 0.943</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">ebits between you and the other two = ?</span><span class="k-sum hide" data-on="1 1">1/3 + 1/3 = 2/3</span><span class="k-sum hide" data-on="2 3">√(2/3) × (01 and 10 with 0.7071 each) + √(1/3) × 00</span><span class="k-sum hide" data-on="4 4">the list is 2/3 and 1/3</span><span class="k-sum hide" data-on="5 5">2/3 × 0.585 + 1/3 × 1.585 = 0.390 + 0.528 = 0.918</span><span class="k-sum hide" data-on="6 6">2 × √(2/9) = 2 × 0.4714 = 0.943</span><span class="k-sum" data-on="7">E = 0.918 and C = 0.943</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="7">0.918 ebits</span>
+</div>
+<ol class="script" hidden><li>W has three parts of equal size. In two of them your digit is 0, and in one of them it is 1.</li><li>Put the parts with your 0 together. They weigh two thirds, and the part with your 1 weighs one third.</li><li>With your 0 go the parts 01 and 10 on the other side, and with your 1 goes the part 00.</li><li>The two states over there are opposites, and so are your 0 and your 1. So this is a Schmidt form.</li><li>The doubt in this list is 0.918 bits, and that is the number of ebits.</li><li>The concurrence comes out of the same list.</li><li>That is nearly a full ebit. Lesson 10 asks how much of it you have with each of the two alone.</li></ol>
+<figcaption>A Schmidt form works for two sides of any size. Here one side is your qubit and the other side is two qubits.</figcaption>
+</figure>
+<ol>
+<li>Sort the parts by your digit. With your 0 go 01 and 10 on the other side, each with √(1/3), and with your 1 goes 00 with √(1/3). The first group weighs 1/3 + 1/3 = 2/3 and the second 1/3.</li>
+<li>So W is √(2/3) × <span class="ket">&#124;0⟩</span> ⊗ (01 and 10 with 0.7071 each) + √(1/3) × <span class="ket">&#124;1⟩</span> ⊗ <span class="ket">&#124;00⟩</span>.</li>
+<li>The two states on the other side have the overlap 0, and so do <span class="ket">&#124;0⟩</span> and <span class="ket">&#124;1⟩</span>. By (81) this is a Schmidt form, and its list is 2/3 and 1/3.</li>
+<li>E = 2/3 × log<sub>2</sub> 1.5 + 1/3 × log<sub>2</sub> 3. On the calculator log<sub>2</sub> 1.5 = 0.17609 ÷ 0.30103 = 0.585 and log<sub>2</sub> 3 = 0.47712 ÷ 0.30103 = 1.585. So E = 2/3 × 0.585 + 1/3 × 1.585 = 0.390 + 0.528 = 0.918 ebits.</li>
+<li>By (83), C = 2 × √(2/3 × 1/3) = 2 × √(2/9) = 2 × 0.4714 = 0.943.</li>
+</ol>
+<p class="answer"><b>Answer</b> 0.918 ebits. Whenever your qubit is in 0 the other two share a perfect pair, and whenever it is in 1 they hold 00.</p>
+<h2 id="example-5"><i>Example 5</i><span>The partner of two matching cards</span></h2>
+<p>You and your friend hold two qubits that are 00 or 11 with even odds, like the matching cards of lesson 5. What does the partner of this pair look like, and what can your colleague do if she holds it?</p>
+<figure data-scene="steps" id="scene-5" data-stops="0 1 2 3 5 7 8">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:62.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">your pair</span>
+<span class="k-rail" data-on="0" style="left:0cqi;top:3.6cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="0" style="left:0cqi;top:3.6cqi;width:43.4cqi">00</span>
+<span class="k-part c-b" data-on="0" style="left:43.4cqi;top:3.6cqi;width:43.4cqi">11</span>
+<span class="k-card k-mid" data-on="1" style="left:21.7cqi;top:11.4cqi">λ<sub>1</sub> = 0.5</span>
+<span class="k-card k-mid" data-on="1" style="left:65.1cqi;top:11.4cqi">λ<sub>2</sub> = 0.5</span>
+<span class="k-word" data-on="2" style="left:0cqi;top:17cqi">her qubit</span>
+<span class="k-rail" data-on="2" style="left:0cqi;top:20.6cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="2" style="left:0cqi;top:20.6cqi;width:43.4cqi">0</span>
+<span class="k-part c-b" data-on="2" style="left:43.4cqi;top:20.6cqi;width:43.4cqi">1</span>
+<span class="k-card k-mid" data-on="3" style="left:43.4cqi;top:28.4cqi">along Z she learns: 00 or 11</span>
+<span class="k-tab" data-on="4" style="left:6cqi;top:39.6cqi;width:20cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:7.8cqi">0.5</i><i class="k-tile" style="left:10.4cqi;top:0cqi;width:7.8cqi">0</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:7.8cqi">0</i><i class="k-tile" style="left:10.4cqi;top:7.4cqi;width:7.8cqi">0.5</i></span>
+<span class="k-word k-mid" data-on="4" style="left:16cqi;top:35.3cqi">along X, plus</span>
+<span class="k-pair linked" data-on="5" style="left:9cqi;top:58cqi;width:11.4cqi"></span>
+<span class="k-tab" data-on="6" style="left:53cqi;top:39.6cqi;width:22cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:7.8cqi">0.5</i><i class="k-tile" style="left:10.4cqi;top:0cqi;width:9.8cqi">0</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:7.8cqi">0</i><i class="k-tile" style="left:10.4cqi;top:7.4cqi;width:9.8cqi">−0.5</i></span>
+<span class="k-word k-mid" data-on="6" style="left:64cqi;top:35.3cqi">along X, minus</span>
+<span class="k-pair linked" data-on="7" style="left:58cqi;top:58cqi;width:11.4cqi"></span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">What is the partner, and what is it good for?</span><span class="k-sum hide" data-on="1 1">0.5, 0.5, 0 and 0</span><span class="k-sum hide" data-on="2 2"><span>√0.5 × <span class="ket">&#124;00⟩</span> ⊗ <span class="ket">&#124;0⟩</span> + √0.5 × <span class="ket">&#124;11⟩</span> ⊗ <span class="ket">&#124;1⟩</span></span></span><span class="k-sum hide" data-on="3 3">along Z: 00 or 11, each with the chance 0.5</span><span class="k-sum hide" data-on="4 5">0.7071 × 0.7071 = 0.5 in both places</span><span class="k-sum hide" data-on="6 7">0.5 and −0.5</span><span class="k-sum" data-on="8">half of the time one perfect pair, half of the time the other</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="8">Two perfect pairs</span>
+</div>
+<ol class="script" hidden><li>Your two qubits match every time, but there is no entanglement between them.</li><li>The table of the pair has two numbers above 0, one for 00 and one for 11.</li><li>So one qubit is enough as a partner. It shows 0 next to 00 and 1 next to 11, and the three together are a GHZ state.</li><li>If your colleague reads her qubit along Z, she knows what your two qubits show, and no entanglement comes out.</li><li>If she reads along X and finds plus, your pair keeps 0.5 in both places and both at once. That is a perfect pair.</li><li>If she finds minus, the second number has its sign turned over. That is a perfect pair too, only a different one.</li><li>With her call you hold a perfect pair. Without it you hold the average of the two, and there the corners cancel, which gives the matching cards.</li></ol>
+<figcaption>The squares at the bottom hold the numbers of your pair, with your digit at the side and your friend&rsquo;s digit on top. Their size squared is the chance of the case, one half each.</figcaption>
+</figure>
+<ol>
+<li>The table of the pair has 0.5 at 00, 0.5 at 11 and 0 everywhere else. Its numbers λ are 0.5, 0.5, 0 and 0, and the first two have the special columns <span class="ket">&#124;00⟩</span> and <span class="ket">&#124;11⟩</span>.</li>
+<li>Two numbers above 0 need a partner with two states, so one qubit is enough. By (80) the three qubits are in √0.5 × <span class="ket">&#124;00⟩</span> ⊗ <span class="ket">&#124;0⟩</span> + √0.5 × <span class="ket">&#124;11⟩</span> ⊗ <span class="ket">&#124;1⟩</span>, which is the state GHZ.</li>
+<li>If your colleague reads the third qubit along Z, she learns whether your two qubits show 00 or 11.</li>
+<li>If she reads it along X and finds plus, your pair keeps 0.7071 × 0.7071 = 0.5 in the place of 00 and 0.5 in the place of 11. That is 0.7071 times the perfect pair, so it happens with the chance 0.5.</li>
+<li>If she finds minus, your pair keeps 0.5 and −0.5. That is 0.7071 times the pair <span class="mx" role="img" aria-label="0.7071; 0; 0; −0.7071" style="--c:1"><i>0.7071</i><i>0</i><i>0</i><i>−0.7071</i></span>, which is a perfect pair as well, and it happens with the chance 0.5.</li>
+</ol>
+<p class="answer"><b>Answer</b> the partner turns the matching cards into a GHZ state. With a reading along X and a phone call your colleague can hand you a perfect pair every time. Without the call you hold the average of the two perfect pairs, whose corners 0.5 and −0.5 cancel, and that average is the pair of matching cards.</p>
+<div class="pager"><a class="btn slab" href="maths-8.html">The maths</a><a class="btn go slab" href="practice-8.html">Practice <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 8</p><ul><li><a href="maths-8.html#r-80"><span>a pair with the half ρ: √λ<sub>1</sub> × <span class="ket">&#124;v<sub>1</sub>⟩</span> ⊗ <span class="ket">&#124;0⟩</span> + √λ<sub>2</sub> × <span class="ket">&#124;v<sub>2</sub>⟩</span> ⊗ <span class="ket">&#124;1⟩</span></span><i>(80)</i></a></li><li><a href="maths-8.html#r-81"><span>any pure pair = √λ<sub>1</sub> × <span class="ket">&#124;v<sub>1</sub>⟩</span> ⊗ <span class="ket">&#124;w<sub>1</sub>⟩</span> + √λ<sub>2</sub> × <span class="ket">&#124;v<sub>2</sub>⟩</span> ⊗ <span class="ket">&#124;w<sub>2</sub>⟩</span></span><i>(81)</i></a></li><li><a href="maths-8.html#r-82"><span>two pure pairs with the same half differ only by a gate on the other side</span><i>(82)</i></a></li><li><a href="maths-8.html#r-83"><span>E = h(λ<sub>1</sub>) and C = 2 × √(λ<sub>1</sub> × λ<sub>2</sub>)</span><i>(83)</i></a></li><li><a href="maths-8.html#r-84"><span>every list of states that gives the table ρ can be called up by some reading of the partner</span><i>(84)</i></a></li><li><a href="maths-8.html#r-85"><span>the Schmidt list has at most as many numbers as the smaller side has rows in its table</span><i>(85)</i></a></li></ul><p>Rules from the tools</p><ul><li><a href="tools.html#r-T1"><span><span class="ket">&#124;0⟩</span> = <span class="mx" role="img" aria-label="1; 0" style="--c:1"><i>1</i><i>0</i></span> and <span class="ket">&#124;1⟩</span> = <span class="mx" role="img" aria-label="0; 1" style="--c:1"><i>0</i><i>1</i></span></span><i>(T1)</i></a></li><li><a href="tools.html#r-T2"><span>√0.5 = 0.7071, and 0.7071 × 0.7071 = 0.5</span><i>(T2)</i></a></li><li><a href="tools.html#r-T3"><span>size squared of a + bi = (a + bi) × (a − bi) = a × a + b × b</span><i>(T3)</i></a></li><li><a href="tools.html#r-T4"><span><span class="ket">⟨a&#124;b⟩</span> = mirror of a<sub>1</sub> × b<sub>1</sub> + mirror of a<sub>2</sub> × b<sub>2</sub></span><i>(T4)</i></a></li><li><a href="tools.html#r-T5"><span><span class="mx" role="img" aria-label="a, b; c, d" style="--c:2"><i>a</i><i>b</i><i>c</i><i>d</i></span> × <span class="mx" role="img" aria-label="e; f" style="--c:1"><i>e</i><i>f</i></span> = <span class="mx" role="img" aria-label="a × e + b × f; c × e + d × f" style="--c:1"><i>a × e + b × f</i><i>c × e + d × f</i></span></span><i>(T5)</i></a></li><li><a href="tools.html#r-T6"><span><span class="mx" role="img" aria-label="a, b; c, d" style="--c:2"><i>a</i><i>b</i><i>c</i><i>d</i></span> × <span class="mx" role="img" aria-label="e, f; g, h" style="--c:2"><i>e</i><i>f</i><i>g</i><i>h</i></span> = <span class="mx" role="img" aria-label="a × e + b × g, a × f + b × h; c × e + d × g, c × f + d × h" style="--c:2"><i>a × e + b × g</i><i>a × f + b × h</i><i>c × e + d × g</i><i>c × f + d × h</i></span></span><i>(T6)</i></a></li><li><a href="tools.html#r-T7"><span>(A × B)† = B† × A†</span><i>(T7)</i></a></li><li><a href="tools.html#r-T8"><span><span class="ket">&#124;a⟩⟨b&#124;</span> = <span class="mx" role="img" aria-label="a1 × b1*, a1 × b2*; a2 × b1*, a2 × b2*" style="--c:2"><i>a<sub>1</sub> × b<sub>1</sub>*</i><i>a<sub>1</sub> × b<sub>2</sub>*</i><i>a<sub>2</sub> × b<sub>1</sub>*</i><i>a<sub>2</sub> × b<sub>2</sub>*</i></span>, with a star for the mirror</span><i>(T8)</i></a></li><li><a href="tools.html#r-T9"><span>Tr(A × B) = Tr(B × A)</span><i>(T9)</i></a></li><li><a href="tools.html#r-T10"><span>λ = t ÷ 2 ± √(t × t ÷ 4 − m), with t = p + u and m = p × u − q × s</span><i>(T10)</i></a></li><li><a href="tools.html#r-T11"><span><span class="mx" role="img" aria-label="a1; a2" style="--c:1"><i>a<sub>1</sub></i><i>a<sub>2</sub></i></span> ⊗ <span class="mx" role="img" aria-label="b1; b2" style="--c:1"><i>b<sub>1</sub></i><i>b<sub>2</sub></i></span> = <span class="mx" role="img" aria-label="a1 × b1; a1 × b2; a2 × b1; a2 × b2" style="--c:1"><i>a<sub>1</sub> × b<sub>1</sub></i><i>a<sub>1</sub> × b<sub>2</sub></i><i>a<sub>2</sub> × b<sub>1</sub></i><i>a<sub>2</sub> × b<sub>2</sub></i></span></span><i>(T11)</i></a></li><li><a href="tools.html#r-T12"><span>h(p) = p × log<sub>2</sub>(1 ÷ p) + (1 − p) × log<sub>2</sub>(1 ÷ (1 − p))</span><i>(T12)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=81c59757"></script>
+</body>
+</html>

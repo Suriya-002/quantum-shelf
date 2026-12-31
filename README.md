@@ -9,7 +9,7 @@ Each topic is told as a small story first, with people doing things in it (you t
 The site has ten shelves and a page for every topic I plan to cover. Most pages only show their plan for now. Two are written:
 
 - A4 Information theory: seven lessons and all five maths parts, with 25 worked examples and practice sums
-- B3 Quantum information theory: seven lessons and all seven maths parts, with 35 worked examples and practice sums
+- B3 Quantum information theory: twelve lessons and all twelve maths parts, with 60 worked examples and practice sums
 
 On both of them every lesson, every maths part and every worked example has a scene with two arrows under it. A press on the right arrow plays the next step.
 
@@ -31,7 +31,7 @@ Thirteen pages carry a "Moving in" stamp. Their material (Quantum Computing 101,
 | `content/` | The lessons that are written, as Markdown |
 | `theme/` | The look: stylesheet, fonts, textures, the cardboard puppets and the scenes |
 | `build.py` | Turns the three folders above into `docs/` |
-| `stage.py` | Draws the scenes of the worked examples for `build.py` |
+| `stage.py` | Draws the scenes that are written inside the Markdown files, for `build.py` |
 | `docs/` | The built site. GitHub Pages serves this folder as it is |
 | `tools/check.py` | Checks the links, the formula numbers, and the writing rules a script can check |
 | `notes/` | How I write the lessons, and why the site is built this way |

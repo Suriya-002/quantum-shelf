@@ -142,6 +142,6 @@ For the first two lines these are the exact capacities, by theorems of Christoph
 
 Page A4 needed no such limit. There the best choice for one use of a line was also the best for many.
 
-## Step 9 · Where this leads
+## Step 9 · A first look ahead
 
-You now have every number of the seven lessons in your hands. The next shelf begins where Step 7 stops. A code that carries qubits through noise has to exist, by (76), and error correction builds such codes one after another, starting with three qubits that protect one.
+A code that carries qubits through noise has to exist, by (76), and the error correction shelf builds such codes one after another. The five parts that are left on this page add the tools that those codes, the secret keys and the laboratories need. They find a partner for every mixed state, readings with more than two answers, the rule that entanglement cannot be handed around, short tests that prove entanglement, and the doubt that counts when everything hangs on one guess.

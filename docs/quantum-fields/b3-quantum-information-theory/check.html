@@ -7,7 +7,7 @@
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
-<link rel="stylesheet" href="../../theme/site.css?v=244473ee">
+<link rel="stylesheet" href="../../theme/site.css?v=799f54c2">
 </head>
 <body data-root="../../">
 <div class="page">
@@ -24,7 +24,7 @@
 <main>
 <div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">B3 · Quantum information theory</p></div>
 <div class="cols wrap">
-<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li><a href="concepts-1.html"><i>1</i>A quantum state, pure or mixed</a></li><li><a href="concepts-2.html"><i>2</i>The entropy of a quantum state</a></li><li><a href="concepts-3.html"><i>3</i>Telling two states apart</a></li><li><a href="concepts-4.html"><i>4</i>Channels: anything that can happen to a qubit</a></li><li><a href="concepts-5.html"><i>5</i>Entanglement as something you can count</a></li><li><a href="concepts-6.html"><i>6</i>Resource theories: what is free and what costs</a></li><li><a href="concepts-7.html"><i>7</i>Sending and storing: the hard limits</a></li><li class="more"><a href="check.html" aria-current="true">Check yourself</a></li></ol></div></aside>
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li><a href="concepts-1.html"><i>1</i>A quantum state, pure or mixed</a></li><li><a href="concepts-2.html"><i>2</i>The entropy of a quantum state</a></li><li><a href="concepts-3.html"><i>3</i>Telling two states apart</a></li><li><a href="concepts-4.html"><i>4</i>Channels: anything that can happen to a qubit</a></li><li><a href="concepts-5.html"><i>5</i>Entanglement as something you can count</a></li><li><a href="concepts-6.html"><i>6</i>Resource theories: what is free and what costs</a></li><li><a href="concepts-7.html"><i>7</i>Sending and storing: the hard limits</a></li><li><a href="concepts-8.html"><i>8</i>Purification: every mixed state is half of a pair</a></li><li><a href="concepts-9.html"><i>9</i>General measurements: readings with more than two answers</a></li><li><a href="concepts-10.html"><i>10</i>Monogamy: entanglement cannot be handed around</a></li><li><a href="concepts-11.html"><i>11</i>Entanglement witnesses: proof from a few readings</a></li><li><a href="concepts-12.html"><i>12</i>Other ways to count doubt: one guess, two draws</a></li><li class="more"><a href="check.html" aria-current="true">Check yourself</a></li></ol></div></aside>
 <div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Check</span>
 <p class="kicker">Concepts</p>
 <h1>Check yourself</h1>
@@ -34,8 +34,13 @@
 <li><p>A referee hands you 0 or plus, equally likely. How often can your best single reading name the state?</p><details><summary class="tag">Show the answer</summary><p>About 85 times in 100.</p></details></li>
 <li><p>You and your friend share no entanglement. You may act on your own qubits and talk by phone. Can you become entangled?</p><details><summary class="tag">Show the answer</summary><p>No. LOCC cannot create entanglement.</p></details></li>
 <li><p>Why can you not use a fibre amplifier on a quantum signal?</p><details><summary class="tag">Show the answer</summary><p>Amplifying is copying, and an unknown quantum state cannot be copied.</p></details></li>
+<li><p>Your colleague hands you a mixed qubit. Can you find out from the qubit whether she picked its state at random or kept the other half of an entangled pair?</p><details><summary class="tag">Show the answer</summary><p>No. Both give the same chances for every reading.</p></details></li>
+<li><p>Can a reading name 0 or plus without ever being wrong?</p><details><summary class="tag">Show the answer</summary><p>Yes, if it may also say that it cannot tell. It is then certain 29 times in 100 and has no answer 71 times in 100.</p></details></li>
+<li><p>You share a perfect pair with your friend. How strongly can a third person be entangled with your qubit?</p><details><summary class="tag">Show the answer</summary><p>Not at all. All of your qubit&rsquo;s entanglement is in the pair with your friend.</p></details></li>
+<li><p>You add your scores along Z and along X and get 0.8. Does that prove that your pairs are not entangled?</p><details><summary class="tag">Show the answer</summary><p>No. A sum above 1 proves entanglement, and a sum below 1 proves nothing.</p></details></li>
+<li><p>A spy has seen your whole list of 1,000 bits one time in four and nothing otherwise. Is it safe to make a key of 700 bits out of it?</p><details><summary class="tag">Show the answer</summary><p>No. Her best guess for the whole list is right one time in four, so the <span class="ket">min-entropy</span> is 2 bits.</p></details></li>
 </ol>
-<div class="pager"><a class="btn slab" href="concepts-7.html">Lesson 7: Sending and storing</a><a class="btn go slab" href="tools.html">Maths you need first <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<div class="pager"><a class="btn slab" href="concepts-12.html">Lesson 12: Other ways to count doubt</a><a class="btn go slab" href="tools.html">Maths you need first <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
 </div>
 </main>
 <footer class="foot">

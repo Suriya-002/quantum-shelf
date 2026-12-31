@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The maths, part 11 · B3 Quantum information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=799f54c2">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>The maths</span></nav><p class="title">B3 · Quantum information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Steps in part 11</p><ol><li><a href="#step-1"><i>1</i>The score of a reading on both sides</a></li><li><a href="#step-2"><i>2</i>The limit</a></li><li><a href="#step-3"><i>3</i>A third score</a></li><li><a href="#step-4"><i>4</i>The three scores give the fidelity</a></li><li><a href="#step-5"><i>5</i>The limit for any pure pair</a></li><li><a href="#step-6"><i>6</i>A witness as a table</a></li><li><a href="#step-7"><i>7</i>How many pairs a test needs</a></li><li><a href="#step-8"><i>8</i>Three qubits and more</a></li><li><a href="#step-9"><i>9</i>A first look ahead</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html" aria-current="page"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 11 of 12</span>
+<p class="kicker">The maths</p>
+<h1>Entanglement witnesses: the limit of split pairs, two readings, the fidelity test, a witness from the mirror flip</h1>
+<p>This part puts numbers on lesson 11. It turns the answers of two people into a score, finds the limit that split pairs cannot get past, and builds from it a test with two kinds of readings and one with three. Then it finds the limit for any pure pair you may be aiming at, gets a witness out of the mirror flip, says how many pairs a test needs, and goes on to three qubits and more. The formulas are numbered on from the one hundred and four of parts 1 to 10.</p>
+<h2 id="step-1"><i>Step 1</i><span>The score of a reading on both sides</span></h2>
+<p>Imagine you and your friend both read along Z on many pairs. The score is the share of equal answers minus the share of different answers. Call it zz, and call the scores along X and Y xx and yy.</p>
+<p>From the table of the pair you can read zz off the diagonal: the places 00 and 11 count as equal, and 01 and 10 as different. So zz is the first number minus the second minus the third plus the fourth.</p>
+<p>What is the score of a split pair, where your qubit has the arrow (x<sub>1</sub>, y<sub>1</sub>, z<sub>1</sub>) and his has the arrow (x<sub>2</sub>, y<sub>2</sub>, z<sub>2</sub>)?</p>
+<ol>
+<li>By (5) your answer is 0 with the chance (1 + z<sub>1</sub>) ÷ 2, and his is 0 with the chance (1 + z<sub>2</sub>) ÷ 2.</li>
+<li>The pair is split, so chances multiply. Both answer 0 with the chance (1 + z<sub>1</sub>) × (1 + z<sub>2</sub>) ÷ 4, and both answer 1 with the chance (1 − z<sub>1</sub>) × (1 − z<sub>2</sub>) ÷ 4.</li>
+<li>Add the two. The terms with a single z cancel, and the answers are equal with the chance (1 + z<sub>1</sub> × z<sub>2</sub>) ÷ 2.</li>
+<li>So they differ with the chance (1 − z<sub>1</sub> × z<sub>2</sub>) ÷ 2, and the difference of the two is z<sub>1</sub> × z<sub>2</sub>.</li>
+</ol>
+<div class="slip" id="r-105"><span>score of a split pair = product of the two shadows: zz = z<sub>1</sub> × z<sub>2</sub>, xx = x<sub>1</sub> × x<sub>2</sub>, yy = y<sub>1</sub> × y<sub>2</sub></span><b>(105)</b></div>
+
+<h2 id="step-2"><i>Step 2</i><span>The limit</span></h2>
+<p>How large can xx + zz get for a split pair?</p>
+<ol>
+<li>The square of any number is at least 0. So (x<sub>1</sub> − x<sub>2</sub>) × (x<sub>1</sub> − x<sub>2</sub>) ≥ 0, and multiplied out that says x<sub>1</sub> × x<sub>2</sub> ≤ (x<sub>1</sub> × x<sub>1</sub> + x<sub>2</sub> × x<sub>2</sub>) ÷ 2.</li>
+<li>The same holds for z. Add the two: xx + zz ≤ (x<sub>1</sub> × x<sub>1</sub> + z<sub>1</sub> × z<sub>1</sub> + x<sub>2</sub> × x<sub>2</sub> + z<sub>2</sub> × z<sub>2</sub>) ÷ 2.</li>
+<li>No arrow is longer than 1, so x<sub>1</sub> × x<sub>1</sub> + z<sub>1</sub> × z<sub>1</sub> is at most 1, and so is x<sub>2</sub> × x<sub>2</sub> + z<sub>2</sub> × z<sub>2</sub>.</li>
+<li>That leaves (1 + 1) ÷ 2 = 1 on the right.</li>
+<li>A device that picks a different split pair at random each time has the average of such sums, and an average of numbers that are at most 1 is at most 1.</li>
+</ol>
+<div class="slip odd" id="r-106"><span>not entangled: xx + zz ≤ 1</span><b>(106)</b></div>
+
+<p>A perfect pair always answers equally along Z and along X, so xx + zz = 2. Whatever lies between 1 and 2 can come only from a device that makes entanglement.</p>
+<figure data-scene="steps" data-story id="scene-1" data-stops="0 1 2 3 4">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:46.0cqi">
+<span class="k-ball" data-on="0" style="left:2cqi;top:5cqi;width:22cqi;height:22cqi"></span>
+<span class="k-pole" data-on="0" style="left:13cqi;top:5cqi">0</span>
+<span class="k-pole" data-on="0" style="left:13cqi;top:27cqi">1</span>
+<span class="k-pole" data-on="0" style="left:24cqi;top:16cqi">+</span>
+<span class="k-pole" data-on="0" style="left:2cqi;top:16cqi">−</span>
+<span class="k-arr c-y hide" data-on="0 0" style="left:13cqi;top:16cqi;width:6cqi;--t:-90.00deg"></span>
+<span class="k-arr c-y hide" data-on="1 1" style="left:13cqi;top:16cqi;width:8.4cqi;--t:-45.00deg"></span>
+<span class="k-arr c-y hide" data-on="2 3" style="left:13cqi;top:16cqi;width:6cqi;--t:-90.00deg"></span>
+<span class="k-tip c-p" data-on="4" style="left:13cqi;top:16cqi"></span>
+<span class="k-ball" data-on="0" style="left:32cqi;top:5cqi;width:22cqi;height:22cqi"></span>
+<span class="k-pole" data-on="0" style="left:43cqi;top:5cqi">0</span>
+<span class="k-pole" data-on="0" style="left:43cqi;top:27cqi">1</span>
+<span class="k-pole" data-on="0" style="left:54cqi;top:16cqi">+</span>
+<span class="k-pole" data-on="0" style="left:32cqi;top:16cqi">−</span>
+<span class="k-arr c-l hide" data-on="0 0" style="left:43cqi;top:16cqi;width:6cqi;--t:-90.00deg"></span>
+<span class="k-arr c-l hide" data-on="1 1" style="left:43cqi;top:16cqi;width:8.4cqi;--t:-45.00deg"></span>
+<span class="k-arr c-l hide" data-on="2 3" style="left:43cqi;top:16cqi;width:6cqi;--t:0.00deg"></span>
+<span class="k-tip c-p" data-on="4" style="left:43cqi;top:16cqi"></span>
+<span class="k-word k-mid" data-on="0" style="left:13cqi;top:31cqi">your qubit</span>
+<span class="k-word k-mid" data-on="0" style="left:43cqi;top:31cqi">his qubit</span>
+<span class="k-word" data-on="0" style="left:61cqi;top:0cqi">both in 0</span>
+<span class="k-rail" data-on="0" style="left:61cqi;top:3.6cqi;width:25.8cqi"></span>
+<span class="k-part c-y" data-on="0" style="left:61cqi;top:3.6cqi;width:12.9cqi">1</span>
+<span class="k-word" data-on="1" style="left:61cqi;top:11.6cqi">both halfway</span>
+<span class="k-rail" data-on="1" style="left:61cqi;top:15.2cqi;width:25.8cqi"></span>
+<span class="k-part c-g" data-on="1" style="left:61cqi;top:15.2cqi;width:12.9cqi"><span class="k-out">0.5 + 0.5</span></span>
+<span class="k-word" data-on="2" style="left:61cqi;top:23.2cqi">0 and plus</span>
+<span class="k-rail" data-on="2" style="left:61cqi;top:26.8cqi;width:25.8cqi"></span>
+<span class="k-part c-y" data-on="2" style="left:61cqi;top:26.8cqi;width:0cqi"><span class="k-out">0</span></span>
+<span class="k-stick c-r" data-on="3" style="left:73.9cqi;top:2.9cqi;width:6.6cqi;--t:90.00deg"></span>
+<span class="k-stick c-r" data-on="3" style="left:73.9cqi;top:14.5cqi;width:6.6cqi;--t:90.00deg"></span>
+<span class="k-stick c-r" data-on="3" style="left:73.9cqi;top:26.1cqi;width:6.6cqi;--t:90.00deg"></span>
+<span class="k-stick c-r" data-on="4" style="left:73.9cqi;top:37.7cqi;width:6.6cqi;--t:90.00deg"></span>
+<span class="k-word" data-on="4" style="left:61cqi;top:34.8cqi">a perfect pair</span>
+<span class="k-rail" data-on="4" style="left:61cqi;top:38.4cqi;width:25.8cqi"></span>
+<span class="k-part c-k" data-on="4" style="left:61cqi;top:38.4cqi;width:25.8cqi">1 + 1</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">xx + zz = 0 × 0 + 1 × 1 = 1</span><span class="k-sum hide" data-on="1 1">0.7071 × 0.7071 + 0.7071 × 0.7071 = 0.5 + 0.5 = 1</span><span class="k-sum hide" data-on="2 2">0 × 1 + 1 × 0 = 0</span><span class="k-sum hide" data-on="3 3">xx + zz ≤ 1</span><span class="k-sum" data-on="4">1 + 1 = 2</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="4">No arrows, score 2</span>
+</div>
+<ol class="script" hidden><li>Two separate qubits, both in 0. Along Z their answers always agree, and along X they agree only by luck.</li><li>Tilt both arrows halfway to plus. Each of them has a shadow in both directions, and the two scores are one half each.</li><li>If the arrows point in different directions, the shadows miss each other and the sum drops.</li><li>No choice of two arrows gets past 1, because neither of them is longer than 1. That is the red line.</li><li>In a perfect pair neither qubit has an arrow at all, and yet their answers agree every time along both directions.</li></ol>
+<figcaption>The bars show xx + zz, on a scale that ends at 2. The red line marks the limit for two separate qubits.</figcaption>
+</figure>
+<h2 id="step-3"><i>Step 3</i><span>A third score</span></h2>
+<p>Take the noisy pair that is perfect with chance w and random otherwise. In the random case the answers agree half of the time and the score is 0, so xx = w and zz = w, and the test (106) catches it when 2 × w is above 1. But part 5 found that this pair is entangled as soon as w is above one third. So the test misses the pairs between one third and one half.</p>
+<p>A third kind of reading closes the gap. The perfect pair has yy = −1, because along Y its two answers always differ. So take −yy as the third term.</p>
+<ol>
+<li>For a split pair Step 2 works with three terms in the same way, because −y<sub>1</sub> × y<sub>2</sub> ≤ (y<sub>1</sub> × y<sub>1</sub> + y<sub>2</sub> × y<sub>2</sub>) ÷ 2 as well.</li>
+<li>The right side is now half the sum of two full squared lengths, which is again at most 1.</li>
+<li>The noisy pair has xx − yy + zz = 3 × w.</li>
+</ol>
+<div class="slip" id="r-107"><span>not entangled: xx − yy + zz ≤ 1</span><b>(107)</b></div>
+
+<p>So the noisy pair is caught when 3 × w is above 1, and that is everything above one third. With two kinds of readings you catch some of the entangled noisy pairs, and with three you catch them all.</p>
+<h2 id="step-4"><i>Step 4</i><span>The three scores give the fidelity</span></h2>
+<p>There is a second way to look at the sum in (107). How often does the pair pass the test for the perfect pair <span class="ket">&#124;Φ⟩</span> (a capital phi)?</p>
+<ol>
+<li><span class="ket">&#124;Φ⟩</span> has 0.7071 in the first and the last place, so <span class="ket">&#124;Φ⟩⟨Φ&#124;</span> has 0.5 in the four outer corners. By (42) the pass rate F is one half of the sum of the four numbers in the outer corners of ρ.</li>
+<li>Two of them are the chances of 00 and 11. Together they are the chance of equal answers along Z, (1 + zz) ÷ 2.</li>
+<li>The other two are the upper right and the lower left number. X on both sides exchanges 00 with 11 and 01 with 10, so xx is the sum of the two outer corners plus the sum of the two inner ones. Y on both sides does the same with a minus sign on the outer two. So xx − yy is twice the sum of the outer two.</li>
+<li>Put together: F = 0.5 × ((1 + zz) ÷ 2 + (xx − yy) ÷ 2).</li>
+</ol>
+<div class="slip odd" id="r-108"><span>F = (1 + xx − yy + zz) ÷ 4</span><b>(108)</b></div>
+
+<p>By (107) the bracket is at most 2 for pairs without entanglement, so F is at most one half.</p>
+<div class="slip" id="r-109"><span>pass rate for the perfect pair above 1/2: the pair is entangled</span><b>(109)</b></div>
+
+<p>That is a rule laboratories use every day, because it needs three kinds of readings and gives the quality of the pair along with the proof.</p>
+<h2 id="step-5"><i>Step 5</i><span>The limit for any pure pair</span></h2>
+<p>You may be aiming at a pure pair <span class="ket">&#124;Ψ⟩</span> that is not perfect. How often can a split pair pass its test? The Schmidt form gives the answer.</p>
+<ol>
+<li>By (81), <span class="ket">&#124;Ψ⟩</span> = √λ<sub>1</sub> × <span class="ket">&#124;v<sub>1</sub>⟩</span> ⊗ <span class="ket">&#124;w<sub>1</sub>⟩</span> + √λ<sub>2</sub> × <span class="ket">&#124;v<sub>2</sub>⟩</span> ⊗ <span class="ket">&#124;w<sub>2</sub>⟩</span>. Let λ<sub>1</sub> be the larger number.</li>
+<li>Take a split pair <span class="ket">&#124;a⟩</span> ⊗ <span class="ket">&#124;b⟩</span>. By rule 11b its overlap with <span class="ket">&#124;Ψ⟩</span> is √λ<sub>1</sub> × a<sub>1</sub> × b<sub>1</sub> + √λ<sub>2</sub> × a<sub>2</sub> × b<sub>2</sub>, where a<sub>1</sub> and a<sub>2</sub> are the overlaps of <span class="ket">&#124;a⟩</span> with <span class="ket">&#124;v<sub>1</sub>⟩</span> and <span class="ket">&#124;v<sub>2</sub>⟩</span>, and b<sub>1</sub> and b<sub>2</sub> those of <span class="ket">&#124;b⟩</span> with <span class="ket">&#124;w<sub>1</sub>⟩</span> and <span class="ket">&#124;w<sub>2</sub>⟩</span>.</li>
+<li>Replace √λ<sub>2</sub> by the larger √λ<sub>1</sub>. The size of the overlap is then at most √λ<sub>1</sub> × (|a<sub>1</sub>| × |b<sub>1</sub>| + |a<sub>2</sub>| × |b<sub>2</sub>|).</li>
+<li>By the trick of Step 2, the bracket is at most (|a<sub>1</sub>|<sup>2</sup> + |a<sub>2</sub>|<sup>2</sup> + |b<sub>1</sub>|<sup>2</sup> + |b<sub>2</sub>|<sup>2</sup>) ÷ 2, and that is 1, because both columns have the length 1.</li>
+<li>The pass rate is the size squared, so it is at most λ<sub>1</sub>. The split pair <span class="ket">&#124;v<sub>1</sub>⟩</span> ⊗ <span class="ket">&#124;w<sub>1</sub>⟩</span> reaches it.</li>
+</ol>
+<div class="slip odd" id="r-110"><span>pass rate for <span class="ket">&#124;Ψ⟩</span> above λ<sub>1</sub>, the larger number of its Schmidt list: the pair is entangled</span><b>(110)</b></div>
+
+<p>For the perfect pair λ<sub>1</sub> is 1/2, and (110) is (109). For the pair with 0.9 and 0.1 the limit is 0.9, which is hard to beat, because a pair in 00 passes that test nine times in ten without any entanglement. Worked example 4 shows that the test for the perfect pair is the better choice there.</p>
+<h2 id="step-6"><i>Step 6</i><span>A witness as a table</span></h2>
+<p>Put the limit and the test into one table, W = λ<sub>1</sub> × I − <span class="ket">&#124;Ψ⟩⟨Ψ&#124;</span>. Then Tr(W × ρ) is λ<sub>1</sub> minus the pass rate.</p>
+<div class="slip" id="r-111"><span>witness W: Tr(W × ρ) is at least 0 for every pair without entanglement, so a result below 0 proves entanglement</span><b>(111)</b></div>
+
+<p>For the perfect pair, W = 0.5 × I − <span class="ket">&#124;Φ⟩⟨Φ&#124;</span>, and it looks like this.</p>
+<div class="slip odd"><span><span class="mx" role="img" aria-label="0, 0, 0, −0.5; 0, 0.5, 0, 0; 0, 0, 0.5, 0; −0.5, 0, 0, 0" style="--c:4"><i>0</i><i>0</i><i>0</i><i>−0.5</i><i>0</i><i>0.5</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0.5</i><i>0</i><i>−0.5</i><i>0</i><i>0</i><i>0</i></span></span></div>
+
+<p>A result of 0 or more proves nothing. The pair <span class="mx" role="img" aria-label="0; 0.7071; 0.7071; 0" style="--c:1"><i>0</i><i>0.7071</i><i>0.7071</i><i>0</i></span> is as entangled as two qubits can be, and yet this W gives 0.5 for it, because it never passes the test for <span class="ket">&#124;Φ⟩</span>. It needs a witness of its own.</p>
+<p>Where does one get a witness for a given entangled pair? For two qubits the mirror flip hands you one.</p>
+<ol>
+<li>The pair is entangled, so by Step 5 of part 5 its flipped table has a number λ below 0. Let <span class="ket">&#124;η⟩</span> be the special column that goes with it.</li>
+<li>That says Tr(<span class="ket">&#124;η⟩⟨η&#124;</span> × flipped ρ) = λ, which is below 0.</li>
+<li>The mirror flip moves the numbers of a table to other places. If you multiply two tables and take the trace, you may flip the one or the other, because the same products are added up. So Tr(flipped <span class="ket">&#124;η⟩⟨η&#124;</span> × ρ) = λ as well.</li>
+<li>For a pair without entanglement the flipped table is a valid state, so by (4) the same trace is not below 0.</li>
+</ol>
+<div class="slip" id="r-112"><span>W = the mirror flip of <span class="ket">&#124;η⟩⟨η&#124;</span> is a witness that catches the pair it was made from</span><b>(112)</b></div>
+
+<p>For the noisy pair <span class="ket">&#124;η⟩</span> is <span class="mx" role="img" aria-label="0; 0.7071; −0.7071; 0" style="--c:1"><i>0</i><i>0.7071</i><i>−0.7071</i><i>0</i></span>. Its table has 0.5 twice on the diagonal and −0.5 twice in the middle, and the flip moves the two −0.5 into the outer corners. The result is the W printed above, so the limit of Step 5 and the mirror flip lead to the same witness here.</p>
+<h2 id="step-7"><i>Step 7</i><span>How many pairs a test needs</span></h2>
+<p>A score comes from counting, so it has an error. Each pair adds +1 or −1 to the count.</p>
+<ol>
+<li>The squares of these numbers are all 1, so the average square is 1.</li>
+<li>Take off the square of the average, which is the score s. The spread of a single pair is √(1 − s × s).</li>
+<li>For the average of N pairs the spread is smaller by the factor √N. That is the usual rule for averages.</li>
+</ol>
+<div class="slip odd" id="r-113"><span>error of a score after N pairs = √((1 − s × s) ÷ N)</span><b>(113)</b></div>
+
+<p>With s = 0.86 and N = 1,000 the error is √(0.2604 ÷ 1,000) = 0.016. Errors of separate scores add as squares under a root. In worked example 1 the sum of two scores comes out at 1.68 with an error of 0.024, so it lies 28 errors above the limit, and nobody will put that down to luck.</p>
+<h2 id="step-8"><i>Step 8</i><span>Three qubits and more</span></h2>
+<p>For n qubits the witness is built around the state GHZ, all in 0 and all in 1 with 0.7071 each.</p>
+<ol>
+<li>Cut the n qubits into any two groups. Seen from the two groups, GHZ is 0.7071 × (all 0) ⊗ (all 0) + 0.7071 × (all 1) ⊗ (all 1). That is a Schmidt form with the list 1/2 and 1/2.</li>
+<li>By (110), a state that is split between these two groups passes the test for GHZ with the chance 1/2 at most.</li>
+<li>That holds for every cut, and for mixtures of states that are split along different cuts, because an average of numbers up to 1/2 is at most 1/2.</li>
+</ol>
+<div class="slip" id="r-114"><span>pass rate for GHZ above 1/2: all the qubits are entangled in one piece</span><b>(114)</b></div>
+
+<p>For three qubits the pass rate takes four kinds of readings along X and Y and one along Z. Write xxx for the score when all three read along X, which is the share of runs in which minus came up an even number of times minus the share in which it came up an odd number of times, and write xyy when the first reads along X and the other two along Y. The same steps as for (108) give this.</p>
+<div class="slip odd" id="r-115"><span>F = (chance of 000 + chance of 111) ÷ 2 + (xxx − xyy − yxy − yyx) ÷ 8</span><b>(115)</b></div>
+
+<p>A clean GHZ state has the chances 1/2 and 1/2, xxx = 1 and the other three −1, so F = 1/2 + 4/8 = 1. For the state W the limit is a different one. Its list for one qubit against two is 2/3 and 1/3, so a state has to pass its test more often than 2/3 to prove that all three qubits are entangled together.</p>
+<h2 id="step-9"><i>Step 9</i><span>A first look ahead</span></h2>
+<p>A witness trusts its devices. It takes for granted that a reading along X is a reading along X. The Bell test on the entanglement page under Concepts drops even that. It is a witness as well, one that works when the devices come from somebody you do not trust, and the price is that it catches fewer states. The counting rule (113) comes back wherever a page deals with results from a laboratory.</p>
+<div class="pager"><a class="btn slab" href="tools.html">Maths you need first</a><a class="btn go slab" href="examples-11.html">Worked examples <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results" data-spy><p>Results so far</p><ul><li><a href="maths-11.html#r-105"><span>score of a split pair = product of the two shadows: zz = z<sub>1</sub> × z<sub>2</sub>, xx = x<sub>1</sub> × x<sub>2</sub>, yy = y<sub>1</sub> × y<sub>2</sub></span><i>(105)</i></a></li><li><a href="maths-11.html#r-106"><span>not entangled: xx + zz ≤ 1</span><i>(106)</i></a></li><li><a href="maths-11.html#r-107"><span>not entangled: xx − yy + zz ≤ 1</span><i>(107)</i></a></li><li><a href="maths-11.html#r-108"><span>F = (1 + xx − yy + zz) ÷ 4</span><i>(108)</i></a></li><li><a href="maths-11.html#r-109"><span>pass rate for the perfect pair above 1/2: the pair is entangled</span><i>(109)</i></a></li><li><a href="maths-11.html#r-110"><span>pass rate for <span class="ket">&#124;Ψ⟩</span> above λ<sub>1</sub>, the larger number of its Schmidt list: the pair is entangled</span><i>(110)</i></a></li><li><a href="maths-11.html#r-111"><span>witness W: Tr(W × ρ) is at least 0 for every pair without entanglement, so a result below 0 proves entanglement</span><i>(111)</i></a></li><li><a href="maths-11.html#r-112"><span>W = the mirror flip of <span class="ket">&#124;η⟩⟨η&#124;</span> is a witness that catches the pair it was made from</span><i>(112)</i></a></li><li><a href="maths-11.html#r-113"><span>error of a score after N pairs = √((1 − s × s) ÷ N)</span><i>(113)</i></a></li><li><a href="maths-11.html#r-114"><span>pass rate for GHZ above 1/2: all the qubits are entangled in one piece</span><i>(114)</i></a></li><li><a href="maths-11.html#r-115"><span>F = (chance of 000 + chance of 111) ÷ 2 + (xxx − xyy − yxy − yyx) ÷ 8</span><i>(115)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=81c59757"></script>
+</body>
+</html>

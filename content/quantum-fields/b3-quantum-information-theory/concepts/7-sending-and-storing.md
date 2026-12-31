@@ -2,7 +2,7 @@
 title: Sending and storing: the hard limits
 ---
 
-The last lesson goes back to the two big questions of page A4, compression and capacity, and asks them for qubits. The answers are a set of limits, and two of them have nothing matching them for ordinary bits.
+This lesson goes back to the two big questions of page A4, compression and capacity, and asks them for qubits. The answers are a set of limits, and two of them have nothing matching them for ordinary bits.
 
 The first limit is that a quantum state cannot be copied. Imagine your colleague hands you one qubit in a state she has not told you, and you want a second one in the same state as a backup. No machine can take that one qubit in and hand back two qubits in that state. This was proved in 1982 and it is called the no cloning theorem. One way to see that it has to hold is to suppose you had such a machine. You could copy your half of an entangled pair many times, read the copies in different ways, and work out at once what your friend far away had done to the other half, which would be a message faster than light. The ban has three consequences that shape the whole field. You cannot back up unknown quantum data. A spy cannot copy a quantum key on its way and pass the original along unnoticed, which is what quantum key distribution relies on. And you cannot boost a quantum signal along a fibre the way an ordinary signal is boosted, because a booster is a copier, so long quantum links need a different method, built on entanglement and teleportation, called a quantum repeater.
 
@@ -20,7 +20,7 @@ The fifth is capacity. A noisy quantum channel has a top rate too, with the same
 
 Two open questions show how young this part of the subject is. There is a formula for the capacity to carry qubits, but it involves a limit over more and more uses of the channel taken together, so the exact value is still unknown even for the depolarizing channel from lesson 4. And there are pairs of channels, each of which can carry no qubits at all, that can carry qubits when you use them side by side. Nothing of the kind happens with ordinary lines, where two useless lines are useless together.
 
-One last doubt leads to the next shelf. If a qubit cannot be copied, it is fair to ask how error correction can protect it, when the repetition code on page A4 works by making copies. A quantum code spreads the state of one qubit across many qubits by entangling them, without making any copy of it, and it checks for errors with readings that reveal which error happened and nothing about the stored state. That is where the error correction pages begin.
+One doubt is left. If a qubit cannot be copied, it is fair to ask how error correction can protect it, when the repetition code on page A4 works by making copies. A quantum code spreads the state of one qubit across many qubits by entangling them, without making any copy of it, and it checks for errors with readings that reveal which error happened and nothing about the stored state. Lesson 10 finds the reason that this works, and the error correction pages build the codes.
 
 ::: words
 no cloning theorem: No machine can take one qubit in an unknown state and hand back two qubits in that state.

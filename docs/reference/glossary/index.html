@@ -7,7 +7,7 @@
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
-<link rel="stylesheet" href="../../theme/site.css?v=244473ee">
+<link rel="stylesheet" href="../../theme/site.css?v=799f54c2">
 </head>
 <body data-root="../../">
 <div class="page">
@@ -26,7 +26,7 @@
 <div class="cols front wrap"><div class="mid"><div class="sheet"><article class="paper">
 <p class="kicker">Reference</p>
 <h1>Glossary</h1>
-<p>68 words so far. Each one links back to the lesson that explains it.</p>
+<p>83 words so far. Each one links back to the lesson that explains it.</p>
 <dl class="gloss">
 <dt id="amplitude-damping-channel">amplitude damping channel</dt><dd>Energy leaking out. A qubit in 1 now and then gives up its energy and falls to 0. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-4.html">B3, lesson 4</a></dd>
 <dt id="bit">bit</dt><dd>What you learn from one yes or no question whose two answers were equally likely. <a href="../../background/a4-information-theory/concepts-1.html">A4, lesson 1</a></dd>
@@ -40,6 +40,7 @@
 <dt id="code">code</dt><dd>A rule for adding redundancy. <a href="../../background/a4-information-theory/concepts-6.html">A4, lesson 6</a></dd>
 <dt id="codewords">codewords</dt><dd>The blocks a code allows you to send. <a href="../../background/a4-information-theory/concepts-7.html">A4, lesson 7</a></dd>
 <dt id="coherence">coherence</dt><dd>Superposition, when it is counted as a resource. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-6.html">B3, lesson 6</a></dd>
+<dt id="collision-entropy">collision entropy</dt><dd>Doubt counted by how often two separate draws agree. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-12.html">B3, lesson 12</a></dd>
 <dt id="compression">compression</dt><dd>Storing messages in fewer bits by spending few stored bits on common messages and more on rare ones. <a href="../../background/a4-information-theory/concepts-3.html">A4, lesson 3</a></dd>
 <dt id="concurrence">concurrence</dt><dd>A number from zero to one for two qubits. It is zero exactly when the pair is not entangled and one for a perfect pair. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-5.html">B3, lesson 5</a></dd>
 <dt id="conditional-entropy">conditional entropy</dt><dd>The doubt left about one thing once you know another. <a href="../../background/a4-information-theory/concepts-4.html">A4, lesson 4</a></dd>
@@ -52,13 +53,17 @@
 <dt id="ebit">ebit</dt><dd>The unit of entanglement, the amount in one perfect pair. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-5.html">B3, lesson 5</a></dd>
 <dt id="entangled">entangled</dt><dd>Two qubits are entangled when the pair is linked more strongly than any two ordinary objects can be. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-5.html">B3, lesson 5</a></dd>
 <dt id="entanglement-of-formation">entanglement of formation</dt><dd>The cost to build a noisy pair, in perfect pairs per copy. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-5.html">B3, lesson 5</a></dd>
+<dt id="entanglement-witness">entanglement witness</dt><dd>A short test with a limit that separate qubits can never get past. A result beyond the limit proves entanglement, and any other result proves nothing. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-11.html">B3, lesson 11</a></dd>
 <dt id="entropy">entropy</dt><dd>The information per message, averaged over a long run. It is measured in bits per message. <a href="../../background/a4-information-theory/concepts-2.html">A4, lesson 2</a></dd>
 <dt id="environment">environment</dt><dd>The stray particle or bit of field that a qubit bumps into and you then lose track of. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-4.html">B3, lesson 4</a></dd>
 <dt id="erasure-line">erasure line</dt><dd>A line that loses a bit now and then and leaves a blank in its place, so the receiver knows where the holes are. <a href="../../background/a4-information-theory/concepts-5.html">A4, lesson 5</a></dd>
 <dt id="fidelity">fidelity</dt><dd>The fraction of times state B passes the test that state A passes every time. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-3.html">B3, lesson 3</a></dd>
+<dt id="general-measurement">general measurement</dt><dd>A reading made with a helper qubit. It can have any number of answers. Textbooks call it a POVM, short for positive operator valued measure. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-9.html">B3, lesson 9</a></dd>
+<dt id="gentle-reading">gentle reading</dt><dd>A reading that gives only a hint and does little damage to the superposition. Textbooks call it a weak measurement. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-9.html">B3, lesson 9</a></dd>
 <dt id="ghz-and-w">GHZ and W</dt><dd>The two kinds of full three way entanglement. When one qubit is lost, GHZ leaves no entanglement and W leaves the other two entangled. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-5.html">B3, lesson 5</a></dd>
 <dt id="graph-states">graph states</dt><dd>States you can draw. Each qubit is a dot, and a line joins two dots when a CZ gate linked those two qubits. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-5.html">B3, lesson 5</a></dd>
 <dt id="hamming-code">Hamming code</dt><dd>A code that sends four message bits as seven by adding three check bits, and repairs one error per block. <a href="../../background/a4-information-theory/concepts-6.html">A4, lesson 6</a></dd>
+<dt id="helper-qubit">helper qubit</dt><dd>A second qubit that you prepared yourself, so that whatever its reading tells you is about the other qubit. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-9.html">B3, lesson 9</a></dd>
 <dt id="holevos-bound">Holevo's bound</dt><dd>No reading scheme gets more than one bit out of each qubit sent. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-7.html">B3, lesson 7</a></dd>
 <dt id="information">information</dt><dd>Whatever takes your doubt away. <a href="../../background/a4-information-theory/concepts-1.html">A4, lesson 1</a></dd>
 <dt id="joint-entropy">joint entropy</dt><dd>The doubt about a pair of things taken together. <a href="../../background/a4-information-theory/concepts-4.html">A4, lesson 4</a></dd>
@@ -66,16 +71,21 @@
 <dt id="locc">LOCC</dt><dd>Local operations and classical communication. Each of you may do anything to your own qubits, and you may talk over an ordinary line. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-5.html">B3, lesson 5</a></dd>
 <dt id="magic">magic</dt><dd>The resource that Clifford gates cannot make. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-6.html">B3, lesson 6</a></dd>
 <dt id="magic-states">magic states</dt><dd>Specially prepared states that do the job of the missing gate when you feed them into a circuit of Clifford gates. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-6.html">B3, lesson 6</a></dd>
+<dt id="min-entropy">min-entropy</dt><dd>Doubt counted by one guess. If your best guess is right one time in four, it is 2 bits. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-12.html">B3, lesson 12</a></dd>
 <dt id="mixed-state">mixed state</dt><dd>A state for which no reading gives a certain answer. You get one from a device that does not tell you which state it made, or by holding one half of an entangled pair. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-1.html">B3, lesson 1</a></dd>
+<dt id="monogamy-of-entanglement">monogamy of entanglement</dt><dd>A qubit that is perfectly entangled with one partner has no entanglement left for anyone else. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-10.html">B3, lesson 10</a></dd>
 <dt id="mutual-information">mutual information</dt><dd>The part of one report&rsquo;s information that the other already contains. <a href="../../background/a4-information-theory/concepts-4.html">A4, lesson 4</a></dd>
 <dt id="mutual-information">mutual information</dt><dd>The amount two systems share. Take the entropy of one, add the entropy of the other and subtract the entropy of the pair. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-2.html">B3, lesson 2</a></dd>
 <dt id="negativity">negativity</dt><dd>How far below zero the PPT test goes. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-5.html">B3, lesson 5</a></dd>
 <dt id="no-cloning-theorem">no cloning theorem</dt><dd>No machine can take one qubit in an unknown state and hand back two qubits in that state. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-7.html">B3, lesson 7</a></dd>
 <dt id="noisy-channel-coding-theorem">noisy channel coding theorem</dt><dd>Shannon&rsquo;s second result, which says every noisy line has a capacity. <a href="../../background/a4-information-theory/concepts-7.html">A4, lesson 7</a></dd>
 <dt id="overlap">overlap</dt><dd>Two states overlap when no reading can sort them cleanly. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-2.html">B3, lesson 2</a></dd>
+<dt id="partner">partner</dt><dd>The other half of a purification. It may be real, such as stray light, or it may exist on paper only. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-8.html">B3, lesson 8</a></dd>
 <dt id="phase-flip-channel">phase flip channel</dt><dd>Now and then the phase between the 0 part and the 1 part is flipped, so superpositions fade into mixtures. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-4.html">B3, lesson 4</a></dd>
 <dt id="ppt-test">PPT test</dt><dd>On paper, apply the mirror flip to one half of a pair. A negative chance for some reading means the pair is entangled. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-5.html">B3, lesson 5</a></dd>
+<dt id="privacy-amplification">privacy amplification</dt><dd>Mixing a long list that a spy partly knows down to a shorter key that she does not know. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-12.html">B3, lesson 12</a></dd>
 <dt id="pure-state">pure state</dt><dd>A state prepared in one exactly known way. For one qubit, at least one reading gives a certain answer. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-1.html">B3, lesson 1</a></dd>
+<dt id="purification">purification</dt><dd>A pair in a pure state that has your mixed state as one of its halves. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-8.html">B3, lesson 8</a></dd>
 <dt id="quantum-channel">quantum channel</dt><dd>Any process that takes a state in and hands a state out. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-4.html">B3, lesson 4</a></dd>
 <dt id="quantum-repeater">quantum repeater</dt><dd>The method for long quantum links, built on entanglement and teleportation, because a quantum signal cannot be boosted. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-7.html">B3, lesson 7</a></dd>
 <dt id="rate">rate</dt><dd>The share of the sent bits that is message. <a href="../../background/a4-information-theory/concepts-6.html">A4, lesson 6</a></dd>
@@ -85,11 +95,16 @@
 <dt id="relative-entropy">relative entropy</dt><dd>How fast the evidence piles up that a device makes a different state from the one you assumed. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-2.html">B3, lesson 2</a></dd>
 <dt id="repetition-code">repetition code</dt><dd>The code that sends every bit several times, and the receiver takes the majority. <a href="../../background/a4-information-theory/concepts-6.html">A4, lesson 6</a></dd>
 <dt id="resource-theory">resource theory</dt><dd>Bookkeeping where you name the cheap tools, call whatever they cannot make the resource, and ask what every task costs. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-6.html">B3, lesson 6</a></dd>
+<dt id="r-nyi-entropies">Rényi entropies</dt><dd>The family with a dial that holds the count of the cases, the ordinary entropy, the collision entropy and the <span class="ket">min-entropy</span>. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-12.html">B3, lesson 12</a></dd>
+<dt id="schmidt-form">Schmidt form</dt><dd>Any pure pair, seen along the right two directions, comes down to two matching answers and one short list of chances. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-8.html">B3, lesson 8</a></dd>
 <dt id="schumacher-compression">Schumacher compression</dt><dd>Squeezing a long run of qubits into fewer qubits. The number you need per qubit is the entropy of the source&rsquo;s state. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-7.html">B3, lesson 7</a></dd>
+<dt id="score">score</dt><dd>The share of pairs on which two answers agree minus the share on which they differ. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-11.html">B3, lesson 11</a></dd>
+<dt id="secret-key">secret key</dt><dd>A list of random bits that you and your friend both have and nobody else knows. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-10.html">B3, lesson 10</a></dd>
 <dt id="singlet">singlet</dt><dd>The best known entangled pair. Whenever the two of you choose the same reading, your answers are opposite. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-5.html">B3, lesson 5</a></dd>
 <dt id="source">source</dt><dd>Anything that keeps producing messages, such as a health check that prints OK or FAIL every minute. <a href="../../background/a4-information-theory/concepts-2.html">A4, lesson 2</a></dd>
 <dt id="source-coding-theorem">source coding theorem</dt><dd>Shannon&rsquo;s first result. If every message must be rebuilt exactly, no scheme uses fewer stored bits per message, on average, than the entropy. <a href="../../background/a4-information-theory/concepts-3.html">A4, lesson 3</a></dd>
 <dt id="state">state</dt><dd>The complete list of odds. For every reading you might choose, it gives the chance of each answer. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-1.html">B3, lesson 1</a></dd>
+<dt id="steering">steering</dt><dd>Choosing, by the reading of the partner, which list of states the other qubit is picked from. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-8.html">B3, lesson 8</a></dd>
 <dt id="stinespring-picture">Stinespring picture</dt><dd>A channel written as a meeting with an environment that then drifts out of reach. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-4.html">B3, lesson 4</a></dd>
 <dt id="strong-subadditivity">strong subadditivity</dt><dd>What one system shares with two others taken together is at least what it shares with one of them alone. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-2.html">B3, lesson 2</a></dd>
 <dt id="superdense-coding">superdense coding</dt><dd>With a shared perfect pair, sending one qubit delivers two bits. <a href="../../quantum-fields/b3-quantum-information-theory/concepts-7.html">B3, lesson 7</a></dd>

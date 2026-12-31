@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The maths, part 10 · B3 Quantum information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=799f54c2">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>The maths</span></nav><p class="title">B3 · Quantum information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Steps in part 10</p><ol><li><a href="#step-1"><i>1</i>A pure pair is split from everything else</a></li><li><a href="#step-2"><i>2</i>The share of a pair</a></li><li><a href="#step-3"><i>3</i>A pair inside a pure three</a></li><li><a href="#step-4"><i>4</i>The budget</a></li><li><a href="#step-5"><i>5</i>The same rule with entropies</a></li><li><a href="#step-6"><i>6</i>Two tests that find a perfect pair</a></li><li><a href="#step-7"><i>7</i>What the spy can know</a></li><li><a href="#step-8"><i>8</i>The length of the key</a></li><li><a href="#step-9"><i>9</i>Why a code can bring a qubit back</a></li><li><a href="#step-10"><i>10</i>A first look ahead</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html" aria-current="page"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 10 of 12</span>
+<p class="kicker">The maths</p>
+<h1>Monogamy: nothing left for a third, the budget of shares, and why a key is safe</h1>
+<p>This part puts numbers on lesson 10. It shows that a pure pair is split from everything else, finds the budget that your links with two partners have to keep to, and does the same with entropies. Then it works out from two simple tests how much a spy can know about a key, and at the end it finds the reason that a quantum code can bring a qubit back. The formulas are numbered on from the ninety-three of parts 1 to 9.</p>
+<h2 id="step-1"><i>Step 1</i><span>A pure pair is split from everything else</span></h2>
+<p>Imagine you and your friend share a pair in the pure state <span class="ket">&#124;Ψ⟩</span> (a capital psi), and a third person holds something that may or may not be linked with it.</p>
+<ol>
+<li>If your pair and her system together are not in a pure state, give them a partner by (80) and count the partner as hers. Now everything together is pure.</li>
+<li>Look at it as two sides, your pair on one side and all that she holds on the other. By (81) it has a Schmidt form, and the list holds the numbers λ of your pair&rsquo;s table.</li>
+<li>Your pair is pure, so its table <span class="ket">&#124;Ψ⟩⟨Ψ&#124;</span> has the number 1 once and otherwise 0.</li>
+<li>So the list has one entry and the Schmidt form has one term, <span class="ket">&#124;Ψ⟩</span> ⊗ <span class="ket">&#124;c⟩</span>, where <span class="ket">&#124;c⟩</span> is some state on her side.</li>
+</ol>
+<div class="slip" id="r-94"><span>if a pair is in a pure state, it is split from everything else</span><b>(94)</b></div>
+
+<p>On a split system all chances multiply, so nothing she reads on her side changes your chances. With a perfect pair this is the strict form of monogamy: her entanglement with your qubit is 0, whatever she does.</p>
+<h2 id="step-2"><i>Step 2</i><span>The share of a pair</span></h2>
+<p>To see what lies between all and nothing you need a number for each link. Take the square of the concurrence, C × C, and call it the share. A perfect pair has the share 1 and a split pair has the share 0.</p>
+<p>For a pure pair the share can be read off the arrow of your half. Step 2 of part 5 found C × C = 4 × m, and Step 8 of part 1 found m = (1 − r × r) ÷ 4.</p>
+<div class="slip odd" id="r-95"><span>share of a pure pair = C × C = 1 − r × r, with r the length of the arrow of your half</span><b>(95)</b></div>
+
+<p>Check it on the pair with √0.9 and √0.1. Your half has the arrow (0, 0, 0.8), so the share is 1 − 0.64 = 0.36, and C = 0.6 as in part 5.</p>
+<p>Formula (95) also holds when the other side is larger than one qubit, as long as everything together is pure. By (85) the Schmidt list has only two numbers then, so the other side uses only two of its directions and behaves like one qubit. So 1 − r × r is your share with all the others taken together.</p>
+<p>Mixed pairs need Wootters&rsquo; formula, which part 5 used for the noisy pair. For tables that hold no numbers besides the diagonal and one pair of opposite corners it comes down to one line. Call the size of the corner number v, and let p and q be the two numbers on the diagonal that do not stand in the same rows as v.</p>
+<div class="slip" id="r-96"><span>C = 2 × (v − √(p × q)), and 0 if that is below 0</span><b>(96)</b></div>
+
+<p>For the noisy pair v = w ÷ 2 and p = q = (1 − w) ÷ 4, so C = w − (1 − w) ÷ 2 = (3 × w − 1) ÷ 2, which is (58).</p>
+<h2 id="step-3"><i>Step 3</i><span>A pair inside a pure three</span></h2>
+<p>Now let three qubits be in one pure state, yours, your friend&rsquo;s and the third person&rsquo;s, and let r<sub>1</sub>, r<sub>2</sub> and r<sub>3</sub> be the lengths of their arrows. How large can your share with your friend be?</p>
+<ol>
+<li>For a pure pair with the numbers <span class="mx" role="img" aria-label="α; β; γ; δ" style="--c:1"><i>α</i><i>β</i><i>γ</i><i>δ</i></span>, C is the size of its overlap with the pair <span class="mx" role="img" aria-label="δ; −γ; −β; α" style="--c:1"><i>δ</i><i>−γ</i><i>−β</i><i>α</i></span> (with mirrors if there is an i in it). That is the pair in which both arrows are turned over. So C × C is the chance that the pair passes the test for its own turned pair.</li>
+<li>For a mixed pair Wootters&rsquo; formula never gives more than the same chance worked out with tables, so C × C ≤ Tr(ρ × turned ρ).</li>
+<li>The table of a pair is fixed by fifteen numbers, three for your arrow, three for his, and nine that say how the readings along X, Y and Z on the two sides agree. Turning both arrows over changes the sign of the first six and leaves the nine alone.</li>
+<li>In Tr(ρ × ρ) each of the fifteen numbers appears squared, with the factor 1/4 in front. In Tr(ρ × turned ρ) the first six appear with a minus sign. So Tr(ρ × turned ρ) = Tr(ρ × ρ) − (r<sub>1</sub> × r<sub>1</sub> + r<sub>2</sub> × r<sub>2</sub>) ÷ 2.</li>
+<li>Your pair on one side and the third qubit on the other are in a pure state together, so by (81) their tables have the same numbers λ and the same purity. By (9) that is (1 + r<sub>3</sub> × r<sub>3</sub>) ÷ 2.</li>
+</ol>
+<div class="slip odd" id="r-97"><span>your share with your friend ≤ (1 + r<sub>3</sub> × r<sub>3</sub> − r<sub>1</sub> × r<sub>1</sub> − r<sub>2</sub> × r<sub>2</sub>) ÷ 2</span><b>(97)</b></div>
+
+<h2 id="step-4"><i>Step 4</i><span>The budget</span></h2>
+<p>Write (97) for both of your partners and add.</p>
+<ol>
+<li>With your friend: (1 + r<sub>3</sub> × r<sub>3</sub> − r<sub>1</sub> × r<sub>1</sub> − r<sub>2</sub> × r<sub>2</sub>) ÷ 2.</li>
+<li>With the third person, r<sub>2</sub> and r<sub>3</sub> trade places: (1 + r<sub>2</sub> × r<sub>2</sub> − r<sub>1</sub> × r<sub>1</sub> − r<sub>3</sub> × r<sub>3</sub>) ÷ 2.</li>
+<li>In the sum r<sub>2</sub> and r<sub>3</sub> cancel, and (2 − 2 × r<sub>1</sub> × r<sub>1</sub>) ÷ 2 is left.</li>
+</ol>
+<div class="slip" id="r-98"><span>share with your friend + share with the third person ≤ 1 − r<sub>1</sub> × r<sub>1</sub></span><b>(98)</b></div>
+
+<p>By (95) the right side is your share with the two of them taken together, and it is never above 1. That is the budget of lesson 10. If the three qubits are not in a pure state, the two shares still add up to at most 1, because the share of a mixture is never above the average of the shares.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>Three qubits</th>
+<th>Share with your friend</th>
+<th>Share with the third</th>
+<th>Sum</th>
+<th>Share with both together</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a perfect pair and a loose qubit</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>W</td>
+<td>0.444</td>
+<td>0.444</td>
+<td>0.889</td>
+<td>0.889</td>
+</tr>
+<tr>
+<td>GHZ</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>For W the pair you share with your friend is the table of Step 8 of part 5, with v = 1/3 in the middle and 1/3 and 0 on the outer diagonal. By (96), C = 2 × (1/3 − 0) = 2/3 and the share is 4/9. Each arrow is 1/3 long, so 1 − 1/9 = 8/9, and W spends its whole budget on pairs. GHZ spends nothing on pairs. All of its link belongs to the three together, and (61) showed what that means when one qubit is lost.</p>
+<p>With more partners the budget stays the same. Osborne and Verstraete proved in 2006 that your shares with any number of qubits add up to at most 1 − r<sub>1</sub> × r<sub>1</sub>. If you treat n partners alike, each of them gets at most one n-th.</p>
+<div class="slip odd" id="r-99"><span>n partners treated alike: share with each ≤ 1 ÷ n</span><b>(99)</b></div>
+
+<h2 id="step-5"><i>Step 5</i><span>The same rule with entropies</span></h2>
+<p>Shares count pairs of qubits. For large systems you need the version with entropies, and it follows from strong subadditivity. Let A be your qubit, B your friend&rsquo;s side and C the third person&rsquo;s side.</p>
+<ol>
+<li>Let D be the partner that makes everything pure. By (81) the two sides of any cut have the same entropy. So S(A, C) = S(B, D) and S(C) = S(A, B, D).</li>
+<li>Write (23) for the systems A, B and D: S(A, B) + S(B, D) ≥ S(A, B, D) + S(B).</li>
+<li>Put line 1 in: S(A, B) + S(A, C) ≥ S(C) + S(B).</li>
+<li>Take S(B) and S(C) to the left side. By (18), S(A, B) − S(B) is S(A given B), and S(A, C) − S(C) is S(A given C).</li>
+</ol>
+<div class="slip" id="r-100"><span>S(A given B) + S(A given C) ≥ 0</span><b>(100)</b></div>
+
+<p>Part 2 said that a conditional entropy below 0 is a sure sign of entanglement, and by (59) its size is a yield of perfect pairs. Formula (100) says that it cannot be below 0 toward two partners at once. If you can distil pairs with your friend by (59), the third person cannot distil any with you in that way.</p>
+<h2 id="step-6"><i>Step 6</i><span>Two tests that find a perfect pair</span></h2>
+<p>Now the key. You and your friend hold many pairs, and anything may have happened to them on the way. As in Step 7 of part 5, let a pair carry a bit flag for X and a phase flag for Z, and let b and f be the chances that they are set.</p>
+<ol>
+<li>A perfect pair gives equal answers when you both read along Z. With a bit flag the pair is made of 01 and 10, and the answers differ. So b is the share of pairs that differ along Z, and you find it by testing some of them.</li>
+<li>A perfect pair also gives equal answers along X. With a phase flag the pair is <span class="mx" role="img" aria-label="0.7071; 0; 0; −0.7071" style="--c:1"><i>0.7071</i><i>0</i><i>0</i><i>−0.7071</i></span>, and its answers along X differ every time. So f is the share of pairs that differ along X, and you find it by testing some others.</li>
+<li>A pair is perfect when neither flag is set. The chance that at least one of them is set is at most b + f.</li>
+</ol>
+<div class="slip odd" id="r-101"><span>chance that a pair is perfect ≥ 1 − b − f</span><b>(101)</b></div>
+
+<p>If a pair&rsquo;s table has other numbers in it as well, the two of you can wash them out. Both apply the same gate, picked at random from doing nothing, X, Y and Z, and forget which one it was. That leaves b and f as they are.</p>
+<h2 id="step-7"><i>Step 7</i><span>What the spy can know</span></h2>
+<ol>
+<li>Give the spy everything outside your pair, which is the worst case for you. Then your pair and the spy together are pure, and by (81) her entropy is that of your pair, S(A, B).</li>
+<li>The table of the pair has the four opposite pair states as its special columns and the chances of the four flag settings as its numbers. So S(A, B) is the entropy of two flags, and by page A4 that is at most h(b) + h(f).</li>
+<li>Now read your qubit along Z. You get a bit, and given that bit your friend&rsquo;s qubit and the spy together are still pure. So her entropy is now that of your friend&rsquo;s qubit alone.</li>
+<li>His qubit is the same as your bit, except when the bit flag is set. So it holds the entropy h(b), and so does she.</li>
+<li>By Holevo&rsquo;s bound (71), with your bit as the message, she can learn at most her entropy before minus her entropy given the bit: h(b) + h(f) − h(b).</li>
+</ol>
+<div class="slip" id="r-102"><span>the spy knows at most h(f) bits about your bit along Z, where f is the share of errors along X</span><b>(102)</b></div>
+
+<p>So the test along X tells you how much she knows about your answers along Z. If nothing ever differs along X, then f = 0 and she knows nothing at all.</p>
+<h2 id="step-8"><i>Step 8</i><span>The length of the key</span></h2>
+<ol>
+<li>Each pair gives you one bit.</li>
+<li>Your friend&rsquo;s bit differs from yours with the chance b. By page A4 he needs h(b) bits from you to repair that, and since you tell him on the phone, the spy hears them too. Those h(b) bits are lost for the key.</li>
+<li>The spy knows up to h(f) bits of each bit, and you have to give those up as well.</li>
+</ol>
+<div class="slip odd" id="r-103"><span>secret bits per pair ≥ 1 − h(b) − h(f)</span><b>(103)</b></div>
+
+<figure data-scene="steps" data-story id="scene-1" data-stops="0 1 2 3 4 5">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:44.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">each pair gives you</span>
+<span class="k-rail" data-on="0" style="left:0cqi;top:3.6cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="0" style="left:0cqi;top:3.6cqi;width:86.8cqi">1 bit</span>
+<span class="k-word" data-on="1" style="left:0cqi;top:11.6cqi">errors in 5 pairs of 100, in both tests</span>
+<span class="k-rail" data-on="1" style="left:0cqi;top:15.2cqi;width:86.8cqi"></span>
+<span class="k-part c-r" data-on="1" style="left:0cqi;top:15.2cqi;width:24.86cqi">repair 0.286</span>
+<span class="k-part c-k" data-on="2" style="left:24.86cqi;top:15.2cqi;width:24.86cqi">spy 0.286</span>
+<span class="k-part c-g" data-on="3" style="left:49.72cqi;top:15.2cqi;width:37.08cqi">key 0.427</span>
+<span class="k-word" data-on="4" style="left:0cqi;top:23.2cqi">errors in 2 pairs of 100</span>
+<span class="k-rail" data-on="4" style="left:0cqi;top:26.8cqi;width:86.8cqi"></span>
+<span class="k-part c-r" data-on="4" style="left:0cqi;top:26.8cqi;width:12.27cqi">0.141</span>
+<span class="k-part c-k" data-on="4" style="left:12.27cqi;top:26.8cqi;width:12.27cqi">0.141</span>
+<span class="k-part c-g" data-on="4" style="left:24.55cqi;top:26.8cqi;width:62.24cqi">key 0.717</span>
+<span class="k-word" data-on="5" style="left:0cqi;top:34.8cqi">errors in 11 pairs of 100</span>
+<span class="k-rail" data-on="5" style="left:0cqi;top:38.4cqi;width:86.8cqi"></span>
+<span class="k-part c-r" data-on="5" style="left:0cqi;top:38.4cqi;width:43.4cqi">repair 0.5</span>
+<span class="k-part c-k" data-on="5" style="left:43.4cqi;top:38.4cqi;width:43.4cqi">spy 0.5</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">1</span><span class="k-sum hide" data-on="1 1">h(0.05) = 0.286</span><span class="k-sum hide" data-on="2 2">h(0.05) = 0.286</span><span class="k-sum hide" data-on="3 3">1 − 0.2864 − 0.2864 = 0.4272</span><span class="k-sum hide" data-on="4 4">1 − 2 × 0.1414 = 0.7172</span><span class="k-sum" data-on="5">1 − 2 × 0.4999 = 0.0002</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="5">The limit is 11 in 100</span>
+</div>
+<ol class="script" hidden><li>You and your friend read a pair along Z, and each of you gets a bit.</li><li>In 5 pairs of 100 your bits differ. To repair that you have to tell your friend 0.286 bits per pair, and the spy listens.</li><li>The test along X found 5 errors in 100 as well. So the spy may know up to 0.286 bits of each bit, and you give those up too.</li><li>What is left is the key.</li><li>Cleaner pairs leave more. With 2 errors in 100 you keep more than seven tenths of every bit.</li><li>At 11 errors in 100 the two costs take everything, and no key is left.</li></ol>
+<figcaption>Each bar is one bit. Red goes to the repair of your friend&rsquo;s list, brown is what the spy may know, and green is the key.</figcaption>
+</figure>
+<p>If both error rates are 0.05, that is 1 − 0.2864 − 0.2864 = 0.427 secret bits per pair. At 0.11 each entropy is 0.4999, and nothing is left. This is the well known limit of 11 percent, which Peter Shor and John Preskill derived in 2000 for the key protocol called BB84.</p>
+<h2 id="step-9"><i>Step 9</i><span>Why a code can bring a qubit back</span></h2>
+<p>Step 1 can also be read as good news. Lesson 7 asked how a qubit can be protected when nobody can copy it, and here is the reason that it works.</p>
+<ol>
+<li>Take a perfect pair. Keep one half, and store the other half in a code of several qubits. Then noise comes, which means that some environment touches the code. Your half, the code and the environment are pure together.</li>
+<li>Suppose that the environment has learned nothing about the stored qubit. Then it is split from your half, and the table of the two is your table combined with the environment&rsquo;s table.</li>
+<li>Such a table has an easy partner made of two parts: a qubit that forms a perfect pair with your half, and a separate partner for the environment.</li>
+<li>The code is a partner for the same table, because everything together is pure. By (82) the real one and the easy one differ only by a gate on the partner&rsquo;s side, and that is a gate on the code, with helper qubits if it needs more room.</li>
+<li>Apply that gate, and the perfect pair with your half is back. So the stored qubit is back as well.</li>
+</ol>
+<div class="slip" id="r-104"><span>if the environment has learned nothing about a stored qubit, a gate on the code brings it back</span><b>(104)</b></div>
+
+<h2 id="step-10"><i>Step 10</i><span>A first look ahead</span></h2>
+<p>Every page on error correction rests on (104). A code is good when the errors it is made for leave no trace of the stored state in the environment. The limit (103) comes back on the page about quantum communication, and part 12 shows what has to be used in its place when a list is short and averages such as h(f) are not enough.</p>
+<div class="pager"><a class="btn slab" href="tools.html">Maths you need first</a><a class="btn go slab" href="examples-10.html">Worked examples <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results" data-spy><p>Results so far</p><ul><li><a href="maths-10.html#r-94"><span>if a pair is in a pure state, it is split from everything else</span><i>(94)</i></a></li><li><a href="maths-10.html#r-95"><span>share of a pure pair = C × C = 1 − r × r, with r the length of the arrow of your half</span><i>(95)</i></a></li><li><a href="maths-10.html#r-96"><span>C = 2 × (v − √(p × q)), and 0 if that is below 0</span><i>(96)</i></a></li><li><a href="maths-10.html#r-97"><span>your share with your friend ≤ (1 + r<sub>3</sub> × r<sub>3</sub> − r<sub>1</sub> × r<sub>1</sub> − r<sub>2</sub> × r<sub>2</sub>) ÷ 2</span><i>(97)</i></a></li><li><a href="maths-10.html#r-98"><span>share with your friend + share with the third person ≤ 1 − r<sub>1</sub> × r<sub>1</sub></span><i>(98)</i></a></li><li><a href="maths-10.html#r-99"><span>n partners treated alike: share with each ≤ 1 ÷ n</span><i>(99)</i></a></li><li><a href="maths-10.html#r-100"><span>S(A given B) + S(A given C) ≥ 0</span><i>(100)</i></a></li><li><a href="maths-10.html#r-101"><span>chance that a pair is perfect ≥ 1 − b − f</span><i>(101)</i></a></li><li><a href="maths-10.html#r-102"><span>the spy knows at most h(f) bits about your bit along Z, where f is the share of errors along X</span><i>(102)</i></a></li><li><a href="maths-10.html#r-103"><span>secret bits per pair ≥ 1 − h(b) − h(f)</span><i>(103)</i></a></li><li><a href="maths-10.html#r-104"><span>if the environment has learned nothing about a stored qubit, a gate on the code brings it back</span><i>(104)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=81c59757"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The maths, part 9 · B3 Quantum information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=799f54c2">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>The maths</span></nav><p class="title">B3 · Quantum information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Steps in part 9</p><ol><li><a href="#step-1"><i>1</i>A table for every answer</a></li><li><a href="#step-2"><i>2</i>A helper gives more answers</a></li><li><a href="#step-3"><i>3</i>Every such list is a reading</a></li><li><a href="#step-4"><i>4</i>Never wrong about 0 and plus</a></li><li><a href="#step-5"><i>5</i>Any two states</a></li><li><a href="#step-6"><i>6</i>How the helper does it</a></li><li><a href="#step-7"><i>7</i>Gentle readings</a></li><li><a href="#step-8"><i>8</i>Real detectors</a></li><li><a href="#step-9"><i>9</i>One reading that shows the whole arrow</a></li><li><a href="#step-10"><i>10</i>A first look ahead</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html" aria-current="page"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 9 of 12</span>
+<p class="kicker">The maths</p>
+<h1>General measurements: a table for every answer, three answers for two states, gentle readings</h1>
+<p>This part puts numbers on lesson 9. It gives every answer of a reading a table of its own, gets more than two answers out of a helper qubit, and finds the best reading that is never wrong about 0 and plus. Then it works out how much a gentle reading learns and how much it damages, and builds one reading that shows the whole arrow. The formulas are numbered on from the eighty-five of parts 1 to 8.</p>
+<h2 id="step-1"><i>Step 1</i><span>A table for every answer</span></h2>
+<p>Imagine you read a qubit with the table ρ along some direction, and the two answers are <span class="ket">&#124;a⟩</span> and <span class="ket">&#124;b⟩</span>. By (2) the first answer has the chance <span class="ket">⟨a&#124;</span> × ρ × <span class="ket">&#124;a⟩</span>. Write that in another way.</p>
+<ol>
+<li>Read the chance as a row times a column, with <span class="ket">⟨a&#124;</span> as the row and ρ × <span class="ket">&#124;a⟩</span> as the column.</li>
+<li>By rule 9c a row times a column is the trace of the column times the row. So the chance is Tr(ρ × <span class="ket">&#124;a⟩⟨a&#124;</span>).</li>
+<li>By (T9) the two tables may trade places: Tr(<span class="ket">&#124;a⟩⟨a&#124;</span> × ρ).</li>
+<li>Give the table <span class="ket">&#124;a⟩⟨a&#124;</span> a name. It belongs to the answer a, so call it A<sub>1</sub>, and call the table <span class="ket">&#124;b⟩⟨b&#124;</span> of the other answer A<sub>2</sub>.</li>
+</ol>
+<div class="slip" id="r-86"><span>chance of an answer = Tr(A × ρ), with one table A for each answer</span><b>(86)</b></div>
+
+<p>Along Z the two tables are <span class="mx" role="img" aria-label="1, 0; 0, 0" style="--c:2"><i>1</i><i>0</i><i>0</i><i>0</i></span> and <span class="mx" role="img" aria-label="0, 0; 0, 1" style="--c:2"><i>0</i><i>0</i><i>0</i><i>1</i></span>. Along X they are <span class="mx" role="img" aria-label="0.5, 0.5; 0.5, 0.5" style="--c:2"><i>0.5</i><i>0.5</i><i>0.5</i><i>0.5</i></span> and <span class="mx" role="img" aria-label="0.5, −0.5; −0.5, 0.5" style="--c:2"><i>0.5</i><i>−0.5</i><i>−0.5</i><i>0.5</i></span>. In both cases they add up to I. They have to, because the chances of all answers add up to 1 whatever ρ is.</p>
+<h2 id="step-2"><i>Step 2</i><span>A helper gives more answers</span></h2>
+<p>Now add a helper qubit in 0, let a gate act on your qubit and the helper together, and read the helper along Z. Part 3 has done most of the work.</p>
+<ol>
+<li>By (34) the gate leaves K<sub>0</sub> × <span class="ket">&#124;ψ⟩</span> on your side when the helper ends in 0, and K<sub>1</sub> × <span class="ket">&#124;ψ⟩</span> when it ends in 1.</li>
+<li>The chance of each case is the size squared of the column that is left. For the first case that is the overlap of K<sub>0</sub> × <span class="ket">&#124;ψ⟩</span> with itself.</li>
+<li>By rule 7a the row that belongs to K<sub>0</sub> × <span class="ket">&#124;ψ⟩</span> is <span class="ket">⟨ψ&#124;</span> × K<sub>0</sub>†. So the chance is <span class="ket">⟨ψ&#124;</span> × K<sub>0</sub>† × K<sub>0</sub> × <span class="ket">&#124;ψ⟩</span>.</li>
+<li>As in Step 1 this is Tr(K<sub>0</sub>† × K<sub>0</sub> × <span class="ket">&#124;ψ⟩⟨ψ&#124;</span>), and for a mixture you average over its states. So the table of this answer is K<sub>0</sub>† × K<sub>0</sub>.</li>
+</ol>
+<div class="slip odd" id="r-87"><span>an answer that leaves K × <span class="ket">&#124;ψ⟩</span> behind has the table A = K† × K</span><b>(87)</b></div>
+
+<p>One helper qubit gives two answers, two helpers give four, and you may read your own qubit afterwards as well. So a reading can have as many answers as you like. Three things are true for all of them. Each table is a mirror table, because laying K† × K on its side gives K† × K again by rule 7a. The tables add up to I, by (33). And no table ever gives a chance below 0, because <span class="ket">⟨ψ&#124;</span> × K† × K × <span class="ket">&#124;ψ⟩</span> is the size squared of a column.</p>
+<h2 id="step-3"><i>Step 3</i><span>Every such list is a reading</span></h2>
+<p>It works the other way round too. Write down any list of tables A<sub>1</sub>, A<sub>2</sub>, A<sub>3</sub> and so on that has these three properties, and somebody can build the reading.</p>
+<ol>
+<li>By rule 10b each table of the list is λ<sub>1</sub> × <span class="ket">&#124;v<sub>1</sub>⟩⟨v<sub>1</sub>&#124;</span> + λ<sub>2</sub> × <span class="ket">&#124;v<sub>2</sub>⟩⟨v<sub>2</sub>&#124;</span>. Neither λ is below 0, because λ<sub>1</sub> is the chance that the table gives for <span class="ket">&#124;v<sub>1</sub>⟩</span> and λ<sub>2</sub> the one for <span class="ket">&#124;v<sub>2</sub>⟩</span>. Let K be the table with the same special columns and with √λ<sub>1</sub> and √λ<sub>2</sub> in place of the two numbers. Then K† × K gives the table back.</li>
+<li>Take enough helper qubits to show the number of the answer, and look for a gate that turns <span class="ket">&#124;ψ⟩</span> ⊗ (helpers in 0) into K<sub>1</sub> × <span class="ket">&#124;ψ⟩</span> ⊗ (helpers show 1) + K<sub>2</sub> × <span class="ket">&#124;ψ⟩</span> ⊗ (helpers show 2) + ….</li>
+<li>Take two states <span class="ket">&#124;ψ⟩</span> and <span class="ket">&#124;φ⟩</span> and compare overlaps. Before the gate it is <span class="ket">⟨ψ&#124;φ⟩</span>. After it only the terms in which the helpers show the same number meet, and they add up to <span class="ket">⟨ψ&#124;</span> × (K<sub>1</sub>† × K<sub>1</sub> + K<sub>2</sub>† × K<sub>2</sub> + …) × <span class="ket">&#124;φ⟩</span>. The bracket is I, so the overlap is <span class="ket">⟨ψ&#124;φ⟩</span> again.</li>
+<li>By rule 7b a gate is something that changes no overlap, so this one is allowed.</li>
+</ol>
+<div class="slip" id="r-88"><span>a reading is any list of mirror tables A<sub>1</sub>, A<sub>2</sub>, … that add up to I and have no number λ below 0</span><b>(88)</b></div>
+
+<p>Textbooks call such a list a POVM. The theorem behind Step 3 goes back to Mark Naimark, who published it in 1940.</p>
+<h2 id="step-4"><i>Step 4</i><span>Never wrong about 0 and plus</span></h2>
+<p>The referee hands you 0 or plus with even odds. You want three answers, &ldquo;it was plus&rdquo;, &ldquo;it was 0&rdquo; and &ldquo;I cannot tell&rdquo;, and the first two must never be wrong. What do the three tables look like?</p>
+<ol>
+<li>&ldquo;It was plus&rdquo; must have the chance 0 when the state is 0. So <span class="ket">⟨0&#124;</span> × A<sub>1</sub> × <span class="ket">&#124;0⟩</span> = 0, which says that the upper left number of A<sub>1</sub> is 0.</li>
+<li>Then the corners of A<sub>1</sub> are 0 as well. By rule 10a its two numbers λ multiply to m = 0 × u − (size squared of the corner), and if the corner were not 0, m would be below 0 and one λ with it.</li>
+<li>So A<sub>1</sub> has only its lower right number. Call that c, and A<sub>1</sub> = c × <span class="ket">&#124;1⟩⟨1&#124;</span>.</li>
+<li>In the same way &ldquo;it was 0&rdquo; must have the chance 0 when the state is plus, so A<sub>2</sub> = c × <span class="ket">&#124;−⟩⟨−&#124;</span>. It gets the same c because the two states come equally often.</li>
+<li>The third table is what is missing to I: A<sub>3</sub> = I − c × (<span class="ket">&#124;1⟩⟨1&#124;</span> + <span class="ket">&#124;−⟩⟨−&#124;</span>). None of its numbers λ may be below 0, and that limits c.</li>
+<li>The bracket is <span class="mx" role="img" aria-label="0, 0; 0, 1" style="--c:2"><i>0</i><i>0</i><i>0</i><i>1</i></span> + <span class="mx" role="img" aria-label="0.5, −0.5; −0.5, 0.5" style="--c:2"><i>0.5</i><i>−0.5</i><i>−0.5</i><i>0.5</i></span> = <span class="mx" role="img" aria-label="0.5, −0.5; −0.5, 1.5" style="--c:2"><i>0.5</i><i>−0.5</i><i>−0.5</i><i>1.5</i></span>. It has t = 2 and m = 0.5 × 1.5 − 0.5 × 0.5 = 0.5, so by (T10) its numbers are 1 ± √(1 − 0.5), which is 1.7071 and 0.2929.</li>
+<li>So the numbers of A<sub>3</sub> are 1 − c × 1.7071 and 1 − c × 0.2929. The first one reaches 0 at c = 1 ÷ 1.7071 = 0.5858, and that is the largest c you can take.</li>
+</ol>
+<p>Now read off the chances. If the state is plus, the answer &ldquo;it was plus&rdquo; comes with the chance 0.5858 × size squared of <span class="ket">⟨1&#124;+⟩</span> = 0.5858 × 0.5 = 0.2929, the answer &ldquo;it was 0&rdquo; never comes, and &ldquo;I cannot tell&rdquo; has the rest, 0.7071. If the state is 0 it is the same the other way round.</p>
+<div class="slip odd" id="r-89"><span>0 or plus, never wrong: certain with the chance 0.2929, no answer with the chance 0.7071</span><b>(89)</b></div>
+
+<h2 id="step-5"><i>Step 5</i><span>Any two states</span></h2>
+<p>The number 0.7071 looks familiar, because it is the overlap of 0 and plus. That holds in general. Let two equally likely states have an overlap of the size s. Their two opposites have an overlap of the same size.</p>
+<ol>
+<li>Add the tables of the two opposites and call the sum G. Each has the trace 1, so t = 2 and λ<sub>1</sub> + λ<sub>2</sub> = 2.</li>
+<li>Multiply G by itself and take the trace. The two tables times themselves give 1 + 1, and the two mixed products give s × s each. So λ<sub>1</sub> × λ<sub>1</sub> + λ<sub>2</sub> × λ<sub>2</sub> = 2 + 2 × s × s.</li>
+<li>The square of the sum, (λ<sub>1</sub> + λ<sub>2</sub>) × (λ<sub>1</sub> + λ<sub>2</sub>) = 4, is λ<sub>1</sub> × λ<sub>1</sub> + λ<sub>2</sub> × λ<sub>2</sub> + 2 × m. So 2 × m = 4 − 2 − 2 × s × s, and m = 1 − s × s.</li>
+<li>By (T10), λ = 1 ± √(1 − 1 + s × s) = 1 ± s.</li>
+<li>The largest c is therefore 1 ÷ (1 + s).</li>
+<li>A certain answer comes with the chance c × (size squared of the overlap of one state with the opposite of the other), and that size squared is 1 − s × s.</li>
+<li>Since 1 − s × s = (1 − s) × (1 + s), the bracket 1 + s cancels.</li>
+</ol>
+<div class="slip" id="r-90"><span>two equally likely states with overlap s, never wrong: certain with the chance 1 − s, no answer with the chance s</span><b>(90)</b></div>
+
+<p>Ivanovic, Dieks and Peres found this in 1987 and 1988, together with the proof that no reading does better. Here are the three ways to play the game with 0 and plus next to each other.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>Reading</th>
+<th>Names the right state</th>
+<th>Names the wrong state</th>
+<th>No answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the best one that always answers, by (39)</td>
+<td>0.854</td>
+<td>0.146</td>
+<td>0</td>
+</tr>
+<tr>
+<td>along Z, trusting only the answer 1</td>
+<td>0.25</td>
+<td>0</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td>three answers, by (89)</td>
+<td>0.293</td>
+<td>0</td>
+<td>0.707</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="step-6"><i>Step 6</i><span>How the helper does it</span></h2>
+<p>You can also watch the qubit itself. Write both states with the two columns of Step 2 of part 8, <span class="ket">&#124;v<sub>1</sub>⟩</span> halfway between 0 and plus and its opposite <span class="ket">&#124;v<sub>2</sub>⟩</span>.</p>
+<ol>
+<li><span class="ket">&#124;0⟩</span> = 0.9239 × <span class="ket">&#124;v<sub>1</sub>⟩</span> + 0.3827 × <span class="ket">&#124;v<sub>2</sub>⟩</span> and <span class="ket">&#124;+⟩</span> = 0.9239 × <span class="ket">&#124;v<sub>1</sub>⟩</span> − 0.3827 × <span class="ket">&#124;v<sub>2</sub>⟩</span>. The first part is the same in both. Only the sign of the second part tells them apart.</li>
+<li>Let the helper do this: in the good case K<sub>1</sub> it cuts the common part down to the size of the other one. It multiplies <span class="ket">&#124;v<sub>1</sub>⟩</span> by 0.3827 ÷ 0.9239 = 0.4142 and leaves <span class="ket">&#124;v<sub>2</sub>⟩</span> alone.</li>
+<li>What is left is 0.3827 × (<span class="ket">&#124;v<sub>1</sub>⟩</span> + <span class="ket">&#124;v<sub>2</sub>⟩</span>) or 0.3827 × (<span class="ket">&#124;v<sub>1</sub>⟩</span> − <span class="ket">&#124;v<sub>2</sub>⟩</span>). Those two are opposites, so an ordinary reading tells them apart every time.</li>
+<li>The size squared of what is left is 2 × 0.3827 × 0.3827 = 0.2929, and that is the chance of the good case.</li>
+<li>In the bad case K<sub>2</sub> the rest of the common part comes through, √(1 − 0.4142 × 0.4142) = 0.9102 of <span class="ket">&#124;v<sub>1</sub>⟩</span>, and nothing of <span class="ket">&#124;v<sub>2</sub>⟩</span>. Both states have then become the same state <span class="ket">&#124;v<sub>1</sub>⟩</span>.</li>
+</ol>
+<figure data-scene="steps" data-story id="scene-1" data-stops="0 2 3 4 5">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:46.0cqi">
+<span class="k-stick c-p dash" data-on="0" style="left:3cqi;top:40cqi;width:38cqi;--t:0.00deg"></span>
+<span class="k-stick c-p dash" data-on="0" style="left:22cqi;top:40cqi;width:35cqi;--t:-90.00deg"></span>
+<span class="k-stick c-y hide" data-on="0 2" style="left:22cqi;top:40cqi;width:36cqi;--t:-67.50deg"></span>
+<span class="k-stick c-l hide" data-on="0 2" style="left:22cqi;top:40cqi;width:36cqi;--t:-112.50deg"></span>
+<span class="k-word k-mid hide" data-on="0 2" style="left:37.4cqi;top:2.8cqi">0</span>
+<span class="k-word k-mid hide" data-on="0 2" style="left:6.6cqi;top:2.8cqi">plus</span>
+<span class="k-word" data-on="1" style="left:47cqi;top:0cqi">what both share</span>
+<span class="k-rail" data-on="1" style="left:47cqi;top:3.6cqi;width:39.8cqi"></span>
+<span class="k-part c-k" data-on="1" style="left:47cqi;top:3.6cqi;width:36.77cqi">0.9239</span>
+<span class="k-word" data-on="2" style="left:47cqi;top:11.4cqi">what tells them apart</span>
+<span class="k-rail" data-on="2" style="left:47cqi;top:15cqi;width:39.8cqi"></span>
+<span class="k-part c-y" data-on="2" style="left:47cqi;top:15cqi;width:15.23cqi">0.3827</span>
+<span class="k-stick c-r thick hide" data-on="3 3" style="left:22cqi;top:40cqi;width:30.27cqi;--t:-90.00deg"></span>
+<span class="k-card k-mid hide" data-on="3 3" style="left:22cqi;top:1cqi">both</span>
+<span class="k-word" data-on="3" style="left:47cqi;top:22.8cqi">bad case, no answer</span>
+<span class="k-rail" data-on="3" style="left:47cqi;top:26.4cqi;width:39.8cqi"></span>
+<span class="k-part c-r" data-on="3" style="left:47cqi;top:26.4cqi;width:28.14cqi">0.7071</span>
+<span class="k-stick c-y" data-on="4" style="left:22cqi;top:40cqi;width:19.49cqi;--t:-45.00deg"></span>
+<span class="k-stick c-l" data-on="4" style="left:22cqi;top:40cqi;width:19.49cqi;--t:-135.00deg"></span>
+<span class="k-word k-mid" data-on="4" style="left:37.6cqi;top:22.4cqi">0</span>
+<span class="k-word k-mid" data-on="4" style="left:6.4cqi;top:22.4cqi">plus</span>
+<span class="k-word" data-on="5" style="left:47cqi;top:34.2cqi">good case, certain</span>
+<span class="k-rail" data-on="5" style="left:47cqi;top:37.8cqi;width:39.8cqi"></span>
+<span class="k-part c-g" data-on="5" style="left:47cqi;top:37.8cqi;width:11.66cqi"><span class="k-out">0.2929</span></span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0"><span>0.9239 × <span class="ket">&#124;v<sub>1</sub>⟩</span> + 0.3827 × <span class="ket">&#124;v<sub>2</sub>⟩</span> and 0.9239 × <span class="ket">&#124;v<sub>1</sub>⟩</span> − 0.3827 × <span class="ket">&#124;v<sub>2</sub>⟩</span></span></span><span class="k-sum hide" data-on="1 2">0.9239 upward in both, 0.3827 to the right or to the left</span><span class="k-sum hide" data-on="3 3">√(1 − 0.4142 × 0.4142) = 0.9102 of the common part and nothing else</span><span class="k-sum hide" data-on="4 4">0.9239 × 0.4142 = 0.3827</span><span class="k-sum" data-on="5">2 × 0.3827 × 0.3827 = 0.2929</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="5">A right angle</span>
+</div>
+<ol class="script" hidden><li>The two states drawn as columns. Upward goes the part along the state halfway between them, and sideways goes the rest.</li><li>Most of each state goes upward, and that part is the same in both. Only the small part to the side tells them apart.</li><li>In the bad case only a piece of the common part comes through. Both states have become the same one, and nothing is left to tell apart.</li><li>In the good case the common part is cut down to the size of the other one. The two states now stand at a right angle, so they are opposites.</li><li>An ordinary reading tells opposites apart every time. The price is that the good case comes up only 29 times in 100.</li></ol>
+<figcaption>Two states with the overlap 0.7071 stand at half a right angle. The helper cuts away what they have in common until the angle is a right one.</figcaption>
+</figure>
+<p>So when the reading says that it cannot tell, the difference between the two states is gone for good, and trying again on the same qubit does not help. This is the filter of Step 4 of part 5 once more. There it cut a weak pair down to a perfect one, and here it cuts two overlapping states down to two opposites.</p>
+<h2 id="step-7"><i>Step 7</i><span>Gentle readings</span></h2>
+<p>Let the helper learn only a little about 0 and 1. The strength of the reading is a number g from 0 to 1.</p>
+<div class="slip odd"><span>K<sub>0</sub> = <span class="mx" role="img" aria-label="√((1 + g) ÷ 2), 0; 0, √((1 − g) ÷ 2)" style="--c:2"><i>√((1 + g) ÷ 2)</i><i>0</i><i>0</i><i>√((1 − g) ÷ 2)</i></span> and K<sub>1</sub> = <span class="mx" role="img" aria-label="√((1 − g) ÷ 2), 0; 0, √((1 + g) ÷ 2)" style="--c:2"><i>√((1 − g) ÷ 2)</i><i>0</i><i>0</i><i>√((1 + g) ÷ 2)</i></span></span></div>
+
+<ol>
+<li>By (87) the answer 0 has the table <span class="mx" role="img" aria-label="(1 + g) ÷ 2, 0; 0, (1 − g) ÷ 2" style="--c:2"><i>(1 + g) ÷ 2</i><i>0</i><i>0</i><i>(1 − g) ÷ 2</i></span>. If the qubit is in 0, the answer 0 comes with the chance (1 + g) ÷ 2, and if it is in 1, the answer 1 comes with that chance. So the hint is right with the chance (1 + g) ÷ 2.</li>
+<li>For the damage, add up both cases, K<sub>0</sub> × ρ × K<sub>0</sub>† + K<sub>1</sub> × ρ × K<sub>1</sub>†. The upper left number of ρ is multiplied by (1 + g) ÷ 2 + (1 − g) ÷ 2 = 1, and so is the lower right one. The diagonal stays.</li>
+<li>A corner is multiplied by √((1 + g) ÷ 2) × √((1 − g) ÷ 2) in each of the two cases. The product under the root is (1 − g × g) ÷ 4, so the root is √(1 − g × g) ÷ 2, and two of them make √(1 − g × g).</li>
+</ol>
+<div class="slip" id="r-91"><span>gentle reading of strength g: right with the chance (1 + g) ÷ 2, and the corners shrink to √(1 − g × g) of their size</span><b>(91)</b></div>
+
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>g</th>
+<th>Hint is right</th>
+<th>Corners that are left</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0.5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>0.6</td>
+<td>0.980</td>
+</tr>
+<tr>
+<td>0.6</td>
+<td>0.8</td>
+<td>0.8</td>
+</tr>
+<tr>
+<td>0.8</td>
+<td>0.9</td>
+<td>0.6</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Take g and the share of the corners that is left, square both, and add. The sum is always 1. So whatever you gain on one side you pay for on the other, and at g = 1 you are back at an ordinary reading, which wipes the corners out.</p>
+<p>Many gentle readings in a row add up to a strong one. With g = 0.2 a single hint is right 6 times in 10. After 25 of them the majority is right with the chance 0.846, and the corners have shrunk 25 times, to 0.98<sup>25</sup> = 0.60 of their size.</p>
+<h2 id="step-8"><i>Step 8</i><span>Real detectors</span></h2>
+<p>A detector that looks for a photon has two answers as well, a click and silence. Let 1 stand for a photon and 0 for none, and let the detector catch a photon with the chance η (the letter is called eta).</p>
+<div class="slip odd" id="r-92"><span>click: A<sub>1</sub> = <span class="mx" role="img" aria-label="0, 0; 0, η" style="--c:2"><i>0</i><i>0</i><i>0</i><i>η</i></span>, silence: A<sub>2</sub> = <span class="mx" role="img" aria-label="1, 0; 0, 1 − η" style="--c:2"><i>1</i><i>0</i><i>0</i><i>1 − η</i></span></span><b>(92)</b></div>
+
+<p>They add up to I. For η = 1 they are the tables of an ordinary reading along Z. For η = 0.9 a photon stays unnoticed one time in ten, and the silent table has 0.1 where an ordinary one has 0. A chip that sometimes reports the wrong bit is described in the same way. If it reads a 0 correctly 98 times in 100 and a 1 correctly 95 times in 100, its tables are <span class="mx" role="img" aria-label="0.98, 0; 0, 0.05" style="--c:2"><i>0.98</i><i>0</i><i>0</i><i>0.05</i></span> and <span class="mx" role="img" aria-label="0.02, 0; 0, 0.95" style="--c:2"><i>0.02</i><i>0</i><i>0</i><i>0.95</i></span>.</p>
+<h2 id="step-9"><i>Step 9</i><span>One reading that shows the whole arrow</span></h2>
+<p>Take four directions that point from the centre of the ball to the corners of a pyramid with four equal faces.</p>
+<div class="slip"><span>d<sub>1</sub> = (0, 0, 1), d<sub>2</sub> = (0.9428, 0, −0.3333), d<sub>3</sub> = (−0.4714, 0.8165, −0.3333), d<sub>4</sub> = (−0.4714, −0.8165, −0.3333)</span></div>
+
+<p>Each one is an arrow of length 1, and so it belongs to a pure state. Give each answer one half of the table of that state.</p>
+<ol>
+<li>By (6) such a table is 0.5 × I plus a part that is built from the arrow. The four arrows add up to nothing, so the four halves add up to 4 × 0.5 × 0.5 × I = I. By (88) this is a reading.</li>
+<li>The chance of an answer is one half of the chance that the qubit passes the test for that direction. By (43) that test is passed with the chance (1 + shadow) ÷ 2, where the shadow is that of the qubit&rsquo;s arrow on the direction.</li>
+</ol>
+<div class="slip odd" id="r-93"><span>four answers at the corners of a pyramid: chance of each = (1 + shadow of the arrow on its direction) ÷ 4</span><b>(93)</b></div>
+
+<p>Now turn (93) around and get the arrow from the four chances.</p>
+<ol>
+<li>The first direction points straight up, so its shadow is z, and z = 4 × p<sub>1</sub> − 1.</li>
+<li>The second one has the shadow 0.9428 × x − 0.3333 × z = 4 × p<sub>2</sub> − 1, and since you know z by now, this gives you x.</li>
+<li>The last two differ only in the sign of y, so 2 × 0.8165 × y = 4 × p<sub>3</sub> − 4 × p<sub>4</sub>, and this gives you y.</li>
+</ol>
+<p>So one and the same reading, repeated on many copies, tells you the whole table of the state. Worked example 5 does it with counts.</p>
+<h2 id="step-10"><i>Step 10</i><span>A first look ahead</span></h2>
+<p>More answers do not carry more information. Holevo&rsquo;s bound (71) was proved for anything that can happen to the qubit, so it covers a reading with a thousand answers too. Part 11 uses (86) for two qubits at a time, where one table can prove that a pair is entangled. On the error correction shelf the helper qubits come back in every circuit, because they are what asks a code which error has happened.</p>
+<div class="pager"><a class="btn slab" href="tools.html">Maths you need first</a><a class="btn go slab" href="examples-9.html">Worked examples <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results" data-spy><p>Results so far</p><ul><li><a href="maths-9.html#r-86"><span>chance of an answer = Tr(A × ρ), with one table A for each answer</span><i>(86)</i></a></li><li><a href="maths-9.html#r-87"><span>an answer that leaves K × <span class="ket">&#124;ψ⟩</span> behind has the table A = K† × K</span><i>(87)</i></a></li><li><a href="maths-9.html#r-88"><span>a reading is any list of mirror tables A<sub>1</sub>, A<sub>2</sub>, … that add up to I and have no number λ below 0</span><i>(88)</i></a></li><li><a href="maths-9.html#r-89"><span>0 or plus, never wrong: certain with the chance 0.2929, no answer with the chance 0.7071</span><i>(89)</i></a></li><li><a href="maths-9.html#r-90"><span>two equally likely states with overlap s, never wrong: certain with the chance 1 − s, no answer with the chance s</span><i>(90)</i></a></li><li><a href="maths-9.html#r-91"><span>gentle reading of strength g: right with the chance (1 + g) ÷ 2, and the corners shrink to √(1 − g × g) of their size</span><i>(91)</i></a></li><li><a href="maths-9.html#r-92"><span>click: A<sub>1</sub> = <span class="mx" role="img" aria-label="0, 0; 0, η" style="--c:2"><i>0</i><i>0</i><i>0</i><i>η</i></span>, silence: A<sub>2</sub> = <span class="mx" role="img" aria-label="1, 0; 0, 1 − η" style="--c:2"><i>1</i><i>0</i><i>0</i><i>1 − η</i></span></span><i>(92)</i></a></li><li><a href="maths-9.html#r-93"><span>four answers at the corners of a pyramid: chance of each = (1 + shadow of the arrow on its direction) ÷ 4</span><i>(93)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=81c59757"></script>
+</body>
+</html>

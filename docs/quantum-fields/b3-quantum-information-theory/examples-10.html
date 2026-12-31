@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked examples, part 10 · B3 Quantum information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=799f54c2">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>Worked examples</span></nav><p class="title">B3 · Quantum information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Examples in part 10</p><ol><li><a href="#example-1"><i>1</i>An uneven budget</a></li><li><a href="#example-2"><i>2</i>The same budget, spent on nobody</a></li><li><a href="#example-3"><i>3</i>One qubit in two good pairs?</a></li><li><a href="#example-4"><i>4</i>What is left for a third person</a></li><li><a href="#example-5"><i>5</i>The length of a key</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html" aria-current="page"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 10 of 12</span>
+<p class="kicker">Worked examples</p>
+<h1>Monogamy: nothing left for a third, the budget of shares, and why a key is safe</h1>
+<h2 id="example-1"><i>Example 1</i><span>An uneven budget</span></h2>
+<p>You, your friend and a third person hold three qubits in the parts 100, 010 and 001, with the numbers 0.6, 0.64 and 0.48 in front. Your digit comes first, then your friend&rsquo;s, then the third person&rsquo;s. How is your budget divided?</p>
+<figure data-scene="steps" id="scene-1" data-stops="0 1 2 3 4 5 6">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:53.0cqi">
+<span class="k-who" data-on="0" style="left:38.4cqi;top:0cqi;width:10cqi"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="You" viewBox="0 0 120 190">
+<g class="ply"><rect x="43" y="150" width="13" height="32" rx="5" fill="#4A3820"/><rect x="64" y="150" width="13" height="32" rx="5" fill="#4A3820"/>
+<ellipse cx="47" cy="183" rx="11" ry="5" fill="#2B2118"/><ellipse cx="73" cy="183" rx="11" ry="5" fill="#2B2118"/></g>
+<g class="ply"><path d="M37 94 L24 130" stroke="#B8851C" stroke-width="13" stroke-linecap="round" fill="none"/></g>
+<g class="ply"><path d="M36 94 Q36 79 50 79 H70 Q84 79 84 94 L88 150 Q88 158 80 158 H40 Q32 158 32 150 Z" fill="#E0A82E"/><path d="M38 148 H82" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/></g>
+<g class="ply"><path d="M83 94 L96 130" stroke="#B8851C" stroke-width="13" stroke-linecap="round" fill="none"/></g>
+<g class="ply"><circle cx="60" cy="50" r="30" fill="#E7C592"/></g>
+<g class="ply"><path d="M30 47 Q30 15 60 15 Q90 15 90 47 Q80 29 60 31 Q40 29 30 47 Z" fill="#3A2A1A"/></g>
+<circle cx="42" cy="59" r="4.5" fill="#D98C6A" opacity=".55"/><circle cx="78" cy="59" r="4.5" fill="#D98C6A" opacity=".55"/>
+<circle cx="48" cy="51" r="3.4" fill="#2B2118"/><circle cx="72" cy="51" r="3.4" fill="#2B2118"/>
+<circle cx="49.2" cy="49.8" r="1" fill="#FFFFFF"/><circle cx="73.2" cy="49.8" r="1" fill="#FFFFFF"/>
+
+<path d="M52 63 Q60 69 68 63" stroke="#2B2118" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+</svg></span>
+<span class="k-who" data-on="0" style="left:9cqi;top:0cqi;width:10cqi"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Your friend" viewBox="0 0 120 190">
+<g class="ply"><rect x="43" y="150" width="13" height="32" rx="5" fill="#4A3820"/><rect x="64" y="150" width="13" height="32" rx="5" fill="#4A3820"/>
+<ellipse cx="47" cy="183" rx="11" ry="5" fill="#2B2118"/><ellipse cx="73" cy="183" rx="11" ry="5" fill="#2B2118"/></g>
+<g class="ply"><path d="M37 94 L24 130" stroke="#215670" stroke-width="13" stroke-linecap="round" fill="none"/></g>
+<g class="ply"><path d="M36 94 Q36 79 50 79 H70 Q84 79 84 94 L88 150 Q88 158 80 158 H40 Q32 158 32 150 Z" fill="#2F6F8F"/><path d="M38 148 H82" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/></g>
+<g class="ply"><path d="M83 94 L96 130" stroke="#215670" stroke-width="13" stroke-linecap="round" fill="none"/></g>
+<g class="ply"><circle cx="60" cy="50" r="30" fill="#E7C592"/></g>
+<g class="ply"><path d="M29 50 Q26 14 60 15 Q94 14 91 50 Q86 32 66 31 Q52 40 34 34 Q30 40 29 50 Z" fill="#1F1A16"/></g>
+<circle cx="42" cy="59" r="4.5" fill="#D98C6A" opacity=".55"/><circle cx="78" cy="59" r="4.5" fill="#D98C6A" opacity=".55"/>
+<circle cx="48" cy="51" r="3.4" fill="#2B2118"/><circle cx="72" cy="51" r="3.4" fill="#2B2118"/>
+<circle cx="49.2" cy="49.8" r="1" fill="#FFFFFF"/><circle cx="73.2" cy="49.8" r="1" fill="#FFFFFF"/>
+
+<path d="M52 63 Q60 69 68 63" stroke="#2B2118" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+</svg></span>
+<span class="k-who" data-on="0" style="left:67.8cqi;top:0cqi;width:10cqi"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Your colleague" viewBox="0 0 120 190">
+<g class="ply"><rect x="43" y="150" width="13" height="32" rx="5" fill="#4A3820"/><rect x="64" y="150" width="13" height="32" rx="5" fill="#4A3820"/>
+<ellipse cx="47" cy="183" rx="11" ry="5" fill="#2B2118"/><ellipse cx="73" cy="183" rx="11" ry="5" fill="#2B2118"/></g>
+<g class="ply"><path d="M37 94 L24 130" stroke="#CFC8B4" stroke-width="13" stroke-linecap="round" fill="none"/></g>
+<g class="ply"><path d="M36 94 Q36 79 50 79 H70 Q84 79 84 94 L88 150 Q88 158 80 158 H40 Q32 158 32 150 Z" fill="#F3EEE0"/><path d="M60 82 L52 104 M60 82 L68 104 M60 104 V156" stroke="#CFC8B4" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
+<g class="ply"><path d="M83 94 L96 130" stroke="#CFC8B4" stroke-width="13" stroke-linecap="round" fill="none"/></g>
+<g class="ply"><circle cx="60" cy="50" r="30" fill="#E7C592"/></g>
+<g class="ply"><circle cx="60" cy="14" r="11" fill="#5A3A22"/><path d="M29 48 Q28 17 60 17 Q92 17 91 48 Q82 30 60 31 Q38 30 29 48 Z" fill="#5A3A22"/></g>
+<circle cx="42" cy="59" r="4.5" fill="#D98C6A" opacity=".55"/><circle cx="78" cy="59" r="4.5" fill="#D98C6A" opacity=".55"/>
+<circle cx="48" cy="51" r="3.4" fill="#2B2118"/><circle cx="72" cy="51" r="3.4" fill="#2B2118"/>
+<circle cx="49.2" cy="49.8" r="1" fill="#FFFFFF"/><circle cx="73.2" cy="49.8" r="1" fill="#FFFFFF"/>
+<g fill="rgba(255,255,255,.4)" stroke="#2B2118" stroke-width="2.2"><circle cx="48" cy="51" r="8"/><circle cx="72" cy="51" r="8"/></g><path d="M56 51 H64" stroke="#2B2118" stroke-width="2.2"/>
+<path d="M52 63 Q60 69 68 63" stroke="#2B2118" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+</svg></span>
+<span class="k-word" data-on="0" style="left:0cqi;top:19cqi">who has the single 1</span>
+<span class="k-rail" data-on="0" style="left:0cqi;top:22.6cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="0" style="left:0cqi;top:22.6cqi;width:31.25cqi">you 0.36</span>
+<span class="k-part c-l" data-on="0" style="left:31.25cqi;top:22.6cqi;width:35.55cqi">your friend 0.41</span>
+<span class="k-part c-g" data-on="0" style="left:66.8cqi;top:22.6cqi;width:20cqi">her 0.23</span>
+<span class="k-tab hide" data-on="1 1" style="left:10cqi;top:35cqi;width:30cqi;height:14cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:13.8cqi">0.4096</i><i class="k-tile" style="left:16.4cqi;top:0cqi;width:11.8cqi">0.384</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:13.8cqi">0.384</i><i class="k-tile" style="left:16.4cqi;top:7.4cqi;width:11.8cqi">0.36</i></span>
+<span class="k-word k-mid hide" data-on="1 1" style="left:25cqi;top:30.7cqi">the middle of the table</span>
+<span class="k-stick c-l thick" data-on="2" style="left:20.5cqi;top:8.4cqi;width:16.5cqi;--t:0.00deg"></span>
+<span class="k-card k-mid" data-on="2" style="left:28.8cqi;top:2.4cqi">0.768</span>
+<span class="k-word" data-on="2" style="left:0cqi;top:31cqi">your budget</span>
+<span class="k-rail" data-on="2" style="left:0cqi;top:34.6cqi;width:86.8cqi"></span>
+<span class="k-part c-l" data-on="2" style="left:0cqi;top:34.6cqi;width:51.19cqi">your friend 0.590</span>
+<span class="k-part c-g" data-on="3" style="left:51.19cqi;top:34.6cqi;width:28.8cqi">her 0.332</span>
+<span class="k-stick c-g thick" data-on="3" style="left:50cqi;top:8.4cqi;width:16.4cqi;--t:0.00deg"></span>
+<span class="k-card k-mid" data-on="3" style="left:58.2cqi;top:2.4cqi">0.576</span>
+<span class="k-word" data-on="5" style="left:0cqi;top:43cqi">the most it can be</span>
+<span class="k-rail" data-on="5" style="left:0cqi;top:46.6cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="5" style="left:0cqi;top:46.6cqi;width:79.99cqi">1 − r × r = 0.922</span>
+<span class="k-part c-_" data-on="5" style="left:79.99cqi;top:46.6cqi;width:6.81cqi"></span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">share with your friend = ?, share with the third = ?</span><span class="k-sum hide" data-on="1 1">0.6 × 0.64 = 0.384</span><span class="k-sum hide" data-on="2 2">2 × 0.384 = 0.768 and 0.768 × 0.768 = 0.590</span><span class="k-sum hide" data-on="3 3">2 × 0.6 × 0.48 = 0.576 and 0.576 × 0.576 = 0.332</span><span class="k-sum hide" data-on="4 4">0.590 + 0.332 = 0.922</span><span class="k-sum hide" data-on="5 5">r = 1 − 2 × 0.36 = 0.28 and 1 − 0.28 × 0.28 = 0.922</span><span class="k-sum" data-on="6">0.590 + 0.332 = 0.922</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="6">Nothing left over</span>
+</div>
+<ol class="script" hidden><li>There is a single 1 among the three of you. Squared, the three numbers give the chances of who has it.</li><li>Leave the third person out. In the middle of the table for you and your friend stands 0.384 in the corners.</li><li>Twice that corner is the concurrence, and its square is the share.</li><li>Leave your friend out in place of the third person, and you get the second share.</li><li>The two shares add up to 0.922.</li><li>Your own arrow is 0.28 long, and that sets the budget. It is used up completely.</li><li>In a state of this kind, with a single 1 among many qubits, all of the link sits in pairs.</li></ol>
+<figcaption>The numbers on the paper stickers are the concurrences. Their squares are the shares, and only the squares may be added.</figcaption>
+</figure>
+<ol>
+<li>Leave out the third qubit. It is 1 with the chance 0.48 × 0.48 = 0.2304, and then your pair is 00. Otherwise your pair is 0.6 of 10 and 0.64 of 01. So the table of your pair has 0.2304 at 00, the block <span class="mx" role="img" aria-label="0.4096, 0.384; 0.384, 0.36" style="--c:2"><i>0.4096</i><i>0.384</i><i>0.384</i><i>0.36</i></span> in the middle, and 0 at 11.</li>
+<li>By (96), C = 2 × (0.384 − √(0.2304 × 0)) = 0.768. So your share with your friend is 0.768 × 0.768 = 0.590.</li>
+<li>Leave out your friend&rsquo;s qubit in place of the third one. In the same way C = 2 × 0.6 × 0.48 = 0.576, and the share with the third person is 0.332.</li>
+<li>The sum is 0.590 + 0.332 = 0.922.</li>
+<li>Your own qubit is 1 with the chance 0.36 and has nothing in its corners. So its arrow is (0, 0, 0.28), and by (98) the budget is 1 − 0.28 × 0.28 = 0.922.</li>
+</ol>
+<p class="answer"><b>Answer</b> 0.590 of the budget goes to your friend and 0.332 to the third person, and together they use up all of it.</p>
+<h2 id="example-2"><i>Example 2</i><span>The same budget, spent on nobody</span></h2>
+<p>This time the three of you hold 000 and 111 with the numbers 0.8 and 0.6 in front. How is your budget divided now?</p>
+<figure data-scene="steps" id="scene-2" data-stops="0 1 2 3 4 5 6">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:54.0cqi">
+<span class="k-who" data-on="0" style="left:38.4cqi;top:0cqi;width:10cqi"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="You" viewBox="0 0 120 190">
+<g class="ply"><rect x="43" y="150" width="13" height="32" rx="5" fill="#4A3820"/><rect x="64" y="150" width="13" height="32" rx="5" fill="#4A3820"/>
+<ellipse cx="47" cy="183" rx="11" ry="5" fill="#2B2118"/><ellipse cx="73" cy="183" rx="11" ry="5" fill="#2B2118"/></g>
+<g class="ply"><path d="M37 94 L24 130" stroke="#B8851C" stroke-width="13" stroke-linecap="round" fill="none"/></g>
+<g class="ply"><path d="M36 94 Q36 79 50 79 H70 Q84 79 84 94 L88 150 Q88 158 80 158 H40 Q32 158 32 150 Z" fill="#E0A82E"/><path d="M38 148 H82" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/></g>
+<g class="ply"><path d="M83 94 L96 130" stroke="#B8851C" stroke-width="13" stroke-linecap="round" fill="none"/></g>
+<g class="ply"><circle cx="60" cy="50" r="30" fill="#E7C592"/></g>
+<g class="ply"><path d="M30 47 Q30 15 60 15 Q90 15 90 47 Q80 29 60 31 Q40 29 30 47 Z" fill="#3A2A1A"/></g>
+<circle cx="42" cy="59" r="4.5" fill="#D98C6A" opacity=".55"/><circle cx="78" cy="59" r="4.5" fill="#D98C6A" opacity=".55"/>
+<circle cx="48" cy="51" r="3.4" fill="#2B2118"/><circle cx="72" cy="51" r="3.4" fill="#2B2118"/>
+<circle cx="49.2" cy="49.8" r="1" fill="#FFFFFF"/><circle cx="73.2" cy="49.8" r="1" fill="#FFFFFF"/>
+
+<path d="M52 63 Q60 69 68 63" stroke="#2B2118" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+</svg></span>
+<span class="k-who" data-on="0" style="left:9cqi;top:0cqi;width:10cqi"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Your friend" viewBox="0 0 120 190">
+<g class="ply"><rect x="43" y="150" width="13" height="32" rx="5" fill="#4A3820"/><rect x="64" y="150" width="13" height="32" rx="5" fill="#4A3820"/>
+<ellipse cx="47" cy="183" rx="11" ry="5" fill="#2B2118"/><ellipse cx="73" cy="183" rx="11" ry="5" fill="#2B2118"/></g>
+<g class="ply"><path d="M37 94 L24 130" stroke="#215670" stroke-width="13" stroke-linecap="round" fill="none"/></g>
+<g class="ply"><path d="M36 94 Q36 79 50 79 H70 Q84 79 84 94 L88 150 Q88 158 80 158 H40 Q32 158 32 150 Z" fill="#2F6F8F"/><path d="M38 148 H82" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/></g>
+<g class="ply"><path d="M83 94 L96 130" stroke="#215670" stroke-width="13" stroke-linecap="round" fill="none"/></g>
+<g class="ply"><circle cx="60" cy="50" r="30" fill="#E7C592"/></g>
+<g class="ply"><path d="M29 50 Q26 14 60 15 Q94 14 91 50 Q86 32 66 31 Q52 40 34 34 Q30 40 29 50 Z" fill="#1F1A16"/></g>
+<circle cx="42" cy="59" r="4.5" fill="#D98C6A" opacity=".55"/><circle cx="78" cy="59" r="4.5" fill="#D98C6A" opacity=".55"/>
+<circle cx="48" cy="51" r="3.4" fill="#2B2118"/><circle cx="72" cy="51" r="3.4" fill="#2B2118"/>
+<circle cx="49.2" cy="49.8" r="1" fill="#FFFFFF"/><circle cx="73.2" cy="49.8" r="1" fill="#FFFFFF"/>
+
+<path d="M52 63 Q60 69 68 63" stroke="#2B2118" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+</svg></span>
+<span class="k-who" data-on="0" style="left:67.8cqi;top:0cqi;width:10cqi"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Your colleague" viewBox="0 0 120 190">
+<g class="ply"><rect x="43" y="150" width="13" height="32" rx="5" fill="#4A3820"/><rect x="64" y="150" width="13" height="32" rx="5" fill="#4A3820"/>
+<ellipse cx="47" cy="183" rx="11" ry="5" fill="#2B2118"/><ellipse cx="73" cy="183" rx="11" ry="5" fill="#2B2118"/></g>
+<g class="ply"><path d="M37 94 L24 130" stroke="#CFC8B4" stroke-width="13" stroke-linecap="round" fill="none"/></g>
+<g class="ply"><path d="M36 94 Q36 79 50 79 H70 Q84 79 84 94 L88 150 Q88 158 80 158 H40 Q32 158 32 150 Z" fill="#F3EEE0"/><path d="M60 82 L52 104 M60 82 L68 104 M60 104 V156" stroke="#CFC8B4" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
+<g class="ply"><path d="M83 94 L96 130" stroke="#CFC8B4" stroke-width="13" stroke-linecap="round" fill="none"/></g>
+<g class="ply"><circle cx="60" cy="50" r="30" fill="#E7C592"/></g>
+<g class="ply"><circle cx="60" cy="14" r="11" fill="#5A3A22"/><path d="M29 48 Q28 17 60 17 Q92 17 91 48 Q82 30 60 31 Q38 30 29 48 Z" fill="#5A3A22"/></g>
+<circle cx="42" cy="59" r="4.5" fill="#D98C6A" opacity=".55"/><circle cx="78" cy="59" r="4.5" fill="#D98C6A" opacity=".55"/>
+<circle cx="48" cy="51" r="3.4" fill="#2B2118"/><circle cx="72" cy="51" r="3.4" fill="#2B2118"/>
+<circle cx="49.2" cy="49.8" r="1" fill="#FFFFFF"/><circle cx="73.2" cy="49.8" r="1" fill="#FFFFFF"/>
+<g fill="rgba(255,255,255,.4)" stroke="#2B2118" stroke-width="2.2"><circle cx="48" cy="51" r="8"/><circle cx="72" cy="51" r="8"/></g><path d="M56 51 H64" stroke="#2B2118" stroke-width="2.2"/>
+<path d="M52 63 Q60 69 68 63" stroke="#2B2118" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+</svg></span>
+<span class="k-word" data-on="0" style="left:0cqi;top:19cqi">what the three of you show</span>
+<span class="k-rail" data-on="0" style="left:0cqi;top:22.6cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="0" style="left:0cqi;top:22.6cqi;width:55.55cqi">000</span>
+<span class="k-part c-b" data-on="0" style="left:55.55cqi;top:22.6cqi;width:31.25cqi">111</span>
+<span class="k-word hide" data-on="1 3" style="left:0cqi;top:31cqi">your budget</span>
+<span class="k-rail hide" data-on="1 3" style="left:0cqi;top:34.6cqi;width:86.8cqi"></span>
+<span class="k-part c-k hide" data-on="1 3" style="left:0cqi;top:34.6cqi;width:79.99cqi">0.922</span>
+<span class="k-part c-_ hide" data-on="1 3" style="left:79.99cqi;top:34.6cqi;width:6.81cqi"></span>
+<span class="k-word k-mid hide" data-on="2 4" style="left:28.8cqi;top:7cqi">cards</span>
+<span class="k-word k-mid hide" data-on="3 4" style="left:58.2cqi;top:7cqi">cards</span>
+<span class="k-word" data-on="4" style="left:0cqi;top:31cqi">your budget</span>
+<span class="k-rail" data-on="4" style="left:0cqi;top:34.6cqi;width:86.8cqi"></span>
+<span class="k-part c-k" data-on="4" style="left:0cqi;top:34.6cqi;width:79.99cqi">0.922 for the three together</span>
+<span class="k-part c-_" data-on="4" style="left:79.99cqi;top:34.6cqi;width:6.81cqi"></span>
+<span class="k-word" data-on="5" style="left:0cqi;top:43cqi">after she reads along X and calls</span>
+<span class="k-rail" data-on="5" style="left:0cqi;top:46.6cqi;width:86.8cqi"></span>
+<span class="k-part c-l" data-on="5" style="left:0cqi;top:46.6cqi;width:79.99cqi">your friend 0.922</span>
+<span class="k-part c-_" data-on="5" style="left:79.99cqi;top:46.6cqi;width:6.81cqi"></span>
+<span class="k-stick c-l thick" data-on="5" style="left:20.5cqi;top:8.4cqi;width:16.5cqi;--t:0.00deg"></span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">share with your friend = ?, share with the third = ?</span><span class="k-sum hide" data-on="1 1">r = 0.64 − 0.36 = 0.28 and 1 − 0.28 × 0.28 = 0.922</span><span class="k-sum hide" data-on="2 2">00 with the chance 0.64, 11 with the chance 0.36</span><span class="k-sum hide" data-on="3 3">C = 2 × (0 − 0) = 0</span><span class="k-sum hide" data-on="4 4">0.922 − 0 − 0 = 0.922</span><span class="k-sum hide" data-on="5 5">C = 2 × 0.8 × 0.6 = 0.96 and 0.96 × 0.96 = 0.922</span><span class="k-sum" data-on="6">0 with each alone, 0.922 with the two together</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="6">Shared by three, by no two</span>
+</div>
+<ol class="script" hidden><li>All three of you show 0, or all three show 1. The two cases have the numbers 0.8 and 0.6.</li><li>Your own arrow is 0.28 long, as in the example before, so the budget is the same.</li><li>Leave the third person out. You and your friend are left with matching cards, and the corners of the table are empty.</li><li>So the concurrence is 0, and with the third person it is the same.</li><li>No pair has any of the budget. All of it belongs to the three of you together.</li><li>The third person can give it away. She reads along X and calls you, and then you and your friend hold a pure pair with the whole budget in it.</li><li>The first example had the same budget and spent all of it on pairs. Here it stays with the three of you until one gives a qubit up.</li></ol>
+<figcaption>The brown piece is the link that belongs to all three. It shows up in no pair, and one reading along X turns it into a link of two.</figcaption>
+</figure>
+<ol>
+<li>Your qubit is 0 with the chance 0.64 and 1 with the chance 0.36, so the arrow is (0, 0, 0.28). The budget is 1 − 0.0784 = 0.922, as in worked example 1.</li>
+<li>Leave out the third qubit. Your pair is then 00 with the chance 0.64 or 11 with the chance 0.36, and there is nothing in the corners.</li>
+<li>By (96) with v = 0, C = 0. So your share with your friend is 0, and with the third person it is 0 for the same reason.</li>
+<li>Of the budget 0.922 − 0 − 0 = 0.922 is left over. It belongs to the three of you together.</li>
+<li>Let the third person read along X and tell you the answer. Your pair is then <span class="mx" role="img" aria-label="0.8; 0; 0; 0.6" style="--c:1"><i>0.8</i><i>0</i><i>0</i><i>0.6</i></span> or <span class="mx" role="img" aria-label="0.8; 0; 0; −0.6" style="--c:1"><i>0.8</i><i>0</i><i>0</i><i>−0.6</i></span>. Either way C = 2 × 0.8 × 0.6 = 0.96, and the share is 0.96 × 0.96 = 0.922.</li>
+</ol>
+<p class="answer"><b>Answer</b> your share with each of the two alone is 0, and 0.922 belongs to the three together. With a reading along X and a phone call the third person can turn all of it into a share between you and your friend.</p>
+<h2 id="example-3"><i>Example 3</i><span>One qubit in two good pairs?</span></h2>
+<p>Somebody claims that your qubit is one half of a noisy pair with w = 0.8 together with your friend, and at the same time one half of another noisy pair with w = 0.8 together with a third person. Can that be true?</p>
+<figure data-scene="steps" id="scene-3" data-stops="0 1 2 3 4 5 6">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:42.0cqi">
+<span class="k-pair linked" data-on="0" style="left:8cqi;top:6cqi;width:26cqi"></span>
+<span class="k-pair linked" data-on="0" style="left:52cqi;top:6cqi;width:26cqi"></span>
+<span class="k-word k-mid" data-on="0" style="left:21cqi;top:0.8cqi">with your friend, w = 0.8</span>
+<span class="k-word k-mid" data-on="0" style="left:65cqi;top:0.8cqi">with the third, w = 0.8</span>
+<span class="k-word" data-on="1" style="left:0cqi;top:12cqi">shares</span>
+<span class="k-rail" data-on="1" style="left:0cqi;top:15.6cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="1" style="left:0cqi;top:15.6cqi;width:42.53cqi">0.49</span>
+<span class="k-part c-l" data-on="2" style="left:42.53cqi;top:15.6cqi;width:42.53cqi">0.49</span>
+<span class="k-part c-_" data-on="2" style="left:85.06cqi;top:15.6cqi;width:1.74cqi"></span>
+<span class="k-floor" data-on="3" style="left:6cqi;top:34cqi;width:74.8cqi"></span>
+<span class="k-tick" data-on="3" style="left:6cqi;top:34cqi"><b>−0.4</b></span>
+<span class="k-tick" data-on="3" style="left:24.7cqi;top:34cqi"><b>−0.2</b></span>
+<span class="k-tick" data-on="3" style="left:43.4cqi;top:34cqi"><b>0</b></span>
+<span class="k-tick" data-on="3" style="left:62.1cqi;top:34cqi"><b>0.2</b></span>
+<span class="k-tick" data-on="3" style="left:80.8cqi;top:34cqi"><b>0.4</b></span>
+<span class="k-flag c-y" data-on="3" style="left:29.19cqi;top:32cqi;height:2cqi"><span class="k-card k-mid">−0.152</span></span>
+<span class="k-flag c-r" data-on="4" style="left:14.98cqi;top:32cqi;height:2cqi"><span class="k-card k-mid">−0.304</span></span>
+<span class="k-stick c-g" data-on="5" style="left:43.4cqi;top:28.6cqi;width:7.4cqi;--t:90.00deg"></span>
+<span class="k-word k-mid" data-on="5" style="left:62cqi;top:25.6cqi">must be 0 or more</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">Can both be true?</span><span class="k-sum hide" data-on="1 1">C = (3 × 0.8 − 1) ÷ 2 = 0.7 and 0.7 × 0.7 = 0.49</span><span class="k-sum hide" data-on="2 2">0.49 + 0.49 = 0.98</span><span class="k-sum hide" data-on="3 3">0.848 − 1 = −0.152</span><span class="k-sum hide" data-on="4 4">−0.152 − 0.152 = −0.304</span><span class="k-sum hide" data-on="5 5">S(A given B) + S(A given C) ≥ 0</span><span class="k-sum" data-on="6">the shares allow it, and the entropies forbid it</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="6">No</span>
+</div>
+<ol class="script" hidden><li>Two good pairs, and your qubit is supposed to be one half of each of them.</li><li>A noisy pair with w = 0.8 has the share 0.49.</li><li>Two of them make 0.98. That fits into the budget of 1, so the shares do not object.</li><li>Now the entropies. The doubt about your qubit, given your friend's, comes out below 0. That is good news for one pair.</li><li>For two such pairs the sum of the two doubts is −0.304.</li><li>But the sum is never below 0. So the claim breaks a rule.</li><li>One rule had nothing against the claim, and the other one rules it out. A state has to pass both.</li></ol>
+<figcaption>The green line marks 0. Two partners can never push the sum of the two doubts to its left.</figcaption>
+</figure>
+<ol>
+<li>By (58) each of the two pairs would have C = (3 × 0.8 − 1) ÷ 2 = 0.7, which is a share of 0.7 × 0.7 = 0.49.</li>
+<li>The two shares add up to 0.98. That is below 1, so (98) has nothing against the claim.</li>
+<li>Now take the entropies. Worked example 2 of part 2 found S(A, B) = 0.848 for such a pair, and each half has 1 bit. So S(A given B) = 0.848 − 1 = −0.152.</li>
+<li>With the third person it is the same, S(A given C) = −0.152. The sum is −0.304.</li>
+<li>By (100) that sum is never below 0.</li>
+</ol>
+<p class="answer"><b>Answer</b> no. The shares alone would have allowed it, and the entropies rule it out. So a limit like (98) tells you what cannot be, and passing it does not prove that something exists.</p>
+<h2 id="example-4"><i>Example 4</i><span>What is left for a third person</span></h2>
+<p>You and your friend hold a noisy pair with w = 0.9. How strongly can a third person be linked with your qubit at most?</p>
+<figure data-scene="steps" id="scene-4" data-stops="0 1 2 3 4 5 6">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:56.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">the pair with your friend</span>
+<span class="k-rail" data-on="0" style="left:0cqi;top:3.6cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="0" style="left:0cqi;top:3.6cqi;width:78.12cqi">perfect 0.9</span>
+<span class="k-part c-_" data-on="0" style="left:78.12cqi;top:3.6cqi;width:8.68cqi">0.1</span>
+<span class="k-word" data-on="1" style="left:0cqi;top:11.6cqi">your budget</span>
+<span class="k-rail" data-on="1" style="left:0cqi;top:15.2cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="1" style="left:0cqi;top:15.2cqi;width:62.71cqi">your friend 0.7225</span>
+<span class="k-part c-l" data-on="2" style="left:62.71cqi;top:15.2cqi;width:24.09cqi">0.2775</span>
+<span class="k-word" data-on="3" style="left:0cqi;top:23.2cqi">her concurrence, at most</span>
+<span class="k-rail" data-on="3" style="left:0cqi;top:26.8cqi;width:86.8cqi"></span>
+<span class="k-part c-l" data-on="3" style="left:0cqi;top:26.8cqi;width:45.73cqi">0.527</span>
+<span class="k-word" data-on="4" style="left:0cqi;top:34.8cqi">doubt of the pair with your friend</span>
+<span class="k-rail" data-on="4" style="left:0cqi;top:38.4cqi;width:86.8cqi"></span>
+<span class="k-part c-k" data-on="4" style="left:0cqi;top:38.4cqi;width:43.68cqi">0.503</span>
+<span class="k-word" data-on="5" style="left:0cqi;top:46.4cqi">her doubt about your qubit, at least</span>
+<span class="k-rail" data-on="5" style="left:0cqi;top:50cqi;width:86.8cqi"></span>
+<span class="k-part c-r" data-on="5" style="left:0cqi;top:50cqi;width:43.12cqi">0.497</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">the third person&rsquo;s share ≤ ?</span><span class="k-sum hide" data-on="1 1">C = (3 × 0.9 − 1) ÷ 2 = 0.85 and 0.85 × 0.85 = 0.7225</span><span class="k-sum hide" data-on="2 2">1 − 0.7225 = 0.2775</span><span class="k-sum hide" data-on="3 3">√0.2775 = 0.527</span><span class="k-sum hide" data-on="4 4">0.104 + 0.399 = 0.503</span><span class="k-sum hide" data-on="5 5">0.503 − 1 = −0.497</span><span class="k-sum" data-on="6">share ≤ 0.2775, doubt ≥ 0.497 bits</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="6">0.2775 at most</span>
+</div>
+<ol class="script" hidden><li>Nine times in ten your pair is perfect, and one time in ten it is random.</li><li>That gives your friend a share of 0.7225.</li><li>The rest of the budget is all that anyone else can have.</li><li>As a concurrence that is 0.527 at most.</li><li>Now with entropies. The pair as a whole holds 0.503 bits of doubt.</li><li>Your friend's doubt about your qubit is 0.497 below 0. So hers is at least 0.497 above 0.</li><li>The better your pair with your friend, the less there is for her, and the more doubt she is left with.</li></ol>
+<figcaption>The blue pieces are the most that a third person can have, and the red one is the least that she does not know.</figcaption>
+</figure>
+<ol>
+<li>By (58), C = (3 × 0.9 − 1) ÷ 2 = 0.85. So your share with your friend is 0.85 × 0.85 = 0.7225.</li>
+<li>By (98) a third person&rsquo;s share is at most 1 − 0.7225 = 0.2775.</li>
+<li>Her concurrence with your qubit is at most √0.2775 = 0.527.</li>
+<li>For the entropies, the pair has the numbers λ = (1 + 3 × 0.9) ÷ 4 = 0.925 and three times (1 − 0.9) ÷ 4 = 0.025. 1 ÷ 0.925 = 1.08108 and log<sub>2</sub> 1.08108 = 0.03386 ÷ 0.30103 = 0.1125. 1 ÷ 0.025 = 40 and log<sub>2</sub> 40 = 1.60206 ÷ 0.30103 = 5.3219. So S(A, B) = 0.925 × 0.1125 + 0.075 × 5.3219 = 0.104 + 0.399 = 0.503.</li>
+<li>S(A given B) = 0.503 − 1 = −0.497, so by (100) S(A given C) is at least 0.497.</li>
+</ol>
+<p class="answer"><b>Answer</b> her share is at most 0.2775, and she keeps at least 0.497 bits of doubt about your qubit, however large her laboratory is.</p>
+<h2 id="example-5"><i>Example 5</i><span>The length of a key</span></h2>
+<p>You and your friend receive 12,000 pairs. You test 1,000 of them along Z and find 30 that differ. You test another 1,000 along X and find 50 that differ. How many secret bits can you get out of the rest?</p>
+<figure data-scene="steps" id="scene-5" data-stops="0 2 3 4 5 6 7">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:41.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">12,000 pairs</span>
+<span class="k-rail" data-on="0" style="left:0cqi;top:3.6cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="0" style="left:0cqi;top:3.6cqi;width:7.23cqi"></span>
+<span class="k-part c-l" data-on="0" style="left:7.23cqi;top:3.6cqi;width:7.23cqi"></span>
+<span class="k-part c-k" data-on="0" style="left:14.47cqi;top:3.6cqi;width:72.33cqi">10,000 for the key</span>
+<span class="k-card k-mid" data-on="1" style="left:20cqi;top:11.6cqi">along Z 0.03</span>
+<span class="k-card k-mid" data-on="2" style="left:62cqi;top:11.6cqi">along X 0.05</span>
+<span class="k-word" data-on="3" style="left:0cqi;top:18cqi">one bit from one pair</span>
+<span class="k-rail" data-on="3" style="left:0cqi;top:21.6cqi;width:86.8cqi"></span>
+<span class="k-part c-r" data-on="3" style="left:0cqi;top:21.6cqi;width:16.87cqi">0.194</span>
+<span class="k-part c-b" data-on="4" style="left:16.87cqi;top:21.6cqi;width:24.86cqi">spy 0.286</span>
+<span class="k-part c-g" data-on="5" style="left:41.73cqi;top:21.6cqi;width:45.07cqi">key 0.519</span>
+<span class="k-word" data-on="6" style="left:0cqi;top:31cqi">what you started with and what comes out</span>
+<span class="k-rail" data-on="6" style="left:0cqi;top:34.6cqi;width:86.8cqi"></span>
+<span class="k-part c-g" data-on="6" style="left:0cqi;top:34.6cqi;width:37.56cqi">5,192</span>
+<span class="k-part c-_" data-on="6" style="left:37.56cqi;top:34.6cqi;width:49.24cqi"></span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">secret bits = ?</span><span class="k-sum hide" data-on="1 2">30 ÷ 1,000 = 0.03 and 50 ÷ 1,000 = 0.05</span><span class="k-sum hide" data-on="3 3">0.03 × 5.0589 + 0.97 × 0.0439 = 0.1944</span><span class="k-sum hide" data-on="4 4">h(0.05) = 0.2864</span><span class="k-sum hide" data-on="5 5">1 − 0.1944 − 0.2864 = 0.5192</span><span class="k-sum hide" data-on="6 6">10,000 × 0.5192 = 5,192</span><span class="k-sum" data-on="7">12,000 pairs give about 5,190 secret bits</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="7">About 5,190 bits</span>
+</div>
+<ol class="script" hidden><li>You use 1,000 pairs for the test along Z and 1,000 for the test along X. The other 10,000 are for the key.</li><li>Along Z 3 pairs in 100 differ, and along X 5 in 100.</li><li>The errors along Z have to be repaired. That costs 0.194 bits of each bit, and the spy hears them on the phone.</li><li>The errors along X say how much she may know already, and that is up to 0.286 bits.</li><li>A little more than half of every bit is left for the key.</li><li>From 10,000 pairs that makes 5,192 secret bits.</li><li>A real protocol gives up a little more, because the tests and the list are limited in length. Part 12 works out what a limited list costs.</li></ol>
+<figcaption>In the middle bar, red is lost to the repair, blue is what the spy may know, and green is yours.</figcaption>
+</figure>
+<ol>
+<li>The error rates are b = 30 ÷ 1,000 = 0.03 along Z and f = 50 ÷ 1,000 = 0.05 along X.</li>
+<li>For h(0.03) take 1 ÷ 0.03 = 33.3333 and log<sub>2</sub> 33.3333 = 1.52288 ÷ 0.30103 = 5.0589, and 1 ÷ 0.97 = 1.03093 and log<sub>2</sub> 1.03093 = 0.01323 ÷ 0.30103 = 0.0439. So h(0.03) = 0.03 × 5.0589 + 0.97 × 0.0439 = 0.1944.</li>
+<li>h(0.05) = 0.05 × log<sub>2</sub> 20 + 0.95 × log<sub>2</sub>(1 ÷ 0.95) = 0.05 × 4.3219 + 0.95 × 0.0740 = 0.2864.</li>
+<li>By (103) each pair gives at least 1 − 0.1944 − 0.2864 = 0.5192 secret bits.</li>
+<li>The 10,000 pairs that are left give about 10,000 × 0.5192 = 5,192 bits.</li>
+</ol>
+<p class="answer"><b>Answer</b> about 5,190 secret bits. The 2,000 test pairs are used up, 0.194 bits of every bit go to the repair, and 0.286 bits of every bit are given up because the spy may know them.</p>
+<div class="pager"><a class="btn slab" href="maths-10.html">The maths</a><a class="btn go slab" href="practice-10.html">Practice <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 10</p><ul><li><a href="maths-10.html#r-94"><span>if a pair is in a pure state, it is split from everything else</span><i>(94)</i></a></li><li><a href="maths-10.html#r-95"><span>share of a pure pair = C × C = 1 − r × r, with r the length of the arrow of your half</span><i>(95)</i></a></li><li><a href="maths-10.html#r-96"><span>C = 2 × (v − √(p × q)), and 0 if that is below 0</span><i>(96)</i></a></li><li><a href="maths-10.html#r-97"><span>your share with your friend ≤ (1 + r<sub>3</sub> × r<sub>3</sub> − r<sub>1</sub> × r<sub>1</sub> − r<sub>2</sub> × r<sub>2</sub>) ÷ 2</span><i>(97)</i></a></li><li><a href="maths-10.html#r-98"><span>share with your friend + share with the third person ≤ 1 − r<sub>1</sub> × r<sub>1</sub></span><i>(98)</i></a></li><li><a href="maths-10.html#r-99"><span>n partners treated alike: share with each ≤ 1 ÷ n</span><i>(99)</i></a></li><li><a href="maths-10.html#r-100"><span>S(A given B) + S(A given C) ≥ 0</span><i>(100)</i></a></li><li><a href="maths-10.html#r-101"><span>chance that a pair is perfect ≥ 1 − b − f</span><i>(101)</i></a></li><li><a href="maths-10.html#r-102"><span>the spy knows at most h(f) bits about your bit along Z, where f is the share of errors along X</span><i>(102)</i></a></li><li><a href="maths-10.html#r-103"><span>secret bits per pair ≥ 1 − h(b) − h(f)</span><i>(103)</i></a></li><li><a href="maths-10.html#r-104"><span>if the environment has learned nothing about a stored qubit, a gate on the code brings it back</span><i>(104)</i></a></li></ul><p>Rules from the tools</p><ul><li><a href="tools.html#r-T1"><span><span class="ket">&#124;0⟩</span> = <span class="mx" role="img" aria-label="1; 0" style="--c:1"><i>1</i><i>0</i></span> and <span class="ket">&#124;1⟩</span> = <span class="mx" role="img" aria-label="0; 1" style="--c:1"><i>0</i><i>1</i></span></span><i>(T1)</i></a></li><li><a href="tools.html#r-T2"><span>√0.5 = 0.7071, and 0.7071 × 0.7071 = 0.5</span><i>(T2)</i></a></li><li><a href="tools.html#r-T3"><span>size squared of a + bi = (a + bi) × (a − bi) = a × a + b × b</span><i>(T3)</i></a></li><li><a href="tools.html#r-T4"><span><span class="ket">⟨a&#124;b⟩</span> = mirror of a<sub>1</sub> × b<sub>1</sub> + mirror of a<sub>2</sub> × b<sub>2</sub></span><i>(T4)</i></a></li><li><a href="tools.html#r-T5"><span><span class="mx" role="img" aria-label="a, b; c, d" style="--c:2"><i>a</i><i>b</i><i>c</i><i>d</i></span> × <span class="mx" role="img" aria-label="e; f" style="--c:1"><i>e</i><i>f</i></span> = <span class="mx" role="img" aria-label="a × e + b × f; c × e + d × f" style="--c:1"><i>a × e + b × f</i><i>c × e + d × f</i></span></span><i>(T5)</i></a></li><li><a href="tools.html#r-T6"><span><span class="mx" role="img" aria-label="a, b; c, d" style="--c:2"><i>a</i><i>b</i><i>c</i><i>d</i></span> × <span class="mx" role="img" aria-label="e, f; g, h" style="--c:2"><i>e</i><i>f</i><i>g</i><i>h</i></span> = <span class="mx" role="img" aria-label="a × e + b × g, a × f + b × h; c × e + d × g, c × f + d × h" style="--c:2"><i>a × e + b × g</i><i>a × f + b × h</i><i>c × e + d × g</i><i>c × f + d × h</i></span></span><i>(T6)</i></a></li><li><a href="tools.html#r-T7"><span>(A × B)† = B† × A†</span><i>(T7)</i></a></li><li><a href="tools.html#r-T8"><span><span class="ket">&#124;a⟩⟨b&#124;</span> = <span class="mx" role="img" aria-label="a1 × b1*, a1 × b2*; a2 × b1*, a2 × b2*" style="--c:2"><i>a<sub>1</sub> × b<sub>1</sub>*</i><i>a<sub>1</sub> × b<sub>2</sub>*</i><i>a<sub>2</sub> × b<sub>1</sub>*</i><i>a<sub>2</sub> × b<sub>2</sub>*</i></span>, with a star for the mirror</span><i>(T8)</i></a></li><li><a href="tools.html#r-T9"><span>Tr(A × B) = Tr(B × A)</span><i>(T9)</i></a></li><li><a href="tools.html#r-T10"><span>λ = t ÷ 2 ± √(t × t ÷ 4 − m), with t = p + u and m = p × u − q × s</span><i>(T10)</i></a></li><li><a href="tools.html#r-T11"><span><span class="mx" role="img" aria-label="a1; a2" style="--c:1"><i>a<sub>1</sub></i><i>a<sub>2</sub></i></span> ⊗ <span class="mx" role="img" aria-label="b1; b2" style="--c:1"><i>b<sub>1</sub></i><i>b<sub>2</sub></i></span> = <span class="mx" role="img" aria-label="a1 × b1; a1 × b2; a2 × b1; a2 × b2" style="--c:1"><i>a<sub>1</sub> × b<sub>1</sub></i><i>a<sub>1</sub> × b<sub>2</sub></i><i>a<sub>2</sub> × b<sub>1</sub></i><i>a<sub>2</sub> × b<sub>2</sub></i></span></span><i>(T11)</i></a></li><li><a href="tools.html#r-T12"><span>h(p) = p × log<sub>2</sub>(1 ÷ p) + (1 − p) × log<sub>2</sub>(1 ÷ (1 − p))</span><i>(T12)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=81c59757"></script>
+</body>
+</html>

@@ -1,9 +1,11 @@
-"""Draw the scenes of the worked examples.
+"""Draw the scenes that are written in the text files.
 
 An examples file has one '::: steps' block under the opening paragraph of each example.
 The block lists the pieces of the scene, one per line: the step in which the piece comes
 onto the stage, what it is, where it stands and what is on it. Step 0 is the question,
 1, 2, 3 and so on are the numbered lines of the example, and A is the answer.
+A lesson or a maths part can hold a '::: story' block, which is the same thing with
+steps of its own, counted from 0, and no lines to follow.
 notes/writing-guide.md has a list of all the pieces.
 
 Places and sizes are in cqi, hundredths of the width of the scene, so a scene keeps its
@@ -56,8 +58,8 @@ class Piece:
 
 
 class Scene:
-    def __init__(self, high, block, lines, text):
-        self.high, self.last, self.text = high, lines + 1, text
+    def __init__(self, high, block, last, text, story=False):
+        self.high, self.last, self.text, self.story = high, last, text, story
         self.pieces, self.named = [], {}
         self.sums, self.says, self.note, self.caption = [], {}, None, ''
         self.ball = self.scale = self.venn = None
@@ -124,12 +126,14 @@ class Scene:
         stops = [max(i for i, t in enumerate(poses) if t[0] == step) for step in range(self.last + 1)]
         says = ''.join(f'<li>{self.says[step]}</li>' for step in range(self.last + 1))
         note = draw(self.note) if self.note else ''
-        return (f'<figure data-scene="steps" id="scene-{number_on_page}" data-stops="{" ".join(map(str, stops))}">\n'
+        sums = ''.join(draw(p) for p in self.sums)
+        sums = f'<div class="k-sums" aria-hidden="true">{sums}</div>\n' if sums else ''
+        kind = ' data-story' if self.story else ''
+        return (f'<figure data-scene="steps"{kind} id="scene-{number_on_page}" data-stops="{" ".join(map(str, stops))}">\n'
                 f'<div class="scene">\n<div class="scene-box slab">\n<div class="stage flat">\n'
                 f'<div class="kit" aria-hidden="true" style="height:{self.high}cqi">\n'
                 + '\n'.join(draw(p) for p in self.pieces)
-                + '\n</div>\n<div class="k-sums" aria-hidden="true">' + ''.join(draw(p) for p in self.sums)
-                + f'</div>\n</div>\n</div>\n{note}\n</div>\n<ol class="script" hidden>{says}</ol>\n'
+                + f'\n</div>\n{sums}</div>\n</div>\n{note}\n</div>\n<ol class="script" hidden>{says}</ol>\n'
                 + (f'<figcaption>{self.caption}</figcaption>\n' if self.caption else '') + '</figure>')
 
     def add(self, *args, **more):
@@ -394,6 +398,12 @@ class Scene:
         for name, dx, dy in (('0', 0, -1), ('1', 0, 1), ('+', 1, 0), ('−', -1, 0)):
             self.add('k-pole', cqi(left=x + dx * r, top=y + dy * r), name, start, end)
 
+    def add_map(self, rest, start, end):
+        """map X Y RADIUS: a square from -1 to 1 for two scores. Everything that goes on a ball can go on it."""
+        x, y, r = map(float, rest.split(' '))
+        self.ball = x, y, r
+        return self.add('k-map', cqi(left=x - r, top=y - r, width=2 * r, height=2 * r), start=start, end=end)
+
     def spot(self, x, z):
         cx, cy, r = self.ball
         return cx + number(x) * r, cy - number(z) * r
@@ -443,18 +453,22 @@ class Scene:
 
 
 def take_steps(text, inline):
-    """Swap every '::: steps' block for a marker. Returns (text, the figures in order)."""
+    """Swap every '::: steps' and '::: story' block for a marker. Returns (text, the figures in order)."""
     figures = []
 
     def swap(m):
-        rest = text[m.end():]
-        rest = rest[:re.search(r'^Answer: ', rest, flags=re.M).start()]
-        lines = len(re.findall(r'^\d+\. ', rest, flags=re.M))
-        block = [line.strip() for line in m.group(2).splitlines() if line.strip()]
+        kind, high = m.group(1), float(m.group(2))
+        block = [line.strip() for line in m.group(3).splitlines() if line.strip()]
+        if kind == 'story':                    # it ends with the last step that has a line
+            last = max(int(n) for n in re.findall(r'^(\d+) says ', '\n'.join(block), flags=re.M))
+        else:                                  # the numbered lines up to the answer, and the answer itself
+            rest = text[m.end():]
+            rest = rest[:re.search(r'^Answer: ', rest, flags=re.M).start()]
+            last = len(re.findall(r'^\d+\. ', rest, flags=re.M)) + 1
         try:
-            figures.append(Scene(float(m.group(1)), block, lines, inline).html(len(figures) + 1))
+            figures.append(Scene(high, block, last, inline, kind == 'story').html(len(figures) + 1))
         except Exception as problem:
-            raise SystemExit(f'steps block {len(figures) + 1} ({block[0][:60]} ...): {type(problem).__name__}: {problem}') from problem
+            raise SystemExit(f'{kind} block {len(figures) + 1} ({block[0][:60]} ...): {type(problem).__name__}: {problem}') from problem
         return f'@@steps {len(figures)}@@\n'
 
-    return re.sub(r'^::: steps ([\d.]+)\n(.*?)^:::$\n?', swap, text, flags=re.S | re.M), figures
+    return re.sub(r'^::: (steps|story) ([\d.]+)\n(.*?)^:::$\n?', swap, text, flags=re.S | re.M), figures

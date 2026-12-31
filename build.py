@@ -69,6 +69,7 @@ def marks(text):
     # |0⟩, ⟨0| and |0⟩⟨0| stay in one piece, and their bar is not taken for the edge of a column in a Markdown table
     text = re.sub(r'(?:⟨[^|⟨⟩\n]{1,9}\|(?:[^|⟨⟩\n]{1,9}⟩)?|\|[^|⟨⟩\n]{1,9}⟩)+',
                   lambda m: '<span class="ket">' + m.group().replace('|', '&#124;') + '</span>', text)
+    text = text.replace('min-entropy', '<span class="ket">min-entropy</span>')        # no line ends after its hyphen
     text = re.sub(r'\^\(((?:[^()]|\([^()]*\))+)\)', r'<sup>\1</sup>', text)     # the power may hold one pair of brackets, as in 2^(n × h(f))
     text = re.sub(r'\^([A-Za-z0-9]+(?:\.\d+)?)', r'<sup>\1</sup>', text)
     text = re.sub(r'[⁰¹²³⁴-⁹ⁿ]+', lambda m: '<sup>' + m.group().translate(SUP) + '</sup>', text)
@@ -196,8 +197,9 @@ def load(page):
             meta, text = read(path)
             text, words = take_block(text, 'words')
             text, scenes = take_scenes(text)
+            text, steps = stage.take_steps(text, inline)
             page['lessons'].append({'title': plain(meta['title']), 'html': to_html(text),
-                                    'words': [w.split(': ', 1) for w in words], 'scenes': scenes})
+                                    'words': [w.split(': ', 1) for w in words], 'scenes': scenes, 'steps': steps})
         if (folder / 'concepts' / 'intro.md').exists():
             page['intro'] = to_html(read(folder / 'concepts' / 'intro.md')[1])
         if (folder / 'concepts' / 'check.md').exists():
@@ -400,7 +402,7 @@ def put_scenes(text, names, steps=()):
     """Put each scene where its marker stands. Returns (text, the scripts the page then needs)."""
     for name in names:
         text = text.replace(f'<p>@@scene {name}@@</p>', scene_html(name))
-    for n, figure in enumerate(steps, 1):      # the scenes of the worked examples, which share one script
+    for n, figure in enumerate(steps, 1):      # the scenes that are written in the text file, which share one script
         text = text.replace(f'<p>@@steps {n}@@</p>', figure)
     return text, tuple(f'scenes/{name}.js' for name in dict.fromkeys(names + ['steps'] * bool(steps)))
 
@@ -554,7 +556,7 @@ def build_lessons(page):
         more = '<li class="more"><a href="check.html">Check yourself</a></li>' if page['check'] else ''
         back = (f'Lesson {n - 1}: {short(lessons[n - 2]["title"])}', f'concepts-{n - 1}.html') if n > 1 else (f'All of {page["code"] or page["title"]}', 'index.html')
         on = (f'Lesson {n + 1}: {short(lessons[n]["title"])}', f'concepts-{n + 1}.html') if n < total else after
-        text, scripts = put_scenes(lesson['html'], lesson['scenes'])
+        text, scripts = put_scenes(lesson['html'], lesson['scenes'], lesson['steps'])
         words = ''.join(f'<li class="word"><b>{w}</b><span>{inline(meaning)}</span></li>' for w, meaning in lesson['words'])
         side = f'<aside class="side"><p>Words in this lesson</p><ul>{words}</ul></aside>' if words else ''
         inner = (rail('Lessons in Concepts', items, more) + '\n<div class="mid">' + tabs(page, 'concepts')

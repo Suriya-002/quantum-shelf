@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked examples, part 12 · B3 Quantum information theory · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
+<link rel="stylesheet" href="../../theme/site.css?v=799f54c2">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum fields</a><span aria-hidden="true">›</span><a href="index.html">B3 Quantum information theory</a><span aria-hidden="true">›</span><span>Worked examples</span></nav><p class="title">B3 · Quantum information theory</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Examples in part 12</p><ol><li><a href="#example-1"><i>1</i>A code of four digits</a></li><li><a href="#example-2"><i>2</i>A qubit, counted in three ways</a></li><li><a href="#example-3"><i>3</i>The purity from two copies</a></li><li><a href="#example-4"><i>4</i>Entangled, by purity alone</a></li><li><a href="#example-5"><i>5</i>A key from 10,000 bits</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html" aria-current="page"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 12 of 12</span>
+<p class="kicker">Worked examples</p>
+<h1>Rényi and min-entropy: one guess, two draws, the whole family, purity in the laboratory, the length of a key</h1>
+<h2 id="example-1"><i>Example 1</i><span>A code of four digits</span></h2>
+<p>A bank lets its customers choose a code of four digits. One customer in ten takes 1234, and all other codes are equally likely. How much doubt is in a code?</p>
+<figure data-scene="steps" id="scene-1" data-stops="0 1 2 3 4 5 6">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:59.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">the customers</span>
+<span class="k-rail" data-on="0" style="left:0cqi;top:3.6cqi;width:86.8cqi"></span>
+<span class="k-part c-r" data-on="0" style="left:0cqi;top:3.6cqi;width:8.68cqi"></span>
+<span class="k-part c-l" data-on="0" style="left:8.68cqi;top:3.6cqi;width:78.12cqi">all other codes, equally likely</span>
+<span class="k-word" data-on="0" style="left:1cqi;top:9.8cqi">1234: one in ten</span>
+<span class="k-word" data-on="2" style="left:0cqi;top:15cqi">codes in use</span>
+<span class="k-rail" data-on="2" style="left:0cqi;top:18.6cqi;width:86.8cqi"></span>
+<span class="k-part c-k" data-on="2" style="left:0cqi;top:18.6cqi;width:82.4cqi">13.29 bits</span>
+<span class="k-word" data-on="3" style="left:0cqi;top:26.4cqi">questions, on average</span>
+<span class="k-rail" data-on="3" style="left:0cqi;top:30cqi;width:86.8cqi"></span>
+<span class="k-part c-g" data-on="3" style="left:0cqi;top:30cqi;width:77.07cqi">12.43</span>
+<span class="k-word" data-on="4" style="left:0cqi;top:37.8cqi">two customers with the same code</span>
+<span class="k-rail" data-on="4" style="left:0cqi;top:41.4cqi;width:86.8cqi"></span>
+<span class="k-part c-l" data-on="4" style="left:0cqi;top:41.4cqi;width:41.11cqi">6.63</span>
+<span class="k-word" data-on="5" style="left:0cqi;top:49.2cqi">one guess</span>
+<span class="k-rail" data-on="5" style="left:0cqi;top:52.8cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="5" style="left:0cqi;top:52.8cqi;width:20.58cqi">3.32</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">How much doubt is in a code?</span><span class="k-sum hide" data-on="1 1">0.9 ÷ 9,999 = 0.00009001</span><span class="k-sum hide" data-on="2 2"><span>log<sub>2</sub> 10,000 = 13.29</span></span><span class="k-sum hide" data-on="3 3">0.332 + 0.9 × 13.440 = 12.428</span><span class="k-sum hide" data-on="4 4"><span>log<sub>2</sub> (1 ÷ 0.010081) = log<sub>2</sub> 99.2 = 6.63</span></span><span class="k-sum hide" data-on="5 5"><span>log<sub>2</sub> 10 = 3.32</span></span><span class="k-sum" data-on="6">13.29, 12.43, 6.63 and 3.32 bits</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="6">3.32 bits, not 12.4</span>
+</div>
+<ol class="script" hidden><li>One customer in ten takes the same code. The other nine tenths are spread evenly over 9,999 codes.</li><li>Any other code has a chance of about 1 in 11,000.</li><li>If you only count the codes, ten thousand of them make 13.29 bits.</li><li>The ordinary entropy is hardly smaller, because most customers choose well.</li><li>Two customers have the same code about once in a hundred. That count is only half as large.</li><li>And a thief with one try types 1234. He is right one time in ten, as if there were only ten codes.</li><li>The average says that the codes are nearly perfect. The min-entropy says what a thief with one try will find.</li></ol>
+<figcaption>The four lower bars all belong to the same list of codes, and the full width stands for 14 bits.</figcaption>
+</figure>
+<ol>
+<li>The code 1234 has the chance 0.1. The other 9,999 codes share 0.9, so each has 0.9 ÷ 9,999 = 0.00009001.</li>
+<li>Counting the codes gives log<sub>2</sub> 10,000 = 4 ÷ 0.30103 = 13.29 bits.</li>
+<li>For the entropy, 1 ÷ 0.1 = 10 and log<sub>2</sub> 10 = 1 ÷ 0.30103 = 3.322, and for one of the other codes 1 divided by its chance is 9,999 ÷ 0.9 = 11,110 and log<sub>2</sub> 11,110 = 4.04571 ÷ 0.30103 = 13.440. So the entropy is 0.1 × 3.322 + 0.9 × 13.440 = 0.332 + 12.096 = 12.428 bits.</li>
+<li>Two customers have the same code with the chance 0.1 × 0.1 + 9,999 × 0.00009001 × 0.00009001 = 0.01 + 0.000081 = 0.010081. 1 ÷ 0.010081 = 99.2, so H<sub>2</sub> = log<sub>2</sub> 99.2 = 1.99651 ÷ 0.30103 = 6.63 bits.</li>
+<li>The <span class="ket">min-entropy</span> is log<sub>2</sub> 10 = 3.32 bits.</li>
+</ol>
+<p class="answer"><b>Answer</b> 3.32 bits is what counts against a thief with one try. He gets in one time in ten. The entropy of 12.4 bits would have suggested about one time in 5,500.</p>
+<h2 id="example-2"><i>Example 2</i><span>A qubit, counted in three ways</span></h2>
+<p>A qubit has an arrow of the length 0.6. What are its <span class="ket">min-entropy</span>, its collision entropy and its entropy?</p>
+<figure data-scene="steps" id="scene-2" data-stops="0 1 2 3 4 5 6">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:47.0cqi">
+<span class="k-ball" data-on="0" style="left:1.5cqi;top:4.5cqi;width:31cqi;height:31cqi"></span>
+<span class="k-pole" data-on="0" style="left:17cqi;top:4.5cqi">0</span>
+<span class="k-pole" data-on="0" style="left:17cqi;top:35.5cqi">1</span>
+<span class="k-pole" data-on="0" style="left:32.5cqi;top:20cqi">+</span>
+<span class="k-pole" data-on="0" style="left:1.5cqi;top:20cqi">−</span>
+<span class="k-arr c-p" data-on="0" style="left:17cqi;top:20cqi;width:6.7cqi;--t:-53.13deg"></span>
+<span class="k-word" data-on="1" style="left:42cqi;top:0cqi">its two numbers λ</span>
+<span class="k-rail" data-on="1" style="left:42cqi;top:3.6cqi;width:44.8cqi"></span>
+<span class="k-part c-y" data-on="1" style="left:42cqi;top:3.6cqi;width:35.84cqi">0.8</span>
+<span class="k-part c-b" data-on="1" style="left:77.84cqi;top:3.6cqi;width:8.96cqi">0.2</span>
+<span class="k-stick c-p dash" data-on="2" style="left:6.58cqi;top:33.89cqi;width:34.72cqi;--t:-53.13deg"></span>
+<span class="k-word" data-on="2" style="left:42cqi;top:11.4cqi">one guess</span>
+<span class="k-rail" data-on="2" style="left:42cqi;top:15cqi;width:44.8cqi"></span>
+<span class="k-part c-y" data-on="2" style="left:42cqi;top:15cqi;width:14.42cqi">0.322</span>
+<span class="k-word" data-on="3" style="left:42cqi;top:22.8cqi">two draws</span>
+<span class="k-rail" data-on="3" style="left:42cqi;top:26.4cqi;width:44.8cqi"></span>
+<span class="k-part c-l" data-on="3" style="left:42cqi;top:26.4cqi;width:24.93cqi">0.556</span>
+<span class="k-word" data-on="4" style="left:42cqi;top:34.2cqi">on average</span>
+<span class="k-rail" data-on="4" style="left:42cqi;top:37.8cqi;width:44.8cqi"></span>
+<span class="k-part c-g" data-on="4" style="left:42cqi;top:37.8cqi;width:32.34cqi">0.722</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">three counts of doubt = ?</span><span class="k-sum hide" data-on="1 1">(1 + 0.6) ÷ 2 = 0.8 and (1 − 0.6) ÷ 2 = 0.2</span><span class="k-sum hide" data-on="2 2"><span>log<sub>2</sub> (1 ÷ 0.8) = 0.322</span></span><span class="k-sum hide" data-on="3 3"><span>(1 + 0.36) ÷ 2 = 0.68 and log<sub>2</sub> (1 ÷ 0.68) = 0.556</span></span><span class="k-sum hide" data-on="4 4">h(0.8) = 0.722</span><span class="k-sum hide" data-on="5 5">0.322 ≤ 0.556 ≤ 0.722 ≤ 1 and 0.556 ≤ 0.644</span><span class="k-sum" data-on="6">0.322, 0.556 and 0.722 bits</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="6">Three counts, one arrow</span>
+</div>
+<ol class="script" hidden><li>The arrow is 0.6 long, so the state is mixed. Its direction makes no difference for the doubt.</li><li>Its two numbers follow from the length.</li><li>Bet on the state along the arrow. The qubit passes that test 8 times in 10, which is 0.322 bits.</li><li>The purity is 0.68, and that makes 0.556 bits.</li><li>The ordinary entropy is 0.722 bits.</li><li>The three stand in the order they always have, and the second is less than twice the first.</li><li>For a qubit the length of the arrow fixes all three. The longer it is, the smaller they are.</li></ol>
+<figcaption>The dashed line is the direction of the best bet. It runs along the arrow.</figcaption>
+</figure>
+<ol>
+<li>By (8) the numbers λ are (1 + 0.6) ÷ 2 = 0.8 and (1 − 0.6) ÷ 2 = 0.2.</li>
+<li>1 ÷ 0.8 = 1.25, so the <span class="ket">min-entropy</span> is log<sub>2</sub> 1.25 = 0.09691 ÷ 0.30103 = 0.322 bits.</li>
+<li>The purity is (1 + 0.36) ÷ 2 = 0.68. 1 ÷ 0.68 = 1.47059, so the collision entropy is log<sub>2</sub> 1.47059 = 0.16749 ÷ 0.30103 = 0.556 bits.</li>
+<li>The ordinary entropy is h(0.8) = 0.722 bits.</li>
+<li>The order of (118) holds: 0.322 ≤ 0.556 ≤ 0.722 ≤ 1, and 0.556 is less than 2 × 0.322 = 0.644.</li>
+</ol>
+<p class="answer"><b>Answer</b> 0.322, 0.556 and 0.722 bits. All three depend on the length of the arrow alone.</p>
+<h2 id="example-3"><i>Example 3</i><span>The purity from two copies</span></h2>
+<p>Your colleague makes the same unknown state twice, and she does this 1,000 times. Each time you apply a CNOT and an H to the two copies and read both. The answer 11 comes up 125 times. How mixed is the state?</p>
+<figure data-scene="steps" id="scene-3" data-stops="0 1 2 3 4 5 6">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:54.0cqi">
+<span class="k-word" data-on="0" style="left:2cqi;top:2.4cqi">copy 1</span>
+<span class="k-word" data-on="0" style="left:2cqi;top:11.4cqi">copy 2</span>
+<span class="k-stick c-p" data-on="0" style="left:13cqi;top:4cqi;width:37cqi;--t:0.00deg"></span>
+<span class="k-stick c-p" data-on="0" style="left:13cqi;top:13cqi;width:37cqi;--t:0.00deg"></span>
+<span class="k-box c-k" data-on="0" style="left:16cqi;top:0.6cqi;width:14cqi;height:15.8cqi">CNOT</span>
+<span class="k-box c-k" data-on="0" style="left:34cqi;top:0.8cqi;width:7cqi;height:6.4cqi">H</span>
+<span class="k-box c-p" data-on="0" style="left:44cqi;top:0.8cqi;width:9cqi;height:6.4cqi">read</span>
+<span class="k-box c-p" data-on="0" style="left:44cqi;top:9.8cqi;width:9cqi;height:6.4cqi">read</span>
+<span class="k-word" data-on="1" style="left:0cqi;top:21cqi">1,000 runs</span>
+<span class="k-rail" data-on="1" style="left:0cqi;top:24.6cqi;width:86.8cqi"></span>
+<span class="k-part c-_" data-on="1" style="left:0cqi;top:24.6cqi;width:75.95cqi">any other answer 875</span>
+<span class="k-part c-r" data-on="1" style="left:75.95cqi;top:24.6cqi;width:10.85cqi">125</span>
+<span class="k-word" data-on="2" style="left:57cqi;top:0cqi">purity</span>
+<span class="k-rail" data-on="2" style="left:57cqi;top:3.6cqi;width:29.8cqi"></span>
+<span class="k-part c-g" data-on="2" style="left:57cqi;top:3.6cqi;width:22.35cqi">0.75</span>
+<span class="k-word" data-on="3" style="left:0cqi;top:32.4cqi">bits, from two draws</span>
+<span class="k-rail" data-on="3" style="left:0cqi;top:36cqi;width:41cqi"></span>
+<span class="k-part c-l" data-on="3" style="left:0cqi;top:36cqi;width:17.02cqi">0.415</span>
+<span class="k-word" data-on="4" style="left:45.8cqi;top:32.4cqi">length of the arrow</span>
+<span class="k-rail" data-on="4" style="left:45.8cqi;top:36cqi;width:41cqi"></span>
+<span class="k-part c-k" data-on="4" style="left:45.8cqi;top:36cqi;width:28.99cqi">0.7071</span>
+<span class="k-word" data-on="5" style="left:0cqi;top:43.8cqi">bits, on average</span>
+<span class="k-rail" data-on="5" style="left:0cqi;top:47.4cqi;width:41cqi"></span>
+<span class="k-part c-y" data-on="5" style="left:0cqi;top:47.4cqi;width:24.64cqi">0.601</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">How mixed is the state?</span><span class="k-sum hide" data-on="1 1">125 ÷ 1,000 = 0.125</span><span class="k-sum hide" data-on="2 2">1 − 2 × 0.125 = 0.75</span><span class="k-sum hide" data-on="3 3"><span>log<sub>2</sub> (1 ÷ 0.75) = 0.415</span></span><span class="k-sum hide" data-on="4 4">r × r = 2 × 0.75 − 1 = 0.5, so r = 0.7071</span><span class="k-sum hide" data-on="5 5">h(0.85355) = 0.601</span><span class="k-sum" data-on="6">purity 0.75, arrow 0.7071, entropy 0.601 bits</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="6">Purity 0.75</span>
+</div>
+<ol class="script" hidden><li>Two copies of the same state meet in two gates, and then both are read.</li><li>The answer 11 is the one that two copies of a pure state never give. Here it came up 125 times.</li><li>Take it twice off 1, and you have the purity.</li><li>As doubt from two draws that is 0.415 bits.</li><li>The purity also gives the length of the arrow.</li><li>And from the length follows the ordinary entropy.</li><li>It could be the device that makes 0 or plus. The direction of the arrow is still unknown, and you did not need it.</li></ol>
+<figcaption>The upper part is the circuit. The red piece of the first bar is the answer 11.</figcaption>
+</figure>
+<ol>
+<li>The chance of 11 is 125 ÷ 1,000 = 0.125.</li>
+<li>By (121) the purity is 1 − 2 × 0.125 = 0.75.</li>
+<li>1 ÷ 0.75 = 1.33333, so the collision entropy is log<sub>2</sub> 1.33333 = 0.12494 ÷ 0.30103 = 0.415 bits.</li>
+<li>By (9), (1 + r × r) ÷ 2 = 0.75. So r × r = 0.5 and r = 0.7071.</li>
+<li>The entropy is h((1 + 0.7071) ÷ 2) = h(0.85355) = 0.601 bits.</li>
+</ol>
+<p class="answer"><b>Answer</b> the purity is 0.75, so the state is mixed, with an arrow of the length 0.7071. You have found this out without learning the direction of the arrow.</p>
+<h2 id="example-4"><i>Example 4</i><span>Entangled, by purity alone</span></h2>
+<p>Each run gives you and your friend two copies of a pair. You do the joint reading on your qubit and its copy, and he does it on his. Your own answer is 11 in 25 of 100 runs. In 13.5 of 100 runs the number of 11s on the two sides together is odd. Is the pair entangled?</p>
+<figure data-scene="steps" id="scene-4" data-stops="0 1 2 3 4 5 6">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:46.0cqi">
+<span class="k-pair linked" data-on="0" style="left:14cqi;top:4cqi;width:22cqi"></span>
+<span class="k-pair linked" data-on="0" style="left:50cqi;top:4cqi;width:22cqi"></span>
+<span class="k-word k-mid" data-on="0" style="left:25cqi;top:8.4cqi">copy 1</span>
+<span class="k-word k-mid" data-on="0" style="left:61cqi;top:8.4cqi">copy 2</span>
+<span class="k-word" data-on="1" style="left:0cqi;top:14.4cqi">purity of your half</span>
+<span class="k-rail" data-on="1" style="left:0cqi;top:18cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="1" style="left:0cqi;top:18cqi;width:43.4cqi">0.5</span>
+<span class="k-word" data-on="2" style="left:0cqi;top:25.8cqi">purity of the whole pair</span>
+<span class="k-rail" data-on="2" style="left:0cqi;top:29.4cqi;width:86.8cqi"></span>
+<span class="k-part c-g" data-on="2" style="left:0cqi;top:29.4cqi;width:63.36cqi">0.73</span>
+<span class="k-stick c-r" data-on="3" style="left:43.4cqi;top:27.6cqi;width:8.8cqi;--t:90.00deg"></span>
+<span class="k-word" data-on="4" style="left:0cqi;top:37.2cqi">if it is a noisy pair, it is perfect with the chance</span>
+<span class="k-rail" data-on="4" style="left:0cqi;top:40.8cqi;width:86.8cqi"></span>
+<span class="k-part c-k" data-on="4" style="left:0cqi;top:40.8cqi;width:69.44cqi">0.8</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">purity of a half = ?, purity of the pair = ?</span><span class="k-sum hide" data-on="1 1">1 − 2 × 0.25 = 0.5</span><span class="k-sum hide" data-on="2 2">1 − 2 × 0.135 = 0.73</span><span class="k-sum hide" data-on="3 3">0.5 &lt; 0.73</span><span class="k-sum hide" data-on="4 4">(4 × 0.73 − 1) ÷ 3 = 0.64 and √0.64 = 0.8</span><span class="k-sum hide" data-on="5 5">√(1/3) = 0.577</span><span class="k-sum" data-on="6">0.5 for the half, 0.73 for the pair</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="6">Entangled</span>
+</div>
+<ol class="script" hidden><li>Two copies of one pair. You compare your half with its copy, and your friend compares his.</li><li>Your own answer 11 comes one time in four. So your half is as mixed as a qubit can be.</li><li>For the pair as a whole you count the runs with an odd number of 11s. That gives 0.73.</li><li>The half is more mixed than the whole. Without entanglement that never happens.</li><li>If the noise treats all directions alike, this is the noisy pair with w = 0.8.</li><li>This test catches noisy pairs from 0.577 upward. The mirror flip caught them from one third.</li><li>You never had to find out the table of the pair. The same trick works for systems of many atoms, where the table would be far too large.</li></ol>
+<figcaption>The red mark stands at the purity of the half. The bar of the whole pair goes beyond it.</figcaption>
+</figure>
+<ol>
+<li>The purity of your half is 1 − 2 × 0.25 = 0.5.</li>
+<li>For the pair the same rule holds with the share of runs in which the number of 11s is odd. Its purity is 1 − 2 × 0.135 = 0.73.</li>
+<li>The half has a lower purity than the whole, 0.5 against 0.73. By (122) the pair is entangled.</li>
+<li>A noisy pair has the numbers (1 + 3 × w) ÷ 4 and three times (1 − w) ÷ 4, and the sum of their squares is (1 + 3 × w × w) ÷ 4. Set equal to 0.73 that gives w × w = (4 × 0.73 − 1) ÷ 3 = 0.64, so w = 0.8.</li>
+<li>The test works for noisy pairs only if (1 + 3 × w × w) ÷ 4 is above 0.5. That is the case when w × w is above 1/3, so when w is above 0.577.</li>
+</ol>
+<p class="answer"><b>Answer</b> yes, because the half is more mixed than the whole. The test is a witness like those of part 11. It misses the noisy pairs between 0.333 and 0.577, which are entangled too.</p>
+<h2 id="example-5"><i>Example 5</i><span>A key from 10,000 bits</span></h2>
+<p>After all repairs you and your friend hold 10,000 bits. For each bit the spy&rsquo;s best guess is right with the chance 0.8, and the bits have nothing to do with each other. How long can the key be if its distance from a perfect key should be at most 0.000000001?</p>
+<figure data-scene="steps" id="scene-5" data-stops="0 1 2 3 4 5 6">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:60.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">the list</span>
+<span class="k-rail" data-on="0" style="left:0cqi;top:3.6cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="0" style="left:0cqi;top:3.6cqi;width:86.8cqi">10,000 bits</span>
+<span class="k-word" data-on="1" style="left:0cqi;top:11.6cqi">one guess for the whole list</span>
+<span class="k-rail" data-on="1" style="left:0cqi;top:15.2cqi;width:86.8cqi"></span>
+<span class="k-part c-l" data-on="1" style="left:0cqi;top:15.2cqi;width:27.94cqi">3,219</span>
+<span class="k-part c-_" data-on="1" style="left:27.94cqi;top:15.2cqi;width:58.86cqi"></span>
+<span class="k-word" data-on="2" style="left:29.6cqi;top:21.8cqi">58 bits are given up for safety</span>
+<span class="k-word" data-on="3" style="left:0cqi;top:26.4cqi">the same, without her luckiest cases</span>
+<span class="k-rail" data-on="3" style="left:0cqi;top:30cqi;width:86.8cqi"></span>
+<span class="k-part c-g" data-on="3" style="left:0cqi;top:30cqi;width:58.56cqi">6,747</span>
+<span class="k-part c-_" data-on="3" style="left:58.56cqi;top:30cqi;width:28.24cqi"></span>
+<span class="k-word" data-on="4" style="left:0cqi;top:38.4cqi">the key</span>
+<span class="k-rail" data-on="4" style="left:0cqi;top:42cqi;width:86.8cqi"></span>
+<span class="k-part c-k" data-on="4" style="left:0cqi;top:42cqi;width:58.06cqi">6,689</span>
+<span class="k-word" data-on="5" style="left:0cqi;top:49.8cqi">what the average would promise</span>
+<span class="k-rail" data-on="5" style="left:0cqi;top:53.4cqi;width:86.8cqi"></span>
+<span class="k-part c-r" data-on="5" style="left:0cqi;top:53.4cqi;width:62.66cqi">7,219</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">length of the key = ?</span><span class="k-sum hide" data-on="1 1">10,000 × 0.32193 = 3,219.3</span><span class="k-sum hide" data-on="2 2"><span>2 × log<sub>2</sub> 500,000,000 = 57.8 and 3,219 − 58 = 3,161</span></span><span class="k-sum hide" data-on="3 3">1,764 × 2.3219 + 8,236 × 0.32193 = 6,747.2</span><span class="k-sum hide" data-on="4 4">6,747 − 58 = 6,689</span><span class="k-sum hide" data-on="5 5">10,000 × 0.7219 = 7,219</span><span class="k-sum" data-on="6">between 3,161 and 7,219: 6,689 bits</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="6">6,689 bits</span>
+</div>
+<ol class="script" hidden><li>The spy has a hint about every bit. You want a key that is as good as perfect.</li><li>To guess the whole list she has to be right 10,000 times in a row. That leaves 3,219 bits of doubt.</li><li>The safety margin takes 58 bits, so a key of 3,161 bits is certainly fine.</li><li>But being right every time is absurdly lucky. Leave out all runs in which she gets fewer than 1,764 bits wrong, and 6,747 bits are left.</li><li>With the same margin the key can have 6,689 bits.</li><li>The ordinary entropy would promise 7,219 bits. That is too many for a list of this length.</li><li>The longer the list, the closer the green bar comes to the red one. For short lists the difference is the price of being safe.</li></ol>
+<figcaption>All bars use the same scale, on which the full width is 10,000 bits.</figcaption>
+</figure>
+<ol>
+<li>She guesses the whole list with the chance 0.8<sup>10,000</sup>. For one bit log<sub>2</sub> 1.25 = 0.09691 ÷ 0.30103 = 0.32193, so the <span class="ket">min-entropy</span> of the list is 10,000 × 0.32193 = 3,219.3, which is 3,219 whole bits.</li>
+<li>For the distance d = 0.000000001, 1 ÷ (2 × d) = 500,000,000, and log<sub>2</sub> 500,000,000 = 8.69897 ÷ 0.30103 = 28.9. Twice that is 57.8. By (124) a key of 3,219 − 58 = 3,161 bits is safe.</li>
+<li>That is more careful than it needs to be. The chance that she gets fewer than 1,764 bits wrong is below 0.000000001, so leave those cases out as in Step 9. The likeliest list that is left has 1,764 wrong bits, each with the chance 0.2, and 8,236 right ones. log<sub>2</sub> 5 = 0.69897 ÷ 0.30103 = 2.3219, so its chance gives 1,764 × 2.3219 + 8,236 × 0.32193 = 6,747.2, which is 6,747 whole bits.</li>
+<li>The key can then have 6,747 − 58 = 6,689 bits. The cases left out add another 0.000000001 to the distance.</li>
+<li>The ordinary entropy is 10,000 × h(0.8) = 7,219 bits, and by (126) the count of line 3 climbs toward it when the list gets longer.</li>
+</ol>
+<p class="answer"><b>Answer</b> about 6,689 bits. The plain <span class="ket">min-entropy</span> would have given 3,161, and the average would have promised 7,219, which this list cannot keep.</p>
+<div class="pager"><a class="btn slab" href="maths-12.html">The maths</a><a class="btn go slab" href="practice-12.html">Practice <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 12</p><ul><li><a href="maths-12.html#r-116"><span><span class="ket">min-entropy</span> = log<sub>2</sub>(1 ÷ largest chance)</span><i>(116)</i></a></li><li><a href="maths-12.html#r-117"><span>collision entropy H<sub>2</sub> = log<sub>2</sub>(1 ÷ (p<sub>1</sub> × p<sub>1</sub> + p<sub>2</sub> × p<sub>2</sub> + …))</span><i>(117)</i></a></li><li><a href="maths-12.html#r-118"><span><span class="ket">min-entropy</span> ≤ H<sub>2</sub> ≤ H ≤ log<sub>2</sub> N, and H<sub>2</sub> ≤ 2 × <span class="ket">min-entropy</span></span><i>(118)</i></a></li><li><a href="maths-12.html#r-119"><span>H<sub>α</sub> = log<sub>2</sub>(p<sub>1</sub><sup>α</sup> + p<sub>2</sub><sup>α</sup> + …) ÷ (1 − α)</span><i>(119)</i></a></li><li><a href="maths-12.html#r-120"><span>qubit with an arrow of length r: <span class="ket">min-entropy</span> 1 − log<sub>2</sub>(1 + r), collision entropy 1 − log<sub>2</sub>(1 + r × r)</span><i>(120)</i></a></li><li><a href="maths-12.html#r-121"><span>chance of the answer <span class="mx" role="img" aria-label="0; 0.7071; −0.7071; 0" style="--c:1"><i>0</i><i>0.7071</i><i>−0.7071</i><i>0</i></span> on two copies = <span class="ket">(1 − Tr(ρ × ρ))</span> ÷ 2</span><i>(121)</i></a></li><li><a href="maths-12.html#r-122"><span>purity of a part < purity of the whole: the part is entangled with the rest</span><i>(122)</i></a></li><li><a href="maths-12.html#r-123"><span>distance of the key from a perfect one ≤ 0.5 × √(2<sup>k − H<sub>2</sub></sup>)</span><i>(123)</i></a></li><li><a href="maths-12.html#r-124"><span>safe key: k = <span class="ket">min-entropy</span> − 2 × log<sub>2</sub>(1 ÷ (2 × d)) bits for a distance d</span><i>(124)</i></a></li><li><a href="maths-12.html#r-125"><span>safe bits are counted by the <span class="ket">min-entropy</span>, and the ordinary entropy can be far above it</span><i>(125)</i></a></li><li><a href="maths-12.html#r-126"><span>long run of separate draws, lucky cases left out: <span class="ket">min-entropy</span> per draw → ordinary entropy</span><i>(126)</i></a></li></ul><p>Rules from the tools</p><ul><li><a href="tools.html#r-T1"><span><span class="ket">&#124;0⟩</span> = <span class="mx" role="img" aria-label="1; 0" style="--c:1"><i>1</i><i>0</i></span> and <span class="ket">&#124;1⟩</span> = <span class="mx" role="img" aria-label="0; 1" style="--c:1"><i>0</i><i>1</i></span></span><i>(T1)</i></a></li><li><a href="tools.html#r-T2"><span>√0.5 = 0.7071, and 0.7071 × 0.7071 = 0.5</span><i>(T2)</i></a></li><li><a href="tools.html#r-T3"><span>size squared of a + bi = (a + bi) × (a − bi) = a × a + b × b</span><i>(T3)</i></a></li><li><a href="tools.html#r-T4"><span><span class="ket">⟨a&#124;b⟩</span> = mirror of a<sub>1</sub> × b<sub>1</sub> + mirror of a<sub>2</sub> × b<sub>2</sub></span><i>(T4)</i></a></li><li><a href="tools.html#r-T5"><span><span class="mx" role="img" aria-label="a, b; c, d" style="--c:2"><i>a</i><i>b</i><i>c</i><i>d</i></span> × <span class="mx" role="img" aria-label="e; f" style="--c:1"><i>e</i><i>f</i></span> = <span class="mx" role="img" aria-label="a × e + b × f; c × e + d × f" style="--c:1"><i>a × e + b × f</i><i>c × e + d × f</i></span></span><i>(T5)</i></a></li><li><a href="tools.html#r-T6"><span><span class="mx" role="img" aria-label="a, b; c, d" style="--c:2"><i>a</i><i>b</i><i>c</i><i>d</i></span> × <span class="mx" role="img" aria-label="e, f; g, h" style="--c:2"><i>e</i><i>f</i><i>g</i><i>h</i></span> = <span class="mx" role="img" aria-label="a × e + b × g, a × f + b × h; c × e + d × g, c × f + d × h" style="--c:2"><i>a × e + b × g</i><i>a × f + b × h</i><i>c × e + d × g</i><i>c × f + d × h</i></span></span><i>(T6)</i></a></li><li><a href="tools.html#r-T7"><span>(A × B)† = B† × A†</span><i>(T7)</i></a></li><li><a href="tools.html#r-T8"><span><span class="ket">&#124;a⟩⟨b&#124;</span> = <span class="mx" role="img" aria-label="a1 × b1*, a1 × b2*; a2 × b1*, a2 × b2*" style="--c:2"><i>a<sub>1</sub> × b<sub>1</sub>*</i><i>a<sub>1</sub> × b<sub>2</sub>*</i><i>a<sub>2</sub> × b<sub>1</sub>*</i><i>a<sub>2</sub> × b<sub>2</sub>*</i></span>, with a star for the mirror</span><i>(T8)</i></a></li><li><a href="tools.html#r-T9"><span>Tr(A × B) = Tr(B × A)</span><i>(T9)</i></a></li><li><a href="tools.html#r-T10"><span>λ = t ÷ 2 ± √(t × t ÷ 4 − m), with t = p + u and m = p × u − q × s</span><i>(T10)</i></a></li><li><a href="tools.html#r-T11"><span><span class="mx" role="img" aria-label="a1; a2" style="--c:1"><i>a<sub>1</sub></i><i>a<sub>2</sub></i></span> ⊗ <span class="mx" role="img" aria-label="b1; b2" style="--c:1"><i>b<sub>1</sub></i><i>b<sub>2</sub></i></span> = <span class="mx" role="img" aria-label="a1 × b1; a1 × b2; a2 × b1; a2 × b2" style="--c:1"><i>a<sub>1</sub> × b<sub>1</sub></i><i>a<sub>1</sub> × b<sub>2</sub></i><i>a<sub>2</sub> × b<sub>1</sub></i><i>a<sub>2</sub> × b<sub>2</sub></i></span></span><i>(T11)</i></a></li><li><a href="tools.html#r-T12"><span>h(p) = p × log<sub>2</sub>(1 ÷ p) + (1 − p) × log<sub>2</sub>(1 ÷ (1 − p))</span><i>(T12)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=81c59757"></script>
+</body>
+</html>
