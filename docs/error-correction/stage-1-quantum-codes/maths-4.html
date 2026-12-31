@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The maths, part 4 · Stage 1, quantum codes · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=41ad0a8b">
+<link rel="stylesheet" href="../../theme/site.css?v=b821bade">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Error correction</a><span aria-hidden="true">›</span><a href="index.html">Stage 1, quantum codes</a><span aria-hidden="true">›</span><span>The maths</span></nav><p class="title">Stage 1, quantum codes</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Steps in part 4</p><ol><li><a href="#step-1"><i>1</i>Taking a table apart</a></li><li><a href="#step-2"><i>2</i>A turn by a small angle</a></li><li><a href="#step-3"><i>3</i>What the checks do with it</a></li><li><a href="#step-4"><i>4</i>Any wrong gate</a></li><li><a href="#step-5"><i>5</i>When the environment is part of it</a></li><li><a href="#step-6"><i>6</i>Losing energy</a></li><li><a href="#step-7"><i>7</i>If two errors can be repaired, so can their sum</a></li><li><a href="#step-8"><i>8</i>All qubits are turned at once</a></li><li><a href="#step-9"><i>9</i>Ask before it adds up</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html" aria-current="page"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 4 of 12</span>
+<p class="kicker">The maths</p>
+<h1>Every error is a mix of four</h1>
+<p>A pulse that is too strong, a phase that drifts and a loss of energy are all different things, and none of them is an X or a Z. This part shows that each of them is a sum of I, X, Z and ZX with some numbers in front, and that asking the checks turns the sum into one of its four terms. So a code only has to handle the four, and everything else follows.</p>
+<h2 id="step-1"><i>Step 1</i><span>Taking a table apart</span></h2>
+<p>Take any table <span class="mx" role="img" aria-label="a, b; c, d" style="--c:2"><i>a</i><i>b</i><i>c</i><i>d</i></span> and look at its diagonal first, the numbers a and d.</p>
+<ol>
+<li>I has 1 and 1 on the diagonal, and Z has 1 and −1. So look for two numbers e<sub>0</sub> and e<sub>2</sub> with e<sub>0</sub> + e<sub>2</sub> = a and e<sub>0</sub> − e<sub>2</sub> = d.</li>
+<li>Add the two lines: 2 × e<sub>0</sub> = a + d. Take one from the other: 2 × e<sub>2</sub> = a − d.</li>
+<li>So the diagonal is (a + d) ÷ 2 times I plus (a − d) ÷ 2 times Z.</li>
+</ol>
+<p>The two corners b and c work in the same way with X = <span class="mx" role="img" aria-label="0, 1; 1, 0" style="--c:2"><i>0</i><i>1</i><i>1</i><i>0</i></span> and Z × X = <span class="mx" role="img" aria-label="0, 1; −1, 0" style="--c:2"><i>0</i><i>1</i><i>−1</i><i>0</i></span>.</p>
+<div class="slip" id="r-33"><span><span class="mx" role="img" aria-label="a, b; c, d" style="--c:2"><i>a</i><i>b</i><i>c</i><i>d</i></span> = (a + d) ÷ 2 × I + (a − d) ÷ 2 × Z + (b + c) ÷ 2 × X + (b − c) ÷ 2 × Z × X</span><b>(33)</b></div>
+
+<p>There are four numbers in a table and four numbers in front, so this works for every table there is. Z × X is Y up to a number in front, so the four terms are nothing, a Z error, an X error and a Y error.</p>
+<h2 id="step-2"><i>Step 2</i><span>A turn by a small angle</span></h2>
+<p>A pulse that turns the arrow around the X direction by an angle θ (the letter is called theta) has this table.</p>
+<div class="slip odd" id="r-34"><span>turn by θ around X = cos (θ ÷ 2) × I − i × sin (θ ÷ 2) × X</span><b>(34)</b></div>
+
+<p>Here cos and sin are the cosine and the sine that your calculator gives, and for every angle cos<sup>2</sup> + sin<sup>2</sup> = 1. To see that (34) is right, look at three angles.</p>
+<ol>
+<li>For θ = 0 it is 1 × I − i × 0 × X = I. Nothing happens.</li>
+<li>For θ = 180 degrees it is cos 90° × I − i × sin 90° × X = −i × X. That is an X, and the number −i in front of a whole state cannot be seen in any reading.</li>
+<li>Two turns one after the other should be one turn by the sum of the angles. Multiply two of them for 90 degrees each: (0.7071 × I − 0.7071i × X) × (0.7071 × I − 0.7071i × X) = 0.5 × I − 0.5i × X − 0.5i × X − 0.5 × X × X. Since X × X = I, the first and the last term cancel, and −i × X is left, the turn by 180 degrees.</li>
+</ol>
+<p>For 10 degrees, half of the angle is 5 degrees, and the two numbers are 0.9962 and 0.0872. So this turn is mostly I with a small piece of X in it.</p>
+<h2 id="step-3"><i>Step 3</i><span>What the checks do with it</span></h2>
+<p>Let the second qubit of the bit-flip code be turned by θ. By (34) the state is the sum of two states.</p>
+<ol>
+<li>cos (θ ÷ 2) × <span class="ket">&#124;ψ⟩</span> − i × sin (θ ÷ 2) × X<sub>2</sub> × <span class="ket">&#124;ψ⟩</span>.</li>
+<li>Ask Z<sub>1</sub>Z<sub>2</sub>. For <span class="ket">&#124;ψ⟩</span> the answer is +1, by (12). For X<sub>2</sub> × <span class="ket">&#124;ψ⟩</span> it is −1, by (13).</li>
+<li>By (T16) the answer +1 leaves the part that belongs to +1, which is cos (θ ÷ 2) × <span class="ket">&#124;ψ⟩</span>, and its chance is the size squared, cos<sup>2</sup> (θ ÷ 2).</li>
+<li>The answer −1 leaves −i × sin (θ ÷ 2) × X<sub>2</sub> × <span class="ket">&#124;ψ⟩</span>, and its chance is sin<sup>2</sup> (θ ÷ 2).</li>
+</ol>
+<div class="slip" id="r-35"><span>a turn by θ becomes no error with the chance cos<sup>2</sup> (θ ÷ 2), and a full X error with the chance sin<sup>2</sup> (θ ÷ 2)</span><b>(35)</b></div>
+
+<p>After the answer you bring the part back to the length 1, and the number in front is gone. In the first case you have exactly <span class="ket">&#124;ψ⟩</span>, and in the second one exactly X<sub>2</sub> × <span class="ket">&#124;ψ⟩</span>. The second check agrees with the first one, you repair if the answers say so, and the angle has left no trace.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>Turn</th>
+<th>No error left</th>
+<th>Full X error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 degree</td>
+<td>0.99992</td>
+<td>0.0000762</td>
+</tr>
+<tr>
+<td>10 degrees</td>
+<td>0.9924</td>
+<td>0.0076</td>
+</tr>
+<tr>
+<td>20 degrees</td>
+<td>0.9698</td>
+<td>0.0302</td>
+</tr>
+<tr>
+<td>40 degrees</td>
+<td>0.8830</td>
+<td>0.1170</td>
+</tr>
+<tr>
+<td>90 degrees</td>
+<td>0.5</td>
+<td>0.5</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="step-4"><i>Step 4</i><span>Any wrong gate</span></h2>
+<p>Now let any table U hit one qubit of Shor&rsquo;s code. By (33) it is e<sub>0</sub> × I + e<sub>1</sub> × X + e<sub>2</sub> × Z + e<sub>3</sub> × Z × X, so the damaged state is a sum of four states, each with one of the four errors on that qubit. By part 3 they give different rows of answers, and any two of them can be told apart by some check. So asking all eight checks leaves one of the four, and its chance is the size squared of its number.</p>
+<div class="slip odd" id="r-36"><span>chance of each of the four = size squared of the number in front of it in (33)</span><b>(36)</b></div>
+
+<p>For a gate the four chances add up to 1. You can check it with H, whose table is 0.7071 × <span class="mx" role="img" aria-label="1, 1; 1, −1" style="--c:2"><i>1</i><i>1</i><i>1</i><i>−1</i></span>. The formula gives (a + d) ÷ 2 = 0 for I, 0.7071 for Z, 0.7071 for X and 0 for Z × X. The two size squares are 0.5 and 0.5.</p>
+<figure data-scene="steps" data-story id="scene-1" data-stops="0 1 2 3 4 5">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:38.0cqi">
+<span class="k-floor hide" data-on="0 0" style="left:3.2cqi;top:31cqi;width:79.6cqi"></span>
+<span class="k-col c-g hide" data-on="0 0" style="left:4cqi;top:5cqi;width:18.3cqi;height:26cqi"><span class="k-top">1</span></span>
+<span class="k-word k-mid hide" data-on="0 0" style="left:13.15cqi;top:32.1cqi">nothing</span>
+<span class="k-col c-r hide" data-on="0 0" style="left:23.9cqi;top:30.95cqi;width:18.3cqi;height:0.05cqi"><span class="k-top">0</span></span>
+<span class="k-word k-mid hide" data-on="0 0" style="left:33.05cqi;top:32.1cqi">X</span>
+<span class="k-col c-b hide" data-on="0 0" style="left:43.8cqi;top:30.95cqi;width:18.3cqi;height:0.05cqi"><span class="k-top">0</span></span>
+<span class="k-word k-mid hide" data-on="0 0" style="left:52.95cqi;top:32.1cqi">Z</span>
+<span class="k-col c-k hide" data-on="0 0" style="left:63.7cqi;top:30.95cqi;width:18.3cqi;height:0.05cqi"><span class="k-top">0</span></span>
+<span class="k-word k-mid hide" data-on="0 0" style="left:72.85cqi;top:32.1cqi">both</span>
+<span class="k-floor hide" data-on="1 1" style="left:3.2cqi;top:31cqi;width:79.6cqi"></span>
+<span class="k-col c-g hide" data-on="1 1" style="left:4cqi;top:8.04cqi;width:18.3cqi;height:22.96cqi"><span class="k-top">0.883</span></span>
+<span class="k-word k-mid hide" data-on="1 1" style="left:13.15cqi;top:32.1cqi">nothing</span>
+<span class="k-col c-r hide" data-on="1 1" style="left:23.9cqi;top:27.96cqi;width:18.3cqi;height:3.04cqi"><span class="k-top">0.117</span></span>
+<span class="k-word k-mid hide" data-on="1 1" style="left:33.05cqi;top:32.1cqi">X</span>
+<span class="k-col c-b hide" data-on="1 1" style="left:43.8cqi;top:30.95cqi;width:18.3cqi;height:0.05cqi"><span class="k-top">0</span></span>
+<span class="k-word k-mid hide" data-on="1 1" style="left:52.95cqi;top:32.1cqi">Z</span>
+<span class="k-col c-k hide" data-on="1 1" style="left:63.7cqi;top:30.95cqi;width:18.3cqi;height:0.05cqi"><span class="k-top">0</span></span>
+<span class="k-word k-mid hide" data-on="1 1" style="left:72.85cqi;top:32.1cqi">both</span>
+<span class="k-floor hide" data-on="2 2" style="left:3.2cqi;top:31cqi;width:79.6cqi"></span>
+<span class="k-col c-g hide" data-on="2 2" style="left:4cqi;top:18cqi;width:18.3cqi;height:13cqi"><span class="k-top">0.5</span></span>
+<span class="k-word k-mid hide" data-on="2 2" style="left:13.15cqi;top:32.1cqi">nothing</span>
+<span class="k-col c-r hide" data-on="2 2" style="left:23.9cqi;top:30.95cqi;width:18.3cqi;height:0.05cqi"><span class="k-top">0</span></span>
+<span class="k-word k-mid hide" data-on="2 2" style="left:33.05cqi;top:32.1cqi">X</span>
+<span class="k-col c-b hide" data-on="2 2" style="left:43.8cqi;top:18cqi;width:18.3cqi;height:13cqi"><span class="k-top">0.5</span></span>
+<span class="k-word k-mid hide" data-on="2 2" style="left:52.95cqi;top:32.1cqi">Z</span>
+<span class="k-col c-k hide" data-on="2 2" style="left:63.7cqi;top:30.95cqi;width:18.3cqi;height:0.05cqi"><span class="k-top">0</span></span>
+<span class="k-word k-mid hide" data-on="2 2" style="left:72.85cqi;top:32.1cqi">both</span>
+<span class="k-floor hide" data-on="3 3" style="left:3.2cqi;top:31cqi;width:79.6cqi"></span>
+<span class="k-col c-g hide" data-on="3 3" style="left:4cqi;top:30.95cqi;width:18.3cqi;height:0.05cqi"><span class="k-top">0</span></span>
+<span class="k-word k-mid hide" data-on="3 3" style="left:13.15cqi;top:32.1cqi">nothing</span>
+<span class="k-col c-r hide" data-on="3 3" style="left:23.9cqi;top:18cqi;width:18.3cqi;height:13cqi"><span class="k-top">0.5</span></span>
+<span class="k-word k-mid hide" data-on="3 3" style="left:33.05cqi;top:32.1cqi">X</span>
+<span class="k-col c-b hide" data-on="3 3" style="left:43.8cqi;top:18cqi;width:18.3cqi;height:13cqi"><span class="k-top">0.5</span></span>
+<span class="k-word k-mid hide" data-on="3 3" style="left:52.95cqi;top:32.1cqi">Z</span>
+<span class="k-col c-k hide" data-on="3 3" style="left:63.7cqi;top:30.95cqi;width:18.3cqi;height:0.05cqi"><span class="k-top">0</span></span>
+<span class="k-word k-mid hide" data-on="3 3" style="left:72.85cqi;top:32.1cqi">both</span>
+<span class="k-floor hide" data-on="4 4" style="left:3.2cqi;top:31cqi;width:79.6cqi"></span>
+<span class="k-col c-g hide" data-on="4 4" style="left:4cqi;top:7.54cqi;width:18.3cqi;height:23.46cqi"><span class="k-top">0.903</span></span>
+<span class="k-word k-mid hide" data-on="4 4" style="left:13.15cqi;top:32.1cqi">nothing</span>
+<span class="k-col c-r hide" data-on="4 4" style="left:23.9cqi;top:29.77cqi;width:18.3cqi;height:1.24cqi"><span class="k-top">0.048</span></span>
+<span class="k-word k-mid hide" data-on="4 4" style="left:33.05cqi;top:32.1cqi">X</span>
+<span class="k-col c-b hide" data-on="4 4" style="left:43.8cqi;top:30.93cqi;width:18.3cqi;height:0.07cqi"><span class="k-top">0.003</span></span>
+<span class="k-word k-mid hide" data-on="4 4" style="left:52.95cqi;top:32.1cqi">Z</span>
+<span class="k-col c-k hide" data-on="4 4" style="left:63.7cqi;top:29.77cqi;width:18.3cqi;height:1.24cqi"><span class="k-top">0.048</span></span>
+<span class="k-word k-mid hide" data-on="4 4" style="left:72.85cqi;top:32.1cqi">both</span>
+<span class="k-floor" data-on="5" style="left:3.2cqi;top:31cqi;width:79.6cqi"></span>
+<span class="k-col c-g" data-on="5" style="left:4cqi;top:24.5cqi;width:18.3cqi;height:6.5cqi"><span class="k-top">0.25</span></span>
+<span class="k-word k-mid" data-on="5" style="left:13.15cqi;top:32.1cqi">nothing</span>
+<span class="k-col c-r" data-on="5" style="left:23.9cqi;top:24.5cqi;width:18.3cqi;height:6.5cqi"><span class="k-top">0.25</span></span>
+<span class="k-word k-mid" data-on="5" style="left:33.05cqi;top:32.1cqi">X</span>
+<span class="k-col c-b" data-on="5" style="left:43.8cqi;top:24.5cqi;width:18.3cqi;height:6.5cqi"><span class="k-top">0.25</span></span>
+<span class="k-word k-mid" data-on="5" style="left:52.95cqi;top:32.1cqi">Z</span>
+<span class="k-col c-k" data-on="5" style="left:63.7cqi;top:24.5cqi;width:18.3cqi;height:6.5cqi"><span class="k-top">0.25</span></span>
+<span class="k-word k-mid" data-on="5" style="left:72.85cqi;top:32.1cqi">both</span>
+</div>
+</div>
+</div>
+<span class="scene-note" data-on="5">Always these four</span>
+</div>
+<ol class="script" hidden><li>A qubit that nothing happened to. All of the weight is on "nothing".</li><li>A pulse turned it 40 degrees too far around X. It is a mix of nothing and an X.</li><li>An S gate was done by mistake, a quarter turn around the vertical direction. It is half nothing and half a Z.</li><li>An H gate was done by mistake. It is half an X and half a Z, with nothing left for "nothing".</li><li>The qubit loses its energy with the chance 0.19. All four terms appear, and most of the weight is still on "nothing".</li><li>Somebody took the qubit out and put a fresh one in its place. That is an even mix of all four, and the code can repair it as well.</li></ol>
+<figcaption>What the checks of a code find after different accidents on one qubit, as chances.</figcaption>
+</figure>
+<h2 id="step-5"><i>Step 5</i><span>When the environment is part of it</span></h2>
+<p>Many errors are not a gate on the qubit alone. The qubit meets something in the environment, and afterwards the two are entangled. Page B3 describes such an error as a list of events K<sub>1</sub>, K<sub>2</sub> and so on, one for each state in which the environment can end up. The state of everything is then K<sub>1</sub> × <span class="ket">&#124;ψ⟩</span> ⊗ <span class="ket">&#124;env<sub>1</sub>⟩</span> + K<sub>2</sub> × <span class="ket">&#124;ψ⟩</span> ⊗ <span class="ket">&#124;env<sub>2</sub>⟩</span> + ….</p>
+<ol>
+<li>Take every K apart with (33). Then each term is a sum of four, and you can sort all of them by their letter.</li>
+<li>All terms with an X on the qubit together are X × <span class="ket">&#124;ψ⟩</span> ⊗ (e<sub>1</sub> of K<sub>1</sub> × <span class="ket">&#124;env<sub>1</sub>⟩</span> + e<sub>1</sub> of K<sub>2</sub> × <span class="ket">&#124;env<sub>2</sub>⟩</span> + …). The bracket is some state of the environment.</li>
+<li>When the checks say &ldquo;X error&rdquo;, only this group is left. It is X × <span class="ket">&#124;ψ⟩</span> next to a state of the environment, so the qubits are no longer entangled with it.</li>
+<li>The chance of that is the size squared of the bracket, which is the sum of the size squares of its numbers.</li>
+</ol>
+<div class="slip" id="r-37"><span>chance of each of the four = sum over all events K of the size squared of its number in (33)</span><b>(37)</b></div>
+
+<p>So asking the checks also cuts the tie between your qubits and the environment. The entanglement has moved to the answers.</p>
+<h2 id="step-6"><i>Step 6</i><span>Losing energy</span></h2>
+<p>A qubit loses its energy with the chance g. Its two events are &ldquo;nothing came out&rdquo; and &ldquo;the energy came out&rdquo;.</p>
+<div class="slip odd" id="r-38"><span>K<sub>0</sub> = <span class="mx" role="img" aria-label="1, 0; 0, √(1 − g)" style="--c:2"><i>1</i><i>0</i><i>0</i><i>√(1 − g)</i></span> and K<sub>1</sub> = <span class="mx" role="img" aria-label="0, √g; 0, 0" style="--c:2"><i>0</i><i>√g</i><i>0</i><i>0</i></span></span><b>(38)</b></div>
+
+<p>Take them apart with (33).</p>
+<ol>
+<li>K<sub>0</sub> has the diagonal 1 and √(1 − g). So it is (1 + √(1 − g)) ÷ 2 × I + (1 − √(1 − g)) ÷ 2 × Z.</li>
+<li>K<sub>1</sub> has only the upper corner, √g. So it is √g ÷ 2 × X + √g ÷ 2 × Z × X.</li>
+<li>For g = 0.04, √0.96 = 0.9798 and √0.04 = 0.2. The four numbers are 0.9899, 0.0101, 0.1 and 0.1.</li>
+<li>The size squares are 0.9799, 0.0001, 0.01 and 0.01, and they add up to 1.</li>
+</ol>
+<div class="slip" id="r-39"><span>energy loss: X and Y with the chance g ÷ 4 each, Z with about g × g ÷ 16, the rest is no error</span><b>(39)</b></div>
+
+<p>The Z term comes from K<sub>0</sub>, the event in which nothing came out. Even seeing nothing changes the state a little, because a qubit in 1 would have been more likely to send something out.</p>
+<h2 id="step-7"><i>Step 7</i><span>If two errors can be repaired, so can their sum</span></h2>
+<p>Suppose a code repairs the error A and the error B. Then it repairs every sum e × A + f × B as well. The repair consists of gates, helpers and readings, and all of them treat a sum term by term, as in tool 5. On the term with A it gives <span class="ket">&#124;ψ⟩</span> next to some state of the helpers, and on the term with B it gives <span class="ket">&#124;ψ⟩</span> next to some other state of the helpers. So the sum gives <span class="ket">&#124;ψ⟩</span> next to a sum of helper states.</p>
+<div class="slip odd" id="r-40"><span>a code that repairs a list of errors repairs every sum of them, with any numbers in front</span><b>(40)</b></div>
+
+<p>This is the reason why a code for X, Y and Z on one qubit is a code for everything that can happen to one qubit. It has a name, the discretization of errors, and Shor&rsquo;s paper of 1995 already used it.</p>
+<h2 id="step-8"><i>Step 8</i><span>All qubits are turned at once</span></h2>
+<p>Now let all three qubits of the bit-flip code be turned by θ. Multiply the three brackets (34) out. There are eight terms, and a term with an X on k qubits has the number cos (θ ÷ 2) multiplied 3 − k times by itself, and sin (θ ÷ 2) multiplied k times.</p>
+<ol>
+<li>The checks look at which qubits were flipped, so they keep the terms with the same answers. One flip on qubit 1 and two flips on qubits 2 and 3 give the same answers, by (13).</li>
+<li>If you start from a stored 0, those two terms are different labels, <span class="ket">&#124;100⟩</span> and <span class="ket">&#124;011⟩</span>. So they do not add up to one number, and you add their chances.</li>
+<li>The chance for two or three flips is then 3 × p<sup>2</sup> × (1 − p) + p<sup>3</sup> with p = sin<sup>2</sup> (θ ÷ 2), which is (7) again.</li>
+</ol>
+<div class="slip" id="r-41"><span>all three turned by θ: the code fails with P = 3 × p<sup>2</sup> − 2 × p<sup>3</sup>, where p = sin<sup>2</sup> (θ ÷ 2)</span><b>(41)</b></div>
+
+<p>For 10 degrees p = 0.0076 and P = 0.000172.</p>
+<h2 id="step-9"><i>Step 9</i><span>Ask before it adds up</span></h2>
+<p>A drift is dangerous because its numbers add up before they are squared. Let every gate turn all three qubits of the code by 2 degrees in the same direction, and do 90 gates.</p>
+<ol>
+<li>If you ask after every gate, each round has p = sin<sup>2</sup> (1°) = 0.000305, and by (41) P = 3 × 0.000305<sup>2</sup> = 0.00000028. After 90 rounds that is about 0.000025.</li>
+<li>If you ask only once at the end, the angle is 180 degrees. Every qubit has a full X error, and by (16) the stored qubit is wrong for certain.</li>
+</ol>
+<div class="slip odd" id="r-42"><span>angles add up between two rounds of checks, and chances add up from one round to the next</span><b>(42)</b></div>
+
+<p>For a drift of the size δ per gate, m gates between two rounds make p about m × m times as large as a single gate does. For random errors m gates make it m times as large. This is why people measure how much of the noise on a chip is a drift.</p>
+<div class="pager"><a class="btn slab" href="tools.html">Maths you need first</a><a class="btn go slab" href="examples-4.html">Worked examples <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results" data-spy><p>Results so far</p><ul><li><a href="maths-4.html#r-33"><span><span class="mx" role="img" aria-label="a, b; c, d" style="--c:2"><i>a</i><i>b</i><i>c</i><i>d</i></span> = (a + d) ÷ 2 × I + (a − d) ÷ 2 × Z + (b + c) ÷ 2 × X + (b − c) ÷ 2 × Z × X</span><i>(33)</i></a></li><li><a href="maths-4.html#r-34"><span>turn by θ around X = cos (θ ÷ 2) × I − i × sin (θ ÷ 2) × X</span><i>(34)</i></a></li><li><a href="maths-4.html#r-35"><span>a turn by θ becomes no error with the chance cos<sup>2</sup> (θ ÷ 2), and a full X error with the chance sin<sup>2</sup> (θ ÷ 2)</span><i>(35)</i></a></li><li><a href="maths-4.html#r-36"><span>chance of each of the four = size squared of the number in front of it in (33)</span><i>(36)</i></a></li><li><a href="maths-4.html#r-37"><span>chance of each of the four = sum over all events K of the size squared of its number in (33)</span><i>(37)</i></a></li><li><a href="maths-4.html#r-38"><span>K<sub>0</sub> = <span class="mx" role="img" aria-label="1, 0; 0, √(1 − g)" style="--c:2"><i>1</i><i>0</i><i>0</i><i>√(1 − g)</i></span> and K<sub>1</sub> = <span class="mx" role="img" aria-label="0, √g; 0, 0" style="--c:2"><i>0</i><i>√g</i><i>0</i><i>0</i></span></span><i>(38)</i></a></li><li><a href="maths-4.html#r-39"><span>energy loss: X and Y with the chance g ÷ 4 each, Z with about g × g ÷ 16, the rest is no error</span><i>(39)</i></a></li><li><a href="maths-4.html#r-40"><span>a code that repairs a list of errors repairs every sum of them, with any numbers in front</span><i>(40)</i></a></li><li><a href="maths-4.html#r-41"><span>all three turned by θ: the code fails with P = 3 × p<sup>2</sup> − 2 × p<sup>3</sup>, where p = sin<sup>2</sup> (θ ÷ 2)</span><i>(41)</i></a></li><li><a href="maths-4.html#r-42"><span>angles add up between two rounds of checks, and chances add up from one round to the next</span><i>(42)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=81c59757"></script>
+</body>
+</html>

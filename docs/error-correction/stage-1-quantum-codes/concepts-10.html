@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When a code works: two questions, and the distance · Stage 1, quantum codes · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=41ad0a8b">
+<link rel="stylesheet" href="../../theme/site.css?v=b821bade">
+</head>
+<body data-root="../../" data-lesson="Stage 1, quantum codes, lesson 10" data-path="error-correction/stage-1-quantum-codes/concepts-10.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Error correction</a><span aria-hidden="true">›</span><a href="index.html">Stage 1, quantum codes</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Stage 1, quantum codes</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li><a href="concepts-1.html"><i>1</i>What an error is</a></li><li><a href="concepts-2.html"><i>2</i>Why errors happen</a></li><li><a href="concepts-3.html"><i>3</i>Why an ordinary computer can ignore its errors</a></li><li><a href="concepts-4.html"><i>4</i>NISQ: how far a noisy machine gets</a></li><li><a href="concepts-5.html"><i>5</i>The oldest fix, and the three walls a qubit puts up</a></li><li><a href="concepts-6.html"><i>6</i>One qubit spread over three, and a question about pairs</a></li><li><a href="concepts-7.html"><i>7</i>The error that an ordinary bit does not have</a></li><li><a href="concepts-8.html"><i>8</i>Shor’s nine-qubit code</a></li><li><a href="concepts-9.html"><i>9</i>Small errors become whole errors, or none at all</a></li><li><a href="concepts-10.html" aria-current="true"><i>10</i>When a code works: two questions, and the distance</a></li><li><a href="concepts-11.html"><i>11</i>A code described by its checks</a></li><li><a href="concepts-12.html"><i>12</i>Clifford gates, and circuits that an ordinary computer can follow</a></li><li><a href="concepts-13.html"><i>13</i>Two ordinary codes in one: CSS codes</a></li><li><a href="concepts-14.html"><i>14</i>Five qubits, and what no code can do</a></li><li><a href="concepts-15.html"><i>15</i>Codes inside codes, and the threshold</a></li><li><a href="concepts-16.html"><i>16</i>Qubits that you stop looking after</a></li><li><a href="concepts-17.html"><i>17</i>More than two levels, and codes that are only nearly right</a></li><li class="more"><a href="check.html">Check yourself</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson 10 of 17</span>
+<p class="kicker">Concepts</p>
+<h1>When a code works: two questions, and the distance</h1>
+<p>Imagine your colleague comes to you with a code she has invented. She has picked one state of her qubits for a stored 0 and another one for a stored 1, and she has a list of errors that her code can repair, or so she says. You would like to know whether that is true before anybody builds it. It turns out that you need to ask only two questions about the code. In 1996 several people came close to this, and Emanuel Knill and Raymond Laflamme wrote it down in the form that is used today.</p>
+<p>The first question is whether two errors can be confused in a way that matters. Take her stored 0 and let one error from the list happen to it. Then take her stored 1 and let another error from the list happen to that. If the two damaged states look alike, even only a little, then you have a state in your hands that could have come from a 0 or from a 1, and no repair can be right for both. You can see this with the bit-flip code of lesson 6. Flip the first qubit of 0, 0, 0 and you get 1, 0, 0. Flip the last two qubits of 1, 1, 1 and you get 1, 0, 0 as well. So the bit-flip code cannot repair both one flip and two flips. If the list only says &ldquo;one flip on any qubit&rdquo;, nothing can be confused, and the code passes.</p>
+<p>The second question is whether an error gives away what is stored. An error always has a cause outside the qubits, and that cause may learn something from it. Let&rsquo;s say one of your qubits loses its energy to the surroundings. In 1, 1, 1 there is energy to lose, and in 0, 0, 0 there is none. So if some energy comes out, the surroundings know that the stored part was 1, 1, 1. They have read your qubit without asking you, and a reading destroys a superposition, whoever does it. No repair can bring it back, because what the qubit held is already known out there. So every error on the list has to treat a stored 0 and a stored 1 in exactly the same way, which means that it happens equally easily to both.</p>
+<p>If the answers to the two questions are good, then a repair exists, and the maths part builds it step by step from the code itself. So you never have to search for one. You check the two questions, and the rest follows.</p>
+<p>There is one thing the two questions allow which may surprise you. Two different errors may lead to the same damaged state, as long as the same repair is right for both. You have seen this in the nine-qubit code, where a Z error on qubit seven, eight or nine leaves the same state behind. A code in which this happens is called degenerate. No ordinary code for bits is like that, and it is one of the few places where the quantum case is kinder to you than the ordinary one.</p>
+<figure data-scene="steps" data-story id="scene-1" data-stops="0 1 2 3 4">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:45.0cqi">
+<span class="k-floor" data-on="0" style="left:6cqi;top:14cqi;width:74cqi"></span>
+<span class="k-tick" data-on="0" style="left:6cqi;top:14cqi"><b>0</b></span>
+<span class="k-tick" data-on="0" style="left:30.67cqi;top:14cqi"><b>1</b></span>
+<span class="k-tick" data-on="0" style="left:55.33cqi;top:14cqi"><b>2</b></span>
+<span class="k-tick" data-on="0" style="left:80cqi;top:14cqi"><b>3</b></span>
+<span class="k-flag c-y" data-on="0" style="left:6cqi;top:9cqi;height:5cqi"><span class="k-card k-mid">0</span></span>
+<span class="k-flag c-l" data-on="0" style="left:80cqi;top:9cqi;height:5cqi"><span class="k-card k-mid">1</span></span>
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">distance 3</span>
+<span class="k-flag c-g" data-on="1" style="left:30.67cqi;top:11.6cqi;height:2.4cqi"><span class="k-card k-mid">one error</span></span>
+<span class="k-flag c-r" data-on="2" style="left:55.33cqi;top:11.6cqi;height:2.4cqi"><span class="k-card k-mid">two errors</span></span>
+<span class="k-floor" data-on="3" style="left:6cqi;top:37cqi;width:74cqi"></span>
+<span class="k-tick" data-on="3" style="left:6cqi;top:37cqi"><b>0</b></span>
+<span class="k-tick" data-on="3" style="left:20.8cqi;top:37cqi"><b>1</b></span>
+<span class="k-tick" data-on="3" style="left:35.6cqi;top:37cqi"><b>2</b></span>
+<span class="k-tick" data-on="3" style="left:50.4cqi;top:37cqi"><b>3</b></span>
+<span class="k-tick" data-on="3" style="left:65.2cqi;top:37cqi"><b>4</b></span>
+<span class="k-tick" data-on="3" style="left:80cqi;top:37cqi"><b>5</b></span>
+<span class="k-flag c-y" data-on="3" style="left:6cqi;top:32cqi;height:5cqi"><span class="k-card k-mid">0</span></span>
+<span class="k-flag c-l" data-on="3" style="left:80cqi;top:32cqi;height:5cqi"><span class="k-card k-mid">1</span></span>
+<span class="k-word" data-on="3" style="left:0cqi;top:23cqi">distance 5</span>
+<span class="k-flag c-g" data-on="4" style="left:35.6cqi;top:34.6cqi;height:2.4cqi"><span class="k-card k-mid">two errors</span></span>
+</div>
+</div>
+</div>
+<span class="scene-note" data-on="4">Room for two</span>
+</div>
+<ol class="script" hidden><li>On the line between a stored 0 and a stored 1, the numbers count how many qubits have been changed. Here it takes three to get across.</li><li>One error takes you one step away. A stored 0 is still the nearest proper state, so you know which way to go back.</li><li>After two errors the nearest proper state is the stored 1. You go there, and the stored qubit is wrong without anybody noticing.</li><li>A better code needs five changes to get across.</li><li>Two errors still leave you on the near side, so this code repairs two.</li></ol>
+<figcaption>Going back to the nearest proper state is right as long as fewer than half of the steps have been taken.</figcaption>
+</figure>
+<p>There is a quick way to say how good a code is, and it is called the distance. It is the smallest number of qubits that you have to change to turn a stored 0 into a stored 1, or a stored plus into a stored minus, in such a way that no check notices. Imagine the two stored states at the two ends of a line, and each error on a qubit takes you one step along it. If the distance is three, then after one error you are still nearer to where you came from, so the repair takes you back. After two errors you are nearer to the other end, and the repair takes you to the wrong place. So a code with distance three repairs one error, a code with distance five repairs two, and a code with distance seven repairs three. Shor&rsquo;s nine-qubit code has distance three. The bit-flip code has distance one, because a single Z error changes the stored qubit and no check sees it.</p>
+<p>If you only want to notice that something went wrong and you do not need to repair it, the same distance takes you further. With distance three, two errors cannot take you all the way across, so some check will complain. And if you know which qubits are damaged, that is as good as noticing. Photons in a fibre are like this, because when one gets lost, your detector stays silent and you know which one it was. A code with distance three can lose any two of its qubits and still give you back what you stored.</p>
+<div class="pager"><a class="btn slab" href="concepts-9.html">Lesson 9: Small errors become whole errors</a><a class="btn go slab" href="concepts-11.html">Lesson 11: A code described by its checks <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side"><p>Words in this lesson</p><ul><li class="word"><b>error-correction conditions</b><span>Two damaged states that came from different stored states must not look alike, and an error must treat all stored states in the same way.</span></li><li class="word"><b>degenerate code</b><span>A code in which different errors lead to the same damaged state, so that one repair is good for all of them.</span></li><li class="word"><b>distance</b><span>The smallest number of qubits you have to change to get from one stored state to another without any check noticing.</span></li><li class="word"><b>erasure</b><span>An error at a place that you know, for example a photon that did not arrive.</span></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=81c59757"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked examples, part 1 · Stage 1, quantum codes · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=41ad0a8b">
+<link rel="stylesheet" href="../../theme/site.css?v=b821bade">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Error correction</a><span aria-hidden="true">›</span><a href="index.html">Stage 1, quantum codes</a><span aria-hidden="true">›</span><span>Worked examples</span></nav><p class="title">Stage 1, quantum codes</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Examples in part 1</p><ol><li><a href="#example-1"><i>1</i>Three hundred gates</a></li><li><a href="#example-2"><i>2</i>How long may it be?</a></li><li><a href="#example-3"><i>3</i>Three copies on a decent line</a></li><li><a href="#example-4"><i>4</i>A line that is wrong more often than right</a></li><li><a href="#example-5"><i>5</i>Two degrees in every gate</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html" aria-current="page"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 1 of 12</span>
+<p class="kicker">Worked examples</p>
+<h1>The odds: clean runs, three copies and a drifting arrow</h1>
+<h2 id="example-1"><i>Example 1</i><span>Three hundred gates</span></h2>
+<p>A program has 300 gates, and each of them goes wrong with the chance 0.003. How many runs are clean, and when does the first error come on average?</p>
+<figure data-scene="steps" id="scene-1" data-stops="0 1 2 3 4 5">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:39.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">100 runs with 300 gates each</span>
+<span class="k-grid hide" data-on="0 2" style="left:0cqi;top:4.6cqi;width:86.25cqi;height:21cqi"><i class="k-dot c-_" style="left:0cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:4.35cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:8.7cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:13.05cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:17.4cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:21.75cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:26.1cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:30.45cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:34.8cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:39.15cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:43.5cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:47.85cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:52.2cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:56.55cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:60.9cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:65.25cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:69.6cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:73.95cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:78.3cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:82.65cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:0cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:4.35cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:8.7cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:13.05cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:17.4cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:21.75cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:26.1cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:30.45cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:34.8cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:39.15cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:43.5cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:47.85cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:52.2cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:56.55cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:60.9cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:65.25cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:69.6cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:73.95cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:78.3cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:82.65cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:0cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:4.35cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:8.7cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:13.05cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:17.4cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:21.75cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:26.1cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:30.45cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:34.8cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:39.15cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:43.5cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:47.85cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:52.2cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:56.55cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:60.9cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:65.25cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:69.6cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:73.95cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:78.3cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:82.65cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:0cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:4.35cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:8.7cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:13.05cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:17.4cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:21.75cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:26.1cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:30.45cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:34.8cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:39.15cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:43.5cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:47.85cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:52.2cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:56.55cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:60.9cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:65.25cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:69.6cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:73.95cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:78.3cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:82.65cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:0cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:4.35cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:8.7cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:13.05cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:17.4cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:21.75cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:26.1cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:30.45cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:34.8cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:39.15cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:43.5cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:47.85cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:52.2cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:56.55cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:60.9cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:65.25cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:69.6cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:73.95cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:78.3cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-_" style="left:82.65cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i></span>
+<span class="k-card" data-on="1" style="left:0cqi;top:29cqi">0.997<sup>300</sup></span>
+<span class="k-card" data-on="2" style="left:20cqi;top:29cqi">exponent −0.39145</span>
+<span class="k-grid" data-on="3" style="left:0cqi;top:4.6cqi;width:86.25cqi;height:21cqi"><i class="k-dot c-g" style="left:0cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:4.35cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:8.7cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:13.05cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:17.4cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:21.75cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:26.1cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:30.45cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:34.8cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:39.15cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:43.5cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:47.85cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:52.2cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:56.55cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:60.9cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:65.25cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:69.6cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:73.95cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:78.3cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:82.65cqi;top:0cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:0cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:4.35cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:8.7cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:13.05cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:17.4cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:21.75cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:26.1cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:30.45cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:34.8cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:39.15cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:43.5cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:47.85cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:52.2cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:56.55cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:60.9cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:65.25cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:69.6cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:73.95cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:78.3cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:82.65cqi;top:4.35cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-g" style="left:0cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:4.35cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:8.7cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:13.05cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:17.4cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:21.75cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:26.1cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:30.45cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:34.8cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:39.15cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:43.5cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:47.85cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:52.2cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:56.55cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:60.9cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:65.25cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:69.6cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:73.95cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:78.3cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:82.65cqi;top:8.7cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:0cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:4.35cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:8.7cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:13.05cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:17.4cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:21.75cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:26.1cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:30.45cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:34.8cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:39.15cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:43.5cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:47.85cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:52.2cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:56.55cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:60.9cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:65.25cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:69.6cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:73.95cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:78.3cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:82.65cqi;top:13.05cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:0cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:4.35cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:8.7cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:13.05cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:17.4cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:21.75cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:26.1cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:30.45cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:34.8cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:39.15cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:43.5cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:47.85cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:52.2cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:56.55cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:60.9cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:65.25cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:69.6cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:73.95cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:78.3cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i><i class="k-dot c-r" style="left:82.65cqi;top:17.4cqi;width:3.6cqi;height:3.6cqi"></i></span>
+<span class="k-card" data-on="4" style="left:0cqi;top:34.8cqi">333 gates on average</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">clean runs = ?</span><span class="k-sum hide" data-on="1 1"><span>(1 − 0.003)<sup>300</sup> = 0.997<sup>300</sup></span></span><span class="k-sum hide" data-on="2 2">300 × (−0.00130484) = −0.39145</span><span class="k-sum hide" data-on="3 3"><span>10<sup>−0.39145</sup> = 0.406</span></span><span class="k-sum hide" data-on="4 4">1 ÷ 0.003 = 333</span><span class="k-sum" data-on="5">41 runs in 100 are clean</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="5">41 in 100</span>
+</div>
+<ol class="script" hidden><li>Three gates in a thousand go wrong, and the program has 300 of them.</li><li>A clean run needs 300 good gates in a row, so 0.997 is multiplied by itself 300 times.</li><li>The logarithm turns the 300 multiplications into a single one.</li><li>Going back from the logarithm gives 0.406, so about 41 runs in 100 are clean.</li><li>On average the first error comes after 333 gates, which is a little more than the program needs.</li><li>Although the average is longer than the program, more than half of the runs have an error.</li></ol>
+<figcaption>Green runs are clean. In a red run at least one gate went wrong.</figcaption>
+</figure>
+<ol>
+<li>By (1) the chance of a clean run is (1 − 0.003)<sup>300</sup> = 0.997<sup>300</sup>.</li>
+<li>By (T5) the logarithm is 300 × log<sub>10</sub> 0.997 = 300 × (−0.00130484) = −0.39145.</li>
+<li>Undo it: 10<sup>−0.39145</sup> = 0.406.</li>
+<li>By (2) the first error comes after 1 ÷ 0.003 = 333 gates on average.</li>
+</ol>
+<p class="answer"><b>Answer</b> 41 runs in 100 are clean. The average of 333 is longer than the program, and still most runs have an error, because many first errors come early and a few come very late.</p>
+<h2 id="example-2"><i>Example 2</i><span>How long may it be?</span></h2>
+<p>Your machine makes one error in 1,000 gates, and you want 90 runs in 100 to be clean. How long may the program be?</p>
+<figure data-scene="steps" id="scene-2" data-stops="0 1 2 3 4 5">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:39.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">gates in a row, one error in 1,000</span>
+<span class="k-floor" data-on="0" style="left:3cqi;top:20cqi;width:78cqi"></span>
+<span class="k-tick" data-on="0" style="left:3cqi;top:20cqi"><b>0</b></span>
+<span class="k-tick" data-on="0" style="left:22.5cqi;top:20cqi"><b>50</b></span>
+<span class="k-tick" data-on="0" style="left:42cqi;top:20cqi"><b>100</b></span>
+<span class="k-tick" data-on="0" style="left:61.5cqi;top:20cqi"><b>150</b></span>
+<span class="k-tick" data-on="0" style="left:81cqi;top:20cqi"><b>200</b></span>
+<span class="k-word" data-on="1" style="left:0cqi;top:29cqi">log 0.9 = −0.045757</span>
+<span class="k-word" data-on="2" style="left:44cqi;top:29cqi">log 0.999 = −0.00043451</span>
+<span class="k-flag c-g" data-on="3" style="left:44.07cqi;top:16cqi;height:4cqi"><span class="k-card k-mid">105</span></span>
+<span class="k-word" data-on="4" style="left:44cqi;top:34cqi">quick: 0.1 ÷ 0.001 = 100</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">longest program = ?</span><span class="k-sum hide" data-on="1 1"><span>log<sub>10</sub> 0.9 = −0.045757</span></span><span class="k-sum hide" data-on="2 2"><span>log<sub>10</sub> 0.999 = −0.00043451</span></span><span class="k-sum hide" data-on="3 3">0.045757 ÷ 0.00043451 = 105.3</span><span class="k-sum hide" data-on="4 4">0.1 ÷ 0.001 = 100</span><span class="k-sum" data-on="5">105 gates</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="5">105 gates</span>
+</div>
+<ol class="script" hidden><li>The line counts the gates of the program. At the left end nearly every run is clean, and further right there are fewer and fewer clean runs.</li><li>You want the share 0.9. Take its logarithm.</li><li>Then take the logarithm of a single good gate.</li><li>Divide the first one by the second one. After 105 gates you are at 90 clean runs in 100.</li><li>The quick estimate allows a tenth of the runs to be spoiled and divides that by the error rate. It is a little too careful.</li><li>A machine that gets 999 gates out of 1,000 right can only be trusted with 105 gates in a row.</li></ol>
+<figcaption>The longest program for 90 clean runs in 100.</figcaption>
+</figure>
+<ol>
+<li>In (4) you need log c with c = 0.9, and log<sub>10</sub> 0.9 = −0.045757.</li>
+<li>And you need log<sub>10</sub> (1 − p) = log<sub>10</sub> 0.999 = −0.00043451.</li>
+<li>Divide: 0.045757 ÷ 0.00043451 = 105.3, so 105 gates are allowed.</li>
+<li>The quick estimate (3) gives 1 − n × p = 0.9, so n = 0.1 ÷ 0.001 = 100.</li>
+</ol>
+<p class="answer"><b>Answer</b> 105 gates. The estimate of 100 is on the safe side, as (3) promises.</p>
+<h2 id="example-3"><i>Example 3</i><span>Three copies on a decent line</span></h2>
+<p>A line flips one bit in a hundred. How good is it if you send every bit three times and take the majority?</p>
+<figure data-scene="steps" id="scene-3" data-stops="0 1 2 3 4 5">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:37.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">one copy is wrong</span>
+<span class="k-rail" data-on="0" style="left:0cqi;top:3.6cqi;width:86.8cqi"></span>
+<span class="k-part c-r" data-on="0" style="left:0cqi;top:3.6cqi;width:72.33cqi">0.01</span>
+<span class="k-card" data-on="1" style="left:0cqi;top:14cqi">3 × 0.01 × 0.01 = 0.0003</span>
+<span class="k-card" data-on="2" style="left:0cqi;top:20cqi">2 × 0.000001 = 0.000002</span>
+<span class="k-word" data-on="3" style="left:0cqi;top:27.4cqi">three copies and a vote</span>
+<span class="k-rail" data-on="3" style="left:0cqi;top:31cqi;width:86.8cqi"></span>
+<span class="k-part c-g" data-on="3" style="left:0cqi;top:31cqi;width:2.16cqi"><span class="k-out">0.000298</span></span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">P = ?</span><span class="k-sum hide" data-on="1 1"><span>3 × 0.01<sup>2</sup> = 0.0003</span></span><span class="k-sum hide" data-on="2 2"><span>2 × 0.01<sup>3</sup> = 0.000002</span></span><span class="k-sum hide" data-on="3 3">0.0003 − 0.000002 = 0.000298</span><span class="k-sum hide" data-on="4 4">0.01 ÷ 0.000298 = 34</span><span class="k-sum" data-on="5">0.000298</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="5">34 times better</span>
+</div>
+<ol class="script" hidden><li>One bit in a hundred arrives flipped. The red bar is that chance.</li><li>Two flips can hit three pairs of copies, and each pair has the chance 0.01 × 0.01.</li><li>The second term is tiny. It corrects for the cases with three flips.</li><li>The vote is wrong three times in ten thousand. On the scale of the upper bar you can hardly see it.</li><li>That is 34 times better than a single copy.</li><li>You pay with three times as many bits and get a line that is 34 times better.</li></ol>
+<figcaption>Both bars have the same scale.</figcaption>
+</figure>
+<ol>
+<li>In (7) the first term is 3 × 0.01<sup>2</sup> = 0.0003.</li>
+<li>The second term is 2 × 0.01<sup>3</sup> = 0.000002.</li>
+<li>So P = 0.0003 − 0.000002 = 0.000298.</li>
+<li>Compared with one copy that is 0.01 ÷ 0.000298 = 34 times better.</li>
+</ol>
+<p class="answer"><b>Answer</b> the vote is wrong with the chance 0.000298, about three times in ten thousand.</p>
+<h2 id="example-4"><i>Example 4</i><span>A line that is wrong more often than right</span></h2>
+<p>Another line is so bad that it flips 6 bits in 10. Does a vote among three help? And is there a better way to use this line?</p>
+<figure data-scene="steps" id="scene-4" data-stops="0 1 2 3 4 5">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:49.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">one copy is wrong</span>
+<span class="k-rail" data-on="0" style="left:0cqi;top:3.6cqi;width:86.8cqi"></span>
+<span class="k-part c-r" data-on="0" style="left:0cqi;top:3.6cqi;width:52.08cqi">0.6</span>
+<span class="k-part c-g" data-on="0" style="left:52.08cqi;top:3.6cqi;width:34.72cqi">0.4</span>
+<span class="k-card" data-on="1" style="left:0cqi;top:11.4cqi">3 × 0.36 = 1.08</span>
+<span class="k-card" data-on="1" style="left:44cqi;top:11.4cqi">2 × 0.216 = 0.432</span>
+<span class="k-word" data-on="2" style="left:0cqi;top:17.6cqi">vote among three</span>
+<span class="k-rail" data-on="2" style="left:0cqi;top:21.2cqi;width:86.8cqi"></span>
+<span class="k-part c-r" data-on="2" style="left:0cqi;top:21.2cqi;width:56.25cqi">0.648</span>
+<span class="k-part c-g" data-on="2" style="left:56.25cqi;top:21.2cqi;width:30.55cqi">0.352</span>
+<span class="k-word" data-on="3" style="left:0cqi;top:29.2cqi">turn every bit over first</span>
+<span class="k-rail" data-on="3" style="left:0cqi;top:32.8cqi;width:86.8cqi"></span>
+<span class="k-part c-r" data-on="3" style="left:0cqi;top:32.8cqi;width:34.72cqi">0.4</span>
+<span class="k-part c-g" data-on="3" style="left:34.72cqi;top:32.8cqi;width:52.08cqi">0.6</span>
+<span class="k-word" data-on="4" style="left:0cqi;top:40.8cqi">then vote</span>
+<span class="k-rail" data-on="4" style="left:0cqi;top:44.4cqi;width:86.8cqi"></span>
+<span class="k-part c-r" data-on="4" style="left:0cqi;top:44.4cqi;width:30.55cqi">0.352</span>
+<span class="k-part c-g" data-on="4" style="left:30.55cqi;top:44.4cqi;width:56.25cqi">0.648</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">P = ?</span><span class="k-sum hide" data-on="1 1"><span>3 × 0.6<sup>2</sup> = 1.08 and 2 × 0.6<sup>3</sup> = 0.432</span></span><span class="k-sum hide" data-on="2 2">1.08 − 0.432 = 0.648</span><span class="k-sum hide" data-on="3 3">1 − 0.6 = 0.4</span><span class="k-sum hide" data-on="4 4"><span>3 × 0.4<sup>2</sup> − 2 × 0.4<sup>3</sup> = 0.352</span></span><span class="k-sum" data-on="5">0.648 without the trick, 0.352 with it</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="5">Turn it over first</span>
+</div>
+<ol class="script" hidden><li>This line gets more bits wrong than right.</li><li>Put p = 0.6 into the formula. The first term alone is above 1, which is fine, because the second one is taken away from it.</li><li>The vote is wrong with the chance 0.648. It has made things worse, as (8) says for every p above one half.</li><li>But you know that the line is wrong more often than right. So your friend turns every bit over, and now only 4 in 10 are wrong.</li><li>After that the vote helps, because 0.4 is below one half.</li><li>A line that is always wrong would be as good as a perfect one. Only a line with p = 0.5 tells you nothing.</li></ol>
+<figcaption>Red is wrong and green is right.</figcaption>
+</figure>
+<ol>
+<li>In (7) the two terms are 3 × 0.6<sup>2</sup> = 1.08 and 2 × 0.6<sup>3</sup> = 0.432.</li>
+<li>So P = 1.08 − 0.432 = 0.648, which is worse than 0.6.</li>
+<li>If your friend turns every received bit over, a bit is wrong with the chance 1 − 0.6 = 0.4.</li>
+<li>Now the vote gives 3 × 0.4<sup>2</sup> − 2 × 0.4<sup>3</sup> = 0.48 − 0.128 = 0.352.</li>
+</ol>
+<p class="answer"><b>Answer</b> a plain vote makes it worse, 0.648 in place of 0.6. If your friend turns every bit over first, he gets down to 0.352.</p>
+<h2 id="example-5"><i>Example 5</i><span>Two degrees in every gate</span></h2>
+<p>Every gate turns a qubit in 0 too far by 2 degrees, always in the same direction. How likely is a 1 after 20 gates? And how likely is an error if somebody could ask after every gate whether the qubit is still in 0?</p>
+<figure data-scene="steps" id="scene-5" data-stops="0 1 2 3 4 5">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:38.0cqi">
+<span class="k-ball" data-on="0" style="left:1.5cqi;top:4.5cqi;width:31cqi;height:31cqi"></span>
+<span class="k-pole" data-on="0" style="left:17cqi;top:4.5cqi">0</span>
+<span class="k-pole" data-on="0" style="left:17cqi;top:35.5cqi">1</span>
+<span class="k-pole" data-on="0" style="left:32.5cqi;top:20cqi">+</span>
+<span class="k-pole" data-on="0" style="left:1.5cqi;top:20cqi">−</span>
+<span class="k-arr c-y hide" data-on="0 1" style="left:17cqi;top:20cqi;width:10.5cqi;--t:-90.00deg"></span>
+<span class="k-word" data-on="1" style="left:42cqi;top:0cqi">20 gates of 2 degrees</span>
+<span class="k-arr c-r" data-on="2" style="left:17cqi;top:20cqi;width:12.9cqi;--t:-49.99deg"></span>
+<span class="k-word" data-on="2" style="left:42cqi;top:5cqi">nobody asks</span>
+<span class="k-rail" data-on="2" style="left:42cqi;top:8.6cqi;width:44.8cqi"></span>
+<span class="k-part c-r" data-on="2" style="left:42cqi;top:8.6cqi;width:5.24cqi"><span class="k-out">0.117</span></span>
+<span class="k-card" data-on="3" style="left:42cqi;top:18cqi">one gate: 0.000305</span>
+<span class="k-word" data-on="4" style="left:42cqi;top:25cqi">asked after every gate</span>
+<span class="k-rail" data-on="4" style="left:42cqi;top:28.6cqi;width:44.8cqi"></span>
+<span class="k-part c-g" data-on="4" style="left:42cqi;top:28.6cqi;width:0.27cqi"><span class="k-out">0.0061</span></span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">chance of a 1 = ?</span><span class="k-sum hide" data-on="1 1">20 × 2 = 40 degrees</span><span class="k-sum hide" data-on="2 2"><span>sin<sup>2</sup> (20°) = 0.342 × 0.342 = 0.117</span></span><span class="k-sum hide" data-on="3 3"><span>sin<sup>2</sup> (1°) = 0.01745 × 0.01745 = 0.000305</span></span><span class="k-sum hide" data-on="4 4">20 × 0.000305 = 0.0061</span><span class="k-sum" data-on="5">0.117 without questions, at most 0.0061 with them</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="5">Ask early</span>
+</div>
+<ol class="script" hidden><li>The qubit starts in 0. Each gate adds 2 degrees in the same direction.</li><li>After 20 gates the small turns have added up to 40 degrees.</li><li>The chance of a 1 is the sine squared of half the angle. That is already more than one time in ten.</li><li>After a single gate the arrow is off by 2 degrees, and the chance of a 1 is tiny.</li><li>If somebody asks after every gate, each question sends the arrow back to 0 nearly every time. The 20 small chances add up to 0.0061.</li><li>The drift is the same in both cases. Asking often keeps it from adding up.</li></ol>
+<figcaption>The red arrow is the qubit after 20 gates when nobody has asked.</figcaption>
+</figure>
+<ol>
+<li>After 20 gates the arrow is off by 20 × 2 = 40 degrees.</li>
+<li>By (10) the chance of a 1 is sin<sup>2</sup> (20°) = 0.342 × 0.342 = 0.117.</li>
+<li>After one gate it is sin<sup>2</sup> (1°) = 0.01745 × 0.01745 = 0.000305.</li>
+<li>With a question after every gate, the chance that any of the 20 answers is &ldquo;no&rdquo; is at most 20 × 0.000305 = 0.0061 by (T2).</li>
+</ol>
+<p class="answer"><b>Answer</b> 0.117 if nobody asks, and at most 0.0061 if somebody asks after every gate.</p>
+<div class="pager"><a class="btn slab" href="maths-1.html">The maths</a><a class="btn go slab" href="practice-1.html">Practice <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 1</p><ul><li><a href="maths-1.html#r-1"><span>chance of a clean run = (1 − p)<sup>n</sup></span><i>(1)</i></a></li><li><a href="maths-1.html#r-2"><span>first error after 1 ÷ p gates on average</span><i>(2)</i></a></li><li><a href="maths-1.html#r-3"><span>clean runs ≥ 1 − n × p</span><i>(3)</i></a></li><li><a href="maths-1.html#r-4"><span>longest program = log c ÷ log (1 − p)</span><i>(4)</i></a></li><li><a href="maths-1.html#r-5"><span>for small p: log<sub>10</sub> (1 − p) is about −0.4343 × p</span><i>(5)</i></a></li><li><a href="maths-1.html#r-6"><span>runs until the first clean one = 1 ÷ c on average</span><i>(6)</i></a></li><li><a href="maths-1.html#r-7"><span>a vote among three is wrong with the chance P = 3 × p<sup>2</sup> − 2 × p<sup>3</sup></span><i>(7)</i></a></li><li><a href="maths-1.html#r-8"><span>a vote among three helps if p < 0.5, and it makes things worse if p > 0.5</span><i>(8)</i></a></li><li><a href="maths-1.html#r-9"><span>a vote among n is wrong with the chance P = sum over k above n ÷ 2 of C(n, k) × p<sup>k</sup> × (1 − p)<sup>n − k</sup></span><i>(9)</i></a></li><li><a href="maths-1.html#r-10"><span>no checks for m steps: wrong with the chance sin<sup>2</sup> (m × δ ÷ 2)</span><i>(10)</i></a></li></ul><p>Rules from the tools</p><ul><li><a href="tools.html#r-T1"><span>chance that n steps all go well = (1 − p)<sup>n</sup></span><i>(T1)</i></a></li><li><a href="tools.html#r-T2"><span>chance that at least one of n steps goes wrong ≤ n × p</span><i>(T2)</i></a></li><li><a href="tools.html#r-T3"><span>C(n, k) = (n × (n − 1) × …, with k factors) ÷ (k × (k − 1) × … × 1)</span><i>(T3)</i></a></li><li><a href="tools.html#r-T4"><span>chance of exactly k errors = C(n, k) × p<sup>k</sup> × (1 − p)<sup>n − k</sup></span><i>(T4)</i></a></li><li><a href="tools.html#r-T5"><span>log (a<sup>n</sup>) = n × log a</span><i>(T5)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=81c59757"></script>
+</body>
+</html>

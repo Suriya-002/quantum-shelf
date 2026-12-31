@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two ordinary codes in one: CSS codes · Stage 1, quantum codes · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=41ad0a8b">
+<link rel="stylesheet" href="../../theme/site.css?v=b821bade">
+</head>
+<body data-root="../../" data-lesson="Stage 1, quantum codes, lesson 13" data-path="error-correction/stage-1-quantum-codes/concepts-13.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Error correction</a><span aria-hidden="true">›</span><a href="index.html">Stage 1, quantum codes</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Stage 1, quantum codes</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li><a href="concepts-1.html"><i>1</i>What an error is</a></li><li><a href="concepts-2.html"><i>2</i>Why errors happen</a></li><li><a href="concepts-3.html"><i>3</i>Why an ordinary computer can ignore its errors</a></li><li><a href="concepts-4.html"><i>4</i>NISQ: how far a noisy machine gets</a></li><li><a href="concepts-5.html"><i>5</i>The oldest fix, and the three walls a qubit puts up</a></li><li><a href="concepts-6.html"><i>6</i>One qubit spread over three, and a question about pairs</a></li><li><a href="concepts-7.html"><i>7</i>The error that an ordinary bit does not have</a></li><li><a href="concepts-8.html"><i>8</i>Shor’s nine-qubit code</a></li><li><a href="concepts-9.html"><i>9</i>Small errors become whole errors, or none at all</a></li><li><a href="concepts-10.html"><i>10</i>When a code works: two questions, and the distance</a></li><li><a href="concepts-11.html"><i>11</i>A code described by its checks</a></li><li><a href="concepts-12.html"><i>12</i>Clifford gates, and circuits that an ordinary computer can follow</a></li><li><a href="concepts-13.html" aria-current="true"><i>13</i>Two ordinary codes in one: CSS codes</a></li><li><a href="concepts-14.html"><i>14</i>Five qubits, and what no code can do</a></li><li><a href="concepts-15.html"><i>15</i>Codes inside codes, and the threshold</a></li><li><a href="concepts-16.html"><i>16</i>Qubits that you stop looking after</a></li><li><a href="concepts-17.html"><i>17</i>More than two levels, and codes that are only nearly right</a></li><li class="more"><a href="check.html">Check yourself</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson 13 of 17</span>
+<p class="kicker">Concepts</p>
+<h1>Two ordinary codes in one: CSS codes</h1>
+<p>Imagine you find a shelf full of books about ordinary codes, nearly fifty years of work by very clever people, and not a word about qubits in any of them. You would like to use what is in there, so that you do not have to start from nothing. In 1996 Andrew Steane in Oxford and, on their own, Robert Calderbank and Peter Shor in the United States found out how. You take one ordinary code from the shelf to look after the X errors and another one to look after the Z errors, and the two together are a quantum code. It is called a CSS code, after the first letters of the three names.</p>
+<p>Take the code from page A4 that Richard Hamming found, the one with the three circles. It has seven bits, each at its own place in the picture, and each circle holds four of them. A string of seven bits is allowed if every circle holds an even number of 1s. If one bit is flipped, the circles that it lies in become odd, and since each of the seven places lies in a different set of circles, the odd circles tell you which bit it was.</p>
+<p>Now put a qubit at each of the seven places. An X error flips a qubit between 0 and 1, exactly as an ordinary flip does, so you can ask the same three questions. For each circle you ask whether the number of 1s in it is even. You do not ask which of the four qubits are 1, only whether their number is even, so you learn nothing about the state. That takes care of the X errors. For the Z errors you ask the same three questions once more in the other direction, so for each circle you ask whether the number of minus signs in it is even. Three questions of the first sort and three of the second sort make six checks on seven qubits, so one qubit is stored. This is Steane&rsquo;s code.</p>
+<p>There is one thing you have to make sure of before you may use an ordinary code in this way. The questions of the first sort have to get along with the questions of the second sort. A circle that asks about 0 and 1 and a circle that asks about signs clash at every place that they share, so by lesson 11 the number of shared places has to be even. Here each circle holds four qubits, and two different circles share two of them. So the number is four for a circle with itself and two for a circle with another one, and both are even. With most pairs of ordinary codes this does not work out, and then you have to look for another pair.</p>
+<figure data-scene="steps" data-story id="scene-1" data-stops="0 1 2 3 4">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:53.0cqi">
+<span class="k-circle c-y" data-on="0" data-lit="r:2:2" style="left:12.2cqi;top:0cqi;width:34cqi;height:34cqi"></span>
+<span class="k-circle c-l lit-r" data-on="0" data-lit="r:4:4" style="left:2cqi;top:17cqi;width:34cqi;height:34cqi"></span>
+<span class="k-circle c-g lit-r" data-on="0" data-lit="r:2:2 r:4:4" style="left:22.4cqi;top:17cqi;width:34cqi;height:34cqi"></span>
+<span class="k-disc c-y" data-on="0" style="left:25.8cqi;top:3.4cqi;width:6.8cqi;height:6.8cqi">4</span>
+<span class="k-disc c-y" data-on="0" style="left:16.62cqi;top:19.8cqi;width:6.8cqi;height:6.8cqi">6</span>
+<span class="k-disc c-y" data-on="0" style="left:34.98cqi;top:19.8cqi;width:6.8cqi;height:6.8cqi">5</span>
+<span class="k-disc c-y" data-on="0" style="left:25.8cqi;top:35.7cqi;width:6.8cqi;height:6.8cqi">3</span>
+<span class="k-disc c-y" data-on="0" style="left:25.8cqi;top:24.9cqi;width:6.8cqi;height:6.8cqi">7</span>
+<span class="k-disc c-y" data-on="0" style="left:7.95cqi;top:35.7cqi;width:6.8cqi;height:6.8cqi">2</span>
+<span class="k-disc c-y" data-on="0" style="left:43.65cqi;top:35.7cqi;width:6.8cqi;height:6.8cqi">1</span>
+<span class="k-badge hide" data-on="1 2" style="left:42.8cqi;top:19.3cqi;width:4.8cqi;height:4.8cqi">X</span>
+<span class="k-word hide" data-on="2 2" style="left:61cqi;top:6cqi">number of 1s:</span>
+<span class="k-word hide" data-on="2 2" style="left:61cqi;top:10cqi">odd in two</span>
+<span class="k-badge" data-on="3" style="left:33.62cqi;top:35.19cqi;width:4.8cqi;height:4.8cqi">Z</span>
+<span class="k-word" data-on="4" style="left:61cqi;top:6cqi">number of −:</span>
+<span class="k-word" data-on="4" style="left:61cqi;top:10cqi">odd in two</span>
+</div>
+</div>
+</div>
+<span class="scene-note" data-on="4">The same circles, twice</span>
+</div>
+<ol class="script" hidden><li>Seven qubits at the seven places of Hamming's code. Every circle holds four of them.</li><li>Qubit 5 has an X error.</li><li>You ask each circle whether its number of 1s is even. Two circles say no. Only qubit 5 lies in exactly these two, so you flip it back.</li><li>Next, qubit 3 has a Z error. It changes no 0 and no 1, so these three questions would not see it.</li><li>You ask the same circles about their minus signs. The two lower circles say no, and only qubit 3 lies in exactly these two.</li></ol>
+<figcaption>A dashed frame marks a circle whose answer is &ldquo;odd&rdquo;.</figcaption>
+</figure>
+<p>A Y error is both at once, and you find it twice. The first three answers name the qubit for its X part and the last three answers name it for its Z part, and you repair the two parts without having to know that they belong to the same error. It also means that an X error on one qubit and a Z error on some other qubit can be repaired in the same round, although that makes two errors. Two X errors in one round are too many for this code, because then the odd circles name a third qubit that has done nothing.</p>
+<p>The nine-qubit code belongs to this family as well. Six of its checks have only Zs in them and two have only Xs, so it is made of two ordinary codes too, only they are two different ones. What sets Steane&rsquo;s code apart is that both halves are the same three circles. If you do an H gate on every one of the seven qubits, questions about 1s turn into questions about minus signs and the other way round, so the list of checks stays the same as a whole, and the stored qubit gets an H gate. In the same way, a CNOT between each qubit of one block of seven and its partner in a second block makes a CNOT between the two stored qubits. No qubit ever touches another qubit of its own block, so one error cannot turn into two in the same block. That is what makes this code popular with people who want to compute with the stored qubits and not only keep them.</p>
+<div class="pager"><a class="btn slab" href="concepts-12.html">Lesson 12: Clifford gates</a><a class="btn go slab" href="concepts-14.html">Lesson 14: Five qubits <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side"><p>Words in this lesson</p><ul><li class="word"><b>CSS code</b><span>A quantum code made of two ordinary codes, one with checks of Zs for the X errors and one with checks of Xs for the Z errors. The letters stand for Calderbank, Shor and Steane.</span></li><li class="word"><b>Steane's code</b><span>One stored qubit in seven, with the three circles of Hamming&rsquo;s code used for both kinds of errors. It repairs any single error.</span></li><li class="word"><b>transversal gate</b><span>A gate on stored qubits that is done qubit by qubit, so that one error cannot spread inside a block.</span></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=81c59757"></script>
+</body>
+</html>

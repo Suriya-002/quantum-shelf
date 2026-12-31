@@ -78,7 +78,7 @@ In the maths files:
 - a dotted leader and a number at the end of that line numbers it: `> k = log₂ N ……… (3)`
 - the numbers run on through all the maths parts of a page, so part 2 of A4 starts at (12)
 - `tools: 4` at the top of a maths part says that the part needs only the first four tools, and its pages then list only the rules of those
-- powers are typed `2^k` or `2^(m + n)`, subscripts as `log₂`. A power may hold one pair of brackets, as in `2^(n × h(f))`, and a number with a comma needs brackets around it: `2^(1,000)`
+- powers are typed `2^k` or `2^(m + n)`, subscripts as `log₂`, or as `E_a` and `c_ab` when they are letters. A power may hold one pair of brackets, as in `2^(n × h(f))`, and a number with a comma needs brackets around it: `2^(1,000)`
 - a table of numbers is typed `[[1, 0; 0, 1]]`, with commas between the columns and semicolons between the rows, and a column is `[[1; 0]]`
 - states are typed `|0⟩` and `⟨0|`. In a Markdown table a bar that is not part of a state needs a backslash: `\|x\|`
 - a worked example ends with a line that starts `Answer:`
@@ -144,8 +144,12 @@ Colours: `y` yellow, `b` blue, `l` light blue, `r` red, `g` green, `k` brown, `p
 | The ball of states from the front | `0 ball 17 20 15.5`, then `arrow`, `tip`, `axis`, `shadow`, `seg`, `ring` and `diamond` on it |
 | A map of two scores, each from −1 to 1 | `0 map 25 22.6 20`, then `tip`, `seg`, `diamond` and `arrow` on it. They belong to the last ball or map above them |
 | A line of numbers with flags | `1 scale 2 13 34 0 1 \| 0 0.5 1`, then `mark 0.35 2 r 0.35` |
-| The three circles of the Hamming code | `0 venn#v 16 13 .85`, then `0 bit m1 0` and `1 bit c1 1` for the bits in them. `2 lit v y 2` fills circle 2 and `2 lit v r 2` frames it as odd |
+| The three circles of the Hamming code | `0 venn#v 16 13 .85`, then `0 bit m1 0` and `1 bit c1 1` for the bits in them. `2 lit v y 2` fills circle 2 and `2 lit v r 2` frames it as odd. `0 qubit m1 6` puts a round qubit at a place, and `2 fault m1 X` a badge on it |
 | Boxes and straight lines, for a line with noise or a tree of merges | `1 box#a 0 4 9 6 y 0.5`, `1 stick 9 7 20 14 r dash`, and `2 lit a y` for a frame around the box |
+| Qubits of a code | `0 disc 20 12 8 y 1` is a round one with its middle at 20 and 12, and `0 dots 0 5 10 2/.3 \| y8 r1` draws many small ones |
+| An error, a repair | `2 badge 23 9 X` is a red badge, `4 badge 23 9 X g` a green one |
+| Strings of letters or bits | `0 strings#s ~43 4 6/.7 \| XZZXI ; 2:IXZZX`. Then `3 lit s y 2` frames row 2 and `3 lit s r 2.3` its third letter |
+| A circuit | `0 wires 14 6 70 9 6 \| qubit 1 ; helper` draws a line for each name and six columns. On it go `1 cnot 2 1 2`, `1 gate 3 1 H`, `4 read 6 2` or `4 read 6 2 1` with the answer, and `2 flaw 4 1 X` |
 | A wedge, a puppet | `wedge`, `who` |
 
 - The picture takes its lengths and angles from the numbers on the line, so a bar of 0.36 is 0.36 long and nobody has to draw it.

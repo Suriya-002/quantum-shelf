@@ -45,7 +45,7 @@ ARROW = ('<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="curren
 # ---------------------------------------------------------------- text
 
 SUP = str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ', '0123456789n')
-SUB = str.maketrans('₀₁₂₃₄₅₆₇₈₉', '0123456789')
+SUB = str.maketrans('₀₁₂₃₄₅₆₇₈₉₊₋', '0123456789+−')
 md = markdown.Markdown(extensions=['tables', 'smarty'],
                        extension_configs={'smarty': {'smart_dashes': False, 'smart_ellipses': False}})
 
@@ -65,7 +65,7 @@ def table_of_numbers(m):
 
 
 def marks(text):
-    """2^k, 2^(m + n), x² and log₂ become real superscripts and subscripts, and [[a, b; c, d]] becomes a table of numbers."""
+    """2^k, 2^(m + n), x², log₂ and E_a become real superscripts and subscripts, and [[a, b; c, d]] becomes a table of numbers."""
     # |0⟩, ⟨0| and |0⟩⟨0| stay in one piece, and their bar is not taken for the edge of a column in a Markdown table
     text = re.sub(r'(?:⟨[^|⟨⟩\n]{1,9}\|(?:[^|⟨⟩\n]{1,9}⟩)?|\|[^|⟨⟩\n]{1,9}⟩)+',
                   lambda m: '<span class="ket">' + m.group().replace('|', '&#124;') + '</span>', text)
@@ -73,18 +73,19 @@ def marks(text):
     text = re.sub(r'\^\(((?:[^()]|\([^()]*\))+)\)', r'<sup>\1</sup>', text)     # the power may hold one pair of brackets, as in 2^(n × h(f))
     text = re.sub(r'\^([A-Za-z0-9]+(?:\.\d+)?)', r'<sup>\1</sup>', text)
     text = re.sub(r'[⁰¹²³⁴-⁹ⁿ]+', lambda m: '<sup>' + m.group().translate(SUP) + '</sup>', text)
-    text = re.sub(r'[₀-₉]+', lambda m: '<sub>' + m.group().translate(SUB) + '</sub>', text)
+    text = re.sub(r'[₀-₉₊₋]+', lambda m: '<sub>' + m.group().translate(SUB) + '</sub>', text)
+    text = re.sub(r'(?<![A-Za-z0-9_])([A-Za-z])_([A-Za-z]{1,2})(?![A-Za-z0-9_])', r'\1<sub>\2</sub>', text)     # E_a and c_ab
     return re.sub(r'\[\[([^\[\]]+)\]\]', table_of_numbers, text)
 
 
 def plain(text):
-    """Text that is safe to put anywhere in a page, attributes included."""
-    return html.escape(text)
+    """Text that is safe to put anywhere in a page, attributes included. The apostrophe becomes a round one, as in the lessons."""
+    return html.escape(text).replace('&#x27;', '’')
 
 
 def inline(text):
     """One line of Markdown, without the wrapping <p>."""
-    out = to_html(text)
+    out = to_html(re.sub(r'^([+*-]|\d+\.) ', r'\\\1 ', text))        # a line such as "+ × − = −" is no list
     return re.sub(r'^<p>(.*)</p>$', r'\1', out, flags=re.S)
 
 

@@ -19,6 +19,8 @@ CAST = Path(__file__).parent / 'theme' / 'cast'
 TILE = 6.6           # how high a number tile is
 GAP = .8             # between two tiles
 EDGE = 1.8           # from the bracket of a table to its first tile
+BADGE = 4.8          # how wide the round badge of an error is
+DIAL = '<svg viewBox="0 0 24 16"><path d="M3 14a9 9 0 0 1 18 0M12 14l6-9"/></svg>'
 
 
 def cqi(**sizes):
@@ -62,7 +64,7 @@ class Scene:
         self.high, self.last, self.text, self.story = high, last, text, story
         self.pieces, self.named = [], {}
         self.sums, self.says, self.note, self.caption = [], {}, None, ''
-        self.ball = self.scale = self.venn = None
+        self.ball = self.scale = self.venn = self.circuit = None
         for line in block:
             if line.startswith('cap '):
                 self.caption = text(line[4:])
@@ -181,6 +183,87 @@ class Scene:
     def add_who(self, rest, start, end):
         x, y, w, name = rest.split(' ')
         return self.add('k-who', cqi(left=float(x), top=float(y), width=float(w)), (CAST / f'{name}.svg').read_text(encoding='utf-8').strip(), start, end)
+
+    # ---------------------------------------------------------------- qubits, strings of letters and circuits
+
+    def add_disc(self, rest, start, end):
+        """disc X Y SIZE colour [text]: a qubit of a code. X and Y are its middle."""
+        x, y, size, colour, text = (rest.split(' ', 4) + [''])[:5]
+        x, y, size = float(x), float(y), float(size)
+        return self.add(f'k-disc c-{colour}', cqi(left=x - size / 2, top=y - size / 2, width=size, height=size), self.lettering(text), start, end)
+
+    def badge(self, x, y, text, colour, start, end):
+        return self.add('k-badge' + (' repair' if colour == 'g' else ''), cqi(left=x, top=y, width=BADGE, height=BADGE), self.lettering(text), start, end)
+
+    def add_badge(self, rest, start, end):
+        """badge X Y TEXT [g]: a small round badge for an error, or a green one for a repair. X and Y are its middle."""
+        x, y, text, colour = (rest.split(' ') + ['r'])[:4]
+        return self.badge(float(x), float(y), text, colour, start, end)
+
+    def add_strings(self, rest, start, end):
+        """strings X Y SIZE/GAP | XZZXI ; 2:IXZZX: rows of letters or bits. A space in a row leaves a wider gap."""
+        spot, rows = rest.split(' | ', 1)
+        x, *spot = spot.split(' ')
+        y, size, gap = spots(' '.join(spot))
+        rows = rows.split(' ; ')
+        x, side = self.place(x)
+        if side:
+            letters = re.sub(r'^[\dA][\d.A-]*:', '', rows[0])
+            wide = len(letters.replace(' ', '')) * (size + gap) - gap + letters.count(' ') * 1.6
+            x -= wide / 2 if side == ' k-mid' else wide
+        whole = Piece('')
+        for r, row in enumerate(rows, 1):
+            at = re.match(r'([\dA][\d.A-]*):', row)
+            begin, stop = self.time(at.group(1)) if at else (start, end)
+            left, kids = 0, []
+            for letter in row[at.end():] if at else row:
+                if letter == ' ':
+                    left += 1.6
+                    continue
+                kids.append(Piece(f'k-let l-{letter.lower()}', cqi(left=left, top=0, width=size, height=size), letter, tag='i'))
+                whole.cells[f'{r}.{len(kids)}'] = kids[-1]
+                left += size + gap
+            whole.cells[str(r)] = self.add('k-row', cqi(left=x, top=y + (r - 1) * (size + gap), width=left - gap, height=size), '', begin, stop, kids)
+        return whole
+
+    def add_wires(self, rest, start, end):
+        """wires X Y WIDTH GAP COLUMNS | name ; name: one line for each qubit of a circuit, and time runs to the right."""
+        spot, names = rest.split(' | ', 1)
+        x, y, w, gap, cols = map(float, spot.split(' '))
+        self.circuit = lambda col, row: (x + w * (float(col) - .5) / cols, y + gap * (float(row) - 1))
+        for r, name in enumerate(names.split(' ; ')):
+            self.add('k-wire', cqi(left=x, top=y + gap * r, width=w), start=start, end=end)
+            if name != '-':
+                self.add_word(f'<{x - 1:.2f} {y + gap * r - 1.65:.2f} {name}', start, end)
+
+    def add_gate(self, rest, start, end):
+        """gate COLUMN ROW TEXT [colour]: a box on a wire, or over several wires if ROW is something like 1-3."""
+        col, row, text, colour = (rest.split(' ') + ['y'])[:4]
+        first, _, final = row.partition('-')
+        x, y = self.circuit(col, first)
+        low = self.circuit(col, final or first)[1]
+        wide = max(6.2, 1.9 * len(text) + 2)
+        return self.add(f'k-box c-{colour}', cqi(left=x - wide / 2, top=y - 2.9, width=wide, height=low - y + 5.8), self.lettering(text), start, end)
+
+    def add_cnot(self, rest, start, end):
+        """cnot COLUMN CONTROL TARGET, the last two as numbers of wires."""
+        col, control, target = rest.split(' ')
+        x, y = self.circuit(col, control)
+        goal = self.circuit(col, target)[1]
+        top = min(y, goal)
+        return self.add('k-cnot', cqi(left=x, top=top), '', start, end, [
+            Piece('k-down', cqi(top=0, height=abs(goal - y)), tag='i'), Piece('k-ctl', cqi(top=y - top), tag='i'), Piece('k-tgt', cqi(top=goal - top), tag='i')])
+
+    def add_read(self, rest, start, end):
+        """read COLUMN ROW [answer]: a reading along Z, with a dial on it or with the answer that came out."""
+        col, row, *answer = rest.split(' ')
+        x, y = self.circuit(col, row)
+        return self.add('k-box c-i' + ('' if answer else ' k-dial'), cqi(left=x - 3.1, top=y - 2.9, width=6.2, height=5.8), answer[0] if answer else DIAL, start, end)
+
+    def add_flaw(self, rest, start, end):
+        """flaw COLUMN ROW TEXT [g]: a badge on a wire."""
+        col, row, text, colour = (rest.split(' ') + ['r'])[:4]
+        return self.badge(*self.circuit(col, row), text, colour, start, end)
 
     # ---------------------------------------------------------------- tables of numbers
 
@@ -308,14 +391,18 @@ class Scene:
                      (start[0], start[1] + n), end, [Piece('k-top', inner=self.text(words))] if words else [])
             x += wide
 
-    def add_grid(self, rest, start, end):
+    def add_dots(self, rest, start, end):
+        """dots X Y COLUMNS SIZE/GAP | y8 r1: the same as grid with round ones, for qubits."""
+        return self.add_grid(rest, start, end, 'k-dot round')
+
+    def add_grid(self, rest, start, end, look='k-dot'):
         """grid X Y COLUMNS SIZE/GAP | y8 b2: small tiles in rows, here eight yellow ones and two blue ones."""
         spot, letters = rest.split(' | ')
         x, y, cols, size, gap = spots(spot)
         cols = int(cols)
         colours = [c for c, times in re.findall(r'([a-z_])(\d+)', letters) for _ in range(int(times))]
         rows = math.ceil(len(colours) / cols)
-        kids = [Piece(f'k-dot c-{colour}', cqi(left=n % cols * (size + gap), top=n // cols * (size + gap), width=size, height=size), tag='i')
+        kids = [Piece(f'{look} c-{colour}', cqi(left=n % cols * (size + gap), top=n // cols * (size + gap), width=size, height=size), tag='i')
                 for n, colour in enumerate(colours)]
         self.add('k-grid', cqi(left=x, top=y, width=cols * (size + gap) - gap, height=rows * (size + gap) - gap), start=start, end=end, kids=kids)
 
@@ -387,6 +474,20 @@ class Scene:
         wide = 7.4 * size
         return self.add('k-bit' + (' check' if place[0] == 'c' else ''),
                         cqi(left=x + dx * size - wide / 2, top=y + dy * size - wide / 2, width=wide, height=wide), value, start, end)
+
+    def add_qubit(self, rest, start, end):
+        """qubit PLACE TEXT [colour]: a qubit at one of the seven places of the last three circles."""
+        place, text, colour = (rest.split(' ') + ['y'])[:3]
+        x, y, size = self.venn
+        dx, dy = self.PLACES[place]
+        return self.add_disc(f'{x + dx * size:.2f} {y + dy * size:.2f} {8 * size:.2f} {colour} {text}', start, end)
+
+    def add_fault(self, rest, start, end):
+        """fault PLACE TEXT [g]: a badge on the qubit at that place of the three circles."""
+        place, text, colour = (rest.split(' ') + ['r'])[:3]
+        x, y, size = self.venn
+        dx, dy = self.PLACES[place]
+        return self.badge(x + (dx + 5.2) * size, y + (dy - 4.6) * size, text, colour, start, end)
 
     # ---------------------------------------------------------------- the ball of states, from the front
 

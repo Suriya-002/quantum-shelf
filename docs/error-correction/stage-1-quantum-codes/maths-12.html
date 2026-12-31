@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The maths, part 12 · Stage 1, quantum codes · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=41ad0a8b">
+<link rel="stylesheet" href="../../theme/site.css?v=b821bade">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Error correction</a><span aria-hidden="true">›</span><a href="index.html">Stage 1, quantum codes</a><span aria-hidden="true">›</span><span>The maths</span></nav><p class="title">Stage 1, quantum codes</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Steps in part 12</p><ol><li><a href="#step-1"><i>1</i>Letters for d levels</a></li><li><a href="#step-2"><i>2</i>Trading places costs a factor</a></li><li><a href="#step-3"><i>3</i>Three qutrits</a></li><li><a href="#step-4"><i>4</i>Limits with d levels</a></li><li><a href="#step-5"><i>5</i>Four qubits against energy loss</a></li><li><a href="#step-6"><i>6</i>Nothing came out</a></li><li><a href="#step-7"><i>7</i>One qubit lost its energy</a></li><li><a href="#step-8"><i>8</i>What is left over</a></li><li><a href="#step-9"><i>9</i>What approximate codes are good for</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html" aria-current="page"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 12 of 12</span>
+<p class="kicker">The maths</p>
+<h1>Three levels, and a code that is nearly right</h1>
+<p>The last part leaves the two habits behind that all the others had. First it replaces the qubit by a system with d levels and shows that checks and clashes still work, with counting modulo d in place of even and odd. Then it gives up repairing everything exactly and works out a code on four qubits that protects against energy loss nearly as well as a perfect one.</p>
+<h2 id="step-1"><i>Step 1</i><span>Letters for d levels</span></h2>
+<p>The levels are <span class="ket">&#124;0⟩</span>, <span class="ket">&#124;1⟩</span> and so on up to d − 1. X moves every level up by one, and the last one goes back to 0. Z multiplies each level by a number that depends on the level.</p>
+<div class="slip" id="r-118"><span>X × <span class="ket">&#124;k⟩</span> = <span class="ket">&#124;k + 1⟩</span>, with 0 after d − 1, and Z × <span class="ket">&#124;k⟩</span> = ω<sup>k</sup> × <span class="ket">&#124;k⟩</span>, where ω multiplied d times by itself is 1</span><b>(118)</b></div>
+
+<p>The letter ω is called omega. For d = 2 it is −1, and you get the old X and Z back. For d = 3 you need a number whose third power is 1 and which is not 1 itself.</p>
+<div class="slip odd" id="r-119"><span>d = 3: ω = −0.5 + 0.8660i, ω × ω = −0.5 − 0.8660i, and 1 + ω + ω × ω = 0</span><b>(119)</b></div>
+
+<p>Check it with tool 4.</p>
+<ol>
+<li>ω × ω = 0.25 − 0.8660i ÷ 2 − 0.8660i ÷ 2 + 0.75 × i × i = 0.25 − 0.75 − 0.8660i = −0.5 − 0.8660i.</li>
+<li>So ω × ω is the mirror of ω. Then ω × ω × ω is a number times its mirror, which is its size squared, 0.25 + 0.75 = 1.</li>
+<li>The sum is 1 − 0.5 − 0.5 = 0, and the two parts with i cancel.</li>
+</ol>
+<figure data-scene="steps" data-story id="scene-1" data-stops="0 1 2 3">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:38.0cqi">
+<span class="k-map" data-on="0" style="left:2cqi;top:2cqi;width:34cqi;height:34cqi"></span>
+<span class="k-tip c-y" data-on="0" style="left:36cqi;top:19cqi"></span>
+<span class="k-stick c-y" data-on="0" style="left:19cqi;top:19cqi;width:17cqi;--t:0.00deg"></span>
+<span class="k-word" data-on="0" style="left:44cqi;top:1cqi">1</span>
+<span class="k-tip c-l" data-on="1" style="left:10.5cqi;top:4.28cqi"></span>
+<span class="k-stick c-l" data-on="1" style="left:19cqi;top:19cqi;width:17cqi;--t:-120.00deg"></span>
+<span class="k-word" data-on="1" style="left:44cqi;top:7cqi">ω = −0.5 + 0.866i</span>
+<span class="k-tip c-g" data-on="2" style="left:10.5cqi;top:33.72cqi"></span>
+<span class="k-stick c-g" data-on="2" style="left:19cqi;top:19cqi;width:17cqi;--t:120.00deg"></span>
+<span class="k-word" data-on="2" style="left:44cqi;top:13cqi">ω × ω = −0.5 − 0.866i</span>
+<span class="k-word" data-on="3" style="left:44cqi;top:19cqi">ω × ω × ω = 1</span>
+<span class="k-word" data-on="3" style="left:44cqi;top:27cqi">the three arrows</span>
+<span class="k-word" data-on="3" style="left:44cqi;top:31cqi">add up to nothing</span>
+</div>
+</div>
+</div>
+<span class="scene-note" data-on="3">Back at 1</span>
+</div>
+<ol class="script" hidden><li>Draw the number 1 as an arrow to the right. The direction to the right is for ordinary numbers and the direction up is for i.</li><li>Multiplying by ω turns an arrow by a third of a full turn.</li><li>Once more, and you are at two thirds of a turn.</li><li>The third time brings you back to 1. The three arrows point in three evenly spread directions, so their sum is 0.</li></ol>
+<figcaption>For four levels ω is i, and it takes four quarter turns to come back.</figcaption>
+</figure>
+<h2 id="step-2"><i>Step 2</i><span>Trading places costs a factor</span></h2>
+<p>For qubits, X and Z trade places with a minus sign. Now let both act on <span class="ket">&#124;k⟩</span>.</p>
+<ol>
+<li>First X, then Z: Z × X × <span class="ket">&#124;k⟩</span> = Z × <span class="ket">&#124;k + 1⟩</span> = ω<sup>k + 1</sup> × <span class="ket">&#124;k + 1⟩</span>.</li>
+<li>First Z, then X: X × Z × <span class="ket">&#124;k⟩</span> = ω<sup>k</sup> × X × <span class="ket">&#124;k⟩</span> = ω<sup>k</sup> × <span class="ket">&#124;k + 1⟩</span>.</li>
+<li>The first is ω times the second, for every k.</li>
+</ol>
+<div class="slip" id="r-120"><span>Z × X = ω × X × Z</span><b>(120)</b></div>
+
+<p>From X and Z you can make the letters X<sup>a</sup> × Z<sup>b</sup> with a and b from 0 to d − 1. That gives d × d letters, and one of them is I.</p>
+<div class="slip odd" id="r-121"><span>d × d letters, so d × d − 1 different errors on one system</span><b>(121)</b></div>
+
+<p>For d = 3 that is 8, and as in part 4 every table with d rows and columns is a sum of these letters. To trade two of them, move X<sup>c</sup> to the left past Z<sup>b</sup>, which gives ω for each of the b × c crossings. In the other order the crossings are a × e.</p>
+<div class="slip" id="r-122"><span>(X<sup>a</sup> × Z<sup>b</sup>) × (X<sup>c</sup> × Z<sup>e</sup>) = ω<sup>b × c − a × e</sup> × (X<sup>c</sup> × Z<sup>e</sup>) × (X<sup>a</sup> × Z<sup>b</sup>)</span><b>(122)</b></div>
+
+<p>So the clash is no longer a yes or no. It is the number b × c − a × e, counted modulo d, which means that after d − 1 comes 0 again. Two strings go together if their clash numbers add up to 0, and the answer of a check after an error is one of d values.</p>
+<h2 id="step-3"><i>Step 3</i><span>Three qutrits</span></h2>
+<p>The code has three words, one for each stored value, and each word has three labels with the number 1 ÷ √3 = 0.5774.</p>
+<div class="slip odd" id="r-123"><span>stored 0: <span class="ket">&#124;000⟩</span> + <span class="ket">&#124;111⟩</span> + <span class="ket">&#124;222⟩</span>, stored 1: <span class="ket">&#124;012⟩</span> + <span class="ket">&#124;120⟩</span> + <span class="ket">&#124;201⟩</span>, stored 2: <span class="ket">&#124;021⟩</span> + <span class="ket">&#124;102⟩</span> + <span class="ket">&#124;210⟩</span>, each times 0.5774</span><b>(123)</b></div>
+
+<ol>
+<li>The string XXX moves every digit up by one. It turns 000 into 111, 111 into 222 and 222 into 000, and it moves the labels of the other words in the same way. So it leaves every word alone.</li>
+<li>The string ZZZ multiplies a label by ω to the power of the sum of its digits. The sums are 0, 3, 6 for the stored 0 and always 3 for the other two, and ω<sup>3</sup> = ω<sup>6</sup> = 1. So it leaves every word alone too.</li>
+<li>These are the two checks, and they go together, because the clash number is −1 at each of three places, and −3 counts as 0.</li>
+<li>With three qutrits and two checks one qutrit is stored, as in (56).</li>
+</ol>
+<p>Look at one qutrit alone. In every word each place holds a 0, a 1 and a 2 once, so a reading gives each of them with the chance one third, whatever is stored. Look at two of them.</p>
+<div class="slip" id="r-124"><span>stored value = second digit − first digit = third digit − second digit, counted modulo 3</span><b>(124)</b></div>
+
+<p>So any two qutrits know the value and a single one knows nothing. If one gets lost, the other two still have everything. The distance is 2.</p>
+<h2 id="step-4"><i>Step 4</i><span>Limits with d levels</span></h2>
+<p>The count of Step 1 of part 9 needs only one change. Each system can have d × d − 1 errors, and each check has d answers.</p>
+<div class="slip odd" id="r-125"><span>any single error: 1 + n × (d × d − 1) ≤ d<sup>n − 1</sup></span><b>(125)</b></div>
+
+<p>For d = 3 four systems give 33 cases against 27 patterns, which is too many, and five give 41 against 81. For d = 4 the count would allow four systems, with 61 cases against 64 patterns. But the proof of (94) works for every d, and for k = 1 and distance 3 it asks for five systems. So five is the smallest number for every d.</p>
+<h2 id="step-5"><i>Step 5</i><span>Four qubits against energy loss</span></h2>
+<p>Now to the second idea. The qubits have one main problem, which is that each of them loses its energy with the chance g, with the two events (38). Take these words.</p>
+<div class="slip" id="r-126"><span><span class="ket">&#124;w<sub>0</sub>⟩</span> = 0.7071 × (<span class="ket">&#124;0000⟩</span> + <span class="ket">&#124;1111⟩</span>) and <span class="ket">&#124;w<sub>1</sub>⟩</span> = 0.7071 × (<span class="ket">&#124;0011⟩</span> + <span class="ket">&#124;1100⟩</span>)</span><b>(126)</b></div>
+
+<p>They are the states with &ldquo;same&rdquo; for the three checks XXXX, ZZII and IIZZ, so by (56) one qubit is stored. By example 4 of part 5 the code can replace a lost qubit, but its distance is only 2, so it cannot repair an unknown X. Energy loss is more special than that, because it only turns a 1 into a 0 and never a 0 into a 1.</p>
+<h2 id="step-6"><i>Step 6</i><span>Nothing came out</span></h2>
+<p>Let all four qubits stay silent. By (38) every digit 1 multiplies the number of its label by √(1 − g).</p>
+<ol>
+<li>In <span class="ket">&#124;w<sub>0</sub>⟩</span> the label <span class="ket">&#124;0000⟩</span> keeps its number, and <span class="ket">&#124;1111⟩</span> is multiplied by (1 − g)<sup>2</sup>. The size squared is 0.5 × 1 + 0.5 × (1 − g)<sup>4</sup>.</li>
+<li>In <span class="ket">&#124;w<sub>1</sub>⟩</span> both labels have two 1s and are multiplied by 1 − g. The size squared is 0.5 × (1 − g)<sup>2</sup> + 0.5 × (1 − g)<sup>2</sup>.</li>
+</ol>
+<div class="slip odd" id="r-127"><span>nothing came out: (1 + (1 − g)<sup>4</sup>) ÷ 2 for a stored 0, and (1 − g)<sup>2</sup> for a stored 1</span><b>(127)</b></div>
+
+<p>The second condition (44) wants these two to be equal. Take the difference. Write u for (1 − g)<sup>2</sup>. It is (1 + u × u) ÷ 2 − u = (1 − 2 × u + u × u) ÷ 2 = (1 − u)<sup>2</sup> ÷ 2. And 1 − u = 1 − (1 − g)<sup>2</sup> = 2 × g − g × g.</p>
+<div class="slip" id="r-128"><span>difference of the two sizes = (2 × g − g × g)<sup>2</sup> ÷ 2, about 2 × g<sup>2</sup></span><b>(128)</b></div>
+
+<p>For g = 0.01 that is 0.0002. So the condition is broken, but only by a very small amount. For the bit-flip code the same difference was 1 − (1 − g)<sup>3</sup>, about 3 × g, which is more than a hundred times as much at this g.</p>
+<h2 id="step-7"><i>Step 7</i><span>One qubit lost its energy</span></h2>
+<p>Let the energy come out of qubit 1, and let the other three stay silent.</p>
+<ol>
+<li>In <span class="ket">&#124;w<sub>0</sub>⟩</span> only <span class="ket">&#124;1111⟩</span> has a 1 at place 1, and it becomes <span class="ket">&#124;0111⟩</span>. In <span class="ket">&#124;w<sub>1</sub>⟩</span> only <span class="ket">&#124;1100⟩</span> does, and it becomes <span class="ket">&#124;0100⟩</span>.</li>
+<li>Ask ZZII. The first two digits are 0 and 1 in both cases, so the answer is &ldquo;differ&rdquo;. IIZZ says &ldquo;same&rdquo;. So it was qubit 1 or qubit 2.</li>
+<li>Read qubit 1 along Z. It is 0 in both labels, so this reading does no harm, and it says that qubit 1 is the one that fell. If qubit 2 had fallen, qubit 1 would show a 1.</li>
+<li>A gate turns <span class="ket">&#124;0111⟩</span> back into <span class="ket">&#124;w<sub>0</sub>⟩</span> and <span class="ket">&#124;0100⟩</span> back into <span class="ket">&#124;w<sub>1</sub>⟩</span>.</li>
+</ol>
+<div class="slip odd" id="r-129"><span>energy came out of qubit 1: g × (1 − g)<sup>3</sup> ÷ 2 for a stored 0, and g × (1 − g) ÷ 2 for a stored 1</span><b>(129)</b></div>
+
+<p>These two sizes differ by a factor of (1 − g)<sup>2</sup>, which again is a small effect.</p>
+<figure data-scene="steps" data-story id="scene-2" data-stops="0 1 2 3 4">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:37.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">stored 0</span>
+<span class="k-row hide" data-on="0 1" style="left:0cqi;top:5cqi;width:27cqi;height:6cqi"><i class="k-let l-0" style="left:0cqi;top:0cqi;width:6cqi;height:6cqi">0</i><i class="k-let l-0" style="left:7cqi;top:0cqi;width:6cqi;height:6cqi">0</i><i class="k-let l-0" style="left:14cqi;top:0cqi;width:6cqi;height:6cqi">0</i><i class="k-let l-0" style="left:21cqi;top:0cqi;width:6cqi;height:6cqi">0</i></span>
+<span class="k-row hide" data-on="0 1" style="left:0cqi;top:12cqi;width:27cqi;height:6cqi"><i class="k-let l-1" data-lit="r:1:1" style="left:0cqi;top:0cqi;width:6cqi;height:6cqi">1</i><i class="k-let l-1" style="left:7cqi;top:0cqi;width:6cqi;height:6cqi">1</i><i class="k-let l-1" style="left:14cqi;top:0cqi;width:6cqi;height:6cqi">1</i><i class="k-let l-1" style="left:21cqi;top:0cqi;width:6cqi;height:6cqi">1</i></span>
+<span class="k-word" data-on="0" style="left:46cqi;top:0cqi">stored 1</span>
+<span class="k-row hide" data-on="0 1" style="left:46cqi;top:5cqi;width:27cqi;height:6cqi"><i class="k-let l-0" style="left:0cqi;top:0cqi;width:6cqi;height:6cqi">0</i><i class="k-let l-0" style="left:7cqi;top:0cqi;width:6cqi;height:6cqi">0</i><i class="k-let l-1" style="left:14cqi;top:0cqi;width:6cqi;height:6cqi">1</i><i class="k-let l-1" style="left:21cqi;top:0cqi;width:6cqi;height:6cqi">1</i></span>
+<span class="k-row hide" data-on="0 1" style="left:46cqi;top:12cqi;width:27cqi;height:6cqi"><i class="k-let l-1" data-lit="r:1:1" style="left:0cqi;top:0cqi;width:6cqi;height:6cqi">1</i><i class="k-let l-1" style="left:7cqi;top:0cqi;width:6cqi;height:6cqi">1</i><i class="k-let l-0" style="left:14cqi;top:0cqi;width:6cqi;height:6cqi">0</i><i class="k-let l-0" style="left:21cqi;top:0cqi;width:6cqi;height:6cqi">0</i></span>
+<span class="k-word hide" data-on="1 1" style="left:0cqi;top:21cqi">only a 1 can fall to 0</span>
+<span class="k-row" data-on="2" style="left:0cqi;top:5cqi;width:27cqi;height:6cqi"><i class="k-let l-0" data-lit="y:3:3" style="left:0cqi;top:0cqi;width:6cqi;height:6cqi">0</i><i class="k-let l-1" style="left:7cqi;top:0cqi;width:6cqi;height:6cqi">1</i><i class="k-let l-1" style="left:14cqi;top:0cqi;width:6cqi;height:6cqi">1</i><i class="k-let l-1" style="left:21cqi;top:0cqi;width:6cqi;height:6cqi">1</i></span>
+<span class="k-row" data-on="2" style="left:46cqi;top:5cqi;width:27cqi;height:6cqi"><i class="k-let l-0" data-lit="y:3:3" style="left:0cqi;top:0cqi;width:6cqi;height:6cqi">0</i><i class="k-let l-1" style="left:7cqi;top:0cqi;width:6cqi;height:6cqi">1</i><i class="k-let l-0" style="left:14cqi;top:0cqi;width:6cqi;height:6cqi">0</i><i class="k-let l-0" style="left:21cqi;top:0cqi;width:6cqi;height:6cqi">0</i></span>
+<span class="k-word" data-on="2" style="left:0cqi;top:21cqi">ZZII: differ</span>
+<span class="k-word" data-on="2" style="left:46cqi;top:21cqi">IIZZ: same</span>
+<span class="k-word" data-on="3" style="left:0cqi;top:27cqi">read qubit 1: it is 0</span>
+<span class="k-card" data-on="3" style="left:0cqi;top:32cqi">so qubit 1 fell</span>
+<span class="k-card" data-on="4" style="left:46cqi;top:32cqi">a gate brings both back</span>
+</div>
+</div>
+</div>
+<span class="scene-note" data-on="4">Four in place of five</span>
+</div>
+<ol class="script" hidden><li>The two words of the four-qubit code. In each pair of qubits, 1 and 2 or 3 and 4, the digits are equal.</li><li>Qubit 1 loses its energy. That can only happen in the labels that have a 1 at the first place.</li><li>What is left is 0111 or 0100. The first pair differs and the second pair agrees, so it was qubit 1 or 2.</li><li>Reading qubit 1 gives a 0 in both cases, so the reading tells nothing about the stored state.</li><li>The two damaged labels are different, so a gate can turn them back into the two words.</li></ol>
+<figcaption>Energy loss turns a 1 into a 0 and never the other way round, and that is what the repair uses.</figcaption>
+</figure>
+<h2 id="step-8"><i>Step 8</i><span>What is left over</span></h2>
+<p>The main thing that this code cannot repair is two losses in the same round. <span class="ket">&#124;1111⟩</span> has C(4, 2) = 6 pairs of 1s, so two of its qubits lose their energy with the chance of about 6 × g<sup>2</sup>. That label is half of <span class="ket">&#124;w<sub>0</sub>⟩</span>, which makes 3 × g<sup>2</sup>. After two losses it can look like a label of <span class="ket">&#124;w<sub>1</sub>⟩</span>, for example <span class="ket">&#124;0011⟩</span>. The mismatch of Steps 6 and 7 adds only smaller terms.</p>
+<div class="slip" id="r-130"><span>four qubits: F is about 1 − 3 × g<sup>2</sup> in the worst case, against 1 − g for a bare qubit</span><b>(130)</b></div>
+
+<p>The exact numbers in the table come from a computer that looked for the worst state. For the four qubits a round with two or more losses counts as spoiled, and for the five qubits the usual repair is used.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>g</th>
+<th>Bare qubit</th>
+<th>Four qubits, nearly right</th>
+<th>Five qubits, exact for one error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>0.9</td>
+<td>0.97385</td>
+<td>0.98306</td>
+</tr>
+<tr>
+<td>0.05</td>
+<td>0.95</td>
+<td>0.99299</td>
+<td>0.99554</td>
+</tr>
+<tr>
+<td>0.01</td>
+<td>0.99</td>
+<td>0.99970</td>
+<td>0.99981</td>
+</tr>
+</tbody>
+</table></div>
+<p>The code that is only nearly right is close to the five-qubit code, and it saves a qubit. For small g both lose about g × g times a number, because the five-qubit code cannot repair two errors either. So nothing is gained by insisting on an exact repair of the first error if the second one spoils the result anyway.</p>
+<h2 id="step-9"><i>Step 9</i><span>What approximate codes are good for</span></h2>
+<p>There is one more reason to look at them. Bryan Eastin and Emanuel Knill proved in 2009 that a code which notices every error on a single qubit cannot have all gates in the simple form of Step 9 of part 8, one gate on each qubit. The proof uses that small turns of the stored qubit would have to be sums of small turns of single qubits, and that the conditions (45) make each of those do nothing. If (45) holds only nearly, small turns become possible, and how small the error can be made is known to shrink with the number of qubits. Stage 4 comes back to this when it is about the T gate.</p>
+<div class="pager"><a class="btn slab" href="tools.html">Maths you need first</a><a class="btn go slab" href="examples-12.html">Worked examples <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results" data-spy><p>Results so far</p><ul><li><a href="maths-12.html#r-118"><span>X × <span class="ket">&#124;k⟩</span> = <span class="ket">&#124;k + 1⟩</span>, with 0 after d − 1, and Z × <span class="ket">&#124;k⟩</span> = ω<sup>k</sup> × <span class="ket">&#124;k⟩</span>, where ω multiplied d times by itself is 1</span><i>(118)</i></a></li><li><a href="maths-12.html#r-119"><span>d = 3: ω = −0.5 + 0.8660i, ω × ω = −0.5 − 0.8660i, and 1 + ω + ω × ω = 0</span><i>(119)</i></a></li><li><a href="maths-12.html#r-120"><span>Z × X = ω × X × Z</span><i>(120)</i></a></li><li><a href="maths-12.html#r-121"><span>d × d letters, so d × d − 1 different errors on one system</span><i>(121)</i></a></li><li><a href="maths-12.html#r-122"><span>(X<sup>a</sup> × Z<sup>b</sup>) × (X<sup>c</sup> × Z<sup>e</sup>) = ω<sup>b × c − a × e</sup> × (X<sup>c</sup> × Z<sup>e</sup>) × (X<sup>a</sup> × Z<sup>b</sup>)</span><i>(122)</i></a></li><li><a href="maths-12.html#r-123"><span>stored 0: <span class="ket">&#124;000⟩</span> + <span class="ket">&#124;111⟩</span> + <span class="ket">&#124;222⟩</span>, stored 1: <span class="ket">&#124;012⟩</span> + <span class="ket">&#124;120⟩</span> + <span class="ket">&#124;201⟩</span>, stored 2: <span class="ket">&#124;021⟩</span> + <span class="ket">&#124;102⟩</span> + <span class="ket">&#124;210⟩</span>, each times 0.5774</span><i>(123)</i></a></li><li><a href="maths-12.html#r-124"><span>stored value = second digit − first digit = third digit − second digit, counted modulo 3</span><i>(124)</i></a></li><li><a href="maths-12.html#r-125"><span>any single error: 1 + n × (d × d − 1) ≤ d<sup>n − 1</sup></span><i>(125)</i></a></li><li><a href="maths-12.html#r-126"><span><span class="ket">&#124;w<sub>0</sub>⟩</span> = 0.7071 × (<span class="ket">&#124;0000⟩</span> + <span class="ket">&#124;1111⟩</span>) and <span class="ket">&#124;w<sub>1</sub>⟩</span> = 0.7071 × (<span class="ket">&#124;0011⟩</span> + <span class="ket">&#124;1100⟩</span>)</span><i>(126)</i></a></li><li><a href="maths-12.html#r-127"><span>nothing came out: (1 + (1 − g)<sup>4</sup>) ÷ 2 for a stored 0, and (1 − g)<sup>2</sup> for a stored 1</span><i>(127)</i></a></li><li><a href="maths-12.html#r-128"><span>difference of the two sizes = (2 × g − g × g)<sup>2</sup> ÷ 2, about 2 × g<sup>2</sup></span><i>(128)</i></a></li><li><a href="maths-12.html#r-129"><span>energy came out of qubit 1: g × (1 − g)<sup>3</sup> ÷ 2 for a stored 0, and g × (1 − g) ÷ 2 for a stored 1</span><i>(129)</i></a></li><li><a href="maths-12.html#r-130"><span>four qubits: F is about 1 − 3 × g<sup>2</sup> in the worst case, against 1 − g for a bare qubit</span><i>(130)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=81c59757"></script>
+</body>
+</html>

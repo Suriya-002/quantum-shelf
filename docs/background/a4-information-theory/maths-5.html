@@ -6,8 +6,8 @@
 <title>The maths, part 5 · A4 Information theory · The Quantum Shelf</title>
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../theme/fonts.css?v=9456dcbe">
-<link rel="stylesheet" href="../../theme/site.css?v=799f54c2">
+<link rel="stylesheet" href="../../theme/fonts.css?v=41ad0a8b">
+<link rel="stylesheet" href="../../theme/site.css?v=b821bade">
 </head>
 <body data-root="../../">
 <div class="page">
@@ -27,7 +27,7 @@
 <aside class="rail"><div class="rail-box slab"><p>Steps in part 5</p><ol><li><a href="#step-1"><i>1</i>Three copies and a vote</a></li><li><a href="#step-2"><i>2</i>The chance of exactly k flips among n bits</a></li><li><a href="#step-3"><i>3</i>Five copies, seven copies, and the rate</a></li><li><a href="#step-4"><i>4</i>One check bit finds an error and cannot place it</a></li><li><a href="#step-5"><i>5</i>The Hamming code: three check bits that point at the error</a></li><li><a href="#step-6"><i>6</i>Why three check bits are the right number for seven bits</a></li><li><a href="#step-7"><i>7</i>Codewords, and how far apart they are</a></li><li><a href="#step-8"><i>8</i>How the Hamming code does on a real line</a></li><li><a href="#step-9"><i>9</i>Long blocks: the number of flips keeps to its average</a></li><li><a href="#step-10"><i>10</i>Counting the patterns of flips</a></li><li><a href="#step-11"><i>11</i>The count behind Shannon&rsquo;s limit</a></li><li><a href="#step-12"><i>12</i>Why codes that good exist</a></li><li><a href="#step-13"><i>13</i>A first look ahead: codes for qubits</a></li></ol></div></aside>
 <div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html" aria-current="page"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 5 of 5</span>
 <p class="kicker">The maths</p>
-<h1>Codes: repetition, parity checks, the Hamming code, and the idea behind Shannon&#x27;s theorem</h1>
+<h1>Codes: repetition, parity checks, the Hamming code, and the idea behind Shannon’s theorem</h1>
 <p>This part puts numbers on lesson 6 and on the second half of lesson 7. It works out what repeating buys and what it costs, builds the Hamming code and shows why it can find a flipped bit, and then follows the count that stands behind Shannon&rsquo;s theorem. It uses all ten tools, and its formulas are numbered on from the forty-five of parts 1 to 4. As in part 4, h(f) stands for formula (9) with the chance f.</p>
 <h2 id="step-1"><i>Step 1</i><span>Three copies and a vote</span></h2>
 <p>Imagine you and your friend are on the line that flips one bit in ten, and you send every bit three times, as in lesson 6. Your friend takes the majority of each group of three. To find how often he ends up with the wrong bit, list everything the line can do to one group.</p>

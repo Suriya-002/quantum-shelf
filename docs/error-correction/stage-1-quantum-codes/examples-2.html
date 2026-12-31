@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked examples, part 2 · Stage 1, quantum codes · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=41ad0a8b">
+<link rel="stylesheet" href="../../theme/site.css?v=b821bade">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Error correction</a><span aria-hidden="true">›</span><a href="index.html">Stage 1, quantum codes</a><span aria-hidden="true">›</span><span>Worked examples</span></nav><p class="title">Stage 1, quantum codes</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Examples in part 2</p><ol><li><a href="#example-1"><i>1</i>Spreading 0.6 and 0.8</a></li><li><a href="#example-2"><i>2</i>A flip on the third qubit</a></li><li><a href="#example-3"><i>3</i>The way of a helper</a></li><li><a href="#example-4"><i>4</i>One round at two percent</a></li><li><a href="#example-5"><i>5</i>A thousand rounds</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html" aria-current="page"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 2 of 12</span>
+<p class="kicker">Worked examples</p>
+<h1>The bit-flip code: spreading, asking, repairing</h1>
+<h2 id="example-1"><i>Example 1</i><span>Spreading 0.6 and 0.8</span></h2>
+<p>Your qubit is in the state <span class="mx" role="img" aria-label="0.6; 0.8" style="--c:1"><i>0.6</i><i>0.8</i></span>. Spread it over three qubits. How likely is it to read three 0s afterwards, and how likely is it to read 0, 1, 0?</p>
+<figure data-scene="steps" id="scene-1" data-stops="0 1 2 3 4 5">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:31.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:6cqi">0.6 ×</span>
+<span class="k-word" data-on="0" style="left:0cqi;top:15cqi">0.8 ×</span>
+<span class="k-row hide" data-on="0 1" style="left:13cqi;top:4cqi;width:7cqi;height:7cqi"><i class="k-let l-0" style="left:0cqi;top:0cqi;width:7cqi;height:7cqi">0</i></span>
+<span class="k-row hide" data-on="0 1" style="left:13cqi;top:12.4cqi;width:7cqi;height:7cqi"><i class="k-let l-1" style="left:0cqi;top:0cqi;width:7cqi;height:7cqi">1</i></span>
+<span class="k-row hide" data-on="1 1" style="left:21.4cqi;top:4cqi;width:15.4cqi;height:7cqi"><i class="k-let l-0" style="left:0cqi;top:0cqi;width:7cqi;height:7cqi">0</i><i class="k-let l-0" style="left:8.4cqi;top:0cqi;width:7cqi;height:7cqi">0</i></span>
+<span class="k-row hide" data-on="1 1" style="left:21.4cqi;top:12.4cqi;width:15.4cqi;height:7cqi"><i class="k-let l-0" style="left:0cqi;top:0cqi;width:7cqi;height:7cqi">0</i><i class="k-let l-0" style="left:8.4cqi;top:0cqi;width:7cqi;height:7cqi">0</i></span>
+<span class="k-row hide" data-on="2 2" style="left:13cqi;top:4cqi;width:23.8cqi;height:7cqi"><i class="k-let l-0" style="left:0cqi;top:0cqi;width:7cqi;height:7cqi">0</i><i class="k-let l-0" style="left:8.4cqi;top:0cqi;width:7cqi;height:7cqi">0</i><i class="k-let l-0" style="left:16.8cqi;top:0cqi;width:7cqi;height:7cqi">0</i></span>
+<span class="k-row hide" data-on="2 2" style="left:13cqi;top:12.4cqi;width:23.8cqi;height:7cqi"><i class="k-let l-1" style="left:0cqi;top:0cqi;width:7cqi;height:7cqi">1</i><i class="k-let l-1" data-lit="y:2:2" style="left:8.4cqi;top:0cqi;width:7cqi;height:7cqi">1</i><i class="k-let l-0" style="left:16.8cqi;top:0cqi;width:7cqi;height:7cqi">0</i></span>
+<span class="k-row" data-on="3" style="left:13cqi;top:4cqi;width:23.8cqi;height:7cqi"><i class="k-let l-0" style="left:0cqi;top:0cqi;width:7cqi;height:7cqi">0</i><i class="k-let l-0" style="left:8.4cqi;top:0cqi;width:7cqi;height:7cqi">0</i><i class="k-let l-0" style="left:16.8cqi;top:0cqi;width:7cqi;height:7cqi">0</i></span>
+<span class="k-row" data-on="3" style="left:13cqi;top:12.4cqi;width:23.8cqi;height:7cqi"><i class="k-let l-1" style="left:0cqi;top:0cqi;width:7cqi;height:7cqi">1</i><i class="k-let l-1" style="left:8.4cqi;top:0cqi;width:7cqi;height:7cqi">1</i><i class="k-let l-1" data-lit="y:3:3" style="left:16.8cqi;top:0cqi;width:7cqi;height:7cqi">1</i></span>
+<span class="k-floor" data-on="4" style="left:51.2cqi;top:26cqi;width:35.6cqi"></span>
+<span class="k-col c-y" data-on="4" style="left:52cqi;top:15.71cqi;width:10.27cqi;height:10.29cqi"><span class="k-top">0.36</span></span>
+<span class="k-word k-mid" data-on="4" style="left:57.13cqi;top:27.1cqi">000</span>
+<span class="k-col c-b" data-on="4" style="left:63.87cqi;top:7.71cqi;width:10.27cqi;height:18.29cqi"><span class="k-top">0.64</span></span>
+<span class="k-word k-mid" data-on="4" style="left:69cqi;top:27.1cqi">111</span>
+<span class="k-col c-k" data-on="4" style="left:75.73cqi;top:25.89cqi;width:10.27cqi;height:0.11cqi"><span class="k-top">0</span></span>
+<span class="k-word k-mid" data-on="4" style="left:80.87cqi;top:27.1cqi">010</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0"><span>0.6 × <span class="ket">&#124;0⟩</span> + 0.8 × <span class="ket">&#124;1⟩</span></span></span><span class="k-sum hide" data-on="1 1"><span>0.6 × <span class="ket">&#124;000⟩</span> + 0.8 × <span class="ket">&#124;100⟩</span></span></span><span class="k-sum hide" data-on="2 2"><span>0.6 × <span class="ket">&#124;000⟩</span> + 0.8 × <span class="ket">&#124;110⟩</span></span></span><span class="k-sum hide" data-on="3 3"><span>0.6 × <span class="ket">&#124;000⟩</span> + 0.8 × <span class="ket">&#124;111⟩</span></span></span><span class="k-sum hide" data-on="4 4">0.6 × 0.6 = 0.36</span><span class="k-sum" data-on="5">0.36 for 000, and 0 for 010</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="5">No third label</span>
+</div>
+<ol class="script" hidden><li>Your qubit has two parts, 0.6 at the digit 0 and 0.8 at the digit 1.</li><li>Two fresh qubits in 0 come next to it, so both labels get two more zeros.</li><li>The first CNOT turns the second digit over in the label that begins with 1.</li><li>The second CNOT does the same with the third digit. Now the three digits of each label agree.</li><li>The size squared of each number is the chance of its label. No other label has a number, so 0, 1, 0 never comes.</li><li>A reading of all three gives 000 or 111. The numbers 0.6 and 0.8 have moved from one qubit to three without a change.</li></ol>
+<figcaption>Dark tiles are 0 and yellow tiles are 1.</figcaption>
+</figure>
+<ol>
+<li>With two fresh qubits the state is 0.6 × <span class="ket">&#124;000⟩</span> + 0.8 × <span class="ket">&#124;100⟩</span>.</li>
+<li>The CNOT from qubit 1 to qubit 2 gives 0.6 × <span class="ket">&#124;000⟩</span> + 0.8 × <span class="ket">&#124;110⟩</span>.</li>
+<li>The CNOT from qubit 1 to qubit 3 gives 0.6 × <span class="ket">&#124;000⟩</span> + 0.8 × <span class="ket">&#124;111⟩</span>.</li>
+<li>The chance to read <span class="ket">&#124;000⟩</span> is 0.6 × 0.6 = 0.36, and <span class="ket">&#124;010⟩</span> does not occur in the state, so its chance is 0.</li>
+</ol>
+<p class="answer"><b>Answer</b> 0.36 for three 0s and 0 for 0, 1, 0. The reading would destroy the stored state, so this only checks the numbers.</p>
+<h2 id="example-2"><i>Example 2</i><span>A flip on the third qubit</span></h2>
+<p>The state of example 1 has an X error on qubit 3. Follow the two questions and the repair.</p>
+<figure data-scene="steps" id="scene-2" data-stops="0 1 2 3 4">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:29.0cqi">
+<span class="k-word hide" data-on="0 2" style="left:0cqi;top:6cqi">0.6 ×</span>
+<span class="k-word hide" data-on="0 2" style="left:0cqi;top:15cqi">0.8 ×</span>
+<span class="k-row hide" data-on="0 2" style="left:13cqi;top:4cqi;width:23.8cqi;height:7cqi"><i class="k-let l-0" data-lit="y:1:1" style="left:0cqi;top:0cqi;width:7cqi;height:7cqi">0</i><i class="k-let l-0" data-lit="y:1:1 y:2:2" style="left:8.4cqi;top:0cqi;width:7cqi;height:7cqi">0</i><i class="k-let l-1" data-lit="r:0:0 y:2:2" style="left:16.8cqi;top:0cqi;width:7cqi;height:7cqi">1</i></span>
+<span class="k-row hide" data-on="0 2" style="left:13cqi;top:12.4cqi;width:23.8cqi;height:7cqi"><i class="k-let l-1" data-lit="y:1:1" style="left:0cqi;top:0cqi;width:7cqi;height:7cqi">1</i><i class="k-let l-1" data-lit="y:1:1 y:2:2" style="left:8.4cqi;top:0cqi;width:7cqi;height:7cqi">1</i><i class="k-let l-0" data-lit="r:0:0 y:2:2" style="left:16.8cqi;top:0cqi;width:7cqi;height:7cqi">0</i></span>
+<span class="k-disc c-y" data-on="0" style="left:51.7cqi;top:4.7cqi;width:8.6cqi;height:8.6cqi">1</span>
+<span class="k-disc c-y" data-on="0" style="left:63.7cqi;top:4.7cqi;width:8.6cqi;height:8.6cqi">2</span>
+<span class="k-disc c-y" data-on="0" style="left:75.7cqi;top:4.7cqi;width:8.6cqi;height:8.6cqi">3</span>
+<span class="k-badge hide" data-on="0 2" style="left:83.8cqi;top:4.8cqi;width:4.8cqi;height:4.8cqi">X</span>
+<span class="k-box c-b" data-on="1" style="left:55.5cqi;top:20cqi;width:13cqi;height:7cqi">same</span>
+<span class="k-stick c-p" data-on="1" style="left:56cqi;top:13.4cqi;width:7.47cqi;--t:62.06deg"></span>
+<span class="k-stick c-p" data-on="1" style="left:68cqi;top:13.4cqi;width:7.47cqi;--t:117.94deg"></span>
+<span class="k-box c-r" data-on="2" style="left:70cqi;top:20cqi;width:13cqi;height:7cqi">differ</span>
+<span class="k-stick c-p" data-on="2" style="left:68cqi;top:13.4cqi;width:8.28cqi;--t:52.85deg"></span>
+<span class="k-stick c-p" data-on="2" style="left:80cqi;top:13.4cqi;width:6.9cqi;--t:106.86deg"></span>
+<span class="k-word" data-on="3" style="left:0cqi;top:6cqi">0.6 ×</span>
+<span class="k-word" data-on="3" style="left:0cqi;top:15cqi">0.8 ×</span>
+<span class="k-row" data-on="3" style="left:13cqi;top:4cqi;width:23.8cqi;height:7cqi"><i class="k-let l-0" style="left:0cqi;top:0cqi;width:7cqi;height:7cqi">0</i><i class="k-let l-0" style="left:8.4cqi;top:0cqi;width:7cqi;height:7cqi">0</i><i class="k-let l-0" data-lit="g:3:3" style="left:16.8cqi;top:0cqi;width:7cqi;height:7cqi">0</i></span>
+<span class="k-row" data-on="3" style="left:13cqi;top:12.4cqi;width:23.8cqi;height:7cqi"><i class="k-let l-1" style="left:0cqi;top:0cqi;width:7cqi;height:7cqi">1</i><i class="k-let l-1" style="left:8.4cqi;top:0cqi;width:7cqi;height:7cqi">1</i><i class="k-let l-1" data-lit="g:3:3" style="left:16.8cqi;top:0cqi;width:7cqi;height:7cqi">1</i></span>
+<span class="k-badge repair" data-on="3" style="left:83.8cqi;top:4.8cqi;width:4.8cqi;height:4.8cqi">X</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0"><span>X<sub>3</sub> × <span class="ket">&#124;ψ⟩</span> = 0.6 × <span class="ket">&#124;001⟩</span> + 0.8 × <span class="ket">&#124;110⟩</span></span></span><span class="k-sum hide" data-on="1 1"><span>Z<sub>1</sub>Z<sub>2</sub>: 0 and 0, 1 and 1, so +1</span></span><span class="k-sum hide" data-on="2 2"><span>Z<sub>2</sub>Z<sub>3</sub>: 0 and 1, 1 and 0, so −1</span></span><span class="k-sum hide" data-on="3 3"><span>X<sub>3</sub> × X<sub>3</sub> × <span class="ket">&#124;ψ⟩</span> = <span class="ket">&#124;ψ⟩</span></span></span><span class="k-sum" data-on="4"><span>0.6 × <span class="ket">&#124;000⟩</span> + 0.8 × <span class="ket">&#124;111⟩</span></span></span></div>
+</div>
+</div>
+<span class="scene-note" data-on="4">As before</span>
+</div>
+<ol class="script" hidden><li>The third digit is wrong in both labels.</li><li>Are digits 1 and 2 the same? In the first label they are 0 and 0, in the second 1 and 1. The answer is "same".</li><li>Are digits 2 and 3 the same? They are not, in both labels. The answer is "differ".</li><li>By (13) "same" and "differ" mean qubit 3. An X gate on it turns the third digit back in both labels.</li><li>The numbers 0.6 and 0.8 took no part in this. The same two questions and the same gate work for every stored state.</li></ol>
+<figcaption>The answers come from comparing digits inside each label.</figcaption>
+</figure>
+<ol>
+<li>Z<sub>1</sub>Z<sub>2</sub> compares digits 1 and 2. They are 0 and 0 in the first label and 1 and 1 in the second one, so the answer is +1, &ldquo;same&rdquo;.</li>
+<li>Z<sub>2</sub>Z<sub>3</sub> compares digits 2 and 3. They are 0 and 1 in the first label and 1 and 0 in the second one, so the answer is −1, &ldquo;differ&rdquo;.</li>
+<li>By (13) that is X<sub>3</sub>. An X gate on qubit 3 gives 0.6 × <span class="ket">&#124;000⟩</span> + 0.8 × <span class="ket">&#124;111⟩</span>.</li>
+</ol>
+<p class="answer"><b>Answer</b> the answers are &ldquo;same&rdquo; and &ldquo;differ&rdquo;, and an X gate on qubit 3 brings the stored state back exactly.</p>
+<h2 id="example-3"><i>Example 3</i><span>The way of a helper</span></h2>
+<p>Qubit 1 of the stored state has an X error. Write down the state with helper 1 after each of its two CNOT gates.</p>
+<figure data-scene="steps" id="scene-3" data-stops="0 1 2 3 4">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:28.0cqi">
+<span class="k-wire" data-on="0" style="left:14cqi;top:4cqi;width:40cqi"></span>
+<span class="k-word k-end" data-on="0" style="left:13cqi;top:2.35cqi">qubit 1</span>
+<span class="k-wire" data-on="0" style="left:14cqi;top:14cqi;width:40cqi"></span>
+<span class="k-word k-end" data-on="0" style="left:13cqi;top:12.35cqi">qubit 2</span>
+<span class="k-wire" data-on="0" style="left:14cqi;top:24cqi;width:40cqi"></span>
+<span class="k-word k-end" data-on="0" style="left:13cqi;top:22.35cqi">helper</span>
+<span class="k-badge" data-on="0" style="left:18cqi;top:4cqi;width:4.8cqi;height:4.8cqi">X</span>
+<span class="k-word" data-on="0" style="left:60cqi;top:0cqi">labels:</span>
+<span class="k-row hide" data-on="0 0" style="left:60cqi;top:5cqi;width:25.4cqi;height:5.6cqi"><i class="k-let l-1" style="left:0cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i><i class="k-let l-0" style="left:6.6cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i><i class="k-let l-0" style="left:13.2cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i><i class="k-let l-0" style="left:19.8cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i></span>
+<span class="k-row hide" data-on="0 0" style="left:60cqi;top:11.6cqi;width:25.4cqi;height:5.6cqi"><i class="k-let l-0" style="left:0cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i><i class="k-let l-1" style="left:6.6cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i><i class="k-let l-1" style="left:13.2cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i><i class="k-let l-0" style="left:19.8cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i></span>
+<span class="k-cnot" data-on="1" style="left:29.2cqi;top:4cqi"><i class="k-down" style="top:0cqi;height:20cqi"></i><i class="k-ctl" style="top:0cqi"></i><i class="k-tgt" style="top:20cqi"></i></span>
+<span class="k-row hide" data-on="1 1" style="left:60cqi;top:5cqi;width:25.4cqi;height:5.6cqi"><i class="k-let l-1" data-lit="y:1:1" style="left:0cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i><i class="k-let l-0" style="left:6.6cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i><i class="k-let l-0" style="left:13.2cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i><i class="k-let l-1" data-lit="y:1:1" style="left:19.8cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i></span>
+<span class="k-row hide" data-on="1 1" style="left:60cqi;top:11.6cqi;width:25.4cqi;height:5.6cqi"><i class="k-let l-0" style="left:0cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i><i class="k-let l-1" style="left:6.6cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i><i class="k-let l-1" style="left:13.2cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i><i class="k-let l-0" style="left:19.8cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i></span>
+<span class="k-cnot" data-on="2" style="left:38.8cqi;top:14cqi"><i class="k-down" style="top:0cqi;height:10cqi"></i><i class="k-ctl" style="top:0cqi"></i><i class="k-tgt" style="top:10cqi"></i></span>
+<span class="k-row" data-on="2" style="left:60cqi;top:5cqi;width:25.4cqi;height:5.6cqi"><i class="k-let l-1" style="left:0cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i><i class="k-let l-0" style="left:6.6cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i><i class="k-let l-0" style="left:13.2cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i><i class="k-let l-1" style="left:19.8cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i></span>
+<span class="k-row" data-on="2" style="left:60cqi;top:11.6cqi;width:25.4cqi;height:5.6cqi"><i class="k-let l-0" style="left:0cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i><i class="k-let l-1" data-lit="y:2:2" style="left:6.6cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i><i class="k-let l-1" style="left:13.2cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i><i class="k-let l-1" data-lit="y:2:2" style="left:19.8cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i></span>
+<span class="k-box c-i" data-on="3" style="left:45.3cqi;top:21.1cqi;width:6.2cqi;height:5.8cqi">1</span>
+<span class="k-word" data-on="3" style="left:60cqi;top:21cqi">both end in 1</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0"><span>a × <span class="ket">&#124;1000⟩</span> + b × <span class="ket">&#124;0110⟩</span></span></span><span class="k-sum hide" data-on="1 1"><span>a × <span class="ket">&#124;1001⟩</span> + b × <span class="ket">&#124;0110⟩</span></span></span><span class="k-sum hide" data-on="2 2"><span>a × <span class="ket">&#124;1001⟩</span> + b × <span class="ket">&#124;0111⟩</span></span></span><span class="k-sum hide" data-on="3 3"><span>(a × <span class="ket">&#124;100⟩</span> + b × <span class="ket">&#124;011⟩</span>) ⊗ <span class="ket">&#124;1⟩</span></span></span><span class="k-sum" data-on="4">the helper shows 1, which means &ldquo;differ&rdquo;</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="4">Not entangled</span>
+</div>
+<ol class="script" hidden><li>The last digit of each label is the helper, and it starts at 0. Qubit 3 is not needed for this question.</li><li>The first CNOT looks at qubit 1. In the first label it finds a 1 and turns the helper over.</li><li>The second CNOT looks at qubit 2. In the second label it finds a 1 and turns the helper over there.</li><li>Now the helper is 1 in both labels, so it stands by itself. Reading it gives 1 for certain and does nothing to the others.</li><li>Between the two CNOTs the helper was entangled with the qubits. The second CNOT has freed it again.</li></ol>
+<figcaption>Each label has the digits of qubits 1, 2 and 3 and then the helper.</figcaption>
+</figure>
+<ol>
+<li>The CNOT from qubit 1 turns the helper over where the first digit is 1: a × <span class="ket">&#124;1001⟩</span> + b × <span class="ket">&#124;0110⟩</span>.</li>
+<li>The CNOT from qubit 2 turns it over where the second digit is 1: a × <span class="ket">&#124;1001⟩</span> + b × <span class="ket">&#124;0111⟩</span>.</li>
+<li>Both labels end in 1, so the state is (a × <span class="ket">&#124;100⟩</span> + b × <span class="ket">&#124;011⟩</span>) ⊗ <span class="ket">&#124;1⟩</span>, and the helper reads 1.</li>
+</ol>
+<p class="answer"><b>Answer</b> the helper shows 1, &ldquo;differ&rdquo;, as (15) says for the digits 1 and 0 and for the digits 0 and 1. If you had read it after the first CNOT, you would have destroyed the superposition.</p>
+<h2 id="example-4"><i>Example 4</i><span>One round at two percent</span></h2>
+<p>Each qubit is flipped with the chance 0.02 per round. How good is the stored qubit after one round, in the worst case and on average, and how good would a bare qubit be?</p>
+<figure data-scene="steps" id="scene-4" data-stops="0 1 2 3 4 5">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:42.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">bare qubit wrong</span>
+<span class="k-rail" data-on="0" style="left:0cqi;top:3.6cqi;width:86.8cqi"></span>
+<span class="k-part c-r" data-on="0" style="left:0cqi;top:3.6cqi;width:78.91cqi">0.02</span>
+<span class="k-word" data-on="1" style="left:0cqi;top:11.6cqi">stored qubit wrong</span>
+<span class="k-rail" data-on="1" style="left:0cqi;top:15.2cqi;width:86.8cqi"></span>
+<span class="k-part c-g" data-on="1" style="left:0cqi;top:15.2cqi;width:4.67cqi"><span class="k-out">0.001184</span></span>
+<span class="k-word" data-on="2" style="left:0cqi;top:25cqi">worst case, a stored 0 or 1:</span>
+<span class="k-card" data-on="2" style="left:56cqi;top:24.4cqi">0.998816</span>
+<span class="k-word" data-on="3" style="left:0cqi;top:31cqi">average over all states:</span>
+<span class="k-card" data-on="3" style="left:56cqi;top:30.4cqi">0.99921</span>
+<span class="k-word" data-on="4" style="left:0cqi;top:37cqi">the bare qubit, worst case:</span>
+<span class="k-card" data-on="4" style="left:56cqi;top:36.4cqi">0.98</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">P = ?</span><span class="k-sum hide" data-on="1 1"><span>3 × 0.02<sup>2</sup> − 2 × 0.02<sup>3</sup> = 0.001184</span></span><span class="k-sum hide" data-on="2 2">1 − 0.001184 = 0.998816</span><span class="k-sum hide" data-on="3 3">1 − 2 × 0.001184 ÷ 3 = 0.99921</span><span class="k-sum hide" data-on="4 4">1 − 0.02 = 0.98</span><span class="k-sum" data-on="5">0.998816 against 0.98</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="5">17 times rarer</span>
+</div>
+<ol class="script" hidden><li>A bare qubit is flipped two times in a hundred rounds.</li><li>Two of three flips are needed to fool the code, and that is much rarer.</li><li>For a stored 0 or 1 a failed round gives the opposite state, so F is 1 − P.</li><li>A flip hurts some states less than others, so the average is a little better.</li><li>The same formula with p in place of P gives the bare qubit.</li><li>The code makes an error of the stored qubit about 17 times rarer, 0.02 ÷ 0.001184.</li></ol>
+<figcaption>Both bars have the same scale.</figcaption>
+</figure>
+<ol>
+<li>By (7), P = 3 × 0.02<sup>2</sup> − 2 × 0.02<sup>3</sup> = 0.0012 − 0.000016 = 0.001184.</li>
+<li>By (17) the worst case is 1 − 0.001184 = 0.998816.</li>
+<li>By (18) the average is 1 − 2 × 0.001184 ÷ 3 = 0.99921.</li>
+<li>For the bare qubit the worst case is 1 − 0.02 = 0.98.</li>
+</ol>
+<p class="answer"><b>Answer</b> the stored qubit has F = 0.998816 in the worst case and 0.99921 on average. The bare qubit has 0.98 in the worst case.</p>
+<h2 id="example-5"><i>Example 5</i><span>A thousand rounds</span></h2>
+<p>Now p = 0.001, and you keep a stored 0 for a thousand rounds. How likely is it to be wrong at the end, and how likely would a bare qubit be?</p>
+<figure data-scene="steps" id="scene-5" data-stops="0 1 2 3 4 5">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:38.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">wrong after 1,000 rounds</span>
+<span class="k-card" data-on="1" style="left:0cqi;top:5cqi">P = 0.000002998</span>
+<span class="k-card" data-on="2" style="left:0cqi;top:11.4cqi">(1 − 2 × P)<sup>1000</sup> = 0.99402</span>
+<span class="k-word" data-on="3" style="left:0cqi;top:18.6cqi">stored qubit</span>
+<span class="k-rail" data-on="3" style="left:0cqi;top:22.2cqi;width:86.8cqi"></span>
+<span class="k-part c-g" data-on="3" style="left:0cqi;top:22.2cqi;width:0.52cqi"><span class="k-out">0.00299</span></span>
+<span class="k-word" data-on="4" style="left:0cqi;top:29.2cqi">bare qubit</span>
+<span class="k-rail" data-on="4" style="left:0cqi;top:32.8cqi;width:86.8cqi"></span>
+<span class="k-part c-r" data-on="4" style="left:0cqi;top:32.8cqi;width:75cqi">0.432</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">W = ?</span><span class="k-sum hide" data-on="1 1"><span>3 × 0.001<sup>2</sup> − 2 × 0.001<sup>3</sup> = 0.000002998</span></span><span class="k-sum hide" data-on="2 2">1,000 × (−0.000002604) = −0.002604</span><span class="k-sum hide" data-on="3 3">(1 − 0.99402) ÷ 2 = 0.00299</span><span class="k-sum hide" data-on="4 4">(1 − 0.135) ÷ 2 = 0.432</span><span class="k-sum" data-on="5">0.00299 against 0.432</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="5">145 times rarer</span>
+</div>
+<ol class="script" hidden><li>One qubit in a thousand is flipped per round. You ask the checks and repair in every round.</li><li>In a single round the code fails three times in a million.</li><li>The logarithm of 1 − 2 × P is −0.4343 × 0.000005996 by (5). Multiply it by a thousand and undo it.</li><li>The stored qubit is wrong three times in a thousand.</li><li>For the bare qubit the same formula with p gives 0.432, which is close to a coin toss.</li><li>The scale ends at one half, because a qubit that is wrong half of the time is as good as random.</li></ol>
+<figcaption>The bars show the chance to be wrong, on a scale from 0 to 0.5.</figcaption>
+</figure>
+<ol>
+<li>By (7), P = 3 × 0.001<sup>2</sup> − 2 × 0.001<sup>3</sup> = 0.000002998.</li>
+<li>By (5), log<sub>10</sub> (1 − 2 × P) = −0.4343 × 0.000005996 = −0.000002604. Times 1,000 that is −0.002604, and 10<sup>−0.002604</sup> = 0.99402.</li>
+<li>By (19), W = (1 − 0.99402) ÷ 2 = 0.00299.</li>
+<li>For the bare qubit, (1 − 2 × 0.001)<sup>1,000</sup> = 0.998<sup>1,000</sup> = 0.135 from part 1, and (1 − 0.135) ÷ 2 = 0.432.</li>
+</ol>
+<p class="answer"><b>Answer</b> 0.00299 for the stored qubit and 0.432 for the bare one. The short form m × P = 0.002998 would have been good enough here.</p>
+<div class="pager"><a class="btn slab" href="maths-2.html">The maths</a><a class="btn go slab" href="practice-2.html">Practice <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 2</p><ul><li><a href="maths-2.html#r-11"><span>stored state: <span class="ket">&#124;ψ⟩</span> = a × <span class="ket">&#124;000⟩</span> + b × <span class="ket">&#124;111⟩</span></span><i>(11)</i></a></li><li><a href="maths-2.html#r-12"><span>Z<sub>1</sub>Z<sub>2</sub> × <span class="ket">&#124;ψ⟩</span> = <span class="ket">&#124;ψ⟩</span> and Z<sub>2</sub>Z<sub>3</sub> × <span class="ket">&#124;ψ⟩</span> = <span class="ket">&#124;ψ⟩</span></span><i>(12)</i></a></li><li><a href="maths-2.html#r-13"><span>X<sub>1</sub> gives (differ, same), X<sub>2</sub> gives (differ, differ), X<sub>3</sub> gives (same, differ)</span><i>(13)</i></a></li><li><a href="maths-2.html#r-14"><span>after a single flip the answers are certain, whatever a and b are, and the state stays as it is</span><i>(14)</i></a></li><li><a href="maths-2.html#r-15"><span>helper digit = d<sub>1</sub> + d<sub>2</sub>, so 0 means "same" and 1 means "differ"</span><i>(15)</i></a></li><li><a href="maths-2.html#r-16"><span>X<sub>1</sub>X<sub>2</sub>X<sub>3</sub> does an X on the stored qubit, and no check notices it</span><i>(16)</i></a></li><li><a href="maths-2.html#r-17"><span>chance to be in the old state: F = 1 − P × (1 − x × x)</span><i>(17)</i></a></li><li><a href="maths-2.html#r-18"><span>average over all states: F = 1 − 2 × P ÷ 3</span><i>(18)</i></a></li><li><a href="maths-2.html#r-19"><span>after m rounds: W = (1 − (1 − 2 × P)<sup>m</sup>) ÷ 2, which is about m × P while that is small</span><i>(19)</i></a></li><li><a href="maths-2.html#r-20"><span>a Z error on any one of the three is a Z on the stored qubit, and no check notices it</span><i>(20)</i></a></li></ul><p>Rules from the tools</p><ul><li><a href="tools.html#r-T1"><span>chance that n steps all go well = (1 − p)<sup>n</sup></span><i>(T1)</i></a></li><li><a href="tools.html#r-T2"><span>chance that at least one of n steps goes wrong ≤ n × p</span><i>(T2)</i></a></li><li><a href="tools.html#r-T3"><span>C(n, k) = (n × (n − 1) × …, with k factors) ÷ (k × (k − 1) × … × 1)</span><i>(T3)</i></a></li><li><a href="tools.html#r-T4"><span>chance of exactly k errors = C(n, k) × p<sup>k</sup> × (1 − p)<sup>n − k</sup></span><i>(T4)</i></a></li><li><a href="tools.html#r-T5"><span>log (a<sup>n</sup>) = n × log a</span><i>(T5)</i></a></li><li><a href="tools.html#r-T6"><span><span class="ket">&#124;0⟩</span> = <span class="mx" role="img" aria-label="1; 0" style="--c:1"><i>1</i><i>0</i></span>, <span class="ket">&#124;1⟩</span> = <span class="mx" role="img" aria-label="0; 1" style="--c:1"><i>0</i><i>1</i></span>, and a × <span class="ket">&#124;0⟩</span> + b × <span class="ket">&#124;1⟩</span> = <span class="mx" role="img" aria-label="a; b" style="--c:1"><i>a</i><i>b</i></span></span><i>(T6)</i></a></li><li><a href="tools.html#r-T7"><span><span class="ket">&#124;+⟩</span> = 0.7071 × <span class="ket">&#124;0⟩</span> + 0.7071 × <span class="ket">&#124;1⟩</span> and <span class="ket">&#124;−⟩</span> = 0.7071 × <span class="ket">&#124;0⟩</span> − 0.7071 × <span class="ket">&#124;1⟩</span></span><i>(T7)</i></a></li><li><a href="tools.html#r-T8"><span><span class="ket">⟨a&#124;b⟩</span> = mirror of a<sub>1</sub> × b<sub>1</sub> + mirror of a<sub>2</sub> × b<sub>2</sub></span><i>(T8)</i></a></li><li><a href="tools.html#r-T9"><span>I = <span class="mx" role="img" aria-label="1, 0; 0, 1" style="--c:2"><i>1</i><i>0</i><i>0</i><i>1</i></span>, X = <span class="mx" role="img" aria-label="0, 1; 1, 0" style="--c:2"><i>0</i><i>1</i><i>1</i><i>0</i></span>, Y = <span class="mx" role="img" aria-label="0, −i; i, 0" style="--c:2"><i>0</i><i>−i</i><i>i</i><i>0</i></span>, Z = <span class="mx" role="img" aria-label="1, 0; 0, −1" style="--c:2"><i>1</i><i>0</i><i>0</i><i>−1</i></span></span><i>(T9)</i></a></li><li><a href="tools.html#r-T10"><span>H = 0.7071 × <span class="mx" role="img" aria-label="1, 1; 1, −1" style="--c:2"><i>1</i><i>1</i><i>1</i><i>−1</i></span> and S = <span class="mx" role="img" aria-label="1, 0; 0, i" style="--c:2"><i>1</i><i>0</i><i>0</i><i>i</i></span></span><i>(T10)</i></a></li><li><a href="tools.html#r-T11"><span>X × Z = −Z × X</span><i>(T11)</i></a></li><li><a href="tools.html#r-T12"><span>H × X × H = Z and H × Z × H = X</span><i>(T12)</i></a></li><li><a href="tools.html#r-T13"><span>a gate changes no overlap: the overlap of U × <span class="ket">&#124;a⟩</span> and U × <span class="ket">&#124;b⟩</span> is <span class="ket">⟨a&#124;b⟩</span></span><i>(T13)</i></a></li><li><a href="tools.html#r-T14"><span>overlap of two sums of labels = sum of (mirror of the first number × second number) over the labels that both have</span><i>(T14)</i></a></li><li><a href="tools.html#r-T15"><span>CNOT from qubit 1 to qubit 2: <span class="ket">&#124;00⟩</span> → <span class="ket">&#124;00⟩</span>, <span class="ket">&#124;01⟩</span> → <span class="ket">&#124;01⟩</span>, <span class="ket">&#124;10⟩</span> → <span class="ket">&#124;11⟩</span>, <span class="ket">&#124;11⟩</span> → <span class="ket">&#124;10⟩</span></span><i>(T15)</i></a></li><li><a href="tools.html#r-T16"><span>the answers of S: +1 leaves (I + S) ÷ 2 × <span class="ket">&#124;ψ⟩</span>, and −1 leaves (I − S) ÷ 2 × <span class="ket">&#124;ψ⟩</span>. The chance is the size squared of what is left</span><i>(T16)</i></a></li><li><a href="tools.html#r-T17"><span>0 + 0 = 0, 0 + 1 = 1, 1 + 1 = 0</span><i>(T17)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=81c59757"></script>
+</body>
+</html>

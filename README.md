@@ -6,14 +6,15 @@ Each topic is told as a small story first, with people doing things in it (you t
 
 ## What is written so far
 
-The site has ten shelves and a page for every topic I plan to cover. Most pages only show their plan for now. Two are written:
+The site has ten shelves and a page for every topic I plan to cover. Most pages only show their plan for now. Three are written:
 
 - A4 Information theory: seven lessons and all five maths parts, with 25 worked examples and practice sums
 - B3 Quantum information theory: twelve lessons and all twelve maths parts, with 60 worked examples and practice sums
+- Error correction, stage 1, quantum codes: seventeen lessons and all twelve maths parts, with 60 worked examples and practice sums
 
-On both of them every lesson, every maths part and every worked example has a scene with two arrows under it. A press on the right arrow plays the next step.
+On all three every lesson, every maths part and every worked example has a scene with two arrows under it. A press on the right arrow plays the next step.
 
-Thirteen pages carry a "Moving in" stamp. Their material (Quantum Computing 101, the Bloch sphere, seven of the machines and a few more) was written earlier in a different look and still has to be moved in.
+Twelve pages carry a "Moving in" stamp. Their material (Quantum Computing 101, the Bloch sphere, seven of the machines and a few more) was written earlier in a different look and still has to be moved in.
 
 ## Every page has five sections
 

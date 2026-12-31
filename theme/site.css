@@ -1367,7 +1367,7 @@ figcaption { margin-top: 18px; color: var(--mute); font-size: 15px; line-height:
 
 /* the scenes of the worked examples. stage.py gives every piece its place and size, and these rules its look */
 .kit { position: relative; }
-.kit > *, .k-tab > *, .k-grid > *, .k-top, .k-out { position: absolute; }
+.kit > *, .k-tab > *, .k-grid > *, .k-row > *, .k-cnot > *, .k-top, .k-out { position: absolute; }
 .kit i { font-style: normal; }
 .c-p { --c: var(--paper); }
 .c-y { --c: #E0A82E; }
@@ -1464,6 +1464,62 @@ figcaption { margin-top: 18px; color: var(--mute); font-size: 15px; line-height:
 .k-flag { width: max(2px, .5cqi); margin-left: -.25cqi; background: var(--c); }
 .k-flag .k-card { position: absolute; left: 50%; bottom: 100%; }
 .k-wedge { background: var(--c) var(--rib) 0 0 / 256px; clip-path: polygon(0 100%, 100% 0, 100% 100%); }
+
+/* the qubits of a code, the badge of an error, and strings of letters with one colour for each letter */
+.k-dot.round, .k-disc, .k-badge { border-radius: 50%; }
+.k-disc, .k-badge { display: grid; place-items: center; white-space: nowrap; }
+.k-disc {
+  background: var(--c) var(--rib) 0 0 / 256px;
+  box-shadow: inset 0 0 0 2px rgba(40, 22, 4, .3), 0 3px 4px rgba(20, 10, 0, .5);
+  color: var(--on, var(--ink));
+  font: 700 clamp(10px, 2.9cqi, 18px)/1 var(--head);
+}
+.k-disc.c-_ { background: rgba(40, 22, 4, .25); box-shadow: none; }
+.k-disc.lit-y { outline: max(2px, .6cqi) solid var(--paper); outline-offset: .3cqi; }
+.k-disc.lit-r { outline: max(3px, .8cqi) dashed #F9B7A4; outline-offset: .3cqi; }
+.k-disc.lit-g { outline: max(2px, .6cqi) solid #B9E0A5; outline-offset: .3cqi; }
+.k-badge {
+  z-index: 2;
+  min-width: 17px; min-height: 17px;
+  background: var(--red);
+  box-shadow: 0 0 0 max(1.5px, .35cqi) var(--paper), 0 2px 4px rgba(20, 10, 0, .6);
+  color: var(--paper);
+  font: 700 clamp(11px, 3cqi, 18px)/1 var(--head);
+  transform: translate(-50%, -50%);
+}
+.k-badge.repair { background: #3F7A36; }
+.k-let {
+  display: grid;
+  place-items: center;
+  border-radius: 2px;
+  background: var(--paper) var(--grain) 0 0 / 320px;
+  box-shadow: 0 1px 2px rgba(20, 10, 0, .5);
+  color: var(--ink);
+  font: 700 clamp(9px, 2.9cqi, 18px)/1 var(--head);
+}
+.k-let.l-x { background: #D9795A var(--rib) 0 0 / 256px; }
+.k-let.l-z { background: #8FBBD3 var(--rib) 0 0 / 256px; }
+.k-let.l-y { background: #8DB877 var(--rib) 0 0 / 256px; }
+.k-let.l-1 { background: #E0A82E var(--rib) 0 0 / 256px; }
+.k-let.l-2 { background: #8FBBD3 var(--rib) 0 0 / 256px; }
+.k-let.l-i, .k-let.l-0, .k-let.l-· { background: rgba(40, 22, 4, .34); box-shadow: inset 0 0 0 1px rgba(251, 247, 236, .22); color: rgba(251, 247, 236, .72); }
+.k-row { border-radius: 2px; }
+.k-row.lit-y, .k-let.lit-y { outline: max(2px, .5cqi) solid var(--paper); outline-offset: .25cqi; }
+.k-row.lit-r, .k-let.lit-r { outline: max(2px, .6cqi) dashed #F9B7A4; outline-offset: .25cqi; }
+.k-row.lit-g, .k-let.lit-g { outline: max(2px, .5cqi) solid #B9E0A5; outline-offset: .25cqi; }
+
+/* a circuit: one line for each qubit, with boxes, CNOTs and readings on it */
+.k-wire { height: max(1.5px, .35cqi); margin-top: calc(max(1.5px, .35cqi) / -2); background: rgba(251, 247, 236, .75); }
+.k-down { left: calc(max(2px, .5cqi) / -2); width: max(2px, .5cqi); background: var(--paper); }
+.k-ctl, .k-tgt { left: 0; border-radius: 50%; transform: translate(-50%, -50%); }
+.k-ctl { width: 2.3cqi; height: 2.3cqi; background: var(--paper); }
+.k-tgt {
+  width: 4.4cqi; height: 4.4cqi;
+  border: max(2px, .5cqi) solid var(--paper);
+  background: linear-gradient(var(--paper), var(--paper)) 50% 50% / 100% max(2px, .5cqi) no-repeat, linear-gradient(var(--paper), var(--paper)) 50% 50% / max(2px, .5cqi) 100% no-repeat, var(--stage-dark);
+}
+.k-cnot.lit-y .k-tgt, .k-cnot.lit-y .k-ctl { box-shadow: 0 0 0 max(2px, .6cqi) #E0A82E; }
+.k-dial svg { width: 74%; height: auto; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 
 /* the three circles of the Hamming code. A red frame means that a circle holds an odd number of 1s */
 .k-circle { border: max(2px, .5cqi) solid var(--c); border-radius: 50%; background: color-mix(in srgb, var(--c) 20%, transparent); }

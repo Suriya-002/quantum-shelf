@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The maths, part 1 · Stage 1, quantum codes · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=41ad0a8b">
+<link rel="stylesheet" href="../../theme/site.css?v=b821bade">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Error correction</a><span aria-hidden="true">›</span><a href="index.html">Stage 1, quantum codes</a><span aria-hidden="true">›</span><span>The maths</span></nav><p class="title">Stage 1, quantum codes</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Steps in part 1</p><ol><li><a href="#step-1"><i>1</i>A clean run</a></li><li><a href="#step-2"><i>2</i>Where the first error comes</a></li><li><a href="#step-3"><i>3</i>Two quick estimates</a></li><li><a href="#step-4"><i>4</i>How long may a program be?</a></li><li><a href="#step-5"><i>5</i>Many runs in place of long ones</a></li><li><a href="#step-6"><i>6</i>Three copies and a vote</a></li><li><a href="#step-7"><i>7</i>When a vote helps at all</a></li><li><a href="#step-8"><i>8</i>Larger crowds</a></li><li><a href="#step-9"><i>9</i>An arrow that drifts</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html" aria-current="page"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 1 of 12</span>
+<p class="kicker">The maths</p>
+<h1>The odds: clean runs, three copies and a drifting arrow</h1>
+<p>This part puts numbers on lessons 1 to 5. It works out how many runs of a program come through without an error, how long a program may be, what a vote among three copies is worth, and what happens to an arrow that drifts by a little in every step. Nothing here is about quantum states yet, so chances and logarithms are all you need.</p>
+<h2 id="step-1"><i>Step 1</i><span>A clean run</span></h2>
+<p>Your program has n gates, each gate goes wrong with the chance p, and what happens at one gate has nothing to do with what happens at the others. A run is clean if all n gates go well. That is (T1).</p>
+<div class="slip" id="r-1"><span>chance of a clean run = (1 − p)<sup>n</sup></span><b>(1)</b></div>
+
+<p>Take p = 0.002 and n = 1,000 and work it out with a logarithm.</p>
+<ol>
+<li>By (T5), log<sub>10</sub> (0.998<sup>1,000</sup>) = 1,000 × log<sub>10</sub> 0.998 = 1,000 × (−0.00086946) = −0.86946.</li>
+<li>Undo the logarithm: 10<sup>−0.86946</sup> = 0.135.</li>
+</ol>
+<p>So 135 runs in 1,000 are clean. Here is the same machine with programs of other lengths.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>Gates n</th>
+<th>n × p</th>
+<th>Clean runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50</td>
+<td>0.1</td>
+<td>0.905</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0.2</td>
+<td>0.819</td>
+</tr>
+<tr>
+<td>500</td>
+<td>1</td>
+<td>0.368</td>
+</tr>
+<tr>
+<td>1,000</td>
+<td>2</td>
+<td>0.135</td>
+</tr>
+<tr>
+<td>5,000</td>
+<td>10</td>
+<td>0.000045</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="step-2"><i>Step 2</i><span>Where the first error comes</span></h2>
+<p>On average, how many gates do you get through until the first error? Call that average m, and count the gate with the error too.</p>
+<ol>
+<li>You always do the first gate, so there is a 1 in m for certain.</li>
+<li>With the chance 1 − p the first gate goes well. Then you stand in front of the same kind of program again and have m more gates to go on average.</li>
+<li>So m = 1 + (1 − p) × m.</li>
+<li>Multiply the bracket out: m = 1 + m − p × m.</li>
+<li>Take m away on both sides: 0 = 1 − p × m, so p × m = 1.</li>
+</ol>
+<div class="slip odd" id="r-2"><span>first error after 1 ÷ p gates on average</span><b>(2)</b></div>
+
+<p>With p = 0.002 that is 500 gates. It is an average, and the table shows that 368 runs in 1,000 get past 500 gates without an error.</p>
+<h2 id="step-3"><i>Step 3</i><span>Two quick estimates</span></h2>
+<p>By (T2) the chance that at least one gate goes wrong is at most n × p. The clean runs are the rest.</p>
+<div class="slip" id="r-3"><span>clean runs ≥ 1 − n × p</span><b>(3)</b></div>
+
+<p>For 50 gates this gives at least 0.9, and the exact value is 0.905. For 1,000 gates it gives at least −1, which is true and says nothing. So use it only while n × p is well below 1.</p>
+<p>When n × p is exactly 1, the share of clean runs is nearly the same number for every machine. With n = 10 and p = 0.1 it is 0.349, with n = 100 and p = 0.01 it is 0.366, and with n = 1,000 and p = 0.001 it is 0.368, and from there on it hardly moves. So a program with 1 ÷ p gates comes through clean about 37 times in 100.</p>
+<h2 id="step-4"><i>Step 4</i><span>How long may a program be?</span></h2>
+<p>You want at least the share c of your runs to be clean. Set (1) equal to c and solve for n.</p>
+<ol>
+<li>(1 − p)<sup>n</sup> = c.</li>
+<li>Take the logarithm on both sides: n × log (1 − p) = log c, by (T5).</li>
+<li>Divide by log (1 − p).</li>
+</ol>
+<div class="slip odd" id="r-4"><span>longest program = log c ÷ log (1 − p)</span><b>(4)</b></div>
+
+<p>For half of the runs and p = 0.002 it is 0.30103 ÷ 0.00086946 = 346 gates. Now turn it around. Your program needs a billion gates, which is 10<sup>9</sup>, and half of the runs should be clean. How small must p be?</p>
+<ol>
+<li>By step 2 of the list above, log<sub>10</sub> (1 − p) = −0.30103 ÷ 10<sup>9</sup> = −3.0103 × 10<sup>−10</sup>.</li>
+<li>For a small p there is a short way to get p back. Look at two values from a calculator: log<sub>10</sub> 0.999 = −0.0004345 and log<sub>10</sub> 0.9999 = −0.00004343. In both cases the result is −0.434 times p, and it stays like that for every smaller p.</li>
+<li>So p = 3.0103 × 10<sup>−10</sup> ÷ 0.4343 = 6.93 × 10<sup>−10</sup>.</li>
+</ol>
+<div class="slip" id="r-5"><span>for small p: log<sub>10</sub> (1 − p) is about −0.4343 × p</span><b>(5)</b></div>
+
+<p>That is seven errors in ten billion gates. A machine with one error in a thousand gates is more than a million times away from it.</p>
+<h2 id="step-5"><i>Step 5</i><span>Many runs in place of long ones</span></h2>
+<p>If only the share c of your runs is clean, how many runs do you need until one of them is? This is Step 2 again. There an event came with the chance p in every step, and here a clean run comes with the chance c in every run.</p>
+<div class="slip odd" id="r-6"><span>runs until the first clean one = 1 ÷ c on average</span><b>(6)</b></div>
+
+<p>For 1,000 gates that is 1 ÷ 0.135 = 7.4 runs. For 5,000 gates it is about 22,000 runs, and the machine does not tell you which of them it was.</p>
+<h2 id="step-6"><i>Step 6</i><span>Three copies and a vote</span></h2>
+<p>Send a bit three times. Each copy is flipped with the chance p, and your friend goes with the majority. He is wrong if two or three copies are flipped.</p>
+<ol>
+<li>By (T4), exactly two flips have the chance C(3, 2) × p<sup>2</sup> × (1 − p) = 3 × p<sup>2</sup> × (1 − p).</li>
+<li>Three flips have the chance p<sup>3</sup>.</li>
+<li>The two cases cannot happen together, so add them: 3 × p<sup>2</sup> × (1 − p) + p<sup>3</sup>.</li>
+<li>Multiply the bracket out: 3 × p<sup>2</sup> − 3 × p<sup>3</sup> + p<sup>3</sup> = 3 × p<sup>2</sup> − 2 × p<sup>3</sup>.</li>
+</ol>
+<div class="slip" id="r-7"><span>a vote among three is wrong with the chance P = 3 × p<sup>2</sup> − 2 × p<sup>3</sup></span><b>(7)</b></div>
+
+<figure data-scene="steps" data-story id="scene-1" data-stops="0 1 2 3 4">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:47.0cqi">
+<span class="k-row" data-on="0" style="left:0cqi;top:0cqi;width:17.8cqi;height:5.4cqi"><i class="k-let l-0" style="left:0cqi;top:0cqi;width:5.4cqi;height:5.4cqi">0</i><i class="k-let l-0" style="left:6.2cqi;top:0cqi;width:5.4cqi;height:5.4cqi">0</i><i class="k-let l-0" style="left:12.4cqi;top:0cqi;width:5.4cqi;height:5.4cqi">0</i></span>
+<span class="k-row" data-on="0" style="left:0cqi;top:9.6cqi;width:17.8cqi;height:5.4cqi"><i class="k-let l-1" style="left:0cqi;top:0cqi;width:5.4cqi;height:5.4cqi">1</i><i class="k-let l-0" style="left:6.2cqi;top:0cqi;width:5.4cqi;height:5.4cqi">0</i><i class="k-let l-0" style="left:12.4cqi;top:0cqi;width:5.4cqi;height:5.4cqi">0</i></span>
+<span class="k-row" data-on="0" style="left:0cqi;top:15.8cqi;width:17.8cqi;height:5.4cqi"><i class="k-let l-0" style="left:0cqi;top:0cqi;width:5.4cqi;height:5.4cqi">0</i><i class="k-let l-1" style="left:6.2cqi;top:0cqi;width:5.4cqi;height:5.4cqi">1</i><i class="k-let l-0" style="left:12.4cqi;top:0cqi;width:5.4cqi;height:5.4cqi">0</i></span>
+<span class="k-row" data-on="0" style="left:0cqi;top:22cqi;width:17.8cqi;height:5.4cqi"><i class="k-let l-0" style="left:0cqi;top:0cqi;width:5.4cqi;height:5.4cqi">0</i><i class="k-let l-0" style="left:6.2cqi;top:0cqi;width:5.4cqi;height:5.4cqi">0</i><i class="k-let l-1" style="left:12.4cqi;top:0cqi;width:5.4cqi;height:5.4cqi">1</i></span>
+<span class="k-row" data-on="0" style="left:0cqi;top:31cqi;width:17.8cqi;height:5.4cqi"><i class="k-let l-0" style="left:0cqi;top:0cqi;width:5.4cqi;height:5.4cqi">0</i><i class="k-let l-1" style="left:6.2cqi;top:0cqi;width:5.4cqi;height:5.4cqi">1</i><i class="k-let l-1" style="left:12.4cqi;top:0cqi;width:5.4cqi;height:5.4cqi">1</i></span>
+<span class="k-word" data-on="0" style="left:21cqi;top:32cqi">and 101, 110, 111</span>
+<span class="k-card" data-on="1" style="left:21cqi;top:0.6cqi">0.9 × 0.9 × 0.9 = 0.729</span>
+<span class="k-card" data-on="2" style="left:21cqi;top:15.6cqi">3 × 0.1 × 0.9 × 0.9 = 0.243</span>
+<span class="k-card" data-on="3" style="left:21cqi;top:37cqi">3 × 0.1 × 0.1 × 0.9 = 0.027</span>
+<span class="k-rail" data-on="4" style="left:0cqi;top:41.6cqi;width:86.8cqi"></span>
+<span class="k-part c-g" data-on="4" style="left:0cqi;top:41.6cqi;width:84.37cqi">right 0.972</span>
+<span class="k-part c-r" data-on="4" style="left:84.37cqi;top:41.6cqi;width:2.43cqi"></span>
+</div>
+</div>
+</div>
+<span class="scene-note" data-on="4">0.028</span>
+</div>
+<ol class="script" hidden><li>A 1 marks a flipped copy. There are eight patterns, and each copy is flipped with the chance 0.1.</li><li>In one pattern no copy is flipped. The vote is right.</li><li>In three patterns one copy is flipped. The two good ones outvote it, so the vote is still right.</li><li>In three patterns two copies are flipped, and now the bad ones have the majority.</li><li>With three flips, which happens once in 1,000, that makes 0.028 for a wrong vote. A single copy would be wrong with 0.1.</li></ol>
+<figcaption>The eight patterns for three copies with p = 0.1, sorted by the number of flips.</figcaption>
+</figure>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>One copy, p</th>
+<th>Vote among three, P</th>
+<th>Better by a factor of</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.3</td>
+<td>0.216</td>
+<td>1.4</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>0.028</td>
+<td>3.6</td>
+</tr>
+<tr>
+<td>0.01</td>
+<td>0.000298</td>
+<td>34</td>
+</tr>
+<tr>
+<td>0.001</td>
+<td>0.000002998</td>
+<td>334</td>
+</tr>
+</tbody>
+</table></div>
+<p>So the better your copies already are, the more the vote helps. For small p the second term hardly counts, and P is about 3 × p<sup>2</sup>.</p>
+<h2 id="step-7"><i>Step 7</i><span>When a vote helps at all</span></h2>
+<p>The vote is worth it if P is smaller than p.</p>
+<ol>
+<li>Write the condition: 3 × p<sup>2</sup> − 2 × p<sup>3</sup> &lt; p.</li>
+<li>Divide by p, which is above 0: 3 × p − 2 × p<sup>2</sup> &lt; 1.</li>
+<li>Bring everything to the right side: 0 &lt; 1 − 3 × p + 2 × p<sup>2</sup>.</li>
+<li>The right side is a product, (1 − p) × (1 − 2 × p). Multiply it out to check: 1 − 2 × p − p + 2 × p<sup>2</sup>.</li>
+<li>The bracket 1 − p is above 0. So the product is above 0 as long as 1 − 2 × p is, which means p &lt; 0.5.</li>
+</ol>
+<div class="slip odd" id="r-8"><span>a vote among three helps if p < 0.5, and it makes things worse if p > 0.5</span><b>(8)</b></div>
+
+<p>This is the first threshold of the course. It sits at one half because a copy that is wrong more often than right is a bad witness, and three bad witnesses are worse than one.</p>
+<h2 id="step-8"><i>Step 8</i><span>Larger crowds</span></h2>
+<p>With n copies, where n is odd, the vote is wrong if more than half of them are flipped. Add up (T4) over all those numbers of flips.</p>
+<div class="slip" id="r-9"><span>a vote among n is wrong with the chance P = sum over k above n ÷ 2 of C(n, k) × p<sup>k</sup> × (1 − p)<sup>n − k</sup></span><b>(9)</b></div>
+
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>Copies</th>
+<th>p = 0.1</th>
+<th>p = 0.3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.1</td>
+<td>0.3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.028</td>
+<td>0.216</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.00856</td>
+<td>0.163</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0.00273</td>
+<td>0.126</td>
+</tr>
+<tr>
+<td>11</td>
+<td>0.000296</td>
+<td>0.0782</td>
+</tr>
+<tr>
+<td>21</td>
+<td>0.00000135</td>
+<td>0.0264</td>
+</tr>
+</tbody>
+</table></div>
+<p>For p = 0.1 every two extra copies make a wrong vote about three times rarer. For p = 0.3 they help much less, but they still help, and with 1,001 copies even that line is as good as perfect. Below one half you can always get as good as you like by taking more copies.</p>
+<h2 id="step-9"><i>Step 9</i><span>An arrow that drifts</span></h2>
+<p>Now for the kind of error that an ordinary bit does not have. A qubit in 0 is turned by the angle δ (the letter is called delta) in every step, always in the same direction. After m steps the arrow stands at the angle m × δ. A turn by an angle θ takes 0 into a state whose number at <span class="ket">&#124;1⟩</span> has the size sin (θ ÷ 2), where sin is the sine that your calculator gives for an angle. Part 4 looks at this table more closely. The chance to read a 1 is the size squared of that number.</p>
+<div class="slip odd" id="r-10"><span>no checks for m steps: wrong with the chance sin<sup>2</sup> (m × δ ÷ 2)</span><b>(10)</b></div>
+
+<p>With δ = 1 degree and m = 90 the angle is 90 degrees, and sin<sup>2</sup> (45°) = 0.5. So after 90 small steps the qubit is as good as random.</p>
+<p>Now suppose something looks at the qubit after every step and asks whether it is still in 0, and assume that it is allowed to do that. After one step the answer is &ldquo;no&rdquo; with the chance sin<sup>2</sup> (0.5°) = 0.0000762. If the answer is &ldquo;yes&rdquo;, the qubit is back in 0, and the drift starts from nothing again. So by (T2) the chance that something goes wrong in 90 steps is at most 90 × 0.0000762 = 0.0069.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th></th>
+<th>Wrong after 90 steps of 1 degree</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nobody looks</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>somebody asks after every step</td>
+<td>at most 0.0069</td>
+</tr>
+</tbody>
+</table></div>
+<p>An ordinary computer does this with every bit all the time. For a qubit you may not ask that question, because it would destroy a superposition, and the codes of the next parts are a way to ask it without doing that.</p>
+<div class="pager"><a class="btn slab" href="tools.html">Maths you need first</a><a class="btn go slab" href="examples-1.html">Worked examples <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results" data-spy><p>Results so far</p><ul><li><a href="maths-1.html#r-1"><span>chance of a clean run = (1 − p)<sup>n</sup></span><i>(1)</i></a></li><li><a href="maths-1.html#r-2"><span>first error after 1 ÷ p gates on average</span><i>(2)</i></a></li><li><a href="maths-1.html#r-3"><span>clean runs ≥ 1 − n × p</span><i>(3)</i></a></li><li><a href="maths-1.html#r-4"><span>longest program = log c ÷ log (1 − p)</span><i>(4)</i></a></li><li><a href="maths-1.html#r-5"><span>for small p: log<sub>10</sub> (1 − p) is about −0.4343 × p</span><i>(5)</i></a></li><li><a href="maths-1.html#r-6"><span>runs until the first clean one = 1 ÷ c on average</span><i>(6)</i></a></li><li><a href="maths-1.html#r-7"><span>a vote among three is wrong with the chance P = 3 × p<sup>2</sup> − 2 × p<sup>3</sup></span><i>(7)</i></a></li><li><a href="maths-1.html#r-8"><span>a vote among three helps if p < 0.5, and it makes things worse if p > 0.5</span><i>(8)</i></a></li><li><a href="maths-1.html#r-9"><span>a vote among n is wrong with the chance P = sum over k above n ÷ 2 of C(n, k) × p<sup>k</sup> × (1 − p)<sup>n − k</sup></span><i>(9)</i></a></li><li><a href="maths-1.html#r-10"><span>no checks for m steps: wrong with the chance sin<sup>2</sup> (m × δ ÷ 2)</span><i>(10)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=81c59757"></script>
+</body>
+</html>

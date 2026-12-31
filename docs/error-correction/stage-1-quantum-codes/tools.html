@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maths you need first · Stage 1, quantum codes · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=41ad0a8b">
+<link rel="stylesheet" href="../../theme/site.css?v=b821bade">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Error correction</a><span aria-hidden="true">›</span><a href="index.html">Stage 1, quantum codes</a><span aria-hidden="true">›</span><span>Maths you need first</span></nav><p class="title">Stage 1, quantum codes</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Tools</p><ol><li><a href="#tool-1"><i>1</i>Chance</a></li><li><a href="#tool-2"><i>2</i>Counting choices</a></li><li><a href="#tool-3"><i>3</i>Logarithms</a></li><li><a href="#tool-4"><i>4</i>The state of a qubit as a column</a></li><li><a href="#tool-5"><i>5</i>A table acting on a column</a></li><li><a href="#tool-6"><i>6</i>One table after another</a></li><li><a href="#tool-7"><i>7</i>A table laid on its side</a></li><li><a href="#tool-8"><i>8</i>Several qubits, written with labels</a></li><li><a href="#tool-9"><i>9</i>A question with two answers</a></li><li><a href="#tool-10"><i>10</i>Even and odd</a></li><li><a href="#tool-11"><i>11</i>Rows that say something new</a></li><li><a href="#tool-12"><i>12</i>Strings of letters</a></li><li><a href="#tool-13"><i>13</i>Ordinary codes in one table</a></li><li><a href="#tool-14"><i>14</i>How many strings have a given share of 1s</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html" aria-current="page"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">14 tools</span>
+<p class="kicker">Before the maths</p>
+<h1>Maths you need first</h1>
+<p>This page uses fourteen tools, and each of them is built here from the beginning. The first three are about chances and counting, and maths parts 1 and 10 need nothing more. Tools 4 to 9 are about states and gates, and together with the short tool 10 they are enough for parts 2 to 5. Tools 10 to 12 deal with rows of bits and rows of letters, which is how checks are written, and you need all three from part 6 on. Tool 13 is about ordinary codes and is used in part 8, and tool 14 is used only in part 9.</p>
+<h2 id="tool-1"><i>Tool 1</i><span>Chance</span></h2>
+<p>A chance is a number from 0 to 1. If a gate goes wrong with the chance 0.02, then in 100 tries you expect about 2 bad ones.</p>
+<p>Rule 1a says that a thing which happens with the chance p fails to happen with the chance 1 − p, because one of the two has to be the case. So that gate goes well with the chance 0.98.</p>
+<p>Rule 1b says that for two things that have nothing to do with each other you multiply. Run the gate twice, 100 times over. In 98 of the runs the first gate goes well, and of those 98 runs the second gate goes well in 98 out of 100, so in 98 × 0.98 = 96.04 of them. As a chance that is 0.98 × 0.98 = 0.9604. A third gate multiplies this by 0.98 once more, and so on.</p>
+<div class="slip" id="r-T1"><span>chance that n steps all go well = (1 − p)<sup>n</sup></span><b>(T1)</b></div>
+
+<p>Rule 1c says that for two things that cannot happen together you add. A run cannot have its first error at gate one and also at gate two, so the chances of those two cases are added.</p>
+<p>If you only want to know roughly how likely it is that at least one of n steps goes wrong, there is a quick way. Count the bad runs of the first step, then those of the second step, and so on, and add them all up. A run in which two steps went wrong is counted twice, so the sum is never too small.</p>
+<div class="slip odd" id="r-T2"><span>chance that at least one of n steps goes wrong ≤ n × p</span><b>(T2)</b></div>
+
+<p>For the two gates it gives at most 0.04, and the exact value is 1 − 0.9604 = 0.0396.</p>
+<h2 id="tool-2"><i>Tool 2</i><span>Counting choices</span></h2>
+<p>You have three qubits and want to pick two of them. You can take qubits 1 and 2, or 1 and 3, or 2 and 3, so there are three ways. For larger numbers you do not want to write them all down, so count like this. For the first pick from seven qubits you have 7 possibilities and for the second one 6 are left, which makes 7 × 6 = 42. But you have counted every pair twice, once in each order, so there are 42 ÷ 2 = 21 pairs. If you pick three, every group is counted in 3 × 2 × 1 = 6 orders, so there are 7 × 6 × 5 ÷ 6 = 35.</p>
+<div class="slip" id="r-T3"><span>C(n, k) = (n × (n − 1) × …, with k factors) ÷ (k × (k − 1) × … × 1)</span><b>(T3)</b></div>
+
+<p>You read C(7, 2) as &ldquo;seven choose two&rdquo;. Now let each of n qubits have an error with the chance p. How likely is it that exactly k of them have one? Take one group of k qubits. By rule 1b they all have an error with the chance p<sup>k</sup>, and the other n − k have none with the chance (1 − p)<sup>n − k</sup>. There are C(n, k) such groups, no two of them can be the case together, so by rule 1c you add that many equal numbers.</p>
+<div class="slip odd" id="r-T4"><span>chance of exactly k errors = C(n, k) × p<sup>k</sup> × (1 − p)<sup>n − k</sup></span><b>(T4)</b></div>
+
+<p>With three qubits and p = 0.1, exactly two errors have the chance 3 × 0.1 × 0.1 × 0.9 = 0.027.</p>
+<h2 id="tool-3"><i>Tool 3</i><span>Logarithms</span></h2>
+<p>How often do you have to multiply 10 by itself to get 1,000? Three times, since 10 × 10 × 10 = 1,000. That number is called the logarithm, and you write log<sub>10</sub> 1,000 = 3. The small number says what is being multiplied, so log<sub>2</sub> 8 = 3, because 2 × 2 × 2 = 8. A number below 1 has a logarithm below 0, for example log<sub>10</sub> 0.01 = −2, because 0.01 is 1 divided by 10 twice.</p>
+<p>Rule 3a says that the logarithm turns a product into a sum: log (a × b) = log a + log b. If a is a row of tens and b is another row of tens, the product has all of them, so the counts are added. When you multiply a by itself n times, the rule is used n − 1 times, and that gives the form that is needed most.</p>
+<div class="slip" id="r-T5"><span>log (a<sup>n</sup>) = n × log a</span><b>(T5)</b></div>
+
+<p>This is how you get a number out of an exponent. Let 0.998<sup>n</sup> = 0.5, and find n.</p>
+<ol>
+<li>Take the logarithm on both sides: log<sub>10</sub> (0.998<sup>n</sup>) = log<sub>10</sub> 0.5.</li>
+<li>By (T5) the left side is n × log<sub>10</sub> 0.998, so n × (−0.00086946) = −0.30103.</li>
+<li>Divide: n = 0.30103 ÷ 0.00086946 = 346.2.</li>
+</ol>
+<h2 id="tool-4"><i>Tool 4</i><span>The state of a qubit as a column</span></h2>
+<p>A state is written as a column of two numbers. The upper one belongs to 0 and the lower one to 1. The bar and the pointed bracket around a name say that it is a state.</p>
+<div class="slip odd" id="r-T6"><span><span class="ket">&#124;0⟩</span> = <span class="mx" role="img" aria-label="1; 0" style="--c:1"><i>1</i><i>0</i></span>, <span class="ket">&#124;1⟩</span> = <span class="mx" role="img" aria-label="0; 1" style="--c:1"><i>0</i><i>1</i></span>, and a × <span class="ket">&#124;0⟩</span> + b × <span class="ket">&#124;1⟩</span> = <span class="mx" role="img" aria-label="a; b" style="--c:1"><i>a</i><i>b</i></span></span><b>(T6)</b></div>
+
+<p>You add two columns place by place, and a number in front of a column multiplies both places. The numbers in a column may contain i, the number with i × i = −1. Turning the sign of the i part over gives the mirror of a number, so the mirror of 3 + 4i is 3 − 4i. A number times its mirror is its size squared, here 9 + 16 = 25, and for an ordinary number that is its square. A reading along Z gives 0 with the chance that is the size squared of a, and 1 with the size squared of b, so for every state the two have to add up to 1.</p>
+<p>Two states come up all the time. Their number is the root of one half, 0.7071, and 0.7071 × 0.7071 is taken as exactly 0.5.</p>
+<div class="slip" id="r-T7"><span><span class="ket">&#124;+⟩</span> = 0.7071 × <span class="ket">&#124;0⟩</span> + 0.7071 × <span class="ket">&#124;1⟩</span> and <span class="ket">&#124;−⟩</span> = 0.7071 × <span class="ket">&#124;0⟩</span> − 0.7071 × <span class="ket">&#124;1⟩</span></span><b>(T7)</b></div>
+
+<p>The overlap of two states says how much they have in common. Multiply the mirror of each number in the first column by the number at the same place in the second one, and add up.</p>
+<div class="slip odd" id="r-T8"><span><span class="ket">⟨a&#124;b⟩</span> = mirror of a<sub>1</sub> × b<sub>1</sub> + mirror of a<sub>2</sub> × b<sub>2</sub></span><b>(T8)</b></div>
+
+<p>The overlap of a state with itself is 1. If the overlap of two states is 0 they are opposites, and a reading can tell them apart for certain. For plus and minus it is 0.5 − 0.5 = 0. In all other cases a qubit in <span class="ket">&#124;b⟩</span> passes a test for <span class="ket">&#124;a⟩</span> with the chance that is the size squared of <span class="ket">⟨a&#124;b⟩</span>.</p>
+<h2 id="tool-5"><i>Tool 5</i><span>A table acting on a column</span></h2>
+<p>A gate is a square table of numbers. To let it act on a column, take the first row of the table, multiply its numbers by the numbers of the column place by place, and add up. That is the upper number of the result. The second row gives the lower one.</p>
+<div class="slip"><span><span class="mx" role="img" aria-label="0, 1; 1, 0" style="--c:2"><i>0</i><i>1</i><i>1</i><i>0</i></span> × <span class="mx" role="img" aria-label="a; b" style="--c:1"><i>a</i><i>b</i></span> = <span class="mx" role="img" aria-label="0 × a + 1 × b; 1 × a + 0 × b" style="--c:1"><i>0 × a + 1 × b</i><i>1 × a + 0 × b</i></span> = <span class="mx" role="img" aria-label="b; a" style="--c:1"><i>b</i><i>a</i></span></span></div>
+
+<p>So this table trades the two numbers, and it is the X gate. These are the gates of this page.</p>
+<div class="slip odd" id="r-T9"><span>I = <span class="mx" role="img" aria-label="1, 0; 0, 1" style="--c:2"><i>1</i><i>0</i><i>0</i><i>1</i></span>, X = <span class="mx" role="img" aria-label="0, 1; 1, 0" style="--c:2"><i>0</i><i>1</i><i>1</i><i>0</i></span>, Y = <span class="mx" role="img" aria-label="0, −i; i, 0" style="--c:2"><i>0</i><i>−i</i><i>i</i><i>0</i></span>, Z = <span class="mx" role="img" aria-label="1, 0; 0, −1" style="--c:2"><i>1</i><i>0</i><i>0</i><i>−1</i></span></span><b>(T9)</b></div>
+
+<div class="slip" id="r-T10"><span>H = 0.7071 × <span class="mx" role="img" aria-label="1, 1; 1, −1" style="--c:2"><i>1</i><i>1</i><i>1</i><i>−1</i></span> and S = <span class="mx" role="img" aria-label="1, 0; 0, i" style="--c:2"><i>1</i><i>0</i><i>0</i><i>i</i></span></span><b>(T10)</b></div>
+
+<p>I leaves every state alone. Z leaves the upper number alone and puts a minus sign in front of the lower one, so it turns <span class="ket">&#124;+⟩</span> into <span class="ket">&#124;−⟩</span> and <span class="ket">&#124;−⟩</span> into <span class="ket">&#124;+⟩</span>. H turns <span class="ket">&#124;0⟩</span> into <span class="ket">&#124;+⟩</span>, because its first column is that of <span class="ket">&#124;+⟩</span>, and <span class="ket">&#124;1⟩</span> into <span class="ket">&#124;−⟩</span>.</p>
+<p>A table treats the parts of a sum one by one: a gate on a × <span class="ket">&#124;0⟩</span> + b × <span class="ket">&#124;1⟩</span> gives a times the gate on <span class="ket">&#124;0⟩</span> plus b times the gate on <span class="ket">&#124;1⟩</span>. So you know a gate once you know what it does to <span class="ket">&#124;0⟩</span> and to <span class="ket">&#124;1⟩</span>.</p>
+<h2 id="tool-6"><i>Tool 6</i><span>One table after another</span></h2>
+<p>If you let Z act on a state and then X, you can put the two tables together into one. For the place in row 1 and column 2 of the product, take row 1 of the first table and column 2 of the second table, multiply place by place, and add up. The table on the right acts first.</p>
+<ol>
+<li>X × Z = <span class="mx" role="img" aria-label="0, 1; 1, 0" style="--c:2"><i>0</i><i>1</i><i>1</i><i>0</i></span> × <span class="mx" role="img" aria-label="1, 0; 0, −1" style="--c:2"><i>1</i><i>0</i><i>0</i><i>−1</i></span> = <span class="mx" role="img" aria-label="0, −1; 1, 0" style="--c:2"><i>0</i><i>−1</i><i>1</i><i>0</i></span>.</li>
+<li>Z × X = <span class="mx" role="img" aria-label="1, 0; 0, −1" style="--c:2"><i>1</i><i>0</i><i>0</i><i>−1</i></span> × <span class="mx" role="img" aria-label="0, 1; 1, 0" style="--c:2"><i>0</i><i>1</i><i>1</i><i>0</i></span> = <span class="mx" role="img" aria-label="0, 1; −1, 0" style="--c:2"><i>0</i><i>1</i><i>−1</i><i>0</i></span>.</li>
+<li>The two results differ in every sign.</li>
+</ol>
+<div class="slip odd" id="r-T11"><span>X × Z = −Z × X</span><b>(T11)</b></div>
+
+<p>So the order matters. This one minus sign is behind every code on this page. For the other pairs of letters it is the same, X × Y = −Y × X and Y × Z = −Z × Y. A letter times itself gives I, because doing the same flip twice changes nothing: X × X = Y × Y = Z × Z = I. The table Y is i × X × Z, so up to a number in front, Y is an X and a Z together.</p>
+<p>The H gate also undoes itself, H × H = I, and it changes X into Z.</p>
+<ol>
+<li>H × X = 0.7071 × <span class="mx" role="img" aria-label="1, 1; 1, −1" style="--c:2"><i>1</i><i>1</i><i>1</i><i>−1</i></span> × <span class="mx" role="img" aria-label="0, 1; 1, 0" style="--c:2"><i>0</i><i>1</i><i>1</i><i>0</i></span> = 0.7071 × <span class="mx" role="img" aria-label="1, 1; −1, 1" style="--c:2"><i>1</i><i>1</i><i>−1</i><i>1</i></span>.</li>
+<li>Times H once more: 0.5 × <span class="mx" role="img" aria-label="1, 1; −1, 1" style="--c:2"><i>1</i><i>1</i><i>−1</i><i>1</i></span> × <span class="mx" role="img" aria-label="1, 1; 1, −1" style="--c:2"><i>1</i><i>1</i><i>1</i><i>−1</i></span> = 0.5 × <span class="mx" role="img" aria-label="2, 0; 0, −2" style="--c:2"><i>2</i><i>0</i><i>0</i><i>−2</i></span> = Z.</li>
+</ol>
+<div class="slip" id="r-T12"><span>H × X × H = Z and H × Z × H = X</span><b>(T12)</b></div>
+
+<p>The second half follows from the first one if you put an H on both sides of it.</p>
+<h2 id="tool-7"><i>Tool 7</i><span>A table laid on its side</span></h2>
+<p>Swap the two corners of a table and take the mirror of every number. The result is written with a small cross, M†, and you say &ldquo;M dagger&rdquo;. For X, Y, Z and H nothing changes, and S† = <span class="mx" role="img" aria-label="1, 0; 0, −i" style="--c:2"><i>1</i><i>0</i><i>0</i><i>−i</i></span>.</p>
+<p>When you lay a product on its side, the order turns around, (M × N)† = N† × M†. A column laid on its side is a row, and that row is what stands on the left of an overlap. So the row that belongs to M × <span class="ket">&#124;a⟩</span> is <span class="ket">⟨a&#124;</span> × M†.</p>
+<p>A gate can always be undone, and the table that undoes U is U†, so U† × U = I. For S you can check it: i × (−i) = 1. This has a consequence for overlaps. The overlap of U × <span class="ket">&#124;a⟩</span> with U × <span class="ket">&#124;b⟩</span> is <span class="ket">⟨a&#124;</span> × U† × U × <span class="ket">&#124;b⟩</span>, and the two tables in the middle cancel.</p>
+<div class="slip odd" id="r-T13"><span>a gate changes no overlap: the overlap of U × <span class="ket">&#124;a⟩</span> and U × <span class="ket">&#124;b⟩</span> is <span class="ket">⟨a&#124;b⟩</span></span><b>(T13)</b></div>
+
+<h2 id="tool-8"><i>Tool 8</i><span>Several qubits, written with labels</span></h2>
+<p>Two qubits in 0 and 1 are written <span class="ket">&#124;01⟩</span>, and three qubits have labels with three digits. There are 8 labels for three qubits and 2<sup>n</sup> for n qubits. A state of several qubits is a sum of labels with a number in front of each, for example 0.6 × <span class="ket">&#124;000⟩</span> + 0.8 × <span class="ket">&#124;111⟩</span>, and the size squared of a number is the chance to read that label.</p>
+<p>Two different labels are opposites, and a label with itself has the overlap 1. So in an overlap of two sums only equal labels meet.</p>
+<div class="slip" id="r-T14"><span>overlap of two sums of labels = sum of (mirror of the first number × second number) over the labels that both have</span><b>(T14)</b></div>
+
+<p>A small number under a letter says on which qubit a gate acts. On labels the gates are easy. X<sub>2</sub> turns the second digit over. Z<sub>2</sub> puts a minus sign in front if the second digit is 1. A CNOT looks at one digit and turns another one over.</p>
+<div class="slip odd" id="r-T15"><span>CNOT from qubit 1 to qubit 2: <span class="ket">&#124;00⟩</span> → <span class="ket">&#124;00⟩</span>, <span class="ket">&#124;01⟩</span> → <span class="ket">&#124;01⟩</span>, <span class="ket">&#124;10⟩</span> → <span class="ket">&#124;11⟩</span>, <span class="ket">&#124;11⟩</span> → <span class="ket">&#124;10⟩</span></span><b>(T15)</b></div>
+
+<p>As in tool 5, a gate treats the parts of a sum one by one. A CNOT from qubit 1 to qubit 2 turns 0.6 × <span class="ket">&#124;00⟩</span> + 0.8 × <span class="ket">&#124;10⟩</span> into 0.6 × <span class="ket">&#124;00⟩</span> + 0.8 × <span class="ket">&#124;11⟩</span>. An H gate on a digit gives two labels, 0.7071 × (<span class="ket">&#124;0⟩</span> + <span class="ket">&#124;1⟩</span>) for a 0 and 0.7071 × (<span class="ket">&#124;0⟩</span> − <span class="ket">&#124;1⟩</span>) for a 1, and you multiply the brackets out.</p>
+<h2 id="tool-9"><i>Tool 9</i><span>A question with two answers</span></h2>
+<p>Take a table S with S × S = I that does not change when you lay it on its side, for example Z, or Z on two qubits at once. Such a table is a question with two answers. If S leaves a state alone, S × <span class="ket">&#124;ψ⟩</span> = <span class="ket">&#124;ψ⟩</span>, the answer for this state is certain and is called +1. If S turns its sign, S × <span class="ket">&#124;ψ⟩</span> = −<span class="ket">&#124;ψ⟩</span>, the answer is certain too and is called −1.</p>
+<p>Every other state is a sum of one part of each sort, and you can write the two parts down.</p>
+<ol>
+<li>The part for +1 is (<span class="ket">&#124;ψ⟩</span> + S × <span class="ket">&#124;ψ⟩</span>) ÷ 2. Let S act on it: (S × <span class="ket">&#124;ψ⟩</span> + S × S × <span class="ket">&#124;ψ⟩</span>) ÷ 2 is the same thing again, because S × S = I.</li>
+<li>The part for −1 is (<span class="ket">&#124;ψ⟩</span> − S × <span class="ket">&#124;ψ⟩</span>) ÷ 2, and S turns its sign.</li>
+<li>Together they give <span class="ket">&#124;ψ⟩</span> back.</li>
+</ol>
+<div class="slip" id="r-T16"><span>the answers of S: +1 leaves (I + S) ÷ 2 × <span class="ket">&#124;ψ⟩</span>, and −1 leaves (I − S) ÷ 2 × <span class="ket">&#124;ψ⟩</span>. The chance is the size squared of what is left</span><b>(T16)</b></div>
+
+<p>After the answer you bring the part back to the length 1. For S = Z the first part is a × <span class="ket">&#124;0⟩</span> and the second one is b × <span class="ket">&#124;1⟩</span>, which is the reading along Z that you know. For S = Z<sub>1</sub>Z<sub>2</sub>, which is Z on the first and on the second qubit, a label with two equal digits gets two minus signs or none, so its answer is +1, and a label with two different digits gets one, so its answer is −1. On this page +1 always means &ldquo;same&rdquo; and −1 always means &ldquo;differ&rdquo;.</p>
+<h2 id="tool-10"><i>Tool 10</i><span>Even and odd</span></h2>
+<p>Write 0 for even and 1 for odd. Then even plus even is even, even plus odd is odd, and odd plus odd is even.</p>
+<div class="slip odd" id="r-T17"><span>0 + 0 = 0, 0 + 1 = 1, 1 + 1 = 0</span><b>(T17)</b></div>
+
+<p>Everything else works as with ordinary numbers. Two rows of bits are added place by place, so 1 0 1 + 0 1 1 = 1 1 0, and a row added to itself gives only zeros. A row meets a string like this: multiply place by place and add up. The row 1 1 0 and the string 0 1 1 give 0 + 1 + 0 = 1. In words, the result says whether the number of places where both have a 1 is even or odd. So a row of bits is a question about a string: is the number of 1s at my places even?</p>
+<h2 id="tool-11"><i>Tool 11</i><span>Rows that say something new</span></h2>
+<p>Look at the three rows 1 1 0, 0 1 1 and 1 0 1. The third is the sum of the first two. If you know that a string has an even number of 1s at the places of the first row and at the places of the second row, you know it for the third row as well, so the third row tells you nothing new. Rows are called independent if none of them is a sum of others.</p>
+<p>To find out how many of your rows are independent, pick a row that has a 1 in the first column and add it to every other row with a 1 there. Now only that row has a 1 in the first column. Go on with the next column and the rows you have not used, until you are through. Rows that have turned into zeros were sums of the others. The rows that are left are independent, and their number is called r.</p>
+<ol>
+<li>With r independent rows you can form 2<sup>r</sup> different sums, because you may take each row or leave it out, and no two choices give the same sum. If two choices did, then adding the two would give zero, and one of the rows would be a sum of others after all.</li>
+<li>How many strings of n bits have an even number of 1s at the places of every row? After the clean-up each row has a 1 in a column where no other row has one. So you can choose the other n − r bits as you like, and each row then fixes its own bit.</li>
+</ol>
+<div class="slip" id="r-T18"><span>r independent rows of n bits: 2<sup>r</sup> sums, and 2<sup>n − r</sup> strings that are even for all of them</span><b>(T18)</b></div>
+
+<h2 id="tool-12"><i>Tool 12</i><span>Strings of letters</span></h2>
+<p>A gate that acts on several qubits with one letter each is written as a string, so X Z I means X on the first qubit, Z on the second and nothing on the third. You multiply two strings place by place. The products of two different letters give the third one with a number in front.</p>
+<div class="slip odd" id="r-T19"><span>X × Y = i × Z, Y × Z = i × X, Z × X = i × Y, and in the other order −i in place of i</span><b>(T19)</b></div>
+
+<p>Now compare A × B with B × A for two strings. At a place where one letter is I, or where both letters are the same, the order does not matter. At a place with two different letters, which I call a clash, turning the order around gives a minus sign, by (T11). The signs of all places are multiplied, so an even number of clashes gives plus and an odd number gives minus.</p>
+<div class="slip" id="r-T20"><span>A × B = B × A if the number of clashes is even, and A × B = −B × A if it is odd</span><b>(T20)</b></div>
+
+<p>X X X X and Z Z Z Z have four clashes, so they can trade places. X Z Z X I and I X Z Z X clash at the second and at the fourth place, so they can trade places too. X I and Z I clash once, and there the minus sign appears.</p>
+<h2 id="tool-13"><i>Tool 13</i><span>Ordinary codes in one table</span></h2>
+<p>An ordinary code is a list of allowed strings, called words, and the shortest way to give it is a table of checks. Each row of the table is a question as in tool 10, and a string is a word if every row gives 0. By (T18) a table with r independent rows of n bits has 2<sup>n − r</sup> words, so the code holds n − r bits.</p>
+<p>If a word gets an error, write the error as a string e with a 1 at every flipped place. The received string is word + e. The rows give 0 for the word, so what they give for the received string is what they give for e alone. This list of answers is the syndrome.</p>
+<div class="slip odd" id="r-T21"><span>syndrome = what the rows of the check table give for the error e</span><b>(T21)</b></div>
+
+<p>The distance of the code is the smallest number of places in which two words differ. The sum of two words is a word too, so it is also the smallest number of 1s in a word that is not all zeros. Hamming&rsquo;s code has this table.</p>
+<div class="slip" id="r-T22"><span><span class="mx" role="img" aria-label="0, 0, 0, 1, 1, 1, 1; 0, 1, 1, 0, 0, 1, 1; 1, 0, 1, 0, 1, 0, 1" style="--c:7"><i>0</i><i>0</i><i>0</i><i>1</i><i>1</i><i>1</i><i>1</i><i>0</i><i>1</i><i>1</i><i>0</i><i>0</i><i>1</i><i>1</i><i>1</i><i>0</i><i>1</i><i>0</i><i>1</i><i>0</i><i>1</i></span></span><b>(T22)</b></div>
+
+<p>Read a column from top to bottom as a number in twos, so that the places count 4, 2 and 1. The fifth column is 1 0 1, which is 4 + 1 = 5, and in the same way every column spells its own number. So a single error at place 5 gives the syndrome 1 0 1, and the syndrome is the place. Two errors give the sum of two columns, which is never zero because no two columns are the same, but for places 1, 2 and 3 the three columns add up to zero. So the distance is 3.</p>
+<h2 id="tool-14"><i>Tool 14</i><span>How many strings have a given share of 1s</span></h2>
+<p>This tool is needed only in part 9. A string of n bits in which a share p of the places holds a 1 can be made in C(n, n × p) ways. For long strings this number is close to a power of two, and the exponent is n times a number that depends only on p.</p>
+<div class="slip odd" id="r-T23"><span>C(n, n × p) is about 2<sup>n × h(p)</sup>, with h(p) = −p × log<sub>2</sub> p − (1 − p) × log<sub>2</sub> (1 − p)</span><b>(T23)</b></div>
+
+<p>Page A4 shows where h comes from. It is 0 for p = 0 and 1 for p = 0.5. For p = 0.1 it is 0.1 × 3.3219 + 0.9 × 0.1520 = 0.332 + 0.137 = 0.469. So there are about 2<sup>469</sup> strings of 1,000 bits with 100 ones in them. The number is not exact, but the longer the string, the less that matters for the exponent per place.</p>
+<div class="pager"><a class="btn slab" href="check.html">Check yourself</a><a class="btn go slab" href="maths-1.html">The maths <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results" data-spy><p>Rules so far</p><ul><li><a href="tools.html#r-T1"><span>chance that n steps all go well = (1 − p)<sup>n</sup></span><i>(T1)</i></a></li><li><a href="tools.html#r-T2"><span>chance that at least one of n steps goes wrong ≤ n × p</span><i>(T2)</i></a></li><li><a href="tools.html#r-T3"><span>C(n, k) = (n × (n − 1) × …, with k factors) ÷ (k × (k − 1) × … × 1)</span><i>(T3)</i></a></li><li><a href="tools.html#r-T4"><span>chance of exactly k errors = C(n, k) × p<sup>k</sup> × (1 − p)<sup>n − k</sup></span><i>(T4)</i></a></li><li><a href="tools.html#r-T5"><span>log (a<sup>n</sup>) = n × log a</span><i>(T5)</i></a></li><li><a href="tools.html#r-T6"><span><span class="ket">&#124;0⟩</span> = <span class="mx" role="img" aria-label="1; 0" style="--c:1"><i>1</i><i>0</i></span>, <span class="ket">&#124;1⟩</span> = <span class="mx" role="img" aria-label="0; 1" style="--c:1"><i>0</i><i>1</i></span>, and a × <span class="ket">&#124;0⟩</span> + b × <span class="ket">&#124;1⟩</span> = <span class="mx" role="img" aria-label="a; b" style="--c:1"><i>a</i><i>b</i></span></span><i>(T6)</i></a></li><li><a href="tools.html#r-T7"><span><span class="ket">&#124;+⟩</span> = 0.7071 × <span class="ket">&#124;0⟩</span> + 0.7071 × <span class="ket">&#124;1⟩</span> and <span class="ket">&#124;−⟩</span> = 0.7071 × <span class="ket">&#124;0⟩</span> − 0.7071 × <span class="ket">&#124;1⟩</span></span><i>(T7)</i></a></li><li><a href="tools.html#r-T8"><span><span class="ket">⟨a&#124;b⟩</span> = mirror of a<sub>1</sub> × b<sub>1</sub> + mirror of a<sub>2</sub> × b<sub>2</sub></span><i>(T8)</i></a></li><li><a href="tools.html#r-T9"><span>I = <span class="mx" role="img" aria-label="1, 0; 0, 1" style="--c:2"><i>1</i><i>0</i><i>0</i><i>1</i></span>, X = <span class="mx" role="img" aria-label="0, 1; 1, 0" style="--c:2"><i>0</i><i>1</i><i>1</i><i>0</i></span>, Y = <span class="mx" role="img" aria-label="0, −i; i, 0" style="--c:2"><i>0</i><i>−i</i><i>i</i><i>0</i></span>, Z = <span class="mx" role="img" aria-label="1, 0; 0, −1" style="--c:2"><i>1</i><i>0</i><i>0</i><i>−1</i></span></span><i>(T9)</i></a></li><li><a href="tools.html#r-T10"><span>H = 0.7071 × <span class="mx" role="img" aria-label="1, 1; 1, −1" style="--c:2"><i>1</i><i>1</i><i>1</i><i>−1</i></span> and S = <span class="mx" role="img" aria-label="1, 0; 0, i" style="--c:2"><i>1</i><i>0</i><i>0</i><i>i</i></span></span><i>(T10)</i></a></li><li><a href="tools.html#r-T11"><span>X × Z = −Z × X</span><i>(T11)</i></a></li><li><a href="tools.html#r-T12"><span>H × X × H = Z and H × Z × H = X</span><i>(T12)</i></a></li><li><a href="tools.html#r-T13"><span>a gate changes no overlap: the overlap of U × <span class="ket">&#124;a⟩</span> and U × <span class="ket">&#124;b⟩</span> is <span class="ket">⟨a&#124;b⟩</span></span><i>(T13)</i></a></li><li><a href="tools.html#r-T14"><span>overlap of two sums of labels = sum of (mirror of the first number × second number) over the labels that both have</span><i>(T14)</i></a></li><li><a href="tools.html#r-T15"><span>CNOT from qubit 1 to qubit 2: <span class="ket">&#124;00⟩</span> → <span class="ket">&#124;00⟩</span>, <span class="ket">&#124;01⟩</span> → <span class="ket">&#124;01⟩</span>, <span class="ket">&#124;10⟩</span> → <span class="ket">&#124;11⟩</span>, <span class="ket">&#124;11⟩</span> → <span class="ket">&#124;10⟩</span></span><i>(T15)</i></a></li><li><a href="tools.html#r-T16"><span>the answers of S: +1 leaves (I + S) ÷ 2 × <span class="ket">&#124;ψ⟩</span>, and −1 leaves (I − S) ÷ 2 × <span class="ket">&#124;ψ⟩</span>. The chance is the size squared of what is left</span><i>(T16)</i></a></li><li><a href="tools.html#r-T17"><span>0 + 0 = 0, 0 + 1 = 1, 1 + 1 = 0</span><i>(T17)</i></a></li><li><a href="tools.html#r-T18"><span>r independent rows of n bits: 2<sup>r</sup> sums, and 2<sup>n − r</sup> strings that are even for all of them</span><i>(T18)</i></a></li><li><a href="tools.html#r-T19"><span>X × Y = i × Z, Y × Z = i × X, Z × X = i × Y, and in the other order −i in place of i</span><i>(T19)</i></a></li><li><a href="tools.html#r-T20"><span>A × B = B × A if the number of clashes is even, and A × B = −B × A if it is odd</span><i>(T20)</i></a></li><li><a href="tools.html#r-T21"><span>syndrome = what the rows of the check table give for the error e</span><i>(T21)</i></a></li><li><a href="tools.html#r-T22"><span><span class="mx" role="img" aria-label="0, 0, 0, 1, 1, 1, 1; 0, 1, 1, 0, 0, 1, 1; 1, 0, 1, 0, 1, 0, 1" style="--c:7"><i>0</i><i>0</i><i>0</i><i>1</i><i>1</i><i>1</i><i>1</i><i>0</i><i>1</i><i>1</i><i>0</i><i>0</i><i>1</i><i>1</i><i>1</i><i>0</i><i>1</i><i>0</i><i>1</i><i>0</i><i>1</i></span></span><i>(T22)</i></a></li><li><a href="tools.html#r-T23"><span>C(n, n × p) is about 2<sup>n × h(p)</sup>, with h(p) = −p × log<sub>2</sub> p − (1 − p) × log<sub>2</sub> (1 − p)</span><i>(T23)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=fad42e99"></script>
+</body>
+</html>

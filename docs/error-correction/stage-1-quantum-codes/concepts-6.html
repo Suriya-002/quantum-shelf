@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One qubit spread over three, and a question about pairs · Stage 1, quantum codes · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=41ad0a8b">
+<link rel="stylesheet" href="../../theme/site.css?v=b821bade">
+</head>
+<body data-root="../../" data-lesson="Stage 1, quantum codes, lesson 6" data-path="error-correction/stage-1-quantum-codes/concepts-6.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Error correction</a><span aria-hidden="true">›</span><a href="index.html">Stage 1, quantum codes</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Stage 1, quantum codes</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li><a href="concepts-1.html"><i>1</i>What an error is</a></li><li><a href="concepts-2.html"><i>2</i>Why errors happen</a></li><li><a href="concepts-3.html"><i>3</i>Why an ordinary computer can ignore its errors</a></li><li><a href="concepts-4.html"><i>4</i>NISQ: how far a noisy machine gets</a></li><li><a href="concepts-5.html"><i>5</i>The oldest fix, and the three walls a qubit puts up</a></li><li><a href="concepts-6.html" aria-current="true"><i>6</i>One qubit spread over three, and a question about pairs</a></li><li><a href="concepts-7.html"><i>7</i>The error that an ordinary bit does not have</a></li><li><a href="concepts-8.html"><i>8</i>Shor’s nine-qubit code</a></li><li><a href="concepts-9.html"><i>9</i>Small errors become whole errors, or none at all</a></li><li><a href="concepts-10.html"><i>10</i>When a code works: two questions, and the distance</a></li><li><a href="concepts-11.html"><i>11</i>A code described by its checks</a></li><li><a href="concepts-12.html"><i>12</i>Clifford gates, and circuits that an ordinary computer can follow</a></li><li><a href="concepts-13.html"><i>13</i>Two ordinary codes in one: CSS codes</a></li><li><a href="concepts-14.html"><i>14</i>Five qubits, and what no code can do</a></li><li><a href="concepts-15.html"><i>15</i>Codes inside codes, and the threshold</a></li><li><a href="concepts-16.html"><i>16</i>Qubits that you stop looking after</a></li><li><a href="concepts-17.html"><i>17</i>More than two levels, and codes that are only nearly right</a></li><li class="more"><a href="check.html">Check yourself</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson 6 of 17</span>
+<p class="kicker">Concepts</p>
+<h1>One qubit spread over three, and a question about pairs</h1>
+<p>Imagine you have a qubit in some superposition of 0 and 1, and you do not know which one, because the step before handed it to you. You take two fresh qubits in 0 and put them next to it. Then you do a CNOT from your qubit to the second one and another CNOT from your qubit to the third one. A CNOT flips its target when it finds a 1, so where your qubit was 0, the other two stay 0, and where it was 1, the other two are flipped to 1. What you have now is a superposition with two parts. In the first part all three qubits are 0, in the second part all three are 1, and the two parts have the same sizes that the 0 part and the 1 part of your qubit had before.</p>
+<p>This is not three copies of your qubit. If it were, each of the three would be in the superposition by itself, and you could take one of them away and use it. Here none of the three has it. If you read one of them, you find a 0 or a 1, the superposition is gone from all three, and you still do not know the sizes. What you wanted to protect now sits in the three together, in the fact that all of them agree and in the sizes of the two parts. We say that the qubit is stored in the three, and people call it the logical qubit, while the three real ones are called the physical qubits.</p>
+<p>Now let&rsquo;s say the second qubit has an X error. In the first part of the superposition, 0, 0, 0 becomes 0, 1, 0, and in the second part, 1, 1, 1 becomes 1, 0, 1. You want to find out that it was the second one, and you may not ask any qubit whether it is 0 or 1. So you ask something else. You ask whether the first and the second qubit are the same. In the first part they are 0 and 1, so they differ. In the second part they are 1 and 0, so they differ as well. Both parts give the same answer, so the answer tells you nothing about which part you are in, and the superposition has no reason to choose. It stays as it was, and you have learned something about the error.</p>
+<p>One question is not enough, because if the first two differ, either of them could be the wrong one. So you ask a second question, whether the second and the third qubit are the same. Here they differ too. If both questions come back with &ldquo;differ&rdquo;, the qubit that is in both pairs must be the wrong one, and that is the second. If only the first question says &ldquo;differ&rdquo;, it is the first qubit, if only the second one does, it is the third qubit, and if both say &ldquo;same&rdquo;, nothing has been flipped. So the two answers name the qubit, you apply an X gate to it, and all three agree again. The pattern of answers has a name in the textbooks. It is called the syndrome, because it works like the signs from which a doctor concludes what is wrong.</p>
+<figure data-scene="steps" data-story id="scene-1" data-stops="0 1 2 3 4">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:44.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:7.4cqi">first part</span>
+<span class="k-word" data-on="0" style="left:0cqi;top:17cqi">second part</span>
+<span class="k-row hide" data-on="0 0" style="left:22cqi;top:5cqi;width:26.8cqi;height:8cqi"><i class="k-let l-0" style="left:0cqi;top:0cqi;width:8cqi;height:8cqi">0</i><i class="k-let l-0" style="left:9.4cqi;top:0cqi;width:8cqi;height:8cqi">0</i><i class="k-let l-0" style="left:18.8cqi;top:0cqi;width:8cqi;height:8cqi">0</i></span>
+<span class="k-row hide" data-on="0 0" style="left:22cqi;top:14.4cqi;width:26.8cqi;height:8cqi"><i class="k-let l-1" style="left:0cqi;top:0cqi;width:8cqi;height:8cqi">1</i><i class="k-let l-1" style="left:9.4cqi;top:0cqi;width:8cqi;height:8cqi">1</i><i class="k-let l-1" style="left:18.8cqi;top:0cqi;width:8cqi;height:8cqi">1</i></span>
+<span class="k-disc c-y" data-on="0" style="left:52.5cqi;top:9.5cqi;width:9cqi;height:9cqi">1</span>
+<span class="k-disc c-y" data-on="0" style="left:65cqi;top:9.5cqi;width:9cqi;height:9cqi">2</span>
+<span class="k-disc c-y" data-on="0" style="left:77.5cqi;top:9.5cqi;width:9cqi;height:9cqi">3</span>
+<span class="k-row hide" data-on="1 3" style="left:22cqi;top:5cqi;width:26.8cqi;height:8cqi"><i class="k-let l-0" data-lit="y:2:2" style="left:0cqi;top:0cqi;width:8cqi;height:8cqi">0</i><i class="k-let l-1" data-lit="r:1:1 y:2:2 y:3:3" style="left:9.4cqi;top:0cqi;width:8cqi;height:8cqi">1</i><i class="k-let l-0" data-lit="y:3:3" style="left:18.8cqi;top:0cqi;width:8cqi;height:8cqi">0</i></span>
+<span class="k-row hide" data-on="1 3" style="left:22cqi;top:14.4cqi;width:26.8cqi;height:8cqi"><i class="k-let l-1" data-lit="y:2:2" style="left:0cqi;top:0cqi;width:8cqi;height:8cqi">1</i><i class="k-let l-0" data-lit="r:1:1 y:2:2 y:3:3" style="left:9.4cqi;top:0cqi;width:8cqi;height:8cqi">0</i><i class="k-let l-1" data-lit="y:3:3" style="left:18.8cqi;top:0cqi;width:8cqi;height:8cqi">1</i></span>
+<span class="k-badge hide" data-on="1 3" style="left:73.4cqi;top:9.4cqi;width:4.8cqi;height:4.8cqi">X</span>
+<span class="k-box c-b" data-on="2" style="left:57cqi;top:24cqi;width:12.5cqi;height:7.4cqi">1 = 2 ?</span>
+<span class="k-stick c-p" data-on="2" style="left:57cqi;top:18.5cqi;width:6.26cqi;--t:61.39deg"></span>
+<span class="k-stick c-p" data-on="2" style="left:69.5cqi;top:18.5cqi;width:6.26cqi;--t:118.61deg"></span>
+<span class="k-card k-mid" data-on="2" style="left:63.2cqi;top:33.6cqi">differ</span>
+<span class="k-word" data-on="2" style="left:0cqi;top:28.4cqi">same or different?</span>
+<span class="k-box c-b" data-on="3" style="left:70.5cqi;top:24cqi;width:12.5cqi;height:7.4cqi">2 = 3 ?</span>
+<span class="k-stick c-p" data-on="3" style="left:69.5cqi;top:18.5cqi;width:6.26cqi;--t:61.39deg"></span>
+<span class="k-stick c-p" data-on="3" style="left:82cqi;top:18.5cqi;width:6.26cqi;--t:118.61deg"></span>
+<span class="k-card k-mid" data-on="3" style="left:76.8cqi;top:33.6cqi">differ</span>
+<span class="k-row" data-on="4" style="left:22cqi;top:5cqi;width:26.8cqi;height:8cqi"><i class="k-let l-0" style="left:0cqi;top:0cqi;width:8cqi;height:8cqi">0</i><i class="k-let l-0 lit-g" data-lit="g:4:4" style="left:9.4cqi;top:0cqi;width:8cqi;height:8cqi">0</i><i class="k-let l-0" style="left:18.8cqi;top:0cqi;width:8cqi;height:8cqi">0</i></span>
+<span class="k-row" data-on="4" style="left:22cqi;top:14.4cqi;width:26.8cqi;height:8cqi"><i class="k-let l-1" style="left:0cqi;top:0cqi;width:8cqi;height:8cqi">1</i><i class="k-let l-1 lit-g" data-lit="g:4:4" style="left:9.4cqi;top:0cqi;width:8cqi;height:8cqi">1</i><i class="k-let l-1" style="left:18.8cqi;top:0cqi;width:8cqi;height:8cqi">1</i></span>
+<span class="k-badge repair" data-on="4" style="left:73.4cqi;top:9.4cqi;width:4.8cqi;height:4.8cqi">X</span>
+<span class="k-word" data-on="4" style="left:0cqi;top:40cqi">both differ, so it is qubit 2</span>
+</div>
+</div>
+</div>
+<span class="scene-note" data-on="4">Found without looking</span>
+</div>
+<ol class="script" hidden><li>One qubit is stored in three. In the first part of the superposition all three are 0, and in the second part all three are 1.</li><li>The second qubit has an X error, so it is flipped in both parts.</li><li>You ask whether qubits 1 and 2 are the same. They differ in the first part and they differ in the second part, so the answer does not tell the parts apart.</li><li>The second question is about qubits 2 and 3. They differ as well, again in both parts.</li><li>Qubit 2 is in both pairs, so it is the wrong one. An X gate on it puts both parts right, and the sizes of the parts were never touched.</li></ol>
+<figcaption>The two questions never ask for a 0 or a 1. They only ask whether two qubits agree.</figcaption>
+</figure>
+<p>You may wonder how a machine asks two qubits whether they are the same without reading them, and for that it uses one more qubit, a helper that starts in 0. You do a CNOT from the first qubit to the helper and then a CNOT from the second qubit to the helper. If both are 0, the helper is never flipped. If both are 1, it is flipped twice and is back at 0. If they differ, it is flipped once and ends in 1. Then you read the helper, and only the helper. A 0 means &ldquo;same&rdquo;, a 1 means &ldquo;differ&rdquo;, and since the helper does not know anything else, nothing else comes out. Textbooks call the helper an ancilla, and in a real machine a large share of all the qubits are helpers that do nothing but ask such questions.</p>
+<p>What this does not do is protect you from two errors at once. Let&rsquo;s say qubits one and two are both flipped before you ask. Then they still agree with each other, and the third one is the odd one out, so your two answers say that the third qubit is wrong. You flip it, and now all three have been flipped. Every pair agrees, every question says &ldquo;same&rdquo;, and the 0 part and the 1 part have traded places, so your stored qubit has an X error that nobody will ever notice. This is why the questions have to come often. If each qubit is flipped one time in a thousand between two rounds, two of them are flipped in the same round only about three times in a million.</p>
+<div class="pager"><a class="btn slab" href="concepts-5.html">Lesson 5: The oldest fix</a><a class="btn go slab" href="concepts-7.html">Lesson 7: The error that an ordinary bit does not have <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side"><p>Words in this lesson</p><ul><li class="word"><b>stored qubit</b><span>The one qubit that is spread over several. Textbooks call it the logical qubit.</span></li><li class="word"><b>physical qubit</b><span>One of the real qubits that the stored qubit is spread over.</span></li><li class="word"><b>helper qubit</b><span>An extra qubit that collects the answer to a question and is then read. Textbooks call it an ancilla.</span></li><li class="word"><b>check</b><span>A question about several qubits whose answer says something about errors and nothing about the stored state.</span></li><li class="word"><b>syndrome</b><span>The pattern of answers from all the checks.</span></li><li class="word"><b>round</b><span>Asking all the checks once and repairing what they find.</span></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=81c59757"></script>
+</body>
+</html>

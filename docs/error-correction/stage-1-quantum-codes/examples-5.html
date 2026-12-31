@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked examples, part 5 · Stage 1, quantum codes · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=41ad0a8b">
+<link rel="stylesheet" href="../../theme/site.css?v=b821bade">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Error correction</a><span aria-hidden="true">›</span><a href="index.html">Stage 1, quantum codes</a><span aria-hidden="true">›</span><span>Worked examples</span></nav><p class="title">Stage 1, quantum codes</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Examples in part 5</p><ol><li><a href="#example-1"><i>1</i>Two qubits are not enough</a></li><li><a href="#example-2"><i>2</i>The phase-flip code and two Z errors</a></li><li><a href="#example-3"><i>3</i>Three Z errors in Shor&rsquo;s code</a></li><li><a href="#example-4"><i>4</i>Four qubits that can lose one</a></li><li><a href="#example-5"><i>5</i>How much a silent loss tells</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html" aria-current="page"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 5 of 12</span>
+<p class="kicker">Worked examples</p>
+<h1>When a code works: the two conditions and the distance</h1>
+<h2 id="example-1"><i>Example 1</i><span>Two qubits are not enough</span></h2>
+<p>Somebody stores a qubit in <span class="ket">&#124;00⟩</span> and <span class="ket">&#124;11⟩</span> and wants to repair a single X error on either of the two. Test the first condition for the errors X<sub>1</sub> and X<sub>2</sub>.</p>
+<figure data-scene="steps" id="scene-1" data-stops="0 1 2 3 4">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:21.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">stored 0</span>
+<span class="k-row" data-on="0" style="left:0cqi;top:5cqi;width:13.8cqi;height:6.4cqi"><i class="k-let l-0" style="left:0cqi;top:0cqi;width:6.4cqi;height:6.4cqi">0</i><i class="k-let l-0" style="left:7.4cqi;top:0cqi;width:6.4cqi;height:6.4cqi">0</i></span>
+<span class="k-word" data-on="0" style="left:46cqi;top:0cqi">stored 1</span>
+<span class="k-row" data-on="0" style="left:46cqi;top:5cqi;width:13.8cqi;height:6.4cqi"><i class="k-let l-1" style="left:0cqi;top:0cqi;width:6.4cqi;height:6.4cqi">1</i><i class="k-let l-1" style="left:7.4cqi;top:0cqi;width:6.4cqi;height:6.4cqi">1</i></span>
+<span class="k-row" data-on="1" data-lit="r:3:3" style="left:0cqi;top:13.4cqi;width:13.8cqi;height:6.4cqi"><i class="k-let l-1" style="left:0cqi;top:0cqi;width:6.4cqi;height:6.4cqi">1</i><i class="k-let l-0" style="left:7.4cqi;top:0cqi;width:6.4cqi;height:6.4cqi">0</i></span>
+<span class="k-word" data-on="1" style="left:16cqi;top:14.8cqi">X<sub>1</sub></span>
+<span class="k-row" data-on="2" data-lit="r:3:3" style="left:46cqi;top:13.4cqi;width:13.8cqi;height:6.4cqi"><i class="k-let l-1" style="left:0cqi;top:0cqi;width:6.4cqi;height:6.4cqi">1</i><i class="k-let l-0" style="left:7.4cqi;top:0cqi;width:6.4cqi;height:6.4cqi">0</i></span>
+<span class="k-word" data-on="2" style="left:62cqi;top:14.8cqi">X<sub>2</sub></span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0"><span><span class="ket">⟨00&#124;</span> × X<sub>1</sub> × X<sub>2</sub> × <span class="ket">&#124;11⟩</span> = ?</span></span><span class="k-sum hide" data-on="1 1"><span>X<sub>1</sub> × <span class="ket">&#124;00⟩</span> = <span class="ket">&#124;10⟩</span></span></span><span class="k-sum hide" data-on="2 2"><span>X<sub>2</sub> × <span class="ket">&#124;11⟩</span> = <span class="ket">&#124;10⟩</span></span></span><span class="k-sum hide" data-on="3 3"><span><span class="ket">⟨10&#124;10⟩</span> = 1</span></span><span class="k-sum" data-on="4">broken: 1 in place of 0</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="4">Noticed, not repaired</span>
+</div>
+<ol class="script" hidden><li>Two words with two digits each. The question is whether X₁ on one of them can be confused with X₂ on the other.</li><li>X₁ turns the first digit of 00 over.</li><li>X₂ turns the second digit of 11 over, and the result is the same string.</li><li>The two damaged states are not only similar, they are equal. The first condition asks for 0 and gets 1.</li><li>If you find 10, you know that something went wrong, and you cannot know which word it was.</li></ol>
+<figcaption>One damaged string, two possible origins.</figcaption>
+</figure>
+<ol>
+<li>X<sub>1</sub> × <span class="ket">&#124;00⟩</span> = <span class="ket">&#124;10⟩</span>.</li>
+<li>X<sub>2</sub> × <span class="ket">&#124;11⟩</span> = <span class="ket">&#124;10⟩</span>.</li>
+<li>The overlap is <span class="ket">⟨10&#124;10⟩</span> = 1, and (43) asks for 0.</li>
+</ol>
+<p class="answer"><b>Answer</b> the condition is broken, so this code cannot repair a single flip. It can notice one, because 10 and 01 are not allowed strings.</p>
+<h2 id="example-2"><i>Example 2</i><span>The phase-flip code and two Z errors</span></h2>
+<p>The words are <span class="ket">&#124;+++⟩</span> and <span class="ket">&#124;−−−⟩</span>, and the list is I, Z<sub>1</sub>, Z<sub>2</sub>, Z<sub>3</sub>. Test both conditions for the pair Z<sub>1</sub> and Z<sub>2</sub>.</p>
+<figure data-scene="steps" id="scene-2" data-stops="0 1 2 3 4">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:27.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">stored 0</span>
+<span class="k-row" data-on="0" data-lit="y:1:1" style="left:0cqi;top:5cqi;width:21.2cqi;height:6.4cqi"><i class="k-let l-+" style="left:0cqi;top:0cqi;width:6.4cqi;height:6.4cqi">+</i><i class="k-let l-+" style="left:7.4cqi;top:0cqi;width:6.4cqi;height:6.4cqi">+</i><i class="k-let l-+" style="left:14.8cqi;top:0cqi;width:6.4cqi;height:6.4cqi">+</i></span>
+<span class="k-word" data-on="0" style="left:46cqi;top:0cqi">stored 1</span>
+<span class="k-row" data-on="0" style="left:46cqi;top:5cqi;width:21.2cqi;height:6.4cqi"><i class="k-let l-−" style="left:0cqi;top:0cqi;width:6.4cqi;height:6.4cqi">−</i><i class="k-let l-−" style="left:7.4cqi;top:0cqi;width:6.4cqi;height:6.4cqi">−</i><i class="k-let l-−" style="left:14.8cqi;top:0cqi;width:6.4cqi;height:6.4cqi">−</i></span>
+<span class="k-row" data-on="1" data-lit="y:1:1" style="left:46cqi;top:13.4cqi;width:21.2cqi;height:6.4cqi"><i class="k-let l-+" style="left:0cqi;top:0cqi;width:6.4cqi;height:6.4cqi">+</i><i class="k-let l-+" style="left:7.4cqi;top:0cqi;width:6.4cqi;height:6.4cqi">+</i><i class="k-let l-−" style="left:14.8cqi;top:0cqi;width:6.4cqi;height:6.4cqi">−</i></span>
+<span class="k-word" data-on="1" style="left:70cqi;top:14.8cqi">M on it</span>
+<span class="k-row" data-on="2" style="left:0cqi;top:13.4cqi;width:21.2cqi;height:6.4cqi"><i class="k-let l-−" style="left:0cqi;top:0cqi;width:6.4cqi;height:6.4cqi">−</i><i class="k-let l-−" style="left:7.4cqi;top:0cqi;width:6.4cqi;height:6.4cqi">−</i><i class="k-let l-+" style="left:14.8cqi;top:0cqi;width:6.4cqi;height:6.4cqi">+</i></span>
+<span class="k-word" data-on="2" style="left:24cqi;top:14.8cqi">M on it</span>
+<span class="k-word" data-on="3" style="left:0cqi;top:23cqi">same for the other word</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0"><span>M = Z<sub>1</sub> × Z<sub>2</sub></span></span><span class="k-sum hide" data-on="1 1"><span><span class="ket">⟨+++&#124;</span> × M × <span class="ket">&#124;−−−⟩</span> = <span class="ket">⟨+++&#124;++−⟩</span> = 0</span></span><span class="k-sum hide" data-on="2 2"><span><span class="ket">⟨+++&#124;−−+⟩</span> = 0</span></span><span class="k-sum hide" data-on="3 3"><span><span class="ket">⟨−−−&#124;++−⟩</span> = 0</span></span><span class="k-sum" data-on="4">c = 0 for this pair</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="4">Both hold</span>
+</div>
+<ol class="script" hidden><li>The product of the two errors is what the conditions ask about. It turns the first two signs over.</li><li>M turns − − − into + + −. The third sign is still different from that of + + +, so the overlap is 0.</li><li>For the second condition stay with one word. M turns + + + into − − +, and that has the overlap 0 with + + +.</li><li>For the other word it is 0 as well, so both words give the same value.</li><li>The two errors lead to opposite states, so a reading can tell them apart, and the code repairs both.</li></ol>
+<figcaption>The letter M stands for the product of the two errors.</figcaption>
+</figure>
+<ol>
+<li>For the first condition, Z<sub>1</sub> × Z<sub>2</sub> × <span class="ket">&#124;−−−⟩</span> = <span class="ket">&#124;++−⟩</span>, and <span class="ket">⟨+++&#124;++−⟩</span> = 0 because the third signs are opposites.</li>
+<li>For the second condition, Z<sub>1</sub> × Z<sub>2</sub> × <span class="ket">&#124;+++⟩</span> = <span class="ket">&#124;−−+⟩</span>, and <span class="ket">⟨+++&#124;−−+⟩</span> = 0.</li>
+<li>In the same way <span class="ket">⟨−−−&#124;</span> × Z<sub>1</sub> × Z<sub>2</sub> × <span class="ket">&#124;−−−⟩</span> = <span class="ket">⟨−−−&#124;++−⟩</span> = 0, so the two values are equal.</li>
+</ol>
+<p class="answer"><b>Answer</b> both conditions hold, with c = 0 for this pair. For the other pairs it works in the same way.</p>
+<h2 id="example-3"><i>Example 3</i><span>Three Z errors in Shor&rsquo;s code</span></h2>
+<p>Work out the table of the numbers c for the errors Z<sub>1</sub>, Z<sub>2</sub> and Z<sub>4</sub> in Shor&rsquo;s code, on the word G<sub>+</sub>G<sub>+</sub>G<sub>+</sub>.</p>
+<figure data-scene="steps" id="scene-3" data-stops="0 1 2 3 4">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:25.0cqi">
+<span class="k-tab hide" data-on="0 0" style="left:0cqi;top:3cqi;width:23.8cqi;height:21.4cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:6.2cqi">?</i><i class="k-tile" style="left:8.8cqi;top:0cqi;width:6.2cqi">?</i><i class="k-tile" style="left:15.8cqi;top:0cqi;width:6.2cqi">?</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:6.2cqi">?</i><i class="k-tile" style="left:8.8cqi;top:7.4cqi;width:6.2cqi">?</i><i class="k-tile" style="left:15.8cqi;top:7.4cqi;width:6.2cqi">?</i><i class="k-tile" style="left:1.8cqi;top:14.8cqi;width:6.2cqi">?</i><i class="k-tile" style="left:8.8cqi;top:14.8cqi;width:6.2cqi">?</i><i class="k-tile" style="left:15.8cqi;top:14.8cqi;width:6.2cqi">?</i></span>
+<span class="k-word hide" data-on="0 3" style="left:34cqi;top:3cqi">rows and columns: Z<sub>1</sub>, Z<sub>2</sub>, Z<sub>4</sub></span>
+<span class="k-tab hide" data-on="1 1" style="left:0cqi;top:3cqi;width:23.8cqi;height:21.4cqi"><i class="k-tile" data-lit="y:1:1" style="left:1.8cqi;top:0cqi;width:6.2cqi">1</i><i class="k-tile" style="left:8.8cqi;top:0cqi;width:6.2cqi">?</i><i class="k-tile" style="left:15.8cqi;top:0cqi;width:6.2cqi">?</i><i class="k-tile" style="left:1.8cqi;top:7.4cqi;width:6.2cqi">?</i><i class="k-tile" data-lit="y:1:1" style="left:8.8cqi;top:7.4cqi;width:6.2cqi">1</i><i class="k-tile" style="left:15.8cqi;top:7.4cqi;width:6.2cqi">?</i><i class="k-tile" style="left:1.8cqi;top:14.8cqi;width:6.2cqi">?</i><i class="k-tile" style="left:8.8cqi;top:14.8cqi;width:6.2cqi">?</i><i class="k-tile" data-lit="y:1:1" style="left:15.8cqi;top:14.8cqi;width:6.2cqi">1</i></span>
+<span class="k-tab hide" data-on="2 2" style="left:0cqi;top:3cqi;width:23.8cqi;height:21.4cqi"><i class="k-tile" style="left:1.8cqi;top:0cqi;width:6.2cqi">1</i><i class="k-tile" data-lit="y:2:2" style="left:8.8cqi;top:0cqi;width:6.2cqi">1</i><i class="k-tile" style="left:15.8cqi;top:0cqi;width:6.2cqi">?</i><i class="k-tile" data-lit="y:2:2" style="left:1.8cqi;top:7.4cqi;width:6.2cqi">1</i><i class="k-tile" style="left:8.8cqi;top:7.4cqi;width:6.2cqi">1</i><i class="k-tile" style="left:15.8cqi;top:7.4cqi;width:6.2cqi">?</i><i class="k-tile" style="left:1.8cqi;top:14.8cqi;width:6.2cqi">?</i><i class="k-tile" style="left:8.8cqi;top:14.8cqi;width:6.2cqi">?</i><i class="k-tile" style="left:15.8cqi;top:14.8cqi;width:6.2cqi">1</i></span>
+<span class="k-tab" data-on="3" style="left:0cqi;top:3cqi;width:23.8cqi;height:21.4cqi"><i class="k-tile lit-r" data-lit="r:4:4" style="left:1.8cqi;top:0cqi;width:6.2cqi">1</i><i class="k-tile lit-r" data-lit="r:4:4" style="left:8.8cqi;top:0cqi;width:6.2cqi">1</i><i class="k-tile" data-lit="y:3:3" style="left:15.8cqi;top:0cqi;width:6.2cqi">0</i><i class="k-tile lit-r" data-lit="r:4:4" style="left:1.8cqi;top:7.4cqi;width:6.2cqi">1</i><i class="k-tile lit-r" data-lit="r:4:4" style="left:8.8cqi;top:7.4cqi;width:6.2cqi">1</i><i class="k-tile" data-lit="y:3:3" style="left:15.8cqi;top:7.4cqi;width:6.2cqi">0</i><i class="k-tile" data-lit="y:3:3" style="left:1.8cqi;top:14.8cqi;width:6.2cqi">0</i><i class="k-tile" data-lit="y:3:3" style="left:8.8cqi;top:14.8cqi;width:6.2cqi">0</i><i class="k-tile" style="left:15.8cqi;top:14.8cqi;width:6.2cqi">1</i></span>
+<span class="k-word" data-on="4" style="left:34cqi;top:10cqi">one error, two names</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0"><span>c<sub>ab</sub> = <span class="ket">⟨w<sub>0</sub>&#124;</span> × E<sub>a</sub>† × E<sub>b</sub> × <span class="ket">&#124;w<sub>0</sub>⟩</span></span></span><span class="k-sum hide" data-on="1 1"><span>Z<sub>1</sub> × Z<sub>1</sub> = I, so 1</span></span><span class="k-sum hide" data-on="2 2"><span>Z<sub>1</sub> × Z<sub>2</sub> is a check, so 1</span></span><span class="k-sum hide" data-on="3 3"><span><span class="ket">⟨G<sub>+</sub>G<sub>+</sub>G<sub>+</sub>&#124;G<sub>−</sub>G<sub>−</sub>G<sub>+</sub>⟩</span> = 0</span></span><span class="k-sum" data-on="4"><span>c = <span class="mx" role="img" aria-label="1, 1, 0; 1, 1, 0; 0, 0, 1" style="--c:3"><i>1</i><i>1</i><i>0</i><i>1</i><i>1</i><i>0</i><i>0</i><i>0</i><i>1</i></span></span></span></div>
+</div>
+</div>
+<span class="scene-note" data-on="4">Degenerate</span>
+</div>
+<ol class="script" hidden><li>Nine numbers, one for each pair of errors.</li><li>On the diagonal an error meets itself. The product is I, and the overlap of a word with itself is 1.</li><li>Z₁ and Z₂ are in the same group. Their product is a check, and a check leaves the word alone.</li><li>Z₁ and Z₄ are in different groups. Their product turns the signs of two groups over, and a group with the other sign is an opposite.</li><li>The block of four 1s says that Z₁ and Z₂ do the same thing to the code.</li></ol>
+<figcaption>The table is not I, so the code is degenerate.</figcaption>
+</figure>
+<ol>
+<li>On the diagonal the product is I, so c = 1.</li>
+<li>Z<sub>1</sub> × Z<sub>2</sub> is one of the checks (28), so it leaves the word alone, and c = 1 for this pair, in both orders.</li>
+<li>Z<sub>1</sub> × Z<sub>4</sub> turns G<sub>+</sub>G<sub>+</sub>G<sub>+</sub> into G<sub>−</sub>G<sub>−</sub>G<sub>+</sub>. By (T14) the overlap of G<sub>+</sub> with G<sub>−</sub> is 0.5 − 0.5 = 0, so c = 0. For Z<sub>2</sub> and Z<sub>4</sub> it is the same.</li>
+</ol>
+<p class="answer"><b>Answer</b> c = <span class="mx" role="img" aria-label="1, 1, 0; 1, 1, 0; 0, 0, 1" style="--c:3"><i>1</i><i>1</i><i>0</i><i>1</i><i>1</i><i>0</i><i>0</i><i>0</i><i>1</i></span>. For the word G<sub>−</sub>G<sub>−</sub>G<sub>−</sub> the same steps give the same table, so (44) holds.</p>
+<h2 id="example-4"><i>Example 4</i><span>Four qubits that can lose one</span></h2>
+<p>A code on four qubits has the word <span class="ket">&#124;w<sub>0</sub>⟩</span> = 0.7071 × (<span class="ket">&#124;0000⟩</span> + <span class="ket">&#124;1111⟩</span>) and the word <span class="ket">&#124;w<sub>1</sub>⟩</span> = 0.7071 × (<span class="ket">&#124;0011⟩</span> + <span class="ket">&#124;1100⟩</span>). Qubit 1 gets lost. Check the conditions for X<sub>1</sub> and Z<sub>1</sub>.</p>
+<figure data-scene="steps" id="scene-4" data-stops="0 1 2 3 4">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:38.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">stored 0</span>
+<span class="k-row" data-on="0" style="left:0cqi;top:5cqi;width:27cqi;height:6cqi"><i class="k-let l-0" data-lit="y:1:1" style="left:0cqi;top:0cqi;width:6cqi;height:6cqi">0</i><i class="k-let l-0" style="left:7cqi;top:0cqi;width:6cqi;height:6cqi">0</i><i class="k-let l-0" style="left:14cqi;top:0cqi;width:6cqi;height:6cqi">0</i><i class="k-let l-0" style="left:21cqi;top:0cqi;width:6cqi;height:6cqi">0</i></span>
+<span class="k-row" data-on="0" style="left:0cqi;top:12cqi;width:27cqi;height:6cqi"><i class="k-let l-1" data-lit="y:1:1" style="left:0cqi;top:0cqi;width:6cqi;height:6cqi">1</i><i class="k-let l-1" style="left:7cqi;top:0cqi;width:6cqi;height:6cqi">1</i><i class="k-let l-1" style="left:14cqi;top:0cqi;width:6cqi;height:6cqi">1</i><i class="k-let l-1" style="left:21cqi;top:0cqi;width:6cqi;height:6cqi">1</i></span>
+<span class="k-word" data-on="0" style="left:46cqi;top:0cqi">stored 1</span>
+<span class="k-row" data-on="0" style="left:46cqi;top:5cqi;width:27cqi;height:6cqi"><i class="k-let l-0" data-lit="y:1:1" style="left:0cqi;top:0cqi;width:6cqi;height:6cqi">0</i><i class="k-let l-0" style="left:7cqi;top:0cqi;width:6cqi;height:6cqi">0</i><i class="k-let l-1" style="left:14cqi;top:0cqi;width:6cqi;height:6cqi">1</i><i class="k-let l-1" style="left:21cqi;top:0cqi;width:6cqi;height:6cqi">1</i></span>
+<span class="k-row" data-on="0" style="left:46cqi;top:12cqi;width:27cqi;height:6cqi"><i class="k-let l-1" data-lit="y:1:1" style="left:0cqi;top:0cqi;width:6cqi;height:6cqi">1</i><i class="k-let l-1" style="left:7cqi;top:0cqi;width:6cqi;height:6cqi">1</i><i class="k-let l-0" style="left:14cqi;top:0cqi;width:6cqi;height:6cqi">0</i><i class="k-let l-0" style="left:21cqi;top:0cqi;width:6cqi;height:6cqi">0</i></span>
+<span class="k-word" data-on="1" style="left:0cqi;top:21cqi">X<sub>1</sub> gives strings with an odd number of 1s</span>
+<span class="k-word" data-on="2" style="left:0cqi;top:26cqi">Z<sub>1</sub> on w<sub>0</sub>: 0.5 − 0.5</span>
+<span class="k-card" data-on="2" style="left:50cqi;top:25.4cqi">0</span>
+<span class="k-word" data-on="3" style="left:0cqi;top:31cqi">Z<sub>1</sub> on w<sub>1</sub>: 0.5 − 0.5</span>
+<span class="k-card" data-on="3" style="left:50cqi;top:30.4cqi">0</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">d = 2 is enough for one lost qubit</span><span class="k-sum hide" data-on="1 1"><span><span class="ket">⟨w<sub>i</sub>&#124;</span> × X<sub>1</sub> × <span class="ket">&#124;w<sub>j</sub>⟩</span> = 0</span></span><span class="k-sum hide" data-on="2 2"><span><span class="ket">⟨w<sub>0</sub>&#124;</span> × Z<sub>1</sub> × <span class="ket">&#124;w<sub>0</sub>⟩</span> = 0.5 − 0.5 = 0</span></span><span class="k-sum hide" data-on="3 3"><span><span class="ket">⟨w<sub>1</sub>&#124;</span> × Z<sub>1</sub> × <span class="ket">&#124;w<sub>1</sub>⟩</span> = 0.5 − 0.5 = 0</span></span><span class="k-sum" data-on="4">both conditions hold</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="4">One may go missing</span>
+</div>
+<ol class="script" hidden><li>By (50) a code that notices any single error can replace one lost qubit. So test every single letter on qubit 1.</li><li>All four strings have an even number of 1s. X₁ makes that number odd, so nothing matches any more.</li><li>Z₁ gives a plus sign for the string that begins with 0 and a minus sign for the other one. They cancel.</li><li>For the other word it is the same, so the two values are equal, as the second condition asks.</li><li>Y₁ turns the first digit over too, so it gives 0 like X₁. The other qubits work in the same way, so this code can lose any one of the four.</li></ol>
+<figcaption>Every digit is 0 in one string of a word and 1 in the other.</figcaption>
+</figure>
+<ol>
+<li>X<sub>1</sub> turns the first digit over. All labels of the two words have an even number of 1s, and after X<sub>1</sub> the number is odd, so <span class="ket">⟨w<sub>i</sub>&#124;</span> × X<sub>1</sub> × <span class="ket">&#124;w<sub>j</sub>⟩</span> = 0 for every pair of words. Y<sub>1</sub> turns the digit over as well, so it gives 0 for the same reason.</li>
+<li>Z<sub>1</sub> gives + for <span class="ket">&#124;0000⟩</span> and − for <span class="ket">&#124;1111⟩</span>, so <span class="ket">⟨w<sub>0</sub>&#124;</span> × Z<sub>1</sub> × <span class="ket">&#124;w<sub>0</sub>⟩</span> = 0.5 − 0.5 = 0.</li>
+<li>Z<sub>1</sub> gives + for <span class="ket">&#124;0011⟩</span> and − for <span class="ket">&#124;1100⟩</span>, so <span class="ket">⟨w<sub>1</sub>&#124;</span> × Z<sub>1</sub> × <span class="ket">&#124;w<sub>1</sub>⟩</span> = 0.5 − 0.5 = 0. The two words share no label, so the mixed value is 0 as well.</li>
+</ol>
+<p class="answer"><b>Answer</b> the conditions hold for every single letter, so the distance is at least 2 and one lost qubit can be replaced.</p>
+<h2 id="example-5"><i>Example 5</i><span>How much a silent loss tells</span></h2>
+<p>The words <span class="ket">&#124;000⟩</span> and <span class="ket">&#124;111⟩</span> sit on a chip where every qubit loses its energy with the chance g = 0.1 per round. No energy came out. What does the environment know now?</p>
+<figure data-scene="steps" id="scene-5" data-stops="0 1 2 3 4">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:34.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">stored 0: nothing came out</span>
+<span class="k-rail" data-on="0" style="left:0cqi;top:3.6cqi;width:86.8cqi"></span>
+<span class="k-part c-g" data-on="0" style="left:0cqi;top:3.6cqi;width:86.8cqi">1</span>
+<span class="k-word" data-on="1" style="left:0cqi;top:11.6cqi">one qubit in 1 stays silent:</span>
+<span class="k-card" data-on="1" style="left:58cqi;top:11cqi">0.9</span>
+<span class="k-word" data-on="2" style="left:0cqi;top:17.6cqi">stored 1: nothing came out</span>
+<span class="k-rail" data-on="2" style="left:0cqi;top:21.2cqi;width:86.8cqi"></span>
+<span class="k-part c-r" data-on="2" style="left:0cqi;top:21.2cqi;width:63.28cqi">0.729</span>
+<span class="k-word" data-on="3" style="left:0cqi;top:29.6cqi">a stored 0 after a silent round:</span>
+<span class="k-card" data-on="3" style="left:66cqi;top:29cqi">0.578</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">sizes after &ldquo;nothing came out&rdquo; = ?</span><span class="k-sum hide" data-on="1 1">1 − 0.1 = 0.9</span><span class="k-sum hide" data-on="2 2"><span>0.9<sup>3</sup> = 0.729</span></span><span class="k-sum hide" data-on="3 3">1 ÷ (1 + 0.729) = 0.578</span><span class="k-sum" data-on="4">1 and 0.729 are not equal</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="4">Condition broken</span>
+</div>
+<ol class="script" hidden><li>In 000 there is no energy to lose, so nothing ever comes out.</li><li>A qubit in 1 stays silent with the chance 0.9.</li><li>In 111 all three have to stay silent.</li><li>If both words were equally likely before, silence now speaks for a stored 0. The outside world has learned something.</li><li>The second condition is broken, so no repair is exact for this error, however clever it is.</li></ol>
+<figcaption>The two bars would have to be equally long.</figcaption>
+</figure>
+<ol>
+<li>A qubit in 1 stays silent with the chance 1 − 0.1 = 0.9, and a qubit in 0 always does.</li>
+<li>For <span class="ket">&#124;000⟩</span> the size squared after a silent round is 1, and for <span class="ket">&#124;111⟩</span> it is 0.9<sup>3</sup> = 0.729.</li>
+<li>If both were equally likely before, the chance for a stored 0 is now 1 ÷ (1 + 0.729) = 0.578.</li>
+</ol>
+<p class="answer"><b>Answer</b> the two sizes are 1 and 0.729, so (44) is broken. Somebody who watches the chip would bet on a stored 0 with 58 to 42.</p>
+<div class="pager"><a class="btn slab" href="maths-5.html">The maths</a><a class="btn go slab" href="practice-5.html">Practice <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 5</p><ul><li><a href="maths-5.html#r-43"><span>first condition: <span class="ket">⟨w<sub>0</sub>&#124;</span> × E<sub>a</sub>† × E<sub>b</sub> × <span class="ket">&#124;w<sub>1</sub>⟩</span> = 0 for every pair of errors on the list</span><i>(43)</i></a></li><li><a href="maths-5.html#r-44"><span>second condition: <span class="ket">⟨w<sub>0</sub>&#124;</span> × E<sub>a</sub>† × E<sub>b</sub> × <span class="ket">&#124;w<sub>0</sub>⟩</span> = <span class="ket">⟨w<sub>1</sub>&#124;</span> × E<sub>a</sub>† × E<sub>b</sub> × <span class="ket">&#124;w<sub>1</sub>⟩</span> for every pair of errors</span><i>(44)</i></a></li><li><a href="maths-5.html#r-45"><span><span class="ket">⟨w<sub>i</sub>&#124;</span> × E<sub>a</sub>† × E<sub>b</sub> × <span class="ket">&#124;w<sub>j</sub>⟩</span> = c<sub>ab</sub> if i = j, and 0 if i ≠ j</span><i>(45)</i></a></li><li><a href="maths-5.html#r-46"><span>repair: read a, then do the gate that turns E<sub>a</sub> × <span class="ket">&#124;w<sub>0</sub>⟩</span> ÷ √c<sub>aa</sub> into <span class="ket">&#124;w<sub>0</sub>⟩</span> and E<sub>a</sub> × <span class="ket">&#124;w<sub>1</sub>⟩</span> ÷ √c<sub>aa</sub> into <span class="ket">&#124;w<sub>1</sub>⟩</span></span><i>(46)</i></a></li><li><a href="maths-5.html#r-47"><span>the bit-flip code passes for I, X<sub>1</sub>, X<sub>2</sub>, X<sub>3</sub> and fails as soon as Z<sub>1</sub> is on the list</span><i>(47)</i></a></li><li><a href="maths-5.html#r-48"><span>distance d = the smallest number of letters in a string E that breaks (45)</span><i>(48)</i></a></li><li><a href="maths-5.html#r-49"><span>a code repairs every error on up to t qubits if d ≥ 2 × t + 1</span><i>(49)</i></a></li><li><a href="maths-5.html#r-50"><span>distance d: up to d − 1 errors are noticed, and up to d − 1 lost qubits can be replaced</span><i>(50)</i></a></li><li><a href="maths-5.html#r-51"><span>c = <span class="mx" role="img" aria-label="1, 1, 0; 1, 1, 0; 0, 0, 1" style="--c:3"><i>1</i><i>1</i><i>0</i><i>1</i><i>1</i><i>0</i><i>0</i><i>0</i><i>1</i></span></span><i>(51)</i></a></li><li><a href="maths-5.html#r-52"><span>the table of the environment is made of the numbers c<sub>ab</sub>, and by (44) they are the same for every stored state</span><i>(52)</i></a></li></ul><p>Rules from the tools</p><ul><li><a href="tools.html#r-T1"><span>chance that n steps all go well = (1 − p)<sup>n</sup></span><i>(T1)</i></a></li><li><a href="tools.html#r-T2"><span>chance that at least one of n steps goes wrong ≤ n × p</span><i>(T2)</i></a></li><li><a href="tools.html#r-T3"><span>C(n, k) = (n × (n − 1) × …, with k factors) ÷ (k × (k − 1) × … × 1)</span><i>(T3)</i></a></li><li><a href="tools.html#r-T4"><span>chance of exactly k errors = C(n, k) × p<sup>k</sup> × (1 − p)<sup>n − k</sup></span><i>(T4)</i></a></li><li><a href="tools.html#r-T5"><span>log (a<sup>n</sup>) = n × log a</span><i>(T5)</i></a></li><li><a href="tools.html#r-T6"><span><span class="ket">&#124;0⟩</span> = <span class="mx" role="img" aria-label="1; 0" style="--c:1"><i>1</i><i>0</i></span>, <span class="ket">&#124;1⟩</span> = <span class="mx" role="img" aria-label="0; 1" style="--c:1"><i>0</i><i>1</i></span>, and a × <span class="ket">&#124;0⟩</span> + b × <span class="ket">&#124;1⟩</span> = <span class="mx" role="img" aria-label="a; b" style="--c:1"><i>a</i><i>b</i></span></span><i>(T6)</i></a></li><li><a href="tools.html#r-T7"><span><span class="ket">&#124;+⟩</span> = 0.7071 × <span class="ket">&#124;0⟩</span> + 0.7071 × <span class="ket">&#124;1⟩</span> and <span class="ket">&#124;−⟩</span> = 0.7071 × <span class="ket">&#124;0⟩</span> − 0.7071 × <span class="ket">&#124;1⟩</span></span><i>(T7)</i></a></li><li><a href="tools.html#r-T8"><span><span class="ket">⟨a&#124;b⟩</span> = mirror of a<sub>1</sub> × b<sub>1</sub> + mirror of a<sub>2</sub> × b<sub>2</sub></span><i>(T8)</i></a></li><li><a href="tools.html#r-T9"><span>I = <span class="mx" role="img" aria-label="1, 0; 0, 1" style="--c:2"><i>1</i><i>0</i><i>0</i><i>1</i></span>, X = <span class="mx" role="img" aria-label="0, 1; 1, 0" style="--c:2"><i>0</i><i>1</i><i>1</i><i>0</i></span>, Y = <span class="mx" role="img" aria-label="0, −i; i, 0" style="--c:2"><i>0</i><i>−i</i><i>i</i><i>0</i></span>, Z = <span class="mx" role="img" aria-label="1, 0; 0, −1" style="--c:2"><i>1</i><i>0</i><i>0</i><i>−1</i></span></span><i>(T9)</i></a></li><li><a href="tools.html#r-T10"><span>H = 0.7071 × <span class="mx" role="img" aria-label="1, 1; 1, −1" style="--c:2"><i>1</i><i>1</i><i>1</i><i>−1</i></span> and S = <span class="mx" role="img" aria-label="1, 0; 0, i" style="--c:2"><i>1</i><i>0</i><i>0</i><i>i</i></span></span><i>(T10)</i></a></li><li><a href="tools.html#r-T11"><span>X × Z = −Z × X</span><i>(T11)</i></a></li><li><a href="tools.html#r-T12"><span>H × X × H = Z and H × Z × H = X</span><i>(T12)</i></a></li><li><a href="tools.html#r-T13"><span>a gate changes no overlap: the overlap of U × <span class="ket">&#124;a⟩</span> and U × <span class="ket">&#124;b⟩</span> is <span class="ket">⟨a&#124;b⟩</span></span><i>(T13)</i></a></li><li><a href="tools.html#r-T14"><span>overlap of two sums of labels = sum of (mirror of the first number × second number) over the labels that both have</span><i>(T14)</i></a></li><li><a href="tools.html#r-T15"><span>CNOT from qubit 1 to qubit 2: <span class="ket">&#124;00⟩</span> → <span class="ket">&#124;00⟩</span>, <span class="ket">&#124;01⟩</span> → <span class="ket">&#124;01⟩</span>, <span class="ket">&#124;10⟩</span> → <span class="ket">&#124;11⟩</span>, <span class="ket">&#124;11⟩</span> → <span class="ket">&#124;10⟩</span></span><i>(T15)</i></a></li><li><a href="tools.html#r-T16"><span>the answers of S: +1 leaves (I + S) ÷ 2 × <span class="ket">&#124;ψ⟩</span>, and −1 leaves (I − S) ÷ 2 × <span class="ket">&#124;ψ⟩</span>. The chance is the size squared of what is left</span><i>(T16)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=81c59757"></script>
+</body>
+</html>

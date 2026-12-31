@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The maths, part 2 · Stage 1, quantum codes · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=41ad0a8b">
+<link rel="stylesheet" href="../../theme/site.css?v=b821bade">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Error correction</a><span aria-hidden="true">›</span><a href="index.html">Stage 1, quantum codes</a><span aria-hidden="true">›</span><span>The maths</span></nav><p class="title">Stage 1, quantum codes</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Steps in part 2</p><ol><li><a href="#step-1"><i>1</i>Spreading the state</a></li><li><a href="#step-2"><i>2</i>Why these are not three copies</a></li><li><a href="#step-3"><i>3</i>A question that the stored state answers for certain</a></li><li><a href="#step-4"><i>4</i>One flip, four cases</a></li><li><a href="#step-5"><i>5</i>Why the question does no harm</a></li><li><a href="#step-6"><i>6</i>How a helper asks</a></li><li><a href="#step-7"><i>7</i>The repair</a></li><li><a href="#step-8"><i>8</i>Two flips fool the code</a></li><li><a href="#step-9"><i>9</i>How good is the stored qubit after one round?</a></li><li><a href="#step-10"><i>10</i>Many rounds</a></li><li><a href="#step-11"><i>11</i>What the code cannot see</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html" aria-current="page"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 2 of 12</span>
+<p class="kicker">The maths</p>
+<h1>The bit-flip code: spreading, asking, repairing</h1>
+<p>This part follows one qubit through the code of lesson 6. It is spread over three qubits, one of them is flipped, two questions find the flip, and a gate undoes it. After that comes the bookkeeping: how good the stored qubit is after one round, and after a thousand. States are written with labels, as in tool 8.</p>
+<h2 id="step-1"><i>Step 1</i><span>Spreading the state</span></h2>
+<p>You have a qubit in the state a × <span class="ket">&#124;0⟩</span> + b × <span class="ket">&#124;1⟩</span> and two fresh qubits in 0.</p>
+<ol>
+<li>Together that is a × <span class="ket">&#124;000⟩</span> + b × <span class="ket">&#124;100⟩</span>.</li>
+<li>A CNOT from qubit 1 to qubit 2 turns the second digit over where the first one is 1. By (T15) you get a × <span class="ket">&#124;000⟩</span> + b × <span class="ket">&#124;110⟩</span>.</li>
+<li>A CNOT from qubit 1 to qubit 3 does the same with the third digit.</li>
+</ol>
+<div class="slip" id="r-11"><span>stored state: <span class="ket">&#124;ψ⟩</span> = a × <span class="ket">&#124;000⟩</span> + b × <span class="ket">&#124;111⟩</span></span><b>(11)</b></div>
+
+<p>You never needed to know a and b for this. The two gates are the same for every state.</p>
+<h2 id="step-2"><i>Step 2</i><span>Why these are not three copies</span></h2>
+<p>Three copies would be the product of three times a × <span class="ket">&#124;0⟩</span> + b × <span class="ket">&#124;1⟩</span>. Multiplied out it has eight labels, from a × a × a × <span class="ket">&#124;000⟩</span> to b × b × b × <span class="ket">&#124;111⟩</span>, with mixed ones such as a × a × b × <span class="ket">&#124;001⟩</span> in between. Compare it with (11), taking a and b as ordinary numbers.</p>
+<ol>
+<li>In an overlap only equal labels meet, by (T14). The two states share only <span class="ket">&#124;000⟩</span> and <span class="ket">&#124;111⟩</span>.</li>
+<li>So the overlap is a<sup>3</sup> × a + b<sup>3</sup> × b = a<sup>4</sup> + b<sup>4</sup>.</li>
+</ol>
+<p>For plus, a = b = 0.7071, this gives 0.25 + 0.25 = 0.5, so the stored state is far away from three copies of plus. The overlap is 1 only if a or b is 0. A plain 0 and a plain 1 can be copied, and a superposition of the two cannot.</p>
+<h2 id="step-3"><i>Step 3</i><span>A question that the stored state answers for certain</span></h2>
+<p>Take the table Z<sub>1</sub>Z<sub>2</sub>, a Z on the first and on the second qubit, and let it act on a label. By tool 9 it gives +1 if the first two digits are the same, and −1 if they differ. Both labels of the stored state, <span class="ket">&#124;000⟩</span> and <span class="ket">&#124;111⟩</span>, have two equal digits.</p>
+<div class="slip odd" id="r-12"><span>Z<sub>1</sub>Z<sub>2</sub> × <span class="ket">&#124;ψ⟩</span> = <span class="ket">&#124;ψ⟩</span> and Z<sub>2</sub>Z<sub>3</sub> × <span class="ket">&#124;ψ⟩</span> = <span class="ket">&#124;ψ⟩</span></span><b>(12)</b></div>
+
+<p>So both answers are +1, which means &ldquo;same&rdquo;, for every a and b.</p>
+<h2 id="step-4"><i>Step 4</i><span>One flip, four cases</span></h2>
+<p>Now let an X error hit one of the qubits, turn over that digit in both labels, and read off the two answers.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>Error</th>
+<th>State</th>
+<th>Z<sub>1</sub>Z<sub>2</sub></th>
+<th>Z<sub>2</sub>Z<sub>3</sub></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>a × \<span class="ket">&#124;000⟩</span> + b × \<span class="ket">&#124;111⟩</span></td>
+<td>same</td>
+<td>same</td>
+</tr>
+<tr>
+<td>X<sub>1</sub></td>
+<td>a × \<span class="ket">&#124;100⟩</span> + b × \<span class="ket">&#124;011⟩</span></td>
+<td>differ</td>
+<td>same</td>
+</tr>
+<tr>
+<td>X<sub>2</sub></td>
+<td>a × \<span class="ket">&#124;010⟩</span> + b × \<span class="ket">&#124;101⟩</span></td>
+<td>differ</td>
+<td>differ</td>
+</tr>
+<tr>
+<td>X<sub>3</sub></td>
+<td>a × \<span class="ket">&#124;001⟩</span> + b × \<span class="ket">&#124;110⟩</span></td>
+<td>same</td>
+<td>differ</td>
+</tr>
+</tbody>
+</table></div>
+<div class="slip" id="r-13"><span>X<sub>1</sub> gives (differ, same), X<sub>2</sub> gives (differ, differ), X<sub>3</sub> gives (same, differ)</span><b>(13)</b></div>
+
+<p>The four rows of answers are all different, so the pair of answers names the error.</p>
+<h2 id="step-5"><i>Step 5</i><span>Why the question does no harm</span></h2>
+<p>By (T16) a question splits a state into two parts and keeps one of them. Do this with Z<sub>1</sub>Z<sub>2</sub> for the state after X<sub>2</sub>.</p>
+<ol>
+<li>Both labels, <span class="ket">&#124;010⟩</span> and <span class="ket">&#124;101⟩</span>, have different first digits, so Z<sub>1</sub>Z<sub>2</sub> × <span class="ket">&#124;ψ⟩</span> = −<span class="ket">&#124;ψ⟩</span>.</li>
+<li>The part for +1 is (<span class="ket">&#124;ψ⟩</span> + Z<sub>1</sub>Z<sub>2</sub> × <span class="ket">&#124;ψ⟩</span>) ÷ 2 = (<span class="ket">&#124;ψ⟩</span> − <span class="ket">&#124;ψ⟩</span>) ÷ 2 = 0. Nothing is left, so this answer never comes.</li>
+<li>The part for −1 is (<span class="ket">&#124;ψ⟩</span> + <span class="ket">&#124;ψ⟩</span>) ÷ 2 = <span class="ket">&#124;ψ⟩</span>. All of the state is left.</li>
+</ol>
+<div class="slip odd" id="r-14"><span>after a single flip the answers are certain, whatever a and b are, and the state stays as it is</span><b>(14)</b></div>
+
+<p>A question like &ldquo;is qubit 1 in 0?&rdquo; would be different. It would keep a × <span class="ket">&#124;000⟩</span> and throw b × <span class="ket">&#124;111⟩</span> away, or the other way round, because the two labels disagree about the answer. A good check is one on which all labels of the state agree.</p>
+<h2 id="step-6"><i>Step 6</i><span>How a helper asks</span></h2>
+<p>The machine cannot read Z<sub>1</sub>Z<sub>2</sub> directly, so it takes a helper qubit in 0 and writes its digit at the end of the label.</p>
+<ol>
+<li>A CNOT from qubit 1 to the helper adds the first digit to the helper&rsquo;s digit. In the counting of tool 10 the helper then shows 0 + d<sub>1</sub>.</li>
+<li>A CNOT from qubit 2 to the helper adds the second digit. Now it shows d<sub>1</sub> + d<sub>2</sub>.</li>
+<li>By (T17) that is 0 if the two digits are the same and 1 if they differ.</li>
+</ol>
+<div class="slip" id="r-15"><span>helper digit = d<sub>1</sub> + d<sub>2</sub>, so 0 means "same" and 1 means "differ"</span><b>(15)</b></div>
+
+<p>For the state after X<sub>2</sub> the labels with the helper are a × <span class="ket">&#124;0101⟩</span> + b × <span class="ket">&#124;1011⟩</span>, where the last digit is the helper. Both labels end in 1, so you can pull the helper out: (a × <span class="ket">&#124;010⟩</span> + b × <span class="ket">&#124;101⟩</span>) ⊗ <span class="ket">&#124;1⟩</span>. The helper is in 1 by itself, it is not entangled with the three, and reading it leaves the three alone.</p>
+<figure data-scene="steps" data-story id="scene-1" data-stops="0 1 2 3 4 5">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:48.0cqi">
+<span class="k-wire" data-on="0" style="left:14cqi;top:4cqi;width:72cqi"></span>
+<span class="k-word k-end" data-on="0" style="left:13cqi;top:2.35cqi">qubit 1</span>
+<span class="k-wire" data-on="0" style="left:14cqi;top:13.6cqi;width:72cqi"></span>
+<span class="k-word k-end" data-on="0" style="left:13cqi;top:11.95cqi">qubit 2</span>
+<span class="k-wire" data-on="0" style="left:14cqi;top:23.2cqi;width:72cqi"></span>
+<span class="k-word k-end" data-on="0" style="left:13cqi;top:21.55cqi">qubit 3</span>
+<span class="k-wire" data-on="0" style="left:14cqi;top:32.8cqi;width:72cqi"></span>
+<span class="k-word k-end" data-on="0" style="left:13cqi;top:31.15cqi">helper 1</span>
+<span class="k-wire" data-on="0" style="left:14cqi;top:42.4cqi;width:72cqi"></span>
+<span class="k-word k-end" data-on="0" style="left:13cqi;top:40.75cqi">helper 2</span>
+<span class="k-cnot" data-on="0" style="left:18cqi;top:4cqi"><i class="k-down" style="top:0cqi;height:9.6cqi"></i><i class="k-ctl" style="top:0cqi"></i><i class="k-tgt" style="top:9.6cqi"></i></span>
+<span class="k-cnot" data-on="0" style="left:24.4cqi;top:4cqi"><i class="k-down" style="top:0cqi;height:19.2cqi"></i><i class="k-ctl" style="top:0cqi"></i><i class="k-tgt" style="top:19.2cqi"></i></span>
+<span class="k-badge" data-on="1" style="left:32.4cqi;top:13.6cqi;width:4.8cqi;height:4.8cqi">X</span>
+<span class="k-cnot" data-on="2" style="left:41.2cqi;top:4cqi"><i class="k-down" style="top:0cqi;height:28.8cqi"></i><i class="k-ctl" style="top:0cqi"></i><i class="k-tgt" style="top:28.8cqi"></i></span>
+<span class="k-cnot" data-on="2" style="left:47.6cqi;top:13.6cqi"><i class="k-down" style="top:0cqi;height:19.2cqi"></i><i class="k-ctl" style="top:0cqi"></i><i class="k-tgt" style="top:19.2cqi"></i></span>
+<span class="k-cnot" data-on="3" style="left:55.6cqi;top:13.6cqi"><i class="k-down" style="top:0cqi;height:28.8cqi"></i><i class="k-ctl" style="top:0cqi"></i><i class="k-tgt" style="top:28.8cqi"></i></span>
+<span class="k-cnot" data-on="3" style="left:62cqi;top:23.2cqi"><i class="k-down" style="top:0cqi;height:19.2cqi"></i><i class="k-ctl" style="top:0cqi"></i><i class="k-tgt" style="top:19.2cqi"></i></span>
+<span class="k-box c-i" data-on="4" style="left:67.7cqi;top:29.9cqi;width:6.2cqi;height:5.8cqi">1</span>
+<span class="k-box c-i" data-on="4" style="left:67.7cqi;top:39.5cqi;width:6.2cqi;height:5.8cqi">1</span>
+<span class="k-box c-g" data-on="5" style="left:75.7cqi;top:10.7cqi;width:6.2cqi;height:5.8cqi">X</span>
+</div>
+</div>
+</div>
+<span class="scene-note" data-on="5">Only helpers are read</span>
+</div>
+<ol class="script" hidden><li>Two CNOT gates spread the qubit over three. The two helpers wait in 0.</li><li>Qubit 2 has an X error.</li><li>Helper 1 collects the digits of qubits 1 and 2. They differ, so it is flipped once.</li><li>Helper 2 collects the digits of qubits 2 and 3. They differ as well.</li><li>You read the helpers. Both show 1, so both answers are "differ", and by (13) it was qubit 2.</li><li>An X gate on qubit 2 puts it right. The other two were never touched.</li></ol>
+<figcaption>The green gate is chosen after the two readings are known.</figcaption>
+</figure>
+<h2 id="step-7"><i>Step 7</i><span>The repair</span></h2>
+<p>The answers name the qubit, and you do an X gate on it. Since X × X = I, the error and the repair cancel: X<sub>2</sub> × X<sub>2</sub> × <span class="ket">&#124;ψ⟩</span> = <span class="ket">&#124;ψ⟩</span>. If both answers are &ldquo;same&rdquo;, you do nothing.</p>
+<h2 id="step-8"><i>Step 8</i><span>Two flips fool the code</span></h2>
+<p>Let qubits 1 and 2 both be flipped.</p>
+<ol>
+<li>The state is a × <span class="ket">&#124;110⟩</span> + b × <span class="ket">&#124;001⟩</span>.</li>
+<li>The first answer is &ldquo;same&rdquo;, the second one is &ldquo;differ&rdquo;. By (13) that means X<sub>3</sub>.</li>
+<li>You flip qubit 3 and get a × <span class="ket">&#124;111⟩</span> + b × <span class="ket">&#124;000⟩</span>.</li>
+</ol>
+<p>The three qubits agree again, but a and b have traded places. That is an X error on the stored qubit, and all checks will be happy with it from now on. If all three qubits are flipped, you land in the same place without any repair.</p>
+<div class="slip odd" id="r-16"><span>X<sub>1</sub>X<sub>2</sub>X<sub>3</sub> does an X on the stored qubit, and no check notices it</span><b>(16)</b></div>
+
+<p>So the repair goes wrong if two or three of the qubits are flipped in one round, and that has the chance P = 3 × p<sup>2</sup> − 2 × p<sup>3</sup> from (7).</p>
+<h2 id="step-9"><i>Step 9</i><span>How good is the stored qubit after one round?</span></h2>
+<p>With the chance 1 − P the stored qubit is as it was, and with the chance P it has had an X error. To put one number on it, ask how likely it passes the test &ldquo;are you still in your old state?&rdquo;.</p>
+<ol>
+<li>If there was no failure, it passes for certain.</li>
+<li>After an X error it is in b × <span class="ket">&#124;0⟩</span> + a × <span class="ket">&#124;1⟩</span>. Its overlap with the old state is mirror of a × b + mirror of b × a. That number is the shadow of the Bloch arrow on the X direction, so call it x.</li>
+<li>By tool 4 it passes with the chance x × x.</li>
+<li>Together: (1 − P) × 1 + P × x × x = 1 − P × (1 − x × x).</li>
+</ol>
+<div class="slip" id="r-17"><span>chance to be in the old state: F = 1 − P × (1 − x × x)</span><b>(17)</b></div>
+
+<p>For plus x is 1 and F = 1, because an X error does nothing to plus. For 0 and 1 it is 0, and F = 1 − P is the worst case. For an average over all states, use that the three shadows of an arrow of length 1 obey x × x + y × y + z × z = 1. No direction is special when you average over the whole ball, so each of the three squares is 1/3 on average.</p>
+<div class="slip odd" id="r-18"><span>average over all states: F = 1 − 2 × P ÷ 3</span><b>(18)</b></div>
+
+<p>The same formulas hold for a bare qubit with p in place of P. With p = 0.01 the worst case is 0.99 for the bare qubit and 1 − 0.000298 = 0.999702 for the stored one.</p>
+<h2 id="step-10"><i>Step 10</i><span>Many rounds</span></h2>
+<p>Let W be the chance that the stored qubit is wrong after some rounds, and do one more round.</p>
+<ol>
+<li>It is wrong afterwards if it was wrong before and this round went well, W × (1 − P), or if it was right and this round failed, (1 − W) × P.</li>
+<li>So the new W is W × (1 − P) + (1 − W) × P = W + P − 2 × W × P.</li>
+<li>Look at 1 − 2 × W in place of W. The new one is 1 − 2 × W − 2 × P + 4 × W × P, and that is a product: (1 − 2 × P) × (1 − 2 × W).</li>
+<li>So every round multiplies 1 − 2 × W by 1 − 2 × P. It starts at 1, because W = 0 before the first round.</li>
+<li>After m rounds 1 − 2 × W = (1 − 2 × P)<sup>m</sup>. Solve for W.</li>
+</ol>
+<div class="slip" id="r-19"><span>after m rounds: W = (1 − (1 − 2 × P)<sup>m</sup>) ÷ 2, which is about m × P while that is small</span><b>(19)</b></div>
+
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>Rounds, p = 0.001</th>
+<th>Bare qubit</th>
+<th>Stored qubit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>0.0099</td>
+<td>0.000030</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0.0907</td>
+<td>0.000300</td>
+</tr>
+<tr>
+<td>1,000</td>
+<td>0.432</td>
+<td>0.00299</td>
+</tr>
+<tr>
+<td>10,000</td>
+<td>0.500</td>
+<td>0.0291</td>
+</tr>
+</tbody>
+</table></div>
+<p>W never goes above one half, since at one half the qubit is as good as random. The bare qubit gets there after a few thousand rounds, and the stored one takes about 330 times as long.</p>
+<h2 id="step-11"><i>Step 11</i><span>What the code cannot see</span></h2>
+<p>Let a Z error hit qubit 2. A Z puts a minus sign where the digit is 1.</p>
+<ol>
+<li><span class="ket">&#124;000⟩</span> stays, and <span class="ket">&#124;111⟩</span> gets a minus sign: a × <span class="ket">&#124;000⟩</span> − b × <span class="ket">&#124;111⟩</span>.</li>
+<li>The digits have not changed, so both answers are &ldquo;same&rdquo;.</li>
+<li>For the stored qubit it is the step from a × <span class="ket">&#124;0⟩</span> + b × <span class="ket">&#124;1⟩</span> to a × <span class="ket">&#124;0⟩</span> − b × <span class="ket">&#124;1⟩</span>, which is a Z.</li>
+</ol>
+<div class="slip odd" id="r-20"><span>a Z error on any one of the three is a Z on the stored qubit, and no check notices it</span><b>(20)</b></div>
+
+<p>So this code trades one error against the other. The next part puts a number on that and then builds the code that turns it around.</p>
+<div class="pager"><a class="btn slab" href="tools.html">Maths you need first</a><a class="btn go slab" href="examples-2.html">Worked examples <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results" data-spy><p>Results so far</p><ul><li><a href="maths-2.html#r-11"><span>stored state: <span class="ket">&#124;ψ⟩</span> = a × <span class="ket">&#124;000⟩</span> + b × <span class="ket">&#124;111⟩</span></span><i>(11)</i></a></li><li><a href="maths-2.html#r-12"><span>Z<sub>1</sub>Z<sub>2</sub> × <span class="ket">&#124;ψ⟩</span> = <span class="ket">&#124;ψ⟩</span> and Z<sub>2</sub>Z<sub>3</sub> × <span class="ket">&#124;ψ⟩</span> = <span class="ket">&#124;ψ⟩</span></span><i>(12)</i></a></li><li><a href="maths-2.html#r-13"><span>X<sub>1</sub> gives (differ, same), X<sub>2</sub> gives (differ, differ), X<sub>3</sub> gives (same, differ)</span><i>(13)</i></a></li><li><a href="maths-2.html#r-14"><span>after a single flip the answers are certain, whatever a and b are, and the state stays as it is</span><i>(14)</i></a></li><li><a href="maths-2.html#r-15"><span>helper digit = d<sub>1</sub> + d<sub>2</sub>, so 0 means "same" and 1 means "differ"</span><i>(15)</i></a></li><li><a href="maths-2.html#r-16"><span>X<sub>1</sub>X<sub>2</sub>X<sub>3</sub> does an X on the stored qubit, and no check notices it</span><i>(16)</i></a></li><li><a href="maths-2.html#r-17"><span>chance to be in the old state: F = 1 − P × (1 − x × x)</span><i>(17)</i></a></li><li><a href="maths-2.html#r-18"><span>average over all states: F = 1 − 2 × P ÷ 3</span><i>(18)</i></a></li><li><a href="maths-2.html#r-19"><span>after m rounds: W = (1 − (1 − 2 × P)<sup>m</sup>) ÷ 2, which is about m × P while that is small</span><i>(19)</i></a></li><li><a href="maths-2.html#r-20"><span>a Z error on any one of the three is a Z on the stored qubit, and no check notices it</span><i>(20)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=81c59757"></script>
+</body>
+</html>

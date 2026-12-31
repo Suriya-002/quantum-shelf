@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked examples, part 3 · Stage 1, quantum codes · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=41ad0a8b">
+<link rel="stylesheet" href="../../theme/site.css?v=b821bade">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Error correction</a><span aria-hidden="true">›</span><a href="index.html">Stage 1, quantum codes</a><span aria-hidden="true">›</span><span>Worked examples</span></nav><p class="title">Stage 1, quantum codes</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Examples in part 3</p><ol><li><a href="#example-1"><i>1</i>What a hidden Z error costs</a></li><li><a href="#example-2"><i>2</i>The phase-flip code finds it</a></li><li><a href="#example-3"><i>3</i>Asking for a sign with a helper</a></li><li><a href="#example-4"><i>4</i>A Y error in Shor&rsquo;s code</a></li><li><a href="#example-5"><i>5</i>Shor&rsquo;s code at one percent</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html" aria-current="page"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 3 of 12</span>
+<p class="kicker">Worked examples</p>
+<h1>Phase flips, and Shor’s nine-qubit code</h1>
+<h2 id="example-1"><i>Example 1</i><span>What a hidden Z error costs</span></h2>
+<p>The state 0.6 × <span class="ket">&#124;000⟩</span> + 0.8 × <span class="ket">&#124;111⟩</span> has a Z error on qubit 3. What do the checks of the bit-flip code say, and how likely does the stored qubit still pass for the old one?</p>
+<figure data-scene="steps" id="scene-1" data-stops="0 1 2 3 4 5">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:34.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:1.6cqi">0.6 ×</span>
+<span class="k-row" data-on="0" style="left:13cqi;top:0cqi;width:21.6cqi;height:6.4cqi"><i class="k-let l-0" style="left:0cqi;top:0cqi;width:6.4cqi;height:6.4cqi">0</i><i class="k-let l-0" style="left:7.6cqi;top:0cqi;width:6.4cqi;height:6.4cqi">0</i><i class="k-let l-0" style="left:15.2cqi;top:0cqi;width:6.4cqi;height:6.4cqi">0</i></span>
+<span class="k-word" data-on="0" style="left:0cqi;top:9.4cqi">0.8 ×</span>
+<span class="k-row" data-on="0" style="left:13cqi;top:7.6cqi;width:21.6cqi;height:6.4cqi"><i class="k-let l-1" style="left:0cqi;top:0cqi;width:6.4cqi;height:6.4cqi">1</i><i class="k-let l-1" style="left:7.6cqi;top:0cqi;width:6.4cqi;height:6.4cqi">1</i><i class="k-let l-1" style="left:15.2cqi;top:0cqi;width:6.4cqi;height:6.4cqi">1</i></span>
+<span class="k-badge" data-on="0" style="left:36.6cqi;top:3cqi;width:4.8cqi;height:4.8cqi">Z</span>
+<span class="k-card" data-on="1" style="left:43cqi;top:0.4cqi">0.6</span>
+<span class="k-card" data-on="1" style="left:43cqi;top:8.2cqi">−0.8</span>
+<span class="k-box c-b" data-on="2" style="left:62cqi;top:0cqi;width:24.8cqi;height:6.4cqi">same</span>
+<span class="k-box c-b" data-on="2" style="left:62cqi;top:7.6cqi;width:24.8cqi;height:6.4cqi">same</span>
+<span class="k-word" data-on="3" style="left:0cqi;top:18cqi">overlap with the old state</span>
+<span class="k-card" data-on="3" style="left:50cqi;top:17.4cqi">−0.28</span>
+<span class="k-word" data-on="4" style="left:0cqi;top:23.8cqi">passes for the old state</span>
+<span class="k-rail" data-on="4" style="left:0cqi;top:27.4cqi;width:86.8cqi"></span>
+<span class="k-part c-r" data-on="4" style="left:0cqi;top:27.4cqi;width:6.81cqi"><span class="k-out">0.0784</span></span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0"><span>Z<sub>3</sub> × (0.6 × <span class="ket">&#124;000⟩</span> + 0.8 × <span class="ket">&#124;111⟩</span>)</span></span><span class="k-sum hide" data-on="1 1"><span>0.6 × <span class="ket">&#124;000⟩</span> − 0.8 × <span class="ket">&#124;111⟩</span></span></span><span class="k-sum hide" data-on="2 2"><span>Z<sub>1</sub>Z<sub>2</sub>: +1, Z<sub>2</sub>Z<sub>3</sub>: +1</span></span><span class="k-sum hide" data-on="3 3">0.6 × 0.6 − 0.8 × 0.8 = −0.28</span><span class="k-sum hide" data-on="4 4">0.28 × 0.28 = 0.0784</span><span class="k-sum" data-on="5">&ldquo;same&rdquo;, &ldquo;same&rdquo;, and only 0.0784</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="5">Unnoticed</span>
+</div>
+<ol class="script" hidden><li>A Z error hits the third qubit.</li><li>It puts a minus sign in front of the label whose third digit is 1. The digits stay as they are.</li><li>All digits agree in both labels, so both checks say "same". Nobody notices.</li><li>Compare it with the state before the error. The two products have different signs now and nearly cancel.</li><li>The size squared of the overlap is the chance to pass for the old state.</li><li>The checks are happy, and the stored qubit is nearly as wrong as it can be.</li></ol>
+<figcaption>The checks look at digits, and the damage is in a sign.</figcaption>
+</figure>
+<ol>
+<li>The third digit is 1 only in the second label, so the state becomes 0.6 × <span class="ket">&#124;000⟩</span> − 0.8 × <span class="ket">&#124;111⟩</span>.</li>
+<li>The digits agree in both labels, so Z<sub>1</sub>Z<sub>2</sub> and Z<sub>2</sub>Z<sub>3</sub> both say &ldquo;same&rdquo;.</li>
+<li>The overlap with the old state is 0.6 × 0.6 − 0.8 × 0.8 = 0.36 − 0.64 = −0.28.</li>
+<li>The chance to pass for the old state is 0.28 × 0.28 = 0.0784.</li>
+</ol>
+<p class="answer"><b>Answer</b> the checks say &ldquo;same&rdquo; both times, and the stored qubit passes for the old one only 8 times in 100.</p>
+<h2 id="example-2"><i>Example 2</i><span>The phase-flip code finds it</span></h2>
+<p>The same qubit, 0.6 and 0.8, is stored in the phase-flip code, and qubit 1 has a Z error. Find it and repair it.</p>
+<figure data-scene="steps" id="scene-2" data-stops="0 1 2 3 4 5">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:24.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:1.6cqi">0.6 ×</span>
+<span class="k-word" data-on="0" style="left:0cqi;top:9.4cqi">0.8 ×</span>
+<span class="k-row hide" data-on="0 3" style="left:13cqi;top:0cqi;width:21.6cqi;height:6.4cqi"><i class="k-let l-−" data-lit="r:0:0 y:1:1" style="left:0cqi;top:0cqi;width:6.4cqi;height:6.4cqi">−</i><i class="k-let l-+" data-lit="y:1:1 y:2:2" style="left:7.6cqi;top:0cqi;width:6.4cqi;height:6.4cqi">+</i><i class="k-let l-+" data-lit="y:2:2" style="left:15.2cqi;top:0cqi;width:6.4cqi;height:6.4cqi">+</i></span>
+<span class="k-row hide" data-on="0 3" style="left:13cqi;top:7.6cqi;width:21.6cqi;height:6.4cqi"><i class="k-let l-+" data-lit="r:0:0 y:1:1" style="left:0cqi;top:0cqi;width:6.4cqi;height:6.4cqi">+</i><i class="k-let l-−" data-lit="y:1:1 y:2:2" style="left:7.6cqi;top:0cqi;width:6.4cqi;height:6.4cqi">−</i><i class="k-let l-−" data-lit="y:2:2" style="left:15.2cqi;top:0cqi;width:6.4cqi;height:6.4cqi">−</i></span>
+<span class="k-disc c-y" data-on="0" style="left:48cqi;top:3cqi;width:8cqi;height:8cqi">1</span>
+<span class="k-disc c-y" data-on="0" style="left:61cqi;top:3cqi;width:8cqi;height:8cqi">2</span>
+<span class="k-disc c-y" data-on="0" style="left:74cqi;top:3cqi;width:8cqi;height:8cqi">3</span>
+<span class="k-badge hide" data-on="0 3" style="left:55.8cqi;top:3cqi;width:4.8cqi;height:4.8cqi">Z</span>
+<span class="k-box c-r" data-on="1" style="left:52cqi;top:16cqi;width:13cqi;height:7cqi">differ</span>
+<span class="k-stick c-p" data-on="1" style="left:52cqi;top:11cqi;width:6.4cqi;--t:51.34deg"></span>
+<span class="k-stick c-p" data-on="1" style="left:65cqi;top:11cqi;width:6.4cqi;--t:128.66deg"></span>
+<span class="k-box c-b" data-on="2" style="left:67cqi;top:16cqi;width:13cqi;height:7cqi">same</span>
+<span class="k-stick c-p" data-on="2" style="left:65cqi;top:11cqi;width:7.07cqi;--t:45.00deg"></span>
+<span class="k-stick c-p" data-on="2" style="left:78cqi;top:11cqi;width:5.83cqi;--t:120.96deg"></span>
+<span class="k-word" data-on="3" style="left:0cqi;top:18cqi">so it is Z<sub>1</sub></span>
+<span class="k-row" data-on="4" style="left:13cqi;top:0cqi;width:21.6cqi;height:6.4cqi"><i class="k-let l-+" data-lit="g:4:4" style="left:0cqi;top:0cqi;width:6.4cqi;height:6.4cqi">+</i><i class="k-let l-+" style="left:7.6cqi;top:0cqi;width:6.4cqi;height:6.4cqi">+</i><i class="k-let l-+" style="left:15.2cqi;top:0cqi;width:6.4cqi;height:6.4cqi">+</i></span>
+<span class="k-row" data-on="4" style="left:13cqi;top:7.6cqi;width:21.6cqi;height:6.4cqi"><i class="k-let l-−" data-lit="g:4:4" style="left:0cqi;top:0cqi;width:6.4cqi;height:6.4cqi">−</i><i class="k-let l-−" style="left:7.6cqi;top:0cqi;width:6.4cqi;height:6.4cqi">−</i><i class="k-let l-−" style="left:15.2cqi;top:0cqi;width:6.4cqi;height:6.4cqi">−</i></span>
+<span class="k-badge repair" data-on="4" style="left:55.8cqi;top:3cqi;width:4.8cqi;height:4.8cqi">Z</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0"><span>0.6 × <span class="ket">&#124;−++⟩</span> + 0.8 × <span class="ket">&#124;+−−⟩</span></span></span><span class="k-sum hide" data-on="1 1"><span>X<sub>1</sub>X<sub>2</sub>: − and +, + and −, so −1</span></span><span class="k-sum hide" data-on="2 2"><span>X<sub>2</sub>X<sub>3</sub>: + and +, − and −, so +1</span></span><span class="k-sum hide" data-on="3 3">&ldquo;differ&rdquo; and &ldquo;same&rdquo; mean qubit 1</span><span class="k-sum hide" data-on="4 4"><span>Z<sub>1</sub> × Z<sub>1</sub> × <span class="ket">&#124;ψ⟩</span> = <span class="ket">&#124;ψ⟩</span></span></span><span class="k-sum" data-on="5"><span>0.6 × <span class="ket">&#124;+++⟩</span> + 0.8 × <span class="ket">&#124;−−−⟩</span></span></span></div>
+</div>
+</div>
+<span class="scene-note" data-on="5">Found and repaired</span>
+</div>
+<ol class="script" hidden><li>The Z error has turned the first sign over in both parts.</li><li>The check X₁X₂ compares the first two signs. They are different in both parts.</li><li>The check X₂X₃ compares the last two. They are equal in both parts.</li><li>Read the answers off (13), with Z in place of X.</li><li>A Z gate on qubit 1 turns the first sign back.</li><li>It is example 2 of part 2 once more, with signs in place of digits.</li></ol>
+<figcaption>The tiles show signs. The checks compare two signs and never say which ones they are.</figcaption>
+</figure>
+<ol>
+<li>The state is 0.6 × <span class="ket">&#124;−++⟩</span> + 0.8 × <span class="ket">&#124;+−−⟩</span>. X<sub>1</sub>X<sub>2</sub> compares the first two signs, and they are different in both parts, so its answer is &ldquo;differ&rdquo;.</li>
+<li>X<sub>2</sub>X<sub>3</sub> compares the last two signs, and they are equal in both parts, so its answer is &ldquo;same&rdquo;.</li>
+<li>In (13) the pair (differ, same) belongs to qubit 1.</li>
+<li>A Z gate on qubit 1 gives 0.6 × <span class="ket">&#124;+++⟩</span> + 0.8 × <span class="ket">&#124;−−−⟩</span>.</li>
+</ol>
+<p class="answer"><b>Answer</b> the answers are &ldquo;differ&rdquo; and &ldquo;same&rdquo;, and a Z gate on qubit 1 repairs the state.</p>
+<h2 id="example-3"><i>Example 3</i><span>Asking for a sign with a helper</span></h2>
+<p>Two qubits are in <span class="ket">&#124;+−⟩</span>. Follow the helper of (25) for the check X<sub>1</sub>X<sub>2</sub>.</p>
+<figure data-scene="steps" id="scene-3" data-stops="0 1 2 3 4">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:27.0cqi">
+<span class="k-wire" data-on="0" style="left:14cqi;top:4cqi;width:40cqi"></span>
+<span class="k-word k-end" data-on="0" style="left:13cqi;top:2.35cqi">helper</span>
+<span class="k-wire" data-on="0" style="left:14cqi;top:13cqi;width:40cqi"></span>
+<span class="k-word k-end" data-on="0" style="left:13cqi;top:11.35cqi">qubit 1</span>
+<span class="k-wire" data-on="0" style="left:14cqi;top:22cqi;width:40cqi"></span>
+<span class="k-word k-end" data-on="0" style="left:13cqi;top:20.35cqi">qubit 2</span>
+<span class="k-word" data-on="0" style="left:60cqi;top:0cqi">helper and signs</span>
+<span class="k-row" data-on="0" style="left:63cqi;top:5cqi;width:18.8cqi;height:5.6cqi"><i class="k-let l-0" style="left:0cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i><i class="k-let l-+" style="left:6.6cqi;top:0cqi;width:5.6cqi;height:5.6cqi">+</i><i class="k-let l-−" style="left:13.2cqi;top:0cqi;width:5.6cqi;height:5.6cqi">−</i></span>
+<span class="k-row" data-on="0" style="left:63cqi;top:11.6cqi;width:18.8cqi;height:5.6cqi"><i class="k-let l-1" style="left:0cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i><i class="k-let l-+" style="left:6.6cqi;top:0cqi;width:5.6cqi;height:5.6cqi">+</i><i class="k-let l-−" style="left:13.2cqi;top:0cqi;width:5.6cqi;height:5.6cqi">−</i></span>
+<span class="k-cnot" data-on="1" style="left:19.6cqi;top:4cqi"><i class="k-down" style="top:0cqi;height:9cqi"></i><i class="k-ctl" style="top:0cqi"></i><i class="k-tgt" style="top:9cqi"></i></span>
+<span class="k-cnot" data-on="1" style="left:27.6cqi;top:4cqi"><i class="k-down" style="top:0cqi;height:18cqi"></i><i class="k-ctl" style="top:0cqi"></i><i class="k-tgt" style="top:18cqi"></i></span>
+<span class="k-card" data-on="1" style="left:57cqi;top:12.4cqi">−</span>
+<span class="k-word" data-on="2" style="left:60cqi;top:21cqi">helper in minus</span>
+<span class="k-box c-y" data-on="3" style="left:34.1cqi;top:1.1cqi;width:6.2cqi;height:5.8cqi">H</span>
+<span class="k-box c-i" data-on="3" style="left:43.7cqi;top:1.1cqi;width:6.2cqi;height:5.8cqi">1</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0"><span>0.7071 × <span class="ket">&#124;0⟩</span> ⊗ <span class="ket">&#124;+−⟩</span> + 0.7071 × <span class="ket">&#124;1⟩</span> ⊗ <span class="ket">&#124;+−⟩</span></span></span><span class="k-sum hide" data-on="1 1"><span>0.7071 × <span class="ket">&#124;0⟩</span> ⊗ <span class="ket">&#124;+−⟩</span> − 0.7071 × <span class="ket">&#124;1⟩</span> ⊗ <span class="ket">&#124;+−⟩</span></span></span><span class="k-sum hide" data-on="2 2"><span>0.7071 × (<span class="ket">&#124;0⟩</span> − <span class="ket">&#124;1⟩</span>) ⊗ <span class="ket">&#124;+−⟩</span> = <span class="ket">&#124;−⟩</span> ⊗ <span class="ket">&#124;+−⟩</span></span></span><span class="k-sum hide" data-on="3 3"><span>H × <span class="ket">&#124;−⟩</span> = <span class="ket">&#124;1⟩</span></span></span><span class="k-sum" data-on="4">the helper reads 1</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="4">1 means &ldquo;differ&rdquo;</span>
+</div>
+<ol class="script" hidden><li>The helper is in plus, so it is in 0 and in 1 with equal weight. The two qubits have different signs.</li><li>Where the helper is 1, X₁X₂ acts. By (22) the minus state gives a minus sign, and it ends up in front of the 1 part.</li><li>The qubits are the same in both parts, so you can pull them out. The helper has taken over the sign.</li><li>An H gate turns the minus into a 1, and the reading shows it.</li><li>The two qubits are still in the same state as before. Only the helper has changed.</li></ol>
+<figcaption>The CNOTs start at the helper, because the question is about signs.</figcaption>
+</figure>
+<ol>
+<li>The CNOTs from the helper do X<sub>1</sub>X<sub>2</sub> where the helper is 1. By (22), X<sub>1</sub>X<sub>2</sub> × <span class="ket">&#124;+−⟩</span> = −<span class="ket">&#124;+−⟩</span>, so the 1 part gets a minus sign.</li>
+<li>The state is 0.7071 × (<span class="ket">&#124;0⟩</span> − <span class="ket">&#124;1⟩</span>) ⊗ <span class="ket">&#124;+−⟩</span>, so the helper is in minus.</li>
+<li>The H gate turns minus into 1, and the helper reads 1.</li>
+</ol>
+<p class="answer"><b>Answer</b> the helper reads 1 for certain, which means that the two signs differ. The qubits stay in <span class="ket">&#124;+−⟩</span>.</p>
+<h2 id="example-4"><i>Example 4</i><span>A Y error in Shor&rsquo;s code</span></h2>
+<p>Qubit 4 of Shor&rsquo;s code has a Y error. What do the eight checks say, and which gates repair it?</p>
+<figure data-scene="steps" id="scene-4" data-stops="0 1 2 3 4 5">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:33.0cqi">
+<span class="k-disc c-y" data-on="0" style="left:2.3cqi;top:3.3cqi;width:7.4cqi;height:7.4cqi">1</span>
+<span class="k-disc c-y" data-on="0" style="left:10.7cqi;top:3.3cqi;width:7.4cqi;height:7.4cqi">2</span>
+<span class="k-disc c-y" data-on="0" style="left:19.1cqi;top:3.3cqi;width:7.4cqi;height:7.4cqi">3</span>
+<span class="k-disc c-y" data-on="0" style="left:30.7cqi;top:3.3cqi;width:7.4cqi;height:7.4cqi">4</span>
+<span class="k-disc c-y" data-on="0" style="left:39.1cqi;top:3.3cqi;width:7.4cqi;height:7.4cqi">5</span>
+<span class="k-disc c-y" data-on="0" style="left:47.5cqi;top:3.3cqi;width:7.4cqi;height:7.4cqi">6</span>
+<span class="k-disc c-y" data-on="0" style="left:59.1cqi;top:3.3cqi;width:7.4cqi;height:7.4cqi">7</span>
+<span class="k-disc c-y" data-on="0" style="left:67.5cqi;top:3.3cqi;width:7.4cqi;height:7.4cqi">8</span>
+<span class="k-disc c-y" data-on="0" style="left:75.9cqi;top:3.3cqi;width:7.4cqi;height:7.4cqi">9</span>
+<span class="k-badge hide" data-on="0 3" style="left:38cqi;top:3.6cqi;width:4.8cqi;height:4.8cqi">Y</span>
+<span class="k-word" data-on="1" style="left:0cqi;top:14.6cqi">inside the groups</span>
+<span class="k-row" data-on="1" style="left:0cqi;top:19cqi;width:43.7cqi;height:6cqi"><i class="k-let l-0" style="left:0cqi;top:0cqi;width:6cqi;height:6cqi">0</i><i class="k-let l-0" style="left:6.9cqi;top:0cqi;width:6cqi;height:6cqi">0</i><i class="k-let l-1" style="left:15.4cqi;top:0cqi;width:6cqi;height:6cqi">1</i><i class="k-let l-0" style="left:22.3cqi;top:0cqi;width:6cqi;height:6cqi">0</i><i class="k-let l-0" style="left:30.8cqi;top:0cqi;width:6cqi;height:6cqi">0</i><i class="k-let l-0" style="left:37.7cqi;top:0cqi;width:6cqi;height:6cqi">0</i></span>
+<span class="k-word" data-on="2" style="left:52cqi;top:14.6cqi">between them</span>
+<span class="k-row" data-on="2" style="left:52cqi;top:19cqi;width:12.9cqi;height:6cqi"><i class="k-let l-1" style="left:0cqi;top:0cqi;width:6cqi;height:6cqi">1</i><i class="k-let l-1" style="left:6.9cqi;top:0cqi;width:6cqi;height:6cqi">1</i></span>
+<span class="k-card" data-on="3" style="left:0cqi;top:28.4cqi">differ, same: qubit 4</span>
+<span class="k-card" data-on="3" style="left:52cqi;top:28.4cqi">both: group 2</span>
+<span class="k-badge repair" data-on="4" style="left:38cqi;top:3.6cqi;width:4.8cqi;height:4.8cqi">X</span>
+<span class="k-badge repair" data-on="4" style="left:46.4cqi;top:3.6cqi;width:4.8cqi;height:4.8cqi">Z</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">Y = i × X × Z</span><span class="k-sum hide" data-on="1 1"><span>X part: Z<sub>4</sub>Z<sub>5</sub> says &ldquo;differ&rdquo;</span></span><span class="k-sum hide" data-on="2 2">Z part: both outer checks say &ldquo;differ&rdquo;</span><span class="k-sum hide" data-on="3 3">X part on qubit 4, Z part in group 2</span><span class="k-sum hide" data-on="4 4">X on qubit 4, Z on any of 4, 5, 6</span><span class="k-sum" data-on="5"><span>X<sub>4</sub> and Z<sub>5</sub></span></span></div>
+</div>
+</div>
+<span class="scene-note" data-on="5">Two half repairs</span>
+</div>
+<ol class="script" hidden><li>A Y is an X and a Z on the same qubit, up to a number in front.</li><li>The X part turns the digit of qubit 4 over. Only the check on qubits 4 and 5 touches it.</li><li>The Z part turns the sign of the second group. That group is in both outer checks, so both answers change.</li><li>The left side names qubit 4 and the right side names the second group.</li><li>Repair the two parts separately. For the Z part any qubit of the group will do, here qubit 5.</li><li>Z₄ and Z₅ do the same thing to the stored state, so it does not matter that the error was on qubit 4.</li></ol>
+<figcaption>The answers in the order of (28), with 1 for &ldquo;differ&rdquo;.</figcaption>
+</figure>
+<ol>
+<li>The X part changes the digit of qubit 4. Of the six inner checks only Z<sub>4</sub>Z<sub>5</sub> has a Z there, so the row is 00 10 00.</li>
+<li>The Z part turns the sign of the second group. Both outer checks contain that group, so the row is 11.</li>
+<li>(differ, same) in the second group is its first qubit, which is qubit 4. The outer answers name the second group.</li>
+<li>An X on qubit 4 and a Z on any qubit of the group repair it, for example X<sub>4</sub> and Z<sub>5</sub>.</li>
+</ol>
+<p class="answer"><b>Answer</b> 00 10 00 and 11. X<sub>4</sub> together with Z<sub>4</sub>, Z<sub>5</sub> or Z<sub>6</sub> brings the stored state back.</p>
+<h2 id="example-5"><i>Example 5</i><span>Shor&rsquo;s code at one percent</span></h2>
+<p>Every qubit has an X error with the chance 0.01 and a Z error with the chance 0.01. How often does Shor&rsquo;s code fail?</p>
+<figure data-scene="steps" id="scene-5" data-stops="0 1 2 3 4 5">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:45.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">bare qubit, X or Z</span>
+<span class="k-rail" data-on="0" style="left:0cqi;top:3.6cqi;width:86.8cqi"></span>
+<span class="k-part c-r" data-on="0" style="left:0cqi;top:3.6cqi;width:78.51cqi">0.0199</span>
+<span class="k-word" data-on="1" style="left:0cqi;top:12cqi">a vote fails:</span>
+<span class="k-card" data-on="1" style="left:26cqi;top:11.4cqi">0.000298</span>
+<span class="k-word" data-on="2" style="left:0cqi;top:17.6cqi">from X errors</span>
+<span class="k-rail" data-on="2" style="left:0cqi;top:21.2cqi;width:86.8cqi"></span>
+<span class="k-part c-y" data-on="2" style="left:0cqi;top:21.2cqi;width:3.52cqi"><span class="k-out">0.000893</span></span>
+<span class="k-word" data-on="3" style="left:0cqi;top:29.2cqi">a group turns:</span>
+<span class="k-card" data-on="3" style="left:26cqi;top:28.6cqi">0.0294</span>
+<span class="k-word" data-on="4" style="left:0cqi;top:34.8cqi">from Z errors</span>
+<span class="k-rail" data-on="4" style="left:0cqi;top:38.4cqi;width:86.8cqi"></span>
+<span class="k-part c-l" data-on="4" style="left:0cqi;top:38.4cqi;width:10.02cqi"><span class="k-out">0.00254</span></span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">bare: 1 − 0.99 × 0.99 = 0.0199</span><span class="k-sum hide" data-on="1 1"><span>P = 3 × 0.01<sup>2</sup> − 2 × 0.01<sup>3</sup> = 0.000298</span></span><span class="k-sum hide" data-on="2 2"><span>3 × 0.000298 × 0.999702<sup>2</sup> = 0.000893</span></span><span class="k-sum hide" data-on="3 3"><span>q = 3 × 0.01 × 0.99<sup>2</sup> + 0.01<sup>3</sup> = 0.0294</span></span><span class="k-sum hide" data-on="4 4"><span>3 × 0.0294<sup>2</sup> − 2 × 0.0294<sup>3</sup> = 0.00254</span></span><span class="k-sum" data-on="5">0.000893 + 0.00254 = 0.00343</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="5">Six times better</span>
+</div>
+<ol class="script" hidden><li>A bare qubit is hit by at least one of the two errors about two times in a hundred.</li><li>In each group the X errors have to beat a vote among three.</li><li>There are three groups, and one failed group is enough to spoil the stored qubit.</li><li>A Z error on any of the three qubits turns the sign of a group. That is three times as likely as on a single qubit.</li><li>The outer code votes among the three groups and fails if two of them are turned.</li><li>Together that is 0.00343 against 0.0199. With p = 0.001 it would be 56 times better.</li></ol>
+<figcaption>All three bars have the same scale.</figcaption>
+</figure>
+<ol>
+<li>In each group the vote fails with P = 3 × 0.01<sup>2</sup> − 2 × 0.01<sup>3</sup> = 0.000298.</li>
+<li>By (31) the X errors spoil the stored qubit with the chance 3 × 0.000298 × 0.999702<sup>2</sup> = 0.000893. The term P<sup>3</sup> is too small to matter.</li>
+<li>By (21), q = 3 × 0.01 × 0.99<sup>2</sup> + 0.01<sup>3</sup> = 0.0294.</li>
+<li>By (32) the Z errors do it with the chance 3 × 0.0294<sup>2</sup> − 2 × 0.0294<sup>3</sup> = 0.00259 − 0.00005 = 0.00254.</li>
+</ol>
+<p class="answer"><b>Answer</b> about 0.0034, which is six times better than the 0.0199 of a bare qubit.</p>
+<div class="pager"><a class="btn slab" href="maths-3.html">The maths</a><a class="btn go slab" href="practice-3.html">Practice <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 3</p><ul><li><a href="maths-3.html#r-21"><span>chance of an odd number of Z errors on three qubits: q = 3 × p × (1 − p)<sup>2</sup> + p<sup>3</sup>, about 3 × p</span><i>(21)</i></a></li><li><a href="maths-3.html#r-22"><span>Z × <span class="ket">&#124;+⟩</span> = <span class="ket">&#124;−⟩</span> and Z × <span class="ket">&#124;−⟩</span> = <span class="ket">&#124;+⟩</span>, X × <span class="ket">&#124;+⟩</span> = <span class="ket">&#124;+⟩</span> and X × <span class="ket">&#124;−⟩</span> = −<span class="ket">&#124;−⟩</span></span><i>(22)</i></a></li><li><a href="maths-3.html#r-23"><span>stored state: <span class="ket">&#124;ψ⟩</span> = a × <span class="ket">&#124;+++⟩</span> + b × <span class="ket">&#124;−−−⟩</span></span><i>(23)</i></a></li><li><a href="maths-3.html#r-24"><span>X<sub>1</sub>X<sub>2</sub> and X<sub>2</sub>X<sub>3</sub> say "same" for two equal signs and "differ" for two different ones</span><i>(24)</i></a></li><li><a href="maths-3.html#r-25"><span>helper in plus, S switched by the helper, H on the helper, read it: 0 leaves (<span class="ket">&#124;ψ⟩</span> + S × <span class="ket">&#124;ψ⟩</span>) ÷ 2, and 1 leaves (<span class="ket">&#124;ψ⟩</span> − S × <span class="ket">&#124;ψ⟩</span>) ÷ 2</span><i>(25)</i></a></li><li><a href="maths-3.html#r-26"><span>G<sub>+</sub> = 0.7071 × (<span class="ket">&#124;000⟩</span> + <span class="ket">&#124;111⟩</span>) and G<sub>−</sub> = 0.7071 × (<span class="ket">&#124;000⟩</span> − <span class="ket">&#124;111⟩</span>), and the stored state is a × G<sub>+</sub>G<sub>+</sub>G<sub>+</sub> + b × G<sub>−</sub>G<sub>−</sub>G<sub>−</sub></span><i>(26)</i></a></li><li><a href="maths-3.html#r-27"><span>XXX × G<sub>+</sub> = G<sub>+</sub> and XXX × G<sub>−</sub> = −G<sub>−</sub></span><i>(27)</i></a></li><li><a href="maths-3.html#r-28"><span>eight checks: Z<sub>1</sub>Z<sub>2</sub>, Z<sub>2</sub>Z<sub>3</sub>, Z<sub>4</sub>Z<sub>5</sub>, Z<sub>5</sub>Z<sub>6</sub>, Z<sub>7</sub>Z<sub>8</sub>, Z<sub>8</sub>Z<sub>9</sub> inside the groups, and X<sub>1</sub>X<sub>2</sub>X<sub>3</sub>X<sub>4</sub>X<sub>5</sub>X<sub>6</sub> and X<sub>4</sub>X<sub>5</sub>X<sub>6</sub>X<sub>7</sub>X<sub>8</sub>X<sub>9</sub> between them</span><i>(28)</i></a></li><li><a href="maths-3.html#r-29"><span>22 different rows of answers for 28 cases, and cases with the same row need the same repair</span><i>(29)</i></a></li><li><a href="maths-3.html#r-30"><span>stored Z = X<sub>1</sub>X<sub>2</sub>X<sub>3</sub>, and stored X = Z<sub>1</sub>Z<sub>4</sub>Z<sub>7</sub></span><i>(30)</i></a></li><li><a href="maths-3.html#r-31"><span>failure from X errors: 3 × P × (1 − P)<sup>2</sup> + P<sup>3</sup>, about 9 × p<sup>2</sup></span><i>(31)</i></a></li><li><a href="maths-3.html#r-32"><span>failure from Z errors: 3 × q<sup>2</sup> − 2 × q<sup>3</sup>, about 27 × p<sup>2</sup></span><i>(32)</i></a></li></ul><p>Rules from the tools</p><ul><li><a href="tools.html#r-T1"><span>chance that n steps all go well = (1 − p)<sup>n</sup></span><i>(T1)</i></a></li><li><a href="tools.html#r-T2"><span>chance that at least one of n steps goes wrong ≤ n × p</span><i>(T2)</i></a></li><li><a href="tools.html#r-T3"><span>C(n, k) = (n × (n − 1) × …, with k factors) ÷ (k × (k − 1) × … × 1)</span><i>(T3)</i></a></li><li><a href="tools.html#r-T4"><span>chance of exactly k errors = C(n, k) × p<sup>k</sup> × (1 − p)<sup>n − k</sup></span><i>(T4)</i></a></li><li><a href="tools.html#r-T5"><span>log (a<sup>n</sup>) = n × log a</span><i>(T5)</i></a></li><li><a href="tools.html#r-T6"><span><span class="ket">&#124;0⟩</span> = <span class="mx" role="img" aria-label="1; 0" style="--c:1"><i>1</i><i>0</i></span>, <span class="ket">&#124;1⟩</span> = <span class="mx" role="img" aria-label="0; 1" style="--c:1"><i>0</i><i>1</i></span>, and a × <span class="ket">&#124;0⟩</span> + b × <span class="ket">&#124;1⟩</span> = <span class="mx" role="img" aria-label="a; b" style="--c:1"><i>a</i><i>b</i></span></span><i>(T6)</i></a></li><li><a href="tools.html#r-T7"><span><span class="ket">&#124;+⟩</span> = 0.7071 × <span class="ket">&#124;0⟩</span> + 0.7071 × <span class="ket">&#124;1⟩</span> and <span class="ket">&#124;−⟩</span> = 0.7071 × <span class="ket">&#124;0⟩</span> − 0.7071 × <span class="ket">&#124;1⟩</span></span><i>(T7)</i></a></li><li><a href="tools.html#r-T8"><span><span class="ket">⟨a&#124;b⟩</span> = mirror of a<sub>1</sub> × b<sub>1</sub> + mirror of a<sub>2</sub> × b<sub>2</sub></span><i>(T8)</i></a></li><li><a href="tools.html#r-T9"><span>I = <span class="mx" role="img" aria-label="1, 0; 0, 1" style="--c:2"><i>1</i><i>0</i><i>0</i><i>1</i></span>, X = <span class="mx" role="img" aria-label="0, 1; 1, 0" style="--c:2"><i>0</i><i>1</i><i>1</i><i>0</i></span>, Y = <span class="mx" role="img" aria-label="0, −i; i, 0" style="--c:2"><i>0</i><i>−i</i><i>i</i><i>0</i></span>, Z = <span class="mx" role="img" aria-label="1, 0; 0, −1" style="--c:2"><i>1</i><i>0</i><i>0</i><i>−1</i></span></span><i>(T9)</i></a></li><li><a href="tools.html#r-T10"><span>H = 0.7071 × <span class="mx" role="img" aria-label="1, 1; 1, −1" style="--c:2"><i>1</i><i>1</i><i>1</i><i>−1</i></span> and S = <span class="mx" role="img" aria-label="1, 0; 0, i" style="--c:2"><i>1</i><i>0</i><i>0</i><i>i</i></span></span><i>(T10)</i></a></li><li><a href="tools.html#r-T11"><span>X × Z = −Z × X</span><i>(T11)</i></a></li><li><a href="tools.html#r-T12"><span>H × X × H = Z and H × Z × H = X</span><i>(T12)</i></a></li><li><a href="tools.html#r-T13"><span>a gate changes no overlap: the overlap of U × <span class="ket">&#124;a⟩</span> and U × <span class="ket">&#124;b⟩</span> is <span class="ket">⟨a&#124;b⟩</span></span><i>(T13)</i></a></li><li><a href="tools.html#r-T14"><span>overlap of two sums of labels = sum of (mirror of the first number × second number) over the labels that both have</span><i>(T14)</i></a></li><li><a href="tools.html#r-T15"><span>CNOT from qubit 1 to qubit 2: <span class="ket">&#124;00⟩</span> → <span class="ket">&#124;00⟩</span>, <span class="ket">&#124;01⟩</span> → <span class="ket">&#124;01⟩</span>, <span class="ket">&#124;10⟩</span> → <span class="ket">&#124;11⟩</span>, <span class="ket">&#124;11⟩</span> → <span class="ket">&#124;10⟩</span></span><i>(T15)</i></a></li><li><a href="tools.html#r-T16"><span>the answers of S: +1 leaves (I + S) ÷ 2 × <span class="ket">&#124;ψ⟩</span>, and −1 leaves (I − S) ÷ 2 × <span class="ket">&#124;ψ⟩</span>. The chance is the size squared of what is left</span><i>(T16)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=81c59757"></script>
+</body>
+</html>

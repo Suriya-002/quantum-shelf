@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The maths, part 8 · Stage 1, quantum codes · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=41ad0a8b">
+<link rel="stylesheet" href="../../theme/site.css?v=b821bade">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Error correction</a><span aria-hidden="true">›</span><a href="index.html">Stage 1, quantum codes</a><span aria-hidden="true">›</span><span>The maths</span></nav><p class="title">Stage 1, quantum codes</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Steps in part 8</p><ol><li><a href="#step-1"><i>1</i>Two tables and one condition</a></li><li><a href="#step-2"><i>2</i>Counting</a></li><li><a href="#step-3"><i>3</i>Each table looks after its own error</a></li><li><a href="#step-4"><i>4</i>Steane&rsquo;s code</a></li><li><a href="#step-5"><i>5</i>Finding an error</a></li><li><a href="#step-6"><i>6</i>The words</a></li><li><a href="#step-7"><i>7</i>The gates on the stored qubit, and the distance</a></li><li><a href="#step-8"><i>8</i>How often it fails</a></li><li><a href="#step-9"><i>9</i>Gates without unpacking</a></li><li><a href="#step-10"><i>10</i>Shor&rsquo;s code as a CSS code</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html" aria-current="page"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 8 of 12</span>
+<p class="kicker">The maths</p>
+<h1>CSS codes: two ordinary tables make a quantum code</h1>
+<p>This part takes the check table of an ordinary code and turns it into the checks of a quantum code. It works out the condition that the two tables have to meet, counts the stored qubits, builds Steane&rsquo;s code from Hamming&rsquo;s table, and shows how an error is found and how often the code fails. At the end it does gates on the stored qubit without taking it out of the code.</p>
+<h2 id="step-1"><i>Step 1</i><span>Two tables and one condition</span></h2>
+<p>Take an ordinary check table A and write each of its rows as a string with a Z at every 1 and an I at every 0. These checks look at digits, so they find X errors. Take a second table B and write its rows with X in place of Z. These checks look at signs and find Z errors.</p>
+<ol>
+<li>Two Z strings never clash, and neither do two X strings.</li>
+<li>A Z string and an X string clash at every place where both have a letter. That is every place where the row of A and the row of B both have a 1.</li>
+<li>By (54) the number of clashes has to be even.</li>
+</ol>
+<div class="slip" id="r-77"><span>every row of A and every row of B have an even number of common 1s</span><b>(77)</b></div>
+
+<p>That is the only condition. In the language of tool 10, every row of A meets every row of B with the result 0. Textbooks write it as H<sub>X</sub> × H<sub>Z</sub><sup>T</sup> = 0, where the small T means that the second table is laid on its side.</p>
+<h2 id="step-2"><i>Step 2</i><span>Counting</span></h2>
+<p>Let A have r<sub>A</sub> independent rows and B have r<sub>B</sub>. A Z string is never a product of X strings, so together they are r<sub>A</sub> + r<sub>B</sub> independent checks. Now use (56).</p>
+<div class="slip odd" id="r-78"><span>k = n − r<sub>A</sub> − r<sub>B</sub></span><b>(78)</b></div>
+
+<h2 id="step-3"><i>Step 3</i><span>Each table looks after its own error</span></h2>
+<p>Split an error into the places where it has an X in it, written as a row of bits e, and the places where it has a Z in it, written as a row of bits f. A Y counts in both. By (63) a Z check gets its clashes only from the X part, and an X check only from the Z part.</p>
+<div class="slip" id="r-79"><span>the Z checks give the syndrome A × e, and the X checks give the syndrome B × f</span><b>(79)</b></div>
+
+<p>So you have two ordinary problems, one for each table, and you can use any method that was invented for ordinary codes. If A can repair t errors and B can too, the quantum code repairs up to t X errors and, independently, up to t Z errors.</p>
+<h2 id="step-4"><i>Step 4</i><span>Steane&rsquo;s code</span></h2>
+<p>Take Hamming&rsquo;s table (T22) for both A and B. Its rows are 0 0 0 1 1 1 1, 0 1 1 0 0 1 1 and 1 0 1 0 1 0 1.</p>
+<ol>
+<li>Each row has four 1s, so a row meets itself at four places. That is even.</li>
+<li>The first two rows are both 1 at places 6 and 7. The first and the third meet at places 5 and 7, the second and the third at places 3 and 7. That is two each time, which is even.</li>
+<li>The three rows are independent, because places 4, 2 and 1 each lie in one row only.</li>
+</ol>
+<div class="slip odd" id="r-80"><span>Steane's code: Hamming's table for both kinds of checks, n = 7 and k = 7 − 3 − 3 = 1</span><b>(80)</b></div>
+
+<p>The six checks are IIIZZZZ, IZZIIZZ, ZIZIZIZ and IIIXXXX, IXXIIXX, XIXIXIX.</p>
+<h2 id="step-5"><i>Step 5</i><span>Finding an error</span></h2>
+<p>Let qubit j have an X error. Then e has a single 1 at place j, and A × e is column j of the table. By tool 13 that column spells j in twos.</p>
+<div class="slip" id="r-81"><span>read the three answers as a number in twos, and you have the place of the error</span><b>(81)</b></div>
+
+<p>The Z checks do this for the X part and the X checks for the Z part.</p>
+<figure data-scene="steps" data-story id="scene-1" data-stops="0 1 2 3 4">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:46.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:1.4cqi">places 4 5 6 7</span>
+<span class="k-word" data-on="0" style="left:0cqi;top:8cqi">places 2 3 6 7</span>
+<span class="k-word" data-on="0" style="left:0cqi;top:14.6cqi">places 1 3 5 7</span>
+<span class="k-row" data-on="0" style="left:30cqi;top:0cqi;width:45.2cqi;height:5.6cqi"><i class="k-let l-0" style="left:0cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i><i class="k-let l-0" style="left:6.6cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i><i class="k-let l-0" style="left:13.2cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i><i class="k-let l-1" style="left:19.8cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i><i class="k-let l-1" data-lit="y:1:1" style="left:26.4cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i><i class="k-let l-1" style="left:33cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i><i class="k-let l-1" style="left:39.6cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i></span>
+<span class="k-row" data-on="0" style="left:30cqi;top:6.6cqi;width:45.2cqi;height:5.6cqi"><i class="k-let l-0" style="left:0cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i><i class="k-let l-1" style="left:6.6cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i><i class="k-let l-1" style="left:13.2cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i><i class="k-let l-0" style="left:19.8cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i><i class="k-let l-0" data-lit="y:1:1" style="left:26.4cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i><i class="k-let l-1" style="left:33cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i><i class="k-let l-1" style="left:39.6cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i></span>
+<span class="k-row" data-on="0" style="left:30cqi;top:13.2cqi;width:45.2cqi;height:5.6cqi"><i class="k-let l-1" style="left:0cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i><i class="k-let l-0" style="left:6.6cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i><i class="k-let l-1" style="left:13.2cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i><i class="k-let l-0" style="left:19.8cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i><i class="k-let l-1" data-lit="y:1:1" style="left:26.4cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i><i class="k-let l-0" style="left:33cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i><i class="k-let l-1" style="left:39.6cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i></span>
+<span class="k-word" data-on="1" style="left:0cqi;top:24.4cqi">X on qubit 5</span>
+<span class="k-row" data-on="1" style="left:30cqi;top:23cqi;width:45.2cqi;height:5.6cqi"><i class="k-let l-0" style="left:0cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i><i class="k-let l-0" style="left:6.6cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i><i class="k-let l-0" style="left:13.2cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i><i class="k-let l-0" style="left:19.8cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i><i class="k-let l-1" style="left:26.4cqi;top:0cqi;width:5.6cqi;height:5.6cqi">1</i><i class="k-let l-0" style="left:33cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i><i class="k-let l-0" style="left:39.6cqi;top:0cqi;width:5.6cqi;height:5.6cqi">0</i></span>
+<span class="k-card" data-on="2" style="left:78cqi;top:0.8cqi">1</span>
+<span class="k-card" data-on="2" style="left:78cqi;top:7.4cqi">0</span>
+<span class="k-card" data-on="2" style="left:78cqi;top:14cqi">1</span>
+<span class="k-word" data-on="3" style="left:0cqi;top:34.4cqi">1 0 1 in twos</span>
+<span class="k-card" data-on="3" style="left:30cqi;top:33.6cqi">4 + 0 + 1 = 5</span>
+<span class="k-word" data-on="4" style="left:0cqi;top:41cqi">the same rows with X</span>
+<span class="k-word" data-on="4" style="left:50cqi;top:41cqi">find a Z error</span>
+</div>
+</div>
+</div>
+<span class="scene-note" data-on="4">One table, two jobs</span>
+</div>
+<ol class="script" hidden><li>Hamming's table. Each row is one check, and each column belongs to one of the seven qubits.</li><li>An X error on qubit 5 is a row of bits with a single 1. It picks out the fifth column.</li><li>The first and the third row have a 1 in that column, so these two checks answer "differ".</li><li>Read the three answers from top to bottom as 4, 2 and 1. That gives 5, the number of the qubit.</li><li>Written with Xs, the same three rows find a Z error in the same way.</li></ol>
+<figcaption>The columns of the table are the numbers 1 to 7 in twos.</figcaption>
+</figure>
+<h2 id="step-6"><i>Step 6</i><span>The words</span></h2>
+<p>Which states does this code have? Build the word for a stored 0 from the label <span class="ket">&#124;0000000⟩</span>.</p>
+<ol>
+<li>The Z checks allow only labels whose digits meet each row of A with the result 0. <span class="ket">&#124;0000000⟩</span> does.</li>
+<li>An X check adds its row to the label. A state is left alone by all X checks only if it contains every label that you can reach in this way, each with the same number.</li>
+<li>By (55) there are 2<sup>3</sup> = 8 sums of the three rows, so there are 8 labels, and each has the number 1 ÷ √8 = 0.3536.</li>
+</ol>
+<div class="slip odd" id="r-82"><span>stored 0 = 0.3536 × (<span class="ket">&#124;0000000⟩</span> + <span class="ket">&#124;0001111⟩</span> + <span class="ket">&#124;0110011⟩</span> + <span class="ket">&#124;0111100⟩</span> + <span class="ket">&#124;1010101⟩</span> + <span class="ket">&#124;1011010⟩</span> + <span class="ket">&#124;1100110⟩</span> + <span class="ket">&#124;1101001⟩</span>)</span><b>(82)</b></div>
+
+<p>All of these labels have an even number of 1s, none or four. For a stored 1 turn every digit over. The rows of A have four places each, so turning all digits over changes each count by an even number, and the Z checks still say &ldquo;same&rdquo;. These eight labels have seven or three 1s.</p>
+<h2 id="step-7"><i>Step 7</i><span>The gates on the stored qubit, and the distance</span></h2>
+<ol>
+<li>X on all seven qubits trades the two words. It clashes with each Z check at four places, so it passes.</li>
+<li>Z on all seven gives a plus sign for an even number of 1s and a minus sign for an odd number. So it is +1 on the stored 0 and −1 on the stored 1, and it passes too.</li>
+<li>The two clash with each other at seven places, which is odd, as (60) asks.</li>
+<li>Multiply XXXXXXX by the check IIIXXXX. The result is XXXIIII, with only three letters.</li>
+</ol>
+<div class="slip" id="r-83"><span>stored X = XXXXXXX, or shorter XXXIIII, and stored Z = ZZZZZZZ, or shorter ZZZIIII</span><b>(83)</b></div>
+
+<p>No string with one or two letters does this job, because by tool 13 Hamming&rsquo;s code has distance 3. So d = 3, and the code repairs any single error.</p>
+<h2 id="step-8"><i>Step 8</i><span>How often it fails</span></h2>
+<p>Look at the X errors alone. The code repairs none or one of them, so it fails with two or more.</p>
+<div class="slip odd" id="r-84"><span>one kind of error: P = 1 − (1 − p)<sup>7</sup> − 7 × p × (1 − p)<sup>6</sup>, about 21 × p<sup>2</sup></span><b>(84)</b></div>
+
+<p>The 21 comes from the C(7, 2) = 21 pairs. For the Z errors it is the same number once more.</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>p</th>
+<th>One kind of error</th>
+<th>21 × p<sup>2</sup></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.01</td>
+<td>0.00203</td>
+<td>0.0021</td>
+</tr>
+<tr>
+<td>0.001</td>
+<td>0.0000209</td>
+<td>0.000021</td>
+</tr>
+</tbody>
+</table></div>
+<p>Shor&rsquo;s code has about 9 × p<sup>2</sup> for the X errors and 27 × p<sup>2</sup> for the Z errors, which is 36 × p<sup>2</sup> in total. Steane&rsquo;s code has 42 × p<sup>2</sup> in total and needs two qubits less.</p>
+<h2 id="step-9"><i>Step 9</i><span>Gates without unpacking</span></h2>
+<p>Do an H gate on every one of the seven qubits.</p>
+<ol>
+<li>By (65) every Z check becomes the X check with the same places, and every X check becomes a Z check. The list as a whole stays the same, so you are still in the code.</li>
+<li>The stored X, XXXXXXX, becomes ZZZZZZZ, the stored Z, and the other way round.</li>
+</ol>
+<div class="slip" id="r-85"><span>H on all seven qubits is an H on the stored qubit</span><b>(85)</b></div>
+
+<p>Now take two blocks and do a CNOT from each qubit of the first block to its partner in the second one. By (67) an X on the first block is copied to the second one, so the stored X of the first block becomes both stored Xs, and an X check of the first block becomes the product of two checks, which is a check again. For Z it is the same in the other direction.</p>
+<div class="slip odd" id="r-86"><span>seven CNOTs between two blocks, pair by pair, are a CNOT between the stored qubits</span><b>(86)</b></div>
+
+<p>For the S gate you have to look at signs. S on all seven turns XXXXXXX into YYYYYYY.</p>
+<ol>
+<li>Each Y is i × X × Z. Seven of them give i<sup>7</sup> × XXXXXXX × ZZZZZZZ, and i<sup>7</sup> = −i.</li>
+<li>The stored Y is i × (stored X) × (stored Z). So what you have is minus the stored Y.</li>
+<li>By (66) an S gate would turn X into Y. This turns it into −Y, which is what S† does.</li>
+</ol>
+<div class="slip" id="r-87"><span>S on all seven qubits is an S† on the stored qubit, and S† on all seven is an S</span><b>(87)</b></div>
+
+<p>The X checks have four letters, so they become YYYY = i<sup>4</sup> × XXXX × ZZZZ, and i<sup>4</sup> = 1. That is a product of two checks, so the code stays the code. With these three gates you can do every Clifford gate on stored qubits, and no gate ever touches two qubits of the same block. For the T gate this does not work: T on all seven qubits takes you out of the code.</p>
+<h2 id="step-10"><i>Step 10</i><span>Shor&rsquo;s code as a CSS code</span></h2>
+<p>Shor&rsquo;s six Z checks form a table with 9 columns and the rows 1 1 0 and 0 1 1 in each group. Its two X checks are the rows 1 1 1 1 1 1 0 0 0 and 0 0 0 1 1 1 1 1 1.</p>
+<ol>
+<li>A Z row lies inside one group and has two 1s. An X row covers that group completely or not at all, so they meet at two places or at none. Condition (77) holds.</li>
+<li>By (78), k = 9 − 6 − 2 = 1.</li>
+</ol>
+<div class="slip odd" id="r-88"><span>Shor's code: r<sub>A</sub> = 6, r<sub>B</sub> = 2, k = 1</span><b>(88)</b></div>
+
+<p>So it is made of two different ordinary codes. For the X errors it uses three votes among three, and for the Z errors one vote among three groups.</p>
+<div class="pager"><a class="btn slab" href="tools.html">Maths you need first</a><a class="btn go slab" href="examples-8.html">Worked examples <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results" data-spy><p>Results so far</p><ul><li><a href="maths-8.html#r-77"><span>every row of A and every row of B have an even number of common 1s</span><i>(77)</i></a></li><li><a href="maths-8.html#r-78"><span>k = n − r<sub>A</sub> − r<sub>B</sub></span><i>(78)</i></a></li><li><a href="maths-8.html#r-79"><span>the Z checks give the syndrome A × e, and the X checks give the syndrome B × f</span><i>(79)</i></a></li><li><a href="maths-8.html#r-80"><span>Steane's code: Hamming's table for both kinds of checks, n = 7 and k = 7 − 3 − 3 = 1</span><i>(80)</i></a></li><li><a href="maths-8.html#r-81"><span>read the three answers as a number in twos, and you have the place of the error</span><i>(81)</i></a></li><li><a href="maths-8.html#r-82"><span>stored 0 = 0.3536 × (<span class="ket">&#124;0000000⟩</span> + <span class="ket">&#124;0001111⟩</span> + <span class="ket">&#124;0110011⟩</span> + <span class="ket">&#124;0111100⟩</span> + <span class="ket">&#124;1010101⟩</span> + <span class="ket">&#124;1011010⟩</span> + <span class="ket">&#124;1100110⟩</span> + <span class="ket">&#124;1101001⟩</span>)</span><i>(82)</i></a></li><li><a href="maths-8.html#r-83"><span>stored X = XXXXXXX, or shorter XXXIIII, and stored Z = ZZZZZZZ, or shorter ZZZIIII</span><i>(83)</i></a></li><li><a href="maths-8.html#r-84"><span>one kind of error: P = 1 − (1 − p)<sup>7</sup> − 7 × p × (1 − p)<sup>6</sup>, about 21 × p<sup>2</sup></span><i>(84)</i></a></li><li><a href="maths-8.html#r-85"><span>H on all seven qubits is an H on the stored qubit</span><i>(85)</i></a></li><li><a href="maths-8.html#r-86"><span>seven CNOTs between two blocks, pair by pair, are a CNOT between the stored qubits</span><i>(86)</i></a></li><li><a href="maths-8.html#r-87"><span>S on all seven qubits is an S† on the stored qubit, and S† on all seven is an S</span><i>(87)</i></a></li><li><a href="maths-8.html#r-88"><span>Shor's code: r<sub>A</sub> = 6, r<sub>B</sub> = 2, k = 1</span><i>(88)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=81c59757"></script>
+</body>
+</html>

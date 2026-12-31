@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qubits that you stop looking after · Stage 1, quantum codes · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=41ad0a8b">
+<link rel="stylesheet" href="../../theme/site.css?v=b821bade">
+</head>
+<body data-root="../../" data-lesson="Stage 1, quantum codes, lesson 16" data-path="error-correction/stage-1-quantum-codes/concepts-16.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Error correction</a><span aria-hidden="true">›</span><a href="index.html">Stage 1, quantum codes</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Stage 1, quantum codes</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li><a href="concepts-1.html"><i>1</i>What an error is</a></li><li><a href="concepts-2.html"><i>2</i>Why errors happen</a></li><li><a href="concepts-3.html"><i>3</i>Why an ordinary computer can ignore its errors</a></li><li><a href="concepts-4.html"><i>4</i>NISQ: how far a noisy machine gets</a></li><li><a href="concepts-5.html"><i>5</i>The oldest fix, and the three walls a qubit puts up</a></li><li><a href="concepts-6.html"><i>6</i>One qubit spread over three, and a question about pairs</a></li><li><a href="concepts-7.html"><i>7</i>The error that an ordinary bit does not have</a></li><li><a href="concepts-8.html"><i>8</i>Shor’s nine-qubit code</a></li><li><a href="concepts-9.html"><i>9</i>Small errors become whole errors, or none at all</a></li><li><a href="concepts-10.html"><i>10</i>When a code works: two questions, and the distance</a></li><li><a href="concepts-11.html"><i>11</i>A code described by its checks</a></li><li><a href="concepts-12.html"><i>12</i>Clifford gates, and circuits that an ordinary computer can follow</a></li><li><a href="concepts-13.html"><i>13</i>Two ordinary codes in one: CSS codes</a></li><li><a href="concepts-14.html"><i>14</i>Five qubits, and what no code can do</a></li><li><a href="concepts-15.html"><i>15</i>Codes inside codes, and the threshold</a></li><li><a href="concepts-16.html" aria-current="true"><i>16</i>Qubits that you stop looking after</a></li><li><a href="concepts-17.html"><i>17</i>More than two levels, and codes that are only nearly right</a></li><li class="more"><a href="check.html">Check yourself</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson 16 of 17</span>
+<p class="kicker">Concepts</p>
+<h1>Qubits that you stop looking after</h1>
+<p>Imagine nine qubits in a square, three rows with three qubits in each, and a code on them that has four checks. Two of the checks ask about signs. The first one asks whether the first and the second row together hold an even number of minus signs, and the second one asks the same about the second and the third row. The other two ask about 1s in the same way, for the first and the second column, and for the second and the third column. Every one of these checks touches six qubits. To ask such a question with one helper you need six CNOT gates, one after the other, and all the time new errors come in and the helper can carry them around. You would much rather ask about two neighbours at a time.</p>
+<p>So let&rsquo;s say you do that. You take the first and the second row, and for each of the three columns you ask the upper and the lower qubit whether they have the same sign. That makes three small questions in place of one big one. For the columns you do the same with 0 and 1, so you ask left and right neighbours whether they are the same. Now there is a problem. A small question about signs and a small question about 0 and 1 share a single qubit in many cases. That is one clash, and by lesson 11 two questions with one clash do not get along. If you ask the first sort, the answers of the second sort become random, and when you then ask the second sort, the first ones become random again. So your questions disturb the state every time, and that sounds like the last thing you want.</p>
+<p>Look at what it is that they disturb. Nine qubits with four checks have room for five stored qubits. You only want to store one. So there are four more places in this code where something could be kept, and you keep nothing in them. The small questions disturb these four places and nothing else, because every one of them gets along with the four big checks and with everything that you do to the one qubit you care about. So you decide which of the five you want to keep, and you stop looking after the other four. Whatever happens to them is fine. Textbooks call them gauge qubits, and I call them spare qubits.</p>
+<p>Each answer to a small question is random, so by itself it tells you nothing. But take the three small answers for the first two rows together and count how often the answer was &ldquo;differ&rdquo;. That number is even or odd, and whether it is even or odd is not random at all. It is the answer to the big check. So you get the big answer out of three small questions, each about two neighbours, and you never have to touch six qubits with one helper.</p>
+<figure data-scene="steps" data-story id="scene-1" data-stops="0 1 2 3 4">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:50.0cqi">
+<span class="k-disc c-y" data-on="0" style="left:3.7cqi;top:2.7cqi;width:8.6cqi;height:8.6cqi">1</span>
+<span class="k-disc c-y" data-on="0" style="left:17.7cqi;top:2.7cqi;width:8.6cqi;height:8.6cqi">2</span>
+<span class="k-disc c-y" data-on="0" style="left:31.7cqi;top:2.7cqi;width:8.6cqi;height:8.6cqi">3</span>
+<span class="k-disc c-y" data-on="0" style="left:3.7cqi;top:16.7cqi;width:8.6cqi;height:8.6cqi">4</span>
+<span class="k-disc c-y" data-on="0" style="left:17.7cqi;top:16.7cqi;width:8.6cqi;height:8.6cqi">5</span>
+<span class="k-disc c-y" data-on="0" style="left:31.7cqi;top:16.7cqi;width:8.6cqi;height:8.6cqi">6</span>
+<span class="k-disc c-y" data-on="0" style="left:3.7cqi;top:30.7cqi;width:8.6cqi;height:8.6cqi">7</span>
+<span class="k-disc c-y" data-on="0" style="left:17.7cqi;top:30.7cqi;width:8.6cqi;height:8.6cqi">8</span>
+<span class="k-disc c-y" data-on="0" style="left:31.7cqi;top:30.7cqi;width:8.6cqi;height:8.6cqi">9</span>
+<span class="k-word" data-on="0" style="left:48cqi;top:0cqi">checks on the signs:</span>
+<span class="k-row" data-on="0" data-lit="y:1:2" style="left:48cqi;top:4.6cqi;width:38.6cqi;height:3.4cqi"><i class="k-let l-x" style="left:0cqi;top:0cqi;width:3.4cqi;height:3.4cqi">X</i><i class="k-let l-x" style="left:4cqi;top:0cqi;width:3.4cqi;height:3.4cqi">X</i><i class="k-let l-x" style="left:8cqi;top:0cqi;width:3.4cqi;height:3.4cqi">X</i><i class="k-let l-x" style="left:13.6cqi;top:0cqi;width:3.4cqi;height:3.4cqi">X</i><i class="k-let l-x" style="left:17.6cqi;top:0cqi;width:3.4cqi;height:3.4cqi">X</i><i class="k-let l-x" style="left:21.6cqi;top:0cqi;width:3.4cqi;height:3.4cqi">X</i><i class="k-let l-i" style="left:27.2cqi;top:0cqi;width:3.4cqi;height:3.4cqi">I</i><i class="k-let l-i" style="left:31.2cqi;top:0cqi;width:3.4cqi;height:3.4cqi">I</i><i class="k-let l-i" style="left:35.2cqi;top:0cqi;width:3.4cqi;height:3.4cqi">I</i></span>
+<span class="k-row" data-on="0" style="left:48cqi;top:8.6cqi;width:38.6cqi;height:3.4cqi"><i class="k-let l-i" style="left:0cqi;top:0cqi;width:3.4cqi;height:3.4cqi">I</i><i class="k-let l-i" style="left:4cqi;top:0cqi;width:3.4cqi;height:3.4cqi">I</i><i class="k-let l-i" style="left:8cqi;top:0cqi;width:3.4cqi;height:3.4cqi">I</i><i class="k-let l-x" style="left:13.6cqi;top:0cqi;width:3.4cqi;height:3.4cqi">X</i><i class="k-let l-x" style="left:17.6cqi;top:0cqi;width:3.4cqi;height:3.4cqi">X</i><i class="k-let l-x" style="left:21.6cqi;top:0cqi;width:3.4cqi;height:3.4cqi">X</i><i class="k-let l-x" style="left:27.2cqi;top:0cqi;width:3.4cqi;height:3.4cqi">X</i><i class="k-let l-x" style="left:31.2cqi;top:0cqi;width:3.4cqi;height:3.4cqi">X</i><i class="k-let l-x" style="left:35.2cqi;top:0cqi;width:3.4cqi;height:3.4cqi">X</i></span>
+<span class="k-word" data-on="0" style="left:48cqi;top:14.6cqi">checks on 0 and 1:</span>
+<span class="k-row" data-on="0" style="left:48cqi;top:19.2cqi;width:38.6cqi;height:3.4cqi"><i class="k-let l-z" style="left:0cqi;top:0cqi;width:3.4cqi;height:3.4cqi">Z</i><i class="k-let l-z" style="left:4cqi;top:0cqi;width:3.4cqi;height:3.4cqi">Z</i><i class="k-let l-i" style="left:8cqi;top:0cqi;width:3.4cqi;height:3.4cqi">I</i><i class="k-let l-z" style="left:13.6cqi;top:0cqi;width:3.4cqi;height:3.4cqi">Z</i><i class="k-let l-z" style="left:17.6cqi;top:0cqi;width:3.4cqi;height:3.4cqi">Z</i><i class="k-let l-i" style="left:21.6cqi;top:0cqi;width:3.4cqi;height:3.4cqi">I</i><i class="k-let l-z" style="left:27.2cqi;top:0cqi;width:3.4cqi;height:3.4cqi">Z</i><i class="k-let l-z" style="left:31.2cqi;top:0cqi;width:3.4cqi;height:3.4cqi">Z</i><i class="k-let l-i" style="left:35.2cqi;top:0cqi;width:3.4cqi;height:3.4cqi">I</i></span>
+<span class="k-row" data-on="0" style="left:48cqi;top:23.2cqi;width:38.6cqi;height:3.4cqi"><i class="k-let l-i" style="left:0cqi;top:0cqi;width:3.4cqi;height:3.4cqi">I</i><i class="k-let l-z" style="left:4cqi;top:0cqi;width:3.4cqi;height:3.4cqi">Z</i><i class="k-let l-z" style="left:8cqi;top:0cqi;width:3.4cqi;height:3.4cqi">Z</i><i class="k-let l-i" style="left:13.6cqi;top:0cqi;width:3.4cqi;height:3.4cqi">I</i><i class="k-let l-z" style="left:17.6cqi;top:0cqi;width:3.4cqi;height:3.4cqi">Z</i><i class="k-let l-z" style="left:21.6cqi;top:0cqi;width:3.4cqi;height:3.4cqi">Z</i><i class="k-let l-i" style="left:27.2cqi;top:0cqi;width:3.4cqi;height:3.4cqi">I</i><i class="k-let l-z" style="left:31.2cqi;top:0cqi;width:3.4cqi;height:3.4cqi">Z</i><i class="k-let l-z" style="left:35.2cqi;top:0cqi;width:3.4cqi;height:3.4cqi">Z</i></span>
+<span class="k-box c-r" data-on="1" style="left:5.6cqi;top:11.6cqi;width:4.8cqi;height:4.8cqi"></span>
+<span class="k-box c-r" data-on="1" style="left:19.6cqi;top:11.6cqi;width:4.8cqi;height:4.8cqi"></span>
+<span class="k-box c-r" data-on="1" style="left:33.6cqi;top:11.6cqi;width:4.8cqi;height:4.8cqi"></span>
+<span class="k-word hide" data-on="2 2" style="left:48cqi;top:30cqi">differ, differ, same</span>
+<span class="k-card hide" data-on="2 2" style="left:48cqi;top:34.4cqi">2 times &ldquo;differ&rdquo;: even</span>
+<span class="k-box c-b" data-on="3" style="left:12.6cqi;top:4.6cqi;width:4.8cqi;height:4.8cqi"></span>
+<span class="k-box c-b" data-on="3" style="left:12.6cqi;top:18.6cqi;width:4.8cqi;height:4.8cqi"></span>
+<span class="k-box c-b" data-on="3" style="left:12.6cqi;top:32.6cqi;width:4.8cqi;height:4.8cqi"></span>
+<span class="k-word" data-on="4" style="left:0cqi;top:43cqi">9 qubits</span>
+<span class="k-rail" data-on="4" style="left:0cqi;top:46.6cqi;width:86.8cqi"></span>
+<span class="k-part c-g" data-on="4" style="left:0cqi;top:46.6cqi;width:9.64cqi">1</span>
+<span class="k-part c-_" data-on="4" style="left:9.64cqi;top:46.6cqi;width:38.58cqi">4 spare</span>
+<span class="k-part c-l" data-on="4" style="left:48.22cqi;top:46.6cqi;width:38.58cqi">4 checks</span>
+</div>
+</div>
+</div>
+<span class="scene-note" data-on="4">Only one is kept</span>
+</div>
+<ol class="script" hidden><li>Nine qubits in a square with four checks. Each of them touches six qubits, two full rows or two full columns.</li><li>In place of the first big check you ask three small questions. Each one compares the signs of an upper and a lower neighbour.</li><li>The three answers are random one by one, but whether "differ" comes an even or an odd number of times is not. It is the answer of the big check.</li><li>The small questions about 0 and 1 compare left and right neighbours. They do not get along with the red ones and make their answers random again.</li><li>That does no harm. The small questions only disturb the four spare qubits, and the one stored qubit never notices them.</li></ol>
+<figcaption>Red squares compare signs and blue squares compare 0 and 1. The big checks are put together from small answers.</figcaption>
+</figure>
+<p>There is a second advantage. Let&rsquo;s say qubit five has an X error. The two big checks on 0 and 1 tell you that the error is in the second column, and they do not tell you in which row. For an ordinary stabilizer code that would be a problem. Here you flip any qubit you like in the second column, for example the top one. If that was not the right one, there are now two X errors in the same column, and that is one of the things that only touch the spare qubits. So the repair is allowed to be sloppy, and you have less to decide.</p>
+<p>This code is called the Bacon-Shor code. It is Shor&rsquo;s nine-qubit code with most of its small checks given up, and Dave Bacon described it in this form in 2006. The general idea, that a code may have parts that nobody looks after, had been worked out a year earlier by David Kribs, Raymond Laflamme and David Poulin, and such codes are called subsystem codes. In 2021 a group at the University of Maryland ran the Bacon-Shor code on 13 trapped ions, nine for the code and four as helpers, and it was one of the first experiments in which every step of handling a stored qubit was done in a way that a single error cannot ruin.</p>
+<p>The idea has a price. If you make the square larger, each big answer has to be put together from more and more small ones, and at the same time every row and every column has more qubits in which something can go wrong. So it gets better for a while and then it gets worse again. If each qubit has an X error once in 100 rounds, the best square has seventeen qubits on each side, and a larger one is not better any more. So the Bacon-Shor code has no threshold, and to go further you would have to put it inside another code, as in the last lesson.</p>
+<div class="pager"><a class="btn slab" href="concepts-15.html">Lesson 15: Codes inside codes</a><a class="btn go slab" href="concepts-17.html">Lesson 17: More than two levels <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side"><p>Words in this lesson</p><ul><li class="word"><b>spare qubit</b><span>A place in the code where something could be stored, but where nothing is kept and nobody looks after it. Textbooks call it a gauge qubit.</span></li><li class="word"><b>subsystem code</b><span>A code that has spare qubits on purpose, so that its checks can be put together from smaller questions.</span></li><li class="word"><b>Bacon-Shor code</b><span>A square of qubits whose checks are put together from questions about two neighbours.</span></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=81c59757"></script>
+</body>
+</html>

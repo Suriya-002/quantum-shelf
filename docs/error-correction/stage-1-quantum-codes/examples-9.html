@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked examples, part 9 · Stage 1, quantum codes · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=41ad0a8b">
+<link rel="stylesheet" href="../../theme/site.css?v=b821bade">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Error correction</a><span aria-hidden="true">›</span><a href="index.html">Stage 1, quantum codes</a><span aria-hidden="true">›</span><span>Worked examples</span></nav><p class="title">Stage 1, quantum codes</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Examples in part 9</p><ol><li><a href="#example-1"><i>1</i>Why four qubits are not enough</a></li><li><a href="#example-2"><i>2</i>A pattern read backwards</a></li><li><a href="#example-3"><i>3</i>The fifth check</a></li><li><a href="#example-4"><i>4</i>Two stored qubits</a></li><li><a href="#example-5"><i>5</i>What a hundred qubits can do</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html" aria-current="page"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 9 of 12</span>
+<p class="kicker">Worked examples</p>
+<h1>Five qubits, and the limits for every code</h1>
+<h2 id="example-1"><i>Example 1</i><span>Why four qubits are not enough</span></h2>
+<p>Show in two ways that no code with four qubits stores one qubit and has distance 3.</p>
+<figure data-scene="steps" id="scene-1" data-stops="0 1 2 3">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:30.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:0cqi">13 cases</span>
+<span class="k-grid" data-on="0" style="left:0cqi;top:4.4cqi;width:80.7cqi;height:4.2cqi"><i class="k-dot c-y" style="left:0cqi;top:0cqi;width:4.2cqi;height:4.2cqi"></i><i class="k-dot c-y" style="left:5.1cqi;top:0cqi;width:4.2cqi;height:4.2cqi"></i><i class="k-dot c-y" style="left:10.2cqi;top:0cqi;width:4.2cqi;height:4.2cqi"></i><i class="k-dot c-y" style="left:15.3cqi;top:0cqi;width:4.2cqi;height:4.2cqi"></i><i class="k-dot c-y" style="left:20.4cqi;top:0cqi;width:4.2cqi;height:4.2cqi"></i><i class="k-dot c-y" style="left:25.5cqi;top:0cqi;width:4.2cqi;height:4.2cqi"></i><i class="k-dot c-y" style="left:30.6cqi;top:0cqi;width:4.2cqi;height:4.2cqi"></i><i class="k-dot c-y" style="left:35.7cqi;top:0cqi;width:4.2cqi;height:4.2cqi"></i><i class="k-dot c-y" style="left:40.8cqi;top:0cqi;width:4.2cqi;height:4.2cqi"></i><i class="k-dot c-y" style="left:45.9cqi;top:0cqi;width:4.2cqi;height:4.2cqi"></i><i class="k-dot c-y" style="left:51cqi;top:0cqi;width:4.2cqi;height:4.2cqi"></i><i class="k-dot c-y" style="left:56.1cqi;top:0cqi;width:4.2cqi;height:4.2cqi"></i><i class="k-dot c-y" style="left:61.2cqi;top:0cqi;width:4.2cqi;height:4.2cqi"></i></span>
+<span class="k-word" data-on="1" style="left:0cqi;top:12.4cqi">8 patterns</span>
+<span class="k-grid" data-on="1" style="left:0cqi;top:16.8cqi;width:80.7cqi;height:4.2cqi"><i class="k-dot c-l" style="left:0cqi;top:0cqi;width:4.2cqi;height:4.2cqi"></i><i class="k-dot c-l" style="left:5.1cqi;top:0cqi;width:4.2cqi;height:4.2cqi"></i><i class="k-dot c-l" style="left:10.2cqi;top:0cqi;width:4.2cqi;height:4.2cqi"></i><i class="k-dot c-l" style="left:15.3cqi;top:0cqi;width:4.2cqi;height:4.2cqi"></i><i class="k-dot c-l" style="left:20.4cqi;top:0cqi;width:4.2cqi;height:4.2cqi"></i><i class="k-dot c-l" style="left:25.5cqi;top:0cqi;width:4.2cqi;height:4.2cqi"></i><i class="k-dot c-l" style="left:30.6cqi;top:0cqi;width:4.2cqi;height:4.2cqi"></i><i class="k-dot c-l" style="left:35.7cqi;top:0cqi;width:4.2cqi;height:4.2cqi"></i></span>
+<span class="k-card" data-on="2" style="left:0cqi;top:25cqi">needed: 2 × 2 = 4</span>
+<span class="k-card" data-on="2" style="left:44cqi;top:25cqi">there are: 3</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">n = 4, k = 1, d = 3?</span><span class="k-sum hide" data-on="1 1"><span>1 + 3 × 4 = 13 and 2<sup>3</sup> = 8</span></span><span class="k-sum hide" data-on="2 2">n − k = 3 and 2 × (d − 1) = 4</span><span class="k-sum" data-on="3">13 &gt; 8 and 3 &lt; 4</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="3">Both say no</span>
+</div>
+<ol class="script" hidden><li>Four qubits with three possible errors each, and the case of nothing. That makes 13 cases.</li><li>Three checks give only 8 patterns. Five cases stay without a pattern of their own.</li><li>The second limit asks for at least 4 checks, and there is room for only 3. This also rules out codes in which cases share a pattern.</li><li>The first proof has a loophole for degenerate codes, and the second one has none.</li></ol>
+<figcaption>Yellow tiles are cases and blue tiles are patterns.</figcaption>
+</figure>
+<ol>
+<li>By (89) there are 1 + 3 × 4 = 13 cases, and three checks give 2<sup>3</sup> = 8 patterns.</li>
+<li>By (94), n − k has to be at least 2 × (3 − 1) = 4, and here it is 4 − 1 = 3.</li>
+</ol>
+<p class="answer"><b>Answer</b> 13 cases do not fit into 8 patterns, and 3 is less than 4. The second argument holds for degenerate codes as well.</p>
+<h2 id="example-2"><i>Example 2</i><span>A pattern read backwards</span></h2>
+<p>The four checks of the five-qubit code answer 1 0 0 1. Which error was it?</p>
+<figure data-scene="steps" id="scene-2" data-stops="0 1 2 3 4">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:39.0cqi">
+<span class="k-row" data-on="0" style="left:0cqi;top:0cqi;width:34cqi;height:6cqi"><i class="k-let l-x" style="left:0cqi;top:0cqi;width:6cqi;height:6cqi">X</i><i class="k-let l-z" style="left:7cqi;top:0cqi;width:6cqi;height:6cqi">Z</i><i class="k-let l-z" style="left:14cqi;top:0cqi;width:6cqi;height:6cqi">Z</i><i class="k-let l-x" data-lit="r:2:2" style="left:21cqi;top:0cqi;width:6cqi;height:6cqi">X</i><i class="k-let l-i" style="left:28cqi;top:0cqi;width:6cqi;height:6cqi">I</i></span>
+<span class="k-row" data-on="0" style="left:0cqi;top:7cqi;width:34cqi;height:6cqi"><i class="k-let l-i" style="left:0cqi;top:0cqi;width:6cqi;height:6cqi">I</i><i class="k-let l-x" style="left:7cqi;top:0cqi;width:6cqi;height:6cqi">X</i><i class="k-let l-z" style="left:14cqi;top:0cqi;width:6cqi;height:6cqi">Z</i><i class="k-let l-z" data-lit="y:1:1" style="left:21cqi;top:0cqi;width:6cqi;height:6cqi">Z</i><i class="k-let l-x" style="left:28cqi;top:0cqi;width:6cqi;height:6cqi">X</i></span>
+<span class="k-row" data-on="0" style="left:0cqi;top:14cqi;width:34cqi;height:6cqi"><i class="k-let l-x" style="left:0cqi;top:0cqi;width:6cqi;height:6cqi">X</i><i class="k-let l-i" style="left:7cqi;top:0cqi;width:6cqi;height:6cqi">I</i><i class="k-let l-x" style="left:14cqi;top:0cqi;width:6cqi;height:6cqi">X</i><i class="k-let l-z" data-lit="y:1:1" style="left:21cqi;top:0cqi;width:6cqi;height:6cqi">Z</i><i class="k-let l-z" style="left:28cqi;top:0cqi;width:6cqi;height:6cqi">Z</i></span>
+<span class="k-row" data-on="0" style="left:0cqi;top:21cqi;width:34cqi;height:6cqi"><i class="k-let l-z" style="left:0cqi;top:0cqi;width:6cqi;height:6cqi">Z</i><i class="k-let l-x" style="left:7cqi;top:0cqi;width:6cqi;height:6cqi">X</i><i class="k-let l-i" style="left:14cqi;top:0cqi;width:6cqi;height:6cqi">I</i><i class="k-let l-x" data-lit="r:2:2" style="left:21cqi;top:0cqi;width:6cqi;height:6cqi">X</i><i class="k-let l-z" style="left:28cqi;top:0cqi;width:6cqi;height:6cqi">Z</i></span>
+<span class="k-word" data-on="0" style="left:48cqi;top:1.6cqi">differ</span>
+<span class="k-word" data-on="0" style="left:48cqi;top:8.6cqi">same</span>
+<span class="k-word" data-on="0" style="left:48cqi;top:15.6cqi">same</span>
+<span class="k-word" data-on="0" style="left:48cqi;top:22.6cqi">differ</span>
+<span class="k-word" data-on="1" style="left:0cqi;top:30cqi">qubit 4: X, Z, Z, X</span>
+<span class="k-card" data-on="2" style="left:48cqi;top:29.4cqi">a Z clashes with X, X</span>
+<span class="k-word" data-on="3" style="left:0cqi;top:36cqi">no other error has it</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">pattern 1 0 0 1</span><span class="k-sum hide" data-on="1 1">column 4: X, Z, Z, X</span><span class="k-sum hide" data-on="2 2"><span>Z<sub>4</sub>: 1 0 0 1</span></span><span class="k-sum hide" data-on="3 3">fifteen errors, fifteen patterns</span><span class="k-sum" data-on="4">repair: Z on qubit 4</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="4">Z on qubit 4</span>
+</div>
+<ol class="script" hidden><li>The first and the last check say "differ", the two in the middle say "same".</li><li>Look for a column where one letter clashes with the first and the last check only. Column 4 reads X, Z, Z, X.</li><li>A Z at place 4 clashes with the two Xs and not with the two Zs. That is the pattern.</li><li>By (92) every pattern belongs to one error only, so you can stop here.</li><li>You find the same entry in the table of Step 4, in the row of qubit 4.</li></ol>
+<figcaption>Each column belongs to one qubit.</figcaption>
+</figure>
+<ol>
+<li>The pattern has a 1 for the first and the fourth check. Column 4 of the checks reads X, Z, Z, X.</li>
+<li>A Z on qubit 4 clashes with the Xs in the first and the fourth check and agrees with the Zs in the other two. That gives 1 0 0 1.</li>
+<li>By (92) no other single error has this pattern.</li>
+</ol>
+<p class="answer"><b>Answer</b> a Z error on qubit 4, and a Z gate on qubit 4 repairs it.</p>
+<h2 id="example-3"><i>Example 3</i><span>The fifth check</span></h2>
+<p>Multiply the four checks of the five-qubit code and show that the result is the fifth one in the row, ZZXIX.</p>
+<figure data-scene="steps" id="scene-3" data-stops="0 1 2 3 4">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:38.0cqi">
+<span class="k-row" data-on="0" style="left:0cqi;top:0cqi;width:34cqi;height:6cqi"><i class="k-let l-x" data-lit="y:1:1" style="left:0cqi;top:0cqi;width:6cqi;height:6cqi">X</i><i class="k-let l-z" style="left:7cqi;top:0cqi;width:6cqi;height:6cqi">Z</i><i class="k-let l-z" data-lit="r:3:3" style="left:14cqi;top:0cqi;width:6cqi;height:6cqi">Z</i><i class="k-let l-x" style="left:21cqi;top:0cqi;width:6cqi;height:6cqi">X</i><i class="k-let l-i" style="left:28cqi;top:0cqi;width:6cqi;height:6cqi">I</i></span>
+<span class="k-row" data-on="0" style="left:0cqi;top:7cqi;width:34cqi;height:6cqi"><i class="k-let l-i" style="left:0cqi;top:0cqi;width:6cqi;height:6cqi">I</i><i class="k-let l-x" data-lit="y:2:2" style="left:7cqi;top:0cqi;width:6cqi;height:6cqi">X</i><i class="k-let l-z" data-lit="r:3:3" style="left:14cqi;top:0cqi;width:6cqi;height:6cqi">Z</i><i class="k-let l-z" data-lit="r:3:3" style="left:21cqi;top:0cqi;width:6cqi;height:6cqi">Z</i><i class="k-let l-x" style="left:28cqi;top:0cqi;width:6cqi;height:6cqi">X</i></span>
+<span class="k-row" data-on="0" style="left:0cqi;top:14cqi;width:34cqi;height:6cqi"><i class="k-let l-x" data-lit="y:1:1" style="left:0cqi;top:0cqi;width:6cqi;height:6cqi">X</i><i class="k-let l-i" style="left:7cqi;top:0cqi;width:6cqi;height:6cqi">I</i><i class="k-let l-x" style="left:14cqi;top:0cqi;width:6cqi;height:6cqi">X</i><i class="k-let l-z" data-lit="r:3:3" style="left:21cqi;top:0cqi;width:6cqi;height:6cqi">Z</i><i class="k-let l-z" data-lit="r:3:3" style="left:28cqi;top:0cqi;width:6cqi;height:6cqi">Z</i></span>
+<span class="k-row" data-on="0" style="left:0cqi;top:21cqi;width:34cqi;height:6cqi"><i class="k-let l-z" style="left:0cqi;top:0cqi;width:6cqi;height:6cqi">Z</i><i class="k-let l-x" data-lit="y:2:2" style="left:7cqi;top:0cqi;width:6cqi;height:6cqi">X</i><i class="k-let l-i" style="left:14cqi;top:0cqi;width:6cqi;height:6cqi">I</i><i class="k-let l-x" style="left:21cqi;top:0cqi;width:6cqi;height:6cqi">X</i><i class="k-let l-z" data-lit="r:3:3" style="left:28cqi;top:0cqi;width:6cqi;height:6cqi">Z</i></span>
+<span class="k-word" data-on="1" style="left:48cqi;top:1.6cqi">place 1: X, X cancel</span>
+<span class="k-row" data-on="1" style="left:0cqi;top:32cqi;width:6cqi;height:6cqi"><i class="k-let l-z" style="left:0cqi;top:0cqi;width:6cqi;height:6cqi">Z</i></span>
+<span class="k-word" data-on="2" style="left:48cqi;top:7.6cqi">place 2: X, X cancel</span>
+<span class="k-row" data-on="2" style="left:7cqi;top:32cqi;width:6cqi;height:6cqi"><i class="k-let l-z" style="left:0cqi;top:0cqi;width:6cqi;height:6cqi">Z</i></span>
+<span class="k-word" data-on="3" style="left:48cqi;top:13.6cqi">places 3, 4, 5:</span>
+<span class="k-word" data-on="3" style="left:48cqi;top:17.6cqi">Z, Z cancel</span>
+<span class="k-row" data-on="3" style="left:14cqi;top:32cqi;width:20cqi;height:6cqi"><i class="k-let l-x" style="left:0cqi;top:0cqi;width:6cqi;height:6cqi">X</i><i class="k-let l-i" style="left:7cqi;top:0cqi;width:6cqi;height:6cqi">I</i><i class="k-let l-x" style="left:14cqi;top:0cqi;width:6cqi;height:6cqi">X</i></span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">XZZXI × IXZZX × XIXZZ × ZXIXZ = ?</span><span class="k-sum hide" data-on="1 1">X × I × X × Z = Z</span><span class="k-sum hide" data-on="2 2">Z × X × I × X = Z</span><span class="k-sum hide" data-on="3 3">X, then X × Z × Z × X = I, then X</span><span class="k-sum" data-on="4">ZZXIX</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="4">Nothing new</span>
+</div>
+<ol class="script" hidden><li>Multiply place by place, from top to bottom.</li><li>At place 1 the two Xs cancel, and the Z is left.</li><li>At place 2 it is the same with the Xs of the second and the fourth row.</li><li>At places 3, 4 and 5 two Zs cancel. At place 4 the two Xs cancel as well.</li><li>So moving the last check along once more gives a check that the code already has. The five rows form a closed ring.</li></ol>
+<figcaption>The bottom row is the product of the four rows above it.</figcaption>
+</figure>
+<ol>
+<li>Place 1: X × I × X × Z = Z, because X × X = I.</li>
+<li>Place 2: Z × X × I × X = Z.</li>
+<li>Place 3: Z × Z × X × I = X. Place 4: X × Z × Z × X = I. Place 5: I × X × Z × Z = X.</li>
+</ol>
+<p class="answer"><b>Answer</b> ZZXIX. It is the check ZXIXZ moved one place to the right, so all five moved forms belong to the code, and four of them are independent.</p>
+<h2 id="example-4"><i>Example 4</i><span>Two stored qubits</span></h2>
+<p>You want to store two qubits with distance 3. How many qubits do you need at least?</p>
+<figure data-scene="steps" id="scene-4" data-stops="0 1 2 3 4">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:34.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:2cqi">6 qubits: 19 cases</span>
+<span class="k-grid" data-on="0" style="left:0cqi;top:6cqi;width:79.5cqi;height:2cqi"><i class="k-dot c-y" style="left:0cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:2.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:7.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:10cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:12.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:15cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:17.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:20cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:22.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:25cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:27.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:30cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:32.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:35cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:37.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:40cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:42.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:45cqi;top:0cqi;width:2cqi;height:2cqi"></i></span>
+<span class="k-grid" data-on="1" style="left:0cqi;top:10cqi;width:79.5cqi;height:2cqi"><i class="k-dot c-l" style="left:0cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:2.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:7.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:10cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:12.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:15cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:17.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:20cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:22.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:25cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:27.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:30cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:32.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:35cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:37.5cqi;top:0cqi;width:2cqi;height:2cqi"></i></span>
+<span class="k-card" data-on="1" style="left:56cqi;top:1.4cqi">16 patterns: no</span>
+<span class="k-word" data-on="2" style="left:0cqi;top:16.4cqi">7 qubits: 22 cases</span>
+<span class="k-grid" data-on="2" style="left:0cqi;top:20.4cqi;width:79.5cqi;height:2cqi"><i class="k-dot c-y" style="left:0cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:2.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:7.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:10cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:12.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:15cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:17.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:20cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:22.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:25cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:27.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:30cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:32.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:35cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:37.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:40cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:42.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:45cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:47.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:50cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-y" style="left:52.5cqi;top:0cqi;width:2cqi;height:2cqi"></i></span>
+<span class="k-grid" data-on="2" style="left:0cqi;top:24.4cqi;width:79.5cqi;height:2cqi"><i class="k-dot c-l" style="left:0cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:2.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:7.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:10cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:12.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:15cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:17.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:20cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:22.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:25cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:27.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:30cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:32.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:35cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:37.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:40cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:42.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:45cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:47.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:50cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:52.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:55cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:57.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:60cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:62.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:65cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:67.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:70cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:72.5cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:75cqi;top:0cqi;width:2cqi;height:2cqi"></i><i class="k-dot c-l" style="left:77.5cqi;top:0cqi;width:2cqi;height:2cqi"></i></span>
+<span class="k-card" data-on="2" style="left:56cqi;top:15.8cqi">32 patterns: fits</span>
+<span class="k-word" data-on="3" style="left:0cqi;top:30.4cqi">known best: 8 qubits</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0"><span>1 + 3 × n ≤ 2<sup>n − 2</sup></span></span><span class="k-sum hide" data-on="1 1">n = 6: 19 &gt; 16</span><span class="k-sum hide" data-on="2 2">n = 7: 22 ≤ 32</span><span class="k-sum hide" data-on="3 3">known: n = 8 with k = 3</span><span class="k-sum" data-on="4">at least 7 by counting, 8 in reality</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="4">A limit is no recipe</span>
+</div>
+<ol class="script" hidden><li>Two qubits are stored, so there are n − 2 checks. With six qubits there are 19 cases.</li><li>Four checks give 16 patterns, three too few.</li><li>With seven qubits the count works out, with ten patterns to spare.</li><li>The count is only a limit. By the tables of the best codes seven qubits do not manage it, and eight do, even with three stored qubits.</li><li>For five qubits the count and the truth agree. That does not happen often.</li></ol>
+<figcaption>Yellow tiles are cases and blue tiles are patterns.</figcaption>
+</figure>
+<ol>
+<li>With n = 6 there are 1 + 18 = 19 cases and 2<sup>4</sup> = 16 patterns. That is too few.</li>
+<li>With n = 7 there are 1 + 21 = 22 cases and 2<sup>5</sup> = 32 patterns. The count allows it.</li>
+<li>The tables of the best known codes list distance 2 for n = 7, k = 2. With n = 8 there is a code with distance 3 that stores even three qubits.</li>
+</ol>
+<p class="answer"><b>Answer</b> the count says at least 7, and in fact you need 8.</p>
+<h2 id="example-5"><i>Example 5</i><span>What a hundred qubits can do</span></h2>
+<p>You have 100 qubits and want distance 5. How many stored qubits does (95) promise?</p>
+<figure data-scene="steps" id="scene-5" data-stops="0 1 2 3 4 5">
+<div class="scene">
+<div class="scene-box slab">
+<div class="stage flat">
+<div class="kit" aria-hidden="true" style="height:30.0cqi">
+<span class="k-word" data-on="0" style="left:0cqi;top:1.6cqi">1 letter</span>
+<span class="k-word" data-on="0" style="left:0cqi;top:7.6cqi">2 letters</span>
+<span class="k-word" data-on="0" style="left:0cqi;top:13.6cqi">3 letters</span>
+<span class="k-word" data-on="0" style="left:0cqi;top:19.6cqi">4 letters</span>
+<span class="k-card" data-on="1" style="left:26cqi;top:1cqi">300</span>
+<span class="k-card" data-on="1" style="left:26cqi;top:7cqi">44,550</span>
+<span class="k-card" data-on="2" style="left:26cqi;top:13cqi">4,365,900</span>
+<span class="k-card" data-on="2" style="left:26cqi;top:19cqi">317,619,225</span>
+<span class="k-word" data-on="3" style="left:0cqi;top:27cqi">together</span>
+<span class="k-card" data-on="3" style="left:26cqi;top:26.4cqi">322,029,975</span>
+<span class="k-card" data-on="4" style="left:64cqi;top:26.4cqi">28.3 checks</span>
+</div>
+<div class="k-sums" aria-hidden="true"><span class="k-sum hide" data-on="0 0">N = ?</span><span class="k-sum hide" data-on="1 1">3 × 100 = 300 and 9 × 4,950 = 44,550</span><span class="k-sum hide" data-on="2 2">27 × 161,700 and 81 × 3,921,225</span><span class="k-sum hide" data-on="3 3">300 + 44,550 + 4,365,900 + 317,619,225 = 322,029,975</span><span class="k-sum hide" data-on="4 4"><span>log<sub>2</sub> 322,029,975 = 28.3</span></span><span class="k-sum" data-on="5">k = 100 − 29 = 71</span></div>
+</div>
+</div>
+<span class="scene-note" data-on="5">71 stored</span>
+</div>
+<ol class="script" hidden><li>Count all strings with one to four letters. All the rest are Is.</li><li>One letter has 100 places and 3 kinds. Two letters have 4,950 pairs of places and 9 fillings.</li><li>With three and four letters the numbers grow quickly. The last one decides.</li><li>That is less than 2 multiplied by itself 29 times, which is about 537 million.</li><li>You need at least as many patterns of answers as there are short strings. That takes 28.3 checks, so 29.</li><li>A code with 100 qubits exists that stores 71 and repairs any two errors.</li></ol>
+<figcaption>The number of short strings that must not do unnoticed damage.</figcaption>
+</figure>
+<ol>
+<li>Strings with one letter: 3 × 100 = 300. With two letters: 9 × C(100, 2) = 9 × 4,950 = 44,550.</li>
+<li>With three letters: 27 × C(100, 3) = 27 × 161,700 = 4,365,900. With four letters: 81 × C(100, 4) = 81 × 3,921,225 = 317,619,225.</li>
+<li>Together that is N = 322,029,975.</li>
+<li>log<sub>2</sub> 322,029,975 = 28.3, so n − k = 29 is enough.</li>
+</ol>
+<p class="answer"><b>Answer</b> k = 100 − 29 = 71 stored qubits with distance 5.</p>
+<div class="pager"><a class="btn slab" href="maths-9.html">The maths</a><a class="btn go slab" href="practice-9.html">Practice <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 9</p><ul><li><a href="maths-9.html#r-89"><span>1 + 3 × n ≤ 2<sup>n − 1</sup></span><i>(89)</i></a></li><li><a href="maths-9.html#r-90"><span>sum over j from 0 to t of 3<sup>j</sup> × C(n, j) ≤ 2<sup>n − k</sup></span><i>(90)</i></a></li><li><a href="maths-9.html#r-91"><span>XZZXI, IXZZX, XIXZZ, ZXIXZ</span><i>(91)</i></a></li><li><a href="maths-9.html#r-92"><span>fifteen errors, fifteen different patterns, and 0000 for nothing</span><i>(92)</i></a></li><li><a href="maths-9.html#r-93"><span>stored X = XXXXX, stored Z = ZZZZZ</span><i>(93)</i></a></li><li><a href="maths-9.html#r-94"><span>n − k ≥ 2 × (d − 1)</span><i>(94)</i></a></li><li><a href="maths-9.html#r-95"><span>if the sum over j from 1 to d − 1 of 3<sup>j</sup> × C(n, j) is at most 2<sup>n − k</sup>, a code with distance d exists</span><i>(95)</i></a></li><li><a href="maths-9.html#r-96"><span>codes exist up to k ÷ n = 1 − h(δ) − 1.585 × δ</span><i>(96)</i></a></li><li><a href="maths-9.html#r-97"><span>no code goes above 1 − 2 × δ, and no non-degenerate one above 1 − h(δ ÷ 2) − 1.585 × δ ÷ 2</span><i>(97)</i></a></li></ul><p>Rules from the tools</p><ul><li><a href="tools.html#r-T1"><span>chance that n steps all go well = (1 − p)<sup>n</sup></span><i>(T1)</i></a></li><li><a href="tools.html#r-T2"><span>chance that at least one of n steps goes wrong ≤ n × p</span><i>(T2)</i></a></li><li><a href="tools.html#r-T3"><span>C(n, k) = (n × (n − 1) × …, with k factors) ÷ (k × (k − 1) × … × 1)</span><i>(T3)</i></a></li><li><a href="tools.html#r-T4"><span>chance of exactly k errors = C(n, k) × p<sup>k</sup> × (1 − p)<sup>n − k</sup></span><i>(T4)</i></a></li><li><a href="tools.html#r-T5"><span>log (a<sup>n</sup>) = n × log a</span><i>(T5)</i></a></li><li><a href="tools.html#r-T6"><span><span class="ket">&#124;0⟩</span> = <span class="mx" role="img" aria-label="1; 0" style="--c:1"><i>1</i><i>0</i></span>, <span class="ket">&#124;1⟩</span> = <span class="mx" role="img" aria-label="0; 1" style="--c:1"><i>0</i><i>1</i></span>, and a × <span class="ket">&#124;0⟩</span> + b × <span class="ket">&#124;1⟩</span> = <span class="mx" role="img" aria-label="a; b" style="--c:1"><i>a</i><i>b</i></span></span><i>(T6)</i></a></li><li><a href="tools.html#r-T7"><span><span class="ket">&#124;+⟩</span> = 0.7071 × <span class="ket">&#124;0⟩</span> + 0.7071 × <span class="ket">&#124;1⟩</span> and <span class="ket">&#124;−⟩</span> = 0.7071 × <span class="ket">&#124;0⟩</span> − 0.7071 × <span class="ket">&#124;1⟩</span></span><i>(T7)</i></a></li><li><a href="tools.html#r-T8"><span><span class="ket">⟨a&#124;b⟩</span> = mirror of a<sub>1</sub> × b<sub>1</sub> + mirror of a<sub>2</sub> × b<sub>2</sub></span><i>(T8)</i></a></li><li><a href="tools.html#r-T9"><span>I = <span class="mx" role="img" aria-label="1, 0; 0, 1" style="--c:2"><i>1</i><i>0</i><i>0</i><i>1</i></span>, X = <span class="mx" role="img" aria-label="0, 1; 1, 0" style="--c:2"><i>0</i><i>1</i><i>1</i><i>0</i></span>, Y = <span class="mx" role="img" aria-label="0, −i; i, 0" style="--c:2"><i>0</i><i>−i</i><i>i</i><i>0</i></span>, Z = <span class="mx" role="img" aria-label="1, 0; 0, −1" style="--c:2"><i>1</i><i>0</i><i>0</i><i>−1</i></span></span><i>(T9)</i></a></li><li><a href="tools.html#r-T10"><span>H = 0.7071 × <span class="mx" role="img" aria-label="1, 1; 1, −1" style="--c:2"><i>1</i><i>1</i><i>1</i><i>−1</i></span> and S = <span class="mx" role="img" aria-label="1, 0; 0, i" style="--c:2"><i>1</i><i>0</i><i>0</i><i>i</i></span></span><i>(T10)</i></a></li><li><a href="tools.html#r-T11"><span>X × Z = −Z × X</span><i>(T11)</i></a></li><li><a href="tools.html#r-T12"><span>H × X × H = Z and H × Z × H = X</span><i>(T12)</i></a></li><li><a href="tools.html#r-T13"><span>a gate changes no overlap: the overlap of U × <span class="ket">&#124;a⟩</span> and U × <span class="ket">&#124;b⟩</span> is <span class="ket">⟨a&#124;b⟩</span></span><i>(T13)</i></a></li><li><a href="tools.html#r-T14"><span>overlap of two sums of labels = sum of (mirror of the first number × second number) over the labels that both have</span><i>(T14)</i></a></li><li><a href="tools.html#r-T15"><span>CNOT from qubit 1 to qubit 2: <span class="ket">&#124;00⟩</span> → <span class="ket">&#124;00⟩</span>, <span class="ket">&#124;01⟩</span> → <span class="ket">&#124;01⟩</span>, <span class="ket">&#124;10⟩</span> → <span class="ket">&#124;11⟩</span>, <span class="ket">&#124;11⟩</span> → <span class="ket">&#124;10⟩</span></span><i>(T15)</i></a></li><li><a href="tools.html#r-T16"><span>the answers of S: +1 leaves (I + S) ÷ 2 × <span class="ket">&#124;ψ⟩</span>, and −1 leaves (I − S) ÷ 2 × <span class="ket">&#124;ψ⟩</span>. The chance is the size squared of what is left</span><i>(T16)</i></a></li><li><a href="tools.html#r-T17"><span>0 + 0 = 0, 0 + 1 = 1, 1 + 1 = 0</span><i>(T17)</i></a></li><li><a href="tools.html#r-T18"><span>r independent rows of n bits: 2<sup>r</sup> sums, and 2<sup>n − r</sup> strings that are even for all of them</span><i>(T18)</i></a></li><li><a href="tools.html#r-T19"><span>X × Y = i × Z, Y × Z = i × X, Z × X = i × Y, and in the other order −i in place of i</span><i>(T19)</i></a></li><li><a href="tools.html#r-T20"><span>A × B = B × A if the number of clashes is even, and A × B = −B × A if it is odd</span><i>(T20)</i></a></li><li><a href="tools.html#r-T21"><span>syndrome = what the rows of the check table give for the error e</span><i>(T21)</i></a></li><li><a href="tools.html#r-T22"><span><span class="mx" role="img" aria-label="0, 0, 0, 1, 1, 1, 1; 0, 1, 1, 0, 0, 1, 1; 1, 0, 1, 0, 1, 0, 1" style="--c:7"><i>0</i><i>0</i><i>0</i><i>1</i><i>1</i><i>1</i><i>1</i><i>0</i><i>1</i><i>1</i><i>0</i><i>0</i><i>1</i><i>1</i><i>1</i><i>0</i><i>1</i><i>0</i><i>1</i><i>0</i><i>1</i></span></span><i>(T22)</i></a></li><li><a href="tools.html#r-T23"><span>C(n, n × p) is about 2<sup>n × h(p)</sup>, with h(p) = −p × log<sub>2</sub> p − (1 − p) × log<sub>2</sub> (1 − p)</span><i>(T23)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/scenes/steps.js?v=81c59757"></script>
+</body>
+</html>
