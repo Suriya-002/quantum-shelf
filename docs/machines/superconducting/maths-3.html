@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The maths, part 3 · Superconducting · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Superconducting</a><span aria-hidden="true">›</span><span>The maths</span></nav><p class="title">Superconducting</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Steps in part 3</p><ol><li class="heads">Part A · The noise in a warm cable</li><li><a href="#step-1"><i>1</i>A warm cable carries noise photons</a></li><li><a href="#step-2"><i>2</i>Count the noise at each plate</a></li><li><a href="#step-3"><i>3</i>A plain cable lets the noise through</a></li><li class="heads">Part B · What one attenuator does</li><li><a href="#step-4"><i>4</i>An attenuator keeps a share A</a></li><li><a href="#step-5"><i>5</i>The attenuator gives out noise of its own</a></li><li><a href="#step-6"><i>6</i>Add the two parts</a></li><li class="heads">Part C · Plate by plate</li><li><a href="#step-7"><i>7</i>The attenuator on the 4 K plate</a></li><li><a href="#step-8"><i>8</i>The attenuator on the cold plate, 0.1 K</a></li><li><a href="#step-9"><i>9</i>The attenuator on the bottom plate, 0.01 K</a></li><li><a href="#step-10"><i>10</i>Turn photons back into a temperature</a></li><li><a href="#step-11"><i>11</i>Why the chip ends up near 0.04 K</a></li><li class="heads">Part D · The pulse shrinks too</li><li><a href="#step-12"><i>12</i>Every stage shrinks the pulse by A</a></li><li><a href="#step-13"><i>13</i>Why this is a win</a></li><li class="heads">Part E · Decibels</li><li><a href="#step-14"><i>14</i>Engineers count shares in decibels</a></li><li><a href="#step-15"><i>15</i>Stages add in decibels</a></li><li class="heads">Part F · The way back up</li><li><a href="#step-16"><i>16</i>The reply can't go through attenuators</a></li><li><a href="#step-17"><i>17</i>An isolator is a one-way street</a></li><li><a href="#step-18"><i>18</i>Amplifiers make the reply bigger</a></li><li class="heads">Part G · The cables and their metals</li><li><a href="#step-19"><i>19</i>Every cable leaks heat downward</a></li><li><a href="#step-20"><i>20</i>Superconducting cable for the faint reply</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html" aria-current="page"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 3 of 14</span>
+<p class="kicker">The maths · The wires, and how the pulses get cold</p>
+<h1>Deriving n<sub>out</sub> = A × n<sub>in</sub> + (1 − A) × n<sub>plate</sub></h1>
+<p class="label">By the end you can show</p>
+<div class="slip odd big"><span><i>n</i><sub>out</sub> = <i>A</i> × <i>n</i><sub>in</sub> + (1 − <i>A</i>) × <i>n</i><sub>plate</sub></span></div>
+<p class="label">On the board</p>
+<p>We start from the heat-photon rule of Lesson 1 and one everyday fact, that things which are all at one temperature stay at that temperature. Every step makes one small move.</p>
+<h2 class="heads">Part A · The noise in a warm cable</h2>
+<h2 id="step-1"><i>Step 1</i><span>A warm cable carries noise photons</span></h2>
+<p>The electrons in any metal jiggle with heat. Moving charges make tiny random currents, and these run along a cable as faint random microwaves, the noise. At the qubit's frequency f, microwave energy comes in packets of size hf called photons (<a href="maths-1.html">Lesson 1</a>). Lesson 1 gave the average number of heat photons at frequency f in something at temperature T, a rule that comes from Planck's average energy (doc 1, Lesson 14). We write it n̄ and say "n bar". The letter x is short for hf ÷ kT, the size of one packet compared with a typical heat kick kT.</p>
+<div class="slip" id="r-1"><span><i>n̄</i> = <span class="fr"><span>1</span><span>e<sup><i>x</i></sup> − 1</span></span>,&nbsp;&nbsp; where <i>x</i> = <span class="fr"><span><i>hf</i></span><span><i>kT</i></span></span></span><b>(1)</b></div>
+<p>The handy rule of Lesson 1 gives x quickly, x = 0.048 × (f in GHz) ÷ (T in K). It comes from h ÷ k = 4.799 × 10⁻¹¹ kelvin for every hertz. All through this lesson the qubit runs at 5 GHz.</p>
+<p class="chk"><b>Check with numbers.</b> A cable at room temperature, 300 K, gives x = 0.048 × 5 ÷ 300 = 0.0008. For a small x, e<sup>x</sup> is close to 1 + x (doc 1, Toolkit A5, the number e), so e<sup>x</sup> − 1 ≈ 0.0008 and n̄ ≈ 1 ÷ 0.0008 = 1,250 noise photons.</p>
+<h2 id="step-2"><i>Step 2</i><span>Count the noise at each plate</span></h2>
+<p>Each plate of the fridge has its own temperature, so rule (1) gives each one its own amount of noise. We need four of them for the rest of the lesson. Each row works out x = 0.048 × 5 ÷ T first, then e<sup>x</sup> − 1, then n̄ = 1 ÷ (e<sup>x</sup> − 1).</p>
+<div class="table-box"><table>
+<thead><tr><th scope="col">Where</th><th scope="col">T</th><th scope="col">x = hf ÷ kT</th><th scope="col">e<sup>x</sup> − 1</th><th scope="col">n̄ = 1 ÷ (e<sup>x</sup> − 1)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Electronics on top</th><td class="mth">300 K</td><td class="mth">0.0008</td><td class="mth">0.0008</td><td class="mth">1,250</td></tr>
+<tr><th scope="row">4 K plate</th><td class="mth">4 K</td><td class="mth">0.060</td><td class="mth">0.0618</td><td class="mth">16.2</td></tr>
+<tr><th scope="row">Cold plate</th><td class="mth">0.1 K</td><td class="mth">2.40</td><td class="mth">10.0</td><td class="mth">0.0998</td></tr>
+<tr><th scope="row">Bottom plate</th><td class="mth">0.01 K</td><td class="mth">24.0</td><td class="mth">2.65 × 10¹⁰</td><td class="mth">3.8 × 10⁻¹¹</td></tr>
+</tbody>
+</table></div>
+<div class="slip odd" id="r-2"><span><i>n̄</i><sub>300 K</sub> = 1,250,&nbsp; <i>n̄</i><sub>4 K</sub> = 16.2,&nbsp; <i>n̄</i><sub>0.1 K</sub> = 0.0998,&nbsp; <i>n̄</i><sub>0.01 K</sub> = 3.8 × 10<sup>−11</sup></span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> At 4 K, x = 0.048 × 5 ÷ 4 = 0.060. A calculator gives e<sup>0.060</sup> = 1.0618, so n̄ = 1 ÷ 0.0618 = 16.2 ✔</p>
+<h2 id="step-3"><i>Step 3</i><span>A plain cable lets the noise through</span></h2>
+<p>Noise that is already running down a cable keeps going, like an echo running down a long pipe. Cooling the cable's metal stops it from making fresh noise of its own, yet the warm noise that entered at the top still runs all the way down. So with a plain cable the chip would receive about 1,250 noise photons, as many as if the chip sat in the room. Something on the way down has to take the warm noise out.</p>
+<h2 class="heads">Part B · What one attenuator does</h2>
+<h2 id="step-4"><i>Step 4</i><span>An attenuator keeps a share A</span></h2>
+<p>An attenuator is a small metal block with a resistor inside. The resistor turns most of the microwave power that enters into a little heat, and that heat flows into the plate the block is bolted to. We write A for the share of the power it lets through, so an attenuator that keeps 1% has A = 0.01. It works like a sieve that lets 1 ball in every 100 fall through. It can't tell pulse from noise, so both lose the same share. Here n<sub>in</sub> means the average number of noise photons arriving from above.</p>
+<div class="slip" id="r-3"><span>photons let through = <i>A</i> × <i>n</i><sub>in</sub></span><b>(3)</b></div>
+<p class="chk"><b>Check with numbers.</b> With A = 0.01 and n<sub>in</sub> = 1,250, the attenuator lets through 0.01 × 1,250 = 12.5 photons.</p>
+<figure data-scene="drawing" data-drawing="fig-L3-s4" id="fig-L3-s4"><p class="fig-tag">Picture for steps 4 to 6</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="An attenuator drawn as a sieve on the 4 kelvin plate. 1,250 warm noise photons arrive from the left, and the sieve lets 12.5 of them through. The block then adds 16.0 cold photons of its own, so 28.5 leave on the right. A last stage feeds it noise already at 4 kelvin, 16.2 photons, and 16.2 come out."><g id="L3s4-g"></g></svg></div></div></div></div><div class="live"><b id="L3s4-r1"></b> <span id="L3s4-r2"></span> </div>
+<ol class="script" hidden><li><b>Warm noise arrives from above, 1,250 photons on average.</b> There are far too many to draw one by one, so the cloud on the left is simply full.</li><li><b>The sieve keeps A = 1%, so 0.01 × 1,250 = 12.5 photons get through.</b> The other 99% is soaked up by the resistor and flows into the 4 K plate as a little heat.</li><li><b>The block glows like its plate, adding 0.99 × 16.2 = 16.0 photons of its own.</b> Its resistor is metal at 4 K, so its electrons jiggle and make cold noise (blue).</li><li><b>Add the two parts, 12.5 + 16.0 = 28.5 photons leave.</b> Warm noise kept from above (orange) plus the block’s own cold noise (blue).</li><li><b>Test it with noise that is already at 4 K, 16.2 photons.</b> It keeps 0.16 and adds 16.0, so 16.2 come out. When everything is at one temperature nothing changes ✔</li><li><b>The stage rule, out = A × in + (1 − A) × plate.</b> A share A of the warm noise, mixed with a share 1 − A of the plate’s own noise. The two shares add up to 1.</li></ol>
+</figure>
+<h2 id="step-5"><i>Step 5</i><span>The attenuator gives out noise of its own</span></h2>
+<p>The resistor inside the attenuator is itself a piece of metal at the plate's temperature. Its electrons jiggle too, so it sends out noise of its own. How much? A simple test tells us. Feed the attenuator noise that is already at the plate's temperature, so n<sub>in</sub> = n<sub>plate</sub>. When everything is at one temperature, nothing changes, just as a glass of water left in a room stays at room temperature. So what comes out must be n<sub>plate</sub> too. Call the block's own noise n<sub>own</sub>.</p>
+<div class="slip odd"><span><i>A</i> × <i>n</i><sub>plate</sub> + <i>n</i><sub>own</sub> = <i>n</i><sub>plate</sub></span></div>
+<p>Take A × n<sub>plate</sub> away from both sides.</p>
+<div class="slip"><span><i>n</i><sub>own</sub> = <i>n</i><sub>plate</sub> − <i>A</i> × <i>n</i><sub>plate</sub></span></div>
+<p>Both terms on the right contain n<sub>plate</sub>, so we can pull it out, the same way 100 − 0.01 × 100 = (1 − 0.01) × 100 = 99.</p>
+<div class="slip odd" id="r-4"><span><i>n</i><sub>own</sub> = (1 − <i>A</i>) × <i>n</i><sub>plate</sub></span><b>(4)</b></div>
+<p>The block's own noise depends only on its own temperature, never on what arrives from above. So (4) holds whatever n<sub>in</sub> is.</p>
+<p class="chk"><b>Check with numbers.</b> On the 4 K plate with A = 0.01, the block's own noise is 0.99 × 16.2 = 16.0 photons.</p>
+<h2 id="step-6"><i>Step 6</i><span>Add the two parts</span></h2>
+<p>What leaves the attenuator is what it let through plus what it gives out itself. Add (3) and (4).</p>
+<div class="slip big" id="r-5"><span><i>n</i><sub>out</sub> = <i>A</i> × <i>n</i><sub>in</sub> + (1 − <i>A</i>) × <i>n</i><sub>plate</sub></span><b>(5)</b></div>
+<p>This is a mixing rule. The output is a share A of the warm noise from above mixed with a share 1 − A of the plate's own cold noise, and the two shares add up to 1. Pour away 99% of a cup of hot tea, top it up with ice water, and the cup ends up nearly as cold as the ice water.</p>
+<p class="chk"><b>Check with numbers.</b> With A = 1 (no attenuator), n<sub>out</sub> = n<sub>in</sub>, so the noise passes untouched. With A = 0 (a block that soaks up everything), n<sub>out</sub> = n<sub>plate</sub>, the plate's own glow and nothing else. With n<sub>in</sub> = n<sub>plate</sub> = 16.2, n<sub>out</sub> = 0.162 + 16.0 = 16.2 ✔</p>
+<h2 class="heads">Part C · Plate by plate</h2>
+<h2 id="step-7"><i>Step 7</i><span>The attenuator on the 4 K plate</span></h2>
+<p>The noise from the electronics, 1,250 photons, meets the first attenuator on the 4 K plate, where n<sub>plate</sub> = 16.2 from (2). Put these into (5) with A = 0.01. We call the result n₁.</p>
+<div class="slip odd"><span><i>n</i>₁ = 0.01 × 1,250 + 0.99 × 16.2</span></div>
+<div class="slip" id="r-6"><span><i>n</i>₁ = 12.5 + 16.0 = 28.5</span><b>(6)</b></div>
+<p>The warm noise dropped from 1,250 to 12.5, and the plate put back 16.0 photons of its own.</p>
+<h2 id="step-8"><i>Step 8</i><span>The attenuator on the cold plate, 0.1 K</span></h2>
+<p>Now n<sub>in</sub> = 28.5 and n<sub>plate</sub> = 0.0998.</p>
+<div class="slip odd"><span><i>n</i>₂ = 0.01 × 28.5 + 0.99 × 0.0998</span></div>
+<div class="slip" id="r-7"><span><i>n</i>₂ = 0.285 + 0.0988 = 0.384</span><b>(7)</b></div>
+<h2 id="step-9"><i>Step 9</i><span>The attenuator on the bottom plate, 0.01 K</span></h2>
+<p>Now n<sub>in</sub> = 0.384 and n<sub>plate</sub> = 3.8 × 10⁻¹¹.</p>
+<div class="slip odd"><span><i>n</i>₃ = 0.01 × 0.384 + 0.99 × (3.8 × 10<sup>−11</sup>)</span></div>
+<div class="slip" id="r-8"><span><i>n</i>₃ = 0.00384 + 0.000 000 000 038 = 0.00384</span><b>(8)</b></div>
+<p>The bottom plate's own part is so tiny that it doesn't change any digit we write. Almost everything that reaches the chip is the 1% of the 0.384 photons that came down from the cold plate.</p>
+<h2 id="step-10"><i>Step 10</i><span>Turn photons back into a temperature</span></h2>
+<p>Engineers like to ask what temperature would give out this much noise. We call it the noise temperature. To find it we run rule (1) backwards and get x by itself, one move at a time. First multiply both sides of (1) by (e<sup>x</sup> − 1).</p>
+<div class="slip odd"><span><i>n̄</i> × (e<sup><i>x</i></sup> − 1) = 1</span></div>
+<p>Divide both sides by n̄.</p>
+<div class="slip"><span>e<sup><i>x</i></sup> − 1 = <span class="fr"><span>1</span><span><i>n̄</i></span></span></span></div>
+<p>Add 1 to both sides.</p>
+<div class="slip odd"><span>e<sup><i>x</i></sup> = 1 + <span class="fr"><span>1</span><span><i>n̄</i></span></span></span></div>
+<p>To undo "e to the power x" we need a new word. The natural logarithm of a number y, written ln y, is the power you must put on e to get y. So ln(e<sup>x</sup>) = x. For example e² = 7.39, so ln 7.39 = 2. Take ln of both sides.</p>
+<div class="slip" id="r-9"><span><i>x</i> = ln<span class="br">(</span>1 + <span class="fr"><span>1</span><span><i>n̄</i></span></span><span class="br">)</span></span><b>(9)</b></div>
+<p>Last, x = hf ÷ kT, so T = hf ÷ (k × x). For 5 GHz, hf ÷ k = 0.240 K (<a href="maths-1.html">Lesson 1</a>). Put that in.</p>
+<div class="slip odd" id="r-10"><span><i>T</i><sub>noise</sub> = <span class="fr"><span>0.240 K</span><span>ln(1 + 1/<i>n̄</i>)</span></span>&nbsp;&nbsp; at 5 GHz</span><b>(10)</b></div>
+<p class="chk"><b>Check with numbers.</b> Put back the room-temperature cable, n̄ = 1,250. Then 1 + 1/1,250 = 1.0008, ln 1.0008 = 0.0008 and T = 0.240 ÷ 0.0008 = 300 K ✔ The rule gives back the temperature we started from.</p>
+<p>For the chip, n̄ = 0.00384. So 1 ÷ 0.00384 = 260.4, then 1 + 260.4 = 261.4, ln 261.4 = 5.57, and T = 0.240 K ÷ 5.57 = 0.043 K. In noise terms, the pulse left at 300 K and arrives at about 0.04 K.</p>
+<h2 id="step-11"><i>Step 11</i><span>Why the chip ends up near 0.04 K</span></h2>
+<p>The chip sees about 0.043 K, a little over four times the 0.01 K of its plate. Step 9 shows the reason. The last attenuator keeps 1% of the 0.384 photons from the cold plate, and that 0.00384 is far bigger than the bottom plate's own 3.8 × 10⁻¹¹. Real fridges add filters near the bottom, or a little more attenuation, for this reason. They use the same three-stage plan as this lesson. A carefully studied setup at ETH Zurich keeps 1% at 4 K, 1% at the cold plate and 1% at the bottom plate on every pulse line, and adds filters (<a href="https://ar5iv.labs.arxiv.org/html/1806.07862" rel="noopener" target="_blank">Krinner and colleagues, 2019</a>). Their own estimate, made at 6 GHz and counting the small loss of the cables too, is about 0.001 noise photons at the chip, close to this lesson's 0.004. They point out that the real number has to be measured.</p>
+<h2 class="heads">Part D · The pulse shrinks too</h2>
+<h2 id="step-12"><i>Step 12</i><span>Every stage shrinks the pulse by A</span></h2>
+<p>The pulse passes through the same three sieves, and each one keeps the share A of its power. Here power, P, means the energy the pulse carries each second, measured in watts (W).</p>
+<div class="slip"><span><i>P</i><sub>chip</sub> = <i>A</i> × <i>A</i> × <i>A</i> × <i>P</i><sub>sent</sub> = <i>A</i><sup>3</sup> × <i>P</i><sub>sent</sub></span></div>
+<div class="slip odd" id="r-11"><span><i>P</i><sub>chip</sub> = 0.01 × 0.01 × 0.01 × <i>P</i><sub>sent</sub> = 10<sup>−6</sup> × <i>P</i><sub>sent</sub></span><b>(11)</b></div>
+<p>So the electronics send the pulse with about a million times the power the qubit needs. An attenuator shrinks every moment of the pulse by the same share, so the pulse's shape and timing arrive unchanged. The height of the wave shrinks less than its power does. Power grows as the square of the height, so twice the height carries four times the power. Keeping 0.01 of the power therefore keeps √0.01 = 0.1 of the height.</p>
+<p class="chk"><b>Check with numbers.</b> Each stage keeps 0.1 of the height, so the height at the chip is 0.1 × 0.1 × 0.1 = 0.001 of what was sent. Squaring gives the power, 0.001 × 0.001 = 10⁻⁶ ✔</p>
+<figure data-scene="drawing" data-drawing="fig-L3-s12" id="fig-L3-s12"><p class="fig-tag">Picture for step 12</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 250" role="img" aria-label="Four copies of the same microwave pulse. As sent it has height 1. After the 4 kelvin attenuator its height is 0.1, after the 0.1 kelvin one 0.01, and at the chip 0.001, too small to see. Magnified copies at 10, 100 and 1,000 times lie exactly on the outline of the original, so the shape has not changed."><g id="L3s12-g"></g></svg></div></div></div></div><div class="live"><b id="L3s12-r1"></b> <span id="L3s12-r2"></span> </div>
+<ol class="script" hidden><li><b>The pulse as the electronics send it, height 1 and power 1.</b> It is a short burst of a 5 GHz wave that swells and fades again.</li><li><b>After the 4 K attenuator the height is 0.1 and the power 0.01.</b> Zoomed in 10 times (gold dashes), it has exactly the shape it started with.</li><li><b>After the 0.1 K attenuator the height is 0.01 and the power 10⁻⁴.</b> Zoomed in 100 times, the shape is still the same.</li><li><b>At the chip the height is 0.001 and the power 10⁻⁶.</b> Far too small to see at this scale, which is why the electronics send the pulse a million times stronger in power.</li><li><b>Every stage shrinks every part of the pulse by the same share.</b> So the shape and timing arrive unchanged, only smaller. The height shrinks 10 times per stage and the power 100 times.</li></ol>
+</figure>
+<h2 id="step-13"><i>Step 13</i><span>Why this is a win</span></h2>
+<p>The pulse and the noise both lose a factor of a million in power, so what has been gained? Look at what each one becomes. The pulse is made by our electronics, and we can simply make it a million times stronger at the top, so it reaches the chip at the strength the qubit needs. The warm noise is set by room temperature, and nothing at the top can make it smaller. The attenuators swap it for the cold plates' own noise. With a plain cable the chip would get the pulse plus 1,250 noise photons. With the three attenuators it gets the same pulse plus 0.00384.</p>
+<h2 class="heads">Part E · Decibels</h2>
+<h2 id="step-14"><i>Step 14</i><span>Engineers count shares in decibels</span></h2>
+<p>Engineers rarely say "keeps 1%". They use decibels, written dB, and for that we need one more new word. The logarithm to base 10 of a number, written log₁₀, is the power you must put on 10 to get that number. So log₁₀ 100 = 2 because 10² = 100, and log₁₀ 0.01 = −2 because 10⁻² = 0.01 (doc 1, Toolkit A1, powers of ten).</p>
+<div class="slip" id="r-12"><span>share in dB = 10 × log<sub>10</sub><span class="br">(</span><span class="fr"><span><i>P</i><sub>out</sub></span><span><i>P</i><sub>in</sub></span></span><span class="br">)</span></span><b>(12)</b></div>
+<p class="chk"><b>Check with numbers.</b> A = 0.01 gives 10 × log₁₀ 0.01 = 10 × (−2) = −20 dB. A = 0.1 gives 10 × (−1) = −10 dB. A = 0.5 gives 10 × (−0.301) = −3.0 dB, so "3 dB" means about half.</p>
+<p>Engineers usually drop the minus sign and call a part that keeps 1% "a 20 dB attenuator".</p>
+<h2 id="step-15"><i>Step 15</i><span>Stages add in decibels</span></h2>
+<p>Multiplying powers of ten adds their powers, so 10⁻² × 10⁻² = 10<sup>−2 − 2</sup> = 10⁻⁴ (doc 1, Toolkit A2, powers multiply by adding). Now write each share as a power of ten, A₁ = 10<sup>a</sup>, A₂ = 10<sup>b</sup> and A₃ = 10<sup>c</sup>. By the meaning of log₁₀ in step 14, that makes a = log₁₀ A₁, b = log₁₀ A₂ and c = log₁₀ A₃.</p>
+<div class="slip odd"><span><i>A</i>₁ × <i>A</i>₂ × <i>A</i>₃ = 10<sup><i>a</i></sup> × 10<sup><i>b</i></sup> × 10<sup><i>c</i></sup> = 10<sup><i>a</i> + <i>b</i> + <i>c</i></sup></span></div>
+<p>The log₁₀ of this product is the power on the 10, which is a + b + c. So the log₁₀ of a product is the sum of the log₁₀ of each part.</p>
+<div class="slip"><span>log<sub>10</sub>(<i>A</i>₁ × <i>A</i>₂ × <i>A</i>₃) = log<sub>10</sub> <i>A</i>₁ + log<sub>10</sub> <i>A</i>₂ + log<sub>10</sub> <i>A</i>₃</span></div>
+<p>Multiply both sides by 10. By (12) the left side becomes the whole chain in dB, and each term on the right becomes one stage in dB.</p>
+<div class="slip odd" id="r-13"><span>chain in dB = stage 1 in dB + stage 2 in dB + stage 3 in dB</span><b>(13)</b></div>
+<p class="chk"><b>Check with numbers.</b> (−20) + (−20) + (−20) = −60 dB, and 10 × log₁₀(10⁻⁶) = 10 × (−6) = −60 dB ✔</p>
+<p>The ETH Zurich setup of step 11 is written this way, 20 dB on the 4 K plate, 20 dB on the cold plate and 20 dB on the bottom plate, 60 dB in all.</p>
+<h2 class="heads">Part F · The way back up</h2>
+<h2 id="step-16"><i>Step 16</i><span>The reply can't go through attenuators</span></h2>
+<p>To read the qubit, a probe tone bounces off a small circuit next to it (<a href="maths-11.html">Lesson 11</a>) and comes back carrying the answer. That reply is extremely faint, only a few photons' worth. An attenuator that keeps 1% would throw away 99 of every 100 of those photons and bury the answer. So the reply line has no attenuators at all.</p>
+<h2 id="step-17"><i>Step 17</i><span>An isolator is a one-way street</span></h2>
+<p>With no attenuators on it, the reply line is an open path for warm noise coming down from the 4 K plate and above. An isolator closes that path in one direction only. A signal moving up passes through it with little loss. Anything moving down is steered into a resistor on the bottom plate and soaked up there, and the qubit sees only that cold resistor's own tiny noise. The ETH Zurich setup puts two isolators on the bottom plate and more one-way parts above them (<a href="https://ar5iv.labs.arxiv.org/html/1806.07862" rel="noopener" target="_blank">Krinner and colleagues, 2019</a>).</p>
+<figure data-scene="drawing" data-drawing="fig-L3-s17" id="fig-L3-s17"><p class="fig-tag">Picture for steps 17 and 18</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 300" role="img" aria-label="The reply line drawn upright, with the chip at the bottom, an isolator on the bottom plate, a quantum amplifier, a superconducting cable up to the 4 kelvin plate and a transistor amplifier there. The gold reply rises and grows at each amplifier. Orange noise coming down from above is turned aside by the isolator into a cold resistor. With the isolator switched off, the noise reaches the chip."><g id="L3s17-g"></g></svg></div></div></div></div><div class="ctrl"><span class="grp"><button aria-pressed="true" id="L3s17-b0" type="button">With the isolator</button><button aria-pressed="false" id="L3s17-b1" type="button">Without it</button></span></div><div class="live"><b id="L3s17-r1"></b> <span id="L3s17-r2"></span> </div>
+<ol class="script" hidden><li>The reply line drawn upright, with the chip at the bottom, an isolator on the bottom plate, a quantum amplifier, a superconducting cable up to the 4 kelvin plate and a transistor amplifier there.</li><li><b>The reply rises, and the warm noise coming down is turned aside.</b> The isolator passes the reply up and steers anything moving down into a cold resistor on the bottom plate. The quantum amplifier then makes the reply’s power 100 times bigger, and the HEMT 10,000 times bigger again.</li><li><b>Without the isolator, noise from the 4 K amplifier and above runs down to the chip.</b> The reply still gets out, but the qubit now feels warm noise, the very thing the attenuators on the pulse line were there to stop.</li></ol>
+</figure>
+<h2 id="step-18"><i>Step 18</i><span>Amplifiers make the reply bigger</span></h2>
+<p>An amplifier makes a signal stronger using power from its own supply. Every amplifier also adds a little noise of its own, and the first one matters most, because its noise is made bigger by every stage after it. So the first amplifier sits near the chip and is a quantum amplifier built from Josephson junctions (<a href="maths-7.html">Lesson 7</a>). Two common kinds are the Josephson parametric amplifier (JPA) and the traveling-wave parametric amplifier (TWPA). They add close to the smallest noise that quantum physics allows, so we call them quantum-limited. A TWPA raises the power about 100 times (20 dB) over a band several gigahertz wide (<a href="https://www.ll.mit.edu/r-d/publications/near-quantum-limited-josephson-traveling-wave-parametric-amplifier" rel="noopener" target="_blank">Macklin and colleagues, Science 350, 307, 2015</a>).</p>
+<p>Next comes a transistor amplifier on the 4 K plate, called a HEMT (high-electron-mobility transistor), which raises the power about 10,000 times (40 dB). It sits at 4 K because it gives off far more heat than the bottom plate could remove. Gains in dB add, just like losses in (13).</p>
+<div class="slip" id="r-14"><span>20 dB + 40 dB = 60 dB,&nbsp;&nbsp; 100 × 10,000 = 10<sup>6</sup></span><b>(14)</b></div>
+<p class="chk"><b>Check with numbers.</b> 10 × log₁₀ 100 = 10 × 2 = 20 dB and 10 × log₁₀ 10,000 = 10 × 4 = 40 dB ✔ After both amplifiers the reply has a million times its starting power, enough to travel up the rest of the way without being drowned.</p>
+<h2 class="heads">Part G · The cables and their metals</h2>
+<h2 id="step-19"><i>Step 19</i><span>Every cable leaks heat downward</span></h2>
+<p>A cable is a metal path from a warm plate to a colder one, and heat flows along it. Metals that carry electricity well, like copper, also carry heat well, because the same free electrons carry both. On the way down that is a bad trade. The attenuators throw away most of the pulse anyway, so a little extra loss in the cable costs nothing, while every bit of heat it carries lands on a cold plate. So the pulse cables are usually stainless steel, which carries heat poorly and electricity only so-so. Each cable is also clamped to every plate it passes, so the cable itself is cooled plate by plate and its heat is dumped on the warmer plates, where the fridge has the most cooling power.</p>
+<h2 id="step-20"><i>Step 20</i><span>Superconducting cable for the faint reply</span></h2>
+<p>The reply line is the one place where loss hurts, because every photon of the reply counts. From the bottom plate up to the 4 K amplifier the reply runs in niobium-titanium cable, written NbTi. NbTi superconducts below about 9 to 10 K (<a href="maths-4.html">Lesson 4</a>), so it carries the reply with almost no loss. Superconductors also carry heat poorly, which helps. Above the 4 K amplifier the reply is already strong, and stainless steel is used again (<a href="https://ar5iv.labs.arxiv.org/html/1806.07862" rel="noopener" target="_blank">Krinner and colleagues, 2019</a>).</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip big"><span><i>n</i><sub>out</sub> = <i>A</i> × <i>n</i><sub>in</sub> + (1 − <i>A</i>) × <i>n</i><sub>plate</sub></span></div>
+<p>Three stages that each keep 1% turn 1,250 noise photons at 5 GHz into 28.5, then 0.384, then 0.00384 at the chip, a noise temperature of about 0.043 K. The pulse keeps 0.01 × 0.01 × 0.01 = 10⁻⁶ of its power, so it is sent about a million times stronger, and its shape is unchanged. Keeping 1% is −20 dB, and stages add in dB. The reply goes up through isolators and amplifiers, with NbTi cable below 4 K and stainless steel elsewhere.</p>
+<p class="label">Rules to cite</p>
+<ul>
+<li>(1) Heat photons · <span class="m"><i>n̄</i> = 1 ÷ (e<sup><i>x</i></sup> − 1)</span>, <span class="m"><i>x</i> = <i>hf</i>/<i>kT</i></span></li>
+<li>(4) Attenuator's own noise · <span class="m"><i>n</i><sub>own</sub> = (1 − <i>A</i>) × <i>n</i><sub>plate</sub></span></li>
+<li>(5) Attenuator stage rule · <span class="m"><i>n</i><sub>out</sub> = <i>A</i> × <i>n</i><sub>in</sub> + (1 − <i>A</i>) × <i>n</i><sub>plate</sub></span></li>
+<li>(9) and (10) Noise temperature · <span class="m"><i>x</i> = ln(1 + 1/<i>n̄</i>)</span>, <span class="m"><i>T</i><sub>noise</sub> = 0.240 K ÷ <i>x</i></span> at 5 GHz</li>
+<li>(11) Pulse shrink · <span class="m"><i>P</i><sub>chip</sub> = <i>A</i><sup>3</sup> × <i>P</i><sub>sent</sub> = 10<sup>−6</sup> × <i>P</i><sub>sent</sub></span></li>
+<li>(12) Decibels · <span class="m">dB = 10 × log<sub>10</sub>(<i>P</i><sub>out</sub> ÷ <i>P</i><sub>in</sub>)</span></li>
+<li>(13) and (14) Stages add in dB · losses and gains both add</li>
+</ul>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>n̄</i></td><td>average number of heat photons at the qubit's frequency</td><td>none</td></tr>
+<tr><td><i>n</i><sub>in</sub>, <i>n</i><sub>out</sub></td><td>noise photons arriving at and leaving one attenuator</td><td>none</td></tr>
+<tr><td><i>n</i><sub>plate</sub></td><td>heat photons of the plate the attenuator is bolted to</td><td>none</td></tr>
+<tr><td><i>A</i></td><td>share of the power an attenuator lets through (1% is 0.01)</td><td>none</td></tr>
+<tr><td><i>x</i></td><td>hf ÷ kT, one photon compared with a heat kick</td><td>none</td></tr>
+<tr><td><i>T</i><sub>noise</sub></td><td>noise temperature, the temperature that gives out this much noise</td><td>K</td></tr>
+<tr><td><i>P</i></td><td>power, energy carried each second</td><td>W</td></tr>
+<tr><td>dB</td><td>decibels, 10 × log₁₀ of a power ratio</td><td>dB</td></tr>
+<tr><td>ln, log₁₀</td><td>the power you put on e, or on 10, to get a number</td><td>none</td></tr>
+</tbody>
+</table></div>
+</aside>
+<div class="pager"><a class="btn slab" href="tools.html">Maths you need first</a><a class="btn go slab" href="examples-3.html">Worked examples <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results" data-spy><p>Results so far</p><ul><li><a href="maths-3.html#r-1"><span><i>n̄</i> = <span class="fr"><span>1</span><span>e<sup><i>x</i></sup> − 1</span></span>,&nbsp;&nbsp; where <i>x</i> = <span class="fr"><span><i>hf</i></span><span><i>kT</i></span></span></span><i>(1)</i></a></li><li><a href="maths-3.html#r-2"><span><i>n̄</i><sub>300 K</sub> = 1,250,&nbsp; <i>n̄</i><sub>4 K</sub> = 16.2,&nbsp; <i>n̄</i><sub>0.1 K</sub> = 0.0998,&nbsp; <i>n̄</i><sub>0.01 K</sub> = 3.8 × 10<sup>−11</sup></span><i>(2)</i></a></li><li><a href="maths-3.html#r-3"><span>photons let through = <i>A</i> × <i>n</i><sub>in</sub></span><i>(3)</i></a></li><li><a href="maths-3.html#r-4"><span><i>n</i><sub>own</sub> = (1 − <i>A</i>) × <i>n</i><sub>plate</sub></span><i>(4)</i></a></li><li><a href="maths-3.html#r-5"><span><i>n</i><sub>out</sub> = <i>A</i> × <i>n</i><sub>in</sub> + (1 − <i>A</i>) × <i>n</i><sub>plate</sub></span><i>(5)</i></a></li><li><a href="maths-3.html#r-6"><span><i>n</i>₁ = 12.5 + 16.0 = 28.5</span><i>(6)</i></a></li><li><a href="maths-3.html#r-7"><span><i>n</i>₂ = 0.285 + 0.0988 = 0.384</span><i>(7)</i></a></li><li><a href="maths-3.html#r-8"><span><i>n</i>₃ = 0.00384 + 0.000 000 000 038 = 0.00384</span><i>(8)</i></a></li><li><a href="maths-3.html#r-9"><span><i>x</i> = ln<span class="br">(</span>1 + <span class="fr"><span>1</span><span><i>n̄</i></span></span><span class="br">)</span></span><i>(9)</i></a></li><li><a href="maths-3.html#r-10"><span><i>T</i><sub>noise</sub> = <span class="fr"><span>0.240 K</span><span>ln(1 + 1/<i>n̄</i>)</span></span>&nbsp;&nbsp; at 5 GHz</span><i>(10)</i></a></li><li><a href="maths-3.html#r-11"><span><i>P</i><sub>chip</sub> = 0.01 × 0.01 × 0.01 × <i>P</i><sub>sent</sub> = 10<sup>−6</sup> × <i>P</i><sub>sent</sub></span><i>(11)</i></a></li><li><a href="maths-3.html#r-12"><span>share in dB = 10 × log<sub>10</sub><span class="br">(</span><span class="fr"><span><i>P</i><sub>out</sub></span><span><i>P</i><sub>in</sub></span></span><span class="br">)</span></span><i>(12)</i></a></li><li><a href="maths-3.html#r-13"><span>chain in dB = stage 1 in dB + stage 2 in dB + stage 3 in dB</span><i>(13)</i></a></li><li><a href="maths-3.html#r-14"><span>20 dB + 40 dB = 60 dB,&nbsp;&nbsp; 100 × 10,000 = 10<sup>6</sup></span><i>(14)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/superconducting/kit.js?v=29bbe8ec"></script>
+<script src="../../theme/drawings/superconducting/l3.js?v=e3ee09df"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+---
+title: The weak spot, a Josephson junction
+mark: 3
+stamp: Step 3 of 15
+group: The flux qubit, part 1 · One loop
+drawings: flux-qubit
+---
+
+<p class="core"><b class="label">Core idea</b>A Josephson junction is a layer of insulator a nanometer or two thick between two superconductors. Cooper pairs tunnel straight through it with no voltage, and the current that crosses depends on how far the quantum wave's phase jumps across the gap.</p>
+<div class="prose">
+<p>D-Wave's junctions are a layer of aluminum oxide, sandwiched between two niobium films. The quantum wave of the Cooper pairs has a phase, its position in its cycle, like the hand on a clock face. The phase is steady on each side, and the current crossing the junction equals its maximum, called the critical current, times the sine of the phase jump.</p>
+<p>Brian Josephson predicted this in 1962, as a 22-year-old graduate student at Cambridge, and won a Nobel Prize for it in 1973.</p>
+<p>For circuits, the useful fact is that a junction acts like an inductor whose value changes with the phase. A plain loop of wire is a simple inductor, whose energy is a smooth bowl. Adding the junction's changing inductance puts ripples into that bowl, and the ripples are what make room for two separate valleys.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">If there's an insulator in the way, how does current get through?</p><p>By quantum tunneling. Cooper pairs pass through the barrier as waves, and a thin enough barrier lets a sizable current through with no voltage at all, up to the critical current.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">What happens above the critical current?</p><p>A voltage appears across the junction and pairs start breaking into ordinary electrons, which wastes energy as heat. Qubits stay well below it. D-Wave's readout circuits use that sudden switch to a voltage on purpose, as a detector.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if two junctions on one chip come out slightly different?</p><p>They always do. The critical current depends steeply on the oxide's thickness, so differences of a few percent are normal. D-Wave's qubits carry extra junctions and tuners that even out those differences after manufacturing, which step 8 covers.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>D-Wave lists a critical current of 2.1 microamperes for the qubits on one Advantage processor. At rest, a junction like that acts as an inductor of about 157 picohenries.</p></aside>
+<figure data-drawing="fig-3" id="fig-3"><svg viewBox="0 0 680 300" role="img" aria-label="On the left, a cross-section of a junction, two niobium blocks with a thin oxide gap between them and pairs of electrons tunneling across. On the right, the current through the junction against the phase jump, a sine curve peaking at the critical current. A slider moves along the curve.">
+        <g id="a3-jj"></g>
+        <g id="a3-ax"></g>
+        <path id="a3-sin" class="s-ice" fill="none" stroke-width="2.5"/>
+        <line id="a3-vl" class="s-violet" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <circle id="a3-mk" class="f-violet" r="6"/>
+        <text class="lb-xs" x="384" y="26" dominant-baseline="central">current through the junction (µA)</text>
+        <text class="lb-xs" x="515" y="240" text-anchor="middle" dominant-baseline="central">phase jump across the junction</text>
+        <text id="a3-r1" class="lb-s" x="30" y="264" dominant-baseline="central"></text>
+        <text id="a3-r2" class="lb" x="30" y="286" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="a3-v">Phase jump</label><input id="a3-v" max="3.14" min="-3.14" step="0.01" type="range" value="0.5"/><output for="a3-v" id="a3-out">0.50 rad</output></div>
+<ol class="script" hidden><li>On the left, pairs of electrons tunnel through the oxide, faster when more current flows.</li><li>The current follows a sine curve with a peak of 2.1 microamperes, D-Wave's published value.</li><li>Past a quarter turn, a bigger jump gives less current, and the junction acts like an inductor with a negative value, which is what lets a hump form in step 4.</li></ol>
+<figcaption><strong>What to watch.</strong> On the left, pairs of electrons tunnel through the oxide, faster when more current flows. On the right, drag the phase jump, or press the arrows. The current follows a sine curve with a peak of 2.1 microamperes, D-Wave's published value. Past a quarter turn, a bigger jump gives less current, and the junction acts like an inductor with a negative value, which is what lets a hump form in step 4.</figcaption></figure>

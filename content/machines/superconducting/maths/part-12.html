@@ -1,0 +1,165 @@
+---
+title: Deriving the swap time, the CZ time and the cost of a SWAP
+lesson: Two qubits working together
+drawings: superconducting/kit superconducting/l12
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip big"><span><i>t</i><sub>swap</sub> = <span class="fr"><span>1</span><span>4<i>g</i></span></span>,&nbsp;&nbsp;&nbsp; <i>t</i><sub>CZ</sub> = <span class="fr"><span>1</span><span>2√2 <i>g</i></span></span>,&nbsp;&nbsp;&nbsp; |11⟩ → −|11⟩</span></div>
+<p class="label">On the board</p>
+<p>We start from the turning arrow of Lesson 10 and the linked-levels rule of Lesson 11. Every step makes one small move. All frequencies are in turns per second, so g = 5 MHz means 5 × 10⁶ per second.</p>
+<h2 class="heads">Part A · Trading a 1 (the swap)</h2>
+<h2>Step 1 · Name the four states of a pair</h2>
+<p>Call the two qubits A and B. Each is 0 or 1, so the pair has 2 × 2 = 4 states. The first digit is A and the second is B, so |10⟩ means A is 1 and B is 0. In Lesson 11, |q, n⟩ listed a qubit and a photon count. Here both slots are qubits.</p>
+<div class="slip" id="r-1"><span>|00⟩,&nbsp;&nbsp; |01⟩,&nbsp;&nbsp; |10⟩,&nbsp;&nbsp; |11⟩</span><b>(1)</b></div>
+<h2>Step 2 · Tune them together and switch the link on</h2>
+<p>Neighbors are joined through a small capacitor, usually with a tunable coupler in between (Step 14). With the link on, A can hand its 1 to B, so |10⟩ and |01⟩ are partners with link strength g. Lesson 11 showed that partners with very different energies hardly trade. So for a swap we tune A and B to the same frequency. Then |10⟩ and |01⟩ have the same energy, and the trade goes all the way, like the two pendulums below.</p>
+<figure data-drawing="fig-L12-s2" id="fig-L12-s2"><p class="fig-tag">Picture for steps 2 to 6</p>
+<svg viewBox="0 0 680 290" role="img" aria-label="Two pendulums of the same length, labeled qubit A and qubit B, joined by a spring that stands for the coupler. With the coupler on, the swinging moves from A to B and back. Bars show each pendulum's share of the energy. Buttons stop the coupler after a full swap, after a half swap, or leave it on."><g id="L12s2-g"></g></svg><div class="ctrl"><span class="grp"><button aria-pressed="false" id="L12s2-b0" type="button">Full swap</button><button aria-pressed="false" id="L12s2-b1" type="button">Half swap</button><button aria-pressed="true" id="L12s2-b2" type="button">Leave the coupler on</button></span></div><div class="live"><b id="L12s2-r1"></b> <span id="L12s2-r2"></span> </div>
+<ol class="script" hidden><li>Two pendulums of the same length, labeled qubit A and qubit B, joined by a spring that stands for the coupler.</li><li><b>Coupler on · the energy flows from A to B and back.</b> The two pendulums swing at the same rate, so even a weak spring passes all the motion across, given time. Here a full trade takes 4.0 s.</li><li><b>Coupler off after a full trade · A and B have swapped.</b> All the motion is now in B, and with the spring off it stays there. For qubits this is a full swap, 1 ÷ 4g.</li><li><b>Coupler off halfway · the motion is shared.</b> For qubits this leaves the 1 shared between A and B, so the pair is entangled. That takes 1 ÷ 8g.</li></ol>
+</figure>
+<h2>Step 3 · Tuned together, the new levels are 2g apart</h2>
+<p>Put Δ = 0 into Lesson 11's linked-levels rule (2). The square root becomes √(4g²) = 2g, and half of it is g. So the two linked states become two new levels, one g above their shared energy E and one g below.</p>
+<div class="slip odd" id="r-2"><span><i>E</i><sub>±</sub> = <i>E</i> ± <i>g</i>,&nbsp;&nbsp;&nbsp; so&nbsp; <i>E</i><sub>+</sub> − <i>E</i><sub>−</sub> = 2<i>g</i></span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> With g = 5 MHz the two new levels are 2 × 5 = 10 MHz apart.</p>
+<h2>Step 4 · The 1 sloshes once every 1 ÷ 2g</h2>
+<p>Strike two tuning forks that are slightly out of tune, and the sound swells and fades. This wobble is called beats, and it repeats as often as the two pitches differ. Forks at 440 and 442 Hz wobble 442 − 440 = 2 times a second. Our pair is a mix of the two new levels, which ring 2g apart, so its pattern repeats 2g times a second. At the start of each repeat the 1 is back in A, and halfway through it is in B.</p>
+<div class="slip" id="r-3"><span>one round trip, A → B → A, takes&nbsp; <span class="fr"><span>1</span><span>2<i>g</i></span></span></span><b>(3)</b></div>
+<p class="chk"><b>Check with numbers.</b> With g = 5 MHz, 2g = 10 MHz = 10⁷ per second, so one round trip takes 1 ÷ 10⁷ s = 100 ns.</p>
+<h2>Step 5 · The chance that B holds the 1</h2>
+<p>Lesson 10 drew a qubit as an arrow on a ball, turning at a steady rate Ω, with P<sub>1</sub> = sin²(Ωt ÷ 2). The pair works the same way if we draw a new arrow whose top is |10⟩ (the 1 in A) and whose bottom is |01⟩ (the 1 in B). One round trip, top to bottom and back, is one full turn. By (3) the arrow makes 2g turns a second. One full turn is the angle 2π, so Ω = 2π × 2g. Put this into Lesson 10's rule. The 2 on top and the 2 underneath cancel.</p>
+<div class="slip odd" id="r-4"><span><i>P</i><sub>B</sub> = sin<sup>2</sup><span class="br">(</span><span class="fr"><span>2π × 2<i>g</i> × <i>t</i></span><span>2</span></span><span class="br">)</span> = sin<sup>2</sup>(2π<i>gt</i>)</span><b>(4)</b></div>
+<p class="chk"><b>Check with numbers.</b> g = 5 MHz and t = 25 ns give 2π × 5 × 10⁶ × 25 × 10⁻⁹ = 0.785, which is π ÷ 4. sin(π ÷ 4) = 0.707, and 0.707² = 0.5. After 25 ns, B holds the 1 half the time.</p>
+<h2>Step 6 · The full swap time</h2>
+<p>B holds the 1 for sure when sin² = 1. On the wheel of doc 1 Toolkit A3, sine first reaches 1 a quarter of the way round, at the angle π ÷ 2. So we need 2πgt = π ÷ 2. Divide both sides by 2πg. The π on top and the π underneath cancel, and 2 × 2 = 4.</p>
+<div class="slip" id="r-5"><span><i>t</i><sub>swap</sub> = <span class="fr"><span>π ÷ 2</span><span>2π<i>g</i></span></span> = <span class="fr"><span>1</span><span>4<i>g</i></span></span></span><b>(5)</b></div>
+<p class="chk"><b>Check with numbers.</b> g = 5 MHz gives 1 ÷ (4 × 5 × 10⁶) = 1 ÷ (2 × 10⁷) s = 50 ns, half of the 100 ns round trip ✔</p>
+<p>Switch the link off halfway, at 1 ÷ 8g, and the 1 is shared. Measure both and exactly one of them is 1, yet neither has an answer of its own. That shared state is called entanglement, and quantum programs depend on it.</p>
+<h2 class="heads">Part B · The CZ gate</h2>
+<h2>Step 7 · What a CZ gate does</h2>
+<p>The gate most chips use is the CZ (controlled-Z). It leaves three states alone and puts a minus sign in front of |11⟩.</p>
+<div class="slip odd"><span>|00⟩ → |00⟩,&nbsp;&nbsp; |01⟩ → |01⟩,</span></div>
+<div class="slip" id="r-6"><span>|10⟩ → |10⟩,&nbsp;&nbsp; |11⟩ → −|11⟩</span><b>(6)</b></div>
+<p>A minus sign flips a state's wave upside down, half a turn of its phase (180°). On its own it changes no chance, since a chance is the size squared and (−1)² = 1. It matters when the pair is in a mix, because then the parts of the mix add up differently, and a later pulse turns that into a different answer. Step 16 shows this.</p>
+<p class="chk"><b>Check with numbers.</b> (−1) × (−1) = 1, so |11⟩ and −|11⟩ give the same chance of finding 11 ✔</p>
+<h2>Step 8 · |11⟩ has a partner on the second rung</h2>
+<p>A transmon has a third rung, called 2 (Lesson 8). Its step from 1 to 2 is smaller than its step from 0 to 1 by |α|, where α is the anharmonicity, −250 MHz in Lesson 8's example. Start from |11⟩. The link can move B's quantum over to A, which leaves A on rung 2 and B on rung 0. We write that state |20⟩. Its energy is A's two steps, f<sub>A</sub> + (f<sub>A</sub> + α) = 2f<sub>A</sub> + α. The energy of |11⟩ is f<sub>A</sub> + f<sub>B</sub>. To make them equal, set f<sub>A</sub> + f<sub>B</sub> = 2f<sub>A</sub> + α, take f<sub>A</sub> from both sides, and get f<sub>B</sub> = f<sub>A</sub> + α. Since α is negative, f<sub>A</sub> sits |α| above f<sub>B</sub>. A Yale team first used rung 2 for a CZ on a chip in 2009 (<a href="concepts-16.html">Story S4</a>).</p>
+<div class="slip odd" id="r-7"><span><i>f</i><sub>A</sub> = <i>f</i><sub>B</sub> + |<i>α</i>|</span><b>(7)</b></div>
+<p class="chk"><b>Check with numbers.</b> f<sub>B</sub> = 5.00 GHz gives f<sub>A</sub> = 5.25 GHz. Then |11⟩ = 5.25 + 5.00 = 10.25 GHz and |20⟩ = 2 × 5.25 − 0.25 = 10.25 GHz, level ✔ Meanwhile |10⟩ = 5.25 and |01⟩ = 5.00 GHz are 250 MHz apart, 25 times a 10 MHz link, so by Lesson 11 they barely trade.</p>
+<figure data-drawing="fig-L12-s8" id="fig-L12-s8"><p class="fig-tag">Picture for steps 8 and 9</p>
+<svg viewBox="0 0 680 280" role="img" aria-label="Energy levels of the pair, in two zoomed groups. Near 5 gigahertz, the states 0 1 at 5.00 and 1 0 at 5.25 are 250 megahertz apart. Near 10 gigahertz, the states 1 1 and 2 0 are both at 10.25 when A is tuned 250 megahertz above B, while 0 2 sits at 9.75. A link of root 2 times g joins 1 1 and 2 0."><g id="L12s8-g"></g></svg><div class="live"><b id="L12s8-r1"></b> <span id="L12s8-r2"></span> </div>
+<ol class="script" hidden><li><b>The pair’s states with one quantum and with two.</b> B sits at 5.00 GHz. A starts at 5.00 GHz too, and its step from 1 to 2 is 250 MHz smaller than from 0 to 1.</li><li><b>Tune A up by |α| = 250 MHz, to 5.25 GHz.</b> |10⟩ moves up to 5.25 GHz. |11⟩ = 5.25 + 5.00 = 10.25 GHz, and |20⟩ = 2 × 5.25 − 0.25 = 10.25 GHz.</li><li><b>The one-quantum states are now 250 MHz apart.</b> That is 25 times a 10 MHz link, so by Lesson 11 |10⟩ and |01⟩ only nudge each other.</li><li><b>The two-quanta states |11⟩ and |20⟩ are level.</b> Both sit at 10.25 GHz, and the link between them is √2 g. They trade fully, like the pendulums of Step 2. |02⟩ is 500 MHz away.</li><li><b>Only |11⟩ can make the full trip.</b> |00⟩ has no partner and |01⟩, |10⟩ are too far apart. So the CZ touches |11⟩ alone.</li></ol>
+</figure>
+<h2>Step 9 · The link to |20⟩ is √2 g</h2>
+<p>Lesson 11's √2 link rule (11) says that a link landing on a rung that already holds one quantum is √2 times stronger. Here B's quantum lands on A's rung 1, which already holds A's own quantum. The plain reason is the same as before. A transmon is nearly a coil and a capacitor (Lesson 8), so its swing between rungs 1 and 2 is about √2 times its swing between rungs 0 and 1.</p>
+<div class="slip" id="r-8"><span>link between |11⟩ and |20⟩ = √2 <i>g</i></span><b>(8)</b></div>
+<p class="chk"><b>Check with numbers.</b> √2 × 10 MHz = 14.14 MHz. A computer working out Lesson 8's transmon exactly (E<sub>J</sub> ÷ E<sub>C</sub> = 60) gives 1.37 instead of 1.41, because its rungs are not quite even. So a real CZ pulse is a few percent longer than the formula in Step 12, and calibration finds the exact length.</p>
+<h2>Step 10 · The trip, drawn as an arrow</h2>
+<p>Now |11⟩ and |20⟩ are a tuned-together pair, just like |10⟩ and |01⟩ in Part A, only with link √2 g. Draw an arrow with |11⟩ at the top and |20⟩ at the bottom. By Step 5 it turns at Ω = 2π × 2√2 g. After it has turned through an angle θ = Ωt, the pair is in this mix.</p>
+<div class="slip odd" id="r-9"><span>cos(<i>θ</i> ÷ 2) |11⟩ − <i>i</i> sin(<i>θ</i> ÷ 2) |20⟩</span><b>(9)</b></div>
+<p>The number in front of each state is its amplitude. It tells how big that state's share of the wave is, and how far its phase is turned. The letter i marks a quarter turn of the wave's phase. Multiplying by −1 turns a wave half a cycle, and multiplying by i turns it a quarter cycle, so i × i = −1. Here i just says that the |20⟩ part runs a quarter cycle behind. The chance of finding a state is the square of its amplitude's size. Turning the phase by i or by −1 doesn't change the size, so the |20⟩ part, −i sin(θ ÷ 2), has chance sin²(θ ÷ 2), and the |11⟩ part has chance cos²(θ ÷ 2). Since cos² + sin² = 1, the two chances always add up to 1. We need only one more fact about the |20⟩ part, that it is gone at the end.</p>
+<p class="chk"><b>Check with numbers.</b> After a quarter turn, θ = 90° and θ ÷ 2 = 45°. cos 45° = 0.707 and sin 45° = 0.707, so each state has chance 0.707² = 0.5, and 0.5 + 0.5 = 1 ✔</p>
+<h2>Step 11 · One full turn gives a minus sign</h2>
+<p>Let the arrow turn exactly once round, θ = 2π, so θ ÷ 2 = π. The |20⟩ part is −i sin π = 0, so everything is back in |11⟩. The |11⟩ part is cos π, which is −1, because on the wheel of Toolkit A3 a point half way round sits at the far left.</p>
+<div class="slip"><span>cos π |11⟩ − <i>i</i> sin π |20⟩</span></div>
+<div class="slip odd" id="r-10"><span>= (−1)|11⟩ − <i>i</i> × 0 × |20⟩ = −|11⟩</span><b>(10)</b></div>
+<p>The arrow is back where it started, yet the state has picked up a minus sign. That is because the amplitude uses half the arrow's angle, θ ÷ 2. One full turn of the arrow is only half a turn of the wave, and half a turn flips the wave upside down. Two full turns would bring back +|11⟩.</p>
+<p class="chk"><b>Check with numbers.</b> On the wheel, a point that starts at the right, (1, 0), and goes half way round ends at the left, (−1, 0). So cos 180° = −1 and sin 180° = 0 ✔</p>
+<figure data-drawing="fig-L12-s11" id="fig-L12-s11"><p class="fig-tag">Picture for steps 10 and 11</p>
+<svg viewBox="0 0 680 280" role="img" aria-label="Left, an arrow on a circle with 1 1 at the top and 2 0 at the bottom turns once round. Right, a dial shows the amount of 1 1, cos of half the angle, going from plus 1 through 0 to minus 1, while a small wave for 1 1 shrinks, vanishes and comes back upside down."><g id="L12s11-g"></g></svg><div class="live"><b id="L12s11-r1"></b> <span id="L12s11-r2"></span> </div>
+<ol class="script" hidden><li><b>Start · the arrow points at |11⟩, θ = 0.</b> The amount of |11⟩ is cos 0 = +1. With g = 10 MHz, one full turn will take 35.4 ns.</li><li><b>A quarter turn · θ = 90°, after 8.84 ns.</b> The amount of |11⟩ is cos 45° = 0.707, so |11⟩ and |20⟩ each have chance 0.5.</li><li><b>Half a turn · θ = 180°, after 17.7 ns.</b> The amount of |11⟩ is cos 90° = 0. The pair is all in |20⟩, with A on its rung 2.</li><li><b>Three quarters · θ = 270°, after 26.5 ns.</b> The amount of |11⟩ is cos 135° = −0.707. The wave is coming back upside down.</li><li><b>One full turn · θ = 360°, after 35.4 ns.</b> The amount of |11⟩ is cos 180° = −1. The arrow is home, yet the state is −|11⟩.</li></ol>
+</figure>
+<h2>Step 12 · How long the CZ takes</h2>
+<p>One full turn means Ωt = 2π. Put in Ω = 2π × 2√2 g, so 2π × 2√2 g × t = 2π. Divide both sides by 2π × 2√2 g.</p>
+<div class="slip big" id="r-11"><span><i>t</i><sub>CZ</sub> = <span class="fr"><span>1</span><span>2√2 <i>g</i></span></span></span><b>(11)</b></div>
+<p class="chk"><b>Check with numbers.</b> g = 10 MHz gives 2√2 × 10 = 28.28 MHz, and 1 ÷ (28.28 × 10⁶) s = 35.4 ns. Google's Willow chip runs its CZ gates in 42 ns.</p>
+<h2>Step 13 · The other three states are left alone</h2>
+<p>|00⟩ has no partner, since there is nothing to move. |01⟩ and |10⟩ are 250 MHz apart, 25 times the link, so they only nudge each other (Lesson 11) and come back as they were. Only |11⟩ makes the full trip, so only |11⟩ gets the minus sign. That is exactly the CZ table (6). Small leftovers, such as those nudges, are removed by shaping the pulse carefully and by calibration.</p>
+<h2>Step 14 · A tunable coupler switches the link</h2>
+<p>Between gates the qubits must ignore each other, and even a far-apart link leaves a small nudge (Lesson 11). So modern chips put a small circuit with its own junction between each pair of neighbors, called a tunable coupler. A magnetic field threading its loop moves its frequency. Set one way, its effect cancels the direct link and g is close to 0. Set another way, g is a few tens of MHz. An MIT team laid out this design in 2018. Google's couplers go from fully off to 40 MHz, and IBM's Nighthawk chip has 218 of them for its 120 qubits.</p>
+<h2 class="heads">Part C · Making an entangled pair</h2>
+<h2>Step 15 · The Hadamard gate</h2>
+<p>The Hadamard gate, written H, is a pulse like Lesson 10's π ÷ 2 pulse. It turns 0 into an even mix, and 1 into an even mix with a minus sign. Each part has amplitude 1 ÷ √2 = 0.707, so each has chance 0.707² = ½.</p>
+<div class="slip odd"><span>H|0⟩ = <span class="fr"><span>|0⟩ + |1⟩</span><span>√2</span></span></span></div>
+<div class="slip" id="r-12"><span>H|1⟩ = <span class="fr"><span>|0⟩ − |1⟩</span><span>√2</span></span></span><b>(12)</b></div>
+<p class="chk"><b>Check with numbers.</b> Do H twice on 0. The first H gives (|0⟩ + |1⟩) ÷ √2. The second H turns each part into its own mix, and each brings another 1 ÷ √2, so the number in front becomes (1 ÷ √2) × (1 ÷ √2) = ½. That gives ½[(|0⟩ + |1⟩) + (|0⟩ − |1⟩)] = ½ × 2|0⟩ = |0⟩. The two |1⟩ parts cancel because of the minus sign, and we are back at 0 ✔ Do H twice on 1. The first H gives (|0⟩ − |1⟩) ÷ √2, and the second gives ½[(|0⟩ + |1⟩) − (|0⟩ − |1⟩)] = ½ × 2|1⟩ = |1⟩. This time the two |0⟩ parts cancel, and we are back at 1 ✔</p>
+<h2>Step 16 · H, CZ, H makes an entangled pair</h2>
+<p>Start in |00⟩. Put H on both qubits, then do a CZ, then put H on B again. The table follows the amplitude of each state.</p>
+<div class="table-box"><table>
+<thead><tr><th scope="col">After</th><th scope="col">|00⟩</th><th scope="col">|01⟩</th><th scope="col">|10⟩</th><th scope="col">|11⟩</th></tr></thead>
+<tbody>
+<tr><th scope="row">the start</th><td class="mth">1</td><td class="mth">0</td><td class="mth">0</td><td class="mth">0</td></tr>
+<tr><th scope="row">H on A and on B</th><td class="mth">½</td><td class="mth">½</td><td class="mth">½</td><td class="mth">½</td></tr>
+<tr><th scope="row">the CZ</th><td class="mth">½</td><td class="mth">½</td><td class="mth">½</td><td class="mth">−½</td></tr>
+<tr><th scope="row">H on B</th><td class="mth">0.707</td><td class="mth">0</td><td class="mth">0</td><td class="mth">0.707</td></tr>
+</tbody>
+</table></div>
+<p>Row 2 is (|0⟩ + |1⟩) ÷ √2 for each qubit, and ½ = (1 ÷ √2) × (1 ÷ √2). For the last row, split the CZ row by A. The A = 0 part is ½(|0⟩ + |1⟩) for B, which is (1 ÷ √2) × H|0⟩, so the second H turns it into 0.707|0⟩. The A = 1 part is ½(|0⟩ − |1⟩) for B, which is (1 ÷ √2) × H|1⟩, so it turns into 0.707|1⟩.</p>
+<div class="slip odd" id="r-13"><span>|00⟩ &nbsp;→&nbsp; <span class="fr"><span>|00⟩ + |11⟩</span><span>√2</span></span></span><b>(13)</b></div>
+<p>Measure both and you get 00 half the time and 11 half the time, never 01 or 10. Neither qubit has an answer of its own, yet the two always agree. This is an entangled pair, called a Bell pair. Leave out the CZ and the same pulses give (|00⟩ + |10⟩) ÷ √2, where B is simply 0 every time. The minus sign did all the work.</p>
+<p class="chk"><b>Check with numbers.</b> 0.707² + 0.707² = 0.5 + 0.5 = 1, so the chances add up ✔</p>
+<h2 class="heads">Part D · Only neighbors talk</h2>
+<h2>Step 17 · A SWAP is three CNOT gates</h2>
+<p>Two-qubit gates only run between qubits that share a coupler, which means direct neighbors. To make far-apart qubits meet, a program trades states along the way with SWAP gates. A SWAP trades the whole states of two neighbors. It is built from a gate called CNOT (controlled-NOT), which flips B when A is 1. A CNOT is a CZ with an H on B before and after. If A is 0, the two H's cancel (Step 15). If A is 1, the first H turns B's 0 into (|0⟩ + |1⟩) ÷ √2, the CZ flips the sign of the |1⟩ part, and the second H turns (|0⟩ − |1⟩) ÷ √2 into |1⟩. So B flipped.</p>
+<p>Three CNOTs in a row, first A → B, then B → A, then A → B, swap the pair. Here "A → B" means A decides whether B flips.</p>
+<div class="table-box"><table>
+<thead><tr><th scope="col">Start (A B)</th><th scope="col">After A → B</th><th scope="col">After B → A</th><th scope="col">After A → B</th></tr></thead>
+<tbody>
+<tr><th scope="row">0 0</th><td class="mth">0 0</td><td class="mth">0 0</td><td class="mth">0 0</td></tr>
+<tr><th scope="row">0 1</th><td class="mth">0 1</td><td class="mth">1 1</td><td class="mth">1 0</td></tr>
+<tr><th scope="row">1 0</th><td class="mth">1 1</td><td class="mth">0 1</td><td class="mth">0 1</td></tr>
+<tr><th scope="row">1 1</th><td class="mth">1 0</td><td class="mth">1 0</td><td class="mth">1 1</td></tr>
+</tbody>
+</table></div>
+<p>Every row ends with A and B traded. A mix is handled part by part, so mixes get swapped too.</p>
+<div class="slip" id="r-14"><span>SWAP = 3 CNOTs = 3 two-qubit gates</span><b>(14)</b></div>
+<figure data-drawing="fig-L12-s17" id="fig-L12-s17"><p class="fig-tag">Picture for step 17</p>
+<svg viewBox="0 0 680 250" role="img" aria-label="Two qubits A and B hold the bits of a chosen starting state. Three CNOT gates act in turn, A to B, B to A, and A to B. Each time the control qubit is 1 the target flips. At the end the two bits have traded places."><g id="L12s17-g"></g></svg><div class="ctrl"><span class="grp"><button aria-pressed="false" id="L12s17-i0" type="button">Start 0 1</button><button aria-pressed="true" id="L12s17-i1" type="button">Start 1 0</button><button aria-pressed="false" id="L12s17-i2" type="button">Start 1 1</button></span></div><div class="live"><b id="L12s17-r1"></b> <span id="L12s17-r2"></span> </div>
+<ol class="script" hidden><li><b>Start · A = 1 and B = 0.</b> Three CNOTs will trade them. Watch which qubit is in charge at each one.</li><li><b>CNOT A → B · A is 1, so B flips. Now A = 1 and B = 1.</b> The orange digit is the one that just flipped.</li><li><b>CNOT B → A · B is 1, so A flips. Now A = 0 and B = 1.</b> The orange digit is the one that just flipped.</li><li><b>CNOT A → B · A is 0, so B stays. Now A = 0 and B = 1.</b> Swapped. A now holds 0, the old B, and B holds 1, the old A ✔</li></ol>
+</figure>
+<h2>Step 18 · Moving k steps costs 3k gates, and errors pile up</h2>
+<p>Each SWAP moves a qubit's information one step along the grid, so moving it k steps costs 3k two-qubit gates. Each gate works with chance 1 − p, where p is its error. Chances of separate events multiply (Toolkit A7), so n gates in a row all work with chance (1 − p)ⁿ. Multiply out (1 − p) × (1 − p) = 1 − 2p + p². The p² is tiny, so (1 − p)² ≈ 1 − 2p, and each extra bracket takes away about one more p.</p>
+<div class="slip odd" id="r-15"><span><i>P</i>(at least one fails) = 1 − (1 − <i>p</i>)<sup><i>n</i></sup> ≈ <i>n</i> × <i>p</i></span><b>(15)</b></div>
+<p class="chk"><b>Check with numbers.</b> p = 0.3% and n = 9 give 1 − 0.997⁹ = 1 − 0.9733 = 0.0267, and 9 × 0.003 = 0.027 ✔</p>
+<p>This is why the compiler, the program that fits your circuit onto the chip, places the qubits that talk most side by side. It also rebuilds every gate from the chip's short list of native gates, a few single-qubit pulses and the CZ. On IBM's Heron chips each qubit has two or three neighbors, in a layout called heavy-hex, and on Nighthawk's square grid it has up to four. On the best chips today a two-qubit gate fails roughly 0.15% to 0.35% of the time. Google's Willow averages 0.33% for its CZ gates running all at once, and IBM's newest Heron chips report a middle value near 0.15% to 0.2%, with dozens of pairs below 0.1%.</p>
+<figure data-drawing="fig-L12-s18" id="fig-L12-s18"><p class="fig-tag">Picture for step 18</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A 4 by 4 grid of qubits where only neighbors are linked. Qubit A must meet a partner. Its information hops along the links with SWAP gates until it sits next to the partner, while a counter adds 3 two-qubit gates per hop plus 1 for the gate itself, and a bar shows the chance that every gate works at 0.3% error each. Buttons choose a near or far partner."><g id="L12s18-g"></g></svg><div class="ctrl"><span class="grp"><button aria-pressed="false" id="L12s18-b0" type="button">Partner next door</button><button aria-pressed="true" id="L12s18-b1" type="button">Partner 3 links away</button><button aria-pressed="false" id="L12s18-b2" type="button">Partner 6 links away</button></span></div><div class="live"><b id="L12s18-r1"></b> <span id="L12s18-r2"></span> </div>
+<ol class="script" hidden><li>A 4 by 4 grid of qubits where only neighbors are linked. Qubit A must meet a partner.</li><li><b>Partner next door · no SWAPs needed.</b> Just 1 two-qubit gate. It works with chance 0.997 = 99.7%.</li><li><b>Partner 3 links away · 2 SWAPs, then the gate.</b> 2 × 3 + 1 = 7 two-qubit gates. All work with chance 0.997⁷ = 97.9%, so about 2.1% of runs suffer an error.</li><li><b>Partner 6 links away · 5 SWAPs, then the gate.</b> 5 × 3 + 1 = 16 two-qubit gates. All work with chance 0.997¹⁶ = 95.3%, so about 4.7% of runs suffer an error.</li></ol>
+</figure>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip odd big"><span><i>t</i><sub>swap</sub> = <span class="fr"><span>1</span><span>4<i>g</i></span></span>,&nbsp;&nbsp; <i>t</i><sub>CZ</sub> = <span class="fr"><span>1</span><span>2√2 <i>g</i></span></span>,&nbsp;&nbsp; cos π = −1</span></div>
+<p>Two neighbors tuned together with link g trade a 1 in 1 ÷ 4g, and the chance B holds it is sin²(2πgt). For a CZ, A is tuned |α| above B so that |11⟩ and |20⟩ match. They trade with link √2 g, and one full turn, 1 ÷ (2√2 g), gives |11⟩ a minus sign while the other three states are left alone. H on both, CZ, then H on B turns |00⟩ into a Bell pair. Only neighbors are linked, a SWAP costs 3 two-qubit gates, and n gates of error p fail with chance about n × p.</p>
+<p class="label">Rules to cite</p>
+<ul>
+<li>(2) Tuned-together split · linked partners with equal energy become two levels <span class="m">2<i>g</i></span> apart</li>
+<li>(3) and (4) Slosh rule · a round trip takes <span class="m">1 ÷ 2<i>g</i></span>, and <span class="m"><i>P</i><sub>B</sub> = sin²(2π<i>gt</i>)</span></li>
+<li>(5) Swap time · <span class="m"><i>t</i><sub>swap</sub> = 1 ÷ 4<i>g</i></span></li>
+<li>(6) CZ table · only <span class="m">|11⟩ → −|11⟩</span></li>
+<li>(7) CZ tuning rule · <span class="m"><i>f</i><sub>A</sub> = <i>f</i><sub>B</sub> + |<i>α</i>|</span> makes |11⟩ and |20⟩ level</li>
+<li>(8) √2 link · the link between |11⟩ and |20⟩ is <span class="m">√2 <i>g</i></span></li>
+<li>(10) Full-trip sign · one full turn of the arrow gives <span class="m">cos π = −1</span></li>
+<li>(11) CZ time · <span class="m"><i>t</i><sub>CZ</sub> = 1 ÷ (2√2 <i>g</i>)</span></li>
+<li>(12) Hadamard · <span class="m">H|0⟩ = (|0⟩ + |1⟩) ÷ √2</span>, <span class="m">H|1⟩ = (|0⟩ − |1⟩) ÷ √2</span></li>
+<li>(13) Bell recipe · H on both, CZ, H on B turns |00⟩ into <span class="m">(|00⟩ + |11⟩) ÷ √2</span></li>
+<li>(14) SWAP cost · 3 CNOTs, so 3 two-qubit gates</li>
+<li>(15) Error pile-up · <span class="m">1 − (1 − <i>p</i>)<sup><i>n</i></sup> ≈ <i>np</i></span></li>
+</ul>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td>|<i>ab</i>⟩</td><td>the state with qubit A in a and qubit B in b (a can also be 2, A's third rung)</td><td>none</td></tr>
+<tr><td><i>g</i></td><td>the strength of the link between neighbors</td><td>MHz</td></tr>
+<tr><td>Ω</td><td>how fast the arrow turns, as an angle per second (Lesson 10)</td><td>per second</td></tr>
+<tr><td><i>θ</i></td><td>the angle the arrow has turned, Ω<i>t</i></td><td>radians</td></tr>
+<tr><td><i>P</i><sub>B</sub></td><td>the chance that B holds the 1</td><td>none</td></tr>
+<tr><td><i>t</i><sub>swap</sub>, <i>t</i><sub>CZ</sub></td><td>how long the coupler stays on for a full swap or a CZ</td><td>ns</td></tr>
+<tr><td><i>f</i><sub>A</sub>, <i>f</i><sub>B</sub></td><td>the two qubits' frequencies</td><td>GHz</td></tr>
+<tr><td><i>α</i></td><td>the anharmonicity, how much smaller the step from 1 to 2 is (negative)</td><td>MHz</td></tr>
+<tr><td><i>i</i></td><td>a quarter turn of a wave's phase, with <i>i</i> × <i>i</i> = −1</td><td>none</td></tr>
+<tr><td>H</td><td>the Hadamard gate, which makes even mixes</td><td>none</td></tr>
+<tr><td><i>p</i>, <i>n</i>, <i>k</i></td><td>the error of one gate, the number of gates, and the number of steps moved</td><td>none</td></tr>
+</tbody>
+</table></div>
+</aside>

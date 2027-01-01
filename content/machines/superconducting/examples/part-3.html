@@ -1,0 +1,47 @@
+---
+title: The wires, and how the pulses get cold
+drawings: superconducting/kit superconducting/l3
+---
+
+<h2>Worked example 1 · From 300 K to the chip, stage by stage</h2>
+<p class="given"><span class="gk">Given</span> a 5 GHz qubit and a pulse line with attenuators that each keep 1% (A = 0.01) on the 4 K, 0.1 K and 0.01 K plates. <span class="gk">Find</span> the noise photons after each stage, and the noise temperature at the chip.</p>
+<figure data-drawing="fig-L3-e1" id="fig-L3-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 290" role="img" aria-label="A ladder of four levels, 300 kelvin, 4 kelvin, 0.1 kelvin and 0.01 kelvin, with the noise photon count appearing at each, 1,250, 28.5, 0.384 and 0.00384. Beside it each stage's sum is written out, with a bar showing how much of the output was kept from above and how much the plate added. A last stage marks the noise temperature, 0.043 kelvin, on a thermometer scale."><g id="L3e1-g"></g></svg><div class="live"><b id="L3e1-r1"></b> <span id="L3e1-r2"></span> </div>
+<ol class="script" hidden><li><b>A 5 GHz pulse line with three 1% attenuators.</b> Follow the noise down the ladder, one line of the working at a time.</li><li><b>Leaving the electronics, n̄ ≈ 1 ÷ 0.0008 = 1,250 photons.</b> x = 0.048 × 5 ÷ 300 = 0.0008, and for small x, eˣ − 1 ≈ x.</li><li><b>On the 4 K plate, 12.5 + 16.0 = 28.5 photons.</b> The bar shows the two parts. 12.5 was kept from above and 16.0 is the plate’s own.</li><li><b>On the cold plate, 0.285 + 0.0988 = 0.384 photons.</b> Now most of what leaves (74%) was kept from above.</li><li><b>On the bottom plate, 0.00384 photons reach the chip.</b> The plate’s own part is only 1 × 10⁻⁸ of the total, so almost all of it is the 1% let through from above.</li><li><b>The chip sees noise like something at 0.043 K.</b> ln 261.4 = 5.57, and 0.240 K ÷ 5.57 = 0.043 K, a little over four times the bottom plate’s 0.01 K.</li></ol>
+</figure>
+<ol class="work" id="L3-ex1-w">
+<li>Leaving the electronics at 300 K, x = 0.048 × 5 ÷ 300 = 0.0008, so n̄ = 1 ÷ (e<sup>0.0008</sup> − 1) ≈ 1 ÷ 0.0008 = 1,250.</li>
+<li>On the 4 K plate, rule (5) gives n₁ = 0.01 × 1,250 + 0.99 × 16.2 = 12.5 + 16.0 = 28.5.</li>
+<li>On the cold plate at 0.1 K, n₂ = 0.01 × 28.5 + 0.99 × 0.0998 = 0.285 + 0.0988 = 0.384.</li>
+<li>On the bottom plate at 0.01 K, n₃ = 0.01 × 0.384 + 0.99 × (3.8 × 10⁻¹¹) = 0.00384.</li>
+<li>Rule (9) gives x = ln(1 + 1 ÷ 0.00384) = ln 261.4 = 5.57, and rule (10) gives T = 0.240 K ÷ 5.57 = 0.043 K.</li>
+</ol>
+<p class="answer"><b>Answer</b> 1,250 → 28.5 → 0.384 → 0.00384 noise photons, so the chip sees noise like something at about 0.043 K. The first stage does most of the cutting, and by the last stage almost all of what is left is the 1% let through from above.</p>
+<h2>Worked example 2 · Three 20 dB attenuators</h2>
+<p class="given"><span class="gk">Given</span> the same line, with three attenuators that each keep 1%. <span class="gk">Find</span> each one in decibels, the whole chain in decibels and as a power ratio, and how much power the electronics must send for 1 nW (a billionth of a watt, a number picked to keep the sum simple) to reach the chip.</p>
+<figure data-drawing="fig-L3-e2" id="fig-L3-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A staircase of pulse power on a scale of powers of ten. The power steps down two powers of ten at each attenuator, from 1 to 0.01 to 0.0001 to 0.000001. A decibel counter adds minus 20 at each step, reaching minus 60 decibels. At the end, 1 milliwatt sent at the top becomes 1 nanowatt at the chip."><g id="L3e2-g"></g></svg><div class="live"><b id="L3e2-r1"></b> <span id="L3e2-r2"></span> </div>
+<ol class="script" hidden><li><b>Three attenuators, each keeping 1% of the power.</b> The scale on the left counts powers of ten, so each step down by one mark is ten times less power.</li><li><b>One attenuator, 10 × log₁₀ 0.01 = 10 × (−2) = −20 dB.</b> Keeping 1% is a drop of two powers of ten, two marks on the scale.</li><li><b>Three in a row keep 0.01 × 0.01 × 0.01 = 10⁻⁶.</b> Each step multiplies the power by 0.01 again, two more marks down.</li><li><b>In decibels the stages add, (−20) + (−20) + (−20) = −60 dB.</b> Multiplying shares is the same as adding their decibels, rule (13).</li><li><b>Check, 10 × log₁₀(10⁻⁶) = 10 × (−6) = −60 dB ✔</b> The power at the chip sits six powers of ten below what was sent.</li><li><b>For 1 nW at the chip, the electronics send 10⁶ × 1 nW = 1 mW.</b> Along the way the pulse’s height shrinks 1,000 times, because 1,000 × 1,000 = 10⁶.</li></ol>
+</figure>
+<ol class="work" id="L3-ex2-w">
+<li>Each attenuator keeps 0.01, and rule (12) gives 10 × log₁₀ 0.01 = 10 × (−2) = −20 dB.</li>
+<li>Three in a row keep 0.01 × 0.01 × 0.01 = 10⁻⁶ of the power.</li>
+<li>In decibels the stages add, (−20) + (−20) + (−20) = −60 dB.</li>
+<li>Check, 10 × log₁₀(10⁻⁶) = 10 × (−6) = −60 dB ✔</li>
+<li>For 1 nW at the chip, the electronics send 10⁶ × 1 nW = 10⁶ × 10⁻⁹ W = 10⁻³ W, which is 1 mW.</li>
+</ol>
+<p class="answer"><b>Answer</b> Each attenuator is 20 dB, and the chain is 20 + 20 + 20 = 60 dB, a power ratio of 10⁻⁶. To deliver 1 nW the electronics send 1 mW. The pulse's height shrinks 1,000 times on the way, since 1,000 × 1,000 = 10⁶.</p>
+<h2>Worked example 3 · Leave out the 0.1 K attenuator</h2>
+<p class="given"><span class="gk">Given</span> the line of Worked example 1, but someone forgot the attenuator on the cold plate, so only the 4 K and 0.01 K attenuators are there. <span class="gk">Find</span> the noise photons and the noise temperature at the chip, and compare them with Worked example 1.</p>
+<figure data-drawing="fig-L3-e3" id="fig-L3-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 290" role="img" aria-label="The same ladder as Worked example 1 with the 0.1 kelvin attenuator crossed out. The noise goes 1,250, then 28.5, then still 28.5 at the bottom plate, then 0.285 at the chip. A thermometer scale shows 0.16 kelvin, far above the 0.043 kelvin of the full chain."><g id="L3e3-g"></g></svg><div class="live"><b id="L3e3-r1"></b> <span id="L3e3-r2"></span> </div>
+<ol class="script" hidden><li><b>The same line, with the 0.1 K attenuator missing.</b> How much does one missing part cost? Follow the working below.</li><li><b>The 4 K stage works as before, 28.5 photons.</b> 0.01 × 1,250 + 0.99 × 16.2 = 12.5 + 16.0 = 28.5.</li><li><b>Nothing on the cold plate, so 28.5 photons pass straight through.</b> A plain stretch of cable lets noise through untouched, as in step 3 on the board.</li><li><b>On the bottom plate, 0.01 × 28.5 + 0.99 × (3.8 × 10⁻¹¹) = 0.285.</b> The bottom attenuator can only cut the 28.5 by 100 times, to 0.285.</li><li><b>x = ln 4.51 = 1.51, so T = 0.240 K ÷ 1.51 = 0.16 K.</b> The gold marker is this line. The green one is Worked example 1, with all three stages.</li><li><b>74 times the noise of Worked example 1, and 16 times the plate’s temperature.</b> Each stage can only bring the noise down toward its own plate’s temperature, so every stage is needed.</li></ol>
+</figure>
+<ol class="work" id="L3-ex3-w">
+<li>The 4 K stage works as before, n₁ = 0.01 × 1,250 + 0.99 × 16.2 = 28.5.</li>
+<li>With no attenuator on the cold plate, the noise passes untouched, so 28.5 photons reach the bottom plate.</li>
+<li>On the bottom plate, n = 0.01 × 28.5 + 0.99 × (3.8 × 10⁻¹¹) = 0.285.</li>
+<li>Rule (9) gives x = ln(1 + 1 ÷ 0.285) = ln 4.51 = 1.51, and rule (10) gives T = 0.240 K ÷ 1.51 = 0.16 K.</li>
+<li>Compare, 0.285 ÷ 0.00384 = 74 times the noise of Worked example 1, and 0.16 K is 16 times the bottom plate's 0.01 K.</li>
+</ol>
+<p class="answer"><b>Answer</b> The chip sees 0.285 noise photons, as noisy as something at about 0.16 K. That is 74 times more noise than with all three attenuators, far too noisy for a qubit. Every stage is needed, because each one can only bring the noise down toward its own plate's temperature.</p>

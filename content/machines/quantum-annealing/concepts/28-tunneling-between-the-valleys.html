@@ -1,0 +1,32 @@
+---
+title: Tunneling between the valleys
+mark: 6
+stamp: Step 6 of 15
+group: The flux qubit, part 1 · One loop
+drawings: flux-qubit
+---
+
+<p class="core"><b class="label">Core idea</b>With a hump of finite height, the state can tunnel from one valley to the other. The valleys' states mix, and the lowest energy level splits in two, separated by an amount called the tunneling energy, Δ, read delta. Δ shrinks exponentially as the hump grows.</p>
+<div class="prose">
+<p>Start the state in the left valley. Left alone, it tunnels to the right valley and back, over and over, sloshing at a rate set by Δ. A tunneling energy of 1 GHz in frequency units means one full slosh, there and back, every nanosecond.</p>
+<p>The states that don't slosh are the even and odd mixes of the two valleys. The even mix, with both valleys in step, is the lowest level, and the odd mix sits Δ above it. With the valleys level, these two are the qubit's 0-and-1 pair of energy levels, each an equal mix of the two current directions.</p>
+<p>Raise the hump and Δ collapses, because the chance of tunneling falls exponentially with the hump's height and width. Lower it far enough and the valleys merge into one. Δ is the physical form of the transverse field in quantum annealing, the term the annealing guide calls A.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">If the state sloshes back and forth, how does the qubit ever hold still?</p><p>Only a state started in one valley sloshes. The even and odd mixes are steady. And in an anneal the hump rises until Δ is effectively zero, so whichever valley the state ends up in, it stays there.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why does a taller hump cut tunneling so sharply?</p><p>Inside a barrier, the wave's size dies off exponentially with distance, at a rate set by how far the barrier rises above the state's energy. A taller or wider hump leaves far less wave on the far side.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the hump is lower than the state's own energy?</p><p>Then the state rolls over the top instead of tunneling. The two valleys act as one wide valley, and the circuit isn't a pair of current states anymore. That's how a D-Wave anneal begins.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>In the figure's model, built from D-Wave's published circuit values, raising the hump from about 3 GHz to about 23 GHz cuts Δ from 2.5 GHz to 0.028 GHz, about 90 times smaller.</p></aside>
+<figure data-drawing="fig-6" id="fig-6"><svg viewBox="0 0 680 300" role="img" aria-label="On the left, the double valley with the state's probability sloshing from one valley to the other and back. On the right, the tunneling energy delta against the hump's height, on a scale where each tick is ten times smaller, falling steeply as the hump grows.">
+        <rect class="f-panel s-line" x="16" y="12" width="330" height="228" rx="10" stroke-width="1"/>
+        <text class="lb-s" x="30" y="34" dominant-baseline="central">A state started in one valley</text>
+        <g id="a6-well"></g>
+        <g id="a6-ax"></g>
+        <path id="a6-c" class="s-violet" fill="none" stroke-width="2.5"/>
+        <circle id="a6-mk" class="f-violet" r="6"/>
+        <text class="lb-xs" x="430" y="26" dominant-baseline="central">tunneling energy Δ</text>
+        <text class="lb-xs" x="540" y="240" text-anchor="middle" dominant-baseline="central">height of the hump (GHz)</text>
+        <text id="a6-r1" class="lb-s" x="30" y="264" dominant-baseline="central"></text>
+        <text id="a6-r2" class="lb" x="30" y="286" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="a6-v">Hump height</label><input id="a6-v" max="26" min="0" step="1" type="range" value="1"/><output for="a6-v" id="a6-out">4.4 GHz</output></div>
+<ol class="script" hidden><li>On the left, the double valley with the state's probability sloshing from one valley to the other and back.</li><li>The purple cloud shows where the state is likely to be found.</li><li>It starts in the left valley and sloshes to the right and back.</li><li>Drag the hump higher and the sloshing slows sharply, as Δ falls on the right.</li></ol>
+<figcaption><strong>What to watch.</strong> The purple cloud shows where the state is likely to be found. It starts in the left valley and sloshes to the right and back. Drag the hump higher and the sloshing slows sharply, as Δ falls on the right. The animation's speed is scaled so you can see it, and real sloshing is billions of times faster. The curve comes from a simplified one-loop model built from D-Wave's published circuit values.</figcaption></figure>

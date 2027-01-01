@@ -1,0 +1,51 @@
+---
+title: The whole machine at a glance
+mark: 0
+stamp: Before we start
+group: Part 1 · How it works
+drawings: trapped-ions
+---
+
+<p class="core"><b class="label">Core idea</b>The qubits are individual atoms floating in a vacuum. Lasers and electric fields do everything else.</p>
+<div class="prose">
+<p>A trapped-ion machine doesn't look like the golden chandelier of a superconducting computer. Its heart is a sealed vacuum chamber with glass windows in its sides. Inside sits a chip covered in metal electrodes, and just above the chip a row of single atoms floats in empty space, held there by electric fields.</p>
+<p>Around the chamber sit lasers, lenses and mirrors, and they make up most of the machine. Laser beams pass through the windows to cool the atoms, run the program and read out the answers. A camera above the chip watches the atoms glow. Electronics set the voltages on the chip's electrodes, which hold the atoms in place and move them around.</p>
+<p>Unlike a superconducting chip, the atoms don't need a giant fridge to stay cold, because lasers cool them directly to a tiny fraction of a degree above absolute zero. Many machines still chill the vacuum chamber, Quantinuum's Helios to around 15 K, because a colder chamber keeps a better vacuum and less electrical noise.</p>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>The ions float about 50 to 100 micrometers above the chip, roughly the width of a human hair, and about 5 micrometers from each other. The vacuum around them has about a hundred trillion times less gas than the air you breathe.</p></aside>
+<figure data-drawing="fig-0" id="fig-0"><svg viewBox="0 0 680 362" role="img" aria-label="Your program goes to a control system. Its voltages hold the ions above a chip inside a vacuum chamber, and its laser beam runs the program. The ions' light goes up through a lens to a camera, which produces the answer.">
+        <defs><marker id="t0-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arw-head" d="M2 1L8 5L2 9" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+        <g class="bx"><rect class="kraft" x="20" y="24" width="170" height="58" rx="10"/><text class="lb-s on-kraft" x="105" y="44" text-anchor="middle" dominant-baseline="central">Your program</text><text class="lb on-kraft" x="105" y="63" text-anchor="middle" dominant-baseline="central">a quantum circuit</text></g>
+        <line class="s-ink2" x1="105" y1="82" x2="105" y2="134" stroke-width="1.5" marker-end="url(#t0-ar)"/>
+        <g class="bx"><rect class="kraft" x="20" y="140" width="170" height="58" rx="10"/><text class="lb-s on-kraft" x="105" y="160" text-anchor="middle" dominant-baseline="central">Control system</text><text class="lb on-kraft" x="105" y="179" text-anchor="middle" dominant-baseline="central">lasers and voltages</text></g>
+        <g class="bx"><rect class="kraft" x="20" y="296" width="170" height="56" rx="10"/><text class="lb-s on-kraft" x="105" y="315" text-anchor="middle" dominant-baseline="central">Answer</text><text class="lb on-kraft" x="105" y="334" text-anchor="middle" dominant-baseline="central">0s and 1s</text></g>
+        <circle class="f-panel s-ink3" cx="470" cy="170" r="118" stroke-width="1.5"/>
+        <rect class="f-surface s-ink3" x="346" y="158" width="12" height="24" rx="2" stroke-width="1"/>
+        <rect class="f-surface s-ink3" x="452" y="46" width="36" height="12" rx="2" stroke-width="1"/>
+        <ellipse class="s-ice" cx="470" cy="108" rx="34" ry="7" fill="none" stroke-width="1.5"/>
+        <text class="lb" x="512" y="108" dominant-baseline="central">lens</text>
+        <g class="bx"><rect class="kraft" x="415" y="6" width="110" height="34" rx="8"/><text class="lb-s on-kraft" x="470" y="23" text-anchor="middle" dominant-baseline="central">Camera</text></g>
+        <line class="s-violet" x1="190" y1="170" x2="572" y2="170" stroke-width="2" opacity="0.25"/>
+        <line id="t0-beamOn" class="s-violet" x1="190" y1="170" x2="572" y2="170" stroke-width="2.5" stroke-dasharray="10 8" opacity="0"/>
+        <text class="lb" x="205" y="157" dominant-baseline="central">laser beam</text>
+        <path class="s-ink3" d="M190 188 H320 V272 H420 V246" fill="none" stroke-width="1.5"/>
+        <path id="t0-wireOn" class="s-ink2" d="M190 188 H320 V272 H420 V246" fill="none" stroke-width="2" stroke-dasharray="6 6" opacity="0"/>
+        <text class="lb" x="205" y="204" dominant-baseline="central">voltages</text>
+        <rect class="f-sub" x="405" y="232" width="130" height="14" rx="2"/>
+        <text class="lb" x="480" y="259" text-anchor="middle" dominant-baseline="central">trap chip</text>
+        <circle id="t0-h0" class="f-gold" cx="425" cy="170" r="8" opacity="0.18"/>
+        <circle id="t0-h1" class="f-gold" cx="443" cy="170" r="8" opacity="0.18"/>
+        <circle id="t0-h2" class="f-gold" cx="461" cy="170" r="8" opacity="0.18"/>
+        <circle id="t0-h3" class="f-gold" cx="479" cy="170" r="8" opacity="0.18"/>
+        <circle id="t0-h4" class="f-gold" cx="497" cy="170" r="8" opacity="0.18"/>
+        <circle id="t0-h5" class="f-gold" cx="515" cy="170" r="8" opacity="0.18"/>
+        <circle class="f-gold" cx="425" cy="170" r="4"/><circle class="f-gold" cx="443" cy="170" r="4"/><circle class="f-gold" cx="461" cy="170" r="4"/>
+        <circle class="f-gold" cx="479" cy="170" r="4"/><circle class="f-gold" cx="497" cy="170" r="4"/><circle class="f-gold" cx="515" cy="170" r="4"/>
+        <text class="lb" x="470" y="192" text-anchor="middle" dominant-baseline="central">ions</text>
+        <g id="t0-ph"></g>
+        <path id="t0-out" class="s-ink3" d="M525 23 H655 V324 H192" fill="none" stroke-width="1.5" marker-end="url(#t0-ar)"/>
+        <text class="lb" x="470" y="304" text-anchor="middle" dominant-baseline="central">vacuum chamber</text>
+        <circle id="t0-ans" class="f-gold" r="5" cx="525" cy="23" opacity="0"/>
+      </svg><div class="live"><span id="t0-status"></span> </div>
+<ol class="script" hidden><li>Your program goes to a control system.</li><li>The control system sets the chip voltages that hold the ions in place.</li><li>Laser pulses run your program on the ions.</li><li>A readout laser makes the ions in 1 glow. Their light goes up to the camera.</li><li>The camera counts the light, and the counts become your answer.</li></ol>
+<figcaption><strong>What to watch.</strong> The control system sets the chip's voltages (gray dashes) that hold the ions in place. Laser pulses (purple) run the program. At the end, the ions that finished in 1 glow, and their light (gold) travels up through the lens to the camera, which turns it into the answer.</figcaption></figure>

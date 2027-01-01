@@ -1,0 +1,34 @@
+---
+title: Metal with no resistance
+mark: 1
+stamp: Step 1 of 15
+group: The flux qubit, part 1 · One loop
+drawings: flux-qubit
+---
+
+<p class="core"><b class="label">Core idea</b>Some metals lose all electrical resistance when cooled enough. Their electrons pair up and move together, and a current started in a closed loop keeps flowing with no battery at all.</p>
+<div class="prose">
+<p>D-Wave's chips are wired with niobium, which becomes a superconductor below 9.2 kelvin, about 264 degrees below zero Celsius. Above that temperature it's an ordinary metal, and a current in a niobium loop dies out almost at once as electrons bump into the metal's atoms and lose energy as heat.</p>
+<p>Below it, electrons bind into pairs, called Cooper pairs, and all the pairs share one collective quantum state spread across the whole piece of metal. They can't be knocked about one at a time the way electrons in copper are, so the current meets no resistance.</p>
+<p>That shared state matters more for qubits than the missing resistance does. A superconducting loop acts as one giant quantum object, described by a single wave that wraps all the way around it. Step 2 shows what that does to the magnetism inside the loop.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">If niobium works at 9.2 kelvin, why cool the chip to 0.015 kelvin?</p><p>Superconductivity is only the entry ticket. The qubit's energies are tiny, a few gigahertz in frequency units, and heat at 9 kelvin carries about 190 gigahertz, enough to scramble them completely. Heat drops below the qubit's energies only at temperatures of thousandths of a kelvin.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why niobium? Many gate-based chips use aluminum.</p><p>Niobium superconducts at a higher temperature and suits a chip process with many stacked wiring layers, which a chip carrying thousands of qubits plus on-chip control needs. Aluminum still appears in the junctions, as the thin oxidized layer between niobium films.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the chip warms above 9.2 kelvin for a moment?</p><p>The pairs break up and resistance returns, so every circulating current dies. Cooling back down restores superconductivity, but the on-chip memory that holds each qubit's settings (step 10) stores them as trapped magnetism in superconducting loops, so it gets wiped too and the chip has to be reprogrammed.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Niobium superconducts below 9.2 kelvin. A 1963 measurement of a current circling a superconducting coil found no detectable decay, which put its lifetime at more than 100,000 years.</p></aside>
+<figure data-drawing="fig-1" id="fig-1"><svg viewBox="0 0 680 296" role="img" aria-label="On the left, electrical resistance against temperature for copper, which levels off at a small value, and niobium, which drops to zero at 9.2 kelvin. On the right, a ring of niobium with a current circling it. Above 9.2 kelvin the current dies out, and below it the current keeps going.">
+        <g id="a1-ax"></g>
+        <path id="a1-cu" class="s-ink3" fill="none" stroke-width="2.5"/>
+        <path id="a1-nb" class="s-ice" fill="none" stroke-width="2.5"/>
+        <line id="a1-vl" class="s-violet" stroke-width="1.5"/>
+        <circle id="a1-mk" class="f-ice" r="6"/>
+        <text class="lb-xs" x="60" y="26" dominant-baseline="central">electrical resistance</text>
+        <text class="lb-xs" x="200" y="238" text-anchor="middle" dominant-baseline="central">temperature (kelvin)</text>
+        <text class="lb-xs" x="330" y="145" text-anchor="end" dominant-baseline="central">copper</text>
+        <text class="lb-xs tc-ice" x="330" y="76" text-anchor="end" dominant-baseline="central">niobium</text>
+        <g id="a1-ring"></g>
+        <text id="a1-r1" class="lb-s" x="60" y="266" dominant-baseline="central"></text>
+        <text id="a1-r2" class="lb" x="60" y="288" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="a1-v">Temperature</label><input id="a1-v" max="1" min="0" step="0.001" type="range" value="0.3"/><output for="a1-v" id="a1-out">6.0 K</output></div>
+<ol class="script" hidden><li>On the right, a current is started in a niobium ring every few seconds.</li><li>Above 9.2 kelvin it fades almost at once, and below it the current keeps circling.</li><li>Copper's resistance levels off at a small value however cold it gets. Niobium's drops to exactly zero at 9.2 kelvin.</li><li>At 4.0 K, niobium is a superconductor. Its resistance is exactly zero, so the current in the ring keeps circling with no loss.</li></ol>
+<figcaption><strong>What to watch.</strong> Drag the temperature, or press the arrows. Copper's resistance levels off at a small value however cold it gets. Niobium's drops to exactly zero at 9.2 kelvin. On the right, a current is started in a niobium ring every few seconds. Above 9.2 kelvin it fades almost at once, and below it the current keeps circling. The resistance curves are illustrative shapes.</figcaption></figure>

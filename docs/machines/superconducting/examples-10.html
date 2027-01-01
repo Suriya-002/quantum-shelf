@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked examples, part 10 · Superconducting · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Superconducting</a><span aria-hidden="true">›</span><span>Worked examples</span></nav><p class="title">Superconducting</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Examples in part 10</p><ol><li><a href="#example-1"><i>1</i>How long is a π pulse?</a></li><li><a href="#example-2"><i>2</i>Stop halfway</a></li><li><a href="#example-3"><i>3</i>Too short, and just right</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html" aria-current="page"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 10 of 14</span>
+<p class="kicker">Worked examples</p>
+<h1>Flipping the qubit with microwave pulses</h1>
+<h2 id="example-1"><i>Worked example 1</i><span>How long is a π pulse?</span></h2>
+<p class="given"><span class="gk">Given</span> a pulse of strength Ω/2π = 12.5 MHz on a qubit that starts at 0. <span class="gk">Find</span> how long the pulse must last to flip the qubit to 1.</p>
+<figure data-scene="drawing" data-drawing="fig-L10-e1" id="fig-L10-e1"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="An arrow in a circle starts at 0 at the top. A clock runs from 0 to 40 nanoseconds while the arrow turns half a turn to 1 at the bottom, at 12.5 million turns per second. The chance of reading 1 rises to 1."><g id="L10e1-g"></g></svg></div></div></div></div><div class="live"><b id="L10e1-r1"></b> <span id="L10e1-r2"></span> </div>
+<ol class="script" hidden><li><b>A qubit at 0, and a pulse of strength 12.5 MHz.</b> How long must the pulse last to flip it to 1? Follow the working below, one line at a time.</li><li><b>A flip is half a turn, so we need Ωt = π.</b> The gold path is the half turn from 0 at the top to 1 at the bottom.</li><li><b>t = π ÷ Ω, with Ω = 2π × 12.5 × 10⁶ per second.</b> Ω is in radians per second, and one turn is 2π radians.</li><li><b>Cancel π, t = 1 ÷ (2 × 12.5 × 10⁶) = 1 ÷ (2.5 × 10⁷).</b> The π on top cancels the π below.</li><li><b>t = 4.0 × 10⁻⁸ s = 40 ns.</b> Watch the clock run to 40 ns while the arrow makes its half turn, 12.5 × 10⁶ × 40 × 10⁻⁹ = 0.5 turn.</li><li><b>P₁ = sin²(π ÷ 2) = 1 ✔</b> The qubit now reads 1 every time. During those 40 ns a 5.23 GHz pulse wiggles about 209 times.</li></ol>
+</figure>
+<ol class="work" id="L10-ex1-w">
+<li>A flip from 0 to 1 is half a turn, so by (14) we need Ωt = π.</li>
+<li>So t = π ÷ Ω, with Ω = 2π × 12.5 × 10⁶ per second.</li>
+<li>Cancel the π on top and below, t = 1 ÷ (2 × 12.5 × 10⁶) = 1 ÷ (2.5 × 10⁷).</li>
+<li>t = 4.0 × 10⁻⁸ s = 40 ns, the same as rule (15).</li>
+<li>Check with (13), P₁ = sin²(π ÷ 2) = sin²90° = 1 ✔ During the 40 ns a 5.23 GHz pulse wiggles about 209 times.</li>
+</ol>
+<p class="answer"><b>Answer</b> The π pulse lasts 40 ns. In that time the arrow makes 12.5 × 10⁶ × 40 × 10⁻⁹ = 0.5 turn, from 0 at the top to 1 at the bottom.</p>
+<h2 id="example-2"><i>Worked example 2</i><span>Stop halfway</span></h2>
+<p class="given"><span class="gk">Given</span> the same 12.5 MHz pulse, stopped after 20 ns, half the time of a π pulse. <span class="gk">Find</span> the chance of reading 1.</p>
+<figure data-scene="drawing" data-drawing="fig-L10-e2" id="fig-L10-e2"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="The arrow turns a quarter turn in 20 nanoseconds, to the middle of the circle. The half angle of 45 degrees is shown in a right triangle with two equal sides, where sine 45 degrees is 0.7071. Bars show the chances of reading 0 and 1, each one half."><g id="L10e2-g"></g></svg></div></div></div></div><div class="live"><b id="L10e2-r1"></b> <span id="L10e2-r2"></span> </div>
+<ol class="script" hidden><li><b>The 12.5 MHz pulse, stopped after 20 ns.</b> Find the chance of reading 1. Follow the working below, one line at a time.</li><li><b>Ωt = 2π × 12.5 × 10⁶ × 20 × 10⁻⁹ = π ÷ 2, a quarter turn.</b> The arrow turns 90° and stops on the middle of the ball.</li><li><b>Half of it, Ωt ÷ 2 = 45°.</b> The gold line cuts the 90° turn in half.</li><li><b>sin 45° = cos 45° = 0.7071.</b> A right triangle with a 45° angle has two equal short sides, and sin²45° + cos²45° = 1 makes each square ½.</li><li><b>P₁ = sin²45° = 0.7071² = 0.50.</b> The bars show P₀ and P₁, each one half.</li><li><b>Check with (7), (1 − cos 90°) ÷ 2 = 0.5 ✔</b> Both forms of the rule agree. About half the shots read 1.</li></ol>
+</figure>
+<ol class="work" id="L10-ex2-w">
+<li>Angle turned by (4), Ωt = 2π × 12.5 × 10⁶ × 20 × 10⁻⁹ = 2π × 0.25 = π ÷ 2, a quarter turn (90°).</li>
+<li>Half of it, Ωt ÷ 2 = π ÷ 4 = 45°.</li>
+<li>A right triangle with a 45° angle has two equal short sides, so sin 45° = cos 45°. Then sin²45° + cos²45° = 1 makes each square ½, and sin 45° = 0.7071.</li>
+<li>By (13), P₁ = sin²45° = 0.7071² = 0.50.</li>
+<li>Check with (7), P₁ = (1 − cos 90°) ÷ 2 = (1 − 0) ÷ 2 = 0.5 ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> P₁ = 0.5, an even mix. The arrow lies on the middle of the ball. Measure this qubit many times and about half the shots read 1. This is the π/2 pulse of rule (16).</p>
+<h2 id="example-3"><i>Worked example 3</i><span>Too short, and just right</span></h2>
+<p class="given"><span class="gk">Given</span> Lesson 8's qubit, with f₀₁ = 5.23 GHz and α = −250 MHz. <span class="gk">Find</span> the frequency spread of a 4 ns pulse and of a 20 ns pulse, and whether each is safe from leakage.</p>
+<figure data-scene="drawing" data-drawing="fig-L10-e3" id="fig-L10-e3"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="A frequency line with the 0 to 1 jump at 5.23 gigahertz and the 1 to 2 jump at 4.98 gigahertz. A wide orange bump for a 4 nanosecond pulse spreads 250 megahertz each way and reaches the 1 to 2 jump. A narrow green bump for a 20 nanosecond pulse spreads 50 megahertz and stays clear."><g id="L10e3-g"></g></svg></div></div></div></div><div class="live"><b id="L10e3-r1"></b> <span id="L10e3-r2"></span> </div>
+<ol class="script" hidden><li><b>Lesson 8’s qubit, f₀₁ = 5.23 GHz and α = −250 MHz.</b> Is a 4 ns pulse safe? Is a 20 ns one? Follow the working below, one line at a time.</li><li><b>A 4 ns pulse spreads 1 ÷ (4 × 10⁻⁹) = 250 MHz.</b> The orange bump shows the frequencies a 4 ns pulse pushes on, about 250 MHz each way.</li><li><b>The 1 to 2 jump sits at 5.23 − 0.25 = 4.98 GHz.</b> That is |α| = 250 MHz below the pulse, rule (2).</li><li><b>The 4 ns spread reaches 4.98 GHz, so it leaks.</b> The bump is still high at the 1 to 2 line, so the pulse also lifts some of the qubit from 1 to 2 (orange arrow).</li><li><b>A 20 ns pulse spreads 1 ÷ (20 × 10⁻⁹) = 50 MHz.</b> The green bump is 5 times narrower.</li><li><b>250 ÷ 50 = 5, so the 20 ns pulse is safe ✔</b> Its spread is 5 times smaller than |α|, so it pushes only the 0 to 1 jump, as rule (19) asks.</li></ol>
+</figure>
+<ol class="work" id="L10-ex3-w">
+<li>Spread of the 4 ns pulse by (18), 1 ÷ (4 × 10⁻⁹) = 2.5 × 10⁸ Hz = 250 MHz.</li>
+<li>The 1 to 2 jump by (2), f₁₂ = 5.23 − 0.25 = 4.98 GHz, which is |α| = 250 MHz below the pulse.</li>
+<li>The spread is as big as |α|, so the 4 ns pulse reaches 4.98 GHz and pushes some of the qubit from 1 up to 2. It leaks.</li>
+<li>Spread of the 20 ns pulse, 1 ÷ (20 × 10⁻⁹) = 5.0 × 10⁷ Hz = 50 MHz.</li>
+<li>250 ÷ 50 = 5, so this spread is 5 times smaller than |α|. It stays clear of 4.98 GHz, as rule (19) asks.</li>
+</ol>
+<p class="answer"><b>Answer</b> The 4 ns pulse spreads about 250 MHz and leaks into level 2. The 20 ns pulse spreads about 50 MHz and is safe. That is why single-qubit pulses on real chips last a few tens of nanoseconds.</p>
+<div class="pager"><a class="btn slab" href="maths-10.html">The maths</a><a class="btn go slab" href="practice-10.html">Practice <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 10</p><ul><li><a href="maths-10.html#r-1"><span>frequency of the pulse = <i>f</i><sub>01</sub></span><i>(1)</i></a></li><li><a href="maths-10.html#r-2"><span><i>f</i><sub>12</sub> = <i>f</i><sub>01</sub> + <i>α</i></span><i>(2)</i></a></li><li><a href="maths-10.html#r-3"><span><i>z</i> = cos <i>θ</i></span><i>(3)</i></a></li><li><a href="maths-10.html#r-4"><span><i>θ</i> = <i>Ω</i> × <i>t</i></span><i>(4)</i></a></li><li><a href="maths-10.html#r-5"><span><i>z</i> = cos(<i>Ωt</i>)</span><i>(5)</i></a></li><li><a href="maths-10.html#r-6"><span><i>P</i><sub>1</sub> = <span class="fr"><span>1 − <i>z</i></span><span>2</span></span>,&nbsp;&nbsp;&nbsp; <i>P</i><sub>0</sub> = <span class="fr"><span>1 + <i>z</i></span><span>2</span></span></span><i>(6)</i></a></li><li><a href="maths-10.html#r-7"><span><i>P</i><sub>1</sub> = <span class="fr"><span>1 − cos(<i>Ωt</i>)</span><span>2</span></span></span><i>(7)</i></a></li><li><a href="maths-10.html#r-8"><span>sideways = sin <i>θ</i>,&nbsp;&nbsp;&nbsp; down = 1 − cos <i>θ</i></span><i>(8)</i></a></li><li><a href="maths-10.html#r-9"><span>chord<sup>2</sup> = sin<sup>2</sup><i>θ</i> + (1 − cos <i>θ</i>)<sup>2</sup></span><i>(9)</i></a></li><li><a href="maths-10.html#r-10"><span>chord<sup>2</sup> = 2 − 2 cos <i>θ</i></span><i>(10)</i></a></li><li><a href="maths-10.html#r-11"><span>chord = 2 sin<span class="br">(</span><span class="fr"><span><i>θ</i></span><span>2</span></span><span class="br">)</span>,&nbsp;&nbsp;&nbsp; so&nbsp;&nbsp; chord<sup>2</sup> = 4 sin<sup>2</sup><span class="br">(</span><span class="fr"><span><i>θ</i></span><span>2</span></span><span class="br">)</span></span><i>(11)</i></a></li><li><a href="maths-10.html#r-12"><span>1 − cos <i>θ</i> = 2 sin<sup>2</sup><span class="br">(</span><span class="fr"><span><i>θ</i></span><span>2</span></span><span class="br">)</span></span><i>(12)</i></a></li><li><a href="maths-10.html#r-13"><span><i>P</i><sub>1</sub> = sin<sup>2</sup><span class="br">(</span><span class="fr"><span><i>Ωt</i></span><span>2</span></span><span class="br">)</span></span><i>(13)</i></a></li><li><a href="maths-10.html#r-14"><span><i>t</i><sub>π</sub> = <span class="fr"><span>π</span><span><i>Ω</i></span></span></span><i>(14)</i></a></li><li><a href="maths-10.html#r-15"><span><i>t</i><sub>π</sub> = <span class="fr"><span>π</span><span>2π × (<i>Ω</i>/2π)</span></span> = <span class="fr"><span>1</span><span>2 × (<i>Ω</i>/2π)</span></span></span><i>(15)</i></a></li><li><a href="maths-10.html#r-16"><span><i>t</i><sub>π/2</sub> = <span class="fr"><span><i>t</i><sub>π</sub></span><span>2</span></span>,&nbsp;&nbsp;&nbsp; <i>P</i><sub>1</sub> = sin<sup>2</sup>45° = <span class="fr"><span>1</span><span>2</span></span></span><i>(16)</i></a></li><li><a href="maths-10.html#r-17"><span>angle turned = <i>Ω</i> × <i>t</i>,&nbsp;&nbsp; with <i>Ω</i> in step with <i>A</i></span><i>(17)</i></a></li><li><a href="maths-10.html#r-18"><span>spread of a pulse ≈ <span class="fr"><span>1</span><span><i>τ</i></span></span></span><i>(18)</i></a></li><li><a href="maths-10.html#r-19"><span><span class="fr"><span>1</span><span><i>τ</i></span></span> ≪ |<i>α</i>|,&nbsp;&nbsp;&nbsp; so&nbsp;&nbsp; <i>τ</i> ≫ <span class="fr"><span>1</span><span>|<i>α</i>|</span></span></span><i>(19)</i></a></li><li><a href="maths-10.html#r-20"><span><i>P</i><sub>1</sub> = sin<sup>2</sup><span class="br">(</span><span class="fr"><span>π<i>A</i></span><span>2<i>A</i><sub>π</sub></span></span><span class="br">)</span></span><i>(20)</i></a></li><li><a href="maths-10.html#r-21"><span>time for one wobble = <span class="fr"><span>1</span><span><i>δ</i></span></span></span><i>(21)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/superconducting/kit.js?v=29bbe8ec"></script>
+<script src="../../theme/drawings/superconducting/l10.js?v=15540b23"></script>
+</body>
+</html>

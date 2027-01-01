@@ -1,0 +1,49 @@
+---
+title: The circuit is an electrical pendulum
+drawings: superconducting/kit superconducting/l6
+---
+
+<h2>Worked example 1 · A qubit-sized circuit</h2>
+<p class="given"><span class="gk">Given</span> a coil of L = 10 nH and a capacitor of C = 100 fF. <span class="gk">Find</span> the frequency the circuit rings at.</p>
+<figure data-drawing="fig-L6-e1" id="fig-L6-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A coil of 10 nanohenries and a capacitor of 100 femtofarads in a loop. The working builds up line by line, ending with one swing taking 1.987 times ten to the minus 10 seconds and a frequency of 5.03 gigahertz."><g id="L6e1-g"></g></svg><div class="live"><b id="L6e1-r1"></b> <span id="L6e1-r2"></span> </div>
+<ol class="script" hidden><li><b>A 10 nH coil and a 100 fF capacitor in a loop.</b> How fast does it ring? Follow the working below, one line at a time.</li><li><b>L = 10 × 10⁻⁹ = 10⁻⁸ H and C = 100 × 10⁻¹⁵ = 10⁻¹³ F.</b> First change nH and fF into plain henries and farads.</li><li><b>LC = 10⁻⁸ × 10⁻¹³ = 10⁻²¹ s².</b> The powers of ten add, −8 + (−13) = −21.</li><li><b>√(LC) = √(10 × 10⁻²²) = 3.162 × 10⁻¹¹ s.</b> Make the power even first, then √(10⁻²²) = 10⁻¹¹ and √10 = 3.162.</li><li><b>2π√(LC) = 6.283 × 3.162 × 10⁻¹¹ = 1.987 × 10⁻¹⁰ s.</b> This is the time for one full swing, 0.199 ns.</li><li><b>f = 1 ÷ (1.987 × 10⁻¹⁰) = 5.03 × 10⁹ Hz = 5.03 GHz.</b> About 5 billion swings every second. The picture swings 10 billion times slower.</li><li><b>Check (2πf)² = 1.00 × 10²¹, the same as 1 ÷ LC ✔</b> Squaring 2πf gives back 1 ÷ LC, so the answer fits equation (9).</li></ol>
+</figure>
+<ol class="work" id="L6-ex1-w">
+<li>Change to plain units, L = 10 nH = 10 × 10⁻⁹ H = 10⁻⁸ H, and C = 100 fF = 100 × 10⁻¹⁵ F = 10⁻¹³ F.</li>
+<li>LC = 10⁻⁸ × 10⁻¹³ = 10⁻²¹ s². The powers of ten add (doc 1, Toolkit A1).</li>
+<li>√(LC) = √(10 × 10⁻²²) = √10 × 10⁻¹¹ = 3.162 × 10⁻¹¹ s. We made the power even first, as in Lesson 5, <a href="maths-6.html#step-8">Step 8</a>.</li>
+<li>2π√(LC) = 6.283 × 3.162 × 10⁻¹¹ = 1.987 × 10⁻¹⁰ s. This is the time for one full swing, 0.199 ns.</li>
+<li>By (10), f = 1 ÷ (1.987 × 10⁻¹⁰) = 5.03 × 10⁹ Hz = 5.03 GHz.</li>
+<li>Check with (9), (2πf)² = (6.283 × 5.03 × 10⁹)² = 1.00 × 10²¹, and 1 ÷ LC = 10²¹ ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> f = 5.03 GHz, about 5 billion swings every second, one swing every 0.199 ns. That is close to the frequencies of 5 GHz Wi-Fi.</p>
+<h2>Worked example 2 · The rungs of a 5 GHz circuit</h2>
+<p class="given"><span class="gk">Given</span> an LC circuit that rings at f = 5 GHz. <span class="gk">Find</span> one energy step hf in joules and in µeV, and the first three rungs. Then compare one step with a heat kick at 0.01 K (10 mK).</p>
+<figure data-drawing="fig-L6-e2" id="fig-L6-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="An energy ladder for a 5 gigahertz circuit. One step hf is worked out as 3.313 times ten to the minus 24 joules, which is 20.7 micro-electron-volts. The rungs appear at 10.3, 31.0 and 51.7 micro-electron-volts, each 20.7 above the last. A small orange bar shows a heat kick at 0.01 kelvin, 24 times smaller than one step."><g id="L6e2-g"></g></svg><div class="live"><b id="L6e2-r1"></b> <span id="L6e2-r2"></span> </div>
+<ol class="script" hidden><li><b>An LC circuit ringing at 5 GHz.</b> Find one energy step and the first three rungs. Follow the working below, one line at a time.</li><li><b>hf = 6.626 × 10⁻³⁴ × 5 × 10⁹ = 3.313 × 10⁻²⁴ J.</b> One step of the ladder, rule (12).</li><li><b>3.313 × 10⁻²⁴ ÷ (1.602 × 10⁻¹⁹) = 2.068 × 10⁻⁵ eV = 20.68 µeV.</b> One µeV is a millionth of an electron-volt, 10⁻⁶ eV.</li><li><b>The bottom rung is E₀ = ½ × 20.68 = 10.3 µeV.</b> Even the bottom rung is half a step up. The circuit is never perfectly still.</li><li><b>E₁ = 1.5 × 20.68 = 31.0 µeV and E₂ = 2.5 × 20.68 = 51.7 µeV.</b> Each rung is one more step of 20.7 µeV.</li><li><b>The gaps are 31.0 − 10.3 = 20.7 and 51.7 − 31.0 = 20.7 µeV ✔</b> Equal gaps, as rule (13) says.</li><li><b>hf ÷ kT = 3.313 × 10⁻²⁴ ÷ (1.381 × 10⁻²⁵) = 24.</b> A heat kick at 0.01 K is 24 times smaller than one step, so heat almost never lifts the circuit off rung 0 (Lesson 1).</li></ol>
+</figure>
+<ol class="work" id="L6-ex2-w">
+<li>One step is hf = 6.626 × 10⁻³⁴ × 5 × 10⁹ = 33.13 × 10⁻²⁵ = 3.313 × 10⁻²⁴ J.</li>
+<li>In electron-volts, 3.313 × 10⁻²⁴ ÷ (1.602 × 10⁻¹⁹) = 2.068 × 10⁻⁵ eV = 20.68 µeV, about 20.7 µeV. One µeV is 10⁻⁶ eV.</li>
+<li>By (12), the bottom rung n = 0 is E₀ = ½ × 20.68 = 10.3 µeV.</li>
+<li>Rung 1 is E₁ = 1.5 × 20.68 = 31.0 µeV, and rung 2 is E₂ = 2.5 × 20.68 = 51.7 µeV.</li>
+<li>Check the gaps, 31.0 − 10.3 = 20.7 µeV and 51.7 − 31.0 = 20.7 µeV ✔ Equal steps, as (13) says.</li>
+<li>A heat kick at 0.01 K is about kT = 1.381 × 10⁻²³ × 0.01 = 1.381 × 10⁻²⁵ J. Then hf ÷ kT = 3.313 × 10⁻²⁴ ÷ (1.381 × 10⁻²⁵) = 24, the 24 of <a href="maths-1.html">Lesson 1</a>.</li>
+</ol>
+<p class="answer"><b>Answer</b> hf = 3.31 × 10⁻²⁴ J = 20.7 µeV. The rungs sit at 10.3, 31.0 and 51.7 µeV. At 0.01 K a heat kick is 24 times smaller than one step, so heat almost never lifts the circuit off its bottom rung.</p>
+<h2>Worked example 3 · Four times the capacitor</h2>
+<p class="given"><span class="gk">Given</span> the circuit of Worked example 1, with its capacitor swapped for one four times bigger, 400 fF. <span class="gk">Find</span> the new frequency.</p>
+<figure data-drawing="fig-L6-e3" id="fig-L6-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="Two LC circuits side by side, the same 10 nanohenry coil with a 100 femtofarad capacitor on the left and a capacitor with four times the plate area, 400 femtofarads, on the right. Both swing, and the left one makes two swings for every one of the right one, 5.03 against 2.52 gigahertz."><g id="L6e3-g"></g></svg><div class="live"><b id="L6e3-r1"></b> <span id="L6e3-r2"></span> </div>
+<ol class="script" hidden><li><b>The same 10 nH coil, now with a 400 fF capacitor.</b> The old circuit rang at 5.03 GHz. Follow the working below, one line at a time.</li><li><b>The new capacitor is 4C, so f′ = 1 ÷ (2π√(L × 4C)).</b> Only C changed, so only C changes inside the square root.</li><li><b>√(L × 4C) = √4 × √(LC) = 2√(LC).</b> A square root of a product splits, and √4 = 2.</li><li><b>So f′ = 1 ÷ (2π × 2√(LC)) = f ÷ 2.</b> Twice as big on the bottom of the fraction means half the answer.</li><li><b>f′ = 5.033 ÷ 2 = 2.516 GHz, about 2.52 GHz.</b> The left circuit now makes two swings for every one swing on the right.</li><li><b>Check directly, 1 ÷ (3.974 × 10⁻¹⁰ s) = 2.52 × 10⁹ Hz ✔</b> L × 4C = 4 × 10⁻²¹ s², its square root is 6.325 × 10⁻¹¹ s, and 2π times that is 3.974 × 10⁻¹⁰ s.</li></ol>
+</figure>
+<ol class="work" id="L6-ex3-w">
+<li>The new capacitor is 4C, so by (10) the new frequency is f′ = 1 ÷ (2π√(L × 4C)).</li>
+<li>A square root of a product splits, √(L × 4C) = √4 × √(LC) = 2√(LC). Check with numbers, √(4 × 9) = √36 = 6 = 2 × 3 ✔</li>
+<li>So f′ = 1 ÷ (2π × 2√(LC)) = ½ × 1 ÷ (2π√(LC)) = f ÷ 2.</li>
+<li>f′ = 5.033 ÷ 2 = 2.516 GHz, about 2.52 GHz.</li>
+<li>Check directly, L × 4C = 4 × 10⁻²¹ s², its square root is 6.325 × 10⁻¹¹ s, times 2π is 3.974 × 10⁻¹⁰ s, and 1 ÷ (3.974 × 10⁻¹⁰) = 2.52 × 10⁹ Hz ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> 2.52 GHz, half the old frequency. Four times the capacitor halves f, because f goes as 1 ÷ √C. Doubling C would only lower f by √2 = 1.41 times.</p>

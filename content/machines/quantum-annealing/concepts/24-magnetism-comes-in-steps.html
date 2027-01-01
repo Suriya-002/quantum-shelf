@@ -1,0 +1,32 @@
+---
+title: Magnetism comes in steps
+mark: 2
+stamp: Step 2 of 15
+group: The flux qubit, part 1 · One loop
+drawings: flux-qubit
+---
+
+<p class="core"><b class="label">Core idea</b>The quantum wave in a superconducting loop has to join up with itself after one trip around. That forces the magnetic flux held by the loop to come in whole steps, called flux quanta, each 2.07 × 10⁻¹⁵ webers.</p>
+<div class="prose">
+<p>Flux is magnetic field strength times the area it passes through. In an ordinary wire loop it can take any value. In a superconducting loop, the single wave shared by the Cooper pairs has to fit around the loop a whole number of times, the way a necklace has to close, and that makes the flux held inside come in whole multiples of one flux quantum, written Φ₀ and read phi-zero.</p>
+<p>The step size is Planck's constant divided by twice the electron's charge. The 2 is there because the current is carried by pairs of electrons, and measurements of this step in 1961 were early proof that the pairs exist.</p>
+<p>Put the loop in a small outside field and it pushes back. It sets up a circulating current whose own field cancels the outside one, keeping the flux inside at a whole number of steps. Raise the outside field and that current grows, until at half a step it becomes equally good to jump up to the next whole number by adding flux instead of cancelling it.</p>
+<p>That tie at half a flux quantum is the heart of the flux qubit. Two states, one with current circling clockwise and one counterclockwise, have exactly the same energy.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is it really the flux that comes in steps?</p><p>Strictly, it's a combination of the flux and the circulating current, called the fluxoid. For a loop of thick superconducting wire the two are nearly the same, so thinking of whole steps of flux works well.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does the outside field have to be exactly half a step?</p><p>For the two states to tie, yes. A qubit chip sets each loop's outside flux with on-chip controls, and moving it slightly off half a step favors one direction. Step 7 turns that into the qubit's bias.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Can a plain ring actually switch to the next step?</p><p>Practically never. Switching means the wave unwinding by one full turn, which would require superconductivity to break down somewhere in the ring. A solid ring stays stuck in whichever step it cooled into. The loop needs a weak spot where the wave can slip, which is the Josephson junction in step 3.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Earth's magnetic field, about 50 microtesla, passing through a square 10 micrometers on a side adds up to about 2.4 flux quanta. That's why qubit chips sit inside heavy magnetic shielding.</p></aside>
+<figure data-drawing="fig-2" id="fig-2"><svg viewBox="0 0 680 300" role="img" aria-label="On the left, a superconducting ring in an outside magnetic field, with a circulating current whose direction and size change as the field grows. On the right, the energy of holding each whole number of flux quanta, plotted against the outside flux as overlapping bowls. The lowest bowl wins, and neighboring bowls tie at every half step.">
+        <rect class="f-panel s-line" x="16" y="12" width="318" height="228" rx="10" stroke-width="1"/>
+        <g id="a2-ring"></g>
+        <g id="a2-ax"></g>
+        <g id="a2-curves"></g>
+        <circle id="a2-mk" class="f-violet" r="6"/>
+        <text class="lb-xs" x="380" y="26" dominant-baseline="central">energy</text>
+        <text class="lb-xs" x="515" y="245" text-anchor="middle" dominant-baseline="central">outside flux, in flux quanta</text>
+        <text id="a2-r1" class="lb-s" x="30" y="264" dominant-baseline="central"></text>
+        <text id="a2-r2" class="lb" x="30" y="286" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="a2-v">Outside flux</label><input id="a2-v" max="2" min="0" step="0.005" type="range" value="0.3"/><output for="a2-v" id="a2-out">0.30 Φ₀</output></div>
+<ol class="script" hidden><li>The gray dots stand for the outside field.</li><li>The ring's current (moving dots) cancels the extra flux to keep a whole number of steps inside, and grows until the next whole step becomes cheaper.</li><li>At every half step two bowls tie, one with current circling each way.</li><li>On the right, each bowl is the energy of holding one particular whole number of flux quanta, and the ring takes the lowest.</li></ol>
+<figcaption><strong>What to watch.</strong> Drag the outside flux, or press the arrows. The gray dots stand for the outside field. The ring's current (moving dots) cancels the extra flux to keep a whole number of steps inside, and grows until the next whole step becomes cheaper. On the right, each bowl is the energy of holding one particular whole number of flux quanta, and the ring takes the lowest. At every half step two bowls tie, one with current circling each way.</figcaption></figure>

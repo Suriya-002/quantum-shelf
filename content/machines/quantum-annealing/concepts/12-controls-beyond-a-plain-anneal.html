@@ -1,0 +1,33 @@
+---
+title: Controls beyond a plain anneal
+mark: 11
+stamp: Step 11 of 16
+group: Quantum annealing, part 2 · Running it on a real machine
+drawings: annealing
+---
+
+<p class="core"><b class="label">Core idea</b>Besides the anneal's length, users can pause partway, end the anneal abruptly, start from a known answer and partly undo it, or run it in nanoseconds. Each option changes how quantum and how thermal the result is.</p>
+<div class="prose">
+<p>A pause holds s fixed for a while, often just after the smallest gap, giving heat time to relax the state toward low energy. A quench races s to 1 within a few hundred nanoseconds, freezing whatever state exists at that moment, which lets researchers look inside the anneal.</p>
+<p>Reverse annealing starts from a classical answer you supply, runs s backward to an intermediate value and then forward again. It searches near a known good answer, which suits refining one.</p>
+<p>Fast annealing finishes in nanoseconds, quicker than heat can act, so the dynamics stay close to purely quantum. D-Wave's papers on coherent quantum dynamics since 2022 rely on it.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why would anyone want a quench?</p><p>To study the physics. Quenching at different points shows how the state develops during the anneal, like pausing a film at chosen frames.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if a reverse anneal goes back too far?</p><p>Then the state forgets the starting answer and the run acts like a normal anneal. Not far enough and the answer barely changes. The useful range lies in between and depends on the problem.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Standard anneals on Advantage run from 0.5 microseconds to 2 milliseconds, with 20 microseconds as the default. Fast anneals go down to about 5 nanoseconds.</p></aside>
+<figure data-drawing="fig-11" id="fig-11"><svg viewBox="0 0 680 280" role="img" aria-label="A plot of the anneal fraction s against time for four schedules. Standard rises steadily. Pause holds s flat partway. Quench rises and then jumps to 1. Reverse starts at 1, drops to a middle value and returns. A circle on the right shows the qubits' state, blurred when s is low and sharp when s is high.">
+        <g id="a11-ax"></g>
+        <line class="s-ink3" x1="60" y1="200" x2="460" y2="200" stroke-width="1"/>
+        <line class="s-ink3" x1="60" y1="200" x2="60" y2="40" stroke-width="1"/>
+        <path id="a11-sch" class="s-violet" fill="none" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle id="a11-mk" class="f-violet" r="6"/>
+        <text class="lb-xs" x="460" y="214" text-anchor="end" dominant-baseline="central">time</text>
+        <text class="lb-xs" x="18" y="120" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 18 120)">anneal fraction s</text>
+        <circle id="a11-blur" class="f-violet" cx="570" cy="110" r="50" opacity="0.15"/>
+        <circle id="a11-core" class="f-violet" cx="570" cy="110" r="8"/>
+        <text class="lb-xs" x="570" y="184" text-anchor="middle" dominant-baseline="central">the qubits' state</text>
+        <text id="a11-r1" class="lb-s" x="60" y="238" dominant-baseline="central"></text>
+        <text id="a11-r2" class="lb" x="60" y="260" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><span aria-label="Schedule" class="grp" role="group"><button aria-pressed="true" id="a11-k0" type="button">Standard</button><button aria-pressed="false" id="a11-k1" type="button">With a pause</button><button aria-pressed="false" id="a11-k2" type="button">Quench</button><button aria-pressed="false" id="a11-k3" type="button">Reverse</button></span></div>
+<ol class="script" hidden><li>Pick a schedule.</li><li>The purple dot moves along s against time, and the circle on the right shows the qubits' state, blurred while s is low and sharp as it nears 1.</li><li>Anneal with a pause</li><li>Quench</li><li>Reverse annealing starts sharp, from a known answer, blurs partway and sharpens again.</li></ol>
+<figcaption><strong>What to watch.</strong> Pick a schedule. The purple dot moves along s against time, and the circle on the right shows the qubits' state, blurred while s is low and sharp as it nears 1. Reverse annealing starts sharp, from a known answer, blurs partway and sharpens again.</figcaption></figure>

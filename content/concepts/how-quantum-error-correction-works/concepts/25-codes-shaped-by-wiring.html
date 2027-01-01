@@ -1,0 +1,42 @@
+---
+title: Codes shaped by wiring
+mark: 24
+stamp: Step 24 of 26
+group: Part 5 · Different qubits, different codes
+drawings: qec
+---
+
+<section class="partline" id="part-5">
+<p class="eyebrow">Part 5</p>
+<h2 id="h-p5">Different qubits, different codes</h2>
+<p class="lede">The rules from Parts 1 to 4 hold for every qubit. What changes from machine to machine is which qubits can talk to each other and which mistakes happen most, and each platform picks codes to match.</p>
+</section>
+<p class="core"><b class="label">Core idea</b>A code needs certain qubits to talk to each other. Flat chips, where each qubit touches only its neighbors, suit the surface code. Machines that can connect faraway qubits can use codes that pack many logical qubits into far fewer physical ones.</p>
+<div class="prose">
+<p><strong>Superconducting chips (Google, IBM).</strong> These are flat grids with fixed wiring. Google uses the surface code. IBM is moving to a family called qLDPC codes, short for quantum low-density parity-check codes, which need some long-distance links on the chip. Its "gross code" stores 12 logical qubits in 288 physical qubits, with distance 12.</p>
+<p><strong>Trapped ions (Quantinuum, IonQ).</strong> Ions can be shuttled around so that any two can meet, so any qubit can talk to any other. That freedom allows codes such as the iceberg code, which spots mistakes with just 2 extra qubits however many logical qubits it holds, and codes that wrap around like a doughnut. In November 2025, Quantinuum reported 48 error-corrected logical qubits on its 98-qubit Helios machine, with details in a February 2026 preprint.</p>
+<p><strong>Neutral atoms (Harvard and QuEra).</strong> Atoms sit in grids of laser beams that can be rearranged in the middle of a program. Whole code blocks can be slid on top of each other so that one laser flash acts on every matching pair at once, a transversal operation. In November 2025, a Harvard-led team used arrays of up to 448 atoms to show every key piece of a fault-tolerant design, including a surface code working below the threshold.</p>
+<p><strong>Silicon spin qubits.</strong> These sit in tight grids like superconducting qubits and aim for the surface code. Error correction on them is still at the stage of small tests.</p>
+<aside class="derive"><b class="label">Work it out</b><p class="q">Comparing codes by their labels</p>
+<ol>
+<li>Codes are labeled [[n, k, d]], meaning n data qubits hold k logical qubits at distance d. Helper qubits for the checks usually come on top.</li>
+<li>A surface code patch is [[d², 1, d]]. With its helpers, that's 2d² − 1 qubits for one logical qubit.</li>
+<li>IBM's gross code is [[144, 12, 12]]. With its 144 helpers, that's 288 qubits for 12 logical qubits, or 24 per logical qubit.</li>
+<li>A distance-12 surface code would need 2 × 144 − 1 = 287 qubits for each logical qubit, so about 3,400 for all 12.</li>
+</ol>
+<p class="formula">surface code, 287 per logical qubit    gross code, 288 ÷ 12 = 24 per logical qubit</p>
+<ol start="5">
+<li>That's about 12 times fewer qubits for the same distance, paid for with harder wiring.</li>
+</ol>
+</aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">If qLDPC codes are so much cheaper, why doesn't everyone use them?</p><p>They need long links across the chip, which flat hardware finds hard to build, and computing on them is trickier. IBM is building special long-range couplers and plans a machine called Starling with 200 logical qubits for 2029.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if qubits can move, but only slowly?</p><p>Then moving costs time, and noise builds while qubits travel. Ion and atom machines accept much slower rounds of checks than superconducting chips in exchange for the freedom to connect anything.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>IBM's gross code stores 12 logical qubits in 288 physical qubits, about 12 times fewer than surface codes of the same distance would need.</p></aside>
+<figure class="red" data-drawing="fig-18" id="fig-18"><svg viewBox="0 0 680 300" role="img" aria-label="On the left, a grid of qubits with links only between neighbors, the surface code's wiring. In the middle, the same grid with extra long links, the wiring a qLDPC code needs. On the right, bars compare the physical qubits needed for 12 logical qubits at distance 12, about 3,400 for surface codes and 288 for IBM's gross code.">
+        <g id="a18-g"></g>
+        <text id="a18-r1" class="lb-s" x="40" y="262" dominant-baseline="central"></text>
+        <text id="a18-r2" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><span aria-label="Wiring" class="grp" role="group"><button aria-pressed="true" id="a18-k0" type="button">Neighbors only</button><button aria-pressed="false" id="a18-k1" type="button">With long links</button></span></div>
+<ol class="script" hidden><li>Pulses travel along the links a code's checks use.</li><li>With neighbors only, every check is local, which flat chips handle easily.</li><li>With long links, checks can reach across the chip, and the bars show how many fewer qubits that saves at the same distance.</li></ol>
+<figcaption><strong>What to watch.</strong> Pick a wiring, or press the arrows. Pulses travel along the links a code's checks use. With neighbors only, every check is local, which flat chips handle easily. With long links, checks can reach across the chip, and the bars show how many fewer qubits that saves at the same distance. The long-link pattern is a sketch, and IBM's real layout differs.</figcaption></figure>

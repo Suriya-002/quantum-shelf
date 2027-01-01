@@ -6,8 +6,9 @@
 <title>Photons · The Quantum Shelf</title>
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../theme/fonts.css?v=41ad0a8b">
-<link rel="stylesheet" href="../../theme/site.css?v=b821bade">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
 </head>
 <body data-root="../../">
 <div class="page">
@@ -25,11 +26,22 @@
 <div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><span>Photons</span></nav></div>
 <div class="cols front wrap">
 <aside class="rail"><div class="rail-box slab"><p>On this page</p><ol><li><a href="#concepts"><i>1</i>Concepts</a></li><li><a href="#tools"><i>2</i>Maths you need first</a></li><li><a href="#maths"><i>3</i>The maths</a></li><li><a href="#examples"><i>4</i>Worked examples</a></li><li><a href="#practice"><i>5</i>Practice</a></li></ol></div></aside>
-<div class="mid"><div class="sheet"><article class="paper"><span class="stamp">Moving in</span>
+<div class="mid"><div class="sheet"><article class="paper"><span class="stamp">Part written</span>
 <p class="kicker">Machines</p>
 <h1>Photons</h1>
-<p>This page already exists in an older look (built as its own page). It moves in here next, re-cut into the five sections.</p><h2 class="sec" id="concepts"><span class="num">1</span>Concepts</h2>
-<p class="kicker">Planned, not written yet</p><ol class="toc"><li class="todo"><i></i><span>making single photons</span></li><li class="todo"><i></i><span>qubits as paths</span></li><li class="todo"><i></i><span>beam splitters and phase shifters</span></li><li class="todo"><i></i><span>fusion</span></li><li class="todo"><i></i><span>error correction for lost photons</span></li><li class="todo"><i></i><span>boson sampling</span></li><li class="todo"><i></i><span>the four-way comparison</span></li></ol>
+<h2 class="sec" id="concepts"><span class="num">1</span>Concepts</h2>
+<p class="eyebrow">A plain-language guide · 17 steps · 18 animated diagrams</p>
+<p class="lede">A photonic quantum computer uses single particles of light, called photons, as its qubits. Light barely interacts with anything, so photons keep their quantum state as they race across a chip, and they can travel down ordinary optical fiber to link machines together. The same trait makes them hard to entangle, so photonic machines do their two-qubit steps by interfering and measuring photons, and those steps only work some of the time.</p>
+<p class="series">Part of a series. Earlier: <a href="../../machines/superconducting/index.html">How a superconducting quantum computer works</a> · <a href="../../machines/trapped-ions/index.html">How a trapped-ion quantum computer works</a> · <a href="../../machines/neutral-atoms/index.html">How a neutral-atom quantum computer works</a></p>
+<div aria-label="Four numbers to remember" class="specs" role="list">
+<div class="spec" role="listitem"><span class="num">1,550 nm</span><span class="what">the infrared color most machines use, the same as fiber-optic internet</span></div>
+<div class="spec" role="listitem"><span class="num">2–4 K</span><span class="what">how cold PsiQuantum's chips run, a few hundred times warmer than a superconducting chip</span></div>
+<div class="spec" role="listitem"><span class="num">50%</span><span class="what">chance that a basic fusion, the photonic two-qubit step, succeeds</span></div>
+<div class="spec" role="listitem"><span class="num">3,050</span><span class="what">photons detected in one run of China's Jiuzhang 4.0 (2026)</span></div>
+</div>
+<div class="howto">
+<p><strong>How to read this page.</strong> Each step starts with the core idea, explains it in plain words, gives one number and then shows it moving. Along the way, <span class="chip d">Doubt</span> boxes answer the questions you'll probably have at that exact point, and <span class="chip e">Edge case</span> boxes cover what happens when something goes wrong or behaves strangely.</p>
+</div><ol class="toc"><li class="heads">Part 1 · How it works</li><li><i>0</i><a href="concepts-1.html">The whole machine at a glance</a></li><li><i>1</i><a href="concepts-2.html">What a photon is</a></li><li><i>2</i><a href="concepts-3.html">Making one photon at a time</a></li><li><i>3</i><a href="concepts-4.html">Wires for light</a></li><li><i>4</i><a href="concepts-5.html">The qubit is one photon in two paths</a></li><li><i>5</i><a href="concepts-6.html">A beam splitter sends one photon both ways</a></li><li><i>6</i><a href="concepts-7.html">Turning the qubit with a tiny delay</a></li><li><i>7</i><a href="concepts-8.html">Reading the answer with detectors that click</a></li><li><i>8</i><a href="concepts-9.html">Photons ignore each other, which makes gates hard</a></li><li><i>9</i><a href="concepts-10.html">Entangling photons by measuring them</a></li><li><i>10</i><a href="concepts-11.html">Lost photons and imperfect copies</a></li><li><i>11</i><a href="concepts-12.html">One full run, start to finish</a></li><li class="heads">Part 2 · Going deeper</li><li><i>12</i><a href="concepts-13.html">Computing by measuring a web of light</a></li><li><i>13</i><a href="concepts-14.html">Multiplexing turns maybe into yes</a></li><li><i>14</i><a href="concepts-15.html">Error correction built for missing photons</a></li><li><i>15</i><a href="concepts-16.html">Boson sampling, a race photons already ran</a></li><li><i>16</i><a href="concepts-17.html">Building it big, and why light can't wait</a></li><li><i>17</i><a href="concepts-18.html">Four kinds of quantum computer compared</a></li><li><i>→</i><a href="concepts-19.html">Where this leads</a></li><li><i>?</i><a href="concepts-20.html">What nobody knows yet</a></li><li><i>A–Z</i><a href="concepts-21.html">Glossary</a></li><li><i></i><a href="concepts-22.html">Sources for the numbers</a></li></ol>
 <h2 class="sec" id="tools"><span class="num">2</span>Maths you need first</h2>
 <p class="kicker">Comes with the maths</p>
 <h2 class="sec" id="maths"><span class="num">3</span>The maths</h2>
@@ -46,6 +58,6 @@
 <div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
 </footer>
 </div>
-<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
 </body>
 </html>

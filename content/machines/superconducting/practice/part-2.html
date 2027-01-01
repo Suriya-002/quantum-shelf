@@ -1,0 +1,48 @@
+---
+title: The dilution fridge
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A fridge gives 300 µW of cooling at 100 mK. How much does it give at 50 mK?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>T<sub>b</sub> ÷ T<sub>a</sub> = 50 ÷ 100 = 0.5.</li><li>0.5² = 0.25.</li><li>By (9), P = 300 × 0.25 = 75 µW.</li></ol><p><span class="gk">Answer</span> 75 µW, a quarter of the 300 µW.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>How many times colder than a 300 K room is a 0.01 K plate?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>300 ÷ 0.01. Dividing by 0.01 is the same as multiplying by 100.</li><li>300 × 100 = 30,000.</li></ol><p><span class="gk">Answer</span> 30,000 times colder.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A fridge gives 20 µW at 20 mK. At what temperature does it give 80 µW?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>By (9), 80 = 20 × (T ÷ 20 mK)². Divide both sides by 20, (T ÷ 20 mK)² = 4.</li><li>The number whose square is 4 is 2, so T ÷ 20 mK = 2.</li><li>Multiply both sides by 20 mK, T = 40 mK.</li></ol><p><span class="gk">Answer</span> 40 mK. Four times the cooling needs only twice the temperature.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A fridge gives 450 µW at 100 mK. Use the square rule to predict its cooling at 10 mK.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>T<sub>b</sub> ÷ T<sub>a</sub> = 10 ÷ 100 = 0.1.</li><li>0.1² = 0.01.</li><li>P = 450 × 0.01 = 4.5 µW.</li></ol><p><span class="gk">Answer</span> About 4.5 µW, a few millionths of a watt. A real fridge gives a little less than the rule this far down.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Use (8) to find how many helium-3 atoms must cross each second to give 450 µW at 100 mK.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Heat taken by one atom at 0.1 K, q = 1.4 × 10⁻²² × 0.1² = 1.4 × 10⁻²² × 0.01 = 1.4 × 10⁻²⁴ J.</li><li>450 µW = 4.5 × 10⁻⁴ W, which is 4.5 × 10⁻⁴ joules every second.</li><li>By (7), ṅ = P ÷ q = 4.5 × 10⁻⁴ ÷ 1.4 × 10⁻²⁴ = 3.2 × 10²⁰ atoms each second.</li><li>In moles, 3.2 × 10²⁰ ÷ 6.022 × 10²³ = 5.3 × 10⁻⁴ moles each second.</li></ol><p><span class="gk">Answer</span> About 3.2 × 10²⁰ atoms each second, or about half a thousandth of a mole.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Why can't you reach 0.01 K just by pumping harder on liquid helium-4?
+        </p>
+<details><summary class="tag">Show solution</summary><p>Evaporation cools only while atoms can escape the liquid, and by rule (1) the share that can escape falls as e<sup>−L/kT</sup>. Each halving of the temperature squares that share, so below about 1.3 K there are hardly any atoms left with enough energy to leave, however hard the pump pulls. Dilution works differently. Helium-3 atoms cross into the helium-4 liquid, and because 6.6% of helium-3 stays dissolved even at absolute zero, there is always room for them to cross. Its cooling power falls only as T², which is far gentler than e<sup>−L/kT</sup>.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>A fridge cools in stages, because each way of cooling works only over a range.</li>
+<li>The pulse tube cools the 50 K and 4 K plates. The still sits near 0.8 K, the cold plate near 0.1 K and the mixing chamber near 0.01 K.</li>
+<li>Evaporation runs out because the share of atoms that can escape falls as e<sup>−L/kT</sup>. Dilution keeps going because 6.6% helium-3 stays dissolved in helium-4 even at absolute zero.</li>
+<li>Cooling power falls as T², so the square rule gives P(T<sub>b</sub>) = P(T<sub>a</sub>) × (T<sub>b</sub> ÷ T<sub>a</sub>)². Halve T and a quarter is left.</li>
+<li>The bottom plate removes only microwatts, so every wire and every pulse spends part of its budget.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Halving the cooling power when the temperature halves. It goes down to a quarter.</li>
+<li>Mixing mK and K in a ratio. Put both temperatures in the same unit first.</li>
+<li>Taking a plate's name as its temperature. The "50 K plate" of a real fridge can sit at 35 K.</li>
+</ul>
+</aside>

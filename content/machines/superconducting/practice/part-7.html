@@ -1,0 +1,48 @@
+---
+title: The Josephson junction
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A junction has I<sub>c</sub> = 20 nA. Find E<sub>J</sub>/h.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Use the shortcut E<sub>J</sub>/h = I<sub>c</sub> ÷ 4πe, with 4πe = 2.0134 × 10⁻¹⁸ C.</li><li>E<sub>J</sub>/h = 20 × 10⁻⁹ ÷ (2.0134 × 10⁻¹⁸) = 9.93 × 10⁹ Hz.</li><li>Check with the handy rule, 20 × 0.497 = 9.94 GHz, the same to rounding ✔</li></ol><p><span class="gk">Answer</span> E<sub>J</sub>/h = 9.93 GHz.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>The same 20 nA junction. Find L<sub>J</sub> for a small current.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>2πI<sub>c</sub> = 6.283 × 20 × 10⁻⁹ = 1.257 × 10⁻⁷ A.</li><li>L<sub>J</sub> = Φ<sub>0</sub> ÷ 2πI<sub>c</sub> = 2.0678 × 10⁻¹⁵ ÷ (1.257 × 10⁻⁷) = 1.65 × 10⁻⁸ H.</li></ol><p><span class="gk">Answer</span> L<sub>J</sub> = 16.5 nH. A smaller I<sub>c</sub> gives a bigger, softer coil.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A designer wants E<sub>J</sub>/h = 20 GHz. What I<sub>c</sub> should the junction have, and how much bigger in area is it than the 30 nA junction, with the same oxide?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Turn the shortcut around, I<sub>c</sub> = 4πe × (E<sub>J</sub>/h).</li><li>I<sub>c</sub> = 2.0134 × 10⁻¹⁸ × 20 × 10⁹ = 4.03 × 10⁻⁸ A = 40.3 nA.</li><li>With the same oxide, area grows in step with I<sub>c</sub> by (1), so 40.3 ÷ 30 = 1.34 times the area.</li></ol><p><span class="gk">Answer</span> I<sub>c</sub> = 40.3 nA, which needs a junction about 1.34 times the area.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>At what current is the junction's coil size twice its small-current value? Give it as a share of I<sub>c</sub>.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>By (20) and (21), L<sub>J</sub> doubles when cos φ = 1/2.</li><li>cos φ = 1/2 at φ = 60°.</li><li>Rule (3) gives I = I<sub>c</sub> sin 60° = 0.866 I<sub>c</sub>.</li></ol><p><span class="gk">Answer</span> At I = 0.866 I<sub>c</sub>, which is 26 nA for the 30 nA junction. Close to I<sub>c</sub> the coil softens very fast.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>For the 30 nA junction carrying I = 3 nA, find the energy stored using the full rule (14), and again using the coil rule (25). Do they agree?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>sin φ = 3 ÷ 30 = 0.1, so φ = 0.1002 radians.</li><li>cos 0.1002 = 0.994987, so 1 − cos φ = 0.005013.</li><li>Rule (14) gives U = E<sub>J</sub>(1 − cos φ) = 9.873 × 10⁻²⁴ × 0.005013 = 4.95 × 10⁻²⁶ J.</li><li>Rule (25) gives ½L<sub>J</sub>I² = 0.5 × 1.097 × 10⁻⁸ × (3 × 10⁻⁹)² = 0.5 × 1.097 × 10⁻⁸ × 9 × 10⁻¹⁸ = 4.94 × 10⁻²⁶ J.</li><li>They differ by 0.25%, because sin φ ≈ φ and the dropped φ⁴ part are each a tiny bit off at φ = 0.1.</li></ol><p><span class="gk">Answer</span> 4.95 × 10⁻²⁶ J and 4.94 × 10⁻²⁶ J, which agree to 0.25%. At small currents the junction really is a coil.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Rule 1 says a current flows with no voltage across the junction. Doesn't that break P = I × V, or need a battery?
+        </p>
+<details><summary class="tag">Show solution</summary><p>With V = 0, the power I × V is 0, so no energy flows in and none is lost. The current just keeps circling, the way the current in a superconducting ring of <a href="maths-4.html">Lesson 4</a> keeps going for years. Energy flows in only while φ is changing, and by rule 2 that needs a voltage. That energy is exactly what <a href="maths-7.html#step-7">steps 7</a> to 12 added up into U = E<sub>J</sub>(1 − cos φ).</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>A junction is a real sandwich, aluminum oxide 1 to 2 nm thick between two aluminum films, about 0.2 µm across, and I<sub>c</sub> = J<sub>c</sub> × A.</li>
+<li>Rule 1 is I = I<sub>c</sub> sin φ. Rule 2 is V = (Φ<sub>0</sub> ÷ 2π) × δφ/δt, with Φ<sub>0</sub> = h/2e.</li>
+<li>The energy is U = −E<sub>J</sub> cos φ with E<sub>J</sub> = Φ<sub>0</sub>I<sub>c</sub> ÷ 2π, and E<sub>J</sub>/h ≈ 0.497 GHz per nA.</li>
+<li>It acts as a coil, L<sub>J</sub> = Φ<sub>0</sub> ÷ (2πI<sub>c</sub> cos φ), which softens as the current grows.</li>
+<li>cos φ = 1 − φ²/2 + φ⁴/24 − …, so the φ² part is a plain coil and the φ⁴ part squeezes the higher rungs.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Using h/e for the flux quantum. The carriers are pairs with charge 2e, so Φ<sub>0</sub> = h/2e.</li>
+<li>Putting φ into the cos series in degrees. The series needs radians, so 30° must become 0.524 first.</li>
+<li>Mixing up the Josephson effect (the physics of pairs tunneling) with the Josephson junction (the part on the chip).</li>
+</ul>
+</aside>

@@ -1,0 +1,62 @@
+---
+title: Moving ions around the chip
+mark: 11
+stamp: Step 11 of 15
+group: Part 2 · Going deeper
+drawings: trapped-ions
+---
+
+<div class="partline" id="part-2">
+<p class="eyebrow">Part 2 · Going deeper</p>
+<h2>How engineers grow it beyond one row of ions</h2>
+<p class="lede">Part 1 showed how one row of ions computes. Part 2 covers how engineers go bigger: moving ions around a chip, using connections between any pair, putting control into the chip itself, linking separate traps with light, and how ions compare with superconducting qubits.</p>
+</div>
+<p class="core"><b class="label">Core idea</b>Big machines don't use one long line of ions. They keep ions in small groups and move them between zones by changing the electrode voltages, like a conveyor belt.</p>
+<div class="prose">
+<p>A single line gets harder to control as it grows. Past a few dozen ions its shared motions crowd together, and gates slow down and lose accuracy. So large machines split the ions into small groups and move them around a chip with separate zones for storing, running gates and reading out. This design is called a quantum charge-coupled device, or QCCD, after the camera chips that pass electric charge from cell to cell. David Kielpinski, Chris Monroe and David Wineland proposed it in 2002.</p>
+<p>Each ion sits in a small pocket made by the voltages on the electrodes underneath it. Change those voltages smoothly and the pocket slides along the chip, carrying its ion with it. Two pockets can merge so that two ions sit close together for a gate, then split apart again.</p>
+<p>Quantinuum's Helios keeps its ions on a storage ring. A four-way junction lets ions leave the ring for side tracks, where the gates happen, and then rejoin it. That way any two ions can be brought together.</p>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Each move takes about 10 to 100 microseconds, often longer than the gate itself. Moving, merging, splitting and re-cooling ions take up a large share of a trapped-ion computer's running time.</p></aside>
+<figure data-drawing="fig-11" id="fig-11"><svg viewBox="0 0 680 256" role="img" aria-label="A strip of chip electrodes with three zones: storage, gate zone and readout. The voltage pockets slide two ions from storage to the gate zone, where they merge and get entangled, then on to readout, and back.">
+        <rect class="f-panel s-line" x="56" y="36" width="164" height="140" rx="8" stroke-width="1"/>
+        <rect class="f-panel s-line" x="256" y="36" width="164" height="140" rx="8" stroke-width="1"/>
+        <rect class="f-panel s-line" x="456" y="36" width="164" height="140" rx="8" stroke-width="1"/>
+        <text class="lb-s" x="138" y="22" text-anchor="middle" dominant-baseline="central">Storage</text>
+        <text class="lb-s" x="338" y="22" text-anchor="middle" dominant-baseline="central">Gate zone</text>
+        <text class="lb-s" x="538" y="22" text-anchor="middle" dominant-baseline="central">Readout</text>
+        <rect id="t11-glow" class="f-violet" x="262" y="44" width="152" height="124" rx="6" opacity="0"/>
+        <path id="t11-curve" class="s-ink2" fill="none" stroke-width="1.5"/>
+        <line id="t11-link" class="s-gold" x1="0" y1="0" x2="0" y2="0" stroke-width="2" stroke-dasharray="4 3" opacity="0"/>
+        <circle id="t11-ha" class="f-gold" r="13" cx="98" cy="141" opacity="0"/>
+        <circle id="t11-hb" class="f-gold" r="13" cx="178" cy="141" opacity="0"/>
+        <circle id="t11-a" class="f-gold" r="7" cx="98" cy="141"/>
+        <circle id="t11-b" class="f-gold" r="7" cx="178" cy="141"/>
+        <g id="t11-ph"></g>
+        <g id="t11-el"></g>
+        <text class="lb" x="340" y="240" text-anchor="middle" dominant-baseline="central">chip electrodes: darker means a lower voltage, which pulls an ion in</text>
+      </svg><div class="live"><span id="t11-status"></span> </div>
+<ol class="script" hidden><li>Two ions wait in storage, each in its own pocket.</li><li>Changing the voltages slides the pockets along, carrying the ions to the gate zone.</li><li>The two pockets merge so the ions sit close together, and the lasers entangle them.</li><li>The pockets split and carry the ions on to the readout zone.</li><li>In the readout zone, a laser makes the ions glow to read their states.</li><li>Then they head back to storage, ready for the next job.</li></ol>
+<figcaption><strong>What to watch.</strong> The colored segments are electrodes, and the curve above them shows the pockets their voltages make. Two ions ride their pockets from storage into the gate zone, merge for a gate (the gold dashed line means they're entangled), move on to be read out, then head back.</figcaption></figure>
+<figure data-still="" id="fig-11b"><svg viewBox="0 0 680 262" role="img" aria-label="A simplified map of Quantinuum's Helios: a storage ring of ions joined at a four-way junction to two side tracks, each with a gate zone.">
+        <path class="s-line" d="M340 210 C 225 210, 225 40, 340 40 C 455 40, 455 210, 340 210" fill="none" stroke-width="16" stroke-linecap="round"/>
+        <line class="s-line" x1="70" y1="210" x2="610" y2="210" stroke-width="16" stroke-linecap="round"/>
+        <rect class="f-violet-soft s-violet" x="120" y="194" width="90" height="32" rx="6" stroke-width="1"/>
+        <rect class="f-violet-soft s-violet" x="470" y="194" width="90" height="32" rx="6" stroke-width="1"/>
+        <rect class="f-surface s-ink2" x="326" y="196" width="28" height="28" rx="4" stroke-width="1.2"/>
+        <g class="f-gold">
+          <circle cx="275.3" cy="183.4" r="5"/><circle cx="259.1" cy="156.2" r="5"/><circle cx="253.8" cy="125" r="5"/><circle cx="259.1" cy="93.9" r="5"/>
+          <circle cx="275.3" cy="66.6" r="5"/><circle cx="302.3" cy="47.3" r="5"/><circle cx="340" cy="40" r="5"/><circle cx="377.7" cy="47.3" r="5"/>
+          <circle cx="404.7" cy="66.6" r="5"/><circle cx="420.9" cy="93.9" r="5"/><circle cx="426.2" cy="125" r="5"/><circle cx="420.9" cy="156.2" r="5"/>
+          <circle cx="404.7" cy="183.4" r="5"/>
+          <circle cx="152" cy="210" r="5"/><circle cx="178" cy="210" r="5"/><circle cx="502" cy="210" r="5"/><circle cx="528" cy="210" r="5"/>
+          <circle cx="90" cy="210" r="5"/><circle cx="590" cy="210" r="5"/>
+        </g>
+        <text class="lb-s" x="340" y="118" text-anchor="middle" dominant-baseline="central">Storage ring</text>
+        <text class="lb" x="340" y="138" text-anchor="middle" dominant-baseline="central">ions circulate</text>
+        <text class="lb" x="340" y="246" text-anchor="middle" dominant-baseline="central">junction</text>
+        <text class="lb" x="165" y="246" text-anchor="middle" dominant-baseline="central">gate zone</text>
+        <text class="lb" x="515" y="246" text-anchor="middle" dominant-baseline="central">gate zone</text>
+        <text class="lb" x="95" y="184" text-anchor="middle" dominant-baseline="central">side track</text>
+        <text class="lb" x="585" y="184" text-anchor="middle" dominant-baseline="central">side track</text>
+      </svg><figcaption><strong>Helios, simplified.</strong> Ions circulate around the storage ring. At the junction, ions that need a gate turn onto a side track and enter a gate zone, then return to the ring. The real chip packs 98 qubits into this layout.</figcaption></figure>

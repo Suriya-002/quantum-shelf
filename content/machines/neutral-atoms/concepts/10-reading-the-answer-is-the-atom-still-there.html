@@ -1,0 +1,45 @@
+---
+title: Reading the answer: is the atom still there?
+mark: 9
+stamp: Step 9 of 17
+group: Part 1 · How it works
+drawings: neutral-atoms
+---
+
+<p class="core"><b class="label">Core idea</b>Most machines read a qubit by first pushing away every atom in 1 and then photographing what's left. An atom still in its spot means 0. An empty spot means 1.</p>
+<div class="prose">
+<p>At the end of the program, a laser beam with a color that only atoms in 1 can absorb sweeps over the array. Each atom in 1 absorbs photon after photon, and every photon gives it a small kick in the same direction. About a hundred kicks are enough to throw it out of its shallow tweezer. Atoms in 0 don't absorb that color, so they stay put.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is the camera catching electrons knocked off the atoms?</p><p>No, nothing gets knocked off. The camera catches photons, which are particles of light, and the atoms keep all their electrons. The push-out beam moves whole atoms, and the imaging light only makes the remaining atoms glow.</p></aside>
+<p>Then the imaging light comes on. It makes every remaining atom glow, and a lens collects some of that glow and sends it to a camera. In the picture, each atom shows up as a small bright blob a few pixels wide. Software adds up the light in a small box around each spot. Lots of light means an atom is there, and almost none means the spot is empty.</p>
+<p>Each spot's total is compared with a threshold, just like the photon counts in the ion guide. Above it, the atom was there, so the qubit was 0. Below it, the spot is empty, so the qubit was 1. Some machines use the opposite labels. Either way, one picture reads every qubit in the array at once.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">And if the atom was in a superposition when the push-out beam arrived?</p><p>Then the push-out beam forces the choice. At random, with chances set by the superposition, the atom either absorbs and gets kicked out or doesn't and stays. Once a hundred kicks have sent it flying, or it has clearly stayed put, the result is written into where the atom physically is, and the picture just records it.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if an atom was lost earlier, during the program?</p><p>Then its spot is empty in the picture, and the machine reads 1 even if the qubit was really 0. A lost atom looks exactly like a pushed-out atom, so this error hides itself. Newer machines avoid it by photographing atoms in 0 and atoms in 1 separately, so a spot that's empty in both pictures clearly means the atom is gone. The animation lets you lose an atom on purpose.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Can you read some atoms in the middle of a program without disturbing the rest?</p><p>Not with the method above, because the imaging light would scatter onto neighboring atoms and scramble their qubits. Machines either carry the atoms to be read into a separate zone far from the others (step 12) or use a second kind of atom, such as cesium next to rubidium, whose glow comes at a color the other atoms ignore.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>A picture takes a few to tens of milliseconds, because each atom has to send enough photons through the lens. Caltech's array identified whether each spot held an atom more than 99.99% of the time.</p></aside>
+<figure data-drawing="fig-9" id="fig-9"><svg viewBox="0 0 680 420" role="img" aria-label="Left: 18 atoms with small hidden results under them. A purple beam sweeps across and pushes out every atom in 1. Right: the camera picture of the atoms that remain, with a box around each spot showing the bit read from it. Below: a chart of light counted per spot over many shots, with empty spots near zero, occupied spots around 28 and a threshold between them.">
+        <text class="lb-s" x="40" y="18" dominant-baseline="central">The atoms</text>
+        <rect class="f-panel s-line" x="40" y="34" width="268" height="140" rx="10" stroke-width="1"/>
+        <rect id="n9-push" class="f-violet" x="40" y="34" width="34" height="140" rx="8" opacity="0"/>
+        <g id="n9-atoms"></g>
+        <text class="lb-s" x="380" y="18" dominant-baseline="central">What the camera sees</text>
+        <rect class="f-sub" x="380" y="34" width="260" height="140" rx="8"/>
+        <g id="n9-px"></g>
+        <g id="n9-boxes"></g>
+        <text class="lb" x="344" y="104" text-anchor="middle" dominant-baseline="central">→</text>
+        <text class="lb-s" x="40" y="212" dominant-baseline="central">Light counted in each spot, over many shots</text>
+        <text id="n9-n" class="lb" x="640" y="212" text-anchor="end" dominant-baseline="central"></text>
+        <text class="lb tc-ice" x="64" y="240" dominant-baseline="central">empty spot: read as 1</text>
+        <text class="lb tc-gold" x="372" y="240" text-anchor="middle" dominant-baseline="central">atom there: read as 0</text>
+        <g id="n9-bars"></g>
+        <line class="s-ink3" x1="60" y1="380" x2="620" y2="380" stroke-width="1"/>
+        <line class="s-ink2" x1="153.4" y1="252" x2="153.4" y2="380" stroke-width="1" stroke-dasharray="4 3"/>
+        <text class="lb" x="159" y="260" dominant-baseline="central">threshold</text>
+        <text class="lb-m" x="67.8" y="396" text-anchor="middle" dominant-baseline="central">0</text>
+        <text class="lb-m" x="223.4" y="396" text-anchor="middle" dominant-baseline="central">15</text>
+        <text class="lb-m" x="379" y="396" text-anchor="middle" dominant-baseline="central">30</text>
+        <text class="lb-m" x="534.6" y="396" text-anchor="middle" dominant-baseline="central">45</text>
+        <text class="lb" x="620" y="412" text-anchor="end" dominant-baseline="central">photons counted in one spot's box</text>
+      </svg><div class="ctrl"><button id="n9-lose" type="button">Lose an atom during the program</button></div><div class="live"><span id="n9-status"></span> </div>
+<ol class="script" hidden><li>The program has finished. The small numbers show each qubit's hidden result.</li><li>The push-out beam sweeps across. Every atom in 1 gets kicked out of its tweezer.</li><li>The imaging light makes the remaining atoms glow, and the camera collects their light.</li><li>The camera picture is done. Software adds up the light inside each spot's box.</li><li>Each spot's light is added up and compared with the threshold. Bright reads 0, empty reads 1, and every bit matches.</li><li>Lose an atom on purpose to see the error it causes. The lost atom's spot is empty, so it reads 1, but its qubit was 0. A lost atom looks just like a pushed-out one.</li></ol>
+<figcaption><strong>What to watch.</strong> The small numbers under the atoms are the hidden results of the program. The purple beam sweeps across and throws out every atom in 1. The camera then photographs the atoms that are left, each spot's light gets added up, and the threshold turns it into a bit. Lose an atom on purpose to see the error it causes.</figcaption></figure>

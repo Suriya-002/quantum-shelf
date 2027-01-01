@@ -1,0 +1,46 @@
+---
+title: A pocket for one electron
+mark: 3
+stamp: Step 3 of 17
+group: Part 1 · How it works
+drawings: silicon-spins
+---
+
+<p class="core"><b class="label">Core idea</b>Metal strips on top of the chip, called gates, use voltages to make a tiny pocket just under the surface, a quantum dot. Raising one gate's voltage pulls electrons into the pocket one at a time, so the machine can stop at exactly one.</p>
+<div class="prose">
+<p>A quantum dot works like a tiny transistor. A gate in the middle, the plunger, pulls electrons in when its voltage goes up. Gates on either side, the barriers, set how easily electrons can leak in and out, from a nearby reservoir of electrons or from the next dot.</p>
+<p>Electrons repel each other, so each extra electron in such a small pocket costs a definite, sizable amount of energy. As the plunger's voltage rises, the count goes up one electron at a time, in clean steps, never in between. Tune the voltage to the first step and the dot holds exactly one electron. This effect is called Coulomb blockade.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">How can anyone tell there's exactly one electron in there?</p><p>A charge sensor next to the dot does it (step 6). Each electron that enters or leaves shifts the current through the sensor by a measurable amount, so the machine counts electrons by watching for those jumps as it ramps the voltage.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Can you see the electron with a microscope?</p><p>No. The dot is buried under the gates, and an electron is far too small to image while the chip runs. Everything the machine knows about it comes through electrical signals.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is this the same kind of quantum dot as in the photonic guide?</p><p>Same idea, different job. Both are tiny pockets that trap electrons. The photonic machine's dots are specks of semiconductor that give off single photons. Here the pocket is shaped by gate voltages, and its job is to hold one electron still.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if a stray electron sneaks in?</p><p>Then the count is wrong and the qubit won't behave as expected. The sensor sees the change, and the control software retunes the voltages. In large chips, keeping every dot at exactly one electron is a big part of the calibration work.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>A quantum dot is about 100 nanometers across. At that spacing, a million qubits would fit in a square a tenth of a millimeter on a side, about the width of a human hair.</p></aside>
+<figure data-drawing="fig-3" id="fig-3"><svg viewBox="0 0 680 340" role="img" aria-label="Left: a side view of three gates, a barrier, a plunger and another barrier, with the energy landscape beneath them. Raising the plunger's voltage deepens the pocket, and electrons hop in from a reservoir one at a time. Right: a staircase chart of the number of electrons in the dot against the plunger voltage.">
+        <text class="lb-xs" x="150" y="22" text-anchor="middle" dominant-baseline="central">barrier</text>
+        <text class="lb-xs" x="224" y="22" text-anchor="middle" dominant-baseline="central">plunger</text>
+        <text class="lb-xs" x="298" y="22" text-anchor="middle" dominant-baseline="central">barrier</text>
+        <rect class="f-metal s-ink3" x="130" y="32" width="40" height="18" rx="3" stroke-width="1"/>
+        <rect id="q3-pg" class="f-metal s-ink3" x="186" y="32" width="76" height="18" rx="3" stroke-width="1"/>
+        <rect class="f-metal s-ink3" x="278" y="32" width="40" height="18" rx="3" stroke-width="1"/>
+        <rect id="q3-pgl" class="f-violet" x="186" y="32" width="76" height="18" rx="3" opacity="0"/>
+        <g id="q3-res"></g>
+        <line class="s-ink3" x1="40" y1="150" x2="330" y2="150" stroke-width="1" stroke-dasharray="4 4"/>
+        <text class="lb-xs" x="40" y="140" dominant-baseline="central">reservoir's fill level</text>
+        <path id="q3-pot" class="s-ink2" fill="none" stroke-width="2"/>
+        <g id="q3-lev"></g>
+        <circle id="q3-mv" class="f-ice" r="6" opacity="0"/>
+        <text class="lb-xs" x="80" y="224" text-anchor="middle" dominant-baseline="central">reservoir of electrons</text>
+        <text class="lb-xs" x="224" y="276" text-anchor="middle" dominant-baseline="central">the dot</text>
+        <text class="lb-s" x="390" y="32" dominant-baseline="central">Electrons in the dot</text>
+        <line class="s-ink3" x1="400" y1="50" x2="400" y2="232" stroke-width="1"/>
+        <line class="s-ink3" x1="400" y1="232" x2="640" y2="232" stroke-width="1"/>
+        <g id="q3-ax"></g>
+        <path id="q3-st" class="s-violet" fill="none" stroke-width="2.2"/>
+        <circle id="q3-mk" class="f-violet" r="5.5"/>
+        <text class="lb-xs" x="520" y="252" text-anchor="middle" dominant-baseline="central">plunger voltage</text>
+        <text id="q3-r1" class="lb-s" x="40" y="306" dominant-baseline="central"></text>
+        <text class="lb" x="40" y="328" dominant-baseline="central">Each extra electron costs energy, so they enter one at a time.</text>
+      </svg><div class="ctrl"><label for="q3-v">Plunger voltage</label><input id="q3-v" max="1" min="0" step="0.005" type="range" value="0.36"/><output for="q3-v" id="q3-out">0.36</output></div>
+<ol class="script" hidden><li>Left: a side view of three gates, a barrier, a plunger and another barrier, with the energy landscape beneath them.</li><li>The pocket gets deeper, and electrons hop in from the reservoir one at a time. On the right, the count climbs in clean steps, never in between.</li><li>With the plunger at 0.55, the dot holds 2 electrons.</li><li>Voltages are in arbitrary units.</li></ol>
+<figcaption><strong>What to watch.</strong> On the left is a side view of the gates and the energy landscape under them. Drag the slider to raise the plunger's voltage. The pocket gets deeper, and electrons hop in from the reservoir one at a time. On the right, the count climbs in clean steps, never in between. Voltages are in arbitrary units.</figcaption></figure>

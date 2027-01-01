@@ -1,0 +1,47 @@
+---
+title: Flipping the qubit with microwave pulses
+drawings: superconducting/kit superconducting/l10
+---
+
+<h2>Worked example 1 · How long is a π pulse?</h2>
+<p class="given"><span class="gk">Given</span> a pulse of strength Ω/2π = 12.5 MHz on a qubit that starts at 0. <span class="gk">Find</span> how long the pulse must last to flip the qubit to 1.</p>
+<figure data-drawing="fig-L10-e1" id="fig-L10-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="An arrow in a circle starts at 0 at the top. A clock runs from 0 to 40 nanoseconds while the arrow turns half a turn to 1 at the bottom, at 12.5 million turns per second. The chance of reading 1 rises to 1."><g id="L10e1-g"></g></svg><div class="live"><b id="L10e1-r1"></b> <span id="L10e1-r2"></span> </div>
+<ol class="script" hidden><li><b>A qubit at 0, and a pulse of strength 12.5 MHz.</b> How long must the pulse last to flip it to 1? Follow the working below, one line at a time.</li><li><b>A flip is half a turn, so we need Ωt = π.</b> The gold path is the half turn from 0 at the top to 1 at the bottom.</li><li><b>t = π ÷ Ω, with Ω = 2π × 12.5 × 10⁶ per second.</b> Ω is in radians per second, and one turn is 2π radians.</li><li><b>Cancel π, t = 1 ÷ (2 × 12.5 × 10⁶) = 1 ÷ (2.5 × 10⁷).</b> The π on top cancels the π below.</li><li><b>t = 4.0 × 10⁻⁸ s = 40 ns.</b> Watch the clock run to 40 ns while the arrow makes its half turn, 12.5 × 10⁶ × 40 × 10⁻⁹ = 0.5 turn.</li><li><b>P₁ = sin²(π ÷ 2) = 1 ✔</b> The qubit now reads 1 every time. During those 40 ns a 5.23 GHz pulse wiggles about 209 times.</li></ol>
+</figure>
+<ol class="work" id="L10-ex1-w">
+<li>A flip from 0 to 1 is half a turn, so by (14) we need Ωt = π.</li>
+<li>So t = π ÷ Ω, with Ω = 2π × 12.5 × 10⁶ per second.</li>
+<li>Cancel the π on top and below, t = 1 ÷ (2 × 12.5 × 10⁶) = 1 ÷ (2.5 × 10⁷).</li>
+<li>t = 4.0 × 10⁻⁸ s = 40 ns, the same as rule (15).</li>
+<li>Check with (13), P₁ = sin²(π ÷ 2) = sin²90° = 1 ✔ During the 40 ns a 5.23 GHz pulse wiggles about 209 times.</li>
+</ol>
+<p class="answer"><b>Answer</b> The π pulse lasts 40 ns. In that time the arrow makes 12.5 × 10⁶ × 40 × 10⁻⁹ = 0.5 turn, from 0 at the top to 1 at the bottom.</p>
+<h2>Worked example 2 · Stop halfway</h2>
+<p class="given"><span class="gk">Given</span> the same 12.5 MHz pulse, stopped after 20 ns, half the time of a π pulse. <span class="gk">Find</span> the chance of reading 1.</p>
+<figure data-drawing="fig-L10-e2" id="fig-L10-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="The arrow turns a quarter turn in 20 nanoseconds, to the middle of the circle. The half angle of 45 degrees is shown in a right triangle with two equal sides, where sine 45 degrees is 0.7071. Bars show the chances of reading 0 and 1, each one half."><g id="L10e2-g"></g></svg><div class="live"><b id="L10e2-r1"></b> <span id="L10e2-r2"></span> </div>
+<ol class="script" hidden><li><b>The 12.5 MHz pulse, stopped after 20 ns.</b> Find the chance of reading 1. Follow the working below, one line at a time.</li><li><b>Ωt = 2π × 12.5 × 10⁶ × 20 × 10⁻⁹ = π ÷ 2, a quarter turn.</b> The arrow turns 90° and stops on the middle of the ball.</li><li><b>Half of it, Ωt ÷ 2 = 45°.</b> The gold line cuts the 90° turn in half.</li><li><b>sin 45° = cos 45° = 0.7071.</b> A right triangle with a 45° angle has two equal short sides, and sin²45° + cos²45° = 1 makes each square ½.</li><li><b>P₁ = sin²45° = 0.7071² = 0.50.</b> The bars show P₀ and P₁, each one half.</li><li><b>Check with (7), (1 − cos 90°) ÷ 2 = 0.5 ✔</b> Both forms of the rule agree. About half the shots read 1.</li></ol>
+</figure>
+<ol class="work" id="L10-ex2-w">
+<li>Angle turned by (4), Ωt = 2π × 12.5 × 10⁶ × 20 × 10⁻⁹ = 2π × 0.25 = π ÷ 2, a quarter turn (90°).</li>
+<li>Half of it, Ωt ÷ 2 = π ÷ 4 = 45°.</li>
+<li>A right triangle with a 45° angle has two equal short sides, so sin 45° = cos 45°. Then sin²45° + cos²45° = 1 makes each square ½, and sin 45° = 0.7071.</li>
+<li>By (13), P₁ = sin²45° = 0.7071² = 0.50.</li>
+<li>Check with (7), P₁ = (1 − cos 90°) ÷ 2 = (1 − 0) ÷ 2 = 0.5 ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> P₁ = 0.5, an even mix. The arrow lies on the middle of the ball. Measure this qubit many times and about half the shots read 1. This is the π/2 pulse of rule (16).</p>
+<h2>Worked example 3 · Too short, and just right</h2>
+<p class="given"><span class="gk">Given</span> Lesson 8's qubit, with f₀₁ = 5.23 GHz and α = −250 MHz. <span class="gk">Find</span> the frequency spread of a 4 ns pulse and of a 20 ns pulse, and whether each is safe from leakage.</p>
+<figure data-drawing="fig-L10-e3" id="fig-L10-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A frequency line with the 0 to 1 jump at 5.23 gigahertz and the 1 to 2 jump at 4.98 gigahertz. A wide orange bump for a 4 nanosecond pulse spreads 250 megahertz each way and reaches the 1 to 2 jump. A narrow green bump for a 20 nanosecond pulse spreads 50 megahertz and stays clear."><g id="L10e3-g"></g></svg><div class="live"><b id="L10e3-r1"></b> <span id="L10e3-r2"></span> </div>
+<ol class="script" hidden><li><b>Lesson 8’s qubit, f₀₁ = 5.23 GHz and α = −250 MHz.</b> Is a 4 ns pulse safe? Is a 20 ns one? Follow the working below, one line at a time.</li><li><b>A 4 ns pulse spreads 1 ÷ (4 × 10⁻⁹) = 250 MHz.</b> The orange bump shows the frequencies a 4 ns pulse pushes on, about 250 MHz each way.</li><li><b>The 1 to 2 jump sits at 5.23 − 0.25 = 4.98 GHz.</b> That is |α| = 250 MHz below the pulse, rule (2).</li><li><b>The 4 ns spread reaches 4.98 GHz, so it leaks.</b> The bump is still high at the 1 to 2 line, so the pulse also lifts some of the qubit from 1 to 2 (orange arrow).</li><li><b>A 20 ns pulse spreads 1 ÷ (20 × 10⁻⁹) = 50 MHz.</b> The green bump is 5 times narrower.</li><li><b>250 ÷ 50 = 5, so the 20 ns pulse is safe ✔</b> Its spread is 5 times smaller than |α|, so it pushes only the 0 to 1 jump, as rule (19) asks.</li></ol>
+</figure>
+<ol class="work" id="L10-ex3-w">
+<li>Spread of the 4 ns pulse by (18), 1 ÷ (4 × 10⁻⁹) = 2.5 × 10⁸ Hz = 250 MHz.</li>
+<li>The 1 to 2 jump by (2), f₁₂ = 5.23 − 0.25 = 4.98 GHz, which is |α| = 250 MHz below the pulse.</li>
+<li>The spread is as big as |α|, so the 4 ns pulse reaches 4.98 GHz and pushes some of the qubit from 1 up to 2. It leaks.</li>
+<li>Spread of the 20 ns pulse, 1 ÷ (20 × 10⁻⁹) = 5.0 × 10⁷ Hz = 50 MHz.</li>
+<li>250 ÷ 50 = 5, so this spread is 5 times smaller than |α|. It stays clear of 4.98 GHz, as rule (19) asks.</li>
+</ol>
+<p class="answer"><b>Answer</b> The 4 ns pulse spreads about 250 MHz and leaks into level 2. The 20 ns pulse spreads about 50 MHz and is safe. That is why single-qubit pulses on real chips last a few tens of nanoseconds.</p>

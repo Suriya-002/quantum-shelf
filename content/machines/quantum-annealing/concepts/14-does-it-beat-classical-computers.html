@@ -1,0 +1,50 @@
+---
+title: Does it beat classical computers?
+mark: 13
+stamp: Step 13 of 16
+group: Quantum annealing, part 2 · Running it on a real machine
+drawings: annealing
+---
+
+<p class="core"><b class="label">Core idea</b>After 15 years of tests, there's no accepted speedup on practical optimization problems. There are claims of advantage in simulating quantum magnets and in approximate optimization on special problems, and classical researchers keep matching parts of them.</p>
+<div class="prose">
+<p>A speedup can mean two different things. A constant-factor speedup means the annealer is some number of times faster at every size, and a better classical computer could close that gap. A scaling advantage means the annealer's lead grows as problems get bigger, which is what researchers look for, since it can't be closed by faster classical hardware alone.</p>
+<p>The record so far mixes both, and every claim has been argued over.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why is this so hard to settle?</p><p>Because "beat" depends on the comparison. One question is which classical algorithm the annealer faces, and on which problems. Whether the timing includes programming and readout matters too. Classical algorithms also keep improving, so a speedup against one baseline can vanish against a better one.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">What would convince everyone?</p><p>A useful problem where the annealer's lead grows with problem size against the best classical methods, reproduced by independent groups, with the full time to solution counted.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the annealer wins only on problems built to suit it?</p><p>That's a common criticism. Problems designed around the hardware's strengths can show big factors, as in 2016, while saying little about real workloads.</p></aside>
+</div>
+<div class="cmp-wrap">
+<table class="cmp dates">
+<thead><tr><th scope="col">When</th><th scope="col">What happened</th></tr></thead>
+<tbody>
+<tr><th scope="row">2011</th><td>D-Wave sells its first machine, D-Wave One, with 128 qubits. A Nature paper shows quantum annealing on 8 of its qubits.</td></tr>
+<tr><th scope="row">2014</th><td>A study in Science tests a D-Wave Two with up to 503 qubits on random problems and finds no evidence of quantum speedup.</td></tr>
+<tr><th scope="row">2016</th><td>Google and NASA report a D-Wave 2X about 100 million times faster than simulated annealing on crafted 945-variable problems, and note that other classical methods were competitive.</td></tr>
+<tr><th scope="row">2023</th><td>A Nature paper reports coherent quantum dynamics in a 5,000-qubit spin glass, faster than simulated annealing in line with theory.</td></tr>
+<tr><th scope="row">Mar 2025</th><td>A D-Wave paper in Science claims simulations of magnetic materials that would take a top supercomputer nearly a million years. Two groups post classical challenges the same month.</td></tr>
+<tr><th scope="row">Apr 2025</th><td>A USC and NASA study reports a scaling advantage for approximate optimization over the best classical method it tested, on a family of spin-glass problems.</td></tr>
+<tr><th scope="row">May 2026</th><td>A Flatiron Institute study in Science reproduces parts of the 2025 result with tensor networks on ordinary computers. D-Wave replies that the hardest cases remain unreproduced.</td></tr>
+</tbody>
+</table>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>The 2025 USC and NASA study used more than 1,300 error-suppressed logical qubits on a D-Wave Advantage, and measured how fast it found answers within 1% of the best, against a classical method called parallel tempering.</p></aside>
+<figure data-drawing="fig-13" id="fig-13"><svg viewBox="0 0 680 304" role="img" aria-label="A plot of time to solution against problem size, with time on a scale where each tick is ten times longer. In one mode, the annealer and the classical method grow at the same rate with the annealer a fixed factor faster. In the other, the annealer's curve rises more slowly, so its lead grows with size.">
+        <g id="a13-ax"></g>
+        <line class="s-ink3" x1="70" y1="230" x2="460" y2="230" stroke-width="1"/>
+        <line class="s-ink3" x1="70" y1="230" x2="70" y2="36" stroke-width="1"/>
+        <path id="a13-c" class="s-heat" fill="none" stroke-width="2.5"/>
+        <path id="a13-q" class="s-violet" fill="none" stroke-width="2.5"/>
+        <line id="a13-vl" class="s-ink3" y1="36" y2="230" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle id="a13-mc" class="f-heat" r="5"/>
+        <circle id="a13-mq" class="f-violet" r="5"/>
+        <text class="lb-xs tc-heat" x="480" y="70" dominant-baseline="central">classical method</text>
+        <text class="lb-xs tc-violet" x="480" y="92" dominant-baseline="central">annealer</text>
+        <text class="lb-xs" x="265" y="260" text-anchor="middle" dominant-baseline="central">problem size</text>
+        <text class="lb-xs" x="62" y="28" dominant-baseline="central">time to solution</text>
+        <text id="a13-r1" class="lb-s" x="480" y="140" dominant-baseline="central"></text>
+        <text id="a13-r2" style="font-size:11.6px" class="lb" x="480" y="164" dominant-baseline="central"></text>
+        <text id="a13-r3" class="lb" x="70" y="284" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><span aria-label="Kind of speedup" class="grp" role="group"><button aria-pressed="true" id="a13-k0" type="button">Fixed factor</button><button aria-pressed="false" id="a13-k1" type="button">Better scaling</button></span><label for="a13-v">Size</label><input id="a13-v" max="1" min="0" step="0.005" type="range" value="0.5"/></div>
+<ol class="script" hidden><li>A plot of time to solution against problem size, with time on a scale where each tick is ten times longer.</li><li>With a fixed factor, the two curves stay the same distance apart on this scale, so the lead never grows.</li><li>The classical method is 6 times faster.</li><li>With better scaling, the purple curve bends away and the lead grows with size.</li></ol>
+<figcaption><strong>What to watch.</strong> Switch between the two kinds of speedup and drag the size slider, or press the arrows. With a fixed factor, the two curves stay the same distance apart on this scale, so the lead never grows. With better scaling, the purple curve bends away and the lead grows with size. The curves are illustrative.</figcaption></figure>

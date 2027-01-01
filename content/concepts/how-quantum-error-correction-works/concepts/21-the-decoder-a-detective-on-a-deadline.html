@@ -1,0 +1,35 @@
+---
+title: The decoder, a detective on a deadline
+mark: 20
+stamp: Step 20 of 26
+group: Part 4 · Making it work on a real machine
+drawings: qec
+---
+
+<p class="core"><b class="label">Core idea</b>Lit checks mark the two ends of each chain of mistakes. A decoder is a program that looks at all the lit checks and guesses the most likely mistakes, usually by joining lit checks in pairs along the shortest possible paths. It has to keep up with new check results arriving every microsecond.</p>
+<div class="prose">
+<p>A single mistake lights the checks on either side of it. Two mistakes in a row light only the checks at the two ends of the row, because the check in the middle sees two changes and goes dark again. So lit checks always mark the ends of chains of mistakes, or a chain that runs off the edge of the patch.</p>
+<p>The decoder never sees the mistakes, only the lit checks. It has to guess which chains connected them. The best guess is nearly always the shortest set of chains, since short chains need fewer mistakes, and fewer mistakes are far more likely.</p>
+<p>The hard part is speed. Check results arrive about once a microsecond on superconducting chips, and if the decoder falls behind, a backlog piles up. In 2024, Google decoded a distance-5 code in real time, with an average delay of 63 microseconds, for up to a million rounds. IBM has designed a decoder meant to run on small, fast chips called FPGAs.</p>
+<aside class="derive"><b class="label">Work it out</b><p class="q">Why the shortest path is the best guess</p>
+<ol>
+<li>Each mistake has chance p, say 0.001. A chain of k mistakes needs all k of them, so its chance is about p multiplied by itself k times.</li>
+</ol>
+<p class="formula">chance of a chain of k mistakes ≈ p<sup>k</sup></p>
+<ol start="2">
+<li>A chain of 1 mistake has chance 0.001. A chain of 2 mistakes has chance 0.001 × 0.001 = 0.000001.</li>
+<li>So the 1-mistake explanation is 1,000 times more likely than the 2-mistake one. Shorter wins by a mile.</li>
+<li>The decoder pairs up all the lit checks, or pairs some of them with the edge, so that the total length of the chains is as small as possible. This method is called minimum-weight matching.</li>
+</ol>
+</aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does the machine flip the guilty qubits back right away?</p><p>Often it doesn't need to. It keeps a running list of corrections and adjusts how it reads later results instead. Skipping the extra flips saves operations, and every saved operation is one less chance for a new mistake.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the decoder pairs the checks the wrong way?</p><p>Then its guessed chains plus the real mistakes can form a chain that crosses the whole patch, from edge to edge. That changes the protected value, a logical error. Below threshold this gets rarer with every step up in patch size.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>In Google's 2024 test, the decoder kept pace with check rounds every 1.1 microseconds, with an average delay of 63 microseconds, for up to a million rounds in a row.</p></aside>
+<figure class="red" data-drawing="fig-14" id="fig-14"><svg viewBox="0 0 680 300" role="img" aria-label="A grid of checks. Random mistakes sit on the links between checks, hidden at first. Checks at the ends of each chain of mistakes light up. The decoder joins the lit checks in pairs, or to the left or right edge, along the shortest paths, then the true mistakes are revealed and the result is marked as fixed or as a logical error.">
+        <g id="a14-g"></g>
+        <text id="a14-r1" class="lb-s" x="40" y="262" dominant-baseline="central"></text>
+        <text id="a14-r2" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="a14-v">Mistake rate</label><input id="a14-v" max="0.2" min="0.02" step="0.01" type="range" value="0.07"/><output for="a14-v" id="a14-out">7%</output><button id="a14-n" type="button">New round</button></div>
+<ol class="script" hidden><li>A grid of checks.</li><li>Each round, mistakes land on some links (hidden at first), and the checks at the ends of their chains light up orange.</li><li>The decoder draws its guess in purple, the shortest way to join every lit check to another lit check or to the left or right edge.</li><li>Then the real mistakes appear in red. Revealed. Guess plus mistakes never cross edge to edge. Fixed.</li><li>If the purple guess and the red mistakes together cross from the left edge to the right edge, the protected value has flipped. Raise the mistake rate to see that happen more often.</li></ol>
+<figcaption><strong>What to watch.</strong> Each round, mistakes land on some links (hidden at first), and the checks at the ends of their chains light up orange. The decoder draws its guess in purple, the shortest way to join every lit check to another lit check or to the left or right edge. Then the real mistakes appear in red. If the purple guess and the red mistakes together cross from the left edge to the right edge, the protected value has flipped. Raise the mistake rate to see that happen more often.</figcaption></figure>

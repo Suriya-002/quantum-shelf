@@ -1,0 +1,131 @@
+---
+title: Words used in this course
+stamp: Reference
+group: Reference
+---
+
+<dl class="gloss">
+<div><dt>0.048 rule</dt><dd>hf/kT = 0.048 × (f in GHz) ÷ (T in K), the quick way to compare a qubit's step with a heat kick (<a href="concepts-1.html">Lesson 1</a>).</dd></div>
+<div><dt>Absolute zero</dt><dd>The lowest possible temperature, 0 K or −273.15 °C. Nothing can be cooled below it.</dd></div>
+<div><dt>Amplifier</dt><dd>A part that makes a faint signal bigger. The reply line has a quantum amplifier at the bottom plate and a transistor amplifier at 4 K (<a href="concepts-3.html">Lesson 3</a>).</dd></div>
+<div><dt>Anharmonicity, α</dt><dd>How much the second step of a qubit's energy ladder differs from the first. For a transmon α ≈ −E<sub>C</sub>/h, about −250 MHz in this course (<a href="concepts-10.html">Lesson 8</a>).</dd></div>
+<div><dt>Attenuator</dt><dd>A small part that soaks up most of what goes in and lets a fixed share A through. Three of them, at 4 K, 0.1 K and 0.01 K, keep the warm noise of the cables away from the chip (<a href="concepts-3.html">Lesson 3</a>).</dd></div>
+<div><dt>Avoided crossing</dt><dd>When two linked levels come near the same energy, they push each other apart and never cross (<a href="concepts-14.html">Lesson 11</a>).</dd></div>
+<div><dt>BCS theory</dt><dd>The 1957 explanation of superconductivity by Bardeen, Cooper and Schrieffer, built on pairs of electrons (<a href="concepts-5.html">Lesson 4</a>).</dd></div>
+<div><dt>Bell pair</dt><dd>Two qubits in (|00⟩ + |11⟩)/√2. Each one on its own is random, and the two always agree (<a href="concepts-15.html">Lesson 12</a>).</dd></div>
+<div><dt>Bloch sphere</dt><dd>The picture of a qubit as an arrow from the center of a ball, with 0 straight up and 1 straight down. A pulse turns the arrow (<a href="concepts-13.html">Lesson 10</a>).</dd></div>
+<div><dt>Boltzmann's rule</dt><dd>A state with energy E more is e<sup>−E/kT</sup> times as likely. It is Lesson 9 of doc 1, used in <a href="concepts-1.html">Lesson 1</a>.</dd></div>
+<div><dt>Bumps and bonds</dt><dd>The tiny solder bumps or wires that connect a chip to its package, or one chip to another (<a href="concepts-11.html">Lesson 9</a>).</dd></div>
+<div><dt>Calibration</dt><dd>Measuring each qubit's frequency, pulses and readout before use, because no two qubits come out the same (<a href="concepts-13.html">Lesson 10</a>).</dd></div>
+<div><dt>Capacitor</dt><dd>Two metal plates close together that hold opposite charges, with C = q/V. In a transmon the two big pads are its plates (<a href="concepts-8.html">Lesson 6</a>).</dd></div>
+<div><dt>Charging energy, E<sub>C</sub></dt><dd>E<sub>C</sub> = e²/2C, the energy it costs to put one electron's charge on the capacitor. It is h × 0.25 GHz for the course's transmon (<a href="concepts-10.html">Lesson 8</a>).</dd></div>
+<div><dt>Check qubit</dt><dd>A helper qubit that finds out whether its neighbors agree, without learning their values. Also called a measure qubit (<a href="concepts-18.html">Lesson 14</a>).</dd></div>
+<div><dt>Chip</dt><dd>A small square of silicon carrying the qubits, couplers, resonators and lines, all drawn in superconducting metal (<a href="concepts-11.html">Lesson 9</a>).</dd></div>
+<div><dt>Circuit QED</dt><dd>A qubit and a resonator on the same chip, trading single microwave photons. It was first shown in 2004 and is how every qubit is read out today (<a href="concepts-14.html">Lesson 11</a>).</dd></div>
+<div><dt>CNOT</dt><dd>A two-qubit gate that flips B when A is 1 and leaves it alone when A is 0. A chip with CZ builds it as H · CZ · H on B (<a href="concepts-15.html">Lesson 12</a>).</dd></div>
+<div><dt>Coax</dt><dd>A cable with a center wire inside a metal tube, used for every line into the fridge. Stainless-steel coax leaks little heat, and niobium-titanium coax carries the faint reply with almost no loss (<a href="concepts-3.html">Lesson 3</a>).</dd></div>
+<div><dt>Coil, or inductor</dt><dd>A wire that fights any change in its current, with V = L × (rate of change of I). It stores energy ½LI² (<a href="concepts-8.html">Lesson 6</a>).</dd></div>
+<div><dt>Cold plate</dt><dd>The fridge plate at about 0.1 K, between the still and the mixing chamber (<a href="concepts-2.html">Lesson 2</a>).</dd></div>
+<div><dt>Compiler</dt><dd>Software that places your qubits on the chip, rewrites your gates in the chip's own gates and turns each gate into a pulse. IBM calls it the transpiler (<a href="concepts-20.html">the full run</a>).</dd></div>
+<div><dt>Cooling power</dt><dd>How much heat a fridge plate can remove each second. At the bottom it falls as T², so halving T leaves a quarter (<a href="concepts-2.html">Lesson 2</a>).</dd></div>
+<div><dt>Cooper pair</dt><dd>Two electrons in a superconductor bound together through the jiggling of the metal's atoms. A pair has charge 2e, and all the pairs move as one shared wave (<a href="concepts-5.html">Lesson 4</a>).</dd></div>
+<div><dt>Cooper-pair box</dt><dd>The first superconducting qubit (1999), a junction with a tiny capacitor. Stray charges kept shifting its frequency (<a href="concepts-10.html">Lesson 8</a>).</dd></div>
+<div><dt>Cosmic microwave background</dt><dd>The faint glow left over from the Big Bang that fills space, at 2.725 K. It sets the temperature of outer space (<a href="concepts-2.html">Lesson 2</a>).</dd></div>
+<div><dt>Coupler</dt><dd>The link between two neighboring qubits. A tunable coupler switches the link on for a gate and off the rest of the time (<a href="concepts-15.html">Lesson 12</a>).</dd></div>
+<div><dt>Coupling, g</dt><dd>How strongly two things are linked, written as a frequency, such as g/2π = 100 MHz between a qubit and its resonator (<a href="concepts-14.html">Lesson 11</a>).</dd></div>
+<div><dt>Critical current, I<sub>c</sub></dt><dd>The biggest current a Josephson junction can carry with no voltage across it. E<sub>J</sub> = Φ₀I<sub>c</sub>/2π (<a href="concepts-9.html">Lesson 7</a>).</dd></div>
+<div><dt>Critical temperature, T<sub>c</sub></dt><dd>The temperature below which a metal superconducts, 1.2 K for aluminum and 9.2 K for niobium (<a href="concepts-5.html">Lesson 4</a>).</dd></div>
+<div><dt>Crosstalk</dt><dd>A signal meant for one qubit leaking into a neighbor.</dd></div>
+<div><dt>CZ gate</dt><dd>A two-qubit gate that gives |11⟩ a minus sign and leaves |00⟩, |01⟩ and |10⟩ alone (<a href="concepts-15.html">Lesson 12</a>).</dd></div>
+<div><dt>Data qubit</dt><dd>A qubit of an error-correcting code that holds the protected information, watched over by check qubits (<a href="concepts-18.html">Lesson 14</a>).</dd></div>
+<div><dt>Decibel, dB</dt><dd>A way of writing a power ratio, 10 × log₁₀(ratio). −20 dB keeps 1%, and the dB of stages in a row add up (<a href="concepts-3.html">Lesson 3</a>).</dd></div>
+<div><dt>Decoder</dt><dd>Software that reads the pattern of lit checks and works out the most likely errors (<a href="concepts-18.html">Lesson 14</a>).</dd></div>
+<div><dt>Dephasing</dt><dd>A qubit losing track of its phase, the direction of its arrow around the ball, because its frequency wobbles. T₂ measures how fast (<a href="concepts-17.html">Lesson 13</a>).</dd></div>
+<div><dt>Detuning, Δ</dt><dd>The gap between two frequencies, such as a qubit's and its resonator's (<a href="concepts-14.html">Lesson 11</a>).</dd></div>
+<div><dt>Dilution fridge</dt><dd>The fridge that reaches 0.01 K by moving helium-3 atoms from a liquid rich in helium-3 into one rich in helium-4, which soaks up heat (<a href="concepts-2.html">Lesson 2</a>).</dd></div>
+<div><dt>Dispersive shift, χ</dt><dd>How far a qubit pushes its resonator's frequency, up for 0 and down for 1. χ = g²/Δ when Δ is much bigger than g (<a href="concepts-14.html">Lesson 11</a>).</dd></div>
+<div><dt>Distance, d</dt><dd>The size of a surface code, the number of data qubits along one side. It uses 2d² − 1 qubits in all (<a href="concepts-18.html">Lesson 14</a>).</dd></div>
+<div><dt>DRAG</dt><dd>A small correcting part added to a pulse that cancels most of its push on the 1 to 2 jump, so short pulses stay clean (<a href="concepts-13.html">Lesson 10</a>).</dd></div>
+<div><dt>Drive line</dt><dd>The control line that carries a qubit's microwave pulses down to it, through the attenuators (<a href="concepts-3.html">Lesson 3</a>).</dd></div>
+<div><dt>Electron-volt, eV</dt><dd>The energy an electron picks up crossing 1 volt, 1.602 × 10⁻¹⁹ J. A meV is a thousandth of it and a µeV a millionth.</dd></div>
+<div><dt>Energy gap, 2Δ</dt><dd>The least energy that can break a Cooper pair, about 3.5 kT<sub>c</sub>. For aluminum it is about 0.365 meV, or 88.3 GHz, far above a 5 GHz photon (<a href="concepts-5.html">Lesson 4</a>).</dd></div>
+<div><dt>Energy ladder</dt><dd>The allowed energies of a circuit drawn as rungs. A coil and capacitor give equal rungs, and a transmon gives unequal ones (<a href="concepts-8.html">Lesson 6</a> and <a href="concepts-10.html">Lesson 8</a>).</dd></div>
+<div><dt>Entanglement</dt><dd>A shared state of two qubits whose answers are linked, even though each answer on its own is random (<a href="concepts-15.html">Lesson 12</a>).</dd></div>
+<div><dt>Error correction</dt><dd>Spreading one qubit's information over many qubits so that errors can be found and fixed (<a href="concepts-18.html">Lesson 14</a>).</dd></div>
+<div><dt>Fade rate, κ</dt><dd>κ = √(2m(V − E))/ħ, how fast a wave shrinks inside a wall. For an electron 1 eV short of the top it is 5.12 per nm (<a href="concepts-6.html">Lesson 5</a>).</dd></div>
+<div><dt>Fermi energy, E<sub>F</sub></dt><dd>The top of the pile of filled energy rungs in a crowd of helium-3 atoms or of electrons. Only atoms near the top can take a heat kick (<a href="concepts-2.html">Lesson 2</a>).</dd></div>
+<div><dt>Flux line</dt><dd>A control line that runs a small current near a qubit or a coupler, to tune it with a magnetic field (<a href="concepts-11.html">Lesson 9</a>).</dd></div>
+<div><dt>Flux quantum, Φ₀</dt><dd>h/2e = 2.068 × 10⁻¹⁵ Wb, the natural unit of superconducting circuits (<a href="concepts-9.html">Lesson 7</a>).</dd></div>
+<div><dt>Frequency, f</dt><dd>How many times something swings each second, in hertz. 1 MHz is a million times a second and 1 GHz a billion.</dd></div>
+<div><dt>Frequency crowding</dt><dd>Qubits on one chip sitting so close in frequency that a pulse for one also pushes its neighbor, a limit on bigger chips (<a href="concepts-18.html">Lesson 14</a>).</dd></div>
+<div><dt>Gate</dt><dd>One step of a quantum program, done on the chip by a shaped microwave pulse (<a href="concepts-13.html">Lesson 10</a>).</dd></div>
+<div><dt>Hadamard gate, H</dt><dd>A gate that turns |0⟩ into (|0⟩ + |1⟩)/√2 and |1⟩ into (|0⟩ − |1⟩)/√2, an even mix either way (<a href="concepts-15.html">Lesson 12</a>).</dd></div>
+<div><dt>Heat budget</dt><dd>All the heat that wires and pulses bring to a plate, which must stay below that plate's cooling power (<a href="concepts-2.html">Lesson 2</a> and <a href="concepts-18.html">Lesson 14</a>).</dd></div>
+<div><dt>Heat photon</dt><dd>A packet of energy hf that heat puts into a wire or circuit at random. At frequency f there are n̄ = 1/(e<sup>hf/kT</sup> − 1) on average (<a href="concepts-1.html">Lesson 1</a>).</dd></div>
+<div><dt>Heavy-hex</dt><dd>IBM's layout on Heron chips, where each qubit links to two or three neighbors (<a href="concepts-11.html">Lesson 9</a>).</dd></div>
+<div><dt>Helium-3 and helium-4</dt><dd>Two kinds of helium atom, one neutron apart. Helium-4 is the common kind, and the dilution fridge needs a mixture of both (<a href="concepts-2.html">Lesson 2</a>).</dd></div>
+<div><dt>HEMT</dt><dd>The transistor amplifier on the 4 K plate, which boosts the reply's power about 10,000 times (<a href="concepts-3.html">Lesson 3</a>).</dd></div>
+<div><dt>Histogram</dt><dd>A bar chart of how often each answer came up (<a href="concepts-20.html">the full run</a>).</dd></div>
+<div><dt>IQ plane</dt><dd>A picture of a reply's size and phase as one dot on a flat plane. Shots of 0 and shots of 1 land in two separate blobs (<a href="concepts-14.html">Lesson 11</a>).</dd></div>
+<div><dt>Isolator</dt><dd>A one-way part on the reply line. The reply passes up through it, and noise from above can't come back down to the qubit (<a href="concepts-3.html">Lesson 3</a>).</dd></div>
+<div><dt>Josephson effect</dt><dd>Cooper pairs tunneling through a thin insulator as one wave, so a current can flow with no voltage. Predicted by Brian Josephson in 1962. It is the physics, and the junction is the part that makes it happen (<a href="concepts-9.html">Lesson 7</a>).</dd></div>
+<div><dt>Josephson energy, E<sub>J</sub></dt><dd>E<sub>J</sub> = Φ₀I<sub>c</sub>/2π, the energy size of a junction. Its stored energy is −E<sub>J</sub> cos φ (<a href="concepts-9.html">Lesson 7</a>).</dd></div>
+<div><dt>Josephson inductance, L<sub>J</sub></dt><dd>A junction acts like a coil of size L<sub>J</sub> = Φ₀/(2πI<sub>c</sub> cos φ), which changes with the current (<a href="concepts-9.html">Lesson 7</a>).</dd></div>
+<div><dt>Josephson junction</dt><dd>A real metal sandwich of aluminum, aluminum oxide 1 to 2 nm thick and aluminum again, about 0.2 µm across. Every qubit has one (<a href="concepts-9.html">Lesson 7</a>).</dd></div>
+<div><dt>Kelvin, K</dt><dd>The temperature scale that starts at absolute zero, with steps the size of Celsius degrees. Room temperature is about 300 K, and 1 mK is a thousandth of a kelvin.</dd></div>
+<div><dt>Kick-to-step number, x</dt><dd>x = hf/kT, the size of a qubit's step compared with a typical heat kick. At 5 GHz it is 0.0008 at 300 K and 24.0 at 0.01 K (<a href="concepts-1.html">Lesson 1</a>).</dd></div>
+<div><dt>kT</dt><dd>The typical size of a heat kick at temperature T, with k Boltzmann's constant (<a href="concepts-1.html">Lesson 1</a>).</dd></div>
+<div><dt>LC circuit</dt><dd>A capacitor and a coil joined in a loop. Energy sloshes between them at f = 1/(2π√(LC)), like a pendulum (<a href="concepts-8.html">Lesson 6</a>).</dd></div>
+<div><dt>Leakage</dt><dd>A qubit climbing to level 2 or higher, out of its 0 and 1. A pulse that is too short for the anharmonicity causes it (<a href="concepts-13.html">Lesson 10</a>).</dd></div>
+<div><dt>Logical qubit</dt><dd>One reliable qubit built from many physical qubits by error correction (<a href="concepts-18.html">Lesson 14</a>).</dd></div>
+<div><dt>Majority vote</dt><dd>Keeping three copies and trusting the value at least two of them share. It fails only if two or more flip, with chance 3p² − 2p³ (<a href="concepts-18.html">Lesson 14</a>).</dd></div>
+<div><dt>Mixing chamber</dt><dd>The coldest plate, at about 0.01 K, where helium-3 crosses into the liquid rich in helium-4. The chip hangs just below it (<a href="concepts-2.html">Lesson 2</a>).</dd></div>
+<div><dt>Multiplexing</dt><dd>Reading several qubits through one line, with each resonator at its own frequency.</dd></div>
+<div><dt>Native gates</dt><dd>The few gates a chip runs directly. On IBM's CZ chips they are CZ, rz, sx and x, and every other gate is built from them (<a href="concepts-20.html">the full run</a>).</dd></div>
+<div><dt>Niobium-titanium, NbTi</dt><dd>A metal mix that superconducts below about 9 to 10 K, used for the reply cable from the chip to the first amplifiers (<a href="concepts-3.html">Lesson 3</a>).</dd></div>
+<div><dt>Noise temperature</dt><dd>The temperature something would need for its heat noise to match the noise on a line. Three 1% attenuators bring 300 K noise down to about 0.043 K (<a href="concepts-3.html">Lesson 3</a>).</dd></div>
+<div><dt>Ohm's law</dt><dd>V = IR. The push on the electrons equals the current times the resistance (<a href="concepts-5.html">Lesson 4</a>).</dd></div>
+<div><dt>Pad</dt><dd>One of the two big metal plates of a transmon, a few hundred micrometers across. The two pads are the two plates of the qubit's one capacitor (<a href="concepts-10.html">Lesson 8</a>).</dd></div>
+<div><dt>Parity check</dt><dd>A check of whether two qubits agree, made through a helper qubit that learns "same" or "different" and nothing about either value (<a href="concepts-18.html">Lesson 14</a>).</dd></div>
+<div><dt>Permittivity, ε</dt><dd>How strongly a material answers an electric field. Waves on a chip travel at about c/√ε<sub>eff</sub>, with ε<sub>eff</sub> ≈ 6.45 for a line on silicon (<a href="concepts-11.html">Lesson 9</a>).</dd></div>
+<div><dt>Persistent current</dt><dd>A current that keeps circling a closed superconducting ring by itself, with no battery (<a href="concepts-5.html">Lesson 4</a>).</dd></div>
+<div><dt>Phase, φ</dt><dd>Where a wave is in its up-and-down cycle. In a junction, φ is the difference between the pair waves on its two sides (<a href="concepts-9.html">Lesson 7</a>).</dd></div>
+<div><dt>Photon</dt><dd>The smallest packet of light or microwave energy, hf. A 5 GHz photon holds 20.7 µeV.</dd></div>
+<div><dt>π pulse and π/2 pulse</dt><dd>A π pulse turns the qubit's arrow half a turn, from 0 to 1. A π/2 pulse turns it a quarter turn, to an even mix of 0 and 1 (<a href="concepts-13.html">Lesson 10</a>).</dd></div>
+<div><dt>Plasma frequency</dt><dd>√(8E<sub>J</sub>E<sub>C</sub>)/h, the frequency at which the junction and its pads would ring if the junction were an ordinary coil (<a href="concepts-10.html">Lesson 8</a>).</dd></div>
+<div><dt>Probe tone</dt><dd>A weak microwave sent to a qubit's resonator to read it. It sits between the two frequencies the resonator can have (<a href="concepts-14.html">Lesson 11</a>).</dd></div>
+<div><dt>Pulse-tube cooler</dt><dd>The machine that takes the fridge's top plates to about 50 K and 4 K by pushing helium gas back and forth (<a href="concepts-2.html">Lesson 2</a>).</dd></div>
+<div><dt>Purcell decay</dt><dd>A qubit's energy leaking out through its readout resonator into the line that leaves the chip. A filter that passes only the readout frequency blocks most of it (<a href="concepts-17.html">Lesson 13</a>).</dd></div>
+<div><dt>Quantum amplifier</dt><dd>An amplifier made of Josephson junctions on the bottom plate that boosts the reply while adding almost no noise. A TWPA chains many junctions in a row, and a JPA uses a few (<a href="concepts-3.html">Lesson 3</a>).</dd></div>
+<div><dt>Quasiparticle</dt><dd>One of the two loose electrons left when a Cooper pair breaks. One that crosses a junction can take energy from the qubit (<a href="concepts-17.html">Lesson 13</a>).</dd></div>
+<div><dt>Qubit</dt><dd>A two-level system that holds quantum information. Here it is the bottom two rungs, 0 and 1, of a transmon's ladder (<a href="concepts-10.html">Lesson 8</a>).</dd></div>
+<div><dt>Rabi oscillation</dt><dd>The rise and fall of P₁ as a pulse at the qubit's frequency gets longer or stronger, P₁ = sin²(Ωt/2). Its first peak marks the π pulse (<a href="concepts-13.html">Lesson 10</a>).</dd></div>
+<div><dt>Rabi rate, Ω</dt><dd>How fast a pulse turns the qubit's arrow. Ω/2π = 12.5 MHz gives a 40 ns π pulse (<a href="concepts-13.html">Lesson 10</a>).</dd></div>
+<div><dt>Ramsey test</dt><dd>Two π/2 pulses with a wait between them. A wrong frequency shows up as a slow wobble in the answers (<a href="concepts-13.html">Lesson 10</a>).</dd></div>
+<div><dt>Readout</dt><dd>Finding out whether a qubit is 0 or 1 by probing its resonator, which takes a few hundred nanoseconds (<a href="concepts-14.html">Lesson 11</a>).</dd></div>
+<div><dt>Reset</dt><dd>Putting every qubit back to 0 before the next shot, by waiting or by measuring it and flipping back any 1 (<a href="concepts-20.html">the full run</a>).</dd></div>
+<div><dt>Resistance, R</dt><dd>How hard a wire fights a current. The power lost as heat is P = I²R, and a superconductor has R = 0 (<a href="concepts-5.html">Lesson 4</a>).</dd></div>
+<div><dt>Resonator</dt><dd>A circuit that rings at one frequency. On a chip it is a wiggly line about a quarter of a wavelength long, and each qubit has its own for readout (<a href="concepts-11.html">Lesson 9</a>).</dd></div>
+<div><dt>Schrödinger's equation</dt><dd>The wave equation of quantum physics. It gives the formula for the fade rate κ, and this course takes it as given (<a href="concepts-6.html">Lesson 5</a>).</dd></div>
+<div><dt>Shot</dt><dd>One run of the program followed by one measurement. A job repeats thousands of shots (<a href="concepts-20.html">the full run</a>).</dd></div>
+<div><dt>Spin echo</dt><dd>A π pulse halfway through a wait, which undoes slow drifts in the qubit's phase (<a href="concepts-17.html">Lesson 13</a>).</dd></div>
+<div><dt>Square grid</dt><dd>A layout where each qubit links to four neighbors, used on Willow and Nighthawk. An m × n grid has m(n − 1) + n(m − 1) links (<a href="concepts-11.html">Lesson 9</a>).</dd></div>
+<div><dt>Stainless steel</dt><dd>A metal that carries heat poorly, so the upper cables made of it leak little heat down the fridge (<a href="concepts-3.html">Lesson 3</a>).</dd></div>
+<div><dt>Still</dt><dd>The fridge plate at about 0.8 K, where helium-3 boils off the mixture so it can be sent round again (<a href="concepts-2.html">Lesson 2</a>).</dd></div>
+<div><dt>Stray charge</dt><dd>Electric charge that drifts around on a chip. The transmon's big pads make its frequency almost blind to it (<a href="concepts-10.html">Lesson 8</a>).</dd></div>
+<div><dt>Stray radiation</dt><dd>Infrared light from warmer parts of the fridge, natural radioactivity and cosmic rays. It can break Cooper pairs across a whole chip at once (<a href="concepts-17.html">Lesson 13</a>).</dd></div>
+<div><dt>Superconductor</dt><dd>A material with exactly zero resistance below its critical temperature (<a href="concepts-5.html">Lesson 4</a>).</dd></div>
+<div><dt>Superposition</dt><dd>A state that is a mix of 0 and 1 until it is measured, like the arrow pointing at the middle of the ball (<a href="concepts-13.html">Lesson 10</a>).</dd></div>
+<div><dt>Surface code</dt><dd>An error-correcting code with data qubits and check qubits on a square grid. Distance d uses d² data qubits and d² − 1 check qubits (<a href="concepts-18.html">Lesson 14</a>).</dd></div>
+<div><dt>SWAP</dt><dd>A gate that trades the states of two neighboring qubits. It costs three two-qubit gates (<a href="concepts-15.html">Lesson 12</a>).</dd></div>
+<div><dt>Syndrome</dt><dd>The pattern of checks that light up, which points to where errors happened (<a href="concepts-18.html">Lesson 14</a>).</dd></div>
+<div><dt>T₁, the energy lifetime</dt><dd>How long a qubit holds its energy. The chance it is still 1 after time t is e<sup>−t/T₁</sup>, so after one T₁ about 37% are left (<a href="concepts-17.html">Lesson 13</a>).</dd></div>
+<div><dt>T₂ and T<sub>φ</sub></dt><dd>T₂, the phase lifetime, is how long a qubit keeps its phase, with 1/T₂ = 1/(2T₁) + 1/T<sub>φ</sub>, so T₂ is never more than 2T₁. T<sub>φ</sub> is the dephasing time from frequency wobbles alone (<a href="concepts-17.html">Lesson 13</a>).</dd></div>
+<div><dt>Threshold</dt><dd>The error rate per step, near 1% for the surface code, below which a bigger code fails less often (<a href="concepts-18.html">Lesson 14</a>).</dd></div>
+<div><dt>Transmon</dt><dd>The most common superconducting qubit, one Josephson junction with one capacitor across it, made by two big pads. Proposed in 2007 (<a href="concepts-10.html">Lesson 8</a>).</dd></div>
+<div><dt>Tunneling</dt><dd>A particle's wave leaking through a wall it doesn't have the energy to climb. The chance falls about as e<sup>−2κd</sup> with the wall's thickness d (<a href="concepts-6.html">Lesson 5</a>).</dd></div>
+<div><dt>Two-level system defects</dt><dd>Tiny flaws in surfaces and oxides where an atom can sit in either of two nearby spots. Each one is a little two-rung ladder, and when its gap matches the qubit's hf it soaks up the qubit's energy. Also called TLS (<a href="concepts-17.html">Lesson 13</a>).</dd></div>
+<div><dt>Wave, ψ</dt><dd>A particle travels as a wave, and the wave's size squared at a place gives the chance of finding the particle there (<a href="concepts-6.html">Lesson 5</a>).</dd></div>
+<div><dt>Wavelength, λ</dt><dd>The distance from one crest of a wave to the next, λ = v/f (<a href="concepts-11.html">Lesson 9</a>).</dd></div>
+<div><dt>Λ, lambda</dt><dd>The factor by which a surface code's failure rate drops when d grows by 2. Willow measured 2.14 (<a href="concepts-18.html">Lesson 14</a>).</dd></div>
+</dl>

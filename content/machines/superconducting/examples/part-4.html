@@ -1,0 +1,47 @@
+---
+title: Superconductivity, electricity with zero resistance
+drawings: superconducting/kit superconducting/l4
+---
+
+<h2>Worked example 1 · A 1 Ω wire and a superconductor, each carrying 1 mA</h2>
+<p class="given"><span class="gk">Given</span> an ordinary wire with R = 1 Ω and a superconducting wire, each carrying I = 1 mA. <span class="gk">Find</span> the heat each one makes every second, and every day.</p>
+<figure data-drawing="fig-L4-e1" id="fig-L4-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="Two wires carry the same current of 1 milliamp, with electrons moving at the same speed in both. The ordinary wire of 1 ohm glows and makes 1 microwatt of heat, adding up to 0.086 joules in a day. The superconducting wire stays dark and makes no heat at all."><g id="L4e1-g"></g></svg><div class="live"><b id="L4e1-r1"></b> <span id="L4e1-r2"></span> </div>
+<ol class="script" hidden><li><b>Two wires, each carrying 1 mA.</b> One is ordinary metal with R = 1 Ω, the other is a superconductor. Follow the working below.</li><li><b>Rule (5), the heat made each second is P = I² × R.</b> The same current flows in both, so only R can make a difference.</li><li><b>In amperes, I = 1 mA = 0.001 A = 10⁻³ A.</b> The electrons move at the same speed in both wires.</li><li><b>Square it, I² = 10⁻³ × 10⁻³ = 10⁻⁶.</b> Powers of ten multiply by adding their powers, (−3) + (−3) = −6.</li><li><b>Ordinary wire, P = 10⁻⁶ × 1 = 1 µW.</b> The wire glows with heat. Over one day, 86,400 s, that adds up to 0.086 J.</li><li><b>Superconductor, P = 10⁻⁶ × 0 = 0 W.</b> No resistance, no heat, for as long as the current flows.</li></ol>
+</figure>
+<ol class="work" id="L4-ex1-w">
+<li>Rule (5) says the heat made each second is P = I² × R.</li>
+<li>Write the current in amperes, I = 1 mA = 0.001 A = 10⁻³ A.</li>
+<li>Square it, I² = 10⁻³ × 10⁻³ = 10⁻⁶.</li>
+<li>Ordinary wire, P = 10⁻⁶ × 1 = 10⁻⁶ W = 1 µW. A day has 86,400 s, so that is 10⁻⁶ × 86,400 = 0.086 J a day.</li>
+<li>Superconductor, P = 10⁻⁶ × 0 = 0 W, for as long as the current flows.</li>
+</ol>
+<p class="answer"><b>Answer</b> The ordinary wire makes 1 µW of heat, 0.086 J every day. The superconductor makes none. A microwatt sounds tiny, but the bottom plate of the fridge can remove only a few microwatts in all (<a href="maths-2.html">Lesson 2</a>), so a single such wire on the chip would use up a big part of it.</p>
+<h2>Worked example 2 · Aluminum's gap, and how it compares with a qubit photon</h2>
+<p class="given"><span class="gk">Given</span> aluminum, with T<sub>c</sub> = 1.2 K, and a 5 GHz qubit. <span class="gk">Find</span> the gap 2Δ in meV, the matching frequency, and how many times bigger it is than one qubit photon.</p>
+<figure data-drawing="fig-L4-e2" id="fig-L4-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="An energy scale in micro-electron-volts with a frequency scale beside it. A bar for k times Tc, 103 micro-electron-volts, appears, then the gap bar, 3.53 of those blocks stacked to 365 micro-electron-volts, which is 88.3 gigahertz. A thin bar for one 5 gigahertz photon, 20.7 micro-electron-volts, is 17.7 times shorter."><g id="L4e2-g"></g></svg><div class="live"><b id="L4e2-r1"></b> <span id="L4e2-r2"></span> </div>
+<ol class="script" hidden><li><b>Aluminum, Tc = 1.2 K.</b> How much energy does it take to break one of its pairs? Follow the working below.</li><li><b>Rule (9), 2Δ ≈ 3.53 × k × Tc.</b> k is Boltzmann’s constant in eV per kelvin, so k × Tc is one heat kick at Tc.</li><li><b>k × Tc = 8.617 × 10⁻⁵ × 1.2 = 1.034 × 10⁻⁴ eV, which is 103 µeV.</b> The orange bar is one heat kick at Tc, drawn to scale.</li><li><b>2Δ ≈ 3.53 × 1.034 × 10⁻⁴ = 3.65 × 10⁻⁴ eV = 0.365 meV.</b> The gap is 3.53 of those kicks stacked up.</li><li><b>f = 2Δ ÷ h = 8.83 × 10¹⁰ Hz = 88.3 GHz.</b> Read across to the frequency scale. A photon would need 88.3 GHz to break a pair.</li><li><b>88.3 GHz ÷ 5 GHz = 17.7.</b> The qubit’s photon is the thin gold bar, 17.7 times shorter than the gap.</li></ol>
+</figure>
+<ol class="work" id="L4-ex2-w">
+<li>Rule (9) is 2Δ ≈ 3.53 × k × T<sub>c</sub>, with k = 8.617 × 10⁻⁵ eV per K and T<sub>c</sub> = 1.2 K.</li>
+<li>k × T<sub>c</sub> = 8.617 × 10⁻⁵ × 1.2 = 1.034 × 10⁻⁴ eV, which is 103 µeV.</li>
+<li>2Δ ≈ 3.53 × 1.034 × 10⁻⁴ = 3.65 × 10⁻⁴ eV = 0.365 meV.</li>
+<li>Rule (11) gives f = 2Δ ÷ h = 3.65 × 10⁻⁴ ÷ (4.1357 × 10⁻¹⁵) = 8.83 × 10¹⁰ Hz = 88.3 GHz.</li>
+<li>Compare with the qubit, 88.3 GHz ÷ 5 GHz = 17.7.</li>
+</ol>
+<p class="answer"><b>Answer</b> 2Δ ≈ 0.365 meV, which matches a photon of 88.3 GHz, about 18 times the qubit's 5 GHz photon. The qubit's photons are far too small to break aluminum's pairs.</p>
+<h2>Worked example 3 · Niobium's gap, estimated and measured</h2>
+<p class="given"><span class="gk">Given</span> niobium, with T<sub>c</sub> = 9.2 K. <span class="gk">Find</span> its gap by rule (9), the matching frequency, how it compares with aluminum's, and how the estimate compares with the measured value.</p>
+<figure data-drawing="fig-L4-e3" id="fig-L4-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="Bars on a scale in milli-electron-volts. k times Tc for niobium is 0.793. The gap estimate is 3.53 times that, 2.80, which is 677 gigahertz. Aluminum's gap, 0.365, is 7.7 times shorter. A band at 3.0 to 3.1 shows the measured gap of niobium, a little above the estimate."><g id="L4e3-g"></g></svg><div class="live"><b id="L4e3-r1"></b> <span id="L4e3-r2"></span> </div>
+<ol class="script" hidden><li><b>Niobium, Tc = 9.2 K.</b> Same rule, a metal whose Tc is almost eight times higher.</li><li><b>k × Tc = 8.617 × 10⁻⁵ × 9.2 = 7.93 × 10⁻⁴ eV.</b> One heat kick at niobium’s Tc, about 0.8 meV.</li><li><b>2Δ ≈ 3.53 × 7.93 × 10⁻⁴ = 2.80 × 10⁻³ eV = 2.80 meV.</b> The estimate is 3.53 of those kicks, 2.80 meV.</li><li><b>f = 2Δ ÷ h = 6.77 × 10¹¹ Hz, about 680 GHz.</b> That is 677 GHz, 135 times the qubit’s 5 GHz.</li><li><b>Aluminum’s gap is 7.7 times smaller, just as its Tc is 7.7 times lower.</b> Rule (9) is 3.53 k times Tc for every metal, so the gaps keep the same ratio as the Tc values.</li><li><b>Measured, niobium’s gap is about 3.0 to 3.1 meV, roughly a tenth more than the estimate.</b> Its pairs are bound a little more strongly than the simple BCS estimate says, so its gap ratio is about 3.8 to 3.9 in place of 3.53.</li></ol>
+</figure>
+<ol class="work" id="L4-ex3-w">
+<li>k × T<sub>c</sub> = 8.617 × 10⁻⁵ × 9.2 = 7.93 × 10⁻⁴ eV.</li>
+<li>2Δ ≈ 3.53 × 7.93 × 10⁻⁴ = 2.80 × 10⁻³ eV = 2.80 meV.</li>
+<li>f = 2Δ ÷ h = 2.80 × 10⁻³ ÷ (4.1357 × 10⁻¹⁵) = 6.77 × 10¹¹ Hz, about 680 GHz.</li>
+<li>Compare with aluminum, 2.80 ÷ 0.365 = 7.7, the same as 9.2 ÷ 1.2 = 7.7, because the rule is 3.53 k times T<sub>c</sub> for every metal.</li>
+<li>Measured, niobium's gap is about 3.0 to 3.1 meV (Δ ≈ 1.5 meV), roughly a tenth more than the estimate.</li>
+</ol>
+<p class="answer"><b>Answer</b> The rule gives 2Δ ≈ 2.80 meV, a photon of about 680 GHz, 7.7 times aluminum's gap. Real niobium measures about 3.0 to 3.1 meV. Its pairs are bound a little more strongly than the simple BCS estimate says, so its gap ratio is about 3.8 to 3.9 in place of 3.53.</p>

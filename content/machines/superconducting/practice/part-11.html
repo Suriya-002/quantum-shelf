@@ -1,0 +1,47 @@
+---
+title: Reading the answer
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A qubit is linked with g = 50 MHz to a resonator 1 GHz above it. Find χ.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>In GHz, g = 0.05 and Δ = 1.</li><li>χ = g² ÷ Δ = 0.05 × 0.05 ÷ 1 = 0.0025 GHz.</li></ol><p><span class="gk">Answer</span> χ = 2.5 MHz.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>A resonator would ring at 6.5 GHz on its own, and its qubit pushes it by χ = 2 MHz. Where does it ring for 0 and for 1, and how far apart are they?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>For 0, 6.5 + 0.002 = 6.502 GHz.</li><li>For 1, 6.5 − 0.002 = 6.498 GHz.</li><li>The gap is 2χ = 4 MHz.</li></ol><p><span class="gk">Answer</span> 6.502 GHz and 6.498 GHz, 4 MHz apart. The probe would go at 6.500 GHz.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A designer wants χ = 5 MHz with the resonator 2 GHz above the qubit. How strong must the link be?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Start from χ = g² ÷ Δ and multiply both sides by Δ, so g² = χ × Δ.</li><li>In GHz, g² = 0.005 × 2 = 0.01.</li><li>Take the square root of both sides, g = √0.01 = 0.1 GHz.</li><li>Check 0.1² ÷ 2 = 0.005 GHz = 5 MHz ✔</li></ol><p><span class="gk">Answer</span> g = 100 MHz.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Try the small-push rule on a strong link, g = 300 MHz with Δ = 1 GHz. Compare it with the exact rule (2).
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>The rule gives χ = 0.3² ÷ 1 = 0.09 GHz = 90 MHz.</li><li>Exactly, the new gap is √(1² + 4 × 0.3²) = √1.36 = 1.16619 GHz, so s = 0.16619 GHz and each level moves s ÷ 2 = 83.1 MHz.</li><li>The rule is 90 ÷ 83.1 = 1.083, about 8% too big.</li></ol><p><span class="gk">Answer</span> 90 MHz against 83.1 MHz. Here g ÷ Δ = 0.3 is no longer small, so the dropped corner s² matters. The rule is good when g ÷ Δ is about 0.1 or less.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>A slower setup reads for 1 µs, and its qubit has T₁ = 50 µs. Out of 10,000 shots of a qubit prepared in 1, about how many drop to 0 during the readout? Compare with the short rule.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>t ÷ T₁ = 1 ÷ 50 = 0.02.</li><li>The chance it is still 1 is e<sup>−0.02</sup> = 0.98020, so the chance it dropped is 1 − 0.98020 = 0.01980.</li><li>10,000 × 0.01980 = 198 shots.</li><li>The short rule (16) gives 0.02 × 10,000 = 200 shots, within 1%.</li></ol><p><span class="gk">Answer</span> About 198 shots, 2%. That is four times worse than example 3, since the readout is twice as long and the lifetime is half as long.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Why not put the resonator just 10 MHz from the qubit, where the push would be huge?
+        </p>
+<details><summary class="tag">Show solution</summary><p>Then the link (100 MHz) would be bigger than the gap, so the small-push rule fails and the two would trade energy fully, like the same-rhythm swings of <a href="maths-11.html#step-2">Step 2</a>. The probe's photons would pour into the qubit and flip it, so reading would wreck the answer. A big gap keeps the qubit safe and leaves a small push, and the designer picks g and Δ to make that push about as big as the dips are wide.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>Two linked levels push apart. When they are far apart (g much smaller than Δ), each moves by χ = g² ÷ Δ.</li>
+<li>The resonator rings at f<sub>r</sub> + χ when the qubit is 0 and f<sub>r</sub> − χ when it is 1 (qubit below the resonator), 2χ apart.</li>
+<li>A probe in the middle comes back the same size for both, turned opposite ways. Each shot is one dot in the I-Q plane.</li>
+<li>The probe is far from the qubit's frequency, so reading doesn't flip it. Readouts take hundreds of ns, and about t ÷ T₁ of the 1s drop meanwhile.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Forgetting to square g. With g = 0.1 GHz, g² = 0.01, so χ = 0.01 ÷ 1.5 and not 0.1 ÷ 1.5.</li>
+<li>Mixing units. Put g and Δ both in GHz (or both in MHz) before you divide.</li>
+<li>Thinking the probe hits the qubit. It is tuned to the resonator, 1.5 GHz away from the qubit.</li>
+</ul>
+</aside>

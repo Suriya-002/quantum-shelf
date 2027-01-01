@@ -1,0 +1,41 @@
+---
+title: Lost qubits and bad readouts
+mark: 6
+stamp: Step 6 of 26
+group: Part 1 · Why qubits make mistakes
+drawings: qec
+---
+
+<p class="core"><b class="label">Core idea</b>Some mistakes don't fit the 0-and-1 picture at all. A circuit can leak into a third state, and an atom or photon can vanish completely. Even the final measurement can read the wrong answer, and rare bursts of radiation can hit many qubits at once.</p>
+<div class="prose">
+<p>Start with leakage. A superconducting circuit has more than two energy levels, like a ladder with more rungs above 1. A pulse meant to move it between rungs 0 and 1 can push it up to rung 2 instead. The qubit is then neither 0 nor 1, and the checks around it stop making sense.</p>
+<p>Then there's loss. Atoms can be knocked out of their laser traps by a stray gas atom, and photons get absorbed in fibers and chips. A lost qubit holds nothing at all.</p>
+<p>Readout can fail too. Reading a superconducting qubit means listening to a faint microwave echo for around a microsecond or less. Noise blurs the echoes for 0 and 1 so they overlap a little, and the qubit can also drop to 0 while you're listening. Either way the answer comes out wrong.</p>
+<p>Last come bursts. A cosmic ray or a speck of natural radioactivity can dump energy into the chip. The energy spreads as vibrations that break up some of the electron pairs carrying the current, and the loose electrons drain energy from qubits across the chip.</p>
+<aside class="derive"><b class="label">Work it out</b><p class="q">How fast photons disappear in a fiber</p>
+<ol>
+<li>Good optical fiber, at the infrared color used for long-distance links, loses about 4.5% of its light in each kilometer. So each kilometer keeps 95.5%.</li>
+<li>Each kilometer acts on whatever survived the one before, so you multiply, the same rule as in steps 1 and 2.</li>
+</ol>
+<p class="formula">share of photons kept after L kilometers = 0.955<sup>L</sup></p>
+<ol start="3">
+<li>After 15 km, 0.955<sup>15</sup> = 0.50, so half are gone. After 50 km it's 0.10, and after 100 km it's 0.01, so 99 photons in 100 are lost.</li>
+<li>Engineers count this loss in decibels, where every 10 dB means keeping a tenth. Fiber loses about 0.2 dB per kilometer, which matches the 95.5% per kilometer.</li>
+</ol>
+<p class="formula">share kept = 10<sup>−(loss in dB) ÷ 10</sup></p>
+<ol start="5">
+<li>Inside a photonic quantum computer, light passes through many parts, and each one keeps slightly less than 100%. Every part multiplies in, which is why photonic designs treat loss as their main enemy.</li>
+</ol>
+</aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why not just listen longer to get a cleaner reading?</p><p>Listening longer does shrink the overlap between the two echoes, but it gives the qubit more time to drop from 1 to 0. One problem shrinks as the other grows, so there's a best listening time, which the diagram below finds.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is a lost qubit worse than a flipped one?</p><p>Often it's easier to handle, if the machine can tell the qubit is gone. A mistake at a known place is an erasure, and step 25 shows that codes can fix about twice as many of those as hidden mistakes.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if a cosmic ray hits the chip?</p><p>Errors then flood the whole chip at once. In a 2021 study, Google saw such bursts about once every 10 seconds, each fading over about 25 thousandths of a second. Bursts like this break the one-mistake-at-a-time rule that codes rely on, and step 18 comes back to them.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Telecom fiber loses about 0.2 dB per kilometer at its best infrared color, so about half the photons are gone after 15 kilometers.</p></aside>
+<figure class="red" data-drawing="fig-e5" id="fig-e5"><svg viewBox="0 0 680 300" role="img" aria-label="Two hills of measurement results, one for a qubit holding 0 and one for 1, with a dividing line between them. Shaded areas mark misread runs. A slider sets the listening time, which pulls the hills apart but lets more 1s decay. A small chart shows the total readout error against listening time, with its best point.">
+        <g id="e5-g"></g>
+        <text id="e5-r1" class="lb-s" x="40" y="262" dominant-baseline="central"></text>
+        <text id="e5-r2" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="e5-v">Listening time</label><input id="e5-v" max="2" min="0.1" step="0.01" type="range" value="0.5"/><output for="e5-v" id="e5-out">0.50 µs</output><label for="e5-t">T1</label><input id="e5-t" max="500" min="20" step="1" type="range" value="68"/><output for="e5-t" id="e5-to">68 µs</output></div>
+<ol class="script" hidden><li>Each measurement gives one number, and the two hills show where runs land for a qubit holding 0 (blue) and 1 (gold). Runs that land on the wrong side of the dividing line are misread (red).</li><li>Listen longer and the hills move apart, but more 1s drop to 0 midway and land in between.</li><li>The small chart adds both effects and marks the best listening time.</li></ol>
+<figcaption><strong>What to watch.</strong> Each measurement gives one number, and the two hills show where runs land for a qubit holding 0 (blue) and 1 (gold). Runs that land on the wrong side of the dividing line are misread (red). Listen longer and the hills move apart, but more 1s drop to 0 midway and land in between. The small chart adds both effects and marks the best listening time. The heights go up in steps of ten, so the thin tails are easy to see.</figcaption></figure>

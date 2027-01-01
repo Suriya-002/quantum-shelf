@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tunneling between the valleys · Quantum annealing · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../" data-lesson="Quantum annealing, Step 6: Tunneling between the valleys" data-path="machines/quantum-annealing/concepts-28.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Quantum annealing</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Quantum annealing</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Quantum annealing, part 1 · The idea</li><li><a href="concepts-1.html"><i>0</i>The whole idea at a glance</a></li><li><a href="concepts-2.html"><i>1</i>Problems with too many choices</a></li><li><a href="concepts-3.html"><i>2</i>Writing a problem as energy</a></li><li><a href="concepts-4.html"><i>3</i>Splitting a network in two, a worked example</a></li><li><a href="concepts-5.html"><i>4</i>Simulated annealing, the classical version</a></li><li><a href="concepts-6.html"><i>5</i>Start blurred, then sharpen</a></li><li><a href="concepts-7.html"><i>6</i>The two knobs, A and B</a></li><li><a href="concepts-8.html"><i>7</i>Why it has to be slow</a></li><li><a href="concepts-9.html"><i>8</i>The smallest gap decides the run time</a></li><li class="heads">Quantum annealing, part 2 · Running it on a real machine</li><li><a href="concepts-10.html"><i>9</i>Why it takes many runs</a></li><li><a href="concepts-11.html"><i>10</i>Fitting a problem onto the chip</a></li><li><a href="concepts-12.html"><i>11</i>Controls beyond a plain anneal</a></li><li><a href="concepts-13.html"><i>12</i>Hybrid solvers, quantum plus classical</a></li><li><a href="concepts-14.html"><i>13</i>Does it beat classical computers?</a></li><li><a href="concepts-15.html"><i>14</i>Annealing on other machines</a></li><li><a href="concepts-16.html"><i>15</i>Where annealing is used today</a></li><li><a href="concepts-17.html"><i>16</i>Annealing compared with gate-based computing</a></li><li><a href="concepts-18.html"><i>→</i>Where this leads</a></li><li><a href="concepts-19.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-20.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-21.html"><i></i>Sources</a></li><li class="heads">The flux qubit, part 1 · One loop</li><li><a href="concepts-22.html"><i>0</i>The whole idea at a glance</a></li><li><a href="concepts-23.html"><i>1</i>Metal with no resistance</a></li><li><a href="concepts-24.html"><i>2</i>Magnetism comes in steps</a></li><li><a href="concepts-25.html"><i>3</i>The weak spot, a Josephson junction</a></li><li><a href="concepts-26.html"><i>4</i>One loop, two valleys</a></li><li><a href="concepts-27.html"><i>5</i>Current both ways at once</a></li><li><a href="concepts-28.html" aria-current="true"><i>6</i>Tunneling between the valleys</a></li><li><a href="concepts-29.html"><i>7</i>Tilt and tunneling, the qubit's two numbers</a></li><li class="heads">The flux qubit, part 2 · Thousands on one chip</li><li><a href="concepts-30.html"><i>8</i>A barrier you can raise and lower</a></li><li><a href="concepts-31.html"><i>9</i>Couplers, how qubits feel each other</a></li><li><a href="concepts-32.html"><i>10</i>Programming thousands of qubits with a few wires</a></li><li><a href="concepts-33.html"><i>11</i>Reading the answer</a></li><li><a href="concepts-34.html"><i>12</i>Cold and quiet</a></li><li><a href="concepts-35.html"><i>13</i>Long loops and chip layouts</a></li><li><a href="concepts-36.html"><i>14</i>The flux qubit family</a></li><li><a href="concepts-37.html"><i>15</i>Flux qubits compared with transmons</a></li><li><a href="concepts-38.html"><i>→</i>Where this leads</a></li><li><a href="concepts-39.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-40.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-41.html"><i></i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 6 of 15</span>
+<p class="kicker">Concepts</p>
+<h1>Tunneling between the valleys</h1>
+<p class="core"><b class="label">Core idea</b>With a hump of finite height, the state can tunnel from one valley to the other. The valleys' states mix, and the lowest energy level splits in two, separated by an amount called the tunneling energy, Δ, read delta. Δ shrinks exponentially as the hump grows.</p>
+<div class="prose">
+<p>Start the state in the left valley. Left alone, it tunnels to the right valley and back, over and over, sloshing at a rate set by Δ. A tunneling energy of 1 GHz in frequency units means one full slosh, there and back, every nanosecond.</p>
+<p>The states that don't slosh are the even and odd mixes of the two valleys. The even mix, with both valleys in step, is the lowest level, and the odd mix sits Δ above it. With the valleys level, these two are the qubit's 0-and-1 pair of energy levels, each an equal mix of the two current directions.</p>
+<p>Raise the hump and Δ collapses, because the chance of tunneling falls exponentially with the hump's height and width. Lower it far enough and the valleys merge into one. Δ is the physical form of the transverse field in quantum annealing, the term the annealing guide calls A.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">If the state sloshes back and forth, how does the qubit ever hold still?</p><p>Only a state started in one valley sloshes. The even and odd mixes are steady. And in an anneal the hump rises until Δ is effectively zero, so whichever valley the state ends up in, it stays there.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why does a taller hump cut tunneling so sharply?</p><p>Inside a barrier, the wave's size dies off exponentially with distance, at a rate set by how far the barrier rises above the state's energy. A taller or wider hump leaves far less wave on the far side.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the hump is lower than the state's own energy?</p><p>Then the state rolls over the top instead of tunneling. The two valleys act as one wide valley, and the circuit isn't a pair of current states anymore. That's how a D-Wave anneal begins.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>In the figure's model, built from D-Wave's published circuit values, raising the hump from about 3 GHz to about 23 GHz cuts Δ from 2.5 GHz to 0.028 GHz, about 90 times smaller.</p></aside>
+<figure data-scene="drawing" data-drawing="fig-6" id="fig-6"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 300" role="img" aria-label="On the left, the double valley with the state's probability sloshing from one valley to the other and back. On the right, the tunneling energy delta against the hump's height, on a scale where each tick is ten times smaller, falling steeply as the hump grows.">
+        <rect class="f-panel s-line" x="16" y="12" width="330" height="228" rx="10" stroke-width="1"/>
+        <text class="lb-s" x="30" y="34" dominant-baseline="central">A state started in one valley</text>
+        <g id="a6-well"></g>
+        <g id="a6-ax"></g>
+        <path id="a6-c" class="s-violet" fill="none" stroke-width="2.5"/>
+        <circle id="a6-mk" class="f-violet" r="6"/>
+        <text class="lb-xs" x="430" y="26" dominant-baseline="central">tunneling energy Δ</text>
+        <text class="lb-xs" x="540" y="240" text-anchor="middle" dominant-baseline="central">height of the hump (GHz)</text>
+        <text id="a6-r1" class="lb-s" x="30" y="264" dominant-baseline="central"></text>
+        <text id="a6-r2" class="lb" x="30" y="286" dominant-baseline="central"></text>
+      </svg></div></div></div></div><div class="ctrl"><label for="a6-v">Hump height</label><input id="a6-v" max="26" min="0" step="1" type="range" value="1"/><output for="a6-v" id="a6-out">4.4 GHz</output></div>
+<ol class="script" hidden><li>On the left, the double valley with the state's probability sloshing from one valley to the other and back.</li><li>The purple cloud shows where the state is likely to be found.</li><li>It starts in the left valley and sloshes to the right and back.</li><li>Drag the hump higher and the sloshing slows sharply, as Δ falls on the right.</li></ol>
+<figcaption><strong>What to watch.</strong> The purple cloud shows where the state is likely to be found. It starts in the left valley and sloshes to the right and back. Drag the hump higher and the sloshing slows sharply, as Δ falls on the right. The animation's speed is scaled so you can see it, and real sloshing is billions of times faster. The curve comes from a simplified one-loop model built from D-Wave's published circuit values.</figcaption></figure>
+<div class="pager"><a class="btn slab" href="concepts-27.html">Step 5: Current both ways at once</a><a class="btn go slab" href="concepts-29.html">Step 7: Tilt and tunneling <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/flux-qubit.js?v=4736a142"></script>
+</body>
+</html>

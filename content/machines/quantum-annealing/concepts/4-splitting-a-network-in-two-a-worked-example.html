@@ -1,0 +1,32 @@
+---
+title: Splitting a network in two, a worked example
+mark: 3
+stamp: Step 3 of 16
+group: Quantum annealing, part 1 · The idea
+drawings: annealing
+---
+
+<p class="core"><b class="label">Core idea</b>A problem called Max-Cut asks how to split a network's points into two groups so that as many connections as possible run between the groups. It maps directly onto spins, with one coupling per connection.</p>
+<div class="prose">
+<p>Give each point a spin, up for group A and down for group B. Put a coupling of +1 on every connection. A connection between points in different groups then adds −1 to the energy, and one inside a group adds +1. So the lowest energy belongs to the split with the most connections crossing between groups.</p>
+<p>Max-Cut matters beyond puzzles. It turns up in chip design and in physics, and it's NP-hard in general, which makes it a favorite test for annealers.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why +1 on every connection and not −1?</p><p>Because +1 makes disagreeing, being in different groups, the cheaper choice. With −1, the lowest energy would put every point in one group and cut nothing.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if several splits tie for best?</p><p>Then the lowest energy belongs to several arrangements, called degenerate ground states. Every split here has a mirror image with the groups swapped, so there are always at least two. An annealer returns one per run, and it doesn't always return them equally often, which matters if you want fair samples.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>The network in the figure has 6 points and 9 connections. The best split cuts 7 of them, for an energy of −5, while putting every point in one group gives +9.</p></aside>
+<figure data-drawing="fig-3" id="fig-3"><svg viewBox="0 0 680 300" role="img" aria-label="A network of six points and nine connections. A search tries different splits of the points into a gold group and a blue group, highlighting connections that cross between groups. The readout shows the current split's cut and energy, along with the best split found so far.">
+        <g id="a3-g"></g>
+        <text id="a3-r1" class="lb-s" x="440" y="54" dominant-baseline="central"></text>
+        <text id="a3-r2" class="lb" x="440" y="80" dominant-baseline="central"></text>
+        <text id="a3-r3" class="lb" x="440" y="104" dominant-baseline="central"></text>
+        <circle class="f-gold" cx="446" cy="150" r="7"/>
+        <text class="lb-xs" x="460" y="150" dominant-baseline="central">group A, spin up</text>
+        <circle class="f-ice" cx="446" cy="174" r="7"/>
+        <text class="lb-xs" x="460" y="174" dominant-baseline="central">group B, spin down</text>
+        <line class="s-violet" x1="440" y1="198" x2="470" y2="198" stroke-width="4"/>
+        <text class="lb-xs" x="478" y="198" dominant-baseline="central">connection cut, energy −1</text>
+        <line class="s-ink3" x1="440" y1="222" x2="470" y2="222" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text class="lb-xs" x="478" y="222" dominant-baseline="central">inside a group, energy +1</text>
+      </svg><div class="ctrl"><button id="a3-best" type="button">Show the best split</button></div>
+<ol class="script" hidden><li>A network of six points and nine connections.</li><li>A simple search flips one point at a time between the groups, keeping changes that cut more connections and sometimes accepting worse ones. Cut connections turn purple. The readout gives the current cut and energy and the best found so far.</li><li>Press the button to jump to a best split.</li></ol>
+<figcaption><strong>What to watch.</strong> A simple search flips one point at a time between the groups, keeping changes that cut more connections and sometimes accepting worse ones. Cut connections turn purple. The readout gives the current cut and energy and the best found so far. Press the button to jump to a best split.</figcaption></figure>

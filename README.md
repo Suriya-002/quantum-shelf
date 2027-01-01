@@ -6,15 +6,20 @@ Each topic is told as a small story first, with people doing things in it (you t
 
 ## What is written so far
 
-The site has ten shelves and a page for every topic I plan to cover. Most pages only show their plan for now. Three are written:
+The site has ten shelves and a page for every topic I plan to cover. Most pages only show their plan for now. Four are written:
 
 - A4 Information theory: seven lessons and all five maths parts, with 25 worked examples and practice sums
 - B3 Quantum information theory: twelve lessons and all twelve maths parts, with 60 worked examples and practice sums
 - Error correction, stage 1, quantum codes: seventeen lessons and all twelve maths parts, with 60 worked examples and practice sums
+- Superconducting: fourteen lessons with all their maths, 42 worked examples, practice sums and chapter tests, five pages of history, and one full run of the machine from start to finish
 
-On all three every lesson, every maths part and every worked example has a scene with two arrows under it. A press on the right arrow plays the next step.
+Seven more pages have their Concepts section: trapped ions, neutral atoms, photons, silicon spins, topological qubits, quantum annealing together with the flux qubit, and how quantum error correction works.
 
-Twelve pages carry a "Moving in" stamp. Their material (Quantum Computing 101, the Bloch sphere, seven of the machines and a few more) was written earlier in a different look and still has to be moved in.
+Those seven and Superconducting started as guides that I made earlier in a different look. Their words are the same as before and only the design is new. Their 273 drawings used to play by themselves, and now they wait for the arrows like every other scene.
+
+Wherever there is a scene, two arrows stand under it. A press on the right arrow plays the next step.
+
+Four pages carry a "Moving in" stamp. Their material (Quantum Computing 101, the Bloch sphere, blackbody radiation, and the Ising model and QUBO) was written earlier too and still has to be moved in.
 
 ## Every page has five sections
 
@@ -29,8 +34,8 @@ Twelve pages carry a "Moving in" stamp. Their material (Quantum Computing 101, t
 | Path | What it holds |
 |---|---|
 | `sitemap/` | One file per shelf: its pages, and what each page is planned to hold |
-| `content/` | The lessons that are written, as Markdown |
-| `theme/` | The look: stylesheet, fonts, textures, the cardboard puppets and the scenes |
+| `content/` | The lessons that are written, as Markdown. The guides that were moved in are kept as HTML |
+| `theme/` | The look: stylesheets, fonts, textures, the cardboard puppets, the scenes, and the drawings of the machines |
 | `build.py` | Turns the three folders above into `docs/` |
 | `stage.py` | Draws the scenes that are written inside the Markdown files, for `build.py` |
 | `docs/` | The built site. GitHub Pages serves this folder as it is |
@@ -62,4 +67,4 @@ GitHub Pages serves the `docs/` folder of the `main` branch (Settings, Pages, De
 
 ## Fonts
 
-Fredoka, Atkinson Hyperlegible and Stardos Stencil, and a small cut of Noto Sans Math for the Greek letters and signs, all under the SIL Open Font License. The licence files sit next to the fonts in `theme/fonts/`.
+Fredoka, Atkinson Hyperlegible and Stardos Stencil. What these three do not have comes from small cuts of four other fonts: the Greek letters and signs from Noto Sans Math, ticks and crosses from Noto Sans Symbols 2, small raised and lowered digits from Nunito, and small raised and lowered letters from Noto Sans. All of them are under the SIL Open Font License, and the licence files sit next to the fonts in `theme/fonts/`.

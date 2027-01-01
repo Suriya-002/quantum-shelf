@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building it big, and why light can't wait · Photons · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../" data-lesson="Photons, Step 16: Building it big" data-path="machines/photons/concepts-17.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Photons</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Photons</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · How it works</li><li><a href="concepts-1.html"><i>0</i>The whole machine at a glance</a></li><li><a href="concepts-2.html"><i>1</i>What a photon is</a></li><li><a href="concepts-3.html"><i>2</i>Making one photon at a time</a></li><li><a href="concepts-4.html"><i>3</i>Wires for light</a></li><li><a href="concepts-5.html"><i>4</i>The qubit is one photon in two paths</a></li><li><a href="concepts-6.html"><i>5</i>A beam splitter sends one photon both ways</a></li><li><a href="concepts-7.html"><i>6</i>Turning the qubit with a tiny delay</a></li><li><a href="concepts-8.html"><i>7</i>Reading the answer with detectors that click</a></li><li><a href="concepts-9.html"><i>8</i>Photons ignore each other, which makes gates hard</a></li><li><a href="concepts-10.html"><i>9</i>Entangling photons by measuring them</a></li><li><a href="concepts-11.html"><i>10</i>Lost photons and imperfect copies</a></li><li><a href="concepts-12.html"><i>11</i>One full run, start to finish</a></li><li class="heads">Part 2 · Going deeper</li><li><a href="concepts-13.html"><i>12</i>Computing by measuring a web of light</a></li><li><a href="concepts-14.html"><i>13</i>Multiplexing turns maybe into yes</a></li><li><a href="concepts-15.html"><i>14</i>Error correction built for missing photons</a></li><li><a href="concepts-16.html"><i>15</i>Boson sampling, a race photons already ran</a></li><li><a href="concepts-17.html" aria-current="true"><i>16</i>Building it big, and why light can't wait</a></li><li><a href="concepts-18.html"><i>17</i>Four kinds of quantum computer compared</a></li><li><a href="concepts-19.html"><i>→</i>Where this leads</a></li><li><a href="concepts-20.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-21.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-22.html"><i></i>Sources for the numbers</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 16 of 17</span>
+<p class="kicker">Concepts</p>
+<h1>Building it big, and why light can't wait</h1>
+<p class="core"><b class="label">Core idea</b>Photonic machines grow by adding chips made in ordinary chip factories, linked by optical fiber. Their weak spot is time. Light can't be parked, so holding a photon back means sending it around a loop of fiber, and the longer the loop, the more photons are lost.</p>
+<div class="prose">
+<p>On paper, growing is where photonics looks strongest. PsiQuantum's chips are made at GlobalFoundries, a commercial chip maker, on the same kind of production line as ordinary electronics. Chips connect to each other through fiber, so a machine grows by adding racks of chips instead of making one chip bigger. In 2025, Xanadu's Aurora linked 35 chips with 13 kilometers of fiber across four server racks.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does a million-qubit machine hold a million photons at once?</p><p>Not in any memory. Photons are made and destroyed within nanoseconds, so at any moment the machine holds only the ones in flight. A count like a million qubits describes the machine's size, roughly how many photons it can make and measure on each tick of its clock.</p></aside>
+<p>Cooling grows with the machine too. The light needs none, but the detectors do. PsiQuantum houses its chips in cabinets cooled to 2 to 4 K. That's far easier to reach than a superconducting chip's 0.01 K, yet a site with thousands of cabinets needs an industrial cooling plant. PsiQuantum ordered one from Linde for its Australian site, due in the second half of 2027.</p>
+<p>Waiting is the real problem. A photon can't sit still, so any delay, such as waiting for the control computer to choose a measurement setting, means sending photons around a loop of fiber. Light covers about 200 meters of fiber in a microsecond, and even good fiber loses about 4.5% of its light per kilometer. A short wait is cheap. A long one wipes out most of the photons, because the losses multiply with every kilometer.</p>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Couldn't photons be stored in something better than fiber?</p><p>Researchers are building quantum memories that store a photon's state in atoms or crystals and release it later. None yet stores and releases photons quickly and reliably enough for a computer, so photonic designs avoid waiting wherever they can.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Do photons stay identical after a long trip through fiber?</p><p>Mostly, but a fiber's length changes slightly with temperature, which shifts each photon's arrival time. Over kilometers that drift has to be tracked and corrected, so that photons from different paths still overlap when they meet.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Holding a photon for 1 microsecond takes 200 meters of fiber and loses under 1% of photons. Holding it for 1 millisecond takes 200 kilometers and leaves about 1 photon in 10,000.</p></aside>
+<figure data-scene="drawing" data-drawing="fig-16" id="fig-16"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 300" role="img" aria-label="Photons are held back by sending them around a coil of fiber, and some are lost along the way. A slider sets how long they wait, from a nanosecond to a millisecond. Readouts show the length of fiber needed and the share of photons that survive.">
+        <text class="lb" x="40" y="22" dominant-baseline="central">a coil of fiber used as a waiting room, not to scale</text>
+        <path id="p16-sp" class="wg-thin" fill="none"/>
+        <line class="wg-thin" x1="20" y1="150" x2="60" y2="150"/>
+        <line id="p16-lead" class="wg-thin" x1="172" y1="150" x2="318" y2="150"/>
+        <rect class="f-sub" x="318" y="138" width="22" height="24" rx="4"/>
+        <rect id="p16-f" class="f-gold" x="318" y="138" width="22" height="24" rx="4" opacity="0"/>
+        <text class="lb-xs" x="329" y="176" text-anchor="middle" dominant-baseline="central">out</text>
+        <g id="p16-ph"></g>
+        <text class="lb" x="380" y="52" dominant-baseline="central">Wait</text>
+        <text id="p16-r1" class="lb-xl" x="380" y="78" dominant-baseline="central"></text>
+        <text id="p16-r2" class="lb" x="380" y="106" dominant-baseline="central"></text>
+        <rect class="track" x="380" y="132" width="260" height="18" rx="4"/>
+        <rect id="p16-bar" class="f-green" x="380" y="132" width="260" height="18" rx="4"/>
+        <text id="p16-r3" class="lb-s" x="380" y="172" dominant-baseline="central"></text>
+        <text id="p16-r4" class="lb" x="380" y="196" dominant-baseline="central"></text>
+        <text id="p16-tal" class="lb" x="380" y="232" dominant-baseline="central"></text>
+        <text class="lb-xs" x="380" y="262" dominant-baseline="central">An ion or atom would simply wait in place.</text>
+      </svg></div></div></div></div><div class="ctrl"><label for="p16-d">How long photons wait</label><input id="p16-d" max="-3" min="-9" step="0.01" type="range" value="-6"/><output for="p16-d" id="p16-out">1 µs</output></div>
+<ol class="script" hidden><li>Photons are held back by sending them around a coil of fiber, and some are lost along the way.</li><li>100 ns takes 20 m of fiber</li><li>A slider sets how long they wait, from a nanosecond to a millisecond. 10 µs</li><li>Drag the slider to change how long they wait, or press the arrows.</li><li>The coil grows with the length of fiber needed, and the readouts show how many photons survive at about 4.5% loss per kilometer, typical of good fiber.</li></ol>
+<figcaption><strong>What to watch.</strong> Photons (gold) are held back by sending them around a coil of fiber, and some are lost on the way (orange). Drag the slider to change how long they wait, or press the arrows. The coil grows with the length of fiber needed, and the readouts show how many photons survive at about 4.5% loss per kilometer, typical of good fiber.</figcaption></figure>
+<div class="pager"><a class="btn slab" href="concepts-16.html">Step 15: Boson sampling</a><a class="btn go slab" href="concepts-18.html">Step 17: Four kinds of quantum computer compared <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/photons.js?v=89dce40d"></script>
+</body>
+</html>

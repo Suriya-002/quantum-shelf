@@ -1,0 +1,26 @@
+---
+title: Cold and quiet
+mark: 12
+stamp: Step 12 of 15
+group: The flux qubit, part 2 · Thousands on one chip
+drawings: flux-qubit
+---
+
+<p class="core"><b class="label">Core idea</b>A flux qubit's energies are tiny, so heat and stray magnetism disturb it easily. D-Wave's chips run about 15 thousandths of a degree above absolute zero, inside shielding that holds the magnetic field below one nanotesla.</p>
+<div class="prose">
+<p>Heat sets a floor. At temperature T, random thermal kicks carry an energy of about kT, which at 15.4 millikelvin equals 0.32 GHz in frequency units. That's well below the qubit's main energies, though not negligible. Near freeze-out the problem energy is about 3.9 GHz, about 12 times larger, and the gap between the best answer and the next best is often far smaller than that.</p>
+<p>Magnetic noise is the other enemy, and flux qubits feel it more than most, because their state is a flux. Tiny magnetic defects on the metal surfaces flip at random and make the flux wander slowly, a pattern called 1/f noise after its spectrum. D-Wave's 2010 qubit measured about 1.3 millionths of a flux quantum of it, in the standard per-root-hertz units at 1 hertz.</p>
+<p>Stray fields from the outside world are blocked by shielding. The chip sits inside layers of magnetic shielding that hold the field below one nanotesla, and signals coming down the wires are filtered at several temperature stages on the way in.</p>
+<p>D-Wave says its Advantage2 qubits have twice the coherence of the previous generation and a 40% higher energy scale. Both serve the same goal, keeping the qubits' own energies well above the noise.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why not cool the chip even more?</p><p>Dilution refrigerators already run near their practical floor of a few millikelvin, and the chip's electrons stay a little warmer than the fridge, because heat leaks in through the wires and from the chip's own signals. Raising the qubits' energies is the easier lever.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does a noisy qubit give wrong answers?</p><p>It gives answers to a slightly different problem, because noise acts like small random changes in h and J. For many optimization uses that's tolerable. For precise physics simulations it's the main error to control.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if stray field is present while the chip cools?</p><p>When the metal turns superconducting, any field passing through it can get frozen into the wiring as trapped flux, shifting nearby qubits until the chip is warmed and cooled again. That's one reason the shielding has to be in place and working before cooldown.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>D-Wave keeps the magnetic field at the chip below one nanotesla, about 50,000 times weaker than the field in a typical room.</p></aside>
+<figure data-drawing="fig-12" id="fig-12"><svg viewBox="0 0 680 340" role="img" aria-label="A ladder of energies on a scale where each tick is ten times larger, from the problem energy at freeze-out up to room temperature. A slider sets the temperature, and a bar shows the thermal energy at that temperature climbing past the qubit's energies as it warms.">
+        <g id="a12-g"></g>
+        <text id="a12-r1" class="lb-s" x="40" y="304" dominant-baseline="central"></text>
+        <text id="a12-r2" class="lb" x="40" y="326" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="a12-v">Temperature</label><input id="a12-v" max="1" min="0" step="0.002" type="range" value="0.042"/><output for="a12-v" id="a12-out">15.4 mK</output></div>
+<ol class="script" hidden><li>A ladder of energies on a scale where each tick is ten times larger, from the problem energy at freeze-out up to room temperature.</li><li>The bar is the thermal energy kT at that temperature, and the rungs are energies that matter for the qubit.</li><li>Once heat passes a rung, it can scramble whatever that energy protects. At 1.73 K, heat carries about 36 GHz.</li><li>At 300 K, heat carries about 6,200 GHz. Niobium is no longer a superconductor, so there’s no qubit at all.</li></ol>
+<figcaption><strong>What to watch.</strong> Drag the temperature, or press the arrows to go from millikelvin to room temperature. The bar is the thermal energy kT at that temperature, and the rungs are energies that matter for the qubit. Once heat passes a rung, it can scramble whatever that energy protects. The problem-energy rung comes from D-Wave's published values, and the tunneling rung comes from the simplified model in step 8. The top two are textbook values.</figcaption></figure>

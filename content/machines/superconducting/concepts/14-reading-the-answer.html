@@ -1,0 +1,32 @@
+---
+title: Reading the answer
+mark: 11
+stamp: Lesson 11
+group: Chapter 4 · Using the qubit
+drawings: superconducting/kit superconducting/l11
+---
+
+<p class="lede">A computer is no use if you can't read its answer. A qubit is far too delicate to look at directly, so each one gets a small partner circuit, its readout resonator, whose ringing frequency moves a little up or a little down depending on whether the qubit is 0 or 1. This lesson derives how big that move is and shows how a faint microwave tone picks it up without flipping the qubit.</p>
+<p class="label">The idea in plain words</p>
+<p>You never look at the qubit itself. Next to each qubit on the chip sits its own readout resonator, the wiggly line you met in Lesson 9. It is a tiny coil-and-capacitor circuit that rings like a bell at about 7 GHz, well away from the qubit, which sits at 5.5 GHz in this lesson's example. The two are joined by a weak link, a small capacitor.</p>
+<p>Hang two swings side by side and join them with a weak spring. If they swing at very different rates, the spring hardly passes any energy between them. It only nudges each swing's rate a little, pushing the two rates apart. The qubit and its resonator do the same. The resonator's rate gets nudged up when the qubit is 0 and down when the qubit is 1. That nudge is called χ (the Greek letter chi, said "kai").</p>
+<p>To read the qubit, the electronics send a weak tone at 7 GHz along a line that runs past the resonator, and listen to what comes back. The reply comes back turned one way for 0 and the other way for 1. It is faint, so amplifiers in the fridge boost it on its way up from the chip, which sits at 0.01 K (10 mK). Slide g (the strength of the link) and Δ (how far apart the qubit and resonator are) in the picture below, and watch the two dips and the two replies move.</p>
+<figure data-drawing="fig-L11-m" id="fig-L11-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 290" role="img" aria-label="Left, how much of a tone gets past the readout resonator at each frequency near 7 gigahertz. There is a blue dip when the qubit is 0 and a gold dip when it is 1, 2 chi apart, with a probe line in the middle at 7.0000 gigahertz. Right, the two replies drawn as arrows, the same length and turned opposite ways. Sliders set the link g and the gap Delta."><g id="L11m-g"></g></svg><div class="ctrl">
+<label for="L11m-gs">Link g</label>
+<input id="L11m-gs" max="150" min="30" step="5" type="range" value="100"/>
+<output for="L11m-gs" id="L11m-go">100 MHz</output>
+<label for="L11m-ds">Gap Δ</label>
+<input id="L11m-ds" max="3" min="1" step="0.1" type="range" value="1.5"/>
+<output for="L11m-ds" id="L11m-do">1.5 GHz</output>
+</div><div class="live"><b id="L11m-r1"></b> <span id="L11m-r2"></span> </div>
+<ol class="script" hidden><li>Left, how much of a tone gets past the readout resonator at each frequency near 7 gigahertz. Each curve dips where the resonator rings. <b>χ = g² ÷ Δ = 0.1² ÷ 1.5 = 0.00667 GHz = 6.67 MHz. Qubit 0 puts the dip at 7.0067 GHz, qubit 1 at 6.9933 GHz.</b></li><li>A bigger link or a smaller gap makes χ bigger and pulls the dips further apart. <b>χ = g² ÷ Δ = 0.13² ÷ 1.0 = 0.0169 GHz = 16.9 MHz. Qubit 0 puts the dip at 7.0169 GHz, qubit 1 at 6.9831 GHz.</b></li><li><b>χ = g² ÷ Δ = 0.04² ÷ 2.5 = 0.00064 GHz = 0.640 MHz. Qubit 0 puts the dip at 7.0006 GHz, qubit 1 at 6.9994 GHz.</b> At the 7.0000 GHz probe both replies keep 13% of their size. The reply for 0 is turned −83° and the reply for 1 is turned +83°. The gap between the two arrow tips is 0.25, so they are hard to tell apart, because both dips sit almost on the probe.</li><li>The probe sits halfway between the dips, so both replies come back the same size and turned opposite ways (right). At the 7.0000 GHz probe both replies keep 80% of their size. The reply for 0 is turned −37° and the reply for 1 is turned +37°. The gap between the two arrow tips is 0.96, so they are easy to tell apart.</li></ol>
+<figcaption><strong>What to watch.</strong> The blue curve is the share of the probe that gets past when the qubit is 0, and the gold curve is the same for 1. Each curve dips where the resonator rings. The probe sits halfway between the dips, so both replies come back the same size and turned opposite ways (right). A bigger link or a smaller gap makes χ bigger and pulls the dips further apart. Each dip here is 10 MHz wide.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">A transmon has a third rung. Does that change χ?</p>
+<p>Yes, it makes χ smaller. The state |1, 1⟩ has a second partner, |2, 0⟩, where the qubit holds two quanta and the resonator none. Its energy is 2f<sub>q</sub> + α (Lesson 8), so with α = −0.25 GHz it sits 12.5 − 10.75 = 1.75 GHz below |1, 1⟩. The link to it is √2 g again, so it pushes |1, 1⟩ up by 2g² ÷ 1.75 = 0.0114 GHz. That partly undoes the 2χ push down. Redo <a href="maths-11.html#step-13">Step 13</a> with this extra push and the half-gap becomes g² ÷ Δ − g² ÷ (Δ + 0.25) = 6.667 − 5.714 = 0.952 MHz. A computer working out the whole ladder gives 0.94 MHz. So a transmon with these numbers shifts its resonator by about 1 MHz, and designers pick g and Δ with this in mind.</p>
+</aside>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">If the qubit is in an even mix of 0 and 1, which dip does the resonator show?</p>
+<p>Each shot, the reply settles into one cloud or the other at random, with the chances of the mix, and the qubit is left in the state that was read. Measuring forces the mix into one definite answer. You only see the 50/50 pattern after many shots. Try "Prepare a 50/50 mix" in the <a href="maths-11.html#step-15">Step 15</a> picture and watch the two clouds fill up evenly.</p>
+</aside>

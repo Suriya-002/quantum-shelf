@@ -1,0 +1,26 @@
+---
+title: Two qubits working together
+mark: 12
+stamp: Lesson 12
+group: Chapter 4 · Using the qubit
+drawings: superconducting/kit superconducting/l12
+---
+
+<p class="lede">One qubit on its own can't do much. Quantum programs get their power from gates between pairs of qubits, which let them share information and become entangled. This lesson derives how long the two basic two-qubit moves take, where the CZ gate's minus sign comes from, and what it costs when two qubits that must talk are not neighbors.</p>
+<p class="label">The idea in plain words</p>
+<p>Hang two pendulums side by side and join them with a spring. Start one swinging and hold the other still. The spring slowly passes the motion across, until the first pendulum stops and the second swings fully. Then the motion flows back. Two neighboring qubits on the chip, tuned to the same frequency and joined by a link, do the same with a single packet of energy. A 1 sitting in qubit A flows into qubit B, then back.</p>
+<p>A two-qubit gate is this flow, switched on for exactly the right time. The switch is a small adjustable circuit between the qubits called a tunable coupler. The gate most chips use, the CZ, uses a cleverer trip. When both qubits hold a 1, the pair can visit the qubit's third rung and come back, and it comes back with a minus sign. We write |11⟩ for “A holds 1 and B holds 1”, and |20⟩ for “A on its rung 2, B at 0”. That one minus sign, placed on just one of the four states, is enough to entangle two qubits.</p>
+<p>Only neighbors share a coupler, so a qubit that must talk to a far-away partner has its information walked across the chip, one swap at a time, and every swap adds a little error. All of this happens on a chip at 0.01 K (10 mK). Try the three settings in the picture below.</p>
+<figure data-drawing="fig-L12-m" id="fig-L12-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 290" role="img" aria-label="A small grid of qubits with two neighbors, A and B, joined by a coupler. With the coupler off nothing happens. In swap mode a 1 flows from A to B and back, and a graph traces the chance that B holds it. In CZ mode the state 1 1 makes one trip to 2 0 and back, and a dial shows its sign going from plus 1 to minus 1. A slider sets the link g."><g id="L12m-g"></g></svg><div class="ctrl">
+<span class="grp"><button aria-pressed="false" id="L12m-b0" type="button">Coupler off</button><button aria-pressed="true" id="L12m-b1" type="button">Swap a 1</button><button aria-pressed="false" id="L12m-b2" type="button">CZ on |11⟩</button></span>
+<label for="L12m-gs">Link g</label>
+<input id="L12m-gs" max="20" min="2" step="1" type="range" value="5"/>
+<output for="L12m-gs" id="L12m-go">5 MHz</output>
+</div><div class="live"><b id="L12m-r1"></b> <span id="L12m-r2"></span> </div>
+<ol class="script" hidden><li>A small grid of qubits with two neighbors, A and B, joined by a coupler.</li><li><b>Coupler off · the two qubits ignore each other.</b> The 1 stays in A. With the link switched off, nothing flows, whatever the two frequencies are.</li><li><b>Swap · with g = 5 MHz the 1 reaches B after 1 ÷ 4g = 50 ns.</b> At t = 50 ns, B holds the 1 with chance 100%. A and B are tuned to the same frequency, so the 1 flows across and back every 1 ÷ 2g = 100 ns.</li><li><b>Swap · with g = 5 MHz the 1 reaches B after 1 ÷ 4g = 50 ns.</b> At t = 100 ns, B holds the 1 with chance 0%. A and B are tuned to the same frequency, so the 1 flows across and back every 1 ÷ 2g = 100 ns.</li><li><b>CZ · with g = 5 MHz one full trip to |20⟩ and back takes 1 ÷ (2√2 g) = 70.7 ns.</b> At t = 35.4 ns the amount of |11⟩ is −0.00 and the chance of |20⟩ is 100%. A is tuned |α| = 250 MHz above B, so |11⟩ and |20⟩ are level.</li><li><b>CZ · with g = 5 MHz one full trip to |20⟩ and back takes 1 ÷ (2√2 g) = 70.7 ns.</b> Done. The coupler is off, and the pair is back in |11⟩ with a minus sign, −|11⟩. The amount of |11⟩ ended at cos π = −1.</li></ol>
+<figcaption><strong>What to watch.</strong> In swap mode the gold fill shows how likely each qubit is to hold the 1, and the graph traces B's chance against time in nanoseconds. In CZ mode the pair starts in |11⟩, visits |20⟩ (A on its rung 2) and returns. The graph traces the amount of |11⟩, and the meter under the grid shows it swinging from +1 down to −1. Time on the chip is slowed down tens of millions of times.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Is a CZ the same as a CNOT?</p>
+<p>They are cousins. A CNOT flips B when A is 1, and a CZ puts a minus sign on |11⟩. Put an H on B before and after a CZ and you get a CNOT (<a href="maths-12.html#step-17">Step 17</a>). Both can entangle a pair. Chips run whichever gate their hardware does best, called the native gate. IBM's Heron chips run CZ through their tunable couplers, so a compiler rebuilds every CNOT in your program as a CZ with pulses on B before and after.</p>
+</aside>

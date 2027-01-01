@@ -1,0 +1,35 @@
+---
+title: Swapping by measuring
+mark: 12
+stamp: Step 12 of 17
+group: Part 2 · Building and using one
+drawings: topological
+---
+
+<p class="core"><b class="label">Core idea</b>Moving halves around each other on a chip is hard, so Microsoft's design swaps them with measurements instead. Using a spare pair of halves, four pair measurements in a row have the same effect as one swap.</p>
+<div class="prose">
+<p>Here's the trick. Take a spare pair of halves, on spots 3 and 4, whose parity is known. Measure the parity of the half on spot 1 together with the half on spot 3. Afterward, the half on spot 4 plays the role the half on spot 1 used to play, as if it had jumped there. Nothing physically moved. The measurement changed which halves are paired.</p>
+<p>A swap needs three such jumps, the way code swaps two variables through a temporary one, <code>tmp = a; a = b; b = tmp</code>. In measurements, the sequence is spots 3 and 4 (to prepare the spare), then 1 and 3, then 2 and 3, then 3 and 4 again. The two roles end up exchanged, and the spare pair is back where it started.</p>
+<p>Each measurement gives a random answer, even or odd. The answers don't spoil the swap. They tell the classical computer which simple correction applies, a known flip that it tracks in software.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">If each measurement is random, how can the result be a precise gate?</p><p>The randomness only adds one of a few known flips, and the computer knows which one from the answers. It keeps a running record and accounts for the flips later, the same bookkeeping that error correction uses.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why not just move the halves?</p><p>Moving them means pushing the topological region along wires and through junctions, smoothly enough that nothing gets excited. That's possible in theory but hard to do quickly and cleanly. Measurements only need quantum dots switched on and off with voltage pulses.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if one measurement in the sequence comes out wrong?</p><p>Then the computer applies the wrong correction, and the swap acts as the wrong gate. Repeating measurements and checking that they agree helps, and error correction catches what's left. This is why the measurement error rate matters so much in this design.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Each swap by measurement takes four pair measurements. Microsoft's published roadmap names a two-qubit device for this as its second step, and no result from that device has been reported.</p></aside>
+<figure data-drawing="fig-12" id="fig-12"><svg viewBox="0 0 680 326" role="img" aria-label="Four spots. Spots 1 and 2 hold the qubit's halves, with roles A and B, and spots 3 and 4 hold a spare pair. Four measurements in a row light up pairs of spots, and each time one role jumps to a new spot. At the end, roles A and B have traded places.">
+        <line id="t12-ln" class="s-ice" stroke-width="5" stroke-linecap="round" opacity="0"/>
+        <circle id="t12-md" class="f-ice-soft s-ice" r="8" stroke-width="1.5" opacity="0"/>
+        <g id="t12-spots"></g>
+        <path id="t12-jp" class="s-ink2" fill="none" stroke-width="1.8" stroke-dasharray="5 4" opacity="0"/>
+        <path id="t12-jh" class="f-ink2" opacity="0"/>
+        <g id="t12-tok"></g>
+        <text class="lb-xs" x="150" y="286" text-anchor="middle" dominant-baseline="central">the qubit's halves</text>
+        <text class="lb-xs" x="310" y="286" text-anchor="middle" dominant-baseline="central">the spare pair</text>
+        <rect id="t12-hl" class="f-violet-soft" x="398" width="270" height="28" rx="6"/>
+        <g id="t12-list"></g>
+        <text class="lb-xs" x="410" y="236" dominant-baseline="central">the same idea in code</text>
+        <text class="lb-m" x="410" y="256" dominant-baseline="central">tmp = a; a = b; b = tmp</text>
+        <text id="t12-r1" class="lb-s" x="30" y="312" dominant-baseline="central"></text>
+      </svg>
+<ol class="script" hidden><li>Spots 1 and 2 hold the qubit's halves, playing roles A and B, and spots 3 and 4 are the spare pair.</li><li>Step 1 of 4. Measuring 3 and 4 gave odd, so the spare pair is in a known state.</li><li>Step 2 of 4. Measuring 1 and 3 gave odd, so A's role moves to spot 4.</li><li>Step 3 of 4. Measuring 2 and 3 gave even, so B's role moves to spot 1.</li><li>Step 4 of 4. Measuring 3 and 4 gave odd, so A's role moves to spot 2.</li><li>Done. A and B have traded places, which is a swap, and the spare pair is back on spots 3 and 4.</li></ol>
+<figcaption><strong>What to watch.</strong> Spots 1 and 2 hold the qubit's halves, playing roles A and B, and spots 3 and 4 are the spare pair. Each step measures the lit pair through a quantum dot, and one role jumps to a new spot (dashed arrow). After four measurements, A and B have traded places, which is a swap. Each measurement's answer is random and gets logged for correction.</figcaption></figure>

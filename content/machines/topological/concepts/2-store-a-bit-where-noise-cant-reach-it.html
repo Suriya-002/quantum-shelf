@@ -1,0 +1,41 @@
+---
+title: Store a bit where noise can't reach it
+mark: 1
+stamp: Step 1 of 17
+group: Part 1 · The idea
+drawings: topological
+---
+
+<p class="core"><b class="label">Core idea</b>Every qubit built so far keeps its state in one small place, so a disturbance at that place can change it. A topological qubit would split its state between two places far apart, and neither half alone would hold any information.</p>
+<div class="prose">
+<p>Think about what destroys a qubit. A stray electric field or a tiny magnet in a nearby atom acts locally, on whatever is within reach. In a superconducting circuit or a trapped ion, the whole state sits within that reach, so a local disturbance can nudge it, a little at a time, until the state is gone.</p>
+<p>Now picture a bit stored as one shared fact about two distant objects, and about neither one alone. Each object, looked at by itself, appears completely random. A disturbance near one of them finds nothing it can change, because the bit isn't a property of either end.</p>
+<p>The bit can change in only two ways. Something has to touch both ends at the same moment, or an electron has to enter from outside. Distance makes the first very rare, and cold helps against the second (steps 4 and 7).</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Isn't that what error correction already does?</p><p>It's the same idea in a different place. Error correction spreads one qubit's state across many physical qubits and keeps checking them, so no single error can read or change it. A topological qubit would get that protection from the material itself, with no checking. Microsoft's plan still adds error correction on top, but hopes to need far fewer physical qubits for each protected one.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">If no local probe can read the bit, how do you ever read it?</p><p>With a probe that touches both ends at once. Step 9 shows how a small quantum dot connected to two ends does that. The same rule that protects the bit from noise means reading it takes a connection made on purpose.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if a disturbance reaches the whole wire at once?</p><p>A change that spreads over the whole wire, such as a voltage shift across a region of the chip, can push the energies of the two possible states slightly apart. Then the balance between them slowly turns, and a stored superposition drifts. This is why the two ends must sit far apart compared with how far the wire's electrons stay linked, and step 4 shows how fast the leftover coupling falls with distance.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>In Microsoft's 2025 device, the two halves of each pair sat at the two ends of a wire about 3 micrometers long, roughly 30 times the width of a silicon quantum dot.</p></aside>
+<figure data-drawing="fig-1" id="fig-1"><svg viewBox="0 0 680 270" role="img" aria-label="Two panels hit by the same random noise. Left: a qubit stored in one spot, whose state arrow gets knocked around by nearby noise. Right: the same bit split between the two ends of a wire, which no single kick changes.">
+        <rect class="f-panel s-line" x="16" y="12" width="318" height="246" rx="10" stroke-width="1"/>
+        <rect class="f-panel s-line" x="346" y="12" width="318" height="246" rx="10" stroke-width="1"/>
+        <text class="lb-s" x="30" y="34" dominant-baseline="central">Stored in one spot</text>
+        <text class="lb-xs" x="30" y="52" dominant-baseline="central">the whole state in one place</text>
+        <text class="lb-s" x="360" y="34" dominant-baseline="central">Split between two ends</text>
+        <text class="lb-xs" x="360" y="52" dominant-baseline="central">half the state at each end of a wire</text>
+        <circle class="f-ice-soft s-ice" cx="175" cy="146" r="30" stroke-width="1.5"/>
+        <line id="t1-arr" class="s-ice-strong" stroke-width="3" stroke-linecap="round"/>
+        <circle id="t1-tip" class="f-ice-strong" r="4"/>
+        <line class="s-violet" x1="400" y1="150" x2="610" y2="150" stroke-width="10" stroke-linecap="round" opacity="0.28"/>
+        <path class="s-violet" d="M400 136 Q505 66 610 136" fill="none" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <text class="lb-xs tc-violet" x="505" y="92" text-anchor="middle" dominant-baseline="central">shared state: even</text>
+        <circle id="t1-h1" class="f-violet" cx="400" cy="150" r="9"/>
+        <circle id="t1-h2" class="f-violet" cx="610" cy="150" r="9"/>
+        <text class="lb-xs" x="400" y="174" text-anchor="middle" dominant-baseline="central">half</text>
+        <text class="lb-xs" x="610" y="174" text-anchor="middle" dominant-baseline="central">half</text>
+        <g id="t1-k"></g>
+        <text id="t1-r1" class="lb-s" x="30" y="232" dominant-baseline="central"></text>
+        <text id="t1-r2" class="lb-s" x="360" y="232" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="t1-v">Noise</label><input id="t1-v" max="3" min="0.3" step="0.1" type="range" value="1.2"/><output for="t1-v" id="t1-out">1.2 kicks/s</output></div>
+<ol class="script" hidden><li>Orange flashes are bits of local noise landing at random, at the same spots in both panels.</li><li>On the left, the qubit sits in one place, and flashes that land near it knock its state arrow around.</li><li>On the right, the same bit is split between the two ends of a wire, and flashes near either end change nothing.</li><li>Drag the slider to make the noise heavier.</li></ol>
+<figcaption><strong>What to watch.</strong> Orange flashes are bits of local noise landing at random, at the same spots in both panels. On the left, the qubit sits in one place, and flashes that land near it knock its state arrow around. On the right, the same bit is split between the two ends of a wire, and flashes near either end change nothing. Drag the slider to make the noise heavier. The noise is illustrative.</figcaption></figure>

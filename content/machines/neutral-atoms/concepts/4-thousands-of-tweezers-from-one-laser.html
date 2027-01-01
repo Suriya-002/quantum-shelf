@@ -1,0 +1,35 @@
+---
+title: Thousands of tweezers from one laser
+mark: 3
+stamp: Step 3 of 17
+group: Part 1 · How it works
+drawings: neutral-atoms
+---
+
+<p class="core"><b class="label">Core idea</b>Machines don't use one laser per atom. A single powerful laser reflects off a screen of tiny pixels that reshapes its light into thousands of spots, in whatever pattern the computer chooses.</p>
+<div class="prose">
+<p>The screen is called a spatial light modulator. Each of its pixels delays the light that hits it by a slightly different amount. Right after the screen that does nothing you could see, but when a lens focuses the reshaped light, the delays add up into bright spots exactly where the computer wants them. It works like a hologram, calculated fresh for each pattern.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">So is there a separate laser for each atom?</p><p>No. One laser beam is split into all the spots. Caltech's 6,100-atom array used a single laser split into about 12,000 tweezers. What has to grow is the laser's power. Each spot needs a few milliwatts, so 10,000 spots need tens of watts of very steady light.</p></aside>
+<p>Because the pattern is just a picture on the screen, the spots can form a square grid, a triangular grid, rings or any custom shape. That freedom matters in analog mode (step 15), where the shape of the pattern is part of the problem being solved.</p>
+<p>A second device makes spots that can move. In an acousto-optic deflector, sound waves inside a crystal bend a laser beam, and changing the pitch of the sound changes the angle, which slides the spot sideways. These moving tweezers drag atoms around in step 4 and step 12.</p>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if some spots come out brighter than others?</p><p>Atoms in brighter spots sit in deeper bowls and get bigger shifts to their energy levels, which throws off their timing. So machines photograph the spots to measure each one's brightness, then adjust the picture on the screen, repeating until the spots match to within a percent or two.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Can the spots be stacked in 3D?</p><p>Yes. Teams have arranged atoms in 3D patterns, including a 2025 result from USTC in China. Three dimensions are harder to image and control, because a camera sees one sharp layer at a time, so most machines stick to flat grids.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>In June 2026, a team at Tsinghua University reported a 135-by-135 grid of 18,225 spots holding about 11,000 atoms at once. Instead of a pixel screen, they used a metasurface, a flat sheet of tiny structures that shapes the light.</p></aside>
+<figure data-drawing="fig-3" id="fig-3"><svg viewBox="0 0 680 290" role="img" aria-label="A laser beam reflects off a pixel screen, passes through a lens and forms a pattern of 49 spots of light. When the picture on the screen changes, the spots slide into a new pattern: a square grid, a triangular grid or rings.">
+        <g class="bx"><rect class="kraft" x="16" y="122" width="92" height="40" rx="8"/><text class="lb-s on-kraft" x="62" y="142" text-anchor="middle" dominant-baseline="central">Laser</text></g>
+        <rect class="f-heat" x="108" y="134" width="92" height="16" opacity="0.25"/>
+        <g id="n3-slm"></g>
+        <rect class="s-ink3" x="200" y="78" width="64" height="128" fill="none" stroke-width="1"/>
+        <text class="lb" x="232" y="224" text-anchor="middle" dominant-baseline="central">pixel screen</text>
+        <polygon class="f-heat" points="264,92 264,192 350,216 350,68" opacity="0.18"/>
+        <ellipse class="f-ice-soft s-ice" cx="358" cy="142" rx="9" ry="76" stroke-width="1.5"/>
+        <text class="lb" x="358" y="236" text-anchor="middle" dominant-baseline="central">lens</text>
+        <polygon class="f-heat" points="367,70 367,214 440,244 440,40" opacity="0.1"/>
+        <text class="lb" x="550" y="22" text-anchor="middle" dominant-baseline="central">where the atoms will sit</text>
+        <rect class="f-sub" x="440" y="36" width="220" height="212" rx="10"/>
+        <g id="n3-spots"></g>
+        <text id="n3-count" class="lb" x="550" y="268" text-anchor="middle" dominant-baseline="central">49 spots of light from one laser</text>
+      </svg><div class="ctrl"><button aria-pressed="true" id="n3-p0" type="button">Square grid</button><button aria-pressed="false" id="n3-p1" type="button">Triangles</button><button aria-pressed="false" id="n3-p2" type="button">Rings</button></div>
+<ol class="script" hidden><li>A laser beam reflects off a pixel screen, passes through a lens and forms a pattern of 49 spots of light.</li><li>The laser reflects off the pixel screen, and a lens focuses the light into spots where the atoms will sit.</li><li>Each time the picture on the screen changes, the spots slide into a new pattern. Triangles</li><li>Rings</li><li>Square grid</li></ol>
+<figcaption><strong>What to watch.</strong> The laser reflects off the pixel screen, and a lens focuses the light into spots where the atoms will sit. Each time the picture on the screen changes, the spots slide into a new pattern. Pick a pattern yourself with the buttons.</figcaption></figure>

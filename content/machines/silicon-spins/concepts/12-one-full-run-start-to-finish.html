@@ -1,0 +1,53 @@
+---
+title: One full run, start to finish
+mark: 11
+stamp: Step 11 of 17
+group: Part 1 · How it works
+drawings: silicon-spins
+---
+
+<p class="core"><b class="label">Core idea</b>A run loads one spin-down electron into each dot, turns spins with microwave pulses, links neighbors with barrier pulses and finally converts each spin to charge to read it. Then the machine does it all again, thousands of times.</p>
+<div class="prose">
+<p>A compiler first turns your circuit into a schedule of voltage pulses and microwave bursts, each aimed at specific gates. On every run, the plungers load each dot with a spin-down electron, which sets every qubit to 0. Microwave bursts at each spin's frequency do the single-qubit gates, and short pulses on the barriers switch exchange on for the two-qubit gates.</p>
+<p>At the end, the plungers shift each dot into its reading position, and the sensors watch for blips. Because every result is random, the machine repeats the run thousands of times and reports how often each answer came up.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">How long does one run take?</p><p>Gates take tens of nanoseconds to a few microseconds each. Readout is usually the slow part, at about 1 to 100 microseconds per qubit, so a whole run often finishes in well under a millisecond.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why repeat it thousands of times?</p><p>Each run gives one random outcome. Only the pattern across many runs shows the answer, the same as on every other kind of quantum computer.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if a qubit's frequency drifts during the day?</p><p>Then pulses tuned in the morning miss by the afternoon. Machines track each qubit's frequency between runs and retune automatically, and keeping hundreds of qubits tuned at once is a big part of the scaling challenge.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Two-qubit gates in silicon take roughly 10 to 200 nanoseconds.</p></aside>
+<figure data-drawing="fig-11" id="fig-11"><svg viewBox="0 0 680 320" role="img" aria-label="A schedule for two qubits with lanes for plunger A, plunger B, the barrier, the microwaves and the sensor. A playhead moves across as electrons are loaded, spins are turned, the barrier links them and the sensor reads them. Dials on the right show each qubit's arrow, and results are logged below.">
+        <g id="q11-lanes"></g>
+        <line id="q11-ph" class="s-gold" y1="40" y2="246" stroke-width="2"/>
+        <circle class="s-ink3" cx="600" cy="92" r="30" fill="none" stroke-width="1"/>
+        <line class="s-ink3" x1="600" y1="62" x2="600" y2="122" stroke-width="0.8" stroke-dasharray="3 3"/>
+        <text class="lb-m" x="600" y="54" text-anchor="middle" dominant-baseline="central">1</text>
+        <text class="lb-m" x="600" y="131" text-anchor="middle" dominant-baseline="central">0</text>
+        <text class="lb-s" x="556" y="92" text-anchor="end" dominant-baseline="central">A</text>
+        <line id="q11-aA" class="s-violet" x1="600" y1="92" x2="600" y2="116" stroke-width="2.5" stroke-linecap="round"/>
+        <circle id="q11-tA" class="f-violet" cx="600" cy="116" r="3.5"/>
+        <circle class="s-ink3" cx="600" cy="202" r="30" fill="none" stroke-width="1"/>
+        <line class="s-ink3" x1="600" y1="172" x2="600" y2="232" stroke-width="0.8" stroke-dasharray="3 3"/>
+        <text class="lb-m" x="600" y="164" text-anchor="middle" dominant-baseline="central">1</text>
+        <text class="lb-m" x="600" y="241" text-anchor="middle" dominant-baseline="central">0</text>
+        <text class="lb-s" x="556" y="202" text-anchor="end" dominant-baseline="central">B</text>
+        <line id="q11-aB" class="s-violet" x1="600" y1="202" x2="600" y2="226" stroke-width="2.5" stroke-linecap="round"/>
+        <circle id="q11-tB" class="f-violet" cx="600" cy="226" r="3.5"/>
+        <path id="q11-ent" class="s-violet" d="M632 96 Q660 147 632 198" fill="none" stroke-width="2" stroke-dasharray="4 3" opacity="0"/>
+        <text id="q11-entl" class="lb-xs tc-violet" x="600" y="147" text-anchor="middle" dominant-baseline="central" opacity="0">entangled</text>
+        <text id="q11-log" class="lb" x="40" y="278" dominant-baseline="central"></text>
+        <text id="q11-cnt" class="lb-xs" x="40" y="302" dominant-baseline="central"></text>
+      </svg><div class="live"><span id="q11-status"></span> </div>
+<ol class="script" hidden><li>A schedule for two qubits with lanes for plunger A, plunger B, the barrier, the microwaves and the sensor.</li><li>Plunger pulses pull one spin-down electron into each dot, so both qubits start at 0.</li><li>Microwave bursts at each spin's frequency tip both arrows into superpositions.</li><li>A barrier pulse turns exchange on, which entangles the two qubits.</li><li>One more microwave burst finishes the circuit.</li><li>The plungers move each dot to its reading position, and the sensor checks for blips.</li><li>This run gave 00.</li></ol>
+<figcaption><strong>What to watch.</strong> The playhead moves across the schedule for two qubits. Plunger pulses load the electrons and microwave bursts turn each spin. A barrier pulse then links them, before the plungers move to the reading position and the sensor checks for blips. This program entangles the two qubits, so the results come out 00 or 11, apart from the occasional error.</figcaption></figure>
+<div class="recap">
+<p class="label">Let me get this straight</p>
+<ol>
+<li>Each qubit is one electron, held by gate voltages in a tiny pocket called a quantum dot.</li>
+<li>Spin down is 0 and spin up is 1, and a magnet around the chip sets the gap between them.</li>
+<li>Microwaves at a spin's own frequency turn it, and each spin's slightly different frequency lets the machine pick which one.</li>
+<li>Lowering the wall between two dots lets their electrons overlap, and that exchange makes two-qubit gates.</li>
+<li>Reading converts spin into charge. A spin-up electron hops out, and a sensor sees the blip.</li>
+<li>Purified silicon-28 removes most magnetic noise, which leaves electric noise and valleys as the main problems.</li>
+<li>The chips usually run at about 0.01 to 0.1 K, though good qubits have now run above 1 K.</li>
+</ol>
+</div>

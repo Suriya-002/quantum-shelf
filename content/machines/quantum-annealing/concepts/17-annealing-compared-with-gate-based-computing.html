@@ -1,0 +1,43 @@
+---
+title: Annealing compared with gate-based computing
+mark: 16
+stamp: Step 16 of 16
+group: Quantum annealing, part 2 · Running it on a real machine
+drawings: annealing
+---
+
+<p class="core"><b class="label">Core idea</b>An annealer and a gate-based machine can use the same kind of superconducting chip. They differ in what they do with it. One sweeps energies smoothly to find low-energy states, and the other runs precise gates that, with error correction, can run any quantum algorithm.</p>
+<div class="prose">
+<p>An annealer's controls are a few slow, smooth ramps applied to every qubit at once, plus the biases and couplings you set. A gate-based machine fires fast pulses at chosen qubits in a precise order. That difference is why annealers reached thousands of qubits years before gate-based machines did. They ask much less of each qubit.</p>
+<p>It's also why the two aren't directly comparable. Annealers return samples of low-energy states. Gate-based machines can, in principle, run Shor's factoring algorithm or simulate molecules, and they're the ones with an error-correction roadmap.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Do the two compete?</p><p>For optimization, yes, both are chasing the same classical benchmarks. For factoring or chemistry, only gate-based machines apply.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>D-Wave's Advantage2 has more than 4,400 qubits, while the largest gate-based machines in this series range from about 100 to over 1,000. The counts aren't comparable, because the qubits do different jobs.</p></aside>
+<figure data-drawing="fig-16" id="fig-16"><svg viewBox="0 0 680 300" role="img" aria-label="Two panels. On the left, an annealer, where two smooth ramps control every qubit at once and a grid of qubits goes from blurred to sharp, giving one low-energy sample per run. On the right, a gate-based machine, where gate pulses move along three qubit lines and give the result of an algorithm.">
+        <rect class="f-violet-soft s-violet" x="16" y="12" width="318" height="276" rx="10" stroke-width="1"/>
+        <rect class="f-panel s-line" x="346" y="12" width="318" height="276" rx="10" stroke-width="1"/>
+        <text class="lb-s" x="30" y="34" dominant-baseline="central">Quantum annealer</text>
+        <text class="lb-xs" x="30" y="52" dominant-baseline="central">two smooth ramps act on every qubit at once</text>
+        <text class="lb-s" x="360" y="34" dominant-baseline="central">Gate-based machine</text>
+        <text class="lb-xs" x="360" y="52" dominant-baseline="central">precise pulses hit chosen qubits in order</text>
+        <g id="a16-l"></g>
+        <g id="a16-r"></g>
+        <text class="lb-xs" x="175" y="270" text-anchor="middle" dominant-baseline="central">output, one low-energy sample per run</text>
+        <text class="lb-xs" x="505" y="270" text-anchor="middle" dominant-baseline="central">output, an algorithm's result</text>
+      </svg>
+<ol class="script" hidden><li>Two panels.</li><li>On the left, a falling ramp (transverse field) and a rising one (problem) drive nine qubits from blurred to settled.</li><li>On the right, gate pulses travel along three qubit lines, and their order is the program.</li></ol>
+<figcaption><strong>What to watch.</strong> On the left, a falling ramp (transverse field) and a rising one (problem) drive nine qubits from blurred to settled. On the right, gate pulses travel along three qubit lines, and their order is the program.</figcaption></figure>
+<div class="cmp-wrap">
+<table class="cmp cmp3">
+<thead><tr><th scope="col"></th><th scope="col">Quantum annealer (D-Wave)</th><th scope="col">Gate-based quantum computer</th><th scope="col">Classical heuristics (CPUs and GPUs)</th></tr></thead>
+<tbody>
+<tr><th scope="row">What it does</th><td>Finds low-energy states of an Ising problem</td><td>Runs any quantum circuit, in principle</td><td>Searches for good answers with methods like simulated annealing and parallel tempering</td></tr>
+<tr><th scope="row">How it's controlled</th><td>Smooth global ramps, plus programmed biases and couplings</td><td>Precise pulses on individual qubits</td><td>Software</td></tr>
+<tr><th scope="row">Output</th><td>Samples, one per run, weighted toward low energy</td><td>Measurement results of the circuit</td><td>Best answer found, sometimes with a proof of optimality</td></tr>
+<tr><th scope="row">Size today</th><td>4,400+ qubits on Advantage2, 5,000+ on Advantage</td><td>About 100 to over 1,000 qubits</td><td>Millions of variables</td></tr>
+<tr><th scope="row">Error correction</th><td>No standard scheme; partial error suppression shown</td><td>Demonstrated in small form, central to roadmaps</td><td>Not needed</td></tr>
+<tr><th scope="row">Strongest results</th><td>Simulating quantum magnets; disputed advantage claims</td><td>Error correction below threshold; simulation benchmarks</td><td>The baseline every quantum claim is measured against</td></tr>
+<tr><th scope="row">Biggest weak spot</th><td>No accepted speedup on practical problems</td><td>Too few good qubits for most useful algorithms so far</td><td>Exponentially hard instances stay hard</td></tr>
+</tbody>
+</table>
+</div>

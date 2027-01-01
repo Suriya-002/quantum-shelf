@@ -1,0 +1,133 @@
+---
+title: Deriving f = 1 ÷ (2π√(LC))
+lesson: The circuit is an electrical pendulum
+drawings: superconducting/kit superconducting/l6
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip odd big"><span><i>f</i> = <span class="fr"><span>1</span><span>2π<span class="sq"><span><i>LC</i></span></span></span></span>&nbsp;&nbsp;&nbsp; and &nbsp;&nbsp;&nbsp;<i>E<sub>n</sub></i> = (<i>n</i> + ½) <i>hf</i></span></div>
+<p class="label">On the board</p>
+<p>We start from what a capacitor and a coil do, the power rule P = V × I from Lesson 4, and the turning wheel of doc 1. Every step makes one small move.</p>
+<h2 class="heads">Part A · The two parts and their energy</h2>
+<h2>Step 1 · A capacitor stores charge</h2>
+<p>A capacitor is two metal plates with a thin gap between them. Push some charge q onto one plate, and the same amount of opposite charge gathers on the other. Now there is a voltage V between the plates, a push that would drive the charge back round a wire. Twice the charge gives twice the voltage, like water in a straight-sided tank, where twice the water stands twice as high. So q ÷ V is a fixed number for each capacitor. We call it the capacitance, C.</p>
+<div class="slip" id="r-1"><span><i>C</i> = <span class="fr"><span><i>q</i></span><span><i>V</i></span></span></span><b>(1)</b></div>
+<p>To get V by itself, multiply both sides by V, then divide both sides by C.</p>
+<div class="slip odd"><span><i>V</i> = <span class="fr"><span><i>q</i></span><span><i>C</i></span></span></span></div>
+<p>Charge is counted in coulombs (C, upright) and voltage in volts, so capacitance is in coulombs per volt, called farads (F). A qubit's capacitor is about 100 fF, where one femtofarad, 1 fF, is 10⁻¹⁵ F.</p>
+<p class="chk"><b>Check with numbers.</b> 100 fF holding 1.6 × 10⁻¹⁸ C, about 10 electrons' worth, has V = 1.6 × 10⁻¹⁸ ÷ 10⁻¹³ = 1.6 × 10⁻⁵ V, which is 16 µV.</p>
+<h2>Step 2 · A coil fights changes in its current</h2>
+<p>A coil is a wire wound into loops. A current through it builds a magnetic field. While the current is changing, the coil makes a voltage that pushes against the change, and a steady current gets no push back at all. The faster the current changes, the harder the push. A heavy cart behaves the same way. It is hard to get moving and hard to stop, yet once it rolls it keeps going.</p>
+<p>We write δI for a small change in current during a short time δt. The Greek letter δ (delta) means "a tiny bit of", as in doc 1, Toolkit A9 (area by strips). The push back is</p>
+<div class="slip" id="r-2"><span><i>V</i> = <i>L</i> × <span class="fr"><span>δ<i>I</i></span><span>δ<i>t</i></span></span></span><b>(2)</b></div>
+<p>L is the inductance, measured in henries (H). A qubit-sized coil is about 10 nH, where one nanohenry, 1 nH, is 10⁻⁹ H.</p>
+<p class="chk"><b>Check with numbers.</b> A 10 nH coil whose current rises by 1 nA in 1 ns pushes back with V = 10⁻⁸ × (10⁻⁹ ÷ 10⁻⁹) = 10⁻⁸ V, which is 10 nV.</p>
+<figure data-drawing="fig-L6-s1" id="fig-L6-s1"><p class="fig-tag">Picture for steps 1 and 2</p>
+<svg viewBox="0 0 680 250" role="img" aria-label="Capacitor view. Charges are added one by one to two plates, and a graph of voltage against charge rises in equal steps along a straight line. Coil view. The current in a coil goes up and later comes down, and a second graph shows the push-back voltage, which is there only while the current is changing."><g id="L6s1-g"></g></svg><div class="ctrl"><span class="grp"><button aria-pressed="true" id="L6s1-b0" type="button">Capacitor</button><button aria-pressed="false" id="L6s1-b1" type="button">Coil</button></span></div><div class="live"><b id="L6s1-r1"></b> <span id="L6s1-r2"></span> </div>
+<ol class="script" hidden><li>Capacitor view.</li><li><b>Each extra charge raises the voltage by the same step.</b> So voltage against charge is a straight line, V = q ÷ C. Here C = 50 fF, so each electron adds 3.2 µV.</li><li><b>The coil pushes back only while the current is changing.</b> The current is rising, so the coil pushes against it. A faster rise would mean a bigger push.</li><li>The current is steady, so δI = 0 and the push back is 0.</li><li>The current is falling, so the coil pushes the other way, trying to keep it going.</li><li>No current and no change, so no push.</li></ol>
+</figure>
+<h2>Step 3 · The energy in a capacitor is an area</h2>
+<p>To charge a capacitor, carry charge from one plate to the other a little at a time. <a href="maths-4.html">Lesson 4</a> gave the power as P = V × I, and current I is charge per second. So in a short time δt you spend energy V × I × δt, which is V times the small charge δq = I × δt that you moved.</p>
+<div class="slip odd"><span>energy for one small bit = <i>V</i> × δ<i>q</i></span></div>
+<p>At first the plates are empty, V = 0, and the first bits cost nothing. As charge piles up, V = q ÷ C grows in a straight line, and each new bit costs more. Draw V against q. Each bit's cost V × δq is a thin strip under the line, V tall and δq wide. Adding up the strips gives the area under the line (doc 1, Toolkit A9). The line runs from 0 up to V = Q ÷ C when the charge reaches Q, so the area is a triangle, half of base times height.</p>
+<div class="slip"><span><i>U<sub>C</sub></i> = ½ × <i>Q</i> × <span class="fr"><span><i>Q</i></span><span><i>C</i></span></span></span></div>
+<p>Q = CV turns it into a second form, because Q² ÷ 2C = C²V² ÷ 2C = ½CV².</p>
+<div class="slip odd big" id="r-3"><span><i>U<sub>C</sub></i> = <span class="fr"><span><i>Q</i><sup>2</sup></span><span>2<i>C</i></span></span> = ½<i>CV</i><sup>2</sup></span><b>(3)</b></div>
+<p class="chk"><b>Check with numbers.</b> 1.6 × 10⁻¹⁸ C on 100 fF stores (1.6 × 10⁻¹⁸)² ÷ (2 × 10⁻¹³) = 2.56 × 10⁻³⁶ ÷ (2 × 10⁻¹³) = 1.28 × 10⁻²³ J.</p>
+<figure data-drawing="fig-L6-s3" id="fig-L6-s3"><p class="fig-tag">Picture for steps 3 and 4</p>
+<svg viewBox="0 0 680 260" role="img" aria-label="A graph of voltage against charge, a straight line from zero. Thin strips under it each stand for the energy of one small bit of charge, and together they fill a triangle of area one half Q times Q over C. Then the same is done for a coil, with L times I against I, filling a triangle of area one half L I squared."><g id="L6s3-g"></g></svg><div class="live"><b id="L6s3-r1"></b> <span id="L6s3-r2"></span> </div>
+<ol class="script" hidden><li><b>For a capacitor, the voltage grows in a straight line with the charge.</b> V = q ÷ C, from 0 when empty up to Q ÷ C when it holds Q.</li><li><b>Carrying one small bit of charge δq across costs V × δq.</b> That is a thin strip under the line, V tall and δq wide. The bits get dearer as the voltage grows.</li><li><b>Thinner and thinner strips fill the triangle under the line.</b> Its area is half of base times height, ½ × Q × Q ÷ C = Q² ÷ 2C. That is equation (3).</li><li><b>For a coil, draw L × I against the current I.</b> It is a straight line too, from 0 up to L × I when the current reaches I.</li><li><b>Raising the current by a small δI costs L × I × δI.</b> Each strip is L × I tall and δI wide, the energy for one small rise.</li><li><b>The strips fill a triangle again.</b> Its area is ½ × I × LI = ½LI². That is equation (4).</li></ol>
+</figure>
+<h2>Step 4 · The energy in a coil is an area too</h2>
+<p>Now raise the current in a coil from 0 to I. While it rises, the coil pushes back with V = L × δI ÷ δt by (2), so you keep spending energy. In a short time δt that energy is V × I × δt.</p>
+<div class="slip"><span><i>V</i> × <i>I</i> × δ<i>t</i> = <i>L</i> × <span class="fr"><span>δ<i>I</i></span><span>δ<i>t</i></span></span> × <i>I</i> × δ<i>t</i> = <i>L</i> × <i>I</i> × δ<i>I</i></span></div>
+<p>The δt on top and bottom cancels. Each small rise δI costs L × I × δI, a thin strip L × I tall and δI wide. Draw L × I against I. It is a straight line again, and its strips fill a triangle whose base is I and whose height is L × I.</p>
+<div class="slip odd big" id="r-4"><span><i>U<sub>L</sub></i> = ½ × <i>I</i> × <i>LI</i> = ½<i>LI</i><sup>2</sup></span><b>(4)</b></div>
+<p class="chk"><b>Check with numbers.</b> 10 nH carrying 50 nA stores ½ × 10⁻⁸ × (5 × 10⁻⁸)² = ½ × 10⁻⁸ × 2.5 × 10⁻¹⁵ = 1.25 × 10⁻²³ J.</p>
+<h2 class="heads">Part B · The slosh and its frequency</h2>
+<h2>Step 5 · Join them, and the energy sloshes</h2>
+<p>Charge the capacitor and join it to the coil in a loop. The charge pours out through the coil as a current. When the capacitor is empty, the coil won't let the current stop suddenly, so it keeps flowing and charges the capacitor the other way round. Then everything runs backwards, again and again, like the pendulum in <a href="concepts-8.html#fig-L6-m">the main animation</a>. In a superconductor no energy turns into heat (<a href="maths-4.html">Lesson 4</a>), so the total stays the same.</p>
+<div class="slip" id="r-5"><span><span class="fr"><span><i>q</i><sup>2</sup></span><span>2<i>C</i></span></span> + ½<i>LI</i><sup>2</sup> = the same at every moment</span><b>(5)</b></div>
+<h2>Step 6 · The charge swings like a point on a wheel</h2>
+<p>A smooth swing like this has the shape traced by a point going steadily round a wheel (doc 1, Toolkit A3, Step 14, a turning wheel draws a sine wave). Take a wheel of radius Q and a point that starts at the top. When the wheel has turned by an angle θ from the top, the point's height above the center is Q cos θ, because for a stick of length Q tipped θ from upright, the upright part is Q cos θ. Let the height stand for the charge on the top plate. We start the clock with the capacitor full, so q = Q.</p>
+<p>The wheel turns f times each second, and one full turn is 2π radians (doc 1, Toolkit A3). So after a time t it has turned θ = 2πft.</p>
+<div class="slip odd big" id="r-6"><span><i>q</i> = <i>Q</i> cos(2π<i>ft</i>)</span><b>(6)</b></div>
+<p>We take this wheel shape as the shape of the swing. Step 10 checks that it keeps the total energy fixed, as (5) demands.</p>
+<p class="chk"><b>Check with numbers.</b> At t = 0, cos 0 = 1, so q = Q and the capacitor is full. A quarter turn later θ = π ÷ 2 and cos(π ÷ 2) = 0, so it is empty. After half a turn cos π = −1, and the charge has swapped plates.</p>
+<h2>Step 7 · The biggest current is the point's speed</h2>
+<p>Current is how fast the charge changes. In the wheel picture, that is how fast the point's height changes. The point travels once round the rim, a distance 2πQ, in every turn, and it makes f turns each second, so its speed is 2πQ × f. Its height changes fastest as it passes the side of the wheel, where it moves straight down. There the height changes at the point's full speed.</p>
+<div class="slip big" id="r-7"><span><i>I</i><sub>max</sub> = 2π<i>f</i> × <i>Q</i></span><b>(7)</b></div>
+<p>That happens a quarter turn after the start, just as the capacitor runs empty.</p>
+<figure data-drawing="fig-L6-s6" id="fig-L6-s6"><p class="fig-tag">Picture for steps 6, 7 and 8</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A point turns round a wheel of radius Q, starting at the top. Its height is drawn against time and makes the curve q = Q cos 2 pi f t. An arrow shows its speed, 2 pi f Q. At the side of the wheel it moves straight down, so the height falls at full speed, the biggest current. Small bars show all the energy in the capacitor at the start and all in the coil a quarter turn later."><g id="L6s6-g"></g></svg><div class="live"><b id="L6s6-r1"></b> <span id="L6s6-r2"></span> </div>
+<ol class="script" hidden><li><b>The point starts at the top of a wheel of radius Q.</b> Its height is the charge on the top plate, so q = Q and the capacitor is full.</li><li><b>As the wheel turns, the height traces q = Q cos(2πft).</b> A quarter turn brings the height to 0, and half a turn brings it to −Q. One full turn brings it back to Q.</li><li><b>The point walks once round the rim, 2πQ, in every turn.</b> It makes f turns each second, so its speed is 2πQ × f.</li><li><b>At the side of the wheel the point moves straight down.</b> Its height, the charge, changes at the full speed, so the current is at its biggest, 2πfQ. The capacitor is empty, q = 0.</li><li><b>All the energy starts in the capacitor, and a quarter turn later it is all in the coil.</b> No energy is lost, so Q² ÷ 2C = ½L(2πfQ)², which is equation (8).</li></ol>
+</figure>
+<h2>Step 8 · All in the capacitor, then all in the coil</h2>
+<p>At the start the capacitor is full and no current flows, so by (3) all the energy is in the capacitor, Q² ÷ 2C. A quarter turn later the capacitor is empty and the current is I<sub>max</sub>, so by (4) all the energy is in the coil, ½L × I<sub>max</sub>². By (5) the two are equal. Put (7) in for I<sub>max</sub>.</p>
+<div class="slip odd" id="r-8"><span><span class="fr"><span><i>Q</i><sup>2</sup></span><span>2<i>C</i></span></span> = ½<i>L</i> × (2π<i>fQ</i>)<sup>2</sup></span><b>(8)</b></div>
+<h2>Step 9 · Cancel, then solve for f</h2>
+<p>Multiply both sides of (8) by 2. On the right, (2πfQ)² = (2πf)² × Q², since a square of a product is the product of the squares.</p>
+<div class="slip"><span><span class="fr"><span><i>Q</i><sup>2</sup></span><span><i>C</i></span></span> = <i>L</i> × (2π<i>f</i>)<sup>2</sup> × <i>Q</i><sup>2</sup></span></div>
+<p>Divide both sides by Q². The charge drops out, so the frequency doesn't depend on how much charge you start with, just as a pendulum's swing time hardly depends on how far you pull it.</p>
+<div class="slip odd"><span><span class="fr"><span>1</span><span><i>C</i></span></span> = <i>L</i> × (2π<i>f</i>)<sup>2</sup></span></div>
+<p>Divide both sides by L.</p>
+<div class="slip" id="r-9"><span>(2π<i>f</i>)<sup>2</sup> = <span class="fr"><span>1</span><span><i>LC</i></span></span></span><b>(9)</b></div>
+<p>Take the square root of both sides, then divide both sides by 2π.</p>
+<div class="slip odd"><span>2π<i>f</i> = <span class="fr"><span>1</span><span><span class="sq"><span><i>LC</i></span></span></span></span></span></div>
+<div class="slip big" id="r-10"><span><i>f</i> = <span class="fr"><span>1</span><span>2π<span class="sq"><span><i>LC</i></span></span></span></span></span><b>(10)</b></div>
+<p class="chk"><b>Check with numbers.</b> L = 10 nH and C = 100 fF give LC = 10⁻²¹ s², √(LC) = 3.162 × 10⁻¹¹ s and f = 1 ÷ (6.283 × 3.162 × 10⁻¹¹) = 5.03 GHz. Worked example 1 shows every line.</p>
+<h2>Step 10 · Check that the energy stays the same</h2>
+<p>Take any moment, when the wheel has turned θ. The charge is q = Q cos θ by (6). The current is how fast the point moves downward. Its motion arrow is at right angles to the spoke, so when the spoke has tipped θ from upright, the arrow has tipped θ from flat, and its downward part is the full speed times sin θ. So I = 2πfQ × sin θ. Put both into (5).</p>
+<div class="slip odd"><span>total = <span class="fr"><span><i>Q</i><sup>2</sup> cos<sup>2</sup><i>θ</i></span><span>2<i>C</i></span></span> + ½<i>L</i>(2π<i>f</i>)<sup>2</sup><i>Q</i><sup>2</sup> sin<sup>2</sup><i>θ</i></span></div>
+<p>By (9), L × (2πf)² is the same as 1 ÷ C. Swap it in.</p>
+<div class="slip" id="r-11"><span>total = <span class="fr"><span><i>Q</i><sup>2</sup></span><span>2<i>C</i></span></span> × (cos<sup>2</sup><i>θ</i> + sin<sup>2</sup><i>θ</i>) = <span class="fr"><span><i>Q</i><sup>2</sup></span><span>2<i>C</i></span></span></span><b>(11)</b></div>
+<p>The last move is sin²θ + cos²θ = 1 from doc 1, Toolkit A3. The total never changes, so the wheel shape was the right one ✔</p>
+<p class="chk"><b>Check with numbers.</b> At θ = 45°, cos²θ = sin²θ = 0.5, so the capacitor and the coil hold half the energy each.</p>
+<h2>Step 11 · Check the units</h2>
+<p>From (2), a henry is a volt-second per ampere. From (1), a farad is a coulomb per volt, and a coulomb is an ampere-second, so a farad is an ampere-second per volt. Then L × C is in (V·s ÷ A) × (A·s ÷ V) = s². Its square root is in seconds, and 1 ÷ seconds is hertz, a frequency ✔</p>
+<h2 class="heads">Part C · The quantum ladder</h2>
+<h2>Step 12 · The energy comes in steps of hf</h2>
+<p>Doc 1, Lesson 13 (energy steps hf), showed that a wave of frequency f can only hold energy in steps of hf, where h = 6.626 × 10⁻³⁴ J·s is Planck's constant. Our circuit rings at f, so its energy also climbs in steps of hf. Quantum physics adds one detail. The wave equation (<a href="maths-5.html">Lesson 5</a>, Step 6) says the circuit can never be perfectly still, so even its lowest rung sits half a step up, at ½hf. We take this from quantum physics as given. It moves every rung by the same amount, so it doesn't change the gaps.</p>
+<div class="slip odd big" id="r-12"><span><i>E<sub>n</sub></i> = (<i>n</i> + ½) × <i>hf</i>,&nbsp;&nbsp; <i>n</i> = 0, 1, 2, …</span><b>(12)</b></div>
+<p>Take one rung away from the next one up.</p>
+<div class="slip" id="r-13"><span><i>E</i><sub><i>n</i>+1</sub> − <i>E<sub>n</sub></i> = (<i>n</i> + 1 + ½)<i>hf</i> − (<i>n</i> + ½)<i>hf</i> = <i>hf</i></span><b>(13)</b></div>
+<p class="chk"><b>Check with numbers.</b> At 5 GHz, hf = 20.7 µeV, so the rungs sit at 10.3, 31.0 and 51.7 µeV, each 20.7 µeV above the last. Worked example 2 works them out.</p>
+<h2>Step 13 · Equal gaps make a useless qubit</h2>
+<p>A qubit uses the bottom two rungs, called 0 and 1. To lift it from 0 to 1 we send a microwave pulse whose frequency matches the gap, (E₁ − E₀) ÷ h = f. By (13), the gap from 1 to 2 is exactly the same, and so is the gap from 2 to 3. So the pulse that lifts 0 to 1 also lifts 1 to 2 and then 2 to 3. The circuit climbs out of the two rungs we wanted, like a swing pushed higher and higher. A qubit needs uneven rungs, and that is the job of the Josephson junction in <a href="maths-7.html">Lesson 7</a>.</p>
+<figure data-drawing="fig-L6-s13" id="fig-L6-s13"><p class="fig-tag">Picture for step 13</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="An energy ladder with evenly spaced rungs, each one hf above the last. A violet pulse at frequency f lifts a gold ball from rung 0 to rung 1, then the same pulse lifts it to rung 2 and rung 3, out of control. On the right, a preview of an uneven ladder where the second gap is smaller, so the same pulse does not fit and the ball stays on rung 0 or 1."><g id="L6s13-g"></g></svg><div class="live"><b id="L6s13-r1"></b> <span id="L6s13-r2"></span> </div>
+<ol class="script" hidden><li><b>The circuit’s energy ladder has rungs (n + ½)hf, all hf apart.</b> The gold ball is the circuit, sitting on the bottom rung, 0.</li><li><b>A pulse at f fits the gap from 0 to 1, and lifts the ball to 1.</b> That is the flip we want, from 0 to 1.</li><li><b>The same pulse also fits the gap from 1 to 2.</b> The gap is hf again, so the ball is lifted to 2. The circuit has left the two rungs we wanted ✘</li><li><b>It fits the gap from 2 to 3 as well, and the one from 3 to 4.</b> Every gap is the same, so nothing stops the climb. The pulse just makes the swing bigger and bigger.</li><li><b>With uneven rungs the second gap is smaller.</b> A pulse that fits 0 to 1 is too big for 1 to 2, so the circuit stays on 0 or 1. Lesson 7 builds this ladder with a Josephson junction.</li></ol>
+</figure>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip big"><span><i>f</i> = <span class="fr"><span>1</span><span>2π<span class="sq"><span><i>LC</i></span></span></span></span>,&nbsp;&nbsp;&nbsp; <i>E<sub>n</sub></i> = (<i>n</i> + ½) <i>hf</i></span></div>
+<p>A capacitor and a coil make an LC circuit whose energy sloshes between the capacitor, q² ÷ 2C, and the coil, ½LI², like a pendulum. It rings at f = 1 ÷ (2π√(LC)), whatever charge it starts with. In quantum physics its energy sits on rungs (n + ½)hf, all hf apart, so a pulse at f that lifts 0 to 1 also lifts 1 to 2 and so on. That makes a plain LC circuit useless as a qubit.</p>
+<p class="label">Rules to cite</p>
+<ul>
+<li>(1) Capacitor rule · <span class="m"><i>C</i> = <i>q</i> ÷ <i>V</i></span></li>
+<li>(2) Coil rule · <span class="m"><i>V</i> = <i>L</i> × δ<i>I</i> ÷ δ<i>t</i></span></li>
+<li>(3) Capacitor energy · <span class="m"><i>U<sub>C</sub></i> = <i>q</i><sup>2</sup> ÷ 2<i>C</i> = ½<i>CV</i><sup>2</sup></span></li>
+<li>(4) Coil energy · <span class="m"><i>U<sub>L</sub></i> = ½<i>LI</i><sup>2</sup></span></li>
+<li>(6) Wheel swing · <span class="m"><i>q</i> = <i>Q</i> cos(2π<i>ft</i>)</span></li>
+<li>(7) Peak current · <span class="m"><i>I</i><sub>max</sub> = 2π<i>fQ</i></span></li>
+<li>(10) LC frequency · <span class="m"><i>f</i> = 1 ÷ (2π√(<i>LC</i>))</span></li>
+<li>(12) Even ladder · <span class="m"><i>E<sub>n</sub></i> = (<i>n</i> + ½)<i>hf</i></span></li>
+<li>(13) Equal gaps · <span class="m"><i>E</i><sub><i>n</i>+1</sub> − <i>E<sub>n</sub></i> = <i>hf</i></span></li>
+</ul>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>q</i>, <i>Q</i></td><td>charge on the top plate, and its biggest value</td><td>coulomb (C)</td></tr>
+<tr><td><i>V</i></td><td>voltage, the push between the plates or across the coil</td><td>volt (V)</td></tr>
+<tr><td><i>C</i></td><td>capacitance, charge held per volt</td><td>farad (F), qubits use fF</td></tr>
+<tr><td><i>I</i>, <i>I</i><sub>max</sub></td><td>current, charge passing each second, and its biggest value</td><td>ampere (A)</td></tr>
+<tr><td><i>L</i></td><td>inductance, how hard the coil fights a change of current</td><td>henry (H), qubits use nH</td></tr>
+<tr><td><i>f</i></td><td>ringing frequency, swings per second</td><td>Hz, usually GHz</td></tr>
+<tr><td><i>t</i>, <i>θ</i></td><td>time, and the angle the wheel has turned, θ = 2πft</td><td>s, and radians</td></tr>
+<tr><td><i>U<sub>C</sub></i>, <i>U<sub>L</sub></i></td><td>energy stored in the capacitor, and in the coil</td><td>J</td></tr>
+<tr><td><i>E<sub>n</sub></i>, <i>n</i></td><td>energy of rung n, and the rung number 0, 1, 2, …</td><td>J or µeV, and none</td></tr>
+<tr><td><i>h</i></td><td>Planck's constant, 6.626 × 10⁻³⁴</td><td>J·s</td></tr>
+</tbody>
+</table></div>
+</aside>

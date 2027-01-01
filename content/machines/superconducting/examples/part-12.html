@@ -1,0 +1,48 @@
+---
+title: Two qubits working together
+drawings: superconducting/kit superconducting/l12
+---
+
+<h2>Worked example 1 · A full swap with g = 5 MHz</h2>
+<p class="given"><span class="gk">Given</span> two neighbors tuned to the same frequency with link g = 5 MHz, and A holding a 1. <span class="gk">Find</span> how long the coupler must stay on for a full swap, the time for an even share, and check both with (4).</p>
+<figure data-drawing="fig-L12-e1" id="fig-L12-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="Qubits A and B with the 1 flowing from A to B. A graph of the chance that B holds the 1 against time from 0 to 100 nanoseconds rises as sine squared, reaching one half at 25 nanoseconds and 1 at 50 nanoseconds."><g id="L12e1-g"></g></svg><div class="live"><b id="L12e1-r1"></b> <span id="L12e1-r2"></span> </div>
+<ol class="script" hidden><li><b>Two neighbors tuned together, g = 5 MHz, and A holds the 1.</b> How long until B holds it? Follow the working below, one line at a time.</li><li><b>The swap time rule (5) · t = 1 ÷ 4g.</b> The grey curve is rule (4), sin²(2πgt), for g = 5 MHz.</li><li><b>4g = 4 × 5 MHz = 20 MHz = 2.0 × 10⁷ per second.</b> The link turns the pair’s arrow 2g = 10 million times a second.</li><li><b>t = 1 ÷ (2.0 × 10⁷) s = 5.0 × 10⁻⁸ s = 50 ns.</b> Watch the 1 flow from A to B as the curve climbs to 1 at 50 ns.</li><li><b>An even share at 25 ns · B holds the 1 half the time.</b> sin²(2π × 5 × 10⁶ × 25 × 10⁻⁹) = sin²(0.785) = 0.707² = 0.5. The pair is entangled here.</li><li><b>Check at 50 ns · 2π × 5 × 10⁶ × 50 × 10⁻⁹ = π ÷ 2.</b> sin²(π ÷ 2) = 1, so B holds the 1 for sure ✔ Left on, the 1 is back in A at 100 ns.</li></ol>
+</figure>
+<ol class="work" id="L12-ex1-w">
+<li>The swap time rule (5) says t = 1 ÷ 4g.</li>
+<li>4g = 4 × 5 MHz = 20 MHz = 2.0 × 10⁷ per second.</li>
+<li>t = 1 ÷ (2.0 × 10⁷) s = 5.0 × 10⁻⁸ s = 50 ns.</li>
+<li>For an even share, stop at half that, 25 ns. Rule (4) gives P<sub>B</sub> = sin²(2π × 5 × 10⁶ × 25 × 10⁻⁹) = sin²(0.785) = 0.707² = 0.5.</li>
+<li>Check the full swap with (4). 2π × 5 × 10⁶ × 50 × 10⁻⁹ = 1.571, which is π ÷ 2, and sin²(π ÷ 2) = 1² = 1 ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> 50 ns for a full swap and 25 ns for an even share, which leaves the pair entangled. Left on, the 1 comes back to A at 100 ns.</p>
+<h2>Worked example 2 · A CZ with g = 10 MHz</h2>
+<p class="given"><span class="gk">Given</span> a link g = 10 MHz, A tuned 250 MHz above B so that |11⟩ and |20⟩ are level, and the pair in |11⟩. <span class="gk">Find</span> how long the CZ takes, and follow the amount of |11⟩ through the trip.</p>
+<figure data-drawing="fig-L12-e2" id="fig-L12-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="Left, an arrow on a circle from 1 1 at the top to 2 0 at the bottom turns once round in 35.4 nanoseconds. Right, a graph of the amount of 1 1 against time, cos of half the angle, falls from plus 1 through 0 at 17.7 nanoseconds to minus 1 at 35.4 nanoseconds."><g id="L12e2-g"></g></svg><div class="live"><b id="L12e2-r1"></b> <span id="L12e2-r2"></span> </div>
+<ol class="script" hidden><li><b>g = 10 MHz, A tuned 250 MHz above B, and the pair in |11⟩.</b> Find the CZ time. Follow the working below, one line at a time.</li><li><b>The link to |20⟩ is √2 g = 14.14 MHz.</b> Rule (8). B’s quantum lands on A’s rung 1, which already holds one, so the link is √2 times stronger.</li><li><b>The arrow makes 2 × 14.14 = 28.28 million turns a second.</b> By Step 5, a pair linked with strength 14.14 MHz turns 2 × 14.14 million times a second.</li><li><b>One full turn takes 1 ÷ (28.28 × 10⁶) s = 35.4 ns.</b> This is 1 ÷ (2√2 g), rule (11). Watch the arrow go once round while the amount of |11⟩ falls from +1 to −1.</li><li><b>Halfway, at 17.7 ns, the amount of |11⟩ is cos(π ÷ 2) = 0.</b> The arrow points at |20⟩, so the pair is all on A’s rung 2 for a moment.</li><li><b>At 35.4 ns the amount of |11⟩ is cos π = −1.</b> The |20⟩ part is sin π = 0, so everything is back in |11⟩, with a minus sign ✔</li></ol>
+</figure>
+<ol class="work" id="L12-ex2-w">
+<li>By (8), the link between |11⟩ and |20⟩ is √2 g = 1.414 × 10 = 14.14 MHz.</li>
+<li>By <a href="maths-12.html#step-5">Step 5</a>, the arrow makes 2 × 14.14 = 28.28 million turns a second, so Ω = 2π × 28.28 MHz.</li>
+<li>One full turn takes 1 ÷ (28.28 × 10⁶) s = 35.4 ns. This is 1 ÷ (2√2 g), rule (11).</li>
+<li>Halfway, at 17.7 ns, θ = π, so the amount of |11⟩ is cos(π ÷ 2) = 0. The pair is all in |20⟩.</li>
+<li>At 35.4 ns, θ = 2π. The |11⟩ part is cos π = −1 and the |20⟩ part is sin π = 0, so |11⟩ → −|11⟩ ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> 35.4 ns. The pair spends the middle of the gate on A's second rung and comes home upside down. Google's 42 ns CZ means, by (11), a link of about 8.4 MHz.</p>
+<h2>Worked example 3 · The cost of being far apart</h2>
+<p class="given"><span class="gk">Given</span> qubit A's information must move 3 steps along the grid to sit next to its partner B, and each two-qubit gate fails with p = 0.3%. <span class="gk">Find</span> how many two-qubit gates the move needs and the chance that something goes wrong.</p>
+<figure data-drawing="fig-L12-e3" id="fig-L12-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A row of qubits. A's information hops three links with three SWAPs to reach the qubit next to B. A counter shows 3, 6 and 9 two-qubit gates, and a bar shows the chance that all of them work, 99.1, 98.2 and 97.3 percent."><g id="L12e3-g"></g></svg><div class="live"><b id="L12e3-r1"></b> <span id="L12e3-r2"></span> </div>
+<ol class="script" hidden><li><b>A’s information must move 3 steps to sit next to B.</b> Each two-qubit gate fails 0.3% of the time. Follow the working below.</li><li><b>Each SWAP moves it one step · 3 SWAPs.</b> Watch A’s information hop along the row, one SWAP per link.</li><li><b>Each SWAP is 3 two-qubit gates · 3 × 3 = 9.</b> The counter climbs 3, 6, 9 as each SWAP finishes.</li><li><b>All nine work with chance 0.997⁹ = 0.9733.</b> Each gate works with chance 1 − 0.003 = 0.997, and chances of separate gates multiply. The bar shrinks to 99.1%, 98.2% and 97.3%.</li><li><b>So the chance at least one fails is 1 − 0.9733 = 0.0267.</b> About 2.7% of runs suffer at least one error during the move.</li><li><b>Quick check · 9 × 0.3% = 2.7% ✔</b> Rule (15), n × p, gives the same answer to two digits.</li><li><b>Add the gate you wanted · 10 gates, about 3.0%.</b> 1 − 0.997¹⁰ = 0.0296. That is about ten times the error of one gate, and nine tenths of it comes from being far apart.</li></ol>
+</figure>
+<ol class="work" id="L12-ex3-w">
+<li>Each SWAP moves the information one step, so 3 steps need 3 SWAPs.</li>
+<li>Each SWAP is 3 two-qubit gates (14), so the move needs 3 × 3 = 9 gates.</li>
+<li>Each gate works with chance 1 − 0.003 = 0.997, so all nine work with chance 0.997⁹ = 0.9733.</li>
+<li>So the chance that at least one fails is 1 − 0.9733 = 0.0267, about 2.7%.</li>
+<li>Quick check with (15), 9 × 0.3% = 2.7% ✔</li>
+<li>The gate you wanted adds one more, 10 gates in all, and 1 − 0.997¹⁰ = 0.0296, about 3.0%.</li>
+</ol>
+<p class="answer"><b>Answer</b> 9 extra two-qubit gates and a 2.7% chance of an error before the real gate even starts, about nine times the error of one gate. Placing the two qubits side by side would save all of it.</p>

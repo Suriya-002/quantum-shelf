@@ -1,0 +1,31 @@
+---
+title: Valleys, a problem only silicon has
+mark: 10
+stamp: Step 10 of 17
+group: Part 1 · How it works
+drawings: silicon-spins
+---
+
+<p class="core"><b class="label">Core idea</b>In silicon, an electron has two almost equal ways to sit in the crystal, called valleys. If the energy gap between them is too small, the qubit can slip into the wrong one, and that gap changes from dot to dot.</p>
+<div class="prose">
+<p>Electrons in a crystal can only move in certain wave patterns. In silicon, a few different patterns share almost exactly the same lowest energy. Physicists call them valleys, after the shape of the energy plot. In a quantum dot, the squeeze from the gates leaves two valleys close together, separated by a small gap called the valley splitting.</p>
+<p>If the valley splitting is much bigger than the spin's own energy gap, nothing goes wrong. If the two are comparable, the qubit's spin states mix with the other valley, which makes spins relax quickly and spoils reset and readout. The splitting depends on the atomic-scale roughness of the layer where the electron sits, so it varies from dot to dot and is hard to control.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">What is a valley, really?</p><p>Think of the electron's possible wave patterns as a landscape, with energy as height. In most materials the landscape has one lowest dip. Silicon's has several equally deep dips, and an electron can settle into any of them. Those dips are the valleys.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Do other qubits have this problem?</p><p>Not this one. It comes from silicon's particular crystal. Holes in germanium (step 14) have no valley problem, which is one reason they're a strong rival.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Can you just skip the bad dots?</p><p>In a small chip, yes, by choosing which dots to use. In a chip with millions of qubits, every unusable dot wastes space and wiring. So teams are engineering the layers to make the splitting larger and more uniform, and mapping it by moving electrons across the chip (step 15).</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Valley splittings in silicon dots range from about 50 to 500 microelectronvolts, while a spin's own gap in a 0.5-tesla field is about 58.</p></aside>
+<figure data-drawing="fig-10" id="fig-10"><svg viewBox="0 0 680 310" role="img" aria-label="A histogram of valley splittings for 300 simulated dots on a scale where each tick is ten times more. A purple line marks the spin's own energy gap, which grows with the magnetic field. Dots whose splitting is less than twice that gap are colored orange.">
+        <text class="lb-s" x="60" y="12" dominant-baseline="central">Valley splitting in 300 dots</text>
+        <rect id="q10-bad" class="f-heat" x="60" y="40" width="0" height="180" opacity="0.08"/>
+        <g id="q10-bars"></g>
+        <line class="s-ink3" x1="60" y1="220" x2="640" y2="220" stroke-width="1"/>
+        <g id="q10-ax"></g>
+        <line id="q10-z" class="s-violet" y1="40" y2="224" stroke-width="2.5"/>
+        <text id="q10-zl" class="lb-xs tc-violet" y="31" text-anchor="middle" dominant-baseline="central">spin's own gap</text>
+        <text class="lb-xs" x="350" y="254" text-anchor="middle" dominant-baseline="central">valley splitting in microelectronvolts, each tick 10 times more</text>
+        <text id="q10-r1" class="lb-s" x="60" y="280" dominant-baseline="central"></text>
+        <text id="q10-r2" class="lb" x="60" y="302" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="q10-b">Magnetic field</label><input id="q10-b" max="1.5" min="0.1" step="0.01" type="range" value="0.5"/><output for="q10-b" id="q10-out">0.50 T</output></div>
+<ol class="script" hidden><li>Each bar counts how many of 300 simulated dots have a given valley splitting.</li><li>The purple line is the spin's own gap, which grows with the magnetic field.</li><li>Dots whose splitting isn't comfortably larger than that gap, here less than twice as big, turn orange.</li></ol>
+<figcaption><strong>What to watch.</strong> Each bar counts how many of 300 simulated dots have a given valley splitting. The purple line is the spin's own gap, which grows with the magnetic field. Dots whose splitting isn't comfortably larger than that gap, here less than twice as big, turn orange. Drag the slider to change the field, or press the arrows. The spread of dots is illustrative.</figcaption></figure>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Current both ways at once · Quantum annealing · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../" data-lesson="Quantum annealing, Step 5: Current both ways at once" data-path="machines/quantum-annealing/concepts-27.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Quantum annealing</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Quantum annealing</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Quantum annealing, part 1 · The idea</li><li><a href="concepts-1.html"><i>0</i>The whole idea at a glance</a></li><li><a href="concepts-2.html"><i>1</i>Problems with too many choices</a></li><li><a href="concepts-3.html"><i>2</i>Writing a problem as energy</a></li><li><a href="concepts-4.html"><i>3</i>Splitting a network in two, a worked example</a></li><li><a href="concepts-5.html"><i>4</i>Simulated annealing, the classical version</a></li><li><a href="concepts-6.html"><i>5</i>Start blurred, then sharpen</a></li><li><a href="concepts-7.html"><i>6</i>The two knobs, A and B</a></li><li><a href="concepts-8.html"><i>7</i>Why it has to be slow</a></li><li><a href="concepts-9.html"><i>8</i>The smallest gap decides the run time</a></li><li class="heads">Quantum annealing, part 2 · Running it on a real machine</li><li><a href="concepts-10.html"><i>9</i>Why it takes many runs</a></li><li><a href="concepts-11.html"><i>10</i>Fitting a problem onto the chip</a></li><li><a href="concepts-12.html"><i>11</i>Controls beyond a plain anneal</a></li><li><a href="concepts-13.html"><i>12</i>Hybrid solvers, quantum plus classical</a></li><li><a href="concepts-14.html"><i>13</i>Does it beat classical computers?</a></li><li><a href="concepts-15.html"><i>14</i>Annealing on other machines</a></li><li><a href="concepts-16.html"><i>15</i>Where annealing is used today</a></li><li><a href="concepts-17.html"><i>16</i>Annealing compared with gate-based computing</a></li><li><a href="concepts-18.html"><i>→</i>Where this leads</a></li><li><a href="concepts-19.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-20.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-21.html"><i></i>Sources</a></li><li class="heads">The flux qubit, part 1 · One loop</li><li><a href="concepts-22.html"><i>0</i>The whole idea at a glance</a></li><li><a href="concepts-23.html"><i>1</i>Metal with no resistance</a></li><li><a href="concepts-24.html"><i>2</i>Magnetism comes in steps</a></li><li><a href="concepts-25.html"><i>3</i>The weak spot, a Josephson junction</a></li><li><a href="concepts-26.html"><i>4</i>One loop, two valleys</a></li><li><a href="concepts-27.html" aria-current="true"><i>5</i>Current both ways at once</a></li><li><a href="concepts-28.html"><i>6</i>Tunneling between the valleys</a></li><li><a href="concepts-29.html"><i>7</i>Tilt and tunneling, the qubit's two numbers</a></li><li class="heads">The flux qubit, part 2 · Thousands on one chip</li><li><a href="concepts-30.html"><i>8</i>A barrier you can raise and lower</a></li><li><a href="concepts-31.html"><i>9</i>Couplers, how qubits feel each other</a></li><li><a href="concepts-32.html"><i>10</i>Programming thousands of qubits with a few wires</a></li><li><a href="concepts-33.html"><i>11</i>Reading the answer</a></li><li><a href="concepts-34.html"><i>12</i>Cold and quiet</a></li><li><a href="concepts-35.html"><i>13</i>Long loops and chip layouts</a></li><li><a href="concepts-36.html"><i>14</i>The flux qubit family</a></li><li><a href="concepts-37.html"><i>15</i>Flux qubits compared with transmons</a></li><li><a href="concepts-38.html"><i>→</i>Where this leads</a></li><li><a href="concepts-39.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-40.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-41.html"><i></i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 5 of 15</span>
+<p class="kicker">Concepts</p>
+<h1>Current both ways at once</h1>
+<p class="core"><b class="label">Core idea</b>The two valleys are two directions of current, each carried by an enormous number of electron pairs moving together. Quantum mechanics lets the loop hold both at once, and a measurement always finds one.</p>
+<div class="prose">
+<p>On D-Wave's chips each state is a current of roughly 0.9 microamperes by the time the qubit freezes. Yet the loop as a whole behaves as one quantum object, so its state can be a superposition, some amount of clockwise plus some amount of counterclockwise.</p>
+<p>That was a bold claim, because physicists had argued for decades about whether anything this large could show superposition. Anthony Leggett proposed tests in the 1980s, and in 2000 teams at Stony Brook University and Delft University of Technology each confirmed it, with loops carrying currents of up to a few microamperes.</p>
+<p>Measuring the qubit means sensing which way the loop's field points. The answer is always one direction, with chances set by the superposition. An equal mix gives each direction half the time, and a lopsided mix favors one.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Isn't this Schrödinger's cat, something big in two states at once?</p><p>That's how physicists described it in 2000. The states are large in the sense that ordinary instruments can tell them apart, though the loop is still microscopic and the difference between the two states is a small amount of flux.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">So is the current zero on average?</p><p>Averaged over many measurements of an equal mix, the two directions cancel, yes. Each single measurement still finds a full current one way or the other, never zero.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the surroundings disturb the loop?</p><p>Stray magnetic fields and other noise act like tiny, unwanted measurements. They nudge the superposition toward one direction or scramble its phase. This loss of quantum behavior is called decoherence, and step 12 covers where it comes from.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>0.9 microamperes means about 5.5 trillion electron charges passing each point of the loop every second.</p></aside>
+<figure data-scene="drawing" data-drawing="fig-5" id="fig-5"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 298" role="img" aria-label="A loop whose current state is chosen with buttons, one pure direction or both directions at once. The magnetic field at the center points into or out of the chip. A measure button finds one direction, and a strip records the results of repeated measurements.">
+        <rect class="f-panel s-line" x="16" y="12" width="318" height="226" rx="10" stroke-width="1"/>
+        <g id="a5-loop"></g>
+        <text class="lb-s" x="360" y="34" dominant-baseline="central">Measurement record</text>
+        <text class="lb-xs" x="360" y="52" dominant-baseline="central">newest on the right</text>
+        <g id="a5-rec"></g>
+        <text id="a5-r1" class="lb-s" x="360" y="160" dominant-baseline="central"></text>
+        <text id="a5-r4" class="lb-xs" x="360" y="186" dominant-baseline="central"></text>
+        <text id="a5-r2" class="lb-s" x="30" y="264" dominant-baseline="central"></text>
+        <text id="a5-r3" class="lb" x="30" y="286" dominant-baseline="central"></text>
+      </svg></div></div></div></div><div class="ctrl"><span aria-label="State of the current" class="grp" role="group"><button aria-pressed="false" id="a5-k0" type="button">Clockwise</button><button aria-pressed="false" id="a5-k1" type="button">Counterclockwise</button><button aria-pressed="true" id="a5-k2" type="button">Both at once</button></span><button id="a5-m" type="button">Measure</button></div>
+<ol class="script" hidden><li>Blue dots circle clockwise and gold dots counterclockwise, faint when the loop holds both.</li><li>By the right-hand rule, clockwise current makes a field pointing into the chip (×) and counterclockwise current a field pointing out (•).</li><li>Press Measure, or the arrows, and the record fills with results. A pure direction always gives the same answer, and both at once gives a random one each time.</li></ol>
+<figcaption><strong>What to watch.</strong> Pick a state. Blue dots circle clockwise and gold dots counterclockwise, faint when the loop holds both. By the right-hand rule, clockwise current makes a field pointing into the chip (×) and counterclockwise current a field pointing out (•). Press Measure, or the arrows, and the record fills with results. A pure direction always gives the same answer, and both at once gives a random one each time.</figcaption></figure>
+<div class="pager"><a class="btn slab" href="concepts-26.html">Step 4: One loop</a><a class="btn go slab" href="concepts-28.html">Step 6: Tunneling between the valleys <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/flux-qubit.js?v=4736a142"></script>
+</body>
+</html>

@@ -10,6 +10,7 @@ gets built, showing its plan.
 import base64
 import hashlib
 import html
+import posixpath
 import re
 import shutil
 from pathlib import Path
@@ -119,17 +120,22 @@ def headed(page_html):
     outline = []
 
     def fix(m):
-        title = m.group(1)
-        numbered = re.match(r'(Step|Tool|Example) (\d+) · (.+)', title)
+        what, title = m.groups()
+        if what == ' class="heads"':            # the name of a part of a long derivation: it heads the steps after it
+            outline.append(title)
+            return m.group()
+        numbered = re.match(r'(Step|Tool|Lesson|Example|Worked example) (\d+) · (.+)', title, flags=re.S)
         if numbered:
             kind, n, rest = numbered.groups()
-            outline.append((f'{kind.lower()}-{n}', n, rest))
-            return f'<h2 id="{kind.lower()}-{n}"><i>{kind} {n}</i><span>{rest}</span></h2>'
-        anchor = slug(re.sub(r'<[^>]+>', '', title))
+            anchor = f'{kind.lower().split()[-1]}-{n}'
+            outline.append((anchor, n, rest))
+            return f'<h2 id="{anchor}"><i>{kind} {n}</i><span>{rest}</span></h2>'
+        given = re.match(r' id="([\w-]+)"', what)
+        anchor = given.group(1) if given else slug(re.sub(r'<[^>]+>', '', title))
         outline.append((anchor, '', title))
         return f'<h2 id="{anchor}">{title}</h2>'
 
-    return re.sub(r'<h2>(.*?)</h2>', fix, page_html), outline
+    return re.sub(r'<h2( class="heads"| id="[\w-]+"|)>(.*?)</h2>', fix, page_html, flags=re.S), outline
 
 
 def read(path):
@@ -194,8 +200,11 @@ def load(page):
         return
 
     if (folder / 'concepts').exists():
-        for path in sorted((folder / 'concepts').glob('[0-9]*.md'), key=lambda p: int(p.name.split('-')[0])):
+        for path in sorted((folder / 'concepts').glob('[0-9]*.*'), key=lambda p: int(p.name.split('-')[0])):
             meta, text = read(path)
+            if path.suffix == '.html':
+                page['lessons'].append(moved(meta, text))
+                continue
             text, words = take_block(text, 'words')
             text, scenes = take_scenes(text)
             text, steps = stage.take_steps(text, inline)
@@ -203,9 +212,16 @@ def load(page):
                                     'words': [w.split(': ', 1) for w in words], 'scenes': scenes, 'steps': steps})
         if (folder / 'concepts' / 'intro.md').exists():
             page['intro'] = to_html(read(folder / 'concepts' / 'intro.md')[1])
+        elif (folder / 'concepts' / 'intro.html').exists():
+            meta, text = read(folder / 'concepts' / 'intro.html')
+            page['intro'], page['intro_drawings'] = framed(text), meta.get('drawings', '').split()
         if (folder / 'concepts' / 'check.md').exists():
             page['check'] = read(folder / 'concepts' / 'check.md')[1]
 
+    if (folder / 'tools.html').exists():
+        meta, text = read(folder / 'tools.html')
+        body, outline = headed(text)
+        page['tools'] = {'html': body, 'outline': outline, 'stamp': meta['stamp'], 'list': meta['outline'], 'styles': ('machines.css',)}
     if (folder / 'tools.md').exists():
         meta, text = read(folder / 'tools.md')
         body, outline = headed(to_html(text, page['rules']))
@@ -220,8 +236,11 @@ def load(page):
                 page['rule_tool'][rule.group(1)] = tool
 
     for kind in ('maths', 'examples', 'practice'):
-        for path in sorted((folder / kind).glob('part-*.md'), key=part_number):
+        for path in sorted((folder / kind).glob('part-*.*'), key=part_number):
             meta, text = read(path)
+            if path.suffix == '.html':
+                page[kind].append(moved_part(part_number(path), meta, text))
+                continue
             text, scenes = take_scenes(text)
             text, steps = stage.take_steps(text, inline)
             part = {'n': part_number(path), 'title': plain(meta.get('title', '')), 'results': [], 'scenes': scenes, 'steps': steps,
@@ -230,6 +249,35 @@ def load(page):
                 text = sums_with_solutions(text)
             part['html'], part['outline'] = headed(to_html(text, part['results']))
             page[kind].append(part)
+
+
+def moved(meta, text):
+    """A lesson of one of the guides about the machines. Its text is finished HTML, and its drawings only need
+    the board they hang on. The guides number and group their steps themselves."""
+    return {'title': meta['title'], 'html': framed(text), 'words': [], 'scenes': [], 'steps': [], 'mark': meta.get('mark', ''),
+            'terms': re.findall(r'<dt[^>]*>(.*?)</dt>\s*<dd[^>]*>(.*?)</dd>', text, flags=re.S),      # the word list of a guide
+            'stamp': meta['stamp'], 'group': meta.get('group', ''), 'drawings': meta.get('drawings', '').split()}
+
+
+def moved_part(n, meta, text):
+    """A part of the maths, the examples or the practice of a course that moved in as finished HTML."""
+    body, outline = headed(framed(text))
+    results = re.findall(r'<div class="slip[^"]*" id="r-(\w+)"><span>(.*?)</span><b>\(', body, flags=re.S)
+    return {'n': n, 'title': meta['title'], 'lesson': meta.get('lesson', ''), 'html': body, 'outline': outline, 'results': results, 'tools': None,
+            'scenes': [], 'steps': [], 'drawings': meta.get('drawings', '').split(), 'styles': ('machines.css',)}
+
+
+def framed(text):
+    """Hang every drawing on the board. One with steps is a scene; one without is a still picture. And keep formulas apart."""
+    def board(m):
+        scene = ' data-scene="drawing"' if 'data-drawing' in m.group(1) else ''
+        return (f'<figure{scene}{m.group(1)}>{m.group(2) or ""}<div class="scene"><div class="scene-box slab"><div class="stage board">'
+                f'<div class="drawn">{m.group(3)}</div></div></div></div>')
+    def apart(m):                            # several formulas on one line, with a wide gap between them
+        parts = re.split(r' {3,}', m.group(1))
+        return m.group() if len(parts) == 1 else '<p class="formula">' + ' '.join(f'<span class="lone">{part}</span>' for part in parts) + '</p>'
+    text = re.sub(r'<p class="formula">(.*?)</p>', apart, text, flags=re.S)
+    return re.sub(r'<figure([^>]*)>\s*(<p class="fig-tag">.*?</p>)?\s*(<svg\b.*?</svg>)', board, text, flags=re.S)
 
 
 def part_number(path):
@@ -286,11 +334,12 @@ def theme(root, name, seen={}):
     return f'{root}theme/{name}?v={seen[name]}'
 
 
-def frame(root, title, body, lesson=None, scripts=()):
+def frame(root, title, body, lesson=None, scripts=(), styles=()):
     refs = ''.join(f'<a href="{root}reference/{slug(name)}/index.html">{name}</a>'
                    for name in ('Glossary', 'Stories from history', 'Sources', 'Books and courses', 'Downloads'))
     here = f' data-lesson="{lesson[0]}" data-path="{lesson[1]}"' if lesson else ''
     extra = ''.join(f'<script src="{theme(root, s)}"></script>\n' for s in scripts)
+    looks = ''.join(f'<link rel="stylesheet" href="{theme(root, s)}">\n' for s in styles)
     name = SITE if title == SITE else f'{title} · {SITE}'
     return f'''<!doctype html>
 <html lang="en">
@@ -302,7 +351,7 @@ def frame(root, title, body, lesson=None, scripts=()):
 <link rel="icon" href="{root}theme/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{theme(root, 'fonts.css')}">
 <link rel="stylesheet" href="{theme(root, 'site.css')}">
-</head>
+{looks}</head>
 <body data-root="{root}"{here}>
 <div class="page">
 <header class="top wrap">
@@ -348,9 +397,13 @@ def tabs(page, active):
 
 
 def rail(title, items, more=''):
-    """items: (number, text, href, current)."""
+    """items: (number, text, href, current), or a single text that heads the items after it."""
     rows = ''
-    for n, text, href, current in items:
+    for item in items:
+        if isinstance(item, str):
+            rows += f'<li class="heads">{item}</li>'
+            continue
+        n, text, href, current = item
         mark = ' aria-current="true"' if current else ''
         rows += f'<li><a href="{href}"{mark}><i>{n}</i>{text}</a></li>'
     return (f'<aside class="rail"><div class="rail-box slab"><p>{title}</p>'
@@ -488,8 +541,8 @@ def build_front(page):
     blocks = {}
 
     if page['lessons']:
-        rows = ''.join(f'<li><i>{n}</i><a href="concepts-{n}.html">{lesson["title"]}</a></li>'
-                       for n, lesson in enumerate(page['lessons'], 1))
+        rows = ''.join(row if row.startswith('<li>') else f'<li class="heads">{row}</li>' for row in grouped(
+            page['lessons'], lambda n, lesson: f'<li><i>{lesson.get("mark", n)}</i><a href="concepts-{n}.html">{lesson["title"]}</a></li>'))
         if page['check']:
             rows += '<li><i></i><a href="check.html">Check yourself</a></li>'
         blocks['concepts'] = page['intro'] + f'<ol class="toc">{rows}</ol>'
@@ -545,26 +598,60 @@ def build_front(page):
     trail = [(page['shelf']['title'], '../index.html'), (page['name'], None)]
     body = (f'<div class="where wrap">{crumbs(trail)}</div>\n'
             f'<div class="cols front wrap">\n{side}\n<div class="mid">{main}</div>\n</div>')
-    write(f'{folder}/index.html', frame('../../', page['name'], body))
+    drawn = page.get('intro_drawings')         # an opening that moved in as finished HTML has looks of its own, and may have a drawing
+    scripts = ('scenes/drawing.js', *(f'drawings/{name}.js' for name in drawn)) if drawn else ()
+    write(f'{folder}/index.html', frame('../../', page['name'], body, scripts=scripts, styles=() if drawn is None else ('machines.css',)))
+
+
+def grouped(lessons, item):
+    """One item per lesson, with the name of the group before the first lesson of each group."""
+    out, group = [], ''
+    for n, lesson in enumerate(lessons, 1):
+        if lesson.get('group', '') != group:
+            group = lesson['group']
+            out.append(group)
+        out.append(item(n, lesson))
+    return out
+
+
+def bare(title):
+    return re.sub(r'<[^>]+>', '', title)
+
+
+def plain_quotes(text):
+    return text.replace('"', '&quot;')
+
+
+def called(n, lesson):
+    """How a button names a lesson: 'Lesson 3: Two bits', or as the guide itself numbers it."""
+    if 'stamp' not in lesson:
+        return f'Lesson {n}: {short(lesson["title"])}'
+    step = re.match(r'(Step \w+) of|(Lesson \d+)$', lesson['stamp'])
+    return (f'{step.group(1) or step.group(2)}: ' if step else '') + short(lesson['title'])
 
 
 def build_lessons(page):
     folder = f'{page["shelf"]["slug"]}/{page["slug"]}'
     lessons, total = page['lessons'], len(page['lessons'])
-    after = ('Check yourself', 'check.html') if page['check'] else (f'All of {page["code"] or page["title"]}', 'index.html')
+    after = (('Check yourself', 'check.html') if page['check'] else ('Maths you need first', 'tools.html') if page['tools']
+             else (f'All of {page["code"] or page["title"]}', 'index.html'))
     for n, lesson in enumerate(lessons, 1):
-        items = [(i, other['title'], f'concepts-{i}.html', i == n) for i, other in enumerate(lessons, 1)]
+        items = grouped(lessons, lambda i, other: (other.get('mark', i), other['title'], f'concepts-{i}.html', i == n))
         more = '<li class="more"><a href="check.html">Check yourself</a></li>' if page['check'] else ''
-        back = (f'Lesson {n - 1}: {short(lessons[n - 2]["title"])}', f'concepts-{n - 1}.html') if n > 1 else (f'All of {page["code"] or page["title"]}', 'index.html')
-        on = (f'Lesson {n + 1}: {short(lessons[n]["title"])}', f'concepts-{n + 1}.html') if n < total else after
+        back = (called(n - 1, lessons[n - 2]), f'concepts-{n - 1}.html') if n > 1 else (f'All of {page["code"] or page["title"]}', 'index.html')
+        on = (called(n + 1, lessons[n]), f'concepts-{n + 1}.html') if n < total else after
         text, scripts = put_scenes(lesson['html'], lesson['scenes'], lesson['steps'])
+        if lesson.get('drawings'):
+            scripts += ('scenes/drawing.js', *(f'drawings/{name}.js' for name in lesson['drawings']))
+        styles = ('machines.css',) if 'stamp' in lesson else ()
         words = ''.join(f'<li class="word"><b>{w}</b><span>{inline(meaning)}</span></li>' for w, meaning in lesson['words'])
         side = f'<aside class="side"><p>Words in this lesson</p><ul>{words}</ul></aside>' if words else ''
         inner = (rail('Lessons in Concepts', items, more) + '\n<div class="mid">' + tabs(page, 'concepts')
-                 + sheet(f'Lesson {n} of {total}', 'Concepts', lesson['title'], text, pager(back, on)) + '</div>\n' + side)
-        where = (f'{page["code"] or page["title"]}, lesson {n}', f'{folder}/concepts-{n}.html')
+                 + sheet(lesson.get('stamp') or f'Lesson {n} of {total}', 'Concepts', lesson['title'], text, pager(back, on)) + '</div>\n' + side)
+        place = f'lesson {n}' if 'stamp' not in lesson else bare(called(n, lesson))
+        where = (plain_quotes(f'{page["code"] or page["title"]}, {place}'), f'{folder}/concepts-{n}.html')
         write(f'{folder}/concepts-{n}.html',
-              frame('../../', f'{lesson["title"]} · {page["name"]}', page_shell(page, '../../', 'Concepts', inner), where, scripts))
+              frame('../../', f'{bare(lesson["title"])} · {page["name"]}', page_shell(page, '../../', 'Concepts', inner), where, scripts, styles))
 
     if page['check']:
         asks = ''
@@ -592,10 +679,10 @@ def build_maths(page):
         back = ('Check yourself', 'check.html') if page['check'] else home
         on = ('The maths', first_file(page, 'maths')) if page['maths'] else home
         count = len(tools['outline'])
-        inner = (rail('Tools', items) + '\n<div class="mid">' + tabs(page, 'tools')
-                 + sheet(f'{count} tools', 'Before the maths', 'Maths you need first', tools['html'], pager(back, on)) + '</div>\n'
+        inner = (rail(tools.get('list', 'Tools'), items) + '\n<div class="mid">' + tabs(page, 'tools')
+                 + sheet(tools.get('stamp', f'{count} tools'), 'Before the maths', 'Maths you need first', tools['html'], pager(back, on)) + '</div>\n'
                  + results_side('Rules so far', [('', 'tools.html', page['rules'])], spy=True))
-        write(f'{folder}/tools.html', frame('../../', f'Maths you need first · {page["name"]}', page_shell(page, '../../', 'Maths you need first', inner)))
+        write(f'{folder}/tools.html', frame('../../', f'Maths you need first · {page["name"]}', page_shell(page, '../../', 'Maths you need first', inner), styles=tools.get('styles', ())))
 
     total = len(page['lists'].get('Maths parts', [])) or len(page['maths'])
     names = {'maths': 'The maths', 'examples': 'Worked examples', 'practice': 'Practice'}
@@ -625,24 +712,46 @@ def build_maths(page):
                 on = (f'The maths, part {n + 1}', f'maths-{n + 1}.html') if next_part else home
                 side = results_side('Keep these in view', [results, rules])
                 heading = f'Practice, part {n}'
-            items = [(num, text, f'#{anchor}', False) for anchor, num, text in part['outline']]
+            items = [item if isinstance(item, str) else (item[1], item[2], f'#{item[0]}', False) for item in part['outline']]
             body, scripts = put_scenes(part['html'], part['scenes'], part['steps'])
+            if part.get('drawings'):
+                scripts += ('scenes/drawing.js', *(f'drawings/{name}.js' for name in part['drawings']))
             inner = (rail(heading, items) + '\n<div class="mid">' + tabs(page, kind)
-                     + sheet(stamp, names[kind], title, body, pager(back, on)) + '</div>\n' + side)
+                     + sheet(stamp, f'{names[kind]} · {part["lesson"]}' if part.get('lesson') else names[kind], title, body, pager(back, on)) + '</div>\n' + side)
             write(f'{folder}/{kind}-{n}.html', frame('../../', f'{names[kind]}, part {n} · {page["name"]}',
-                                                     page_shell(page, '../../', names[kind], inner), scripts=scripts))
+                                                     page_shell(page, '../../', names[kind], inner), scripts=scripts, styles=part.get('styles', ())))
 
 
 def build_glossary(page, shelves):
-    words = []
+    """Every word of every lesson and of every guide, by its first letter. A word that several pages explain stands once, with all their lines."""
+    words = {}
+    def add(word, meaning, where, href):
+        words.setdefault(re.sub(r'<[^>]+>', '', word).lower(), [re.sub('^[a-z]', lambda m: m.group().upper(), word), []])[1].append(f'<dd>{meaning} <a href="{href}">{where}</a></dd>')
     for shelf in shelves:
         for other in shelf['pages']:
+            home = f'../../{shelf["slug"]}/{other["slug"]}/'
             for n, lesson in enumerate(other.get('lessons', []), 1):
-                href = f'../../{shelf["slug"]}/{other["slug"]}/concepts-{n}.html'
-                words += [(w, meaning, f'{other["code"] or other["title"]}, lesson {n}', href) for w, meaning in lesson['words']]
-    words.sort(key=lambda w: (w[0].lower(), w[2]))
-    rows = ''.join(f'<dt id="{slug(w)}">{w}</dt><dd>{inline(meaning)} <a href="{href}">{where}</a></dd>\n' for w, meaning, where, href in words)
-    body = f'<p>{len(words)} words so far. Each one links back to the lesson that explains it.</p>\n<dl class="gloss">\n{rows}</dl>'
+                for word, meaning in lesson['words']:
+                    add(word, inline(meaning), f'{other["code"] or other["title"]}, lesson {n}', f'{home}concepts-{n}.html')
+                for word, meaning in lesson.get('terms', []):
+                    meaning = re.sub(r'href="(?!http)([^"]+)"', lambda m: f'href="{posixpath.normpath(home + m.group(1))}"', meaning)
+                    add(word, meaning, other['title'], f'{home}concepts-{n}.html')
+    letters = {}
+    for key in sorted(words, key=lambda k: (not k[0].isalpha() or k[0] > 'z', k)):          # signs, numbers and Greek letters come last
+        letters.setdefault(key[0].upper() if 'a' <= key[0] <= 'z' else 'Signs', []).append(words[key])
+    used, body = set(), ''
+    for letter, entries in letters.items():
+        rows = ''
+        for word, lines in entries:
+            name = slug(re.sub(r'<[^>]+>', '', word)) or 'sign'
+            while name in used:
+                name += '-2'
+            used.add(name)
+            rows += f'<dt id="{name}">{word}</dt>{"".join(lines)}\n'
+        body += f'<h2 id="letter-{letter.lower()}">{letter}</h2>\n<dl class="gloss">\n{rows}</dl>\n'
+    jump = ''.join(f'<a href="#letter-{letter.lower()}">{letter}</a>' for letter in letters)
+    body = (f'<p>{len(words)} words so far. Each one links back to the page that explains it.</p>\n'
+            f'<nav class="az" aria-label="First letters">{jump}</nav>\n{body}')
     trail = [('Reference', '../index.html'), ('Glossary', None)]
     main = (f'<div class="where wrap">{crumbs(trail)}</div>\n<div class="cols front wrap"><div class="mid">'
             + sheet('', 'Reference', 'Glossary', body) + '</div></div>')

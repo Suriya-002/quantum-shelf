@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Any qubit can talk to any other · Trapped ions · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../" data-lesson="Trapped ions, Step 12: Any qubit can talk to any other" data-path="machines/trapped-ions/concepts-13.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Trapped ions</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Trapped ions</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · How it works</li><li><a href="concepts-1.html"><i>0</i>The whole machine at a glance</a></li><li><a href="concepts-2.html"><i>1</i>Making the ions</a></li><li><a href="concepts-3.html"><i>2</i>Holding an ion with a flipping saddle</a></li><li><a href="concepts-4.html"><i>3</i>The qubit: two levels inside one atom</a></li><li><a href="concepts-5.html"><i>4</i>Laser cooling: stopping atoms with light</a></li><li><a href="concepts-6.html"><i>5</i>Ions line up into a crystal</a></li><li><a href="concepts-7.html"><i>6</i>Changing one qubit with a laser</a></li><li><a href="concepts-8.html"><i>7</i>Reading the answer: bright or dark</a></li><li><a href="concepts-9.html"><i>8</i>Two qubits talk through shared motion</a></li><li><a href="concepts-10.html"><i>9</i>Why ions remember so long</a></li><li><a href="concepts-11.html"><i>10</i>One full run, start to finish</a></li><li class="heads">Part 2 · Going deeper</li><li><a href="concepts-12.html"><i>11</i>Moving ions around the chip</a></li><li><a href="concepts-13.html" aria-current="true"><i>12</i>Any qubit can talk to any other</a></li><li><a href="concepts-14.html"><i>13</i>Fewer lasers: control from the chip</a></li><li><a href="concepts-15.html"><i>14</i>Linking separate traps with light</a></li><li><a href="concepts-16.html"><i>15</i>Speed vs memory: ions and chips compared</a></li><li><a href="concepts-17.html"><i>→</i>Where this leads</a></li><li><a href="concepts-18.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-19.html"><i></i>Sources for the numbers</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 12 of 15</span>
+<p class="kicker">Concepts</p>
+<h1>Any qubit can talk to any other</h1>
+<p class="core"><b class="label">Core idea</b>On a superconducting chip, qubits only talk to their neighbors. In an ion trap, any two ions can be entangled directly, which saves a lot of extra gates.</p>
+<div class="prose">
+<p>On a superconducting chip, a gate between distant qubits first needs a chain of SWAP gates to bring their information next to each other (step 12 of the superconducting guide). In an ion chain, every ion shares the same motion, so a gate between the first and last ions works the same way as one between neighbors. Machines that move ions, like Helios, get the same effect by bringing any two ions together.</p>
+<p>Engineers call this all-to-all connectivity. It means fewer gates, so fewer chances for errors, and it makes room for error-correcting codes that need links between distant qubits.</p>
+<p>It has limits. In long chains, gates between far-apart ions get harder to tune, and moving ions takes time. But no extra SWAP gates are needed.</p>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>In the example below, a CNOT between opposite corners of a small superconducting grid needs 7 two-qubit gates: two SWAPs of 3 gates each, plus 1 for the CNOT itself. In the ion chain, the same CNOT takes a single two-qubit gate.</p></aside>
+<figure data-scene="drawing" data-drawing="fig-12" id="fig-12"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 280" role="img" aria-label="Left: a grid of six superconducting qubits where qubit A's information hops along with two SWAPs before it can reach B, costing seven two-qubit gates. Right: a chain of six ions where A and B are entangled directly with one gate.">
+        <text class="lb-s" x="175" y="20" text-anchor="middle" dominant-baseline="central">Superconducting chip: neighbors only</text>
+        <text class="lb-s" x="510" y="20" text-anchor="middle" dominant-baseline="central">Ion chain: any pair</text>
+        <g id="t12-edges"></g>
+        <g id="t12-qs"></g>
+        <g id="t12-tb" transform="translate(265 190)"><circle r="12" class="f-t01"/><text class="lb-s on-metal" text-anchor="middle" dominant-baseline="central">B</text></g>
+        <g id="t12-ta" transform="translate(85 100)"><circle r="12" class="f-gold"/><text class="lb-s on-metal" text-anchor="middle" dominant-baseline="central">A</text></g>
+        <path id="t12-arc" class="s-heat" d="M390 156 Q510 60 630 156" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+        <line class="s-line" x1="390" y1="170" x2="630" y2="170" stroke-width="2"/>
+        <circle class="f-gold" cx="390" cy="170" r="12"/><text class="lb-s on-metal" x="390" y="170" text-anchor="middle" dominant-baseline="central">A</text>
+        <circle class="f-dot" cx="438" cy="170" r="9"/><circle class="f-dot" cx="486" cy="170" r="9"/><circle class="f-dot" cx="534" cy="170" r="9"/><circle class="f-dot" cx="582" cy="170" r="9"/>
+        <circle class="f-t01" cx="630" cy="170" r="12"/><text class="lb-s on-metal" x="630" y="170" text-anchor="middle" dominant-baseline="central">B</text>
+        <text class="lb" x="510" y="206" text-anchor="middle" dominant-baseline="central">all six ions share the same motion</text>
+        <text id="t12-cL" class="lb-s" x="40" y="258" dominant-baseline="central">Two-qubit gates used: 0</text>
+        <text id="t12-cR" class="lb-s" x="390" y="258" dominant-baseline="central">Two-qubit gates used: 0</text>
+      </svg></div></div></div></div><div class="live"><span id="t12-status"></span> </div>
+<ol class="script" hidden><li>Both machines need a CNOT between qubit A and qubit B.</li><li>Chip: SWAP gates walk A across the grid. Ions: the gate runs directly.</li><li>Chip: 7 two-qubit gates. Ion chain: 1.</li></ol>
+<figcaption><strong>What to watch.</strong> Both machines need a CNOT between A and B. On the chip, A's information hops across the grid with two SWAPs until it sits next to B, and the counter climbs to 7. In the ion chain, the gate runs directly through the shared motion, and the counter stops at 1.</figcaption></figure>
+<div class="pager"><a class="btn slab" href="concepts-12.html">Step 11: Moving ions around the chip</a><a class="btn go slab" href="concepts-14.html">Step 13: Fewer lasers <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/trapped-ions.js?v=c36f5c38"></script>
+</body>
+</html>

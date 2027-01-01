@@ -1,0 +1,26 @@
+---
+title: Error correction, and errors that announce themselves
+mark: 14
+stamp: Step 14 of 17
+group: Part 2 · Going deeper
+drawings: neutral-atoms
+---
+
+<p class="core"><b class="label">Core idea</b>Error correction spreads one reliable qubit across many atoms. Neutral atoms have a special advantage, because many of their errors can be made to reveal where they happened, and an error with a known location is far easier to fix.</p>
+<div class="prose">
+<p>Error correction works the same way on every platform. Information is spread across several physical qubits, and the machine keeps checking them against each other to find and repair errors without ever reading the information itself. The superconducting guide showed the simplest version, the repetition code. Because neutral atoms can be moved, any atom can be checked against any other, which lets them use more efficient codes.</p>
+<p>In 2023, a Harvard-led team ran 48 logical qubits on a machine of 280 atoms. In 2024, Microsoft and Atom Computing entangled 24 logical qubits made from ytterbium atoms. In November 2025, the Harvard-led team used 448 atoms to show the main ingredients of a fault-tolerant computer working together, with errors that shrank as the code grew.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">How many atoms make one logical qubit?</p><p>It depends on the code and on how good the atoms are. Small error-detecting codes use as few as 4 atoms for 2 logical qubits. Codes that fix errors well enough for long programs need dozens to hundreds of atoms per logical qubit. Better gates lower the count, which is why every tenth of a percent of gate accuracy matters.</p></aside>
+<p>The special trick is called erasure conversion. A missing letter in a word is easier to fix than a wrong letter, because you know where to look. Neutral atoms can be set up so that many of their errors leave the atom lost, or parked in a level the camera can spot without disturbing the others. Then the error correction knows exactly which qubit failed. Groups at Princeton and Caltech showed this in 2023, and it roughly doubles the number of errors a code can handle.</p>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What happens when an atom in a logical qubit vanishes?</p><p>If the machine can tell it's gone, it treats the loss as an erasure, the easy kind of error. A fresh atom is brought in (step 13), and the checks rebuild its share of the information from the atoms around it. If the machine can't tell, the loss shows up later as a confusing pattern of failed checks, which is much harder to correct.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>With three copies of a bit and a 10% chance of each copy going wrong, a majority vote fails 2.8% of the time when the errors are hidden. When you know which copies were lost, it fails only 0.1% of the time.</p></aside>
+<figure data-drawing="fig-14" id="fig-14"><svg viewBox="0 0 680 300" role="img" aria-label="Two panels each store the bit 0 in three atoms. Left: errors flip copies without warning, and a majority vote decides. Right: errors remove copies visibly, and any surviving copy gives the answer. A strip of recent trials and a failure count sit under each panel.">
+        <text class="lb-s" x="175" y="18" text-anchor="middle" dominant-baseline="central">Hidden errors: a copy flips</text>
+        <text class="lb-s" x="505" y="18" text-anchor="middle" dominant-baseline="central">Erasures: a copy goes missing</text>
+        <line class="s-line" x1="340" y1="8" x2="340" y2="290" stroke-width="1"/>
+        <g id="n14-L"></g>
+        <g id="n14-R"></g>
+      </svg><div class="ctrl"><label for="n14-p">Chance each copy goes wrong</label><input id="n14-p" max="30" min="2" step="1" type="range" value="10"/><output for="n14-p" id="n14-out">10%</output></div>
+<ol class="script" hidden><li>Two panels each store the bit 0 in three atoms.</li><li>Both panels store the bit 0 in three atoms and hit each atom with the same chance of an error.</li><li>On the left, errors hide as flipped copies, so a majority vote can be fooled by two of them.</li><li>On the right, errors show up as missing copies, and any copy that survives gives the right answer.</li><li>Drag the slider to change the error rate and compare the failure counts.</li></ol>
+<figcaption><strong>What to watch.</strong> Both panels store the bit 0 in three atoms and hit each atom with the same chance of an error. On the left, errors hide as flipped copies, so a majority vote can be fooled by two of them. On the right, errors show up as missing copies, and any copy that survives gives the right answer. Drag the slider to change the error rate and compare the failure counts.</figcaption></figure>

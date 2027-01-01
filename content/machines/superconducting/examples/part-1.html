@@ -1,0 +1,47 @@
+---
+title: Why the chip must be so cold
+drawings: superconducting/kit superconducting/l1
+---
+
+<h2>Worked example 1 · A qubit at room temperature</h2>
+<p class="given"><span class="gk">Given</span> a 5 GHz qubit and its wire at 300 K. <span class="gk">Find</span> x, the number of heat photons n̄, and how often the qubit would be found in 1.</p>
+<figure data-drawing="fig-L1-e1" id="fig-L1-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="On the left a qubit's two rungs at 300 kelvin. The working appears line by line, x = 0.0008, e to the x is about 1.0008, and n̄ = 1,250, shown as a grid of 1,250 small blue dots, one per heat photon. Then twenty copies of the qubit split evenly between 0 and 1, and the grid is read again as kT, which is 1,250 steps hf."><g id="L1e1-g"></g></svg><div class="live"><b id="L1e1-r1"></b> <span id="L1e1-r2"></span> </div>
+<ol class="script" hidden><li><b>A 5 GHz qubit and its wire at 300 K.</b> Find x, the heat photons n̄ and the share of time in 1. Follow the working below, one line at a time.</li><li><b>x = 0.048 × 5 ÷ 300 = 0.0008.</b> The step is only 0.0008 of a typical heat kick. The kick bar runs far off the top.</li><li><b>e to the power 0.0008 is about 1 + 0.0008 = 1.0008.</b> x is tiny, so the shortcut e to the x ≈ 1 + x from doc 1, Toolkit A5 works well.</li><li><b>n̄ = 1 ÷ (1.0008 − 1) = 1 ÷ 0.0008 = 1,250.</b> Each blue dot is one heat photon at 5 GHz. There are 1,250 of them in the wire, on average.</li><li><b>The kick ratio is e to the power −0.0008 = 0.9992, so the share in 1 is 0.4998.</b> Twenty copies of the qubit hop at random, and about half of them sit in 1 at any moment.</li><li><b>Check with the warm shortcut, n̄ ≈ 1 ÷ x = kT ÷ hf = 1,250 ✔</b> Read the grid again, now as steps. One dot is one step hf, and a typical heat kick is 1,250 of them.</li></ol>
+</figure>
+<ol class="work" id="L1-ex1-w">
+<li>By (10), x = 0.048 × 5 ÷ 300 = 0.0008 (more exactly 0.04799 × 5 ÷ 300 = 0.000800).</li>
+<li>x is tiny, so the shortcut e<sup>x</sup> ≈ 1 + x from doc 1, Toolkit A5 gives e<sup>0.0008</sup> ≈ 1.0008.</li>
+<li>By (13), n̄ = 1 ÷ (1.0008 − 1) = 1 ÷ 0.0008 = 1,250 heat photons.</li>
+<li>By (7), the kick ratio is e<sup>−0.0008</sup> = 0.9992, and by (8) the share in 1 is 0.9992 ÷ 1.9992 = 0.4998, about one half.</li>
+<li>Check with the warm shortcut (14), n̄ ≈ 1 ÷ x = kT ÷ hf = 1,250 ✔ Each heat kick is about 1,250 times the step.</li>
+</ol>
+<p class="answer"><b>Answer</b> x = 0.0008 and n̄ ≈ 1,250. The qubit would be in 0 or in 1 at random, each about half the time, so at room temperature it can't hold an answer at all.</p>
+<h2>Worked example 2 · A qubit on the bottom plate</h2>
+<p class="given"><span class="gk">Given</span> the same 5 GHz qubit at 0.01 K. <span class="gk">Find</span> x and the kick ratio e<sup>−x</sup>, worked out with squaring and multiplying.</p>
+<figure data-drawing="fig-L1-e2" id="fig-L1-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A scale of powers of ten from ten to the minus 12 up to ten to the 11. Bars for e squared, e to the 4, e to the 8 and e to the 24 grow upward as each one is squared or multiplied. Then e to the minus 24 is shown as one over e to the 24, a tiny bar far below 1, at 3.8 times ten to the minus 11, about 1 in 26 billion."><g id="L1e2-g"></g></svg><div class="live"><b id="L1e2-r1"></b> <span id="L1e2-r2"></span> </div>
+<ol class="script" hidden><li><b>A 5 GHz qubit at 0.01 K.</b> Find x and the kick ratio by squaring and multiplying. Follow the working below, one line at a time.</li><li><b>x = 0.048 × 5 ÷ 0.01 = 24.0.</b> The scale on the left counts powers of ten, so each mark is 100,000 times the one below it.</li><li><b>e² = 7.389, e⁴ = 7.389² = 54.60, e⁸ = 54.60² = 2,981.</b> On this scale, squaring a number doubles the height of its bar.</li><li><b>e²⁴ = e⁸ × e⁸ × e⁸ = 2,981³ = 2.649 × 10¹⁰.</b> Multiplying adds heights, so the e²⁴ bar is three e⁸ bars end to end.</li><li><b>e⁻²⁴ = 1 ÷ (2.649 × 10¹⁰) = 3.8 × 10⁻¹¹.</b> One over a number flips its bar to below the 1 line, just as far down.</li><li><b>n̄ ≈ e⁻²⁴ = 3.8 × 10⁻¹¹ too.</b> Look at the qubit 26 billion times and heat will have kicked it up about once.</li></ol>
+</figure>
+<ol class="work" id="L1-ex2-w">
+<li>By (10), x = 0.048 × 5 ÷ 0.01 = 24.0.</li>
+<li>Start from e² = 7.389 and square. Squaring doubles the power (doc 1, Toolkit A2), so e⁴ = 7.389² = 54.60 and e⁸ = 54.60² = 2,981.</li>
+<li>Powers add when you multiply, so e²⁴ = e⁸ × e⁸ × e⁸ = 2,981 × 2,981 × 2,981 = 2.649 × 10¹⁰.</li>
+<li>By (7), the kick ratio is e⁻²⁴ = 1 ÷ (2.649 × 10¹⁰) = 0.3775 × 10⁻¹⁰ = 3.8 × 10⁻¹¹.</li>
+<li>By the cold shortcut (14), n̄ ≈ e⁻²⁴ = 3.8 × 10⁻¹¹ as well. If you looked at the qubit 26 billion times, heat would have kicked it up about once.</li>
+</ol>
+<p class="answer"><b>Answer</b> x = 24.0 and e⁻²⁴ ≈ 3.8 × 10⁻¹¹. Heat kicks almost never reach the 1 rung at 0.01 K, so the qubit stays where the pulses put it.</p>
+<h2>Worked example 3 · Cold enough to superconduct, too warm to be quiet</h2>
+<p class="given"><span class="gk">Given</span> the 5 GHz qubit at 1.2 K, where its aluminum has just become superconducting. <span class="gk">Find</span> x, the kick ratio, the share in 1 and n̄. Is 1.2 K cold enough?</p>
+<figure data-drawing="fig-L1-e3" id="fig-L1-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="At 1.2 kelvin, x = 0.200. Two bars compare the 0 rung and the 1 rung, the second 0.82 as tall. Twenty copies of the qubit settle with 9 on the 1 rung and 11 on the 0 rung, a share of 0.45. A wire holds 4.5 heat photons on average. Last, a temperature scale shows the jump from 1.2 kelvin down to 0.01 kelvin, 120 times colder, passing 0.15 kelvin, where the qubit's microwave currents stop losing energy."><g id="L1e3-g"></g></svg><div class="live"><b id="L1e3-r1"></b> <span id="L1e3-r2"></span> </div>
+<ol class="script" hidden><li><b>A 5 GHz qubit at 1.2 K, just superconducting.</b> Is it quiet as well? Follow the working below, one line at a time.</li><li><b>x = 0.048 × 5 ÷ 1.2 = 0.200.</b> A typical heat kick is 1 ÷ 0.200 = 5 times the step.</li><li><b>The kick ratio is e to the power −0.200 = 1 ÷ 1.2214 = 0.82.</b> The 1 rung is 0.82 as full as the 0 rung, almost as full.</li><li><b>Share in 1 = 0.82 ÷ 1.82 = 0.45.</b> Out of 20 copies of the qubit, about 9 sit in 1. That is no use for storing a 0.</li><li><b>n̄ = 1 ÷ (1.2214 − 1) = 4.5 heat photons.</b> The wire still carries four or five heat photons at the qubit’s frequency.</li><li><b>1.2 K ÷ 0.01 K = 120.</b> Steady current already flows freely, yet the microwave currents need about 0.15 K and quiet needs far colder. The fridge must go about 100 times colder.</li></ol>
+</figure>
+<ol class="work" id="L1-ex3-w">
+<li>By (10), x = 0.048 × 5 ÷ 1.2 = 0.200.</li>
+<li>By (7), the kick ratio is e<sup>−0.200</sup> = 1 ÷ e<sup>0.2</sup> = 1 ÷ 1.2214 = 0.82.</li>
+<li>By (8), the share in 1 is 0.82 ÷ (1 + 0.82) = 0.82 ÷ 1.82 = 0.45.</li>
+<li>By (13), n̄ = 1 ÷ (1.2214 − 1) = 1 ÷ 0.2214 = 4.5 heat photons.</li>
+<li>Only steady current is free so far. The qubit's microwave currents need about 0.15 K, and quiet needs far colder still. Reaching x = 24 needs 0.01 K, and 1.2 ÷ 0.01 = 120, so the fridge has to go about 100 times colder.</li>
+</ol>
+<p class="answer"><b>Answer</b> x = 0.200, a kick ratio of 0.82, the qubit in 1 for 45% of the time, and n̄ = 4.5. A 1.2 K chip carries steady current freely, yet its microwave currents still lose energy and it is far too noisy, which is why it is cooled about 100 times further.</p>

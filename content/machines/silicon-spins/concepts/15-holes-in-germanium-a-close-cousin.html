@@ -1,0 +1,48 @@
+---
+title: Holes in germanium, a close cousin
+mark: 14
+stamp: Step 14 of 17
+group: Part 2 · Going deeper
+drawings: silicon-spins
+---
+
+<p class="core"><b class="label">Core idea</b>Instead of an electron, a qubit can use a hole, the gap left where an electron is missing, which behaves like a positive particle. In germanium, a hole's spin can be turned with plain voltage pulses, with no antenna or micromagnet.</p>
+<div class="prose">
+<p>In a semiconductor, electrons fill almost every available slot. Remove one, and the empty slot moves around like a particle with positive charge, a bit like a bubble rising through water. Physicists call it a hole, and holes have spin too.</p>
+<p>In germanium, a hole's spin is tightly linked to its motion, an effect called spin-orbit coupling. Shake the hole slightly with an electric signal on a gate, and its spin turns directly. That removes the need for an antenna or a micromagnet, and germanium has no valley problem. Holes in germanium also move easily, which makes larger, cleaner dots possible.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">What is a hole, really?</p><p>A missing electron in an otherwise full crowd of electrons. When a neighboring electron moves into the gap, the gap moves the other way. It's easier to track the one gap than the whole crowd, and the gap acts like a particle with positive charge.</p></aside>
+<p>QuTech in Delft has led this work. In November 2025 it reported a two-dimensional array of 10 germanium qubits, every one controlled with single-qubit gates above 99%. In 2026 its spinout Groove Quantum presented an 18-qubit germanium processor laid out in two rows.</p>
+<p>Two other cousins use electrons in groups. A singlet-triplet qubit stores its 0 and 1 in how two electrons' spins pair up, and HRL Laboratories' exchange-only qubits use three electrons. These designs give up some simplicity in exchange for running on voltage pulses alone, with no microwaves.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is germanium hard to make chips from?</p><p>It's already in today's chip factories, mixed with silicon to speed up transistors. Qubit chips use a thin layer of strained germanium between silicon-germanium layers, which is still harder to make perfect than plain silicon.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Doesn't a strong link between spin and motion also make holes sensitive to electric noise?</p><p>Yes. The same effect that makes holes easy to control lets electric noise disturb them. Teams tune each dot to sweet spots where the spin is least sensitive, and how well that holds up in large arrays is still an open question.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>QuTech's 2025 germanium array held 10 qubits in rows of 3, 4 and 3, and every qubit's single-qubit gates were above 99%.</p></aside>
+<figure data-drawing="fig-14" id="fig-14"><svg viewBox="0 0 680 300" role="img" aria-label="Two panels. Left: an electron in silicon shaken by a gate under a micromagnet; its spin turns only while the micromagnet is on. Right: a hole in germanium shaken the same way, whose spin turns with no magnet at all.">
+        <rect class="f-panel s-line" x="16" y="12" width="318" height="270" rx="10" stroke-width="1"/>
+        <rect class="f-panel s-line" x="346" y="12" width="318" height="270" rx="10" stroke-width="1"/>
+        <text class="lb-s" x="32" y="34" dominant-baseline="central">Electron in silicon</text>
+        <text class="lb-s" x="362" y="34" dominant-baseline="central">Hole in germanium</text>
+        <g id="q14-mm"><rect class="f-metal s-ink3" x="72" y="56" width="176" height="18" rx="3" stroke-width="1"/><text class="lb-xs on-metal" x="160" y="65" text-anchor="middle" dominant-baseline="central">micromagnet</text></g>
+        <g id="q14-fl"></g>
+        <text class="lb-xs" x="505" y="65" text-anchor="middle" dominant-baseline="central">no micromagnet needed</text>
+        <rect class="f-metal s-ink3" x="134" y="210" width="52" height="14" rx="3" stroke-width="1"/>
+        <text class="lb-xs" x="160" y="236" text-anchor="middle" dominant-baseline="central">gate shakes it</text>
+        <rect class="f-metal s-ink3" x="464" y="210" width="52" height="14" rx="3" stroke-width="1"/>
+        <text class="lb-xs" x="490" y="236" text-anchor="middle" dominant-baseline="central">gate shakes it</text>
+        <circle id="q14-e" class="f-ice" cx="160" cy="140" r="13"/>
+        <circle id="q14-h" class="f-surface s-ice" cx="490" cy="140" r="13" stroke-width="3"/>
+        <circle class="s-ink3" cx="280" cy="140" r="30" fill="none" stroke-width="1"/>
+        <text class="lb-m" x="280" y="100" text-anchor="middle" dominant-baseline="central">1</text>
+        <text class="lb-m" x="280" y="180" text-anchor="middle" dominant-baseline="central">0</text>
+        <line id="q14-ea" class="s-violet" x1="280" y1="140" x2="280" y2="164" stroke-width="2.5" stroke-linecap="round"/>
+        <circle id="q14-et" class="f-violet" cx="280" cy="164" r="3.5"/>
+        <circle class="s-ink3" cx="610" cy="140" r="30" fill="none" stroke-width="1"/>
+        <text class="lb-m" x="610" y="100" text-anchor="middle" dominant-baseline="central">1</text>
+        <text class="lb-m" x="610" y="180" text-anchor="middle" dominant-baseline="central">0</text>
+        <line id="q14-ha" class="s-violet" x1="610" y1="140" x2="610" y2="164" stroke-width="2.5" stroke-linecap="round"/>
+        <circle id="q14-ht" class="f-violet" cx="610" cy="164" r="3.5"/>
+        <text id="q14-m1" class="lb-xs" x="175" y="262" text-anchor="middle" dominant-baseline="central"></text>
+        <text class="lb-xs" x="505" y="262" text-anchor="middle" dominant-baseline="central">the spin turns with the shaking alone</text>
+      </svg><div class="ctrl"><button aria-pressed="true" id="q14-mag" type="button">Micromagnet: on</button></div>
+<ol class="script" hidden><li>In both panels a gate shakes the particle back and forth with an electric signal.</li><li>On the left, an electron in silicon only turns while the micromagnet is on, because being shaken through the magnet's uneven field is what turns its spin.</li><li>On the right, a hole in germanium turns with no magnet at all.</li><li>Switch the micromagnet off to compare.</li></ol>
+<figcaption><strong>What to watch.</strong> In both panels a gate shakes the particle back and forth with an electric signal. On the left, an electron in silicon only turns while the micromagnet is on, because being shaken through the magnet's uneven field is what turns its spin. On the right, a hole in germanium turns with no magnet at all. Switch the micromagnet off to compare.</figcaption></figure>

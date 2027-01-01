@@ -1,0 +1,30 @@
+---
+title: The whole idea at a glance
+mark: 0
+stamp: Step 0 of 26
+group: Part 1 · Why qubits make mistakes
+drawings: qec
+---
+
+<section class="partline" id="part-1">
+<p class="eyebrow">Part 1</p>
+<h2 id="h-p1">Why qubits make mistakes</h2>
+<p class="lede">First the problem. These steps show how quickly small mistakes ruin a long program, then open up a qubit to see exactly how each kind of mistake happens, with the physics worked out in simple numbers.</p>
+</section>
+<p class="core"><b class="label">Core idea</b>Error correction spreads one qubit's information across a team of qubits. Small checks keep comparing team members with their neighbors. When a mistake happens, the checks next to it change, and that pattern tells the machine which qubit to fix.</p>
+<div class="prose">
+<p>Think of five friends who all agreed to hold up the same card, either red or blue. You can't see the cards, but you can ask any two neighbors one question, "Are your cards the same?" They answer yes or no without telling you the color.</p>
+<p>If everyone is fine, every pair says "same." Now suppose friend 3 gets confused and switches cards. The pair 2 and 3 now says "different," and so does the pair 3 and 4. Every other pair still says "same." Two complaints side by side point straight at friend 3, so you tell friend 3 to switch back. You fixed the mistake and never learned the color.</p>
+<p>That's quantum error correction in miniature. The friends are physical qubits, and the shared card is the protected information, called a logical qubit. The questions are checks. The machine asks the checks over and over, about a million times a second on some chips, and fixes whatever they reveal.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why not just look at the cards?</p><p>Because looking at a qubit changes it. Step 12 explains why. The checks are designed to learn only "same or different," which is exactly the information that doesn't harm what the qubits hold.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is this the whole story?</p><p>It's the skeleton. Qubits can make a second kind of mistake that cards can't, and the checks themselves can go wrong. Steps 13 to 21 add those pieces one at a time.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if two friends switch at once?</p><p>With five friends, two switches still leave a clear pattern most of the time, and the fix works. Too many switches at once fool the checks, and the fix goes wrong. How many a code can survive is called its distance, the subject of step 17.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Google's chip runs one full round of checks every 1.1 microseconds, so it repeats them almost a million times every second.</p></aside>
+<figure class="red" data-drawing="fig-0" id="fig-0"><svg viewBox="0 0 680 300" role="img" aria-label="Five qubits in a row hold one protected value. Between each pair of neighbors sits a check that lights green for same and orange for different. A mistake flips one qubit, the two checks beside it turn orange, an arrow points to the culprit, and it flips back.">
+        <g id="a0-g"></g>
+        <text id="a0-r1" class="lb-s" x="40" y="262" dominant-baseline="central"></text>
+        <text id="a0-r2" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg><div class="live"><span id="a0-status"></span> </div>
+<ol class="script" hidden><li>Five qubits (circles) all hold the same value.</li><li>Round 1. A mistake flipped qubit 1.</li><li>The pattern points to qubit 1.</li><li>Fixed. Every check says same again.</li></ol>
+<figcaption><strong>What to watch.</strong> Five qubits (circles) all hold the same value. The diamonds between them are checks, green for "same" and orange for "different." A mistake (red flash) flips one qubit. The checks on either side turn orange, the arrow points to the qubit between them, and it flips back. At no point does anything read the value itself. This picture shows one kind of mistake only, and later steps add the other kind.</figcaption></figure>

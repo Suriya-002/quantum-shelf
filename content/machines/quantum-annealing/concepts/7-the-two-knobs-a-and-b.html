@@ -1,0 +1,46 @@
+---
+title: The two knobs, A and B
+mark: 6
+stamp: Step 6 of 16
+group: Quantum annealing, part 1 · The idea
+drawings: annealing
+---
+
+<p class="core"><b class="label">Core idea</b>The machine controls two energies over the course of an anneal. A, the transverse field, starts large and falls to zero. B, the problem's energy, starts small and grows. Their balance decides how quantum the qubits are at each moment.</p>
+<div class="prose">
+<p>D-Wave writes the full energy of the chip like this, where s runs from 0 at the start of the anneal to 1 at the end.</p>
+<p class="formula">H(s) = −(A(s)/2) Σ σₓ⁽ⁱ⁾ + (B(s)/2) [ Σ hᵢ σ<sub>z</sub>⁽ⁱ⁾ + Σ Jᵢⱼ σ<sub>z</sub>⁽ⁱ⁾ σ<sub>z</sub>⁽ʲ⁾ ]</p>
+<p>The σₓ terms are the transverse field, which mixes 0 and 1. The σ<sub>z</sub> terms are the Ising problem from step 2, with σ<sub>z</sub> standing in for each spin's +1 or −1.</p>
+<p>Early on, A dominates and each qubit points sideways, an equal mix. Near the end, B dominates and each qubit points up or down. Somewhere in between, tunneling gets too slow to keep up, and each qubit's state stops changing even though the anneal continues. D-Wave calls this freeze-out.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Can I choose A and B myself?</p><p>Not their shapes, which the hardware fixes. You control the pace, how fast s moves and where it pauses (step 11), and you choose h and J.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">What's s, exactly? A time?</p><p>It's the fraction of the way through the anneal, from 0 to 1. In a plain 20-microsecond anneal, s grows steadily with time, but schedules can make it pause or even run backward.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if qubits freeze before the problem has taken shape?</p><p>Then they lock in early and the answer reflects a blurred version of the problem. Freeze-out comes earlier when qubits are strongly coupled, as in long chains, and when anneals are short, as D-Wave's documentation warns.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>On one Advantage processor, a single qubit freezes at about s = 0.61, when the problem energy B is about 3.9 GHz in frequency units.</p></aside>
+<figure data-drawing="fig-6" id="fig-6"><svg viewBox="0 0 680 308" role="img" aria-label="A plot of the two energies over the anneal. A, the transverse field, falls to zero, and B, the problem energy, rises. A dashed line marks where single qubits freeze. Beside it, one qubit's arrow turns from pointing sideways to pointing down as the anneal goes on.">
+        <g id="a6-ax"></g>
+        <line class="s-ink3" x1="60" y1="220" x2="440" y2="220" stroke-width="1"/>
+        <line class="s-ink3" x1="60" y1="220" x2="60" y2="40" stroke-width="1"/>
+        <line id="a6-fz" class="s-ink3" y1="40" y2="220" stroke-width="1" stroke-dasharray="4 4"/>
+        <text id="a6-fzt" class="lb-xs" y="34" text-anchor="middle" dominant-baseline="central">single qubits freeze</text>
+        <path id="a6-A" class="s-heat" fill="none" stroke-width="2.5"/>
+        <path id="a6-B" class="s-ice" fill="none" stroke-width="2.5"/>
+        <line id="a6-vl" class="s-violet" y1="40" y2="220" stroke-width="1.5"/>
+        <circle id="a6-dA" class="f-heat" r="5"/>
+        <circle id="a6-dB" class="f-ice" r="5"/>
+        <text class="lb-xs tc-heat" x="72" y="56" dominant-baseline="central">A, transverse field</text>
+        <text class="lb-xs tc-ice" x="320" y="56" dominant-baseline="central">B, problem energy</text>
+        <circle class="f-panel s-line" cx="568" cy="124" r="66" stroke-width="1"/>
+        <line class="s-line" x1="568" y1="58" x2="568" y2="190" stroke-width="1"/>
+        <line class="s-line" x1="502" y1="124" x2="634" y2="124" stroke-width="1"/>
+        <text class="lb-m" x="568" y="48" text-anchor="middle" dominant-baseline="central">up</text>
+        <text class="lb-m" x="568" y="202" text-anchor="middle" dominant-baseline="central">down</text>
+        <line id="a6-arr" class="s-violet" stroke-width="3" stroke-linecap="round"/>
+        <circle id="a6-tip" class="f-violet" r="5"/>
+        <circle class="f-violet" cx="568" cy="124" r="3"/>
+        <text class="lb-xs" x="568" y="218" text-anchor="middle" dominant-baseline="central">one qubit with a small bias</text>
+        <text id="a6-r1" class="lb-s" x="60" y="276" dominant-baseline="central"></text>
+        <text id="a6-r2" class="lb" x="60" y="298" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="a6-v">Anneal fraction s</label><input id="a6-v" max="1" min="0" step="0.005" type="range" value="0.3"/><output for="a6-v" id="a6-out">0.30</output></div>
+<ol class="script" hidden><li>A plot of the two energies over the anneal.</li><li>A (orange) falls and B (blue) rises.</li><li>On the right, a qubit with a small bias toward down points sideways while A dominates and swings down as B takes over.</li></ol>
+<figcaption><strong>What to watch.</strong> Drag the slider through the anneal, or press the arrows. A (orange) falls and B (blue) rises. On the right, a qubit with a small bias toward down points sideways while A dominates and swings down as B takes over. The curves are illustrative shapes, set to match two values D-Wave publishes for one Advantage processor, the energy where A and B cross for a chain of qubits (about 1.4 GHz) and the freeze-out point. Real schedules differ from processor to processor.</figcaption></figure>

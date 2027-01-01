@@ -1,0 +1,47 @@
+---
+title: What the chip looks like
+drawings: superconducting/kit superconducting/l9
+---
+
+<h2>Worked example 1 · Nighthawk's 218 couplers</h2>
+<p class="given"><span class="gk">Given</span> IBM's Nighthawk chip lays its 120 qubits out as a 12 × 10 square grid. Take it as m = 10 rows of n = 12 qubits. <span class="gk">Find</span> the number of neighbor links, and compare it with the 218 tunable couplers IBM says the chip has.</p>
+<figure data-drawing="fig-L9-e1" id="fig-L9-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 280" role="img" aria-label="A grid of 10 rows of 12 qubits. One row's 11 links light up, then all 110 row links. One column's 9 links light up, then all 108 column links. The total of 218 matches Nighthawk's 218 couplers."><g id="L9e1-g"></g></svg><div class="live"><b id="L9e1-r1"></b> <span id="L9e1-r2"></span> </div>
+<ol class="script" hidden><li><b>Nighthawk’s grid, 10 rows of 12 qubits.</b> How many neighbor links does it have? Follow the working below, one line at a time.</li><li><b>Q = 10 × 12 = 120 qubits ✔</b> Rule (1), the same 120 qubits IBM counts.</li><li><b>A row of 12 has 12 − 1 = 11 links.</b> Posts and gaps, rule (2). The gold links are along the top row.</li><li><b>All 10 rows · 10 × 11 = 110 links.</b> Rule (3), m(n − 1). Every row lights up.</li><li><b>A column of 10 has 9 links, and 12 columns give 12 × 9 = 108.</b> Rule (5), n(m − 1). The blue links run down the columns.</li><li><b>N = 110 + 108 = 218, exactly IBM’s 218 couplers ✔</b> Rule (6). The tidy rule (7) agrees, 2 × 120 − 10 − 12 = 218.</li></ol>
+</figure>
+<ol class="work" id="L9-ex1-w">
+<li>Qubits by (1), Q = m × n = 10 × 12 = 120 ✔, IBM's count.</li>
+<li>Links in one row of 12 by (2), 12 − 1 = 11.</li>
+<li>All 10 rows by (3), 10 × 11 = 110 links along the rows.</li>
+<li>One column holds 10 qubits, so 10 − 1 = 9 links, and all 12 columns by (5) give 12 × 9 = 108 links.</li>
+<li>Total by (6), N = 110 + 108 = 218, exactly IBM's 218 couplers ✔ The tidy form (7) agrees, 2 × 120 − 10 − 12 = 218.</li>
+</ol>
+<p class="answer"><b>Answer</b> 218 links, the same as Nighthawk's 218 couplers, so every neighbor pair on the grid has a coupler of its own. On average each qubit has 2 × 218 ÷ 120 = 3.63 neighbors. Turning the grid on its side, 12 rows of 10, gives 12 × 9 + 10 × 11 = 218 again.</p>
+<h2>Worked example 2 · A 7 GHz readout resonator</h2>
+<p class="given"><span class="gk">Given</span> a quarter-wave readout resonator on silicon, with ε<sub>eff</sub> = 6.45, that should ring at f = 7.00 GHz. <span class="gk">Find</span> how long the line must be, working out the wave's speed and wavelength on the chip along the way.</p>
+<figure data-drawing="fig-L9-e2" id="fig-L9-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A wave on a silicon chip slows to 1.18 times ten to the eight meters per second. One full wave at 7 gigahertz is drawn 16.87 millimeters long. A quarter of it, 4.22 millimeters, is marked, and that straight line folds into a meander beside a qubit whose pad is 0.3 millimeters long."><g id="L9e2-g"></g></svg><div class="live"><b id="L9e2-r1"></b> <span id="L9e2-r2"></span> </div>
+<ol class="script" hidden><li><b>A resonator line on silicon, to ring at 7.00 GHz.</b> How long must the line be? Follow the working below, one line at a time.</li><li><b>√6.45 = 2.54.</b> The wave on the chip is 2.54 times slower than light in empty space.</li><li><b>v = 3.00 × 10⁸ ÷ 2.54 = 1.181 × 10⁸ m/s.</b> Rule (13). That is a bit under 40% of c.</li><li><b>λ = 1.181 × 10⁸ ÷ (7.00 × 10⁹) = 16.87 mm.</b> Rule (15). One full wave on the chip, drawn against a millimeter ruler.</li><li><b>ℓ = 16.87 ÷ 4 = 4.22 mm.</b> Rule (12). The gold part runs from a zero to the first biggest point.</li><li><b>Fold the 4.22 mm line into a meander.</b> The line is 4.22 ÷ 0.3 = 14 pads long, so it is folded up to sit beside its qubit.</li></ol>
+</figure>
+<ol class="work" id="L9-ex2-w">
+<li>The square root first, √6.45 = 2.54.</li>
+<li>Speed by (13), v = c ÷ √ε<sub>eff</sub> = 3.00 × 10⁸ ÷ 2.54 = 1.181 × 10⁸ m/s.</li>
+<li>Wavelength by (15), λ = v ÷ f = 1.181 × 10⁸ ÷ (7.00 × 10⁹) = 0.01687 m = 16.87 mm.</li>
+<li>Length by (12), ℓ = λ ÷ 4 = 16.87 ÷ 4 = 4.22 mm.</li>
+<li>Compare with a pad about 0.3 mm long, 4.22 ÷ 0.3 = 14. The line is 14 pads long, so it is folded into a meander beside its qubit.</li>
+</ol>
+<p class="answer"><b>Answer</b> The wave moves at 1.18 × 10⁸ m/s, one wave is 16.87 mm long, and the resonator is about 4.2 mm long, folded up to fit. Formula (16) gives the same in one go, 3.00 × 10⁸ ÷ (4 × 7.00 × 10⁹ × 2.54) = 4.22 mm.</p>
+<h2>Worked example 3 · Heron r2 against Willow</h2>
+<p class="given"><span class="gk">Given</span> IBM's Heron r2 has R = 8 rows of C = 16 qubits, with 4 bridge qubits in each of the 7 gaps between rows. Google's Willow has 105 qubits with 3.47 neighbors on average. <span class="gk">Find</span> how many qubits and links Heron has, and how many neighbors its qubits have on average. Then find how many links Willow has.</p>
+<figure data-drawing="fig-L9-e3" id="fig-L9-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 290" role="img" aria-label="IBM Heron r2's heavy-hex map of 8 rows of 16 qubits with 28 bridge qubits. The rows light up, then the bridges, giving 156 qubits and 176 links. Bars then compare Heron with Willow, 176 against 182 links and 2.26 against 3.47 neighbors on average."><g id="L9e3-g"></g></svg><div class="live"><b id="L9e3-r1"></b> <span id="L9e3-r2"></span> </div>
+<ol class="script" hidden><li><b>IBM Heron r2, 8 rows of 16 qubits joined by bridge qubits.</b> Count its qubits and links, then compare with Google’s Willow. Follow the working below, one line at a time.</li><li><b>b = 7 × 4 = 28 bridges, so Q = 128 + 28 = 156 ✔</b> Rule (10). The blue dots are the 28 bridge qubits, 4 in each of the 7 gaps between rows.</li><li><b>N = 8 × 15 + 2 × 28 = 120 + 56 = 176 ✔</b> Rule (11). Each row of 16 has 15 gold links, and each bridge brings 2 blue links.</li><li><b>Average = 2N ÷ Q = 352 ÷ 156 = 2.26 neighbors.</b> Rule (9). Most Heron qubits have only 2 neighbors.</li><li><b>Willow · N = 105 × 3.47 ÷ 2 = 182 links.</b> The link-end rule (8), worked backward from Google’s average of 3.47 neighbors.</li><li><b>Willow has 51 fewer qubits than Heron, yet 6 more links.</b> A square grid packs in more links per qubit than heavy-hex.</li></ol>
+</figure>
+<ol class="work" id="L9-ex3-w">
+<li>Bridges b = 7 × 4 = 28, so by (10) Q = R × C + b = 8 × 16 + 28 = 128 + 28 = 156 ✔, IBM's count.</li>
+<li>Links by (11), N = R(C − 1) + 2b = 8 × 15 + 2 × 28 = 120 + 56 = 176 ✔, the number in IBM's device data.</li>
+<li>Heron's average by (9), 2N ÷ Q = 352 ÷ 156 = 2.26 neighbors.</li>
+<li>Willow's links by the link-end rule (8), N = 105 × 3.47 ÷ 2 = 182.</li>
+<li>Willow has 156 − 105 = 51 fewer qubits than Heron, yet 182 − 176 = 6 more links.</li>
+</ol>
+<p class="answer"><b>Answer</b> Heron r2 has 156 qubits and 176 links, about 2.3 neighbors per qubit. Willow has about 182 links, about 3.5 neighbors per qubit. The square grid packs in more links per qubit, which is why IBM's Nighthawk, also a square grid, has 218 couplers for only 120 qubits.</p>

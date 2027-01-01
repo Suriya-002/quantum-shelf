@@ -1,0 +1,41 @@
+---
+title: Copies and a vote
+mark: 8
+stamp: Step 8 of 26
+group: Part 2 · The oldest fix
+drawings: qec
+---
+
+<section class="partline" id="part-2">
+<p class="eyebrow">Part 2</p>
+<h2 id="h-p2">The oldest fix</h2>
+<p class="lede">The simple trick people have used for centuries to beat noise, and the one rule that decides whether it helps.</p>
+</section>
+<p class="core"><b class="label">Core idea</b>The oldest way to beat noise is to repeat yourself. Send every bit three times, and at the other end take a majority vote. One flipped copy gets outvoted by the other two.</p>
+<div class="prose">
+<p>Imagine shouting a yes-or-no answer across a noisy room, where the listener mishears you one time in ten. Shout it three times and let the listener go with whatever they heard at least twice. Now the listener is wrong only if they mishear two or three of your shouts, which is much rarer than mishearing one.</p>
+<p>Computers do the same thing with bits. A 0 is sent as 000 and a 1 as 111. If noise turns 000 into 010, the vote still says 0. This is called a repetition code, the simplest error-correcting code there is.</p>
+<aside class="derive"><b class="label">Work it out</b><p class="q">How often the vote goes wrong</p>
+<ol>
+<li>Each copy flips with chance p and stays right with chance 1 − p. Three copies give 2 × 2 × 2 = 8 possible patterns of flipped and fine.</li>
+<li>The vote fails only when 2 or 3 copies flip. There are exactly 3 patterns with two flips, one for each pair of copies you could pick, and 1 pattern with all three flipped.</li>
+<li>Each two-flip pattern has chance p × p × (1 − p), so the three of them together give 3 × p × p × (1 − p). The all-three pattern has chance p × p × p.</li>
+<li>Add them up and tidy, and you get the formula below.</li>
+</ol>
+<p class="formula">vote fails = 3p²(1 − p) + p³ = 3p² − 2p³</p>
+<ol start="5">
+<li>With p = 0.1, that's 3 × 0.01 − 2 × 0.001 = 0.028. The vote is wrong 2.8% of the time instead of 10%.</li>
+<li>With p = 0.01, it's about 0.0003, so 3 times in 10,000 instead of 1 time in 100. When p is small, the p³ part hardly matters and the answer is close to 3p².</li>
+</ol>
+</aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why does squaring help so much?</p><p>Because a small number times itself is much smaller. One in a hundred squared is one in ten thousand. The vote turns "one bad thing happens" into "two bad things happen together," and two rare things together are very rare.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the noise always hits all three copies together?</p><p>Then the vote can't help, because the copies all go wrong at once. Error correction assumes mistakes are mostly independent. Real chips sometimes break this rule, for example when a cosmic ray hits, and engineers have to design for it.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>If each copy is misheard 1 time in 100, a three-copy vote is wrong only about 3 times in 10,000, more than 30 times better.</p></aside>
+<figure class="red" data-drawing="fig-2" id="fig-2"><svg viewBox="0 0 680 300" role="img" aria-label="Bits are sent as three copies through noise that sometimes flips a copy. A vote picks the majority. Counters compare how often a single copy arrives wrong with how often the vote is wrong, next to the formula's prediction.">
+        <g id="a2-g"></g>
+        <text id="a2-r1" class="lb-s" x="40" y="262" dominant-baseline="central"></text>
+        <text id="a2-r2" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="a2-v">Chance a copy flips</label><input id="a2-v" max="0.45" min="0.01" step="0.01" type="range" value="0.1"/><output for="a2-v" id="a2-out">10%</output></div>
+<ol class="script" hidden><li>Each bit is sent three times.</li><li>Noise flips some copies (red), and the vote takes whichever value appears at least twice.</li><li>The counters run thousands of tries in the background, and the vote's error rate settles near the formula's prediction, 3p² − 2p³.</li><li>Push the slider up and watch the vote's advantage shrink.</li></ol>
+<figcaption><strong>What to watch.</strong> Each bit is sent three times. Noise flips some copies (red), and the vote takes whichever value appears at least twice. The counters run thousands of tries in the background, and the vote's error rate settles near the formula's prediction, 3p² − 2p³. Push the slider up and watch the vote's advantage shrink.</figcaption></figure>

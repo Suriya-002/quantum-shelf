@@ -1,0 +1,32 @@
+---
+title: Entangling photons by measuring them
+mark: 9
+stamp: Step 9 of 17
+group: Part 1 · How it works
+drawings: photons
+---
+
+<p class="core"><b class="label">Core idea</b>Photonic machines entangle qubits with a step called fusion. Two photons from two separate groups meet at beam splitters and get detected, and when it works, their two groups join into one bigger entangled group.</p>
+<div class="prose">
+<p>First, small groups of photons are made already entangled with each other, a few at a time. These are called resource states. Then one photon from each of two groups is sent into a fusion, a small circuit of beam splitters that ends in detectors. The two photons interfere and are detected, so they're used up. If the click pattern is right, the photons left behind in the two groups are now entangled with each other, and the two groups have become one.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Do the two photons fuse into one?</p><p>No. The name refers to the groups. The two measured photons are absorbed by detectors and gone. What fuses is the entanglement, as two separate webs of entangled photons become one bigger web.</p></aside>
+<p>A basic fusion works half the time. When it fails, the clicks say so, and the two groups simply don't join at that spot. Adding extra helper photons can raise the success rate to 75%. Machines are designed around these odds, with enough spare connections that a missing link here and there doesn't matter.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">If fusion fails half the time, how can a computer rely on it?</p><p>Because it fails openly. The detectors show whether it worked, so the machine always knows which links exist. The design assumes some links will be missing and routes around them, much as error correction routes around missing atoms in the neutral-atom guide.</p></aside>
+<p>This idea, building entanglement out of measurements with no direct interaction, goes back to a 2001 proposal known as the KLM scheme, after its three authors. It showed that single photons, steered and measured the right way, are enough for a full quantum computer. Fusion, first proposed in 2005, is a streamlined descendant of it, and PsiQuantum built its whole design around it.</p>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What happens to the photons in a failed fusion?</p><p>They're still detected, so each group loses the photon it sent. The failure isn't hidden, though. It leaves the groups in a known state, which the machine treats as a broken link rather than a scrambled one.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>When a fusion succeeds and no photons are lost, PsiQuantum reports it gives the right result 99.22% of the time.</p></aside>
+<figure data-drawing="fig-9" id="fig-9"><svg viewBox="0 0 680 326" role="img" aria-label="Two small groups of entangled photons each send one photon down into a fusion box. The photons are detected. When the fusion succeeds, a new link joins the two groups into one; when it fails, the groups stay apart.">
+        <text class="lb" x="140" y="70" text-anchor="middle" dominant-baseline="central">group 1</text>
+        <text class="lb" x="540" y="70" text-anchor="middle" dominant-baseline="central">group 2</text>
+        <path id="p9-new" class="s-violet" d="M140 120 Q340 30 540 120" fill="none" stroke-width="2.5" opacity="0"/>
+        <g id="p9-links"></g>
+        <g id="p9-nodes"></g>
+        <g id="p9-box" class="bx"><rect class="kraft" x="276" y="200" width="128" height="56" rx="10"/><text class="lb-s on-kraft" x="340" y="220" text-anchor="middle" dominant-baseline="central">Fusion</text><text class="lb-xs on-kraft tight" x="340" y="240" text-anchor="middle" dominant-baseline="central">beam splitters + detectors</text></g>
+        <g id="p9-x" opacity="0"><line class="s-heat" x1="330" y1="262" x2="350" y2="282" stroke-width="3" stroke-linecap="round"/><line class="s-heat" x1="350" y1="262" x2="330" y2="282" stroke-width="3" stroke-linecap="round"/></g>
+        <g id="p9-ph"></g>
+        <text id="p9-msg" class="lb-s" x="340" y="296" text-anchor="middle" dominant-baseline="central"></text>
+        <text id="p9-cnt" class="lb" x="340" y="316" text-anchor="middle" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><button aria-pressed="false" id="p9-boost" type="button">Boosted fusion: off</button></div>
+<ol class="script" hidden><li>Two small groups of entangled photons each send one photon down into a fusion box.</li><li>The two photons meet in the fusion and are detected.</li><li>It failed, and the clicks say so. The groups stay apart.</li><li>Two small entangled groups (purple links) each send one photon into the fusion circuit, where the photons are detected.</li><li>It worked. The two groups are now one entangled group.</li><li>Switch on boosted fusion to raise the odds from 50% to 75%.</li></ol>
+<figcaption><strong>What to watch.</strong> Two small entangled groups (purple links) each send one photon into the fusion circuit, where the photons are detected. Success joins the two groups with a new link. Failure leaves them apart, and the machine tries again with fresh groups. Switch on boosted fusion to raise the odds from 50% to 75%.</figcaption></figure>

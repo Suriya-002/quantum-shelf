@@ -1,0 +1,39 @@
+---
+title: Codes shaped by the kind of error
+mark: 25
+stamp: Step 25 of 26
+group: Part 5 · Different qubits, different codes
+drawings: qec
+---
+
+<p class="core"><b class="label">Core idea</b>If one kind of mistake hardly ever happens, a code can skip guarding against it and get much cheaper. If mistakes reveal where they happened, a code can fix about twice as many. Qubits made of light or of microwave fields get codes of their own.</p>
+<div class="prose">
+<p><strong>Biased noise, cat qubits (AWS, Alice &amp; Bob).</strong> A cat qubit stores 0 and 1 as two patterns of microwave light in a tiny superconducting resonator on a chip, and bit flips between them become extremely rare. What's left is mostly phase flips, which a repetition code in a single line can handle, the code from step 15 turned to face phase flips. In February 2025, Amazon's Ocelot chip did exactly this, with five cat qubits in a row and four helpers.</p>
+<p><strong>Erasures (neutral atoms, dual-rail qubits).</strong> Some qubits can be designed so that a mistake leaves a visible trace, for example by knocking an atom into a state that glows when checked. A mistake whose location is known is called an erasure, and erasures are much easier to fix than mistakes that hide.</p>
+<p><strong>Light (PsiQuantum, Xanadu).</strong> Photons rarely get bumped, but they often get lost. Photonic designs weave huge entangled patterns of light and check them by measuring photons, called fusion-based or measurement-based error correction. Some designs shape photons into GKP states, named after their three inventors, which let small drifts be spotted and undone.</p>
+<p><strong>Oscillator codes (bosonic codes).</strong> One microwave box can hold many photons, so a single box can store a whole code. Cat codes and GKP codes are two such designs. In 2023, a Yale team kept a GKP qubit alive 2.27 times longer than the best part it was built from, an early milestone called beating break-even.</p>
+<p><strong>Topological qubits (Microsoft) and annealers (D-Wave).</strong> Topological designs hope the physics itself protects the qubit, so much smaller codes would be needed on top, and whether those qubits work is still being tested. Annealers don't run the full codes in this guide, though researchers have shown partial protection called quantum annealing correction.</p>
+<aside class="derive"><b class="label">Work it out</b><p class="q">Why a known location doubles what a code can fix</p>
+<ol>
+<li>A code of distance d takes d flips to turn one valid state into another. So fewer than d changes can never make one valid state look exactly like another.</li>
+<li>With hidden mistakes, the decoder has to guess where they are, and it guesses right only when fewer than half of d went wrong. That's (d − 1) ÷ 2, from step 17.</li>
+<li>With erasures, the decoder knows exactly which qubits might be wrong. It just needs the one valid state that matches all the other qubits, and if fewer than d qubits are erased, only one valid state can match.</li>
+</ol>
+<p class="formula">hidden mistakes fixed = (d − 1) ÷ 2    erasures fixed = d − 1</p>
+<ol start="4">
+<li>So a distance-5 code fixes 2 hidden mistakes, or 4 erasures.</li>
+<li>In the three-qubit code, if you know qubits 1 and 2 got scrambled, qubit 3 alone tells you the answer.</li>
+<li>For biased noise, a line of d cat qubits needs only d − 1 helpers, 2d − 1 qubits in all. At distance 7 that's 13 qubits, against 97 for a surface code.</li>
+</ol>
+</aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Do cat qubits get rid of bit flips completely?</p><p>They make them exponentially rarer as the cat holds more photons, though never zero. Once phase flips are well handled, the leftover bit flips set the limit, and designs have to keep them below it.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if a mistake fails to raise its flag?</p><p>Then it behaves like an ordinary hidden mistake, and the code falls back to its normal strength. Real erasure schemes flag most mistakes, and the code still has to handle the rest.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>A 2022 study found that if 98% of mistakes in neutral atoms can be turned into erasures, the surface code's threshold rises from about 0.94% to about 4.15%.</p></aside>
+<figure class="red" data-drawing="fig-19" id="fig-19"><svg viewBox="0 0 680 300" role="img" aria-label="A row of five qubits holding one value in a distance-5 code. Buttons switch between hidden mistakes, where the decoder must vote, and erasures, where the damaged qubits are marked. A slider adds mistakes. The vote fails beyond 2 hidden mistakes, but the code survives up to 4 erasures.">
+        <g id="a19-g"></g>
+        <text id="a19-r1" class="lb-s" x="40" y="262" dominant-baseline="central"></text>
+        <text id="a19-r2" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><span aria-label="Kind of mistake" class="grp" role="group"><button aria-pressed="true" id="a19-k0" type="button">Hidden mistakes</button><button aria-pressed="false" id="a19-k1" type="button">Erasures</button></span><label for="a19-v">Mistakes</label><input id="a19-v" max="4" min="0" step="1" type="range" value="2"/><output for="a19-v" id="a19-out">2</output></div>
+<ol class="script" hidden><li>Five qubits hold one value, 0.</li><li>Mistakes land on random qubits.</li><li>When mistakes hide, the decoder can only vote, so three wrong qubits outvote two right ones.</li><li>When mistakes are erasures, the damaged qubits are marked with a question mark and simply ignored, and any one clean qubit gives the answer.</li><li>The decoder ignores the 4 marked qubits and reads 0 from the other 1.</li></ol>
+<figcaption><strong>What to watch.</strong> Five qubits hold one value, 0. Mistakes land on random qubits. When mistakes hide, the decoder can only vote, so three wrong qubits outvote two right ones. When mistakes are erasures, the damaged qubits are marked with a question mark and simply ignored, and any one clean qubit gives the answer. Drag the slider, or press the arrows, and compare the two at 3 and 4 mistakes.</figcaption></figure>

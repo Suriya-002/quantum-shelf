@@ -1,0 +1,38 @@
+---
+title: The whole idea at a glance
+mark: 0
+stamp: Step 0 of 16
+group: Quantum annealing, part 1 · The idea
+drawings: annealing
+---
+
+<p class="core"><b class="label">Core idea</b>Quantum annealing finds low-energy answers. You turn a problem into an energy landscape and start the qubits spread over every answer at once. Then you slowly change their surroundings into your landscape, and they end up in or near its lowest point, which is the best answer.</p>
+<div class="prose">
+<p>Picture a marble on a surface of hills and valleys. Left alone, it rolls downhill and stops in a valley, though not always the deepest one. Optimization problems work the same way. Each possible answer is a spot on the surface, its height is its cost, and the best answer is the deepest valley.</p>
+<p>An annealer doesn't place a marble anywhere. It starts its qubits in a superposition, spread over every possible answer at once, while the surface is still completely flat. Then, over about 20 microseconds, it slowly raises your problem's hills and valleys out of that flat surface. The qubits' spread-out state follows along and gathers in the valleys as they form. At the end, each qubit is measured and reads 0 or 1, and together the readings spell out one answer.</p>
+<p>The answer can land in a valley that's nearly but not quite the deepest, so the machine repeats the run hundreds or thousands of times and keeps the best result.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is this a computer at all? It sounds like a physics experiment.</p><p>It's both. It's a special-purpose computer that solves one kind of problem, finding low-energy arrangements, by letting physics do the search. You can't run arbitrary programs on it the way you can on a gate-based quantum computer or a laptop.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does it give the right answer every time?</p><p>No. It gives good answers often and the best answer some of the time, which is why it runs many times. Step 9 covers how many, and step 13 covers whether this beats classical methods.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>D-Wave's default anneal lasts 20 microseconds. Programming a problem onto the chip takes about 14 milliseconds, hundreds of times longer, so the machine programs once and then repeats the anneal many times.</p></aside>
+<figure data-drawing="fig-0" id="fig-0"><svg viewBox="0 0 680 312" role="img" aria-label="On the left, an energy landscape that starts flat and slowly grows hills and valleys, with a shaded band showing where the qubits' state sits, spread out at first and gathered in the deepest valley at the end. On the right, eight qubit dials that point sideways at first and settle up or down, spelling out an answer, with a count of runs and the best energy found.">
+        <rect class="f-panel s-line" x="16" y="12" width="430" height="288" rx="10" stroke-width="1"/>
+        <text class="lb-s" x="30" y="34" dominant-baseline="central">The landscape</text>
+        <text class="lb-xs" x="30" y="52" dominant-baseline="central">height is cost, and the deepest valley is the best answer</text>
+        <path id="a0-land" class="s-ink2" fill="none" stroke-width="2.5" stroke-linejoin="round"/>
+        <text class="lb-xs" x="40" y="222" dominant-baseline="central">where the qubits' state sits</text>
+        <line class="s-line" x1="40" y1="264" x2="422" y2="264" stroke-width="1"/>
+        <path id="a0-den" class="f-violet" opacity="0.45"/>
+        <line class="s-line" x1="40" y1="282" x2="422" y2="282" stroke-width="3" stroke-linecap="round"/>
+        <line id="a0-sbar" class="s-violet" x1="40" y1="282" y2="282" stroke-width="3" stroke-linecap="round"/>
+        <text id="a0-st" class="lb-xs" x="40" y="294" dominant-baseline="central"></text>
+        <rect class="f-panel s-line" x="458" y="12" width="206" height="288" rx="10" stroke-width="1"/>
+        <text class="lb-s" x="472" y="34" dominant-baseline="central">The answer</text>
+        <text class="lb-xs" x="472" y="52" dominant-baseline="central">eight qubits, read at the end</text>
+        <g id="a0-dials"></g>
+        <text id="a0-r1" class="lb-s" x="472" y="214" dominant-baseline="central"></text>
+        <text id="a0-r2" class="lb" x="472" y="238" dominant-baseline="central"></text>
+        <text id="a0-r3" class="lb" x="472" y="260" dominant-baseline="central"></text>
+      </svg><div class="live"><span id="a0-status"></span> </div>
+<ol class="script" hidden><li>On the left, an energy landscape that starts flat and slowly grows hills and valleys, with a shaded band showing where the qubits' state sits, spread out at first and gathered in the deepest valley at the end.</li><li>The qubits start undecided, spread over every answer.</li><li>The hills and valleys grow, and the state gathers in the valleys.</li><li>Each qubit is read as up or down, and the run starts over.</li></ol>
+<figcaption><strong>What to watch.</strong> On the left, the landscape starts flat and slowly grows its hills and valleys as the anneal goes on (bar at the bottom). The purple band shows where the qubits' state sits, spread everywhere at first and gathered in the valleys by the end. On the right, eight qubits point sideways, meaning undecided, and settle up or down into an answer. Each run repeats with a fresh start, and the best energy found so far is kept. The landscape is illustrative.</figcaption></figure>

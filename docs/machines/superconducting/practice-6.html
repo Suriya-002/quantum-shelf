@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice, part 6 · Superconducting · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Superconducting</a><span aria-hidden="true">›</span><span>Practice</span></nav><p class="title">Superconducting</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Practice, part 6</p><ol><li><a href="#practice-sums"><i></i>Practice sums</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html" aria-current="page"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 6 of 14</span>
+<p class="kicker">Practice</p>
+<h1>The circuit is an electrical pendulum</h1>
+<h2 id="practice-sums">Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A capacitor of 80 fF holds a charge of 1.6 × 10⁻¹⁸ C. Find its voltage and the energy it stores.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>80 fF = 80 × 10⁻¹⁵ = 8 × 10⁻¹⁴ F.</li><li>By (1), V = q ÷ C = 1.6 × 10⁻¹⁸ ÷ (8 × 10⁻¹⁴) = 2 × 10⁻⁵ V = 20 µV.</li><li>By (3), U<sub>C</sub> = q² ÷ 2C = 2.56 × 10⁻³⁶ ÷ (1.6 × 10⁻¹³) = 1.6 × 10⁻²³ J.</li><li>Check with ½CV² = ½ × 8 × 10⁻¹⁴ × (2 × 10⁻⁵)² = ½ × 8 × 10⁻¹⁴ × 4 × 10⁻¹⁰ = 1.6 × 10⁻²³ J ✔</li></ol><p><span class="gk">Answer</span> V = 20 µV and the energy is 1.6 × 10⁻²³ J.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>The first version of this page said a qubit uses about 12 nH and 80 fF. Find the frequency.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>LC = 12 × 10⁻⁹ × 80 × 10⁻¹⁵ = 960 × 10⁻²⁴ = 9.6 × 10⁻²² s².</li><li>√(9.6 × 10⁻²²) = √9.6 × 10⁻¹¹ = 3.098 × 10⁻¹¹ s.</li><li>2π × 3.098 × 10⁻¹¹ = 1.947 × 10⁻¹⁰ s.</li><li>f = 1 ÷ (1.947 × 10⁻¹⁰) = 5.14 × 10⁹ Hz.</li></ol><p><span class="gk">Answer</span> 5.14 GHz, close to the 5 GHz of a real qubit.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A readout resonator (<a href="maths-11.html">Lesson 11</a>) should ring at 7 GHz. With L = 10 nH, what capacitor does it need?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Turn (9) around. (2πf)² = 1 ÷ LC, so multiply both sides by C and divide by (2πf)², C = 1 ÷ ((2πf)² × L).</li><li>2πf = 6.283 × 7 × 10⁹ = 4.398 × 10¹⁰, and its square is 1.934 × 10²¹.</li><li>C = 1 ÷ (1.934 × 10²¹ × 10⁻⁸) = 1 ÷ (1.934 × 10¹³) = 5.17 × 10⁻¹⁴ F.</li></ol><p><span class="gk">Answer</span> C = 51.7 fF. A higher frequency needs a smaller capacitor.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A circuit rings at 6 GHz. Find one step hf in µeV, and the energies of rungs 0, 1 and 2.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>hf = 6.626 × 10⁻³⁴ × 6 × 10⁹ = 3.976 × 10⁻²⁴ J.</li><li>In eV, 3.976 × 10⁻²⁴ ÷ (1.602 × 10⁻¹⁹) = 2.482 × 10⁻⁵ eV, about 24.8 µeV.</li><li>By (12), E₀ = ½ × 24.8 = 12.4 µeV, E₁ = 1.5 × 24.8 = 37.2 µeV and E₂ = 2.5 × 24.8 = 62.0 µeV.</li><li>Check the gaps, 37.2 − 12.4 = 24.8 and 62.0 − 37.2 = 24.8 ✔</li></ol><p><span class="gk">Answer</span> hf = 24.8 µeV, and the rungs sit at 12.4, 37.2 and 62.0 µeV.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>A circuit with C = 100 fF rings at 5 GHz. Its capacitor starts with Q = 1.6 × 10⁻¹⁸ C. Find the biggest current and the coil's inductance. Then check that the energy at the start equals the energy a quarter swing later.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>By (7), I<sub>max</sub> = 2πfQ = 6.283 × 5 × 10⁹ × 1.6 × 10⁻¹⁸ = 5.03 × 10⁻⁸ A, which is 50.3 nA.</li><li>From (9), L = 1 ÷ ((2πf)² × C). (2πf)² = (3.1416 × 10¹⁰)² = 9.870 × 10²⁰, so L = 1 ÷ (9.870 × 10²⁰ × 10⁻¹³) = 1.013 × 10⁻⁸ H = 10.1 nH.</li><li>At the start, by (3), U<sub>C</sub> = Q² ÷ 2C = 2.56 × 10⁻³⁶ ÷ (2 × 10⁻¹³) = 1.28 × 10⁻²³ J.</li><li>A quarter swing later, by (4), U<sub>L</sub> = ½ × 1.013 × 10⁻⁸ × (5.03 × 10⁻⁸)² = ½ × 1.013 × 10⁻⁸ × 2.53 × 10⁻¹⁵ = 1.28 × 10⁻²³ J ✔</li></ol><p><span class="gk">Answer</span> I<sub>max</sub> = 50.3 nA and L = 10.1 nH. Both moments hold 1.28 × 10⁻²³ J, as (8) says they must.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>A friend says, "Send a pulse exactly long enough to lift the LC circuit from 0 to 1, then stop." Why does that still fail?
+        </p>
+<details><summary class="tag">Show solution</summary><p>While the pulse is on, the circuit is partly on rung 1 already, and the same pulse fits the 1 to 2 gap just as well as the 0 to 1 gap, because every gap is hf. So some of it is pushed on to 2, and some of that on to 3. The pulse acts like pushes on a swing, which make the whole swing bigger instead of choosing one rung. No timing can stop it at exactly 1. Only uneven rungs can, which is why <a href="maths-7.html">Lesson 7</a> swaps the coil for a Josephson junction.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>A capacitor holds charge, C = q ÷ V, and stores q² ÷ 2C = ½CV².</li>
+<li>A coil fights changes in current, V = L × δI ÷ δt, and stores ½LI².</li>
+<li>Joined in a loop, they slosh energy back and forth like a pendulum, at f = 1 ÷ (2π√(LC)).</li>
+<li>In quantum physics the energy sits on rungs (n + ½)hf, every one hf above the last.</li>
+<li>Equal gaps mean a pulse that lifts 0 to 1 also lifts 1 to 2, so a plain LC circuit can't be a qubit.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Forgetting the 2π. Writing f = 1 ÷ √(LC) gives an answer 6.28 times too big.</li>
+<li>Mixing prefixes. Change nH and fF into H and F, 10⁻⁹ and 10⁻¹⁵, before you multiply.</li>
+<li>Thinking twice the capacitor halves f. It takes four times, because of the square root.</li>
+</ul>
+</aside>
+<div class="pager"><a class="btn slab" href="examples-6.html">Worked examples</a><a class="btn go slab" href="maths-7.html">The maths, part 7 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 6</p><ul><li><a href="maths-6.html#r-1"><span><i>C</i> = <span class="fr"><span><i>q</i></span><span><i>V</i></span></span></span><i>(1)</i></a></li><li><a href="maths-6.html#r-2"><span><i>V</i> = <i>L</i> × <span class="fr"><span>δ<i>I</i></span><span>δ<i>t</i></span></span></span><i>(2)</i></a></li><li><a href="maths-6.html#r-3"><span><i>U<sub>C</sub></i> = <span class="fr"><span><i>Q</i><sup>2</sup></span><span>2<i>C</i></span></span> = ½<i>CV</i><sup>2</sup></span><i>(3)</i></a></li><li><a href="maths-6.html#r-4"><span><i>U<sub>L</sub></i> = ½ × <i>I</i> × <i>LI</i> = ½<i>LI</i><sup>2</sup></span><i>(4)</i></a></li><li><a href="maths-6.html#r-5"><span><span class="fr"><span><i>q</i><sup>2</sup></span><span>2<i>C</i></span></span> + ½<i>LI</i><sup>2</sup> = the same at every moment</span><i>(5)</i></a></li><li><a href="maths-6.html#r-6"><span><i>q</i> = <i>Q</i> cos(2π<i>ft</i>)</span><i>(6)</i></a></li><li><a href="maths-6.html#r-7"><span><i>I</i><sub>max</sub> = 2π<i>f</i> × <i>Q</i></span><i>(7)</i></a></li><li><a href="maths-6.html#r-8"><span><span class="fr"><span><i>Q</i><sup>2</sup></span><span>2<i>C</i></span></span> = ½<i>L</i> × (2π<i>fQ</i>)<sup>2</sup></span><i>(8)</i></a></li><li><a href="maths-6.html#r-9"><span>(2π<i>f</i>)<sup>2</sup> = <span class="fr"><span>1</span><span><i>LC</i></span></span></span><i>(9)</i></a></li><li><a href="maths-6.html#r-10"><span><i>f</i> = <span class="fr"><span>1</span><span>2π<span class="sq"><span><i>LC</i></span></span></span></span></span><i>(10)</i></a></li><li><a href="maths-6.html#r-11"><span>total = <span class="fr"><span><i>Q</i><sup>2</sup></span><span>2<i>C</i></span></span> × (cos<sup>2</sup><i>θ</i> + sin<sup>2</sup><i>θ</i>) = <span class="fr"><span><i>Q</i><sup>2</sup></span><span>2<i>C</i></span></span></span><i>(11)</i></a></li><li><a href="maths-6.html#r-12"><span><i>E<sub>n</sub></i> = (<i>n</i> + ½) × <i>hf</i>,&nbsp;&nbsp; <i>n</i> = 0, 1, 2, …</span><i>(12)</i></a></li><li><a href="maths-6.html#r-13"><span><i>E</i><sub><i>n</i>+1</sub> − <i>E<sub>n</sub></i> = (<i>n</i> + 1 + ½)<i>hf</i> − (<i>n</i> + ½)<i>hf</i> = <i>hf</i></span><i>(13)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+</body>
+</html>

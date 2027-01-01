@@ -1,0 +1,43 @@
+---
+title: Why silicon, and why it has to be purified
+mark: 2
+stamp: Step 2 of 17
+group: Part 1 · How it works
+drawings: silicon-spins
+---
+
+<p class="core"><b class="label">Core idea</b>Silicon is the best-understood material on Earth, and most of its atoms have no magnetism at all, which leaves an electron's spin undisturbed. The exception is one rare kind of silicon atom, so qubit chips use silicon with almost all of it removed.</p>
+<div class="prose">
+<p>Silicon comes in three stable versions, or isotopes, which differ only in how many neutrons sit in the nucleus. About 92% of natural silicon is silicon-28, whose nucleus has no magnetism. About 3% is silicon-30, also non-magnetic. The remaining 4.7% is silicon-29, and its nucleus is a tiny magnet of its own.</p>
+<p>An electron in a quantum dot spreads over something like a million silicon atoms at once. In natural silicon, tens of thousands of those are silicon-29, each nudging the electron's spin with a weak magnetic field that shifts at random. The spin's wobble speeds up and slows down by tiny amounts, so its timing drifts. That drift scrambles the qubit.</p>
+<p>The fix is purification. Silicon-28 can be separated from the other isotopes and grown as a thin, ultra-pure layer where the qubits live. Spins in quantum dots made from such layers keep their timing about a hundred times longer than in natural silicon.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is purified silicon radioactive, like enriched uranium?</p><p>No. All three silicon isotopes are completely stable, so nothing decays. The only link is the method. Both are separated by spinning a gas in fast centrifuges, where the slightly heavier versions drift outward.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is it the same silicon as in my laptop?</p><p>Same element, same kind of factory. Only the thin layer that holds the qubits is purified. The rest of the wafer is ordinary silicon, and most of the processing steps are ones chip makers already use.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Do the other materials in the chip cause trouble too?</p><p>Yes, of a different kind. The insulating layers and metal gates contain tiny defects that trap and release electrons, which makes the electric field near the qubit flicker. That electric noise becomes the main enemy once the magnetic noise is gone (step 7).</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Natural silicon is 4.7% silicon-29. The purified layers used for qubits bring it down to 0.08% or less, and the best to below 0.01%.</p></aside>
+<figure data-drawing="fig-2" id="fig-2"><svg viewBox="0 0 680 300" role="img" aria-label="Left: a patch of silicon atoms with a few gold silicon-29 atoms whose tiny magnets flip at random, under a blue electron cloud. Right: ten purple arrows, ten repeats of one spin, that fan out quickly in natural silicon and stay together much longer in purified silicon, with a chart of the signal over time.">
+        <text class="lb" x="30" y="22" dominant-baseline="central">a patch of silicon, each dot one atom</text>
+        <rect class="f-panel s-line" x="30" y="38" width="300" height="204" rx="8" stroke-width="1"/>
+        <ellipse id="q2-cloud" class="f-ice" cx="180" cy="140" rx="96" ry="62" opacity="0.13"/>
+        <g id="q2-lat"></g>
+        <text id="q2-c1" class="lb-s" x="30" y="264" dominant-baseline="central"></text>
+        <text id="q2-c2" class="lb" x="30" y="286" dominant-baseline="central"></text>
+        <circle class="s-ink3" cx="412" cy="132" r="58" fill="none" stroke-width="1"/>
+        <g id="q2-arr"></g>
+        <text class="lb-xs" x="412" y="208" text-anchor="middle" dominant-baseline="central">ten repeats, from above</text>
+        <text class="lb-xs" x="492" y="52" dominant-baseline="central">signal left</text>
+        <line class="s-ink3" x1="492" y1="64" x2="492" y2="190" stroke-width="1"/>
+        <line class="s-ink3" x1="492" y1="190" x2="652" y2="190" stroke-width="1"/>
+        <path id="q2-cN" class="s-ink3" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+        <path id="q2-cP" class="s-violet" fill="none" stroke-width="2.2"/>
+        <line id="q2-mk" class="s-gold" y1="64" y2="190" stroke-width="2"/>
+        <g id="q2-ax"></g>
+        <text class="lb-xs" x="572" y="226" text-anchor="middle" dominant-baseline="central">time, each tick 10 times longer</text>
+        <line class="s-ink3" x1="500" y1="250" x2="520" y2="250" stroke-width="2" stroke-dasharray="5 4"/>
+        <text class="lb-xs" x="526" y="250" dominant-baseline="central">natural silicon</text>
+        <line class="s-violet" x1="500" y1="270" x2="520" y2="270" stroke-width="2.2"/>
+        <text class="lb-xs" x="526" y="270" dominant-baseline="central">purified silicon-28</text>
+      </svg><div class="ctrl"><button aria-pressed="true" id="q2-nat" type="button">Natural silicon</button><button aria-pressed="false" id="q2-pur" type="button">Purified silicon-28</button></div>
+<ol class="script" hidden><li>Left: a patch of silicon atoms with a few gold silicon-29 atoms whose tiny magnets flip at random, under a blue electron cloud.</li><li>In natural silicon the arrows fan out within about a microsecond, and in purified silicon they stay together about a hundred times longer.</li><li>Right: ten purple arrows, ten repeats of one spin, that fan out quickly in natural silicon and stay together much longer in purified silicon, with a chart of the signal over time.</li></ol>
+<figcaption><strong>What to watch.</strong> Each dot is a silicon atom, and the gold ones are silicon-29, whose nuclei are tiny magnets that flip at random. The ten purple arrows are ten repeats of the same experiment on one spin. Switch between natural and purified silicon. In natural silicon the arrows fan out within about a microsecond, and in purified silicon they stay together about a hundred times longer. The numbers are typical values for quantum dots.</figcaption></figure>

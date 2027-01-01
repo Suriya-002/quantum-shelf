@@ -1,0 +1,41 @@
+---
+title: How fast small mistakes pile up
+mark: 1
+stamp: Step 1 of 26
+group: Part 1 · Why qubits make mistakes
+drawings: qec
+---
+
+<p class="core"><b class="label">Core idea</b>Qubits are tiny and delicate, so heat and stray magnetism keep bumping them. Good operations on today's machines fail roughly once in every thousand tries, and useful programs need billions of operations in a row.</p>
+<div class="prose">
+<p>A qubit can be as small as a single atom or a single particle of light. Others are tiny electrical circuits kept colder than outer space. Anything that touches a qubit, even a little heat from the wires, can change what it holds. Scientists call that loss of quantum behavior decoherence. Steps 2 to 7 open up a qubit and show each way it goes wrong.</p>
+<p>The chip in your phone is different. Each of its bits is held by a crowd of many electrons at once, so a few stray ones don't matter, and its mistakes are so rare that you almost never notice them. A qubit has no such crowd to hide in.</p>
+<p>So the question is simple. If each step of a program has a small chance of failing, how long a program can you run before something goes wrong?</p>
+<aside class="derive"><b class="label">Work it out</b><p class="q">The chance that a whole program runs with no mistakes</p>
+<ol>
+<li>Call the chance that one step fails p. Then the chance that one step works is 1 − p. With p = 1 in 1,000, that's 0.999, or 99.9%.</li>
+<li>Two steps both working is like flipping two coins and wanting heads on both. You multiply the chances, 0.999 × 0.999 = 0.998.</li>
+<li>For N steps you multiply N times, which is written (1 − p) to the power N.</li>
+</ol>
+<p class="formula">chance of a perfect run = (1 − p) × (1 − p) × … (N times) = (1 − p)<sup>N</sup></p>
+<ol start="4">
+<li>Now plug in p = 0.001. For 10 steps you get 99.0%. For 100 steps, 90.5%. For 1,000 steps, 36.8%. For 10,000 steps, only 0.005%.</li>
+<li>So the rule of thumb is that you get about 1 ÷ p steps before the first mistake. With 1 failure in 1,000, that's about 1,000 steps.</li>
+</ol>
+</aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Can't engineers just build better qubits?</p><p>They do, every year, and it helps. But the gap is enormous. Going from 1 mistake in 1,000 to 1 in a billion would take a million-fold improvement, which no amount of polishing is expected to reach. Error correction closes the gap with clever bookkeeping instead.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if a program only needs a few hundred steps?</p><p>Then it can run without full error correction, and that's what today's machines mostly do. Smaller tricks, called error mitigation, clean up the results afterward. They stop working as programs get long.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>With 1 failure in 1,000 steps, a program of 1,000 steps finishes without a single mistake only about 37% of the time.</p></aside>
+<figure class="red" data-drawing="fig-1" id="fig-1"><svg viewBox="0 0 680 300" role="img" aria-label="A plot of the chance that a whole program runs with no mistakes, against the number of steps on a scale where each tick is ten times more steps. Sliders set the failure chance per step and the program length, and a marker shows the chance of a perfect run.">
+        <g id="a1-ax"></g>
+        <path id="a1-c" class="s-violet" fill="none" stroke-width="2.5"/>
+        <line id="a1-vl" class="s-ink3" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle id="a1-mk" class="f-violet" r="7"/>
+        <text class="lb-xs" x="70" y="26" dominant-baseline="central">chance of a run with no mistakes</text>
+        <text class="lb-xs" x="350" y="245" text-anchor="middle" dominant-baseline="central">number of steps in the program, each tick ten times more</text>
+        <text id="a1-r1" class="lb-s" x="70" y="264" dominant-baseline="central"></text>
+        <text id="a1-r2" class="lb" x="70" y="286" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="a1-p">Failure chance per step</label><input id="a1-p" max="6" min="1" step="0.05" type="range" value="3"/><output for="a1-p" id="a1-po">1 in 1,000</output><label for="a1-n">Steps</label><input id="a1-n" max="9" min="1" step="0.05" type="range" value="3"/><output for="a1-n" id="a1-no">1,000</output></div>
+<ol class="script" hidden><li>A plot of the chance that a whole program runs with no mistakes, against the number of steps on a scale where each tick is ten times more steps.</li><li>The curve stays near 100% for short programs and falls off a cliff once the number of steps passes about 1 ÷ p.</li><li>A program of 100,000 steps finishes with no mistakes less than 0.01% of the time.</li><li>Make each step ten times more reliable and the cliff moves ten times farther out, which still falls far short of a billion steps.</li></ol>
+<figcaption><strong>What to watch.</strong> Drag the failure chance or the program length, or press the arrows. The curve stays near 100% for short programs and falls off a cliff once the number of steps passes about 1 ÷ p. Make each step ten times more reliable and the cliff moves ten times farther out, which still falls far short of a billion steps.</figcaption></figure>

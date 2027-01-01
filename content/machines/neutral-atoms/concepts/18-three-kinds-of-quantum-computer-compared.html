@@ -1,0 +1,52 @@
+---
+title: Three kinds of quantum computer compared
+mark: 17
+stamp: Step 17 of 17
+group: Part 2 · Going deeper
+drawings: neutral-atoms
+---
+
+<p class="core"><b class="label">Core idea</b>Superconducting chips run fastest and trapped ions make the fewest errors. Neutral atoms hold by far the most qubits, and every kind is racing to fix its weak spots.</p>
+<div class="prose">
+<p>A superconducting gate takes tens of nanoseconds and an ion gate takes tens to hundreds of microseconds. A neutral-atom gate sits in between, at a few hundred nanoseconds. Neutral atoms often have to be moved before a gate, though, and a move takes hundreds of microseconds, so in practice their programs run at a pace closer to ions than to chips.</p>
+<p>Memory flips the order. Superconducting qubits remember for around 100 microseconds, while ions and neutral atoms remember for seconds.</p>
+<p>On accuracy, ions lead, with two-qubit gates at 99.9% and above. Neutral atoms have climbed from about 97% in 2019 to 99.85% in 2026, and superconducting chips sit around 99.7% to 99.9%. On size, neutral atoms are far ahead. Labs hold thousands of atoms, while the largest ion machines have about a hundred qubits and leading superconducting chips about 100 to 156.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">So which one will win?</p><p>Nobody knows yet, and it may not be just one. Each kind's weak spot is an engineering problem that might get solved. The last post in this series looks at that question directly.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>On these round numbers, a neutral-atom qubit's memory fits about a million gates if the atoms never move, and a few thousand steps if every step needs a move.</p></aside>
+<figure data-drawing="fig-17" id="fig-17"><svg viewBox="0 0 680 320" role="img" aria-label="Three timelines on a scale where each tick is ten times longer. Superconducting memory is about 100 microseconds, trapped-ion memory about 10 seconds and neutral-atom memory about 1 second. Markers show how long a circuit of the chosen length takes on each, with a second marker for neutral atoms when every step needs a move.">
+        <text class="lb-s" x="60" y="26" dominant-baseline="central">Superconducting: gates about 50 ns, memory about 100 µs</text>
+        <line class="s-line" x1="60" y1="64" x2="640" y2="64" stroke-width="2"/>
+        <rect id="n17-barS" class="f-ice-soft s-ice" x="60" y="54" width="211" height="20" rx="4" stroke-width="1"/>
+        <polygon id="n17-mS" class="f-violet" points="93,40 107,40 100,52"/>
+        <text class="lb-s" x="60" y="104" dominant-baseline="central">Trapped ions: gates about 100 µs, memory about 10 s</text>
+        <line class="s-line" x1="60" y1="142" x2="640" y2="142" stroke-width="2"/>
+        <rect id="n17-barI" class="f-ice-soft s-ice" x="60" y="132" width="475" height="20" rx="4" stroke-width="1"/>
+        <polygon id="n17-mI" class="f-violet" points="263,118 277,118 270,130"/>
+        <text class="lb-s" x="60" y="182" dominant-baseline="central">Neutral atoms: gates about 0.5 µs, memory about 1 s</text>
+        <line class="s-line" x1="60" y1="220" x2="640" y2="220" stroke-width="2"/>
+        <rect id="n17-barA" class="f-ice-soft s-ice" x="60" y="210" width="422" height="20" rx="4" stroke-width="1"/>
+        <polygon id="n17-mA" class="f-violet" points="143,196 157,196 150,208"/>
+        <polygon id="n17-mM" class="s-violet f-surface" points="301,196 315,196 308,208" stroke-width="1.6"/>
+        <g id="n17-axis"></g>
+      </svg><div class="ctrl"><label for="n17-n">Circuit length</label><input id="n17-n" max="5" min="1" step="0.01" type="range" value="3"/><output for="n17-n" id="n17-out">1,000 gates</output></div><div class="live"><span id="n17-read"></span> </div>
+<ol class="script" hidden><li>Each bar shows how long one kind of qubit remembers, on a scale where each tick to the right is 10 times longer. 32 gates in a row take 1.6 µs on a superconducting chip (fits in memory), 3.2 ms on trapped ions (fits in memory), and 16 µs on neutral atoms, or 16 ms if every step needs a move (fits in memory).</li><li>Purple markers show how long a circuit of that many gates in a row takes. 1,000 gates in a row take 50 µs on a superconducting chip (fits in memory), 100 ms on trapped ions (fits in memory), and 500 µs on neutral atoms, or 500 ms if every step needs a move (fits in memory).</li><li>The hollow marker on the neutral-atom row assumes every step needs a move. 4,000 gates in a row take 200 µs on a superconducting chip (runs out of memory), 400 ms on trapped ions (fits in memory), and 2.0 ms on neutral atoms, or 2.0 s if every step needs a move (runs out of memory).</li><li>A bar turns orange when the circuit outlasts the memory. 79,000 gates in a row take 3.9 ms on a superconducting chip (runs out of memory), 7.9 s on trapped ions (fits in memory), and 40 ms on neutral atoms, or 40 s if every step needs a move (runs out of memory).</li></ol>
+<figcaption><strong>What to watch.</strong> Each bar shows how long one kind of qubit remembers, on a scale where each tick to the right is 10 times longer. Purple markers show how long a circuit of that many gates in a row takes. The hollow marker on the neutral-atom row assumes every step needs a move. A bar turns orange when the circuit outlasts the memory. Drag the slider, or press the arrows.</figcaption></figure>
+<div class="cmp-wrap">
+<table class="cmp">
+<thead><tr><th scope="col"></th><th scope="col">Superconducting</th><th scope="col">Trapped ions</th><th scope="col">Neutral atoms</th></tr></thead>
+<tbody>
+<tr><th scope="row">What a qubit is</th><td>A circuit printed on a chip</td><td>A single charged atom</td><td>A single uncharged atom</td></tr>
+<tr><th scope="row">Are the qubits identical?</th><td>No, each one needs calibrating</td><td>Yes, set by nature</td><td>Yes, though each spot of light shifts them slightly</td></tr>
+<tr><th scope="row">Held in place by</th><td>Wiring on the chip</td><td>Flipping electric fields</td><td>Spots of laser light</td></tr>
+<tr><th scope="row">Kept cold by</th><td>A dilution fridge at 0.01 K</td><td>Lasers; the chamber is at room temperature or about 4 to 15 K</td><td>Lasers; the glass box is usually at room temperature</td></tr>
+<tr><th scope="row">Two-qubit gate time</th><td>Tens of nanoseconds</td><td>Tens to hundreds of microseconds</td><td>A few hundred nanoseconds, plus hundreds of microseconds for any move</td></tr>
+<tr><th scope="row">Memory</th><td>Around 100 µs</td><td>Seconds to minutes</td><td>About 1 to 13 seconds</td></tr>
+<tr><th scope="row">Best two-qubit accuracy</th><td>About 99.7% to 99.9%</td><td>99.92% on Helios; above 99.99% on IonQ prototypes</td><td>99.85% (Harvard and MIT, 2026)</td></tr>
+<tr><th scope="row">Which qubits can interact</th><td>Neighbors only</td><td>Any pair</td><td>Atoms within about 10 µm, so any pair after a move</td></tr>
+<tr><th scope="row">Qubits per machine today</th><td>About 100 to 156</td><td>98 on Helios</td><td>256 on Aquila, about 1,200 on Atom Computing's machines, 6,100 held in a lab</td></tr>
+<tr><th scope="row">Shots per second</th><td>Thousands</td><td>Tens to hundreds</td><td>A few</td></tr>
+<tr><th scope="row">Biggest weak spot</th><td>Short memory and heavy wiring</td><td>Slow gates and slow ion moves</td><td>Lost atoms and slow pictures and moves</td></tr>
+</tbody>
+</table>
+</div>

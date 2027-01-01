@@ -1,0 +1,44 @@
+---
+title: Single atoms instead of dots
+mark: 13
+stamp: Step 13 of 17
+group: Part 2 · Going deeper
+drawings: silicon-spins
+---
+
+<p class="core"><b class="label">Core idea</b>Instead of a pocket made by gates, a qubit can sit on a single phosphorus atom placed in the silicon. Every phosphorus atom is identical, and its nucleus can hold a quantum state for seconds.</p>
+<div class="prose">
+<p>Phosphorus has one more electron than silicon. Put a single phosphorus atom into silicon, and that extra electron stays loosely bound to it, making a ready-made quantum dot. This idea, proposed by Bruce Kane in 1998, gives two qubits per atom, the electron's spin and the spin of the phosphorus nucleus.</p>
+<p>The nucleus is the star. It's about 1,600 times less magnetic than the electron, so noise barely touches it. In 2014 a UNSW team kept a single phosphorus nucleus in purified silicon in a quantum state for 35.6 seconds, and its electron for over half a second.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why are atoms identical when dots aren't?</p><p>Every phosphorus atom has exactly the same nucleus and the same pull on its electron, set by nature, just like the ions and atoms in the earlier guides. What still varies is the surroundings, such as how far each atom sits from its neighbors and from the gates.</p></aside>
+<p>Placing single atoms takes a remarkable trick. A scanning tunneling microscope, a needle whose tip ends in a single atom, plucks hydrogen atoms off a silicon surface one by one where the phosphorus should go. Phosphine gas then sticks only to the bare spots, and fresh silicon is grown on top. Silicon Quantum Computing, founded by Michelle Simmons in Sydney, builds its chips this way.</p>
+<p>In December 2025 the company reported an 11-qubit processor built from nine phosphorus nuclei and the electrons shared between them, with two-qubit gates at 99.64% and single-qubit gates up to 99.99%. In early 2026, a team at the Shenzhen International Quantum Academy used phosphorus nuclei for the first error detection in silicon, and then for the first error-protected logical operations.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">How do you read a nuclear spin?</p><p>Through its electron. The nucleus and the electron interact slightly, so the electron's frequency depends on which way the nucleus points. The machine reads the electron (step 6) to learn the nucleus's state.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What's the catch?</p><p>Speed and scale. The microscope places atoms one at a time, which is slow, and once an atom is buried it can't be moved or retuned. Gates on nuclei are also slower than gates on electrons.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Silicon Quantum Computing places its phosphorus atoms with 0.13-nanometer accuracy, about a third of the spacing between neighboring atoms on the silicon surface.</p></aside>
+<figure data-drawing="fig-13" id="fig-13"><svg viewBox="0 0 680 300" role="img" aria-label="A top view of a silicon surface covered in hydrogen atoms. A microscope tip plucks hydrogen off three chosen spots, phosphine molecules stick only to those bare spots, and the phosphorus settles into the crystal before fresh silicon covers it. Each phosphorus atom then holds two qubits, its electron and its nucleus.">
+        <text class="lb" x="40" y="22" dominant-baseline="central">a silicon surface seen from above, not to scale</text>
+        <rect class="f-panel s-line" x="40" y="40" width="380" height="196" rx="8" stroke-width="1"/>
+        <g id="q13-surf"></g>
+        <g id="q13-gas"></g>
+        <rect id="q13-cap" class="f-ice-soft" x="40" y="40" width="380" height="196" rx="8" opacity="0"/>
+        <g id="q13-pP"></g>
+        <path id="q13-tip" class="f-ink3" d="M0 0 L-12 -46 L12 -46 Z"/>
+        <text id="q13-m1" class="lb-s" x="40" y="258" dominant-baseline="central"></text>
+        <text id="q13-m2" class="lb" x="40" y="280" dominant-baseline="central"></text>
+        <g id="q13-zoom" opacity="0">
+          <rect class="f-surface s-line" x="446" y="40" width="210" height="196" rx="10" stroke-width="1"/>
+          <text class="lb-xs" x="551" y="56" text-anchor="middle" dominant-baseline="central">one phosphorus atom, two qubits</text>
+          <ellipse class="f-ice" cx="551" cy="146" rx="70" ry="54" opacity="0.18"/>
+          <ellipse class="f-ice" cx="551" cy="146" rx="40" ry="30" opacity="0.18"/>
+          <circle class="f-violet-soft s-violet" cx="551" cy="146" r="12" stroke-width="1.4"/>
+          <text class="lb-xs" x="551" y="146" text-anchor="middle" dominant-baseline="central">P</text>
+          <line id="q13-nA" class="s-gold" x1="551" y1="146" x2="551" y2="120" stroke-width="2.6" stroke-linecap="round"/>
+          <line id="q13-eA" class="s-violet" x1="606" y1="104" x2="606" y2="80" stroke-width="2.6" stroke-linecap="round"/>
+          <circle class="f-ice" cx="606" cy="104" r="6"/>
+          <text class="lb-xs" x="551" y="214" text-anchor="middle" dominant-baseline="central"><tspan x="551" dy="-8">gold arrow is the nucleus, </tspan><tspan x="551" dy="14">purple the electron</tspan></text>
+        </g>
+      </svg><div class="live"><span id="q13-status"></span> </div>
+<ol class="script" hidden><li>The surface starts fully covered in hydrogen atoms.</li><li>The microscope tip plucks hydrogen off three chosen spots.</li><li>Phosphine molecules stick only where the hydrogen is gone.</li><li>The phosphorus settles into the crystal, and fresh silicon covers it.</li><li>Each phosphorus atom now holds two qubits.</li></ol>
+<figcaption><strong>What to watch.</strong> A microscope tip (gray) plucks hydrogen atoms off a silicon surface at three chosen spots. Phosphine molecules (purple) stick only to the bare spots, and the phosphorus settles into the crystal before fresh silicon covers it. At the end, each phosphorus atom holds two qubits, its electron (purple arrow) and its nucleus (gold arrow).</figcaption></figure>

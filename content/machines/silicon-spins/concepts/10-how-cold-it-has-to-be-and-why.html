@@ -1,0 +1,32 @@
+---
+title: How cold it has to be, and why
+mark: 9
+stamp: Step 9 of 17
+group: Part 1 · How it works
+drawings: silicon-spins
+---
+
+<p class="core"><b class="label">Core idea</b>Most silicon spin chips run at about 0.01 to 0.1 K, like superconducting ones. The spins themselves can take more heat than that, and teams have run good qubits above 1 K, where coolers can remove far more heat.</p>
+<div class="prose">
+<p>Cold matters here mostly because of reset and readout. Resetting by waiting (step 4) only works if heat can't kick spins back up. Reading a spin by its hop out of the dot (step 6) only works if heat can't push electrons over the same small energy step by accident.</p>
+<p>Neither problem is a law of nature. In 2024 a UNSW and Diraq team ran qubits above 1 K. Their two-qubit gates reached 98.92%, and single-qubit gates up to 99.85%. Readout and reset reached up to 99.34%, using the paired readout from step 6 and a reset that measures each spin and fixes it.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Phone chips are silicon and work warm. Why can't these?</p><p>A phone transistor uses huge numbers of electrons for every bit, so heat barely matters. A spin qubit's two states differ by a tiny energy, about a five-hundredth of what heat carries at room temperature, so warmth scrambles it at once.</p></aside>
+<p>Why bother with warmer qubits? Cooling power climbs steeply with temperature. A fridge stage near 1 K can remove orders of magnitude more heat than one at 0.01 K, so control electronics can sit right next to the qubits instead of at the far end of long cables (step 16).</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is 1 K really much easier to reach than 0.01 K?</p><p>Much. Below about 1 K, cooling relies on mixing two kinds of helium in a dilution fridge, and the coldest stage removes only millionths of a watt. Near 1 K, simpler and cheaper coolers work and remove far more heat, which matters once thousands of wires and electronics are involved.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Do warmer qubits forget faster?</p><p>Somewhat. Heat speeds up random flips and electric noise, so gates at 1 K come out a little worse than at 0.1 K. The question is whether that small loss is worth the much bigger cooling budget, and Diraq and others are betting it is.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Equal1's Bell-1 runs six qubits at 0.3 K inside a single server rack that draws 1,600 watts, about as much as a GPU server.</p></aside>
+<figure data-drawing="fig-9" id="fig-9"><svg viewBox="0 0 680 300" role="img" aria-label="A temperature scale from 0.005 K to 10 K, where each tick is ten times warmer, with markers for where superconducting chips, silicon spin chips, Equal1's Bell-1, hot silicon qubits and photonic detectors run. A slider marker shows how often heat flips a resting spin and roughly how much heat a fridge stage can remove at that temperature.">
+        <text class="lb-s" x="40" y="22" dominant-baseline="central">Where each kind of machine runs</text>
+        <g id="q9-mks"></g>
+        <line class="s-ink3" x1="40" y1="172" x2="640" y2="172" stroke-width="1.5"/>
+        <g id="q9-ax"></g>
+        <line id="q9-mk" class="s-gold" y1="40" y2="178" stroke-width="2.2"/>
+        <circle id="q9-md" class="f-gold" cy="172" r="6"/>
+        <text class="lb-xs" x="340" y="204" text-anchor="middle" dominant-baseline="central">temperature in kelvins, each tick 10 times warmer</text>
+        <text id="q9-r1" class="lb-s" x="40" y="234" dominant-baseline="central"></text>
+        <text id="q9-r2" class="lb" x="40" y="256" dominant-baseline="central"></text>
+        <text id="q9-r3" class="lb" x="40" y="278" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="q9-t">Temperature</label><input id="q9-t" max="1" min="-2.3" step="0.01" type="range" value="-1"/><output for="q9-t" id="q9-out">0.10 K</output></div>
+<ol class="script" hidden><li>A temperature scale from 0.005 K to 10 K, where each tick is ten times warmer, with markers for where superconducting chips, silicon spin chips, Equal1's Bell-1, hot silicon qubits and photonic detectors run.</li><li>The readouts show how often heat flips a resting spin in a 0.5-tesla field, and roughly how much heat a typical fridge stage can remove at that temperature.</li><li>At 1.0 K, heat flips a resting spin about 34% of the time.</li><li>At 4.0 K, heat flips a resting spin about 46% of the time.</li></ol>
+<figcaption><strong>What to watch.</strong> Drag the slider along the temperature scale, or press the arrows. The readouts show how often heat flips a resting spin in a 0.5-tesla field, and roughly how much heat a typical fridge stage can remove at that temperature. The markers show where each kind of machine runs. The cooling figures are rough, typical values.</figcaption></figure>

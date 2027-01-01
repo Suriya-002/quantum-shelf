@@ -1,0 +1,39 @@
+---
+title: Building it big, and why light can't wait
+mark: 16
+stamp: Step 16 of 17
+group: Part 2 · Going deeper
+drawings: photons
+---
+
+<p class="core"><b class="label">Core idea</b>Photonic machines grow by adding chips made in ordinary chip factories, linked by optical fiber. Their weak spot is time. Light can't be parked, so holding a photon back means sending it around a loop of fiber, and the longer the loop, the more photons are lost.</p>
+<div class="prose">
+<p>On paper, growing is where photonics looks strongest. PsiQuantum's chips are made at GlobalFoundries, a commercial chip maker, on the same kind of production line as ordinary electronics. Chips connect to each other through fiber, so a machine grows by adding racks of chips instead of making one chip bigger. In 2025, Xanadu's Aurora linked 35 chips with 13 kilometers of fiber across four server racks.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does a million-qubit machine hold a million photons at once?</p><p>Not in any memory. Photons are made and destroyed within nanoseconds, so at any moment the machine holds only the ones in flight. A count like a million qubits describes the machine's size, roughly how many photons it can make and measure on each tick of its clock.</p></aside>
+<p>Cooling grows with the machine too. The light needs none, but the detectors do. PsiQuantum houses its chips in cabinets cooled to 2 to 4 K. That's far easier to reach than a superconducting chip's 0.01 K, yet a site with thousands of cabinets needs an industrial cooling plant. PsiQuantum ordered one from Linde for its Australian site, due in the second half of 2027.</p>
+<p>Waiting is the real problem. A photon can't sit still, so any delay, such as waiting for the control computer to choose a measurement setting, means sending photons around a loop of fiber. Light covers about 200 meters of fiber in a microsecond, and even good fiber loses about 4.5% of its light per kilometer. A short wait is cheap. A long one wipes out most of the photons, because the losses multiply with every kilometer.</p>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Couldn't photons be stored in something better than fiber?</p><p>Researchers are building quantum memories that store a photon's state in atoms or crystals and release it later. None yet stores and releases photons quickly and reliably enough for a computer, so photonic designs avoid waiting wherever they can.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Do photons stay identical after a long trip through fiber?</p><p>Mostly, but a fiber's length changes slightly with temperature, which shifts each photon's arrival time. Over kilometers that drift has to be tracked and corrected, so that photons from different paths still overlap when they meet.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Holding a photon for 1 microsecond takes 200 meters of fiber and loses under 1% of photons. Holding it for 1 millisecond takes 200 kilometers and leaves about 1 photon in 10,000.</p></aside>
+<figure data-drawing="fig-16" id="fig-16"><svg viewBox="0 0 680 300" role="img" aria-label="Photons are held back by sending them around a coil of fiber, and some are lost along the way. A slider sets how long they wait, from a nanosecond to a millisecond. Readouts show the length of fiber needed and the share of photons that survive.">
+        <text class="lb" x="40" y="22" dominant-baseline="central">a coil of fiber used as a waiting room, not to scale</text>
+        <path id="p16-sp" class="wg-thin" fill="none"/>
+        <line class="wg-thin" x1="20" y1="150" x2="60" y2="150"/>
+        <line id="p16-lead" class="wg-thin" x1="172" y1="150" x2="318" y2="150"/>
+        <rect class="f-sub" x="318" y="138" width="22" height="24" rx="4"/>
+        <rect id="p16-f" class="f-gold" x="318" y="138" width="22" height="24" rx="4" opacity="0"/>
+        <text class="lb-xs" x="329" y="176" text-anchor="middle" dominant-baseline="central">out</text>
+        <g id="p16-ph"></g>
+        <text class="lb" x="380" y="52" dominant-baseline="central">Wait</text>
+        <text id="p16-r1" class="lb-xl" x="380" y="78" dominant-baseline="central"></text>
+        <text id="p16-r2" class="lb" x="380" y="106" dominant-baseline="central"></text>
+        <rect class="track" x="380" y="132" width="260" height="18" rx="4"/>
+        <rect id="p16-bar" class="f-green" x="380" y="132" width="260" height="18" rx="4"/>
+        <text id="p16-r3" class="lb-s" x="380" y="172" dominant-baseline="central"></text>
+        <text id="p16-r4" class="lb" x="380" y="196" dominant-baseline="central"></text>
+        <text id="p16-tal" class="lb" x="380" y="232" dominant-baseline="central"></text>
+        <text class="lb-xs" x="380" y="262" dominant-baseline="central">An ion or atom would simply wait in place.</text>
+      </svg><div class="ctrl"><label for="p16-d">How long photons wait</label><input id="p16-d" max="-3" min="-9" step="0.01" type="range" value="-6"/><output for="p16-d" id="p16-out">1 µs</output></div>
+<ol class="script" hidden><li>Photons are held back by sending them around a coil of fiber, and some are lost along the way.</li><li>100 ns takes 20 m of fiber</li><li>A slider sets how long they wait, from a nanosecond to a millisecond. 10 µs</li><li>Drag the slider to change how long they wait, or press the arrows.</li><li>The coil grows with the length of fiber needed, and the readouts show how many photons survive at about 4.5% loss per kilometer, typical of good fiber.</li></ol>
+<figcaption><strong>What to watch.</strong> Photons (gold) are held back by sending them around a coil of fiber, and some are lost on the way (orange). Drag the slider to change how long they wait, or press the arrows. The coil grows with the length of fiber needed, and the readouts show how many photons survive at about 4.5% loss per kilometer, typical of good fiber.</figcaption></figure>

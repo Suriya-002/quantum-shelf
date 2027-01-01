@@ -1,0 +1,47 @@
+---
+title: One full run, start to finish
+mark: 11
+stamp: Step 11 of 17
+group: Part 1 · How it works
+drawings: photons
+---
+
+<p class="core"><b class="label">Core idea</b>A photonic machine runs like a factory. Small entangled groups roll out on every tick, fusions stitch them into one big web, and detectors measure the web as fast as it's built, guided by a computer that reacts in nanoseconds.</p>
+<div class="prose">
+<p>A compiler first turns your circuit into a pattern of measurements, which says which photons to fuse and how to set the delay in front of each detector. Then the machine starts its clock. On every tick, fresh photons are tied into small entangled groups, and fusions join each new group to the web from the tick before.</p>
+<p>Meanwhile, detectors measure photons at the far edge of the web. The control computer reads every click and, within nanoseconds, adjusts the delays for photons still on their way. This fast loop between clicks and settings is called feed-forward. When the last measurements are done, the record of clicks holds your answer.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Where is the program, if every photon is destroyed?</p><p>In the choices. Which photons get fused, and how each photon is measured, together encode your circuit. The photons are raw material that gets used up, and the program is the plan for using them.</p></aside>
+<p>So the qubits never sit still. Your program's qubits live in the web of entangled light, which is built at one edge and measured away at the other as it flows across the machine. Step 12 shows how measuring that web actually computes.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">How fast does it run?</p><p>Each physical step takes nanoseconds, and sources can fire many millions of times a second. One logical step with error correction takes many physical ones, though, so the overall speed depends on the design, and nobody has measured it on a full machine yet.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the control computer is too slow to react?</p><p>Then photons have to wait for its decision, which means sending them around a loop of fiber, and waiting loses photons. Feed-forward has to finish within nanoseconds to microseconds, so it runs on fast custom electronics placed close to the chip.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Xanadu's Borealis machine (2022) ran on a train of 6 million light pulses a second, each one processed through loops of fiber.</p></aside>
+<figure data-drawing="fig-11" id="fig-11"><svg viewBox="0 0 680 340" role="img" aria-label="New columns of entangled photons appear on the left on each tick. Fusions stitch each new column onto the web, with some links failing. On the right, detectors measure the web column by column, and the control computer uses the clicks to set the next measurements.">
+        <defs><marker id="p11-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arw-head" d="M2 1L8 5L2 9" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+        <rect class="f-violet" x="510" y="56" width="140" height="190" rx="10" opacity="0.06"/>
+        <text class="lb" x="40" y="36" dominant-baseline="central">new entangled groups</text>
+        <text class="lb" x="330" y="36" text-anchor="middle" dominant-baseline="central">fusions stitch them together</text>
+        <text class="lb" x="650" y="36" text-anchor="end" dominant-baseline="central">detectors measure</text>
+        <g id="p11-web"></g>
+        <g id="p11-ctl" class="bx"><rect class="kraft" x="250" y="272" width="180" height="40" rx="10"/><text class="lb-s on-kraft" x="340" y="292" text-anchor="middle" dominant-baseline="central">Control computer</text></g>
+        <path id="p11-dn" class="s-ink3" d="M620 250 V306 H432" fill="none" stroke-width="1.5" marker-end="url(#p11-ar)"/>
+        <path id="p11-up" class="s-violet" d="M430 282 H560 V252" fill="none" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.7" marker-end="url(#p11-ar)"/>
+        <text class="lb-xs" x="566" y="270" dominant-baseline="central">settings</text>
+        <text class="lb-xs" x="470" y="318" dominant-baseline="central">clicks</text>
+        <g id="p11-sig"></g>
+        <text id="p11-cnt" class="lb" x="40" y="330" dominant-baseline="central"></text>
+      </svg><div class="live"><span id="p11-status"></span> </div>
+<ol class="script" hidden><li>New columns of entangled photons appear on the left on each tick.</li><li>On every tick a new column of entangled photons arrives on the left.</li><li>A fusion failed (orange). The web has spare links, and the machine routes around the gap.</li><li>Fusions stitch each new column onto the web built on the tick before.</li></ol>
+<figcaption><strong>What to watch.</strong> Small entangled groups (purple) roll in from the left on each tick. Fusions stitch each new column onto the web, and a few links fail (orange). On the right, detectors measure the web column by column, and the control computer uses the clicks to set the next measurements. Your qubits live in the web as it flows past.</figcaption></figure>
+<div class="recap">
+<p class="label">Let me get this straight</p>
+<ol>
+<li>Lasers feed sources on a chip, which make single photons one at a time, usually announced by a partner photon.</li>
+<li>Each qubit is one photon in a pair of waveguides. Top is 0 and bottom is 1. Both at once is a superposition.</li>
+<li>Beam splitters and tiny delays turn single qubits by making a photon's two halves interfere.</li>
+<li>Photons ignore each other, so two-qubit steps come from interference plus measurement, mainly a step called fusion that works half the time or better.</li>
+<li>Superconducting detectors, cooled to a few degrees above absolute zero, click when they absorb a photon. Which one clicks gives the bit, and no click flags a lost photon.</li>
+<li>A control computer reacts to the clicks within nanoseconds and adjusts the settings for photons still on their way.</li>
+<li>Nothing waits. The computation lives in a web of entangled light that's built at one edge of the machine and measured away at the other.</li>
+</ol>
+</div>

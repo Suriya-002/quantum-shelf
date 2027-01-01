@@ -1,0 +1,48 @@
+---
+title: One full run, start to finish
+mark: 10
+stamp: Step 10 of 15
+group: Part 1 · How it works
+drawings: trapped-ions
+---
+
+<p class="core"><b class="label">Core idea</b>Your program becomes a timed list of laser pulses and voltage changes, and the machine repeats the run many times to build up a count of answers, just like a superconducting chip, only slower.</p>
+<div class="prose">
+<p>First a compiler turns your circuit into the machine's built-in gates, and then into a timed list of laser pulses and electrode voltages, including any moves needed to bring ions together.</p>
+<p>Every shot then follows the same pattern. The ions are laser-cooled. A laser pushes every ion into 0 within a few microseconds, a step called optical pumping. The gates run. Finally the readout laser makes the 1s glow while the camera counts photons.</p>
+<p>Each answer is random, so the machine repeats this thousands of times. Each shot takes milliseconds rather than microseconds, mostly because of cooling and moving ions, so 4,000 shots take seconds instead of a fraction of a second. In exchange, each shot comes out with fewer errors.</p>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>A Bell circuit (a Hadamard gate, then a CNOT) run for 4,000 shots on a good trapped-ion machine gives about 1,990 counts each of 00 and 11, and only around 20 counts of 01 and 10. A superconducting chip typically gets about 100 counts of 01 and 10 on the same test.</p></aside>
+<figure data-drawing="fig-10" id="fig-10"><svg viewBox="0 0 680 400" role="img" aria-label="Six stages in two rows: your circuit, compiler, control system, ions in the vacuum chamber, camera, and result. Each shot travels through them, and a histogram of 00, 01, 10 and 11 builds up below, almost entirely 00 and 11.">
+        <defs><marker id="t10-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arw-head" d="M2 1L8 5L2 9" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+        <g id="t10-b0" class="bx"><rect class="kraft" x="40" y="40" width="170" height="56" rx="8"/><text class="lb-s on-kraft" x="125" y="59" text-anchor="middle" dominant-baseline="central">Your circuit</text><text class="lb on-kraft" x="125" y="78" text-anchor="middle" dominant-baseline="central">H, then CNOT</text></g>
+        <g id="t10-b1" class="bx"><rect class="kraft" x="255" y="40" width="170" height="56" rx="8"/><text class="lb-s on-kraft" x="340" y="59" text-anchor="middle" dominant-baseline="central">Compiler</text><text class="lb on-kraft" x="340" y="78" text-anchor="middle" dominant-baseline="central">gates become pulses</text></g>
+        <g id="t10-b2" class="bx"><rect class="kraft" x="470" y="40" width="170" height="56" rx="8"/><text class="lb-s on-kraft" x="555" y="59" text-anchor="middle" dominant-baseline="central">Control system</text><text class="lb on-kraft" x="555" y="78" text-anchor="middle" dominant-baseline="central">lasers and voltages</text></g>
+        <g id="t10-b3" class="bx"><rect class="kraft" x="470" y="150" width="170" height="56" rx="8"/><text class="lb-s on-kraft" x="555" y="169" text-anchor="middle" dominant-baseline="central">Ions in vacuum</text><text class="lb on-kraft" x="555" y="188" text-anchor="middle" dominant-baseline="central">cool, prepare, run</text></g>
+        <g id="t10-b4" class="bx"><rect class="kraft" x="255" y="150" width="170" height="56" rx="8"/><text class="lb-s on-kraft" x="340" y="169" text-anchor="middle" dominant-baseline="central">Camera</text><text class="lb on-kraft" x="340" y="188" text-anchor="middle" dominant-baseline="central">counts photons</text></g>
+        <g id="t10-b5" class="bx"><rect class="kraft" x="40" y="150" width="170" height="56" rx="8"/><text class="lb-s on-kraft" x="125" y="169" text-anchor="middle" dominant-baseline="central">Result</text><text id="t10-shot" class="lb on-kraft" x="125" y="188" text-anchor="middle" dominant-baseline="central">waiting for a shot</text></g>
+        <line class="s-ink2" x1="210" y1="68" x2="253" y2="68" stroke-width="1.5" marker-end="url(#t10-ar)"/>
+        <line class="s-ink2" x1="425" y1="68" x2="468" y2="68" stroke-width="1.5" marker-end="url(#t10-ar)"/>
+        <line class="s-ink2" x1="555" y1="96" x2="555" y2="148" stroke-width="1.5" marker-end="url(#t10-ar)"/>
+        <line class="s-ink2" x1="470" y1="178" x2="427" y2="178" stroke-width="1.5" marker-end="url(#t10-ar)"/>
+        <line class="s-ink2" x1="255" y1="178" x2="212" y2="178" stroke-width="1.5" marker-end="url(#t10-ar)"/>
+        <line class="s-ink2" x1="125" y1="150" x2="125" y2="98" stroke-width="1.5" marker-end="url(#t10-ar)"/>
+        <text class="lb" x="135" y="124" dominant-baseline="central">repeat</text>
+        <circle id="t10-pk" class="f-violet" cx="125" cy="68" r="6" opacity="0"/>
+        <text id="t10-ht" class="lb" x="40" y="226" dominant-baseline="central">Results after 0 shots</text>
+        <line class="s-ink3" x1="140" y1="360" x2="560" y2="360" stroke-width="1"/>
+        <rect id="t10-h0" class="f-violet-soft s-violet" x="155" y="360" width="70" height="0" rx="4" stroke-width="1"/>
+        <rect id="t10-h1" class="f-violet-soft s-violet" x="265" y="360" width="70" height="0" rx="4" stroke-width="1"/>
+        <rect id="t10-h2" class="f-violet-soft s-violet" x="375" y="360" width="70" height="0" rx="4" stroke-width="1"/>
+        <rect id="t10-h3" class="f-violet-soft s-violet" x="485" y="360" width="70" height="0" rx="4" stroke-width="1"/>
+        <text id="t10-p0" class="lb-m" x="190" y="350" text-anchor="middle" dominant-baseline="central"></text>
+        <text id="t10-p1" class="lb-m" x="300" y="350" text-anchor="middle" dominant-baseline="central"></text>
+        <text id="t10-p2" class="lb-m" x="410" y="350" text-anchor="middle" dominant-baseline="central"></text>
+        <text id="t10-p3" class="lb-m" x="520" y="350" text-anchor="middle" dominant-baseline="central"></text>
+        <text class="lb-s" x="190" y="378" text-anchor="middle" dominant-baseline="central">00</text>
+        <text class="lb-s" x="300" y="378" text-anchor="middle" dominant-baseline="central">01</text>
+        <text class="lb-s" x="410" y="378" text-anchor="middle" dominant-baseline="central">10</text>
+        <text class="lb-s" x="520" y="378" text-anchor="middle" dominant-baseline="central">11</text>
+      </svg>
+<ol class="script" hidden><li>Six stages in two rows: your circuit, compiler, control system, ions in the vacuum chamber, camera, and result.</li><li>The first few shots move slowly, and the highlighted box shows where each shot is.</li><li>Then the run fast-forwards to 4,000 shots and the histogram fills in. Almost every shot gives 00 or 11, because the two qubits are entangled.</li></ol>
+<figcaption><strong>What to watch.</strong> The first few shots move slowly, and the highlighted box shows where each shot is. Then the run fast-forwards to 4,000 shots and the histogram fills in. Almost every shot gives 00 or 11, because the two qubits are entangled.</figcaption></figure>

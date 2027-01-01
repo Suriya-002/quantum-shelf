@@ -1,0 +1,42 @@
+---
+title: Moving qubits in the middle of a program
+mark: 12
+stamp: Step 12 of 17
+group: Part 2 · Going deeper
+drawings: neutral-atoms
+---
+
+<div class="partline" id="part-2">
+<p class="eyebrow">Part 2 · Going deeper</p>
+<h2>How engineers turn an array into a computer</h2>
+<p class="lede">Part 1 showed how one array of atoms computes. Part 2 covers what it takes to go further: moving qubits while they compute, refilling atoms that get lost, protecting information with error correction, using the atoms as a simulator, and the limits on growing the arrays. It ends with all three kinds of quantum computer side by side.</p>
+</div>
+<p class="core"><b class="label">Core idea</b>Instead of wiring qubits together, these machines carry them. Moving tweezers pick up atoms in the middle of a program, without disturbing their qubits, and bring chosen pairs close enough to run a gate.</p>
+<div class="prose">
+<p>The blockade reaches only about 10 micrometers, so only nearby atoms can do a gate together. Qubits on a chip are stuck with fixed neighbors. Neutral-atom machines move the atoms instead. A moving tweezer picks up an atom and carries it across the array to its new partner, while the qubit inside keeps its superposition.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Doesn't moving an atom wreck its qubit?</p><p>Not if the move is smooth. The qubit lives inside the atom, and the atom doesn't care where it is as long as it isn't shaken. Caltech moved atoms hundreds of micrometers while they held superpositions and found the qubits barely affected.</p></aside>
+<p>Harvard and QuEra built their machines around this idea, with separate zones. Atoms wait in a storage zone where nothing touches them. When it's time for gates, rows of atoms are carried into an entangling zone, where they pair up a couple of micrometers apart, and a single Rydberg pulse runs a gate on every pair at once. To read some atoms in the middle of a program, the machine carries them to a readout zone far away, so the imaging light doesn't reach the others.</p>
+<p>The moving tweezers come from the sound-wave device in step 3, which makes a grid of beams from a set of horizontal and vertical tones. Each tone steers a whole row or a whole column, so atoms move in rows and columns together. Rows can spread apart or squeeze together, but they can't pass through each other. Software has to plan the moves around that rule, much as a compiler plans SWAP gates on a chip.</p>
+<aside class="edge"><b class="label">Edge case</b><p class="q">How fast can an atom be moved?</p><p>A move across the array takes a few hundred microseconds. That's about a thousand times longer than the gate itself, so on these machines most of a program's time goes into moving atoms.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if two moving rows need to cross?</p><p>They can't, so the compiler reorders the moves or splits them into several steps. Planning moves well is one reason compiling programs for these machines is an active research topic.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>During a gate, the two atoms of a pair sit about 2 micrometers apart, while separate pairs are kept 10 micrometers or more from each other so their blockades don't overlap.</p></aside>
+<figure data-drawing="fig-12" id="fig-12"><svg viewBox="0 0 680 360" role="img" aria-label="Three zones stacked top to bottom: storage, entangling and readout. Two rows of atoms are carried down into the entangling zone, paired up, given one shared Rydberg pulse and carried back, now linked in pairs. Then one atom from a third row is carried to the readout zone and read.">
+        <rect class="f-panel s-line" x="40" y="22" width="600" height="122" rx="10" stroke-width="1"/>
+        <text class="lb-s" x="54" y="38" dominant-baseline="central">storage zone</text>
+        <rect class="f-panel s-line" x="40" y="166" width="600" height="76" rx="10" stroke-width="1"/>
+        <rect id="n12-pulse" class="f-violet" x="40" y="166" width="600" height="76" rx="10" opacity="0"/>
+        <text class="lb-s" x="54" y="182" dominant-baseline="central">entangling zone</text>
+        <rect class="f-panel s-line" x="40" y="264" width="600" height="80" rx="10" stroke-width="1"/>
+        <text class="lb-s" x="54" y="280" dominant-baseline="central">readout zone</text>
+        <line id="n12-hA" class="s-heat" x1="40" y1="64" x2="640" y2="64" stroke-width="1.4" stroke-dasharray="6 6" opacity="0"/>
+        <line id="n12-hB" class="s-heat" x1="40" y1="94" x2="640" y2="94" stroke-width="1.4" stroke-dasharray="6 6" opacity="0"/>
+        <line id="n12-hC" class="s-heat" x1="40" y1="124" x2="640" y2="124" stroke-width="1.4" stroke-dasharray="6 6" opacity="0"/>
+        <g id="n12-links"></g>
+        <g id="n12-atoms"></g>
+        <g id="n12-ph"></g>
+        <text id="n12-read" class="lb-s" x="360" y="312" dominant-baseline="central" opacity="0">read: 1</text>
+        <text class="lb-xs" x="626" y="38" text-anchor="end" dominant-baseline="central">rows A, B and C</text>
+      </svg><div class="live"><span id="n12-status"></span> </div>
+<ol class="script" hidden><li>Three zones stacked top to bottom: storage, entangling and readout.</li><li>Atoms wait in the storage zone. The purple line on each atom stands for its qubit's state.</li><li>Moving tweezers carry rows A and B down to the entangling zone, pairing each atom with a partner.</li><li>One Rydberg pulse over the whole zone runs a gate on all eight pairs at once.</li><li>The rows go back to storage. Each pair is now entangled, shown by the purple links.</li><li>To read one qubit mid-program, its atom is carried down to the readout zone.</li><li>The imaging light there is far from the other atoms, so their qubits stay untouched.</li><li>The measured atom is dropped, and a fresh one, set to 0, takes its place in storage.</li><li>Ready for the next round of gates.</li></ol>
+<figcaption><strong>What to watch.</strong> Each atom's short purple line stands for its qubit's state, and it doesn't change while the atom moves. Two rows travel down to the entangling zone, pair up, get one shared Rydberg pulse and travel back, now linked in pairs. Then one atom from the third row is carried to the readout zone and read without disturbing the rest. Orange dashes show the rows the moving tweezers are carrying. Distances aren't to scale.</figcaption></figure>

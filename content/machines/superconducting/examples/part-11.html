@@ -1,0 +1,47 @@
+---
+title: Reading the answer
+drawings: superconducting/kit superconducting/l11
+---
+
+<h2>Worked example 1 · How hard does the qubit push?</h2>
+<p class="given"><span class="gk">Given</span> a qubit at 5.5 GHz linked with g = 100 MHz to a resonator at 7.0 GHz, so Δ = 1.5 GHz. <span class="gk">Find</span> the dispersive shift χ, and check that the small-push rule may be used.</p>
+<figure data-drawing="fig-L11-e1" id="fig-L11-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="Left, the qubit level at 5.5 gigahertz and the resonator level at 7.0 gigahertz, 1.5 gigahertz apart, joined by a link of 100 megahertz. The working appears on the right line by line, g squared is 0.01, divided by 1.5 is 0.00667 gigahertz, which is 6.67 megahertz. The levels are pushed apart by that amount, drawn much bigger than real."><g id="L11e1-g"></g></svg><div class="live"><b id="L11e1-r1"></b> <span id="L11e1-r2"></span> </div>
+<ol class="script" hidden><li><b>A qubit at 5.5 GHz and a resonator at 7.0 GHz, linked with g = 100 MHz.</b> Find χ. Follow the working below, one line at a time.</li><li><b>Same units · g = 0.1 GHz and Δ = 1.5 GHz.</b> 100 MHz is 0.1 GHz, and the gap is 7.0 − 5.5 = 1.5 GHz.</li><li><b>Square the link · g² = 0.1 × 0.1 = 0.01.</b> Squaring a small number makes it much smaller. 0.1 becomes 0.01.</li><li><b>Divide by the gap · χ = 0.01 ÷ 1.5 = 0.00667 GHz.</b> This is rule (9), χ = g² ÷ Δ.</li><li><b>In MHz · χ = 6.67 MHz.</b> Multiply GHz by 1,000 to get MHz. The resonator goes up to 7.0067 GHz and the qubit level comes down to 5.4933 GHz.</li><li><b>The rule may be used · g ÷ Δ = 0.067.</b> The link is 15 times smaller than the gap. The exact rule (2) gives 6.64 MHz, within 0.5% ✔</li></ol>
+</figure>
+<ol class="work" id="L11-ex1-w">
+<li>Put both in the same unit. g = 100 MHz = 0.1 GHz and Δ = 7.0 − 5.5 = 1.5 GHz.</li>
+<li>Square the link, g² = 0.1 × 0.1 = 0.01 GHz².</li>
+<li>Divide by the gap, χ = g² ÷ Δ = 0.01 ÷ 1.5 = 0.00667 GHz.</li>
+<li>Turn it into MHz by multiplying by 1,000, χ = 6.67 MHz. The resonator goes up to 7.0067 GHz for 0, and the qubit's own level comes down to 5.4933 GHz.</li>
+<li>Check the rule may be used. g ÷ Δ = 0.1 ÷ 1.5 = 0.067, much smaller than 1. The exact rule (2) gives (√2.29 − 1.5) ÷ 2 = 6.64 MHz, within 0.5% ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> χ = 6.67 MHz. A link 15 times smaller than the gap gives a push about 225 times smaller than the gap, because χ ÷ Δ = (g ÷ Δ)² = (1/15)² = 1/225.</p>
+<h2>Worked example 2 · Where the dips sit, and where the probe goes</h2>
+<p class="given"><span class="gk">Given</span> the resonator of example 1, f<sub>r</sub> = 7.0 GHz with χ = 6.67 MHz. <span class="gk">Find</span> its frequency when the qubit is 0 and when it is 1, how far apart they are, and where to send the probe.</p>
+<figure data-drawing="fig-L11-e2" id="fig-L11-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A frequency axis from 6.98 to 7.02 gigahertz. The blue dip for qubit 0 moves to 7.0067, the gold dip for qubit 1 moves to 6.9933, a bracket marks the 13.3 megahertz gap, and the probe line lands in the middle at 7.0000 gigahertz, 6.67 megahertz from each dip."><g id="L11e2-g"></g></svg><div class="live"><b id="L11e2-r1"></b> <span id="L11e2-r2"></span> </div>
+<ol class="script" hidden><li><b>The resonator alone would ring at 7.0 GHz, and χ = 6.67 MHz.</b> Find its frequency for each qubit state, and the best place for the probe.</li><li><b>Qubit 0 · the dip moves up to 7.0 + 0.00667 = 7.0067 GHz.</b> Rule (12). The qubit in 0 pushes the dip up by χ (blue).</li><li><b>Qubit 1 · the dip moves down to 7.0 − 0.00667 = 6.9933 GHz.</b> Rule (13). The qubit in 1 pushes the dip down by χ (gold).</li><li><b>The gap is 13.3 MHz, which is 2χ ✔</b> 7.0067 − 6.9933 = 0.0133 GHz = 13.3 MHz, rule (14).</li><li><b>The probe goes in the middle, at 7.0000 GHz.</b> (7.0067 + 6.9933) ÷ 2 = 7.0000 GHz, 6.67 MHz from each dip, so both replies come back the same size.</li><li><b>The shift is 1 part in 1,050 of the frequency.</b> 6.67 MHz ÷ 7,000 MHz = 0.00095. The readout has to tell apart frequencies that differ by about a thousandth.</li></ol>
+</figure>
+<ol class="work" id="L11-ex2-w">
+<li>Qubit 0, by (12), f<sub>r</sub>(0) = 7.0 + 0.00667 = 7.0067 GHz.</li>
+<li>Qubit 1, by (13), f<sub>r</sub>(1) = 7.0 − 0.00667 = 6.9933 GHz.</li>
+<li>The gap is 7.0067 − 6.9933 = 0.0133 GHz = 13.3 MHz, which is 2χ by (14) ✔</li>
+<li>Send the probe at the middle, (7.0067 + 6.9933) ÷ 2 = 7.0000 GHz, which is 6.67 MHz from each dip.</li>
+<li>Compare the shift with the resonator, 6.67 MHz ÷ 7,000 MHz = 0.00095, about 1 part in 1,050.</li>
+</ol>
+<p class="answer"><b>Answer</b> 7.0067 GHz for 0 and 6.9933 GHz for 1, 13.3 MHz apart. The probe goes at 7.0000 GHz. The whole answer lives in a shift of about one part in a thousand.</p>
+<h2>Worked example 3 · How many 1s drop during a readout?</h2>
+<p class="given"><span class="gk">Given</span> a readout lasting 500 ns on a qubit with T₁ = 100 µs. <span class="gk">Find</span> the share of qubits prepared in 1 that drop to 0 before the readout ends, and how many that is in 1,000 shots.</p>
+<figure data-drawing="fig-L11-e3" id="fig-L11-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="Left, 1,000 small gold dots stand for 1,000 shots of a qubit prepared in 1. Right, a timeline of the 500 nanosecond readout against the 100 microsecond lifetime, and the chance still 1, e to the minus 0.005, is 0.995. At the end about 5 of the 1,000 dots turn blue, the qubits that dropped to 0."><g id="L11e3-g"></g></svg><div class="live"><b id="L11e3-r1"></b> <span id="L11e3-r2"></span> </div>
+<ol class="script" hidden><li><b>1,000 shots of a qubit prepared in 1, read for 500 ns each.</b> Its lifetime is T₁ = 100 µs. Follow the working below.</li><li><b>Same units · 500 ns = 0.5 µs, and T₁ = 100 µs.</b> The readout is the thin orange sliver at the start of the gold bar. It is 1/200 of the lifetime.</li><li><b>t ÷ T₁ = 0.5 ÷ 100 = 0.005.</b> The readout lasts half a percent of the lifetime.</li><li><b>The chance it is still 1 is e raised to −0.005, which is 0.99501.</b> This is the rule from Lesson 13, the chance still 1 is e raised to −t ÷ T₁.</li><li><b>So 1 − 0.99501 = 0.00499, about 0.5%, drop.</b> The short rule (16) gives t ÷ T₁ = 0.005, within 0.3% ✔</li><li><b>About 5 of the 1,000 shots drop to 0.</b> They are ringed in blue. Some drop near the end and still read 1, so 0.5% is the most this costs.</li></ol>
+</figure>
+<ol class="work" id="L11-ex3-w">
+<li>Put both times in µs. 500 ns = 0.5 µs, and T₁ = 100 µs.</li>
+<li>t ÷ T₁ = 0.5 ÷ 100 = 0.005.</li>
+<li>The chance it is still 1 at the end is e<sup>−0.005</sup> = 0.99501.</li>
+<li>So the chance it dropped is 1 − 0.99501 = 0.00499, about 0.5%. The short rule (16) gives t ÷ T₁ = 0.005 ✔</li>
+<li>In 1,000 shots that is about 1,000 × 0.005 = 5 shots.</li>
+</ol>
+<p class="answer"><b>Answer</b> About 0.5%, or 5 shots in 1,000. Some of them drop late and still read 1, so 0.5% is the most this costs. A shorter readout, or a qubit with a longer T₁, loses fewer.</p>

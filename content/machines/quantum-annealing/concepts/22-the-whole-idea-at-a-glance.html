@@ -1,0 +1,48 @@
+---
+title: The whole idea at a glance
+mark: 0
+stamp: Step 0 of 15
+group: The flux qubit, part 1 · One loop
+drawings: flux-qubit
+---
+
+<div class="partline">
+<p class="eyebrow">A plain-language guide · 15 steps · 16 animated diagrams</p>
+<h2>How a flux qubit works</h2>
+<p class="lede">A flux qubit is a tiny loop of superconducting metal with one weak spot in it. Current can circle the loop clockwise or counterclockwise, and those two directions are the qubit's 0 and 1. Because the whole loop obeys quantum rules, the current can also circle both ways at once until it's measured. D-Wave packs thousands of these loops onto one chip to run quantum annealing, and gate-based labs use close relatives of the same circuit.</p>
+<p class="series">Companion guide: <a href="concepts-1.html" id="companion-link">How quantum annealing works</a>, the method these qubits run. Earlier in the series: <a href="../../machines/superconducting/index.html">superconducting</a> · <a href="../../machines/trapped-ions/index.html">trapped ions</a> · <a href="../../machines/neutral-atoms/index.html">neutral atoms</a> · <a href="../../machines/photons/index.html">photonic</a> · <a href="../../machines/silicon-spins/index.html">silicon spin</a> · <a href="../../machines/topological/index.html">topological</a></p>
+<div aria-label="Four numbers to remember" class="specs" role="list">
+<div class="spec" role="listitem"><span class="num">2.07×10⁻¹⁵</span><span class="what">webers in one flux quantum, the step size of magnetism inside a superconducting loop</span></div>
+<div class="spec" role="listitem"><span class="num">≈ 0.9 µA</span><span class="what">the current circling each qubit on a D-Wave Advantage chip when its state freezes</span></div>
+<div class="spec" role="listitem"><span class="num">15.4 mK</span><span class="what">the measured qubit temperature on one Advantage processor, about 15 thousandths of a degree above absolute zero</span></div>
+<div class="spec" role="listitem"><span class="num">≤ 0.1%</span><span class="what">the readout error per qubit that D-Wave lists for that processor</span></div>
+</div>
+<div class="howto">
+<p><strong>How to read this page.</strong> Each step starts with the core idea, explains it in plain words, gives one number and then shows it moving. Along the way, <span class="chip d">Doubt</span> boxes answer the questions you'll probably have at that exact point, and <span class="chip e">Edge case</span> boxes cover what happens when something goes wrong or behaves strangely.</p>
+<p>This guide is about the hardware. The companion guide covers quantum annealing, the method D-Wave runs on it, and step 7 is where the two guides meet.</p>
+</div>
+</div>
+<p class="core"><b class="label">Core idea</b>A flux qubit stores 0 and 1 as the direction of a current circling a superconducting loop. Quantum rules let that current run both ways at once. Two magnetic controls decide how it ends up, one that tilts the choice toward a direction and one that sets how freely the current can switch.</p>
+<div class="prose">
+<p>Picture a ring of metal so cold that electricity flows through it with zero resistance. Start a current going and it keeps circling with nothing to push it. It can circle clockwise or counterclockwise, and a flux qubit uses those two directions as its 0 and 1. Which direction counts as 0 is just a convention.</p>
+<p>The ring has one weak spot, an insulating layer a nanometer or two thick that the current crosses by quantum tunneling. That weak spot lets the current switch direction, and it makes the loop behave like a single quantum object, so the current can sit in a superposition of both directions until it's measured.</p>
+<p>Each direction of current makes a tiny magnetic field, pointing out of the chip or into it. Flux is the amount of magnetic field passing through a loop, which is where the name comes from. Reading the qubit means sensing which way that field points.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is it really one current going both ways, or two currents?</p><p>One current in a superposition. Measured, it always comes out circling one way. In 2000, two experiments showed an energy splitting that only a superposition of the two directions explains, in loops carrying up to a few microamperes.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">How is this different from the transmon qubits in IBM's and Google's chips?</p><p>Both are superconducting circuits built around Josephson junctions. A transmon has no big loop, and its 0 and 1 are two levels of a gentle oscillation of charge across one junction. A flux qubit's 0 and 1 are two directions of a current. Step 15 compares them side by side.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Can the current fade out or reverse on its own?</p><p>It can't fade, because there's no resistance. It can reverse by tunneling through the weak spot, and controlling that switching is the whole game. Steps 6 and 8 show how.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>On a D-Wave Advantage processor, each qubit's current is about 0.9 microamperes at the moment its state freezes during an anneal, worked out from values D-Wave publishes.</p></aside>
+<figure data-drawing="fig-0" id="fig-0"><svg viewBox="0 0 680 300" role="img" aria-label="On the left, a superconducting loop with a junction at the top and dots of current circling it, both ways at once at first and one way after a measurement. On the right, the qubit's two valleys, one for each direction, with the state spread over both and then found in one.">
+        <rect class="f-panel s-line" x="16" y="12" width="318" height="226" rx="10" stroke-width="1"/>
+        <text class="lb-s" x="30" y="34" dominant-baseline="central">The loop</text>
+        <text class="lb-xs" x="30" y="52" dominant-baseline="central">current circling, seen from above the chip</text>
+        <g id="a0-loop"></g>
+        <rect class="f-panel s-line" x="346" y="12" width="318" height="226" rx="10" stroke-width="1"/>
+        <text class="lb-s" x="360" y="34" dominant-baseline="central">The two valleys</text>
+        <text class="lb-xs" x="360" y="52" dominant-baseline="central">one valley for each direction of current</text>
+        <g id="a0-well"></g>
+        <text id="a0-r1" class="lb-s" x="30" y="262" dominant-baseline="central"></text>
+        <text id="a0-r2" class="lb" x="30" y="284" dominant-baseline="central"></text>
+      </svg><div class="live"><span id="a0-status"></span> </div>
+<ol class="script" hidden><li>The state is spread over both valleys.</li><li>At first the current circles both ways at once, shown as two faint streams, and the state is spread over both valleys.</li><li>Then a measurement finds one direction, the stream for that direction turns solid and the state sits in one valley.</li><li>The tally counts results over repeated tries, which split about evenly for an equal mix.</li></ol>
+<figcaption><strong>What to watch.</strong> At first the current circles both ways at once, shown as two faint streams, and the state is spread over both valleys. Then a measurement finds one direction, the stream for that direction turns solid and the state sits in one valley. The tally counts results over repeated tries, which split about evenly for an equal mix.</figcaption></figure>

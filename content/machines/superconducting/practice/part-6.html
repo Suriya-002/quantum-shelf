@@ -1,0 +1,48 @@
+---
+title: The circuit is an electrical pendulum
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A capacitor of 80 fF holds a charge of 1.6 × 10⁻¹⁸ C. Find its voltage and the energy it stores.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>80 fF = 80 × 10⁻¹⁵ = 8 × 10⁻¹⁴ F.</li><li>By (1), V = q ÷ C = 1.6 × 10⁻¹⁸ ÷ (8 × 10⁻¹⁴) = 2 × 10⁻⁵ V = 20 µV.</li><li>By (3), U<sub>C</sub> = q² ÷ 2C = 2.56 × 10⁻³⁶ ÷ (1.6 × 10⁻¹³) = 1.6 × 10⁻²³ J.</li><li>Check with ½CV² = ½ × 8 × 10⁻¹⁴ × (2 × 10⁻⁵)² = ½ × 8 × 10⁻¹⁴ × 4 × 10⁻¹⁰ = 1.6 × 10⁻²³ J ✔</li></ol><p><span class="gk">Answer</span> V = 20 µV and the energy is 1.6 × 10⁻²³ J.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>The first version of this page said a qubit uses about 12 nH and 80 fF. Find the frequency.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>LC = 12 × 10⁻⁹ × 80 × 10⁻¹⁵ = 960 × 10⁻²⁴ = 9.6 × 10⁻²² s².</li><li>√(9.6 × 10⁻²²) = √9.6 × 10⁻¹¹ = 3.098 × 10⁻¹¹ s.</li><li>2π × 3.098 × 10⁻¹¹ = 1.947 × 10⁻¹⁰ s.</li><li>f = 1 ÷ (1.947 × 10⁻¹⁰) = 5.14 × 10⁹ Hz.</li></ol><p><span class="gk">Answer</span> 5.14 GHz, close to the 5 GHz of a real qubit.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A readout resonator (<a href="maths-11.html">Lesson 11</a>) should ring at 7 GHz. With L = 10 nH, what capacitor does it need?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Turn (9) around. (2πf)² = 1 ÷ LC, so multiply both sides by C and divide by (2πf)², C = 1 ÷ ((2πf)² × L).</li><li>2πf = 6.283 × 7 × 10⁹ = 4.398 × 10¹⁰, and its square is 1.934 × 10²¹.</li><li>C = 1 ÷ (1.934 × 10²¹ × 10⁻⁸) = 1 ÷ (1.934 × 10¹³) = 5.17 × 10⁻¹⁴ F.</li></ol><p><span class="gk">Answer</span> C = 51.7 fF. A higher frequency needs a smaller capacitor.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A circuit rings at 6 GHz. Find one step hf in µeV, and the energies of rungs 0, 1 and 2.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>hf = 6.626 × 10⁻³⁴ × 6 × 10⁹ = 3.976 × 10⁻²⁴ J.</li><li>In eV, 3.976 × 10⁻²⁴ ÷ (1.602 × 10⁻¹⁹) = 2.482 × 10⁻⁵ eV, about 24.8 µeV.</li><li>By (12), E₀ = ½ × 24.8 = 12.4 µeV, E₁ = 1.5 × 24.8 = 37.2 µeV and E₂ = 2.5 × 24.8 = 62.0 µeV.</li><li>Check the gaps, 37.2 − 12.4 = 24.8 and 62.0 − 37.2 = 24.8 ✔</li></ol><p><span class="gk">Answer</span> hf = 24.8 µeV, and the rungs sit at 12.4, 37.2 and 62.0 µeV.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>A circuit with C = 100 fF rings at 5 GHz. Its capacitor starts with Q = 1.6 × 10⁻¹⁸ C. Find the biggest current and the coil's inductance. Then check that the energy at the start equals the energy a quarter swing later.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>By (7), I<sub>max</sub> = 2πfQ = 6.283 × 5 × 10⁹ × 1.6 × 10⁻¹⁸ = 5.03 × 10⁻⁸ A, which is 50.3 nA.</li><li>From (9), L = 1 ÷ ((2πf)² × C). (2πf)² = (3.1416 × 10¹⁰)² = 9.870 × 10²⁰, so L = 1 ÷ (9.870 × 10²⁰ × 10⁻¹³) = 1.013 × 10⁻⁸ H = 10.1 nH.</li><li>At the start, by (3), U<sub>C</sub> = Q² ÷ 2C = 2.56 × 10⁻³⁶ ÷ (2 × 10⁻¹³) = 1.28 × 10⁻²³ J.</li><li>A quarter swing later, by (4), U<sub>L</sub> = ½ × 1.013 × 10⁻⁸ × (5.03 × 10⁻⁸)² = ½ × 1.013 × 10⁻⁸ × 2.53 × 10⁻¹⁵ = 1.28 × 10⁻²³ J ✔</li></ol><p><span class="gk">Answer</span> I<sub>max</sub> = 50.3 nA and L = 10.1 nH. Both moments hold 1.28 × 10⁻²³ J, as (8) says they must.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>A friend says, "Send a pulse exactly long enough to lift the LC circuit from 0 to 1, then stop." Why does that still fail?
+        </p>
+<details><summary class="tag">Show solution</summary><p>While the pulse is on, the circuit is partly on rung 1 already, and the same pulse fits the 1 to 2 gap just as well as the 0 to 1 gap, because every gap is hf. So some of it is pushed on to 2, and some of that on to 3. The pulse acts like pushes on a swing, which make the whole swing bigger instead of choosing one rung. No timing can stop it at exactly 1. Only uneven rungs can, which is why <a href="maths-7.html">Lesson 7</a> swaps the coil for a Josephson junction.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>A capacitor holds charge, C = q ÷ V, and stores q² ÷ 2C = ½CV².</li>
+<li>A coil fights changes in current, V = L × δI ÷ δt, and stores ½LI².</li>
+<li>Joined in a loop, they slosh energy back and forth like a pendulum, at f = 1 ÷ (2π√(LC)).</li>
+<li>In quantum physics the energy sits on rungs (n + ½)hf, every one hf above the last.</li>
+<li>Equal gaps mean a pulse that lifts 0 to 1 also lifts 1 to 2, so a plain LC circuit can't be a qubit.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Forgetting the 2π. Writing f = 1 ÷ √(LC) gives an answer 6.28 times too big.</li>
+<li>Mixing prefixes. Change nH and fF into H and F, 10⁻⁹ and 10⁻¹⁵, before you multiply.</li>
+<li>Thinking twice the capacitor halves f. It takes four times, because of the square root.</li>
+</ul>
+</aside>

@@ -1,0 +1,361 @@
+/* The pages about the machines. Their drawings were made for another look, in which every shape says
+   what it is (f-metal, s-ice, lb-s). Here those names get cardboard, felt and paper colours. */
+
+:root {                                      /* powers and indices all come from one font */
+  --head: "Small Digits", Fredoka, "Noto Sans Math", "Trebuchet MS", sans-serif;
+  --text: "Small Digits", "Atkinson Hyperlegible", "Noto Sans Math", Verdana, sans-serif;
+}
+
+/* ---------- the drawings ---------- */
+
+.drawn {
+  --board-tint: #57391B;                     /* a shallow tray cut into the board */
+  --c-ink: #FBF7EC; --c-ink2: #E3DBC9; --c-ink3: #BDB3A1; --c-gray: #CFC8BA; --c-line: #94703F;
+  --c-gold: #EDB43A; --c-gold-soft: #86601D; --c-ice: #8FC4E0; --c-ice-soft: #2C566E; --c-ice-strong: #D3EAF5;
+  --c-heat: #F28C4E; --c-heat-soft: #9C5126; --c-violet: #C3A6E3; --c-violet-soft: #5B4378;
+  --c-green: #A2CB8B; --c-green-soft: #48622F; --c-dot: #B3AA9B; --c-t01: #6FA9C6;
+  --c-sub: #35230F; --c-metal: #E0C392; --c-wire: #B9975C; --c-onmetal: #2B2118;
+  overflow-x: auto;
+  margin: 0 -1cqi;
+}
+.drawn svg {
+  display: block;
+  width: 100%;
+  min-width: 560px;                          /* on a phone the drawing slides sideways instead of shrinking its words away */
+  height: auto;
+  filter: drop-shadow(0 1.6px .9px rgba(20, 10, 0, .62));
+}
+
+/* Where a list stands beside the sheet, and on a phone, the board reaches into the margin of the sheet,
+   so that the words in the drawing stay big enough. */
+@property --reach { syntax: "<length>"; inherits: true; initial-value: 0px; }
+.cols:has(.side) .mid:has(> .sheet [data-drawing]) { flex-basis: 640px; }
+.cols:has(.side) .paper > [data-drawing] { --reach: calc(clamp(20px, 4.2cqi, 54px) - 14px); }
+@container (max-width: 700px) { .cols:has(.paper) .paper > [data-drawing] { --reach: calc(clamp(20px, 4.2cqi, 54px) - 5px); } }
+[data-drawing] .scene-box, [data-drawing] .player { margin-inline: calc(-1 * var(--reach)); }
+[data-drawing] .player .says { padding-inline: var(--reach); }
+.slides .player::before {
+  content: "Slide the picture sideways to see all of it";
+  grid-column: 1 / -1;
+  margin: -14px 0 -2px;
+  color: var(--mute);
+  font: 500 14px/1.4 var(--text);
+  text-align: center;
+}
+.stage.board { padding: 2.6cqi 2.6cqi 2.2cqi; }
+.stage.board::before { display: none; }
+.stage.board::after {                        /* the grain of the paper lies over everything on the board */
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--grain) 0 0 / 320px;
+  mix-blend-mode: multiply;
+  opacity: .55;
+}
+
+.drawn text { font-family: var(--head); }
+.drawn .lb { font-size: 13px; font-weight: 500; fill: var(--c-ink2); }
+.drawn .lb-s { font-size: 14px; font-weight: 600; fill: var(--c-ink); }
+.drawn .lb-xs { font-size: 11.5px; font-weight: 500; fill: var(--c-ink2); }
+.drawn .lb-m { font-size: 12.5px; fill: var(--c-ink2); }
+.drawn .lb-mth { font-family: var(--text); font-size: 15px; fill: var(--c-ink); }
+.drawn .lb-g { font-size: 12px; font-weight: 700; }
+.drawn text.tc-ink { fill: var(--c-ink); }
+.drawn text.tc-ink3 { fill: var(--c-ink3); }
+.drawn .lb-xl { font-size: 20px; font-weight: 600; fill: var(--c-ink); }
+.drawn text.tc-ice { fill: var(--c-ice-strong); }
+.drawn text.tc-gold { fill: #F7CD6A; }
+.drawn text.tc-heat { fill: #FFB59A; }
+.drawn text.tc-violet { fill: #DCC8F2; }
+.drawn text.tc-green { fill: #C4E3B1; }
+.drawn text.on-sub { fill: var(--c-ink); }
+.drawn text.on-metal { fill: var(--c-onmetal); }
+
+.drawn .s-edge { fill: none; stroke: #3A2410; }        /* a dark edge for what lies on kraft */
+.drawn .f-edge { fill: #3A2410; }
+.drawn circle.edged { stroke: #3A2410; stroke-width: 1.3px; }
+.drawn .edged > path { stroke: #3A2410; stroke-width: 2.6px; stroke-linejoin: round; paint-order: stroke; }
+.drawn text.edged { paint-order: stroke; stroke: #3A2410; stroke-width: 3.4px; stroke-linejoin: round; }
+.drawn .f-gold { fill: var(--c-gold); }
+.drawn .f-gold-soft { fill: var(--c-gold-soft); }
+.drawn .f-ice { fill: var(--c-ice); }
+.drawn .f-ice-soft { fill: var(--c-ice-soft); }
+.drawn .f-ice-strong { fill: var(--c-ice-strong); }
+.drawn .f-heat { fill: var(--c-heat); }
+.drawn .f-heat-soft { fill: var(--c-heat-soft); }
+.drawn .f-violet { fill: var(--c-violet); }
+.drawn .f-violet-soft { fill: var(--c-violet-soft); }
+.drawn .f-green { fill: var(--c-green); }
+.drawn .f-green-soft { fill: var(--c-green-soft); }
+.drawn .f-dot { fill: var(--c-dot); }
+.drawn .f-panel { fill: var(--board-tint); }
+.drawn .f-surface { fill: var(--stage); }
+.drawn .f-ink { fill: var(--c-ink); }
+.drawn .f-ink2 { fill: var(--c-ink2); }
+.drawn .f-ink3 { fill: var(--c-ink3); }
+.drawn .f-line { fill: var(--c-line); }
+.drawn .f-sub { fill: var(--c-sub); }
+.drawn .f-onsub { fill: var(--c-ink); }
+.drawn .f-metal { fill: var(--c-metal); }
+.drawn .f-onmetal { fill: var(--c-onmetal); }
+.drawn .f-t01 { fill: var(--c-t01); }
+
+.drawn .s-gold { stroke: var(--c-gold); }
+.drawn .s-ice { stroke: var(--c-ice); }
+.drawn .s-ice-strong { stroke: var(--c-ice-strong); }
+.drawn .s-heat { stroke: var(--c-heat); }
+.drawn .s-violet { stroke: var(--c-violet); }
+.drawn .s-green { stroke: var(--c-green); }
+.drawn .s-line { stroke: var(--c-line); }
+.drawn .s-ink { stroke: var(--c-ink); }
+.drawn .s-ink2 { stroke: var(--c-gray); }
+.drawn .s-ink3 { stroke: var(--c-ink3); }
+.drawn .s-dot { stroke: var(--c-dot); }
+.drawn .s-surface { stroke: var(--stage); }
+.drawn .s-metal { stroke: var(--c-metal); }
+.drawn .s-wire { stroke: var(--c-wire); }
+.drawn .s-onmetal { stroke: var(--c-onmetal); }
+.drawn .s-onsub { stroke: var(--c-ink); }
+
+.drawn .wg { fill: none; stroke: var(--c-ink3); stroke-width: 3; opacity: .6; }
+.drawn .wg-thin { fill: none; stroke: var(--c-ink3); stroke-width: 2; opacity: .55; }
+.drawn .bx rect, .drawn .track { fill: var(--board-tint); stroke: var(--c-line); stroke-width: 1.4; }
+.drawn .bx.on rect { fill: var(--c-violet-soft); stroke: var(--c-violet); }
+.drawn .arw-head { stroke: var(--c-ink2); }
+.drawn .arw-heat { stroke: var(--c-heat); }
+.drawn [tabindex] { cursor: pointer; }
+.drawn [tabindex]:focus { outline: none; }
+.drawn .ring { stroke: transparent; }
+.drawn [tabindex]:hover .ring, .drawn [tabindex]:focus-visible .ring { stroke: var(--c-ice-strong); }
+
+/* a box with nothing but words in it is a card of kraft cardboard, with the words in dark ink */
+.drawn rect.kraft, .drawn .bx rect.kraft { fill: var(--c-metal); stroke: var(--kraft-edge); stroke-width: 1.4; }
+.drawn rect.kraft { transform-box: fill-box; transform-origin: center; transform: rotate(-.5deg); }
+.drawn rect.kraft:nth-of-type(even), .drawn .bx:nth-of-type(even) rect.kraft { transform: rotate(.5deg); }
+.drawn .bx.on rect.kraft { fill: #D8C2F0; stroke: #8E6BB8; }
+.drawn text.on-kraft { fill: var(--c-onmetal); }
+.drawn text.on-kraft.tc-ice { fill: #1D5674; }
+.drawn text.on-kraft.tc-gold { fill: #7A5200; }
+.drawn text.on-kraft.tc-heat { fill: #96360F; }
+.drawn text.on-kraft.tc-violet { fill: #54348A; }
+.drawn text.on-kraft.tc-green { fill: #365C22; }
+
+/* where the words of a guide call this colour red */
+.red .drawn { --c-heat: #F06A4A; --c-heat-soft: #96361E; }
+.red .drawn text.tc-heat { fill: #FFB3A6; }
+
+/* where they call the empty boxes gray */
+.gray .drawn { --board-tint: #716B60; }
+
+/* a line of words that would run off the board in this lettering */
+.drawn text.tight { letter-spacing: -.022em; font-size: 11px; }
+
+/* knobs and buttons that belong to a drawing */
+.ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 16px; }
+.ctrl > .label { flex: 1 0 100%; }
+.ctrl button {
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--kraft) var(--grain) 0 0 / 320px;
+  box-shadow: 0 2px 0 var(--kraft-edge), 0 6px 7px -4px var(--shadow);
+  color: var(--ink);
+  font: 600 16px/1.3 var(--head);
+  cursor: pointer;
+}
+.ctrl button:hover { filter: brightness(1.05); }
+.ctrl button[aria-pressed=true] { background-color: var(--red); background-image: var(--felt); box-shadow: 0 2px 0 var(--red-dark), 0 6px 7px -4px var(--shadow); color: var(--paper); }
+.ctrl button:disabled { opacity: .5; cursor: default; }
+.ctrl label, .ctrl output, .ctrl .grp { font-size: 16px; line-height: 1.4; }
+.ctrl label { font-weight: 700; }
+.ctrl output { min-width: 9ch; font-variant-numeric: tabular-nums; }
+.ctrl .grp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.ctrl input[type=range] { flex: 1 1 190px; min-width: 0; height: 44px; accent-color: var(--red); }
+.ctrl .gap { flex: 0 0 100%; height: 0; }
+.live { display: none; }
+
+/* ---------- the notes between the paragraphs ---------- */
+
+.paper b.label, .paper p.label {
+  display: block;
+  margin: 0 0 6px;
+  color: var(--red-dark);
+  font: 700 15px/1.4 var(--stencil);
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+.core, .numbers, .query, .edge, .derive, .recap, .howto {
+  position: relative;
+  margin: 0 0 28px;
+  padding: 18px 22px 17px;
+  border-radius: 3px;
+}
+.core {                                      /* the idea of the lesson, on a card held by a strip of tape */
+  margin-top: 6px;
+  background: var(--kraft) var(--grain) 0 0 / 320px;
+  box-shadow: 0 2px 0 var(--kraft-edge), 0 9px 10px -6px var(--shadow);
+  transform: rotate(-.35deg);
+}
+.paper p.core { font: 600 clamp(19px, 1.85cqi, 23px)/1.45 var(--head); }
+.core::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 44px); top: -14px;
+  width: 88px; height: 26px;
+  background: rgba(239, 226, 182, .9);
+  box-shadow: 0 2px 3px rgba(46, 27, 6, .3);
+  clip-path: polygon(0 0, 4% 25%, 0 50%, 4% 75%, 0 100%, 100% 100%, 96% 75%, 100% 50%, 96% 25%, 100% 0);
+  transform: rotate(-2deg);
+}
+.numbers, .derive {                          /* numbers and small sums, on graph paper */
+  background-color: #F4F8FA;
+  background-image: var(--squares);
+  background-size: 18px 18px;
+  box-shadow: 0 0 0 1px rgba(70, 110, 160, .32), 0 2px 0 rgba(60, 90, 130, .2), 0 9px 10px -6px var(--shadow);
+}
+.query, .edge {                              /* a question that comes up on the way */
+  background: var(--manila) var(--grain) 0 0 / 320px;
+  box-shadow: 0 2px 0 var(--kraft-edge), 0 9px 10px -6px var(--shadow);
+}
+.query { transform: rotate(.3deg); }
+.edge { background-color: #E9DFC6; transform: rotate(-.3deg); }
+.recap { background: #FFFDF6 var(--grain) 0 0 / 320px; box-shadow: 0 0 0 2px rgba(90, 60, 20, .4), 0 9px 10px -6px var(--shadow); }
+.paper .q { font: 600 clamp(18.5px, 1.7cqi, 21px)/1.4 var(--head); margin-bottom: 10px; }
+.core > :last-child, .numbers > :last-child, .query > :last-child, .edge > :last-child, .derive > :last-child, .recap > :last-child, .howto > :last-child { margin-bottom: 0; }
+.prose > aside { margin-top: 6px; }
+.paper .formula { margin: 12px 0 16px; font-weight: 700; font-size: clamp(18px, 1.75cqi, 21px); line-height: 1.5; }
+.formula .lone { display: inline-block; margin-right: 1.4em; }      /* several formulas on one line */
+.paper .eyebrow { margin: 0 0 14px; color: var(--mute); font: 700 15px/1.5 var(--stencil); letter-spacing: 1.2px; text-transform: uppercase; }
+
+.partline { margin: 0 0 30px; padding: 0 0 22px; border-bottom: 3px dashed rgba(90, 60, 20, .4); }
+.partline h2 { margin-top: 0; }
+.partline p:last-child { margin-bottom: 0; }
+
+.chip { display: inline-block; margin-right: 8px; padding: 1px 9px 0; border-radius: 4px; background: var(--kraft); font: 700 14px/1.6 var(--stencil); letter-spacing: 1px; text-transform: uppercase; }
+.chip.d { background: var(--manila); }
+.chip.e { background: #DCCFB0; }
+
+/* the four numbers at the top of a guide */
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(172px, 100%), 1fr)); gap: 18px; margin: 6px 0 30px; }
+.spec {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 15px 16px 14px;
+  border-radius: 3px;
+  background: var(--kraft) var(--grain) 0 0 / 320px;
+  box-shadow: 0 2px 0 var(--kraft-edge), 0 8px 9px -5px var(--shadow);
+}
+.spec:nth-child(odd) { transform: rotate(-.7deg); }
+.spec:nth-child(even) { transform: rotate(.6deg); }
+.spec .num { all: unset; font: 700 29px/1.15 var(--head); color: var(--red-dark); }
+.spec .what { font-size: 16px; line-height: 1.4; }
+.paper .lede { font-size: clamp(18.5px, 1.7cqi, 21px); line-height: 1.65; }
+
+.open-q, .sources { margin: 0 0 24px; padding-left: 1.6em; }
+.open-q li, .sources li { margin-bottom: 12px; padding-left: 4px; }
+.open-q li::marker, .sources li::marker { font-weight: 700; color: var(--red-dark); }
+.paper .sources li { font-size: 17px; line-height: 1.5; }
+.paper .gloss dt { margin-top: 0; }
+.gloss > div { padding: 13px 0 12px; border-bottom: 1px dashed rgba(90, 60, 20, .35); }
+.gloss > div:last-child { border-bottom: 0; }
+.table-box caption { padding: 0 4px 10px; text-align: left; font-weight: 700; }
+.table-box td, .table-box th { text-align: left; vertical-align: top; }
+
+/* ---------- the course on superconducting qubits: formulas, sums, results ---------- */
+
+.fig-tag { margin: 0 0 14px; color: var(--stage-dark); font: 700 15px/1.4 var(--stencil); letter-spacing: 1.2px; text-transform: uppercase; }
+.paper p.fig-tag { font-size: 15px; line-height: 1.4; margin-bottom: 14px; }
+.paper figcaption { color: var(--ink); font-size: clamp(16px, 1.35cqi, 17.5px); line-height: 1.6; }
+
+/* fractions, roots, brackets and raised signs, set by hand */
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; margin: 0 .12em; text-align: center; line-height: 1.22; }
+.fr > span { display: block; padding: 0 .18em; }
+.fr > span:first-child { border-bottom: .08em solid currentColor; padding-bottom: .08em; }
+.fr > span:last-child { padding-top: .1em; }
+.sq { display: inline-flex; align-items: stretch; vertical-align: middle; white-space: nowrap; }
+.sq::before { content: "√"; padding-right: .03em; }
+.sq > span { border-top: .08em solid currentColor; padding: .08em .12em 0; }
+.op { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1; }
+.op > .hi, .op > .lo { font-size: .62em; line-height: 1.2; }
+.op > .s { font-size: 1.35em; }
+.br { font-size: 1.25em; vertical-align: -.06em; }
+.m { white-space: nowrap; }
+.m .fr { font-size: .92em; }
+.slip.big { font-size: clamp(20px, 2.1cqi, 26px); }
+.slip sup, .slip sub, .m sup, .m sub { font-size: .68em; }
+.slip > span { white-space: normal; }
+
+.side.results a > span i { color: inherit; font-size: inherit; font-style: italic; }
+
+.paper h2.heads {                             /* the name of a part of a derivation, on a strip of tape */
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 46px 0 6px;
+  padding: 7px 20px 6px;
+  background: rgba(239, 226, 182, .95);
+  box-shadow: 0 2px 4px rgba(46, 27, 6, .28);
+  color: var(--stage-dark);
+  font-size: clamp(19px, 1.9cqi, 23px);
+  transform: rotate(-.5deg);
+}
+.paper h2.heads + h2 { margin-top: 24px; }
+.paper .chk {                                /* the numbers put in, right under the formula */
+  margin: -8px 0 26px;
+  padding: 11px 16px 10px 20px;
+  border-left: 5px solid #8DB877;
+  background: rgba(141, 184, 119, .17);
+  border-radius: 0 3px 3px 0;
+}
+.chk b { margin-right: 4px; color: #3F6A2B; }
+.paper .hence { margin: 34px 0; color: #3F6A2B; font: 600 clamp(20px, 2cqi, 24px)/1.3 var(--head); text-align: right; }
+
+.result, .remember {
+  position: relative;
+  margin: 40px 0 34px;
+  padding: 22px 24px 20px;
+  border-radius: 3px;
+  background: var(--kraft) var(--grain) 0 0 / 320px;
+  box-shadow: 0 2px 0 var(--kraft-edge), 0 9px 10px -6px var(--shadow);
+}
+.result .table-box { margin: 22px 0 4px; }
+.remember { background-color: var(--manila); }
+.paper .label.bad { margin-top: 22px; }
+.result > :last-child, .remember > :last-child { margin-bottom: 0; }
+table.sym td:first-child { white-space: nowrap; }
+table.dates th[scope=row] { white-space: nowrap; }
+td.mth { font-weight: 400; }
+
+.query.yourq { background-color: #F0D48F; }  /* his own questions, on yellow card */
+.query .scene { margin-top: 4px; }
+
+.gk { margin-right: .35em; color: var(--red-dark); font: 700 .86em/1 var(--stencil); letter-spacing: 1px; text-transform: uppercase; }
+.work { margin: 0 0 24px; padding-left: 1.6em; }
+.work > li { margin-bottom: 12px; padding-left: 4px; }
+.work > li::marker { font-weight: 700; color: var(--red-dark); }
+.lvl { display: inline-block; margin-right: 10px; padding: 2px 10px 1px; border-radius: 4px; font: 700 14px/1.5 var(--stencil); letter-spacing: 1px; text-transform: uppercase; vertical-align: 1px; }
+.lvl.e { background: #CFE3BE; }
+.lvl.m { background: #C9DFEC; }
+.lvl.h { background: #F3C3A5; }
+.lvl.t { background: #DCCBEF; }
+.asks details ol { margin: 0 0 12px; padding-left: 1.4em; }
+.asks details li { margin-bottom: 6px; }
+.asks details p { margin-bottom: 10px; }
+.howto .where { margin-left: 6px; color: var(--mute); font-size: .86em; white-space: nowrap; }
+.howto { background: #FFFDF6 var(--grain) 0 0 / 320px; box-shadow: 0 0 0 2px rgba(90, 60, 20, .4), 0 9px 10px -6px var(--shadow); }
+.howto.yourqs { background-color: #F0D48F; box-shadow: 0 2px 0 var(--kraft-edge), 0 9px 10px -6px var(--shadow); }
+.howto ol { margin-bottom: 0; }
+
+/* the lists that group their steps under a part of the guide */
+.rail li.heads { margin: 10px 0 2px; padding: 8px 12px 2px; color: var(--stage-dark); font: 700 14px/1.35 var(--stencil); letter-spacing: 1px; text-transform: uppercase; }
+.rail li.heads:first-child { margin-top: 0; padding-top: 0; }
+.rail a i { min-width: 24px; }
+.toc li.heads { padding-top: 18px; color: var(--stage-dark); font: 700 16px/1.4 var(--stencil); letter-spacing: 1.2px; text-transform: uppercase; }
+
+@media print {
+  .drawn svg { min-width: 0; filter: none; }
+  .ctrl { display: none; }
+}

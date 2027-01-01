@@ -1,0 +1,47 @@
+---
+title: Error correction built for missing photons
+mark: 14
+stamp: Step 14 of 17
+group: Part 2 · Going deeper
+drawings: photons
+---
+
+<p class="core"><b class="label">Core idea</b>Photonic error correction is built around the errors photons make most, lost photons and failed fusions. Both leave a gap the machine can see, and a code can handle about ten times more of those than errors it can't see.</p>
+<div class="prose">
+<p>Error correction works as on every other platform. Each logical qubit is spread across many photons, and the machine keeps checking them against each other to find and fix errors without reading the information itself. In a fusion-based design, the checks come from the fusions. Each fusion's clicks join two groups and also report on the photons around them, so the web's pattern of fusions doubles as an error-correcting code.</p>
+<p>Lost photons and failed fusions are erasures, errors whose location is known, which the neutral-atom guide showed are far easier to fix. In PsiQuantum's 2021 design, error correction still works when each fusion has up to about a 10% chance of losing a photon. Mistakes that hide, such as a fusion that gives a wrong result, have to stay near 1%.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">What does "still works" mean here?</p><p>Below a certain error rate, called the threshold, a bigger code gives fewer logical errors, so you can make a logical qubit as reliable as you need by making it bigger. Above the threshold, a bigger code makes things worse, because each added photon brings more errors than the code can fix. The chart shows both sides.</p></aside>
+<p>Xanadu takes a different route. Its GKP qubits store one qubit in a carefully prepared state of light that holds many photons. Small problems, such as losing a little of the light, nudge that state slightly instead of wiping it out, and the nudges can be measured and undone. In 2025 Xanadu made GKP states on a chip for the first time, though they aren't yet good enough for fault tolerance.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">How many photons make one logical qubit?</p><p>More than on most platforms, because each photon is used once and replaced. A fusion-based logical qubit is a patch of web that's rebuilt on every tick, and at the code sizes a useful computer needs, each patch takes hundreds of small groups of photons. PsiQuantum says a useful machine will need around a million physical qubits.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if a photon is lost and nobody notices?</p><p>Then an easy, visible error turns into a hidden one, which is far more harmful. That can happen when a false click from a detector fills in for a missing photon, so detector noise matters even though it's rare.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Where do hidden mistakes come from?</p><p>From parts that are slightly off, such as a beam splitter that isn't exactly 50/50 or two photons that aren't quite identical (step 8). They're rarer than lost photons, but the code tolerates only about a tenth as many of them.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>In PsiQuantum's 2021 design, error correction keeps working when each fusion has up to a 10.4% chance of losing a photon, or up to a 1.07% chance of a hidden mistake.</p></aside>
+<figure data-drawing="fig-14" id="fig-14"><svg viewBox="0 0 680 340" role="img" aria-label="A chart of how often a logical qubit fails against the error rate in each fusion, for code sizes 3, 5, 7 and 9. The curves cross at the threshold. Left of it, bigger codes fail less often; right of it, they fail more often. A toggle moves the threshold between lost photons and hidden mistakes.">
+        <text class="lb-s" x="110" y="12" dominant-baseline="central">Chance a logical qubit fails, per step</text>
+        <text id="p14-hl" class="lb-xs tc-green" y="32" text-anchor="end" dominant-baseline="central">← bigger codes help</text>
+        <text id="p14-hr" class="lb-xs tc-heat" y="32" dominant-baseline="central">bigger codes hurt →</text>
+        <rect class="f-panel s-line" x="110" y="40" width="490" height="210" stroke-width="1"/>
+        <g id="p14-grid"></g>
+        <line id="p14-th" class="s-ink2" y1="40" y2="250" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text id="p14-thl" class="lb-xs" y="240" text-anchor="end" dominant-baseline="central"></text>
+        <defs><clipPath id="p14-clip"><rect x="110" y="40" width="490" height="210"/></clipPath></defs>
+        <g clip-path="url(#p14-clip)">
+          <path id="p14-c3" class="s-ink3" fill="none" stroke-width="2"/>
+          <path id="p14-c5" class="s-ice" fill="none" stroke-width="2"/>
+          <path id="p14-c7" class="s-violet" fill="none" stroke-width="2"/>
+          <path id="p14-c9" class="s-green" fill="none" stroke-width="2"/>
+          <line id="p14-mk" class="s-gold" y1="40" y2="250" stroke-width="2"/>
+          <g id="p14-dots"></g>
+        </g>
+        <text class="lb-xs" x="355" y="284" text-anchor="middle" dominant-baseline="central">chance of an error in each fusion</text>
+        <text class="lb-xs" x="612" y="96" dominant-baseline="central">code size</text>
+        <line class="s-ink3" x1="612" y1="116" x2="628" y2="116" stroke-width="2"/><text class="lb-m" x="634" y="116" dominant-baseline="central">3</text>
+        <line class="s-ice" x1="612" y1="136" x2="628" y2="136" stroke-width="2"/><text class="lb-m" x="634" y="136" dominant-baseline="central">5</text>
+        <line class="s-violet" x1="612" y1="156" x2="628" y2="156" stroke-width="2"/><text class="lb-m" x="634" y="156" dominant-baseline="central">7</text>
+        <line class="s-green" x1="612" y1="176" x2="628" y2="176" stroke-width="2"/><text class="lb-m" x="634" y="176" dominant-baseline="central">9</text>
+        <text id="p14-r1" class="lb-s" x="40" y="308" dominant-baseline="central"></text>
+        <text id="p14-r2" class="lb" x="40" y="328" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><button aria-pressed="true" id="p14-vis" type="button">Lost photons</button><button aria-pressed="false" id="p14-hid" type="button">Hidden mistakes</button><i class="gap"></i><label for="p14-p">Error rate in each fusion</label><input id="p14-p" max="-0.7" min="-3" step="0.01" type="range" value="-1.3"/><output for="p14-p" id="p14-out">5.0%</output></div>
+<ol class="script" hidden><li>Each curve shows how often a logical qubit fails at one code size, where a bigger number means a bigger patch of web for each logical qubit.</li><li>Left of the dashed threshold line, bigger codes fail less often.</li><li>Right of it, they fail more often.</li><li>Switch between lost photons and hidden mistakes to watch the threshold move from 10.4% to 1.07%.</li><li>2.5% per fusion is above the 1.07% threshold, so bigger codes hurt.</li></ol>
+<figcaption><strong>What to watch.</strong> Each curve shows how often a logical qubit fails at one code size, where a bigger number means a bigger patch of web for each logical qubit. Drag the slider to change the error rate in each fusion, or press the arrows. Left of the dashed threshold line, bigger codes fail less often. Right of it, they fail more often. Switch between lost photons and hidden mistakes to watch the threshold move from 10.4% to 1.07%. The curves follow the standard textbook shape and are illustrative.</figcaption></figure>

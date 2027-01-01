@@ -1,0 +1,47 @@
+---
+title: Turning the spin with microwaves
+mark: 5
+stamp: Step 5 of 17
+group: Part 1 · How it works
+drawings: silicon-spins
+---
+
+<p class="core"><b class="label">Core idea</b>A microwave pulse at exactly the spin's wobble frequency turns its arrow, the way small pushes timed to a swing's rhythm build a big swing. The pulse's length sets how far the arrow turns, and its frequency picks which qubit it reaches.</p>
+<div class="prose">
+<p>Each spin wobbles at its own frequency, around 14 gigahertz in a 0.5-tesla field. A microwave field at exactly that frequency pushes the spin in step with its wobble, and the arrow turns steadily from down to up and back again. These turns are called Rabi oscillations. Stop the pulse halfway and the spin is in a 50/50 superposition. Stop it at other points and you get any tilt you like.</p>
+<p>There are two common ways to deliver the push. Some chips carry a tiny antenna, a metal line that sends a microwave magnetic field straight at the spins. Others place a strip of magnetic metal, a micromagnet, next to the dots. Its field changes from place to place, so shaking the electron back and forth with an electric microwave signal on a gate makes it feel a changing magnetic field, and that turns the spin.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">How do you aim at one electron when the next one is 100 nanometers away?</p><p>You aim by frequency. Each spin's frequency differs slightly, because the micromagnet's field is a bit stronger at some dots than at others, or because gate voltages shift a spin's frequency. A pulse tuned to one spin barely affects a neighbor whose frequency is even slightly different.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Are these the same microwaves as in a microwave oven?</p><p>The same kind of radiation, at a higher frequency and a tiny fraction of the power. An oven pushes about a thousand watts at 2.45 gigahertz into food. At the chip, a qubit pulse is around a millionth of a watt or less, and it never leaves the shielded fridge.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if two qubits' frequencies are too close?</p><p>Then a pulse meant for one also turns the other, an error called crosstalk. Gate voltages can shift a spin's frequency by a large margin, so calibration software spreads the frequencies apart. In 2014 a UNSW team shifted one spin's frequency by more than 3,000 times its resonance width this way.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Intel reports 99.9% accuracy for single-qubit gates on spin qubits made entirely with standard chip-factory processes.</p></aside>
+<figure data-drawing="fig-5" id="fig-5"><svg viewBox="0 0 680 330" role="img" aria-label="Top: two peaks on a frequency scale for qubit 1 and qubit 2, with an orange marker for the microwave frequency. Bottom: two dials whose arrows turn from 0 to 1 when the microwaves match that qubit's frequency, while the other qubit barely moves.">
+        <path id="q5-pk" class="s-ink3" fill="none" stroke-width="1.6"/>
+        <line class="s-ink3" x1="60" y1="96" x2="640" y2="96" stroke-width="1"/>
+        <g id="q5-ax"></g>
+        <text id="q5-l1" class="lb-xs" y="34" text-anchor="middle" dominant-baseline="central">qubit 1</text>
+        <text id="q5-l2" class="lb-xs" y="34" text-anchor="middle" dominant-baseline="central">qubit 2</text>
+        <line id="q5-mw" class="s-heat" y1="40" y2="100" stroke-width="2.5"/>
+        <text id="q5-mwl" class="lb-xs tc-heat" y="126" text-anchor="middle" dominant-baseline="central">microwaves</text>
+        <circle class="s-ink3" cx="200" cy="208" r="44" fill="none" stroke-width="1"/>
+        <line class="s-ink3" x1="200" y1="164" x2="200" y2="252" stroke-width="0.8" stroke-dasharray="3 3"/>
+        <text class="lb-m" x="200" y="154" text-anchor="middle" dominant-baseline="central">1</text>
+        <text class="lb-m" x="200" y="262" text-anchor="middle" dominant-baseline="central">0</text>
+        <text class="lb-s" x="140" y="208" text-anchor="end" dominant-baseline="central">qubit 1</text>
+        <line id="q5-a1" class="s-violet" x1="200" y1="208" x2="200" y2="244" stroke-width="2.5" stroke-linecap="round"/>
+        <circle id="q5-t1" class="f-violet" cx="200" cy="244" r="4"/>
+        <circle class="s-ink3" cx="480" cy="208" r="44" fill="none" stroke-width="1"/>
+        <line class="s-ink3" x1="480" y1="164" x2="480" y2="252" stroke-width="0.8" stroke-dasharray="3 3"/>
+        <text class="lb-m" x="480" y="154" text-anchor="middle" dominant-baseline="central">1</text>
+        <text class="lb-m" x="480" y="262" text-anchor="middle" dominant-baseline="central">0</text>
+        <text class="lb-s" x="420" y="208" text-anchor="end" dominant-baseline="central">qubit 2</text>
+        <line id="q5-a2" class="s-violet" x1="480" y1="208" x2="480" y2="244" stroke-width="2.5" stroke-linecap="round"/>
+        <circle id="q5-t2" class="f-violet" cx="480" cy="244" r="4"/>
+        <text id="q5-p1" class="lb-xs" x="262" y="190" dominant-baseline="central"></text>
+        <text id="q5-p2" class="lb-xs" x="542" y="190" dominant-baseline="central"></text>
+        <text class="lb-xs" x="262" y="208" dominant-baseline="central">most it can turn</text>
+        <text class="lb-xs" x="542" y="208" dominant-baseline="central">most it can turn</text>
+        <text id="q5-r" class="lb-s" x="40" y="306" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="q5-f">Microwave frequency</label><input id="q5-f" max="14.08" min="13.95" step="0.0005" type="range" value="14"/><output for="q5-f" id="q5-out">14.000 GHz</output></div>
+<ol class="script" hidden><li>Two qubits sit at slightly different frequencies, shown as the two peaks.</li><li>Drag the slider to tune the microwaves. When the microwave frequency matches a qubit's peak, its arrow turns all the way from 0 to 1 and back.</li><li>The other qubit barely moves.</li></ol>
+<figcaption><strong>What to watch.</strong> Two qubits sit at slightly different frequencies, shown as the two peaks. Drag the slider to tune the microwaves. When the microwave frequency matches a qubit's peak, its arrow turns all the way from 0 to 1 and back. The other qubit barely moves. The turning is drawn millions of times slower than the real thing.</figcaption></figure>

@@ -1,0 +1,43 @@
+---
+title: Reading the answer with detectors that click
+mark: 7
+stamp: Step 7 of 17
+group: Part 1 · How it works
+drawings: photons
+---
+
+<p class="core"><b class="label">Core idea</b>A photon is read by absorbing it in a superconducting wire so thin that one photon's energy breaks its superconductivity for a moment. That blip becomes an electrical click, and which detector clicks gives the bit.</p>
+<div class="prose">
+<p>The best single-photon detectors are superconducting nanowires, strips about a thousand times thinner than a hair, cooled to a few degrees above absolute zero. A current runs through the wire with no resistance, just below the most it can carry. When a photon lands, its energy knocks apart some of the electron pairs that carry the current, the Cooper pairs from the superconducting guide. That patch stops superconducting and pushes the current out of the wire, which shows up as a small voltage pulse. Within tens of nanoseconds the wire cools back down, ready for the next photon.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why do the detectors need cooling if the photons don't?</p><p>Because the detector works by sitting on the edge of superconductivity, so that one photon can tip it over. Superconductivity needs cold, the same lesson as the superconducting guide. A warm detector would be far less sensitive and would click on its own.</p></aside>
+<p>For a dual-rail qubit, each of the two waveguides ends in a detector. A click on top means 0, and a click on the bottom means 1. No click at all means the photon was lost, and two clicks mean something went wrong, such as an extra photon sneaking in. Both of those get flagged as errors rather than misread.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">So how does a click become a 0 or 1, exactly?</p><p>The voltage pulse goes to ordinary electronics, which note which detector fired and when. If the top detector fired in this time slot, they write down 0. If the bottom one fired, they write down 1. Unlike counting the glow of ions or atoms, there's no light total to compare with a threshold, because each photon gives one click or none.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Is the photon destroyed when it's detected?</p><p>Yes. Its energy is absorbed by the wire, so that photon and its qubit are gone. Every measurement in a photonic machine uses up the photon, which is why the machine keeps making fresh ones.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Can a detector click when no photon arrived?</p><p>Rarely. Stray light or heat can trigger a false click, called a dark count. Good detectors make very few, and the machine only listens during the short window when a photon is expected, which makes false clicks rarer still.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>PsiQuantum and Xanadu both report detectors that catch about 99% of the photons reaching them, and these detectors can also tell one photon from two.</p></aside>
+<figure data-drawing="fig-7" id="fig-7"><svg viewBox="0 0 680 300" role="img" aria-label="Left: a photon hits a zigzag superconducting nanowire, a small patch turns resistive and a voltage trace shows a click before the wire recovers. Right: the two detectors at the end of one qubit, and a table turning their clicks into 0, 1 or a flagged error.">
+        <text class="lb-s" x="175" y="18" text-anchor="middle" dominant-baseline="central">Superconducting nanowire</text>
+        <path id="p7-wire" class="s-ice" fill="none" stroke-width="4" stroke-linejoin="round" d="M70 54 H280 V74 H70 V94 H280 V114 H70 V134 H280 V154 H70"/>
+        <path id="p7-hot" class="s-heat" fill="none" stroke-width="6" stroke-linecap="round" opacity="0"/>
+        <circle id="p7-spot" class="f-heat" r="10" opacity="0"/>
+        <circle id="p7-ph" class="f-gold" r="5" cx="175" cy="30" opacity="0"/>
+        <text class="lb-xs" x="175" y="174" text-anchor="middle" dominant-baseline="central">about 100 nm wide, cooled to 2 to 4 K</text>
+        <rect class="f-panel s-line" x="60" y="192" width="230" height="78" rx="6" stroke-width="1"/>
+        <text class="lb-xs" x="68" y="204" dominant-baseline="central">voltage</text>
+        <path id="p7-trace" class="s-violet" fill="none" stroke-width="2"/>
+        <text id="p7-click" class="lb-s tc-violet" x="282" y="206" text-anchor="end" dominant-baseline="central" opacity="0">click</text>
+        <text class="lb-xs" x="175" y="284" text-anchor="middle" dominant-baseline="central">time →</text>
+        <line class="s-line" x1="330" y1="8" x2="330" y2="292" stroke-width="1"/>
+        <text class="lb-s" x="505" y="18" text-anchor="middle" dominant-baseline="central">One qubit, two detectors</text>
+        <rect class="f-sub" x="420" y="44" width="40" height="28" rx="5"/>
+        <rect id="p7-d0" class="f-gold" x="420" y="44" width="40" height="28" rx="5" opacity="0"/>
+        <text class="lb" x="470" y="58" dominant-baseline="central">top detector</text>
+        <rect class="f-sub" x="420" y="86" width="40" height="28" rx="5"/>
+        <rect id="p7-d1" class="f-gold" x="420" y="86" width="40" height="28" rx="5" opacity="0"/>
+        <text class="lb" x="470" y="100" dominant-baseline="central">bottom detector</text>
+        <g id="p7-rows"></g>
+        <text id="p7-shot" class="lb" x="505" y="282" text-anchor="middle" dominant-baseline="central"></text>
+      </svg><div class="live"><span id="p7-status"></span> </div>
+<ol class="script" hidden><li>A photon heads for the cold nanowire.</li><li>Its energy breaks the superconductivity in a tiny patch (orange), which pushes the current out and makes a voltage pulse.</li><li>The wire cools back to superconducting within tens of nanoseconds, ready for the next photon.</li></ol>
+<figcaption><strong>What to watch.</strong> On the left, a photon hits the zigzag nanowire and a small patch stops superconducting (orange). The voltage trace shows the click, and then the wire recovers. On the right, the two detectors at the end of one qubit turn their clicks into a bit, or flag an error. The error rates shown are illustrative.</figcaption></figure>

@@ -1,0 +1,47 @@
+---
+title: The Josephson junction
+drawings: superconducting/kit superconducting/l7
+---
+
+<h2>Worked example 1 · The energy of a 30 nA junction</h2>
+<p class="given"><span class="gk">Given</span> a junction with I<sub>c</sub> = 30 nA. <span class="gk">Find</span> E<sub>J</sub> in joules and as a frequency E<sub>J</sub>/h, and compare it with one 5 GHz photon.</p>
+<figure data-drawing="fig-L7-e1" id="fig-L7-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 260" role="img" aria-label="A row of boxes works out E_J. 30 nanoamps times the flux quantum gives 6.203 times ten to the minus 23, divided by 2 pi gives 9.873 times ten to the minus 24 joules, divided by h gives 14.9 gigahertz. Below, a bar for 14.9 gigahertz is about three times the bar for one 5 gigahertz photon."><g id="L7e1-g"></g></svg><div class="live"><b id="L7e1-r1"></b> <span id="L7e1-r2"></span> </div>
+<ol class="script" hidden><li><b>A junction with I<sub>c</sub> = 30 nA.</b> Find E<sub>J</sub> = Φ<sub>0</sub>I<sub>c</sub> ÷ 2π. Follow the working below, one line at a time.</li><li><b>Φ<sub>0</sub> × I<sub>c</sub> = 2.0678 × 10⁻¹⁵ × 30 × 10⁻⁹ = 6.203 × 10⁻²³ J.</b> Work in amps and webers, so 30 nA is 30 × 10⁻⁹ A.</li><li><b>÷ 2π gives E<sub>J</sub> = 6.203 × 10⁻²³ ÷ 6.283 = 9.873 × 10⁻²⁴ J.</b> This is the Josephson energy in joules, a tiny number.</li><li><b>÷ h gives E<sub>J</sub>/h = 9.873 × 10⁻²⁴ ÷ (6.626 × 10⁻³⁴) = 14.9 GHz.</b> Dividing by h turns an energy into a frequency, the way the course measures qubit energies.</li><li><b>Shortcut E<sub>J</sub>/h = I<sub>c</sub> ÷ 4πe = 1.490 × 10¹⁰ Hz ✔</b> Φ<sub>0</sub> ÷ 2πh = (h/2e) ÷ 2πh = 1 ÷ 4πe, and 4πe = 2.0134 × 10⁻¹⁸ C.</li><li><b>14.9 ÷ 5 = 3.0, about three 5 GHz photons.</b> The bowl is 2E<sub>J</sub> deep, so it holds about six of them.</li></ol>
+</figure>
+<ol class="work" id="L7-ex1-w">
+<li>Multiply Φ<sub>0</sub> by I<sub>c</sub>, 2.0678 × 10⁻¹⁵ × 30 × 10⁻⁹ = 6.203 × 10⁻²³ J.</li>
+<li>Divide by 2π, 6.203 × 10⁻²³ ÷ 6.283 = 9.873 × 10⁻²⁴ J. This is E<sub>J</sub>.</li>
+<li>Divide by h to get a frequency, 9.873 × 10⁻²⁴ ÷ (6.626 × 10⁻³⁴) = 1.490 × 10¹⁰ Hz = 14.9 GHz.</li>
+<li>Check with a shortcut. Φ<sub>0</sub> ÷ 2πh = 1 ÷ 4πe, so E<sub>J</sub>/h = I<sub>c</sub> ÷ 4πe = 30 × 10⁻⁹ ÷ (2.0134 × 10⁻¹⁸) = 1.490 × 10¹⁰ Hz ✔</li>
+<li>Compare, 14.9 ÷ 5 = 3.0. So E<sub>J</sub> is about three 5 GHz photons, and the bowl, 2E<sub>J</sub> deep, is about six.</li>
+</ol>
+<p class="answer"><b>Answer</b> E<sub>J</sub> = 9.87 × 10⁻²⁴ J, which is E<sub>J</sub>/h = 14.9 GHz, about three times a 5 GHz photon. A handy rule is E<sub>J</sub>/h ≈ 0.497 GHz for every nA of I<sub>c</sub>.</p>
+<h2>Worked example 2 · The same junction as a coil</h2>
+<p class="given"><span class="gk">Given</span> the same junction, I<sub>c</sub> = 30 nA. <span class="gk">Find</span> L<sub>J</sub> for a small current, and then L<sub>J</sub> while 15 nA flows through it.</p>
+<figure data-drawing="fig-L7-e2" id="fig-L7-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A graph of the junction's coil size L_J against the current through it, from 0 to 28 nanoamps. It starts at 11.0 nanohenries and climbs ever faster. A dashed line marks the 10 nanohenry coil of Lesson 6. A marker at 15 nanoamps reads 12.7 nanohenries."><g id="L7e2-g"></g></svg><div class="live"><b id="L7e2-r1"></b> <span id="L7e2-r2"></span> </div>
+<ol class="script" hidden><li><b>The same 30 nA junction.</b> Find its size as a coil, first for a small current and then at 15 nA.</li><li><b>2π × I<sub>c</sub> = 6.283 × 30 × 10⁻⁹ = 1.885 × 10⁻⁷ A.</b> This is the bottom of rule (21).</li><li><b>L<sub>J</sub> = 2.0678 × 10⁻¹⁵ ÷ (1.885 × 10⁻⁷) = 11.0 nH.</b> About the size of Lesson 6’s 10 nH coil, from a patch 0.2 µm across.</li><li><b>L<sub>J</sub> × E<sub>J</sub> = 1.083 × 10⁻³¹ = (Φ<sub>0</sub> ÷ 2π)² ✔</b> The two results of this lesson fit together, since I<sub>c</sub> cancels when you multiply them.</li><li><b>At 15 nA, sin φ = 0.5, so φ = 30° and cos φ = 0.866.</b> Rule (3) gives φ from the current. The gold curve is rule (20) for every current.</li><li><b>L<sub>J</sub> = 11.0 ÷ 0.866 = 12.7 nH.</b> The coil got softer as the current grew. Near 30 nA it softens very fast.</li></ol>
+</figure>
+<ol class="work" id="L7-ex2-w">
+<li>Work out the bottom of (21), 2π × I<sub>c</sub> = 6.283 × 30 × 10⁻⁹ = 1.885 × 10⁻⁷ A.</li>
+<li>Divide, L<sub>J</sub> = Φ<sub>0</sub> ÷ 2πI<sub>c</sub> = 2.0678 × 10⁻¹⁵ ÷ (1.885 × 10⁻⁷) = 1.097 × 10⁻⁸ H = 11.0 nH.</li>
+<li>Check against example 1 (multiply (21) by (13), and I<sub>c</sub> cancels). L<sub>J</sub> × E<sub>J</sub> = 1.097 × 10⁻⁸ × 9.873 × 10⁻²⁴ = 1.083 × 10⁻³¹, and (Φ<sub>0</sub> ÷ 2π)² = (3.291 × 10⁻¹⁶)² = 1.083 × 10⁻³¹ ✔</li>
+<li>Now push 15 nA through it. Rule (3) gives sin φ = 15 ÷ 30 = 0.5, so φ = 30° and cos 30° = 0.866.</li>
+<li>By (20), L<sub>J</sub> = 11.0 ÷ 0.866 = 12.7 nH. The coil got softer as the current grew.</li>
+</ol>
+<p class="answer"><b>Answer</b> L<sub>J</sub> = 11.0 nH for a small current, about the size of the 10 nH coil in <a href="maths-6.html">Lesson 6</a>, and 12.7 nH at 15 nA. A real coil keeps its size whatever the current. The junction doesn't, and that is the whole trick.</p>
+<h2>Worked example 3 · A junction 1% bigger</h2>
+<p class="given"><span class="gk">Given</span> the 30 nA junction, a square 200 nm on a side, made 1% bigger in area with the same oxide. <span class="gk">Find</span> how much its sides grow, and its new I<sub>c</sub>, E<sub>J</sub>/h and L<sub>J</sub>.</p>
+<figure data-drawing="fig-L7-e3" id="fig-L7-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 260" role="img" aria-label="Two junction squares seen from above, 200 nanometers and 201 nanometers on a side, with a blown-up corner showing the extra 1 nanometer rim. A table compares the two junctions, I_c 30 and 30.3 nanoamps, E_J over h 14.90 and 15.05 gigahertz, L_J 10.97 and 10.86 nanohenries."><g id="L7e3-g"></g></svg><div class="live"><b id="L7e3-r1"></b> <span id="L7e3-r2"></span> </div>
+<ol class="script" hidden><li><b>A 200 nm square junction with I<sub>c</sub> = 30 nA.</b> Make its area 1% bigger with the same oxide. What changes?</li><li><b>Area × 1.01 means each side × √1.01 = 1.005, from 200 to 201 nm.</b> Just 1 nm more on each side, only a few atoms. The rim is blown up in the circle.</li><li><b>Same oxide, same J<sub>c</sub>, so I<sub>c</sub> = 30 × 1.01 = 30.3 nA.</b> Rule (1), I<sub>c</sub> = J<sub>c</sub> × A, with the same J<sub>c</sub>.</li><li><b>E<sub>J</sub> grows in step, 14.90 × 1.01 = 15.05 GHz.</b> Rule (13), E<sub>J</sub> = Φ<sub>0</sub>I<sub>c</sub> ÷ 2π, so 1% more I<sub>c</sub> is 1% more E<sub>J</sub>.</li><li><b>L<sub>J</sub> shrinks by the same factor, 10.97 ÷ 1.01 = 10.86 nH.</b> Rule (21) has I<sub>c</sub> on the bottom, so a bigger I<sub>c</sub> makes a smaller, stiffer coil.</li><li><b>Lesson 8 · this raises the qubit’s frequency by about 27 MHz.</b> A few atoms of junction move the qubit by tens of megahertz. That is why each qubit is measured after it is made.</li></ol>
+</figure>
+<ol class="work" id="L7-ex3-w">
+<li>The area grows from A to 1.01 A. A square's area is side × side, so each side grows by √1.01 = 1.005, from 200 nm to 201 nm. That is 1 nm, only a few atoms.</li>
+<li>The oxide is the same, so J<sub>c</sub> is the same, and by (1) I<sub>c</sub> grows by 1% too, 30 × 1.01 = 30.3 nA.</li>
+<li>By (13), E<sub>J</sub> grows in step with I<sub>c</sub>, 14.90 × 1.01 = 15.05 GHz.</li>
+<li>By (21), L<sub>J</sub> shrinks by the same factor, 10.97 ÷ 1.01 = 10.86 nH.</li>
+<li>In <a href="maths-8.html">Lesson 8</a> this 1% bigger E<sub>J</sub> raises the qubit's frequency by about 27 MHz.</li>
+</ol>
+<p class="answer"><b>Answer</b> The sides grow by just 1 nm, and I<sub>c</sub> becomes 30.3 nA, E<sub>J</sub>/h becomes 15.05 GHz and L<sub>J</sub> becomes 10.86 nH. A change of a few atoms moves the qubit by tens of megahertz, which is why every qubit has to be measured after it is made.</p>

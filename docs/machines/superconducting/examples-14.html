@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked examples, part 14 · Superconducting · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Superconducting</a><span aria-hidden="true">›</span><span>Worked examples</span></nav><p class="title">Superconducting</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Examples in part 14</p><ol><li><a href="#example-1"><i>1</i>Three copies at 1%</a></li><li><a href="#example-2"><i>2</i>Qubits for d = 3, 5 and 7</a></li><li><a href="#example-3"><i>3</i>One step past Willow</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html" aria-current="page"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 14 of 14</span>
+<p class="kicker">Worked examples</p>
+<h1>Catching errors, and growing the machine</h1>
+<h2 id="example-1"><i>Worked example 1</i><span>Three copies at 1%</span></h2>
+<p class="given"><span class="gk">Given</span> three copies, each flipping with chance p = 1% in a round. <span class="gk">Find</span> the chance the vote fails, and how much better that is than one copy.</p>
+<figure data-scene="drawing" data-drawing="fig-L14-e1" id="fig-L14-e1"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="Out of a million tries with p = 0.01, bars on a scale that grows ten times per step show 970,299 tries with no flip, 29,403 with one flip, 297 with two flips and 1 with three flips. The last two, 298 in all, are where the vote fails, against 10,000 failures for one bare copy."><g id="L14e1-g"></g></svg></div></div></div></div><div class="live"><b id="L14e1-r1"></b> <span id="L14e1-r2"></span> </div>
+<ol class="script" hidden><li><b>Three copies, each flipping with chance p = 1%.</b> Picture a million tries of the vote. Follow the working below, one line at a time.</li><li><b>p = 0.01, so p² = 0.0001 and p³ = 0.000001.</b> Out of 1,000,000 tries, 970,299 have no flip and 29,403 have one, and the vote gets all of these right.</li><li><b>Exactly two flips, 3 × 0.0001 × 0.99 = 0.000297.</b> That is 297 tries in a million, the first orange bar.</li><li><b>All three flip, p³ = 0.000001.</b> Just 1 try in a million has all three flipped.</li><li><b>Add the two cases, 0.000297 + 0.000001 = 0.000298.</b> The vote rule gives the same, 3p² − 2p³ = 0.0003 − 0.000002 = 0.000298 ✔</li><li><b>One bare copy fails 0.01 of the time, so the vote is 33.6 times better.</b> A bare copy fails 10,000 times in a million, and the vote only 298 times. 10,000 ÷ 298 = 33.6.</li></ol>
+</figure>
+<ol class="work" id="L14-ex1-w">
+<li>p = 1% = 0.01, so p² = 0.01 × 0.01 = 0.0001 and p³ = 0.000001.</li>
+<li>Exactly two flips, 3p²(1 − p) = 3 × 0.0001 × 0.99 = 0.000297.</li>
+<li>All three flip, p³ = 0.000001.</li>
+<li>Add the two cases, as rule (3) says, 0.000297 + 0.000001 = 0.000298. Check with the vote rule (4), 3p² − 2p³ = 0.0003 − 0.000002 = 0.000298 ✔</li>
+<li>One bare copy fails 0.01 of the time, so the vote fails 0.01 ÷ 0.000298 = 33.6 times less often.</li>
+</ol>
+<p class="answer"><b>Answer</b> The vote fails 0.000298 of the time, about 0.03%, roughly 34 times less often than one copy. Out of a million tries, 970,299 have no flip and 29,403 have one, and the vote gets all of those right.</p>
+<h2 id="example-2"><i>Worked example 2</i><span>Qubits for d = 3, 5 and 7</span></h2>
+<p class="given"><span class="gk">Given</span> surface codes of distance 3, 5 and 7. <span class="gk">Find</span> the data qubits, check qubits and total qubits of each, and how many mistakes each can fix.</p>
+<figure data-scene="drawing" data-drawing="fig-L14-e2" id="fig-L14-e2"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="Three surface-code patches side by side. Distance 3 has 9 data and 8 checks, 17 qubits. Distance 5 has 25 and 24, 49 qubits. Distance 7 has 49 and 48, 97 qubits. They fix 1, 2 and 3 mistakes. The distance-7 patch fits on Google's 105-qubit Willow chip."><g id="L14e2-g"></g></svg></div></div></div></div><div class="live"><b id="L14e2-r1"></b> <span id="L14e2-r2"></span> </div>
+<ol class="script" hidden><li><b>Three surface codes, of distance 3, 5 and 7.</b> Count the qubits of each. Follow the working below, one line at a time.</li><li><b>d = 3 · 9 data and 8 checks, 17 qubits.</b> d² = 3 × 3 = 9, and d² − 1 = 8. Together 2 × 9 − 1 = 17.</li><li><b>d = 5 · 25 data and 24 checks, 49 qubits.</b> 5 × 5 = 25, and 25 − 1 = 24. Together 2 × 25 − 1 = 49.</li><li><b>d = 7 · 49 data and 48 checks, 97 qubits.</b> 7 × 7 = 49, and 49 − 1 = 48. Together 2 × 49 − 1 = 97.</li><li><b>They fix (d − 1) ÷ 2 = 1, 2 and 3 mistakes.</b> Each step of 2 in d survives one more mistake.</li><li><b>Google’s 105-qubit Willow chip ran the d = 7 code.</b> It used the code’s 97 qubits plus 4 more to clear out leaked qubits, 101 in all.</li></ol>
+</figure>
+<ol class="work" id="L14-ex2-w">
+<li>d = 3, data d² = 3 × 3 = 9, checks d² − 1 = 8, total 2 × 9 − 1 = 17.</li>
+<li>d = 5, data 5 × 5 = 25, checks 24, total 2 × 25 − 1 = 49.</li>
+<li>d = 7, data 7 × 7 = 49, checks 48, total 2 × 49 − 1 = 97.</li>
+<li>Mistakes each can fix, by the distance rule (5), (3 − 1) ÷ 2 = 1, (5 − 1) ÷ 2 = 2 and (7 − 1) ÷ 2 = 3.</li>
+<li>Google's 105-qubit Willow chip ran the d = 7 code, using its 97 qubits plus 4 more to clear out leaked qubits, 101 in all.</li>
+</ol>
+<p class="answer"><b>Answer</b> 17, 49 and 97 qubits, fixing 1, 2 and 3 mistakes. Going from d = 3 to d = 7 more than doubles the distance and multiplies the qubits by 97 ÷ 17 = 5.7, because the count grows as d².</p>
+<h2 id="example-3"><i>Worked example 3</i><span>One step past Willow</span></h2>
+<p class="given"><span class="gk">Given</span> Willow's d = 7 code, which failed 0.143% per round, with Λ = 2.14. <span class="gk">Find</span> what Λ implies for d = 5 and d = 3, and predict d = 9 if Λ stays the same.</p>
+<figure data-scene="drawing" data-drawing="fig-L14-e3" id="fig-L14-e3"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="Failure rate per round against code distance, on a log scale. The measured d = 7 value is 0.143%. Multiplying by 2.14 gives 0.306% for d = 5 and 0.655% for d = 3. Dividing by 2.14 predicts 0.067% for d = 9, a code that needs 161 qubits."><g id="L14e3-g"></g></svg></div></div></div></div><div class="live"><b id="L14e3-r1"></b> <span id="L14e3-r2"></span> </div>
+<ol class="script" hidden><li><b>Willow, 2024 · a d = 7 surface code.</b> Use the Λ rule both ways. Follow the working below, one line at a time.</li><li><b>d = 7 failed 0.143% per round, and Λ = 2.14.</b> Each step of 2 in distance divided the failures by 2.14.</li><li><b>One step back, d = 5 · 0.143% × 2.14 = 0.306%.</b> A smaller code fails more, so going down means multiplying by Λ.</li><li><b>Two steps back, d = 3 · 0.306% × 2.14 = 0.655%.</b> On this scale each step is the same height, because each one multiplies by the same 2.14.</li><li><b>One step up, d = 9 · 0.143% ÷ 2.14 = 0.067%.</b> This is a prediction. It holds only if a bigger chip keeps the same quality.</li><li><b>A d = 9 code needs 2 × 81 − 1 = 161 qubits.</b> That is more than Willow’s 105 qubits, so testing it needs a bigger chip.</li></ol>
+</figure>
+<ol class="work" id="L14-ex3-w">
+<li>Willow's d = 7 code failed 0.143% per round, and each step of 2 in d divided failures by Λ = 2.14.</li>
+<li>One step back, by the Λ rule (9), d = 5 fails about 0.143% × 2.14 = 0.306% per round.</li>
+<li>Two steps back, d = 3 fails about 0.306% × 2.14 = 0.655% per round.</li>
+<li>One step up, if Λ stays 2.14, d = 9 would fail about 0.143% ÷ 2.14 = 0.0668%, about 0.067% per round.</li>
+<li>A d = 9 code needs 2 × 9² − 1 = 2 × 81 − 1 = 161 qubits, more than Willow's 105, so this is a prediction for a bigger chip.</li>
+</ol>
+<p class="answer"><b>Answer</b> About 0.306% for d = 5 and 0.655% for d = 3, and a predicted 0.067% per round for d = 9. Λ was found by fitting one straight trend through the measured d = 3, 5 and 7 results, so the back-steps follow that trend. The d = 9 number is a prediction, and it holds only if bigger chips keep the same quality.</p>
+<div class="pager"><a class="btn slab" href="maths-14.html">The maths</a><a class="btn go slab" href="practice-14.html">Practice <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 14</p><ul><li><a href="maths-14.html#r-1"><span>helper = 1 if they disagree</span><i>(1)</i></a></li><li><a href="maths-14.html#r-2"><span>4 = 1 (no flip) + 3 (one for each qubit)</span><i>(2)</i></a></li><li><a href="maths-14.html#r-3"><span><i>P</i><sub>fail</sub> = 3<i>p</i><sup>2</sup>(1 − <i>p</i>) + <i>p</i><sup>3</sup></span><i>(3)</i></a></li><li><a href="maths-14.html#r-4"><span><i>P</i><sub>fail</sub> = 3<i>p</i><sup>2</sup> − 2<i>p</i><sup>3</sup></span><i>(4)</i></a></li><li><a href="maths-14.html#r-5"><span>mistakes a distance-<i>d</i> code can fix = <span class="fr"><span><i>d</i> − 1</span><span>2</span></span></span><i>(5)</i></a></li><li><a href="maths-14.html#r-6"><span>data qubits = <i>d</i> × <i>d</i> = <i>d</i><sup>2</sup></span><i>(6)</i></a></li><li><a href="maths-14.html#r-7"><span>checks = <i>d</i><sup>2</sup> − 1</span><i>(7)</i></a></li><li><a href="maths-14.html#r-8"><span><i>N</i> = <i>d</i><sup>2</sup> + (<i>d</i><sup>2</sup> − 1) = 2<i>d</i><sup>2</sup> − 1</span><i>(8)</i></a></li><li><a href="maths-14.html#r-9"><span><i>ε</i><sub><i>d</i>+2</sub> = <span class="fr"><span><i>ε</i><sub><i>d</i></sub></span><span>Λ</span></span></span><i>(9)</i></a></li><li><a href="maths-14.html#r-10"><span>lines ≈ (lines per qubit) × (number of qubits)</span><i>(10)</i></a></li><li><a href="maths-14.html#r-11"><span>must stay below the cooling power</span><i>(11)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/superconducting/kit.js?v=29bbe8ec"></script>
+<script src="../../theme/drawings/superconducting/l14.js?v=aac4f037"></script>
+</body>
+</html>

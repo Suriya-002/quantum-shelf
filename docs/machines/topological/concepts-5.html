@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Half an electron at each end of a wire · Topological · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../" data-lesson="Topological, Step 4: Half an electron at each end of a wire" data-path="machines/topological/concepts-5.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Topological</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Topological</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · The idea</li><li><a href="concepts-1.html"><i>0</i>The whole machine at a glance</a></li><li><a href="concepts-2.html"><i>1</i>Store a bit where noise can't reach it</a></li><li><a href="concepts-3.html"><i>2</i>What "topological" means</a></li><li><a href="concepts-4.html"><i>3</i>Anyons, particles that remember swaps</a></li><li><a href="concepts-5.html" aria-current="true"><i>4</i>Half an electron at each end of a wire</a></li><li><a href="concepts-6.html"><i>5</i>The recipe for a Majorana wire</a></li><li><a href="concepts-7.html"><i>6</i>A chain of paired halves</a></li><li><a href="concepts-8.html"><i>7</i>Stray electrons, the weak spot</a></li><li class="heads">Part 2 · Building and using one</li><li><a href="concepts-9.html"><i>8</i>Four halves make one qubit</a></li><li><a href="concepts-10.html"><i>9</i>Reading the even-or-odd count</a></li><li><a href="concepts-11.html"><i>10</i>Two lifetimes, X and Z</a></li><li><a href="concepts-12.html"><i>11</i>What swapping two halves does</a></li><li><a href="concepts-13.html"><i>12</i>Swapping by measuring</a></li><li><a href="concepts-14.html"><i>13</i>The gate swaps can't make</a></li><li><a href="concepts-15.html"><i>14</i>Why it's so hard to prove</a></li><li><a href="concepts-16.html"><i>15</i>Other routes to topological protection</a></li><li><a href="concepts-17.html"><i>16</i>Microsoft's plan to scale</a></li><li><a href="concepts-18.html"><i>17</i>Six kinds of quantum computer compared</a></li><li><a href="concepts-19.html"><i>→</i>Where this leads</a></li><li><a href="concepts-20.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-21.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-22.html"><i></i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 4 of 17</span>
+<p class="kicker">Concepts</p>
+<h1>Half an electron at each end of a wire</h1>
+<p class="core"><b class="label">Core idea</b>Any electron state can be written as two halves, called Majorana modes. In a special kind of superconducting wire, the two halves come apart and sit at the wire's two ends, so the electron state is shared between them.</p>
+<div class="prose">
+<p>An electron state in a material can be empty or filled. The math lets you write that state as two halves, much as a complex number can be written as a real part plus an imaginary part. Each half is called a Majorana mode, after Ettore Majorana, who described particles that are their own antiparticles.</p>
+<p>Normally the two halves sit in the same place, and nobody thinks of them separately. In a topological superconducting wire, they separate. One half sits at the left end and the other at the right end, and the middle of the wire holds nothing at low energy. The state the halves share, empty or filled, is called the wire's parity, meaning whether it holds an even or an odd number of electrons.</p>
+<p>Because each end holds only half, looking at one end tells you nothing about the parity, since even and odd look identical there. And because even and odd have almost exactly the same energy, the wire doesn't drift toward either. That's the "zero" in Majorana zero mode, zero extra energy to be odd.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is it really half an electron?</p><p>It isn't a piece of an electron you could pull out. It's half of an electron state, spread over many electrons near the wire's end. On average it carries no charge, because in a superconductor it's an equal mix of an electron and a missing electron.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Are these the Majorana particles that neutrino experiments look for?</p><p>Same math, different thing. Particle physicists ask whether neutrinos are their own antiparticles. The halves here are patterns in a material that share that property, and they behave as non-Abelian anyons when swapped, which neutrinos don't.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the wire is short?</p><p>Then the two halves overlap a little in the middle, and even and odd no longer have quite the same energy. The difference makes the balance between them turn steadily, which ruins a stored superposition unless it's tracked exactly. The overlap falls off exponentially with length, so a few extra micrometers help a lot. The slider below shows how fast.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Each time the wire gets longer by one coherence length, the distance over which its electrons stay linked, the leftover coupling between the halves drops by a factor of about 2.7. If the coherence length were 0.3 micrometers, a 3-micrometer wire would cut the coupling about 22,000 times.</p></aside>
+<figure data-scene="drawing" data-drawing="fig-4" id="fig-4"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 320" role="img" aria-label="An electron state in the middle of a wire splits into two halves that move to the wire's ends. A probe touching one end learns nothing, and a loop touching both ends reads the parity. Below, a log scale shows how small the leftover coupling between the halves gets as the wire grows longer.">
+        <rect id="t4-wire" class="f-violet-soft s-violet" y="100" height="24" rx="12" stroke-width="1.5"/>
+        <path id="t4-loop" class="s-ice" fill="none" stroke-width="2" stroke-dasharray="5 4" opacity="0"/>
+        <circle id="t4-ld" class="f-ice" r="6" opacity="0"/>
+        <circle id="t4-e" class="f-ice" r="12"/>
+        <circle id="t4-h1" class="f-violet" r="10"/>
+        <circle id="t4-h2" class="f-violet" r="10"/>
+        <path id="t4-probe" class="f-ink3" opacity="0"/>
+        <text id="t4-l1" class="lb-xs" y="142" text-anchor="middle" dominant-baseline="central">half</text>
+        <text id="t4-l2" class="lb-xs" y="142" text-anchor="middle" dominant-baseline="central">half</text>
+        <text id="t4-r1" class="lb-s" x="40" y="174" dominant-baseline="central"></text>
+        <text id="t4-r2" class="lb" x="40" y="196" dominant-baseline="central"></text>
+        <text class="lb-xs" x="60" y="232" dominant-baseline="central">Leftover coupling between the halves, as a share of the gap (log scale)</text>
+        <line class="s-ink3" x1="60" y1="262" x2="620" y2="262" stroke-width="1"/>
+        <g id="t4-ax"></g>
+        <circle id="t4-mk" class="f-violet" cy="262" r="6.5"/>
+        <text id="t4-r3" class="lb" x="40" y="306" dominant-baseline="central"></text>
+      </svg></div></div></div></div><div class="ctrl"><label for="t4-v">Wire length</label><input id="t4-v" max="4.5" min="0.3" step="0.1" type="range" value="3"/><output for="t4-v" id="t4-out">3.0 µm</output></div>
+<ol class="script" hidden><li>One electron state, empty or filled. Right now it sits in one place.</li><li>In a topological wire, the state splits in two. The halves settle at the two ends.</li><li>A probe touching one end can't tell even from odd. Both look the same there, so it learns nothing.</li><li>A loop touching both ends reads the parity. This time it reads even.</li><li>Drag the slider to change the wire's length and watch the leftover coupling on the scale below.</li></ol>
+<figcaption><strong>What to watch.</strong> An electron state (blue) splits into two halves (purple) that move to the ends of the wire. A probe touching one end finds the same picture whether the parity is even or odd, so it learns nothing. A loop touching both ends reads the parity. Drag the slider to change the wire's length and watch the leftover coupling on the scale below. The coherence length is set to 0.3 µm as an example.</figcaption></figure>
+<div class="pager"><a class="btn slab" href="concepts-4.html">Step 3: Anyons</a><a class="btn go slab" href="concepts-6.html">Step 5: The recipe for a Majorana wire <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/topological.js?v=430b1cf9"></script>
+</body>
+</html>

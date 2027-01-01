@@ -74,19 +74,21 @@ var Scenes = {};   // each file in scenes/ adds its own scene here
       var ghost = document.createElement('span');
       ghost.className = 'ghost';
       ghost.setAttribute('aria-hidden', 'true');
-      ghost.textContent = text;
+      put(ghost, text);
       line.parentNode.appendChild(ghost);
     });
+    if (scene.meet) scene.meet(line);        // a drawing with knobs writes into the line while the reader turns them
     // everything in the figure that can come into view during a step (the shapes inside a puppet cannot)
     var parts = [].filter.call(fig.querySelectorAll('*'), function (el) { return !el.closest('svg'); });
     box.parentNode.insertBefore(player, box.nextSibling);
 
+    function put(el, text) { if (scene.rich) el.innerHTML = text; else el.textContent = text; }
     function seen(el) { return el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden'; }
     function name(button, text) { button.title = text; button.setAttribute('aria-label', text); }
     function label() {
       var again = at === last && !moving;    // at the end the red arrow turns into "start again"
       count.textContent = scene.names ? scene.names[at] : 'Step ' + (at + 1) + ' of ' + stops.length;
-      line.textContent = scene.says[at];
+      put(line, scene.says[at]);
       back.setAttribute('aria-disabled', at === 0 && !moving);
       on.classList.toggle('go', !again);
       name(back, 'One step back');
@@ -108,12 +110,13 @@ var Scenes = {};   // each file in scenes/ adds its own scene here
       // only what has come into view with this pose lands, and what was there before stays still
       parts.forEach(function (el, i) { if (!before[i] && seen(el)) el.classList.add('fresh'); });
       // after the last pose the new pieces get time to land before everything stands still
-      timer = setTimeout(pose < stops[at] ? move : rest, pose < stops[at] ? scene.pace : 900);
+      timer = setTimeout(pose < stops[at] ? move : rest, pose < stops[at] ? scene.pace : scene.land || 900);
     }
     function stepOn() {
       if (moving) {                          // a second press goes straight to the end of the step,
-        if (Date.now() - began > 600) rest(); // unless it comes so soon that it is a double press
-        return;
+        var gone = Date.now() - began;       // unless it comes so soon that it is a double press
+        if (gone > 600) rest();
+        if (gone < 5000 || at === last) return;      // later on in a long step it goes on to the next one
       }
       if (at === last) { at = 0; return rest(); }
       at += 1;

@@ -1,0 +1,48 @@
+---
+title: Superconductivity, electricity with zero resistance
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A resistor of 2 Ω carries 3 mA. How much heat does it make each second?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>I = 3 mA = 0.003 A.</li><li>I² = 0.003 × 0.003 = 9 × 10⁻⁶.</li><li>Rule (5) gives P = 9 × 10⁻⁶ × 2 = 1.8 × 10⁻⁵ W.</li></ol><p><span class="gk">Answer</span> 1.8 × 10⁻⁵ W, which is 18 µW.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>Mercury becomes superconducting at T<sub>c</sub> = 4.2 K. Estimate its gap 2Δ with rule (9).
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>k × T<sub>c</sub> = 8.617 × 10⁻⁵ × 4.2 = 3.62 × 10⁻⁴ eV.</li><li>2Δ ≈ 3.53 × 3.62 × 10⁻⁴ = 1.28 × 10⁻³ eV.</li></ol><p><span class="gk">Answer</span> About 1.28 meV.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>An ordinary 1 Ω wire carries 1 mA, then 2 mA. By how many times does the heat grow, and what voltage is across the wire at 2 mA?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>At 1 mA, P = (0.001)² × 1 = 1 µW.</li><li>At 2 mA, P = (0.002)² × 1 = 4 × 10⁻⁶ W = 4 µW.</li><li>4 µW ÷ 1 µW = 4, because the current is squared, 2² = 4.</li><li>Ohm's law (3) gives V = 0.002 × 1 = 0.002 V = 2 mV.</li></ol><p><span class="gk">Answer</span> Four times the heat, with 2 mV across the wire.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>What critical temperature would a metal need for its gap 2Δ to equal just one 5 GHz photon, 20.7 µeV? How does aluminum's T<sub>c</sub> compare?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Rule (9) says 3.53 × k × T<sub>c</sub> = 2Δ. Divide both sides by 3.53 × k, so T<sub>c</sub> = 2Δ ÷ (3.53 × k).</li><li>3.53 × k = 3.53 × 8.617 × 10⁻⁵ = 3.042 × 10⁻⁴ eV per K.</li><li>T<sub>c</sub> = 2.07 × 10⁻⁵ ÷ (3.042 × 10⁻⁴) = 0.068 K.</li><li>Aluminum's 1.2 K is 1.2 ÷ 0.068 = 17.6 times higher.</li></ol><p><span class="gk">Answer</span> About 0.068 K (68 mK). Aluminum's T<sub>c</sub> is 17.6 times higher, the 17.7 of rule (12) apart from rounding, because the gap grows in step with T<sub>c</sub>.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>A line on the bottom plate carries a steady 10 mA to tune a qubit. If it were ordinary metal with R = 0.5 Ω, how much heat would it make? Compare that with a bottom plate that can remove 4 µW (a number picked for this sum), and say what changes if the line is a superconductor.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>I = 10 mA = 0.01 A, so I² = 0.01 × 0.01 = 10⁻⁴.</li><li>Rule (5) gives P = 10⁻⁴ × 0.5 = 5 × 10⁻⁵ W = 50 µW.</li><li>50 µW ÷ 4 µW = 12.5, so this one line would make 12.5 times more heat than the plate can remove.</li><li>As a superconductor, R = 0, so rule (7) gives P = 0 and the line adds no heat at all.</li></ol><p><span class="gk">Answer</span> 50 µW, which is 12.5 times the plate's 4 µW. The fridge would warm up. A superconducting line makes no heat, which is why the wiring on and near the chip is superconducting.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>At room temperature copper carries electricity better than aluminum does. So why are qubits made of aluminum and not copper?
+        </p>
+<details><summary class="tag">Show solution</summary><p>Copper never becomes a superconductor, however cold it gets. Its resistance only falls to a small leftover value set by flaws in the metal (<a href="maths-4.html#step-6">step 6</a>), so a current in copper always turns a little energy into heat, and the qubit's energy would drain away. Aluminum is a worse conductor in the room, but below 1.2 K its resistance is exactly zero (rule 6), so a current in it loses nothing. For a qubit, the metal's behavior at 0.01 K is what counts.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>Heat in a wire is P = I² × R, so twice the current gives four times the heat.</li>
+<li>Below T<sub>c</sub> a superconductor has R = 0 exactly, so P = 0 and a current in a ring keeps flowing for years.</li>
+<li>Electrons pair up through the atoms into Cooper pairs, charge 2e, and all the pairs share one wave.</li>
+<li>Breaking a pair costs 2Δ ≈ 3.53 kT<sub>c</sub>. For aluminum that is 0.365 meV or 88.3 GHz, about 18 qubit photons.</li>
+<li>T<sub>c</sub> is about 1.2 K for aluminum, 9.2 K for niobium and 9 to 10 K for NbTi.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Thinking very cold copper is a superconductor. Copper keeps a small leftover resistance however cold it gets.</li>
+<li>Forgetting to square the current in P = I²R. A current of 2 mA makes four times the heat of 1 mA.</li>
+<li>Mixing up Δ and 2Δ. Breaking a pair costs 2Δ, the whole gap.</li>
+</ul>
+</aside>

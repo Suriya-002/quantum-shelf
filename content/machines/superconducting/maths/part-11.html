@@ -1,0 +1,153 @@
+---
+title: Deriving χ = g² ÷ Δ, and which way it pushes
+lesson: Reading the answer
+drawings: superconducting/kit superconducting/l11
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip odd big"><span><i>χ</i> = <span class="fr"><span><i>g</i><sup>2</sup></span><span>Δ</span></span>,&nbsp;&nbsp;&nbsp; <i>f</i><sub>r</sub>(0) = <i>f</i><sub>r</sub> + <i>χ</i>,&nbsp;&nbsp; <i>f</i><sub>r</sub>(1) = <i>f</i><sub>r</sub> − <i>χ</i></span></div>
+<p class="label">On the board</p>
+<p>We start from the rungs of Lessons 6 and 8 and one rule for two linked levels, which we state and check with numbers. Every step makes one small move. All energies are written in frequency units (energy ÷ h), as Lesson 8 did, so a rung at 5.5 GHz means an energy of h × 5.5 GHz.</p>
+<h2 class="heads">Part A · Two linked levels push apart</h2>
+<h2>Step 1 · Name the two frequencies and their gap</h2>
+<p>The qubit's step from 0 to 1 is its frequency, f<sub>q</sub>. The resonator's step, the energy of one more photon, is f<sub>r</sub>. In our example f<sub>q</sub> = 5.5 GHz and f<sub>r</sub> = 7.0 GHz. The gap between them is written Δ (the Greek letter delta). Chips usually put the resonator above the qubit, so we take Δ as f<sub>r</sub> − f<sub>q</sub>.</p>
+<div class="slip" id="r-1"><span>Δ = <i>f</i><sub>r</sub> − <i>f</i><sub>q</sub></span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> Δ = 7.0 − 5.5 = 1.5 GHz.</p>
+<h2>Step 2 · The link lets them trade one packet of energy</h2>
+<p>The small capacitor between them is the link. Through it, the qubit can hand its 1 to the resonator as one photon, and take it back. How strongly they trade is the link's strength g, also in frequency units. In our example g = 100 MHz = 0.1 GHz. Papers often write this as g/2π = 100 MHz. That is the same number, counted in turns per second.</p>
+<p>When the two ring at very different rates, the trade never gets going. Run the picture below. With different rhythms, the left swing keeps almost all its energy. With the same rhythm, all of it flows across and back. That second case is the two-qubit gate of <a href="maths-12.html">Lesson 12</a>. For reading we want the first case, so Δ is made much bigger than g. Pairing a qubit with a resonator like this is called circuit QED, short for circuit quantum electrodynamics. A Yale team proposed it and first showed a qubit trading energy with a single photon on a chip in 2004.</p>
+<figure data-drawing="fig-L11-s2" id="fig-L11-s2"><p class="fig-tag">Picture for step 2</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="Two swings hang side by side, joined by a weak spring. The left one starts swinging. When their own rates are very different, it keeps almost all its energy and the right one barely moves. When their rates are the same, the energy flows fully across to the right swing and back. Bars under each swing show its share of the energy."><g id="L11s2-g"></g></svg><div class="ctrl"><span class="grp"><button aria-pressed="true" id="L11s2-b0" type="button">Different rhythms</button><button aria-pressed="false" id="L11s2-b1" type="button">Same rhythm</button></span></div><div class="live"><b id="L11s2-r1"></b> <span id="L11s2-r2"></span> </div>
+<ol class="script" hidden><li>Two swings hang side by side, joined by a weak spring.</li><li><b>Different rhythms · the left swing keeps almost all its energy.</b> The spring only nudges each swing’s rate a little. Less than 4% of the energy ever reaches the right swing. This is how a qubit and its readout resonator sit.</li><li><b>Same rhythm · all the energy flows across and back.</b> With matching rates even a weak spring passes everything across, given time. Lesson 12 uses this to make two qubits work together.</li></ol>
+</figure>
+<h2>Step 3 · The rule for two linked levels</h2>
+<p>Take any two levels, a lower one E<sub>1</sub> and a higher one E<sub>2</sub>, with gap Δ = E<sub>2</sub> − E<sub>1</sub>. Link them with strength g. They are no longer the levels. The new levels are E<sub>+</sub> (the top one) and E<sub>−</sub> (the bottom one), and the sign ± means "work it out twice, once with + and once with −".</p>
+<div class="slip odd" id="r-2"><span><i>E</i><sub>±</sub> = ½(<i>E</i><sub>1</sub> + <i>E</i><sub>2</sub>) ± ½<span class="sq"><span>Δ<sup>2</sup> + 4<i>g</i><sup>2</sup></span></span></span><b>(2)</b></div>
+<p>This rule comes from a calculation with a 2 × 2 table of numbers (finding a matrix's eigenvalues) that this course doesn't teach. You can still see that it behaves the way it must. With no link, g = 0 and the square root is just Δ, so E<sub>±</sub> = ½(E<sub>1</sub> + E<sub>2</sub>) ± ½Δ, which is exactly E<sub>2</sub> and E<sub>1</sub>. Nothing moves. With the two tuned together, Δ = 0 and the square root is 2g, so the levels split by exactly 2g. The middle, ½(E<sub>1</sub> + E<sub>2</sub>), never moves, so whatever the top level gains the bottom one loses. The picture shows the two levels as the qubit is tuned past the resonator. They bend away from each other and never cross, which is called an avoided crossing.</p>
+<p class="chk"><b>Check with numbers.</b> E<sub>1</sub> = 5.5, E<sub>2</sub> = 7.0 and g = 0.1 GHz. Δ² + 4g² = 2.25 + 0.04 = 2.29, and √2.29 = 1.513275. The middle is ½ × 12.5 = 6.25, so E<sub>+</sub> = 6.25 + 0.756637 = 7.006637 GHz and E<sub>−</sub> = 6.25 − 0.756637 = 5.493363 GHz. Each level moved 6.64 MHz, the top one up and the bottom one down ✔</p>
+<figure data-drawing="fig-L11-s3" id="fig-L11-s3"><p class="fig-tag">Picture for step 3</p>
+<svg viewBox="0 0 680 280" role="img" aria-label="A graph of level frequency against the qubit's frequency. Without the link, the qubit's line rises and crosses the flat resonator line at 7 gigahertz. With the link, the two lines bend apart and never cross. At the crossing the gap is 2g. At the readout setting, 1.5 gigahertz away, each level is pushed by a tiny amount, g squared over Delta."><g id="L11s3-g"></g></svg><div class="live"><b id="L11s3-r1"></b> <span id="L11s3-r2"></span> </div>
+<ol class="script" hidden><li><b>Two levels with no link.</b> The resonator stays at 7.0 GHz while the qubit is tuned from 5 to 9 GHz. Without a link the two lines simply cross.</li><li><b>Switch the link on, g = 100 MHz.</b> The lines bend away from each other and never cross. This is called an avoided crossing.</li><li><b>Right at the crossing they split by 2g.</b> With Δ = 0 the square root in (2) is 2g, so the gap is 2 × 100 = 200 MHz.</li><li><b>Far away, at Δ = 1.5 GHz, the push is tiny.</b> The resonator level moves up from 7.0000 to 7.0066 GHz, which is 6.64 MHz. The small-push rule gives g² ÷ Δ = 6.67 MHz.</li><li><b>The closer they are, the harder they push.</b> At Δ = 0.5 GHz each level moves 19.3 MHz, three times more. The rule gives 0.01 ÷ 0.5 = 20 MHz.</li></ol>
+</figure>
+<h2 class="heads">Part B · The small-push rule</h2>
+<h2>Step 4 · Call the extra gap s</h2>
+<p>Take the bottom level of (2) away from the top one. The two halves ½(E<sub>1</sub> + E<sub>2</sub>) cancel, and the two halves of the square root add up to one whole square root.</p>
+<div class="slip" id="r-3"><span><i>E</i><sub>+</sub> − <i>E</i><sub>−</sub> = <span class="sq"><span>Δ<sup>2</sup> + 4<i>g</i><sup>2</sup></span></span></span><b>(3)</b></div>
+<p>When g is much smaller than Δ, this new gap is only a little more than Δ. Call the little extra piece s.</p>
+<div class="slip odd" id="r-4"><span><span class="sq"><span>Δ<sup>2</sup> + 4<i>g</i><sup>2</sup></span></span> = Δ + <i>s</i></span><b>(4)</b></div>
+<p class="chk"><b>Check with numbers.</b> From Step 3, √2.29 = 1.513275, so s = 1.513275 − 1.5 = 0.013275 GHz, about 13.3 MHz.</p>
+<h2>Step 5 · Square both sides</h2>
+<p>Squaring undoes a square root, so squaring both sides of (4) gets rid of the √. The left side becomes Δ² + 4g². The right side is (Δ + s)², which means (Δ + s) × (Δ + s). Draw a square whose sides are Δ + s long. Its area is (Δ + s)². Cut it at Δ along both sides, and it falls into a big square Δ × Δ, two thin strips Δ × s, and one tiny corner s × s.</p>
+<div class="slip"><span>(Δ + <i>s</i>)<sup>2</sup> = Δ<sup>2</sup> + 2Δ<i>s</i> + <i>s</i><sup>2</sup></span></div>
+<div class="slip odd" id="r-5"><span>Δ<sup>2</sup> + 4<i>g</i><sup>2</sup> = Δ<sup>2</sup> + 2Δ<i>s</i> + <i>s</i><sup>2</sup></span><b>(5)</b></div>
+<p class="chk"><b>Check with numbers.</b> Δ² = 2.25, each strip is 1.5 × 0.013275 = 0.019912, and the corner is 0.013275² = 0.000176. Adding up, 2.25 + 0.039824 + 0.000176 = 2.29, the same as Δ² + 4g² ✔</p>
+<figure data-drawing="fig-L11-s5" id="fig-L11-s5"><p class="fig-tag">Picture for step 5</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A square with sides Delta plus s is cut into a big square Delta by Delta, two thin strips Delta by s and a tiny corner s by s. The strips and corner are drawn much wider than real. With the real numbers the corner is only 0.000176, far smaller than each strip at 0.0199."><g id="L11s5-g"></g></svg><div class="live"><b id="L11s5-r1"></b> <span id="L11s5-r2"></span> </div>
+<ol class="script" hidden><li><b>A square with sides Δ + s.</b> Its area is (Δ + s) × (Δ + s), which we write (Δ + s)². The thin parts are drawn far wider than real so you can see them.</li><li><b>Cut it at Δ along both sides.</b> It falls into a big square Δ × Δ, two thin strips Δ × s and a tiny corner s × s.</li><li><b>The two strips are the same size.</b> So (Δ + s)² = Δ² + 2Δs + s², the right side of (5).</li><li><b>Now the real numbers.</b> With Δ = 1.5 and s = 0.013275, the pieces add up to 2.29, which is Δ² + 4g² = 2.25 + 0.04 ✔</li><li><b>The corner is tiny, so we drop it.</b> The corner is 0.44% of the two strips, so dropping it changes s by less than half a percent. That gives (7).</li></ol>
+</figure>
+<h2>Step 6 · Take Δ² away from both sides</h2>
+<p>Both sides of (5) start with Δ². Take it away from both sides, and they stay equal.</p>
+<div class="slip" id="r-6"><span>4<i>g</i><sup>2</sup> = 2Δ<i>s</i> + <i>s</i><sup>2</sup></span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> 4g² = 4 × 0.01 = 0.04, and 2Δs + s² = 0.039824 + 0.000176 = 0.04 ✔</p>
+<h2>Step 7 · Drop the tiny corner</h2>
+<p>The corner s² is tiny next to the strips 2Δs. Their ratio is s² ÷ 2Δs = s ÷ 2Δ, and s is far smaller than Δ. So we drop s² and write ≈, which means "is about".</p>
+<div class="slip odd" id="r-7"><span>4<i>g</i><sup>2</sup> ≈ 2Δ<i>s</i></span><b>(7)</b></div>
+<p class="chk"><b>Check with numbers.</b> s ÷ 2Δ = 0.013275 ÷ 3.0 = 0.0044. The corner is less than half a percent of the strips, so dropping it changes the answer by less than half a percent.</p>
+<h2>Step 8 · Get s by itself</h2>
+<p>Divide both sides of (7) by 2Δ. On the left, 4 ÷ 2 = 2.</p>
+<div class="slip" id="r-8"><span><i>s</i> ≈ <span class="fr"><span>2<i>g</i><sup>2</sup></span><span>Δ</span></span></span><b>(8)</b></div>
+<p class="chk"><b>Check with numbers.</b> 2 × 0.1² ÷ 1.5 = 0.02 ÷ 1.5 = 0.013333 GHz, against the exact 0.013275 GHz from Step 4. They differ by 0.4% ✔</p>
+<h2>Step 9 · Each level moves by half of s</h2>
+<p>The middle of the two levels never moves (Step 3), so the extra gap s is shared fairly. The top level goes up by s ÷ 2 and the bottom one goes down by s ÷ 2. Half of 2g² ÷ Δ is g² ÷ Δ. This push is called the dispersive shift, χ. "Dispersive" is the name for this far-apart, small-push way of working.</p>
+<div class="slip odd big" id="r-9"><span><i>χ</i> = <span class="fr"><span><i>g</i><sup>2</sup></span><span>Δ</span></span></span><b>(9)</b></div>
+<p class="chk"><b>Check with numbers.</b> χ = 0.01 ÷ 1.5 = 0.00667 GHz = 6.67 MHz. The exact formula (2) gave 6.64 MHz ✔ The rule needs g much smaller than Δ. Here g ÷ Δ = 0.067.</p>
+<h2 class="heads">Part C · Which way the resonator moves</h2>
+<h2>Step 10 · The resonator's frequency is the price of one more photon</h2>
+<p>The resonator is a coil and a capacitor (Lesson 6), so its energy comes in equal steps, and each step adds one photon. Its frequency is the energy it costs to add one photon. We write a state of the pair as |qubit, photons⟩. So |0, 1⟩ means the qubit is 0 and the resonator holds one photon. The bar and the angle bracket just mark it as a state. With no link, and counting from |0, 0⟩ = 0, the energies are |1, 0⟩ = f<sub>q</sub> = 5.5, |0, 1⟩ = f<sub>r</sub> = 7.0, |1, 1⟩ = f<sub>q</sub> + f<sub>r</sub> = 12.5 and |0, 2⟩ = 2f<sub>r</sub> = 14.0 GHz.</p>
+<p>Write E(q, n) for the energy of |q, n⟩, and f<sub>r</sub>(q) for the resonator's frequency while the qubit is in q.</p>
+<div class="slip" id="r-10"><span><i>f</i><sub>r</sub>(<i>q</i>) = <i>E</i>(<i>q</i>, 1) − <i>E</i>(<i>q</i>, 0)</span><b>(10)</b></div>
+<p class="chk"><b>Check with numbers.</b> With no link and the qubit in 0, the price is |0, 1⟩ − |0, 0⟩ = 7.0 − 0 = 7.0 GHz. With the qubit in 1 it is |1, 1⟩ − |1, 0⟩ = 12.5 − 5.5 = 7.0 GHz. Without a link the qubit makes no difference, as it should ✔</p>
+<h2>Step 11 · Find each state's partner</h2>
+<p>The link only trades the qubit's 1 for one photon. So |1, 0⟩ and |0, 1⟩ are partners, and so are |1, 1⟩ and |0, 2⟩. Both pairs have the same gap, 7.0 − 5.5 = 1.5 GHz and 14.0 − 12.5 = 1.5 GHz, which is Δ. The state |0, 0⟩ has no partner, since with no 1 and no photon there is nothing to trade. Here we treat the qubit as having only rungs 0 and 1. A transmon's third rung shrinks the push a lot, to about 1 MHz for these numbers, and the doubt box at the end of this lesson works it out.</p>
+<p>One more fact, which this course states rather than proves. A link that lands on a rung already holding one quantum is √2 times stronger. The plain reason is that two photons carry twice the energy, and since the energy of a swing grows as the square of its size (½CV² in Lesson 6), their swing is √2 times bigger. The qubit feels that bigger swing. <a href="maths-12.html">Lesson 12</a> uses the same √2.</p>
+<div class="slip odd"><span>link between |1, 1⟩ and |0, 2⟩ = √2 <i>g</i></span></div>
+<div class="slip" id="r-11"><span>push = <span class="fr"><span>(√2 <i>g</i>)<sup>2</sup></span><span>Δ</span></span> = <span class="fr"><span>2<i>g</i><sup>2</sup></span><span>Δ</span></span> = 2<i>χ</i></span><b>(11)</b></div>
+<p class="chk"><b>Check with numbers.</b> √2 × 0.1 = 0.1414 GHz, and 0.1414² ÷ 1.5 = 0.02 ÷ 1.5 = 0.01333 GHz, which is 2 × 6.67 MHz ✔</p>
+<figure data-drawing="fig-L11-s11" id="fig-L11-s11"><p class="fig-tag">Picture for steps 11, 12 and 13</p>
+<svg viewBox="0 0 680 300" role="img" aria-label="An energy ladder of the qubit and resonator together, not to scale. The states 0 0, 1 0, 0 1, 1 1 and 0 2 are drawn as rungs. Partners are joined. In each pair the upper rung is pushed up and the lower rung down, by chi for the first pair and 2 chi for the second. The price of one photon is f r plus chi with the qubit in 0 and f r minus chi with the qubit in 1."><g id="L11s11-g"></g></svg><div class="live"><b id="L11s11-r1"></b> <span id="L11s11-r2"></span> </div>
+<ol class="script" hidden><li><b>The qubit and resonator together, with no link.</b> Left, the qubit is 0 with 0, 1 or 2 photons. Right, the qubit is 1 with 0 or 1 photon. Not to scale.</li><li><b>Each state finds its partner.</b> The link trades the qubit’s 1 for one photon, so |1, 0⟩ pairs with |0, 1⟩ and |1, 1⟩ pairs with |0, 2⟩. |0, 0⟩ has no partner. The second link is √2 times stronger.</li><li><b>The first pair pushes apart by χ.</b> |0, 1⟩ is the upper one of its pair, so it goes up by χ. |1, 0⟩ goes down by χ.</li><li><b>The second pair pushes apart by 2χ.</b> The link is √2 g, so the push is (√2 g)² ÷ Δ = 2χ. |1, 1⟩ is the lower one, so it goes down.</li><li><b>Qubit 0 · a photon costs 7.0 + χ = 7.0067 GHz.</b> From |0, 0⟩, which never moved, up to |0, 1⟩, which went up χ. So the resonator rings at 7.0067 GHz.</li><li><b>Qubit 1 · a photon costs 7.0 − χ = 6.9933 GHz.</b> From |1, 0⟩ (down χ) up to |1, 1⟩ (down 2χ). The top fell more than the bottom, so the step is χ smaller, 6.9933 GHz.</li></ol>
+</figure>
+<h2>Step 12 · Push every state</h2>
+<p>In each partner pair, rule (9) pushes the upper state up and the lower state down. Since f<sub>r</sub> is above f<sub>q</sub>, |0, 1⟩ is the upper one of its pair and |1, 1⟩ is the lower one of its pair.</p>
+<div class="table-box"><table>
+<thead><tr><th scope="col">State</th><th scope="col">Partner</th><th scope="col">Upper or lower?</th><th scope="col">New energy</th></tr></thead>
+<tbody>
+<tr><th scope="row">|0, 0⟩</th><td>none</td><td>alone</td><td class="mth">0</td></tr>
+<tr><th scope="row">|1, 0⟩</th><td>|0, 1⟩</td><td>lower, goes down χ</td><td class="mth"><i>f</i><sub>q</sub> − <i>χ</i></td></tr>
+<tr><th scope="row">|0, 1⟩</th><td>|1, 0⟩</td><td>upper, goes up χ</td><td class="mth"><i>f</i><sub>r</sub> + <i>χ</i></td></tr>
+<tr><th scope="row">|1, 1⟩</th><td>|0, 2⟩</td><td>lower, goes down 2χ</td><td class="mth"><i>f</i><sub>q</sub> + <i>f</i><sub>r</sub> − 2<i>χ</i></td></tr>
+</tbody>
+</table></div>
+<p class="chk"><b>Check with numbers.</b> |0, 1⟩ = 7.0 + 0.00667 = 7.00667, |1, 0⟩ = 5.5 − 0.00667 = 5.49333 and |1, 1⟩ = 12.5 − 0.01333 = 12.48667 GHz.</p>
+<h2>Step 13 · Read off the price of a photon</h2>
+<p>Put the new energies into (10). With the qubit in 0, a photon takes the pair from |0, 0⟩ to |0, 1⟩.</p>
+<div class="slip odd" id="r-12"><span><i>f</i><sub>r</sub>(0) = (<i>f</i><sub>r</sub> + <i>χ</i>) − 0 = <i>f</i><sub>r</sub> + <i>χ</i></span><b>(12)</b></div>
+<p>With the qubit in 1, a photon takes the pair from |1, 0⟩ to |1, 1⟩. Taking away f<sub>q</sub> − χ means taking away f<sub>q</sub> and adding back χ.</p>
+<div class="slip"><span><i>f</i><sub>r</sub>(1) = (<i>f</i><sub>q</sub> + <i>f</i><sub>r</sub> − 2<i>χ</i>) − (<i>f</i><sub>q</sub> − <i>χ</i>)</span></div>
+<div class="slip odd" id="r-13"><span>= <i>f</i><sub>r</sub> − 2<i>χ</i> + <i>χ</i> = <i>f</i><sub>r</sub> − <i>χ</i></span><b>(13)</b></div>
+<p>So the resonator rings χ above f<sub>r</sub> when the qubit is 0 and χ below it when the qubit is 1. The two are 2χ apart.</p>
+<div class="slip" id="r-14"><span><i>f</i><sub>r</sub>(0) − <i>f</i><sub>r</sub>(1) = 2<i>χ</i></span><b>(14)</b></div>
+<p class="chk"><b>Check with numbers.</b> 7.0 + 0.00667 = 7.00667 GHz and 7.0 − 0.00667 = 6.99333 GHz, 13.3 MHz apart. A computer that works out the whole ladder exactly gives 7.00664 and 6.99342 GHz ✔ If the qubit sat above the resonator instead, every pair would swap upper and lower, and so would the two signs.</p>
+<h2 class="heads">Part D · Reading it with a probe</h2>
+<h2>Step 14 · Send a probe tone into the middle</h2>
+<p>The resonator hangs off a line that runs past it, called the feedline. A tone sent along the line sails past, except near the resonator's own frequency, where the resonator grabs it and throws it back. So the share that gets through has a dip at the resonator's frequency. With the qubit in 0 the dip sits at 7.0067 GHz, and with the qubit in 1 at 6.9933 GHz.</p>
+<p>The electronics send a weak tone, the probe, at 7.0000 GHz, right in the middle. Both replies then come back the same size and differ only in their phase. The phase of a wave says where it is in its up-and-down cycle, as an angle on a wheel (doc 1 Toolkit A3, and Lesson 7). Push a swing a little slower than its own rhythm and it keeps in step with your hands. Push it a little faster and it falls behind. The probe is a little faster than the qubit-1 resonator and a little slower than the qubit-0 resonator, so the two replies are turned opposite ways by the same angle. With the 10 MHz wide dips of <a href="concepts-14.html#fig-L11-m">the main picture</a>, that angle is 37°.</p>
+<h2>Step 15 · Each shot becomes a dot</h2>
+<p>The reply holds only a few microwave photons, far too faint to measure at room temperature. So it is boosted on its way up (<a href="maths-3.html">Lesson 3</a>), first by a quantum amplifier right next to the chip and then by a transistor amplifier at 4 K. One-way parts called isolators stop the amplifiers' own noise from running back down to the qubit. The stretch from the bottom plate up to the 4 K amplifier is niobium-titanium cable, which superconducts, because the faint reply can't afford to lose anything before it is boosted (Lesson 3 answers your question about these cables).</p>
+<p>At the top, the electronics turn each reply into two numbers. I is the part of the reply that rises and falls in step with the probe, and Q is the part a quarter cycle behind. Plot Q against I and each reply is one dot. Its distance from the center is the reply's size and its angle is the phase. One measurement is called a shot. Noise jiggles every dot, so many shots make two round clouds, and a straight line halfway between them decides each shot.</p>
+<p class="chk"><b>Check with numbers.</b> The reply for 0 has size 0.8 and angle −37°, so I = 0.8 × cos 37° = 0.8 × 0.8 = 0.64 and Q = −0.8 × sin 37° = −0.8 × 0.6 = −0.48. The reply for 1 has I = 0.64 and Q = +0.48. The two dots are 0.96 apart.</p>
+<figure data-drawing="fig-L11-s15" id="fig-L11-s15"><p class="fig-tag">Picture for step 15</p>
+<svg viewBox="0 0 680 290" role="img" aria-label="The I Q plane. Each measurement lands as a dot near one of two centers, blue for 0 at I 0.64, Q minus 0.48, and gold for 1 at I 0.64, Q plus 0.48. A dashed line halfway between them decides each shot. Buttons prepare the qubit in 0, in 1, or in an even mix. A few dots land between the clouds, from qubits that dropped from 1 to 0 during the readout."><g id="L11s15-g"></g></svg><div class="ctrl"><span class="grp"><button aria-pressed="false" id="L11s15-b0" type="button">Prepare 0</button><button aria-pressed="true" id="L11s15-b1" type="button">Prepare a 50/50 mix</button><button aria-pressed="false" id="L11s15-b2" type="button">Prepare 1</button></span></div><div class="live"><b id="L11s15-r1"></b> <span id="L11s15-r2"></span> </div>
+<ol class="script" hidden><li>The I Q plane.</li><li><b>Shots 139. Read 0 in 139, read 1 in 0.</b> The qubit was prepared in 0, so every dot lands in the blue cloud around I = 0.64, Q = −0.48.</li><li><b>Shots 90. Read 0 in 6, read 1 in 84.</b> The qubit was prepared in 1, so the dots land in the gold cloud around I = 0.64, Q = +0.48. A few slide toward 0, from qubits that dropped during the readout.</li><li><b>Shots 90. Read 0 in 46, read 1 in 44.</b> An even mix gives 0 or 1 at random, each about half the time. Each single shot still lands in one cloud or the other.</li></ol>
+</figure>
+<h2>Step 16 · Why reading doesn't flip the qubit</h2>
+<p>The probe is at 7.0 GHz, which is 1.5 GHz away from the qubit's 5.5 GHz. A pulse only turns the qubit when it is at the qubit's own frequency (<a href="maths-10.html">Lesson 10</a>), so the probe can't turn it. The link is far too weak to trade energy across such a big gap (Step 2). The probe only asks which way the resonator has been pushed, and the push comes from the qubit's state without changing it. A qubit in 0 stays 0, and a qubit in 1 stays 1, unless it drops on its own (Step 17). Physicists call this a non-demolition readout.</p>
+<h2>Step 17 · A readout takes time, and the qubit can drop meanwhile</h2>
+<p>To tell two dips 2χ apart, the probe must be sharper in frequency than 2χ. Lesson 10 showed that a tone lasting τ spreads over about 1 ÷ τ, so we must listen for at least about 1 ÷ 2χ.</p>
+<div class="slip odd" id="r-15"><span><i>τ</i> ≳ <span class="fr"><span>1</span><span>2<i>χ</i></span></span></span><b>(15)</b></div>
+<p>The sign ≳ means "at least about". With 2χ = 13.3 MHz, τ ≳ 1 ÷ (13.3 × 10⁶) s = 75 ns. For a transmon with these numbers 2χ is only about 1.9 MHz, so it takes about 0.5 µs. In practice we also listen longer, so that the noise on each dot averages out. In 2023 Google reported a readout of 500 ns from start to finish with 1.5% error per qubit, and the 2024 spec sheet of its Willow chip lists 0.77%. A 2017 lab experiment was right 99.2% of the time in 88 ns.</p>
+<p>While we listen, a qubit in 1 may drop to 0 on its own. <a href="maths-13.html">Lesson 13</a> shows that the chance it is still 1 after a time t is e<sup>−t/T₁</sup>, where T₁ is the qubit's lifetime. For small x, e<sup>−x</sup> ≈ 1 − x (doc 1 Toolkit A5), so the chance it drops during the readout is about t ÷ T₁.</p>
+<div class="slip" id="r-16"><span><i>P</i>(drop) = 1 − e<sup>−<i>t</i>/<i>T</i><sub>1</sub></sup> ≈ <span class="fr"><span><i>t</i></span><span><i>T</i><sub>1</sub></span></span></span><b>(16)</b></div>
+<p class="chk"><b>Check with numbers.</b> A 500 ns readout with T₁ = 100 µs gives t ÷ T₁ = 0.5 ÷ 100 = 0.005, so about 0.5% of the 1s drop on the way. These are the dots stranded between the clouds in the Step 15 picture, drawn there 8 times more often than real.</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip big"><span><i>χ</i> = <span class="fr"><span><i>g</i><sup>2</sup></span><span>Δ</span></span>,&nbsp;&nbsp; <i>f</i><sub>r</sub>(0) = <i>f</i><sub>r</sub> + <i>χ</i>,&nbsp;&nbsp; <i>f</i><sub>r</sub>(1) = <i>f</i><sub>r</sub> − <i>χ</i></span></div>
+<p>A qubit linked with strength g to a resonator Δ above it (g much smaller than Δ) pushes the resonator up by χ when it is 0 and down by χ when it is 1. A probe at f<sub>r</sub>, halfway between, comes back the same size for both states and turned opposite ways. Listening takes at least about 1 ÷ 2χ, and during a readout of length t about t ÷ T₁ of the 1s drop to 0.</p>
+<p class="label">Rules to cite</p>
+<ul>
+<li>(2) Linked-levels rule · <span class="m"><i>E</i><sub>±</sub> = ½(<i>E</i><sub>1</sub> + <i>E</i><sub>2</sub>) ± ½<span class="sq"><span>Δ² + 4<i>g</i>²</span></span></span>, stated and checked with numbers</li>
+<li>(8) Small-push rule · the extra gap is <span class="m"><i>s</i> ≈ 2<i>g</i>² ÷ Δ</span> when g is much smaller than Δ</li>
+<li>(9) Dispersive shift · <span class="m"><i>χ</i> = <i>g</i>² ÷ Δ</span>, each level moves by half of s</li>
+<li>(11) √2 link rule · a link that lands on a rung already holding one quantum is <span class="m">√2 <i>g</i></span>, so it pushes by 2χ</li>
+<li>(12) to (14) Readout shift rule · <span class="m"><i>f</i><sub>r</sub>(0) = <i>f</i><sub>r</sub> + <i>χ</i></span>, <span class="m"><i>f</i><sub>r</sub>(1) = <i>f</i><sub>r</sub> − <i>χ</i></span>, 2χ apart</li>
+<li>(15) Listening-time rule · <span class="m"><i>τ</i> ≳ 1 ÷ 2<i>χ</i></span></li>
+<li>(16) Readout-drop rule · <span class="m"><i>P</i>(drop) = 1 − e<sup>−<i>t</i>/<i>T</i><sub>1</sub></sup> ≈ <i>t</i> ÷ <i>T</i><sub>1</sub></span></li>
+</ul>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>f</i><sub>q</sub></td><td>the qubit's frequency, its step from 0 to 1</td><td>GHz</td></tr>
+<tr><td><i>f</i><sub>r</sub></td><td>the resonator's frequency with no link, the energy of one photon</td><td>GHz</td></tr>
+<tr><td>Δ</td><td>the gap between two levels, here <i>f</i><sub>r</sub> − <i>f</i><sub>q</sub></td><td>GHz</td></tr>
+<tr><td><i>g</i></td><td>the strength of the link (papers write <i>g</i>/2π)</td><td>MHz</td></tr>
+<tr><td><i>E</i><sub>1</sub>, <i>E</i><sub>2</sub>, <i>E</i><sub>±</sub></td><td>two levels before linking, and the top and bottom levels after</td><td>GHz</td></tr>
+<tr><td><i>s</i></td><td>the extra gap the link adds</td><td>MHz</td></tr>
+<tr><td><i>χ</i></td><td>the dispersive shift, how far the qubit pushes the resonator</td><td>MHz</td></tr>
+<tr><td>|<i>q</i>, <i>n</i>⟩</td><td>the state with the qubit in q and n photons in the resonator</td><td>none</td></tr>
+<tr><td><i>I</i>, <i>Q</i></td><td>the parts of the reply in step with the probe and a quarter cycle behind</td><td>share of the probe</td></tr>
+<tr><td><i>τ</i>, <i>t</i></td><td>how long the readout listens</td><td>ns</td></tr>
+<tr><td><i>T</i><sub>1</sub></td><td>the qubit's lifetime in 1 (Lesson 13)</td><td>µs</td></tr>
+</tbody>
+</table></div>
+</aside>

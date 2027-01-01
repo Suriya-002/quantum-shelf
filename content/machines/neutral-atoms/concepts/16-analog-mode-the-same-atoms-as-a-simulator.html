@@ -1,0 +1,32 @@
+---
+title: Analog mode: the same atoms as a simulator
+mark: 15
+stamp: Step 15 of 17
+group: Part 2 · Going deeper
+drawings: neutral-atoms
+---
+
+<p class="core"><b class="label">Core idea</b>Neutral-atom machines can also run without gates. Every atom is driven by the same laser while the blockade sets the rules, and the atoms settle into patterns that mimic hard problems in physics and optimization.</p>
+<div class="prose">
+<p>In analog mode, you don't write a circuit. You choose where the atoms sit and how the Rydberg laser's strength and color change over a few microseconds. The atoms evolve together under those settings, and at the end the machine photographs which ones ended up swollen.</p>
+<p>The blockade acts like a rule that no two neighbors can both be swollen. Start with every atom normal, then slowly tune the laser so that swelling becomes more and more favorable. The atoms try to swell as many of themselves as the rule allows, and a chain of atoms settles into an alternating pattern of swollen and normal atoms. In two dimensions the same rule makes checkerboards and stranger patterns that mimic magnetic materials.</p>
+<p>Go too fast and the atoms can't keep up, so the pattern breaks into patches with mistakes between them. In 2017 Harvard ran this with a chain of 51 atoms, and since 2022 QuEra's 256-atom Aquila machine has offered analog mode to anyone through Amazon's cloud.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is that a quantum computer, then?</p><p>It's a quantum simulator. It can't run any program you like the way a gate-based machine can. For problems that fit its rule, though, it skips the long chains of gates where errors pile up, so it worked with hundreds of atoms years before gate-based machines could. That's why analog machines came to market first.</p></aside>
+<p>The same rule matches a real optimization problem, which is picking as many points as possible from a map so that no two picked points sit close together. Think of placing radio towers that mustn't interfere. Put an atom at each point, and the swollen atoms at the end are a candidate answer.</p>
+<aside class="edge"><b class="label">Edge case</b><p class="q">How do you know the answer is right?</p><p>For small patterns, an ordinary computer can check it. For large ones, nobody can, because simulating hundreds of strongly linked atoms is beyond any ordinary computer. That's the whole point of the machine, and also its weak spot. Researchers test it on cases they can calculate, then trust it a little beyond them.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Aquila arranges up to 256 rubidium atoms at least 4 micrometers apart, and each analog program lasts only a few microseconds.</p></aside>
+<figure data-drawing="fig-15" id="fig-15"><svg viewBox="0 0 680 330" role="img" aria-label="A chain of 13 atoms under one laser whose tuning sweeps from left to right. Each atom glows purple as it becomes partly swollen. At the end, a picture shows which atoms swelled. A slow sweep gives an alternating pattern; a fast sweep leaves mistakes. A stack of the last eight pictures sits below.">
+        <text class="lb" x="40" y="26" dominant-baseline="central">laser tuning</text>
+        <rect class="track" x="150" y="20" width="490" height="12" rx="6"/>
+        <rect id="n15-fill" class="f-violet" x="150" y="20" width="0" height="12" rx="6" opacity="0.5"/>
+        <polygon id="n15-mark" class="f-violet" points="143,12 157,12 150,22"/>
+        <text class="lb-xs" x="150" y="46" dominant-baseline="central">swelling costs energy</text>
+        <text class="lb-xs" x="640" y="46" text-anchor="end" dominant-baseline="central">swelling is favored</text>
+        <g id="n15-chain"></g>
+        <text class="lb" x="40" y="158" dominant-baseline="central">last 8 pictures</text>
+        <text id="n15-def" class="lb" x="640" y="158" text-anchor="end" dominant-baseline="central"></text>
+        <g id="n15-hist"></g>
+      </svg><div class="ctrl"><button aria-pressed="true" id="n15-slow" type="button">Sweep slowly</button><button aria-pressed="false" id="n15-fast" type="button">Sweep fast</button></div><div class="live"><span id="n15-status"></span> </div>
+<ol class="script" hidden><li>A chain of 13 atoms under one laser whose tuning sweeps from left to right.</li><li>Slow sweep: the atoms keep up as swelling becomes favored.</li><li>Picture: a clean alternating pattern, with no two swollen atoms side by side.</li><li>Fast sweep: the tuning changes faster than the atoms can follow.</li><li>Picture: 1 mistake, where two normal atoms sit side by side.</li></ol>
+<figcaption><strong>What to watch.</strong> The laser's tuning sweeps from left to right while every atom is driven at once. Before the picture, each atom is partly swollen, shown by its purple glow. At the end, the picture shows which atoms swelled. A slow sweep gives a clean alternating pattern. A fast sweep leaves mistakes, marked in orange, where two normal atoms sit side by side.</figcaption></figure>

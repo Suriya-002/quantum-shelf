@@ -1,0 +1,50 @@
+---
+title: Multiplexing turns maybe into yes
+mark: 13
+stamp: Step 13 of 17
+group: Part 2 · Going deeper
+drawings: photons
+---
+
+<p class="core"><b class="label">Core idea</b>A pair source that works a few percent of the time can't feed a computer on its own. Run many sources side by side, and fast switches send whichever one succeeded to the place a photon is needed.</p>
+<div class="prose">
+<p>Step 2 explained why pair sources are run dim, so that most pulses make no photon at all. A machine that needs a fresh photon in a particular waveguide on every tick of its clock can't rely on one source like that, because it would leave the waveguide empty most of the time.</p>
+<p>Multiplexing fixes this with numbers. Many sources sit side by side and all fire on the same tick. Their herald detectors report which ones made a photon, and within nanoseconds a tree of fast switches routes one of those photons to the output. The chance that at least one source succeeds climbs quickly as sources are added.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why not just wait for one source to succeed?</p><p>Because the rest of the machine runs on a shared clock. Two photons only interfere properly if they arrive together (step 8), so a photon that turns up a few ticks late is useless. Holding light back to wait for it costs photons too (step 16).</p></aside>
+<p>The same trick works in time. A single source fires on many ticks in a row, and a photon made early is held in a loop of fiber until the slot where it's needed. Real designs mix the two.</p>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if two sources succeed on the same tick?</p><p>The switches pass one photon and throw the other away. Only one is needed, so a spare does no harm.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Is there a catch?</p><p>Every switch loses a little light, and more sources need more layers of switches. In the chart, past about 100 sources the extra switches lose more photons than the extra sources add, so the best this simple design reaches is about 87%. That's why low-loss switches matter as much as the sources, and why PsiQuantum built new ones from barium titanate.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>If each source succeeds 5% of the time, one source alone delivers a photon on 1 tick in 20. Sixty-four sources together deliver one about 96% of the time, before switch losses.</p></aside>
+<figure data-drawing="fig-13" id="fig-13"><svg viewBox="0 0 680 336" role="img" aria-label="Left: a column of pair sources feeding a tree of switches that leads to one output. Each tick, a few sources make a photon and the switches route one to the output. Right: a chart of the chance of getting a photon on each tick as the number of sources grows, before and after switch losses.">
+        <text class="lb" x="40" y="22" dominant-baseline="central">pair sources, each succeeding 5% of the time</text>
+        <g id="p13-tree"></g>
+        <g id="p13-src"></g>
+        <g id="p13-ph"></g>
+        <line class="wg" x1="330" y1="160" x2="356" y2="160"/>
+        <rect class="f-sub" x="356" y="148" width="22" height="24" rx="4"/>
+        <rect id="p13-f" class="f-gold" x="356" y="148" width="22" height="24" rx="4" opacity="0"/>
+        <text class="lb-xs" x="367" y="186" text-anchor="middle" dominant-baseline="central">to the chip</text>
+        <text id="p13-tal" class="lb" x="40" y="300" dominant-baseline="central"></text>
+        <text class="lb-s" x="420" y="22" dominant-baseline="central">Chance of a photon on each tick</text>
+        <line class="s-ink3" x1="430" y1="50" x2="430" y2="220" stroke-width="1"/>
+        <line class="s-ink3" x1="430" y1="220" x2="650" y2="220" stroke-width="1"/>
+        <line class="s-line" x1="430" y1="50" x2="650" y2="50" stroke-width="1" stroke-dasharray="3 3"/>
+        <line class="s-line" x1="430" y1="135" x2="650" y2="135" stroke-width="1" stroke-dasharray="3 3"/>
+        <text class="lb-m" x="424" y="50" text-anchor="end" dominant-baseline="central">100%</text>
+        <text class="lb-m" x="424" y="135" text-anchor="end" dominant-baseline="central">50%</text>
+        <text class="lb-m" x="424" y="220" text-anchor="end" dominant-baseline="central">0%</text>
+        <g id="p13-ax"></g>
+        <text class="lb-xs" x="540" y="250" text-anchor="middle" dominant-baseline="central">number of sources</text>
+        <path id="p13-cA" class="s-ink3" fill="none" stroke-width="1.8" stroke-dasharray="5 4"/>
+        <path id="p13-cB" class="s-violet" fill="none" stroke-width="2.2"/>
+        <circle id="p13-mA" class="f-ink3" r="4"/>
+        <circle id="p13-mB" class="f-violet" r="5"/>
+        <line class="s-ink3" x1="430" y1="270" x2="450" y2="270" stroke-width="1.8" stroke-dasharray="5 4"/>
+        <text class="lb-xs" x="456" y="270" dominant-baseline="central">some source succeeded</text>
+        <line class="s-violet" x1="430" y1="288" x2="450" y2="288" stroke-width="2.2"/>
+        <text class="lb-xs" x="456" y="288" dominant-baseline="central">and it got through the switches</text>
+        <text id="p13-rd" class="lb" x="40" y="322" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><button aria-pressed="false" id="p13-n1" type="button">1 source</button><button aria-pressed="false" id="p13-n4" type="button">4 sources</button><button aria-pressed="true" id="p13-n16" type="button">16 sources</button></div>
+<ol class="script" hidden><li>Left: a column of pair sources feeding a tree of switches that leads to one output.</li><li>On each tick, every source has a 5% chance of making a photon, and its ring flashes when it does.</li><li>The switches (purple) route one photon to the output, and now and then a switch loses it (orange).</li><li>Pick 1, 4 or 16 sources and compare the share of ticks that deliver a photon. The chart runs the same sums up to 256 sources, assuming each layer of switches loses 2% of the light.</li></ol>
+<figcaption><strong>What to watch.</strong> On each tick, every source has a 5% chance of making a photon, and its ring flashes when it does. The switches (purple) route one photon to the output, and now and then a switch loses it (orange). Pick 1, 4 or 16 sources and compare the share of ticks that deliver a photon. The chart runs the same sums up to 256 sources, assuming each layer of switches loses 2% of the light.</figcaption></figure>

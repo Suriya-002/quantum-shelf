@@ -1,0 +1,156 @@
+---
+title: Deriving the kick ratio and the heat photons
+lesson: Why the chip must be so cold
+drawings: superconducting/kit superconducting/l1
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip odd big"><span><span class="fr"><span><i>P</i><sub>1</sub></span><span><i>P</i><sub>0</sub></span></span> = e<sup>−<i>hf</i>/<i>kT</i></sup>&nbsp;&nbsp;&nbsp;&nbsp; <i>n̄</i> = <span class="fr"><span>1</span><span>e<sup><i>hf</i>/<i>kT</i></sup> − 1</span></span></span></div>
+<div class="slip"><span><span class="fr"><span><i>hf</i></span><span><i>kT</i></span></span> ≈ 0.048 × <span class="fr"><span><i>f</i> in GHz</span><span><i>T</i> in K</span></span></span></div>
+<p class="label">On the board</p>
+<p>We start from what a temperature is and from Boltzmann's rule in doc 1. Every step makes one small move.</p>
+<h2 class="heads">Part A · Heat kicks and the qubit's step</h2>
+<h2>Step 1 · Temperature in kelvin</h2>
+<p>The kelvin scale counts up from absolute zero, the coldest anything can be. One kelvin is the same size as one degree Celsius, so you change °C into K by adding 273.15.</p>
+<div class="slip" id="r-1"><span><i>T</i> in K = <i>T</i> in °C + 273.15</span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> A warm room at 27 °C is 27 + 273.15 = 300.15 K, about 300 K. Absolute zero, 0 K, is −273.15 °C ✔</p>
+<h2>Step 2 · Heat comes in kicks of about kT</h2>
+<p>Inside anything warm, the atoms and electrons jiggle and bump into each other, and each bump can hand a little energy to whatever is nearby. We call it a heat kick. Kicks come in all sizes, and a typical one has an energy of about k × T. Here k is Boltzmann's constant, k = 1.381 × 10⁻²³ J/K, and J stands for joule, the unit of energy. Two letters written side by side are multiplied, so kT means k × T.</p>
+<div class="slip odd" id="r-2"><span>typical heat kick ≈ <i>kT</i></span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> At 300 K, kT = 1.381 × 10⁻²³ × 300 = 4.14 × 10⁻²¹ J. At 0.01 K it is 300 ÷ 0.01 = 30,000 times smaller, 1.38 × 10⁻²⁵ J.</p>
+<h2>Step 3 · A qubit is two rungs, a step hf apart</h2>
+<p>A qubit is a tiny electrical circuit with a ladder of energies, and we use its bottom two rungs. The bottom rung means 0 and the next rung means 1. To climb from 0 to 1 the qubit must take in one packet of energy hf, where f is the qubit's frequency and h is Planck's constant, h = 6.626 × 10⁻³⁴ J·s (doc 1, Lesson 13). A frequency counts wiggles per second. One gigahertz, 1 GHz, is a billion wiggles per second, 10⁹ Hz.</p>
+<div class="slip" id="r-3"><span>step = <i>hf</i></span><b>(3)</b></div>
+<p class="chk"><b>Check with numbers.</b> A 5 GHz qubit has f = 5 × 10⁹ Hz, so hf = 6.626 × 10⁻³⁴ × 5 × 10⁹. The front numbers give 6.626 × 5 = 33.13 and the powers give 10⁻³⁴⁺⁹ = 10⁻²⁵, so hf = 33.13 × 10⁻²⁵ = 3.31 × 10⁻²⁴ J.</p>
+<h2>Step 4 · Compare the kick with the step</h2>
+<p>What matters is how big the kick is next to the step. So divide the step by the kick, and call the answer x. A big x means the kicks are small next to the step, and the qubit is left alone. A small x means the kicks are huge, and the qubit is thrown about.</p>
+<div class="slip odd" id="r-4"><span><i>x</i> = <span class="fr"><span><i>hf</i></span><span><i>kT</i></span></span></span><b>(4)</b></div>
+<p class="chk"><b>Check with numbers.</b> For 5 GHz at 300 K, x = 3.31 × 10⁻²⁴ ÷ 4.14 × 10⁻²¹ = 0.0008. Turned upside down, 1 ÷ 0.0008 = 1,250, so each kick is about 1,250 times the step.</p>
+<h2 class="heads">Part B · Boltzmann's rule for the two rungs</h2>
+<h2>Step 5 · Recall Boltzmann's rule</h2>
+<p>Doc 1, Lesson 9 showed that heat shares out energy in a fixed way. In plain words, the chance of finding something in a state that costs an extra energy E falls by the factor e<sup>−E/kT</sup>. The sign ∝ means "goes up and down in step with", and e = 2.718… is the number from doc 1, Toolkit A5. A minus sign in the power means "one over", so e<sup>−E/kT</sup> = 1 ÷ e<sup>E/kT</sup>. We write P for a chance.</p>
+<div class="slip" id="r-5"><span><i>P</i> ∝ e<sup>−<i>E</i>/<i>kT</i></sup></span><b>(5)</b></div>
+<p class="chk"><b>Check with numbers.</b> A state that costs one whole kick extra, E = kT, gets the factor e<sup>−1</sup> = 1 ÷ 2.718 = 0.37. It turns up about a third as often ✔</p>
+<h2>Step 6 · Write it for the two rungs</h2>
+<p>A fixed number C turns "∝" into "=". The 0 rung costs no extra energy, so E = 0 there, and any number to the power 0 is 1. The 1 rung costs one step, E = hf. P₀ is the chance of finding the qubit in 0, and P₁ the chance of finding it in 1.</p>
+<div class="slip odd"><span><i>P</i><sub>0</sub> = <i>C</i> × e<sup>−0/<i>kT</i></sup> = <i>C</i> × e<sup>0</sup> = <i>C</i></span></div>
+<div class="slip" id="r-6"><span><i>P</i><sub>1</sub> = <i>C</i> × e<sup>−<i>hf</i>/<i>kT</i></sup></span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> For 5 GHz at 300 K, hf ÷ kT = 0.0008, so P₁ = C × e<sup>−0.0008</sup> = 0.9992 × C, just under P₀ = C ✔</p>
+<h2>Step 7 · Divide to cancel C</h2>
+<p>We never need the value of C. Divide (6) by the line above it, and the C on top cancels the C below.</p>
+<div class="slip odd"><span><span class="fr"><span><i>P</i><sub>1</sub></span><span><i>P</i><sub>0</sub></span></span> = <span class="fr"><span><i>C</i> × e<sup>−<i>hf</i>/<i>kT</i></sup></span><span><i>C</i></span></span></span></div>
+<div class="slip big" id="r-7"><span><span class="fr"><span><i>P</i><sub>1</sub></span><span><i>P</i><sub>0</sub></span></span> = e<sup>−<i>hf</i>/<i>kT</i></sup> = e<sup>−<i>x</i></sup></span><b>(7)</b></div>
+<p>We call P₁ ÷ P₀ the kick ratio. It says how full the 1 rung is compared with the 0 rung.</p>
+<p class="chk"><b>Check with numbers.</b> 5 GHz at 300 K gives e<sup>−0.0008</sup> = 0.9992, so the 1 rung is almost as full as the 0 rung. Room temperature is hopeless for a qubit ✔</p>
+<h2>Step 8 · From the ratio to the share in 1</h2>
+<p>The qubit has to be somewhere, so the two chances add up to 1. Write r for the kick ratio e<sup>−x</sup>, so P₁ = r × P₀. Put that into P₀ + P₁ = 1 and take P₀ out as a common factor.</p>
+<div class="slip odd"><span><i>P</i><sub>0</sub> + <i>r</i> × <i>P</i><sub>0</sub> = 1,&nbsp;&nbsp; so&nbsp;&nbsp; <i>P</i><sub>0</sub> × (1 + <i>r</i>) = 1</span></div>
+<p>Divide both sides by (1 + r) to get P₀. Then multiply by r to get P₁.</p>
+<div class="slip" id="r-8"><span><i>P</i><sub>0</sub> = <span class="fr"><span>1</span><span>1 + <i>r</i></span></span>,&nbsp;&nbsp;&nbsp; <i>P</i><sub>1</sub> = <span class="fr"><span><i>r</i></span><span>1 + <i>r</i></span></span></span><b>(8)</b></div>
+<p>When r is tiny, 1 + r is almost 1, so P₁ ≈ r. When r is close to 1, P₁ is close to ½, a coin toss. A real qubit has more rungs above 1. When it is cold they are emptier still, so two rungs are enough. When it is warm, as at 300 K or 1.2 K, higher rungs fill too, so the share in 1 worked out here is the two-rung picture. The kick ratio P₁ ÷ P₀ stays right either way.</p>
+<p class="chk"><b>Check with numbers.</b> At 300 K, r = 0.9992 and P₁ = 0.9992 ÷ 1.9992 = 0.4998. In the two-rung picture the qubit is in 1 almost exactly half the time ✔</p>
+<h2 class="heads">Part C · The handy 0.048 rule</h2>
+<h2>Step 9 · Pull h ÷ k out</h2>
+<p>x = hf ÷ kT holds two fixed numbers, h and k. Gather them into one number by writing the fraction as (h ÷ k) × (f ÷ T). Use the exact values, h = 6.62607 × 10⁻³⁴ and k = 1.380649 × 10⁻²³, and divide front numbers by front numbers and powers of ten by powers of ten (doc 1, Toolkit A1).</p>
+<div class="slip odd"><span><span class="fr"><span><i>h</i></span><span><i>k</i></span></span> = <span class="fr"><span>6.62607 × 10⁻³⁴</span><span>1.380649 × 10⁻²³</span></span> = 4.799 × 10<sup>−34 − (−23)</sup></span></div>
+<div class="slip" id="r-9"><span><i>x</i> = 4.799 × 10⁻¹¹ × <span class="fr"><span><i>f</i></span><span><i>T</i></span></span>&nbsp;&nbsp;&nbsp; (f in Hz, T in K)</span><b>(9)</b></div>
+<p class="chk"><b>Check with numbers.</b> 6.62607 ÷ 1.380649 = 4.799, and −34 − (−23) = −34 + 23 = −11 ✔</p>
+<h2>Step 10 · Measure f in GHz</h2>
+<p>Qubit frequencies are a few GHz, so put f = (f in GHz) × 10⁹ into (9). The 10⁻¹¹ and the 10⁹ combine to 10⁻¹¹⁺⁹ = 10⁻², and 4.799 × 10⁻² = 0.04799, which we round to 0.048.</p>
+<div class="slip odd"><span><i>x</i> = 4.799 × 10⁻¹¹ × 10⁹ × <span class="fr"><span><i>f</i> in GHz</span><span><i>T</i></span></span></span></div>
+<div class="slip big" id="r-10"><span><i>x</i> ≈ 0.048 × <span class="fr"><span><i>f</i> in GHz</span><span><i>T</i> in K</span></span></span><b>(10)</b></div>
+<p class="chk"><b>Check with numbers.</b> 5 GHz at 0.01 K gives 0.04799 × 5 = 0.240 on top, and 0.240 ÷ 0.01 = 24.0 ✔</p>
+<figure data-drawing="fig-L1-s10" id="fig-L1-s10"><p class="fig-tag">Picture for steps 9 and 10</p>
+<svg viewBox="0 0 680 250" role="img" aria-label="The rule is built line by line. First x = hf over kT is split into h over k times f over T. Then h over k is worked out as 4.799 times ten to the minus 11. Then the frequency in gigahertz brings ten to the 9, giving 0.04799. Last, 5 gigahertz at 0.01 kelvin gives x = 24.0."><g id="L1s10-g"></g></svg><div class="live"><b id="L1s10-r1"></b> <span id="L1s10-r2"></span> </div>
+<ol class="script" hidden><li><b>x = hf ÷ kT holds two fixed numbers, h and k.</b> Split it into (h ÷ k) × (f ÷ T), so the fixed part sits by itself.</li><li><b>Divide the two constants.</b> Front numbers give 6.62607 ÷ 1.380649 = 4.799. Powers of ten give 10⁻³⁴ ÷ 10⁻²³ = 10⁻³⁴⁺²³ = 10⁻¹¹.</li><li><b>Measure f in GHz.</b> A frequency in GHz is that many times 10⁹ Hz. Then 10⁻¹¹ × 10⁹ = 10⁻², and 4.799 × 10⁻² = 0.04799.</li><li><b>The handy rule.</b> Rounded, x ≈ 0.048 × (f in GHz) ÷ (T in K), with no powers of ten left to handle.</li><li><b>Try it on the bottom plate.</b> 0.048 × 5 = 0.240, and 0.240 ÷ 0.01 = 24.0. The step is 24 times a typical heat kick.</li></ol>
+</figure>
+<h2>Step 11 · The step's own temperature</h2>
+<p>Kick and step are the same size when x = 1. Put x = 1 into (10) and multiply both sides by T. The temperature that comes out is hf ÷ k, and we call it the step's temperature. Above it, heat kicks are bigger than the step. To be quiet, the chip must be far below it.</p>
+<div class="slip odd" id="r-11"><span><span class="fr"><span><i>hf</i></span><span><i>k</i></span></span> ≈ 0.048 × (<i>f</i> in GHz) K</span><b>(11)</b></div>
+<p class="chk"><b>Check with numbers.</b> A 5 GHz qubit gives 0.048 × 5 = 0.24 K, or 0.240 K with the exact 0.04799. A room at 300 K is 300 ÷ 0.24 = 1,250 times warmer, the same 1,250 as in step 4 ✔</p>
+<h2 class="heads">Part D · The table</h2>
+<h2>Step 12 · Fill in the table for a 5 GHz qubit</h2>
+<p>For 5 GHz, (10) becomes x = 0.240 ÷ T. Here it is at six temperatures you will meet in this course. Each row is one division and one press of the e<sup>x</sup> key on a calculator.</p>
+<div class="table-box"><table>
+<thead><tr><th scope="col">Where</th><th scope="col">T</th><th scope="col">x = 0.240 ÷ T</th><th scope="col">Kick ratio e<sup>−x</sup></th></tr></thead>
+<tbody>
+<tr><th scope="row">A room</th><td class="mth">300 K</td><td class="mth">0.0008</td><td class="mth">0.9992</td></tr>
+<tr><th scope="row">The fridge's 4 K plate</th><td class="mth">4 K</td><td class="mth">0.060</td><td class="mth">0.94</td></tr>
+<tr><th scope="row">Aluminum starts to superconduct</th><td class="mth">1.2 K</td><td class="mth">0.200</td><td class="mth">0.82</td></tr>
+<tr><th scope="row">The fridge's cold plate</th><td class="mth">0.1 K</td><td class="mth">2.40</td><td class="mth">0.091</td></tr>
+<tr><th scope="row">Where fridge makers quote cooling power</th><td class="mth">0.02 K</td><td class="mth">12.0</td><td class="mth">6.1 × 10⁻⁶</td></tr>
+<tr><th scope="row">The fridge's bottom plate</th><td class="mth">0.01 K</td><td class="mth">24.0</td><td class="mth">3.8 × 10⁻¹¹</td></tr>
+</tbody>
+</table></div>
+<p>Each time the temperature drops ten times, x grows ten times, and the kick ratio collapses far faster than that. Between 0.1 K and 0.01 K it falls from about 1 in 11 to about 1 in 26 billion.</p>
+<p class="chk"><b>Check with numbers.</b> 1 ÷ 0.091 = 11, and 1 ÷ (3.8 × 10⁻¹¹) = 2.6 × 10¹⁰, which is 26 billion ✔</p>
+<h2 class="heads">Part E · Heat photons in the wires</h2>
+<h2>Step 13 · Microwaves in the wires carry heat too</h2>
+<p>The pulses that control the qubit travel down wires as microwaves, the same kind of waves a microwave oven uses. A warm wire is full of faint random microwaves too, a hiss made by its jiggling electrons, in the same way that a hot coal glows. Doc 1, Lesson 14 found the average energy held by a wave of frequency f at temperature T. The angle brackets ⟨ ⟩ mean "on average".</p>
+<div class="slip" id="r-12"><span>⟨<i>E</i>⟩ = <span class="fr"><span><i>hf</i></span><span>e<sup><i>hf</i>/<i>kT</i></sup> − 1</span></span></span><b>(12)</b></div>
+<p class="chk"><b>Check with numbers.</b> At 300 K, hf ÷ kT = 0.0008, so ⟨E⟩ = hf ÷ (1.0008 − 1) = hf ÷ 0.0008 = 1,250 × hf. A warm wire holds 1,250 steps' worth of energy at the qubit's frequency ✔</p>
+<h2>Step 14 · Count the photons</h2>
+<p>Doc 1, Lesson 13 showed that this energy comes in packets of size hf. One packet of light or of microwaves is called a photon. The number of packets is the energy divided by the size of one packet. We write it n̄ and say "n bar", where the bar means average.</p>
+<div class="slip odd"><span><i>n̄</i> = <span class="fr"><span>⟨<i>E</i>⟩</span><span><i>hf</i></span></span> = <span class="fr"><span><i>hf</i></span><span>e<sup><i>x</i></sup> − 1</span></span> ÷ <i>hf</i></span></div>
+<p>The hf on top cancels the hf we divide by, and hf ÷ kT is our x.</p>
+<div class="slip big" id="r-13"><span><i>n̄</i> = <span class="fr"><span>1</span><span>e<sup><i>x</i></sup> − 1</span></span></span><b>(13)</b></div>
+<p class="chk"><b>Check with numbers.</b> 5 GHz at 300 K has x = 0.0008, so e<sup>x</sup> − 1 = 1.0008 − 1 = 0.0008 and n̄ = 1 ÷ 0.0008 = 1,250 heat photons ✔</p>
+<h2>Step 15 · Two shortcuts</h2>
+<p>When x is small, doc 1, Toolkit A5 gives e<sup>x</sup> ≈ 1 + x, so e<sup>x</sup> − 1 ≈ x and n̄ ≈ 1 ÷ x. When x is big, e<sup>x</sup> is huge and taking away 1 hardly changes it, so n̄ ≈ 1 ÷ e<sup>x</sup> = e<sup>−x</sup>, the same as the kick ratio.</p>
+<div class="slip odd"><span>warm, small <i>x</i>&nbsp;&nbsp; <i>n̄</i> ≈ <span class="fr"><span>1</span><span><i>x</i></span></span> = <span class="fr"><span><i>kT</i></span><span><i>hf</i></span></span></span></div>
+<div class="slip" id="r-14"><span>cold, big <i>x</i>&nbsp;&nbsp; <i>n̄</i> ≈ e<sup>−<i>x</i></sup></span><b>(14)</b></div>
+<p class="chk"><b>Check with numbers.</b> At 4 K, x = 0.060. The exact rule (13) gives n̄ = 1 ÷ (e<sup>0.060</sup> − 1) = 1 ÷ 0.0618 = 16.2, and the warm shortcut gives 1 ÷ 0.060 = 16.7, close. At 0.01 K both n̄ and the kick ratio are 3.8 × 10⁻¹¹ ✔</p>
+<p>So a 5 GHz wire at 300 K carries about 1,250 heat photons, while one at 0.01 K carries almost none. <a href="maths-3.html">Lesson 3</a> shows how the wires are cooled plate by plate so the hiss never reaches the chip.</p>
+<h2 class="heads">Part F · The two jobs of the cold</h2>
+<h2>Step 16 · Job 1 · superconductivity</h2>
+<p>Some metals lose all their electrical resistance when they are cold enough. Below a temperature called the critical temperature, written T<sub>c</sub>, a current flows through them without losing any energy. This is superconductivity, and <a href="maths-4.html">Lesson 4</a> explains it. Aluminum, the metal of the qubit's junction and often of its whole circuit, has T<sub>c</sub> = 1.2 K (<a href="https://en.wikipedia.org/wiki/Aluminium" rel="noopener" target="_blank">Wikipedia, aluminium</a>). The qubit circuit must not lose energy. Steady current flows with zero resistance below 1.2 K. The qubit's fast microwave currents need the aluminum colder still, below about 0.15 K, before heat stops breaking its electron pairs (<a href="maths-13.html">Lesson 13</a>).</p>
+<div class="slip odd"><span>job 1, steady current&nbsp;&nbsp; <i>T</i> &lt; <i>T</i><sub>c</sub> = 1.2 K</span></div>
+<div class="slip"><span>job 1, the qubit's microwave currents&nbsp;&nbsp; <i>T</i> below about 0.15 K</span></div>
+<p class="chk"><b>Check with numbers.</b> Superconductivity works by pairing up electrons (<a href="maths-4.html">Lesson 4</a>). Breaking a pair costs each of its electrons an energy Δ (say "delta"). Lesson 4 shows that Δ ≈ 1.76 × kT<sub>c</sub>, so for aluminum Δ ÷ k = 1.76 × 1.2 K = 2.11 K. The share of broken pairs is about <span class="m"><span class="sq"><span>2π<i>kT</i> ÷ Δ</span></span> × e<sup>−Δ/<i>kT</i></sup></span>, which falls like Boltzmann's factor from step 5. At 0.3 K it is about 8 × 10⁻⁴, and at 0.15 K about 5 × 10⁻⁷, small enough to stop stealing the qubit's energy ✔</p>
+<h2>Step 17 · Job 2 · quiet</h2>
+<p>Even a perfect superconductor is useless if heat keeps kicking the qubit. Job 2 needs the kicks to be much smaller than the step, so x must be big. A sensible target is a kick ratio below 1 in 1,000. A calculator gives e<sup>7</sup> = 1,097, just over 1,000, so x must be about 7 (6.9 to be exact). For 5 GHz that means T = 0.240 ÷ 6.9 = 0.035 K. The sign ≪ means "much smaller than".</p>
+<div class="slip odd" id="r-15"><span>job 2&nbsp;&nbsp; <i>T</i> ≪ <span class="fr"><span><i>hf</i></span><span><i>k</i></span></span>, for 5 GHz below about 0.035 K</span><b>(15)</b></div>
+<p class="chk"><b>Check with numbers.</b> At 0.035 K, x = 0.240 ÷ 0.035 = 6.86 and e<sup>−6.86</sup> = 0.00105, about 1 in 950, close to the 1 in 1,000 we wanted ✔</p>
+<p>The two jobs finish at different temperatures. Job 1 is done near 0.15 K, once the qubit's microwave currents stop losing energy, and job 2 needs about 0.035 K, which is 0.15 ÷ 0.035 = 4.3 times colder again. Steady current alone needed only 1.2 K.</p>
+<figure data-drawing="fig-L1-s17" id="fig-L1-s17"><p class="fig-tag">Picture for steps 16 and 17</p>
+<svg viewBox="0 0 680 290" role="img" aria-label="Two thermometers on the same temperature scale, from 300 kelvin at the top to 0.01 kelvin at the bottom. The left one is job 1, superconductivity, with a faint mark at 1.2 kelvin, where steady current flows freely, and a finish line at 0.15 kelvin, where heat stops breaking the aluminum's electron pairs. The right one is job 2, quiet, with a finish line at 0.035 kelvin, where heat kicks fall below 1 in 1,000. As the fridge cools, job 1 is ticked at 0.15 kelvin and job 2 at 0.035 kelvin."><g id="L1s17-g"></g></svg><div class="live"><b id="L1s17-r1"></b> <span id="L1s17-r2"></span> </div>
+<ol class="script" hidden><li><b>300 K. Neither job is done.</b> Both thermometers read the same fridge. Each job has its own finish line.</li><li><b>1.2 K. Steady current now flows freely.</b> The qubit’s fast microwave currents still lose energy, because heat keeps breaking the aluminum’s electron pairs. The kick ratio is still 0.82.</li><li><b>0.15 K. Job 1 is done.</b> Heat has stopped breaking the electron pairs, so the qubit’s microwave currents lose no energy. Job 2 is still waiting, because the kick ratio is 0.20.</li><li><b>0.035 K. Job 2 is done.</b> The kick ratio is about 0.001, 1 in 1,000. That is 0.15 ÷ 0.035 = 4.3 times colder than job 1 needed.</li><li><b>0.01 K, the fridge’s bottom plate. Both jobs are done, with room to spare.</b> The kick ratio is 3.8 × 10⁻¹¹. The spare cold covers a chip that runs a little warmer than its plate.</li></ol>
+</figure>
+<h2>Step 18 · Why 0.01 K and not 1 K</h2>
+<p>A 1 K fridge would carry steady current freely, yet it would finish neither job for the qubit. At 1 K a 5 GHz qubit has x = 0.24 and a kick ratio of e<sup>−0.24</sup> = 0.79, so by (8) it sits in 1 about 0.79 ÷ 1.79 = 44% of the time, almost a coin toss. Job 2 needs about 0.035 K, and real fridges go to about 0.01 K to leave a margin, because the chip always ends up a little warmer than the plate it sits on. In one careful experiment a qubit stayed in 1 about 0.1% of the time even when the fridge was colder, as if it were at 35 mK (<a href="https://arxiv.org/abs/1412.2772" rel="noopener" target="_blank">Jin and others, 2015</a>). Another group found its qubit acting as if at 50 mK (<a href="https://arxiv.org/abs/2109.13581" rel="noopener" target="_blank">Sultanov and others, 2021</a>), and for 5 GHz that is x = 4.8 and a kick ratio of 0.8%.</p>
+<div class="slip" id="r-16"><span>1.2 K ÷ 0.01 K = 120</span><b>(16)</b></div>
+<p class="chk"><b>Check with numbers.</b> At 1 K, x = 0.240 ÷ 1 = 0.24 and e<sup>−0.24</sup> = 0.79. At 0.01 K, x = 24.0 and e<sup>−24</sup> = 3.8 × 10⁻¹¹, about 20 billion times smaller ✔</p>
+<p>So the fridge cools the chip about 100 times below the temperature where aluminum starts to superconduct, and most of that extra cold is for job 2.</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip odd big"><span><span class="fr"><span><i>P</i><sub>1</sub></span><span><i>P</i><sub>0</sub></span></span> = e<sup>−<i>x</i></sup>,&nbsp;&nbsp; <i>n̄</i> = <span class="fr"><span>1</span><span>e<sup><i>x</i></sup> − 1</span></span>,&nbsp;&nbsp; <i>x</i> = <span class="fr"><span><i>hf</i></span><span><i>kT</i></span></span> ≈ 0.048 × <span class="fr"><span><i>f</i> in GHz</span><span><i>T</i> in K</span></span></span></div>
+<p>For a 5 GHz qubit, x = 0.0008 at 300 K and x = 24.0 at 0.01 K. The cold does two jobs. Superconductivity needs T below T<sub>c</sub> (1.2 K for aluminum) for steady current, and below about 0.15 K before the qubit's microwave currents stop losing energy to broken pairs. Quiet needs T far below hf ÷ k (0.24 K at 5 GHz, so about 0.035 K for kicks below 1 in 1,000).</p>
+<p class="label">Rules to cite</p>
+<ul>
+<li>(4) Kick-to-step number · <span class="m"><i>x</i> = <i>hf</i> ÷ <i>kT</i></span></li>
+<li>(7) Kick ratio, from Boltzmann's rule · <span class="m"><i>P</i><sub>1</sub> ÷ <i>P</i><sub>0</sub> = e<sup>−<i>x</i></sup></span></li>
+<li>(8) Share in 1 · <span class="m"><i>P</i><sub>1</sub> = <i>r</i> ÷ (1 + <i>r</i>)</span> with <span class="m"><i>r</i> = e<sup>−<i>x</i></sup></span></li>
+<li>(10) The 0.048 rule · <span class="m"><i>x</i> ≈ 0.048 × (<i>f</i> in GHz) ÷ (<i>T</i> in K)</span></li>
+<li>(11) The step's temperature · <span class="m"><i>hf</i> ÷ <i>k</i> ≈ 0.048 × (<i>f</i> in GHz) K</span></li>
+<li>(13) Heat photons · <span class="m"><i>n̄</i> = 1 ÷ (e<sup><i>x</i></sup> − 1)</span></li>
+<li>(14) Photon shortcuts · <span class="m"><i>n̄</i> ≈ 1 ÷ <i>x</i></span> when warm, <span class="m"><i>n̄</i> ≈ e<sup>−<i>x</i></sup></span> when cold</li>
+<li>(15) The two jobs · <span class="m"><i>T</i></span> well below <span class="m"><i>T</i><sub>c</sub></span> (about 0.15 K for aluminum), and <span class="m"><i>T</i> ≪ <i>hf</i> ÷ <i>k</i></span></li>
+</ul>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>T</i></td><td>temperature, counted from absolute zero</td><td>K</td></tr>
+<tr><td><i>k</i></td><td>Boltzmann's constant, 1.381 × 10⁻²³</td><td>J/K</td></tr>
+<tr><td><i>kT</i></td><td>size of a typical heat kick</td><td>J</td></tr>
+<tr><td><i>h</i></td><td>Planck's constant, 6.626 × 10⁻³⁴</td><td>J·s</td></tr>
+<tr><td><i>f</i></td><td>the qubit's frequency, about 5 GHz</td><td>Hz or GHz</td></tr>
+<tr><td><i>hf</i></td><td>the step from 0 to 1, 3.31 × 10⁻²⁴ J at 5 GHz</td><td>J</td></tr>
+<tr><td><i>x</i></td><td>step divided by kick, hf ÷ kT</td><td>none</td></tr>
+<tr><td><i>P</i><sub>0</sub>, <i>P</i><sub>1</sub></td><td>chance of finding the qubit in 0, in 1</td><td>none</td></tr>
+<tr><td><i>r</i></td><td>the kick ratio P₁ ÷ P₀ = e<sup>−x</sup></td><td>none</td></tr>
+<tr><td><i>n̄</i></td><td>average number of heat photons at frequency f</td><td>none</td></tr>
+<tr><td><i>T</i><sub>c</sub></td><td>critical temperature, below which a metal superconducts</td><td>K</td></tr>
+</tbody>
+</table></div>
+</aside>

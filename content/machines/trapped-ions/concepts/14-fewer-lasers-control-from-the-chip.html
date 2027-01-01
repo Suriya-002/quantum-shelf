@@ -1,0 +1,43 @@
+---
+title: Fewer lasers: control from the chip
+mark: 13
+stamp: Step 13 of 15
+group: Part 2 · Going deeper
+drawings: trapped-ions
+---
+
+<p class="core"><b class="label">Core idea</b>Lasers are the hardest part to scale up, so some companies are moving gate control into the chip, using electrical signals in its wiring instead of laser beams.</p>
+<div class="prose">
+<p>A machine that aims laser beams at hundreds of ions needs a huge amount of precise optics, and every beam has to stay on target to within a fraction of a micrometer. This is the main thing that makes trapped ions hard to scale.</p>
+<p>One answer is to drive the gates with microwave and radio-frequency signals sent through wires built into the chip, right under the ions. IonQ calls this Electronic Qubit Control. The technology came from Oxford Ionics, which IonQ bought in 2025.</p>
+<p>Lasers don't disappear completely, since they still cool the ions and read them out. But the parts that need the most precision can be made in ordinary chip factories. Other groups are taking a different route, guiding laser light through tiny channels built into the trap chip so it comes out right under each ion.</p>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>In October 2025, IonQ reported two-qubit gates more than 99.99% accurate using electronic control, on chips made in standard semiconductor factories. Its planned 256-qubit systems are built on this approach.</p></aside>
+<figure data-drawing="fig-13" id="fig-13"><svg viewBox="0 0 680 300" role="img" aria-label="Laser control: beams from optics above are aimed at each ion one by one. Electronic control: signals run through the chip's wiring under the ions, and no gate beams are needed.">
+        <g id="t13-L">
+          <g class="bx"><rect class="kraft" x="60" y="14" width="200" height="38" rx="8"/><text class="lb-s on-kraft" x="160" y="33" text-anchor="middle" dominant-baseline="central">Lasers and optics</text></g>
+          <line class="s-violet" x1="160" y1="52" x2="160" y2="80" stroke-width="3" opacity="0.6"/>
+          <rect class="f-panel s-ink3" x="80" y="80" width="520" height="10" rx="3" stroke-width="1"/>
+          <text class="lb" x="600" y="68" text-anchor="end" dominant-baseline="central">beam steering optics</text>
+          <line id="t13-bm0" class="s-violet" x1="120" y1="90" x2="120" y2="158" stroke-width="2.5" opacity="0.15"/>
+          <line id="t13-bm1" class="s-violet" x1="208" y1="90" x2="208" y2="158" stroke-width="2.5" opacity="0.15"/>
+          <line id="t13-bm2" class="s-violet" x1="296" y1="90" x2="296" y2="158" stroke-width="2.5" opacity="0.15"/>
+          <line id="t13-bm3" class="s-violet" x1="384" y1="90" x2="384" y2="158" stroke-width="2.5" opacity="0.15"/>
+          <line id="t13-bm4" class="s-violet" x1="472" y1="90" x2="472" y2="158" stroke-width="2.5" opacity="0.15"/>
+          <line id="t13-bm5" class="s-violet" x1="560" y1="90" x2="560" y2="158" stroke-width="2.5" opacity="0.15"/>
+        </g>
+        <circle id="t13-h0" class="f-gold" cx="120" cy="170" r="13" opacity="0.15"/><circle class="f-gold" cx="120" cy="170" r="6"/>
+        <circle id="t13-h1" class="f-gold" cx="208" cy="170" r="13" opacity="0.15"/><circle class="f-gold" cx="208" cy="170" r="6"/>
+        <circle id="t13-h2" class="f-gold" cx="296" cy="170" r="13" opacity="0.15"/><circle class="f-gold" cx="296" cy="170" r="6"/>
+        <circle id="t13-h3" class="f-gold" cx="384" cy="170" r="13" opacity="0.15"/><circle class="f-gold" cx="384" cy="170" r="6"/>
+        <circle id="t13-h4" class="f-gold" cx="472" cy="170" r="13" opacity="0.15"/><circle class="f-gold" cx="472" cy="170" r="6"/>
+        <circle id="t13-h5" class="f-gold" cx="560" cy="170" r="13" opacity="0.15"/><circle class="f-gold" cx="560" cy="170" r="6"/>
+        <rect class="f-sub" x="60" y="226" width="560" height="30" rx="4"/>
+        <g id="t13-E" opacity="0">
+          <path id="t13-wave" class="s-gold" fill="none" stroke-width="2"/>
+          <text class="lb on-sub" x="340" y="241" text-anchor="middle" dominant-baseline="central">control signals run through the chip's own wiring</text>
+        </g>
+        <text id="t13-count" class="lb-s" x="60" y="282" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><button id="t13-laser" type="button">Laser control</button><button id="t13-elec" type="button">Electronic control</button></div><div class="live"><span id="t13-status"></span> </div>
+<ol class="script" hidden><li>Laser control: beams from optics above are aimed at each ion one by one.</li><li>Laser control: the optics steer a pair of beams onto each ion that needs a gate.</li><li>Electronic control: signals in the chip wiring drive the gates on the ions right above it.</li></ol>
+<figcaption><strong>What to watch.</strong> With laser control, the optics steer a beam onto each ion that needs a gate. With electronic control, signals in the chip wiring (gold) drive the ions right above them, and no gate beams need aiming. The arrows switch between the two, or you can pick one.</figcaption></figure>

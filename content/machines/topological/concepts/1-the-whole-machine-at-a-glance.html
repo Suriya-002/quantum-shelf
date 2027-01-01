@@ -1,0 +1,40 @@
+---
+title: The whole machine at a glance
+mark: 0
+stamp: Step 0 of 17
+group: Part 1 · The idea
+drawings: topological
+---
+
+<p class="core"><b class="label">Core idea</b>From the outside, a topological machine would look like a superconducting one, a chip at the bottom of a dilution fridge. Inside, each qubit is a tiny H-shaped pair of wires, and every operation, gates included, is done by measuring two wire ends at a time.</p>
+<div class="prose">
+<p>Microsoft's design is the furthest along, so this guide follows it. Each H is made of two short wires of indium arsenide, a semiconductor, coated with a superconductor. The coating was aluminum in Microsoft's 2025 chip and lead in its 2026 one. The chip sits in a dilution fridge a few hundredths of a degree above absolute zero, inside a magnet that applies a field of about 2 tesla along the wires.</p>
+<p>Each H holds four special states, one at each tip. They're called Majorana zero modes, and each one is half of an electron's state (step 4). The qubit is stored in how these halves pair up. It's read by connecting a tiny quantum dot to two tips at once and bouncing a microwave signal off the dot (step 9).</p>
+<p>There are no microwave pulses that rotate the qubit, as there are in superconducting and silicon chips. The control electronics send voltage pulses that connect a quantum dot to chosen tips for a measurement, then disconnect it. A sequence of these measurements acts as a gate (step 12). The results go to a classical computer, which keeps track of what they imply.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">If it's a chip in a fridge, how is it different from a superconducting quantum computer?</p><p>In a superconducting chip, each qubit is a circuit whose state lives in one spot, so noise at that spot can change it. Here the state is split between two places micrometers apart, and the hope is that local noise can't change it at all. The two also run gates differently. Superconducting chips rotate qubits with microwave pulses, while this design only measures.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does a working one exist?</p><p>Not one that most physicists accept. Microsoft says its 2025 chip, Majorana 1, holds eight topological qubits, and in June 2026 it showed a second chip, Majorana 2. Critics, including a physicist whose critique Nature published in June 2026, say the data doesn't show that the special states are there. Steps 10 and 14 go through the evidence.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Microsoft says each of its qubits is about a hundredth of a millimeter across, and that its design could fit a million of them on a chip the size of a palm. Majorana 1 has room for eight.</p></aside>
+<figure data-drawing="fig-0" id="fig-0"><svg viewBox="0 0 680 310" role="img" aria-label="Left: a dilution fridge with five cooling stages, a magnet around the chip at the bottom, and two lines running down from the control electronics, one for voltage pulses and one for microwave readout. Right: the chip seen from above, with four H-shaped qubits, small quantum dots beside them and measurement loops that light up one at a time.">
+        <rect class="f-sub" x="36" y="12" width="228" height="40" rx="8"/>
+        <text class="lb-xs on-sub" x="150" y="32" text-anchor="middle" dominant-baseline="central">electronics and classical computer</text>
+        <rect class="f-panel s-line" x="78" y="66" width="144" height="206" rx="14" stroke-width="1"/>
+        <g id="t0-plates"></g>
+        <line class="s-violet" x1="132" y1="52" x2="132" y2="238" stroke-width="2" opacity="0.6"/>
+        <line class="s-ice" x1="168" y1="52" x2="168" y2="238" stroke-width="2" opacity="0.6"/>
+        <rect class="f-heat s-heat" x="92" y="226" width="16" height="36" rx="3" opacity="0.3" stroke-width="1"/>
+        <rect class="f-heat s-heat" x="192" y="226" width="16" height="36" rx="3" opacity="0.3" stroke-width="1"/>
+        <rect class="f-metal s-ink3" x="118" y="238" width="64" height="14" rx="2" stroke-width="1"/>
+        <text class="lb-xs on-metal" x="150" y="245" text-anchor="middle" dominant-baseline="central">chip</text>
+        <text class="lb-xs" x="150" y="288" text-anchor="middle" dominant-baseline="central">magnet, about 2 T along the wires</text>
+        <text class="lb-xs tc-violet" x="126" y="70" text-anchor="end" dominant-baseline="central">pulses</text>
+        <text class="lb-xs tc-ice" x="174" y="70" dominant-baseline="central">readout</text>
+        <line class="s-ink3" x1="182" y1="245" x2="330" y2="196" stroke-width="1" stroke-dasharray="3 4"/>
+        <circle id="t0-pd" class="f-violet" r="4.5" opacity="0"/>
+        <circle id="t0-rd" class="f-ice" r="4.5" opacity="0"/>
+        <rect class="f-panel s-line" x="330" y="12" width="338" height="288" rx="12" stroke-width="1"/>
+        <text class="lb-xs" x="346" y="32" dominant-baseline="central">the chip, seen from above</text>
+        <g id="t0-chip"></g>
+      </svg><div class="live"><span id="t0-status"></span> </div>
+<ol class="script" hidden><li>Left: a dilution fridge with five cooling stages, a magnet around the chip at the bottom, and two lines running down from the control electronics, one for voltage pulses and one for microwave readout.</li><li>A voltage pulse connects a dot to qubit 1's left wire, a Z measurement.</li><li>Measuring qubit 1's left wire, a Z measurement.</li><li>The answer is even, sent up to the classical computer.</li><li>A voltage pulse connects a dot to a pair across qubit 2's top, an X measurement.</li><li>Measuring a pair across qubit 2's top, an X measurement.</li><li>The answer is even, sent up to the classical computer.</li><li>A voltage pulse connects a dot to one tip each of qubits 1 and 2, a joint measurement.</li><li>Measuring one tip each of qubits 1 and 2, a joint measurement.</li><li>The answer is even, sent up to the classical computer.</li></ol>
+<figcaption><strong>What to watch.</strong> On the left, a dilution fridge cools the chip and a magnet around it applies the field. On the right is the chip, with four H-shaped qubits. In each cycle, a voltage pulse (purple) connects a quantum dot to two tips and the lit loop is measured. Then the microwave signal (blue) carries the answer, even or odd, up to the classical computer.</figcaption></figure>

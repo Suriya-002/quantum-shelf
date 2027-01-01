@@ -1,0 +1,26 @@
+---
+title: Where annealing is used today
+mark: 15
+stamp: Step 15 of 16
+group: Quantum annealing, part 2 · Running it on a real machine
+drawings: annealing
+---
+
+<p class="core"><b class="label">Core idea</b>Most commercial use is optimization through hybrid solvers, for problems such as scheduling and logistics. The strongest scientific results are simulations of quantum magnets, where the annealer's own physics matches the problem.</p>
+<div class="prose">
+<p>D-Wave sells cloud access and machines for customers' own sites. Customers report applications in manufacturing schedules, vehicle routing, workforce planning and portfolio selection, nearly all through hybrid solvers.</p>
+<p>In physics, an annealer is a natural simulator of magnetic materials, because its qubits behave like a programmable magnet. D-Wave's papers on coherent dynamics and on transitions between magnetic phases sit here.</p>
+<p>Sampling is another use. Machine-learning researchers have drawn samples from energy-based models with annealers, though classical GPUs remain strong competitors.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is there a killer app yet?</p><p>Not one that's widely accepted. The reported applications are real deployments, and the open question is whether they need the quantum part to work as well as they do.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if a problem is mostly hard rules and little optimizing?</p><p>Then classical constraint solvers are usually very strong, and an annealer adds little.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>D-Wave says customers ran more than 20 million problems on Advantage2 prototypes between 2022 and its 2025 launch, and that its systems run on about 12.5 kilowatts.</p></aside>
+<figure data-drawing="fig-15" id="fig-15"><svg viewBox="0 0 680 240" role="img" aria-label="A row of 24 cars waiting to be painted, in four colors. Every color change costs time to clean the paint guns. An optimizer swaps nearby cars to group colors, and the count of color changes falls.">
+        <text class="lb-s" x="40" y="26" dominant-baseline="central">Cars waiting for the paint shop</text>
+        <text class="lb-xs" x="40" y="44" dominant-baseline="central">each change of color means cleaning the paint guns</text>
+        <g id="a15-cars"></g>
+        <text id="a15-r1" class="lb-s" x="40" y="178" dominant-baseline="central"></text>
+        <text id="a15-r2" class="lb" x="40" y="202" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><button id="a15-new" type="button">New line-up</button></div>
+<ol class="script" hidden><li>A row of 24 cars waiting to be painted, in four colors.</li><li>An optimizer swaps cars that are close in the queue, keeping swaps that group colors and sometimes accepting worse ones early on, as annealing does.</li><li>The count of color changes falls.</li></ol>
+<figcaption><strong>What to watch.</strong> An optimizer swaps cars that are close in the queue, keeping swaps that group colors and sometimes accepting worse ones early on, as annealing does. The count of color changes falls. This is a toy version of the kind of sequencing problem in Ford Otosan's deployment, where rules from several parts of the factory apply at once.</figcaption></figure>

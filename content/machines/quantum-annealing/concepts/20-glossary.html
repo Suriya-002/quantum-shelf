@@ -1,0 +1,42 @@
+---
+title: Glossary
+mark: A–Z
+stamp: Reference
+group: Quantum annealing, part 2 · Running it on a real machine
+---
+
+<dl class="gloss">
+<div><dt>Adiabatic theorem</dt><dd>A rule saying a quantum system stays in its lowest state if its conditions change slowly enough.</dd></div>
+<div><dt>Adiabatic quantum computing</dt><dd>A general form of annealing that, with the right energy terms, can compute anything a gate-based machine can.</dd></div>
+<div><dt>Anneal fraction (s)</dt><dd>How far through the anneal the machine is, from 0 at the start to 1 at the end.</dd></div>
+<div><dt>Avoided crossing</dt><dd>A point where two energy levels approach and then separate without touching, the riskiest moment of an anneal.</dd></div>
+<div><dt>Bias (h)</dt><dd>A number that nudges one spin toward up or down.</dd></div>
+<div><dt>Boltzmann sampling</dt><dd>Drawing answers with low-energy ones favored in a way set by a temperature, useful in some machine-learning models.</dd></div>
+<div><dt>Chain</dt><dd>Several physical qubits linked strongly so they act as one variable.</dd></div>
+<div><dt>Chain break</dt><dd>When the qubits in a chain disagree at the end of a run.</dd></div>
+<div><dt>Coupling (J)</dt><dd>A number that makes a pair of spins prefer to agree, if negative, or disagree, if positive.</dd></div>
+<div><dt>Energy gap</dt><dd>The energy between the lowest state and the next one. Small gaps force slow anneals.</dd></div>
+<div><dt>Energy landscape</dt><dd>The picture of every possible answer as a spot whose height is its cost.</dd></div>
+<div><dt>Freeze-out</dt><dd>The point in an anneal where a qubit's state stops changing because tunneling has become too slow.</dd></div>
+<div><dt>Frustration</dt><dd>When couplings can't all be satisfied at once, which makes landscapes rugged.</dd></div>
+<div><dt>Ground state</dt><dd>The lowest-energy arrangement, which is the best answer.</dd></div>
+<div><dt>Hybrid solver</dt><dd>Software that splits a big problem between classical computers and the annealer.</dd></div>
+<div><dt>Ising model</dt><dd>A model of up-or-down spins with biases and couplings, the only kind of problem an annealer takes directly.</dd></div>
+<div><dt>Landau–Zener formula</dt><dd>The chance that a system jumps to the higher level when crossing an avoided crossing at a given speed.</dd></div>
+<div><dt>Max-Cut</dt><dd>Splitting a network's points into two groups so the most connections cross between them.</dd></div>
+<div><dt>Minor embedding</dt><dd>Mapping a problem's variables onto chains of qubits so every needed connection exists on the chip.</dd></div>
+<div><dt>NP-hard</dt><dd>A class of problems for which no known method solves every instance quickly.</dd></div>
+<div><dt>Parallel tempering</dt><dd>A classical method that runs many copies of a search at different temperatures and swaps them.</dd></div>
+<div><dt>Pause</dt><dd>Holding the anneal fraction fixed for a while partway through.</dd></div>
+<div><dt>Penalty</dt><dd>Extra energy added when an answer breaks a rule, so rule-breaking answers cost more.</dd></div>
+<div><dt>QAOA</dt><dd>The quantum approximate optimization algorithm, which mimics an anneal with alternating gate layers on a gate-based machine.</dd></div>
+<div><dt>Quench</dt><dd>Ending an anneal abruptly to freeze the state at that moment.</dd></div>
+<div><dt>QUBO</dt><dd>Quadratic unconstrained binary optimization, the 0-and-1 version of the Ising model.</dd></div>
+<div><dt>Read</dt><dd>One run of the anneal and the answer it returns. Also called a sample.</dd></div>
+<div><dt>Reverse annealing</dt><dd>Starting from a known answer, partly undoing the anneal and redoing it, to search nearby.</dd></div>
+<div><dt>Scaling advantage</dt><dd>A speedup that grows with problem size, which faster classical hardware alone can't close.</dd></div>
+<div><dt>Simulated annealing</dt><dd>A classical search that accepts uphill moves with a chance set by a falling temperature.</dd></div>
+<div><dt>Spin glass</dt><dd>A magnet with random, frustrated couplings, a standard hard test for annealers.</dd></div>
+<div><dt>Transverse field</dt><dd>The term that mixes 0 and 1 in every qubit, strong at the start of an anneal and gone by the end.</dd></div>
+<div><dt>Tunneling</dt><dd>A quantum state passing through a barrier it lacks the energy to climb.</dd></div>
+</dl>

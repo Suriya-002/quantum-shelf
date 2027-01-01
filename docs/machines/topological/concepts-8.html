@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stray electrons, the weak spot · Topological · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../" data-lesson="Topological, Step 7: Stray electrons" data-path="machines/topological/concepts-8.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Topological</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Topological</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · The idea</li><li><a href="concepts-1.html"><i>0</i>The whole machine at a glance</a></li><li><a href="concepts-2.html"><i>1</i>Store a bit where noise can't reach it</a></li><li><a href="concepts-3.html"><i>2</i>What "topological" means</a></li><li><a href="concepts-4.html"><i>3</i>Anyons, particles that remember swaps</a></li><li><a href="concepts-5.html"><i>4</i>Half an electron at each end of a wire</a></li><li><a href="concepts-6.html"><i>5</i>The recipe for a Majorana wire</a></li><li><a href="concepts-7.html"><i>6</i>A chain of paired halves</a></li><li><a href="concepts-8.html" aria-current="true"><i>7</i>Stray electrons, the weak spot</a></li><li class="heads">Part 2 · Building and using one</li><li><a href="concepts-9.html"><i>8</i>Four halves make one qubit</a></li><li><a href="concepts-10.html"><i>9</i>Reading the even-or-odd count</a></li><li><a href="concepts-11.html"><i>10</i>Two lifetimes, X and Z</a></li><li><a href="concepts-12.html"><i>11</i>What swapping two halves does</a></li><li><a href="concepts-13.html"><i>12</i>Swapping by measuring</a></li><li><a href="concepts-14.html"><i>13</i>The gate swaps can't make</a></li><li><a href="concepts-15.html"><i>14</i>Why it's so hard to prove</a></li><li><a href="concepts-16.html"><i>15</i>Other routes to topological protection</a></li><li><a href="concepts-17.html"><i>16</i>Microsoft's plan to scale</a></li><li><a href="concepts-18.html"><i>17</i>Six kinds of quantum computer compared</a></li><li><a href="concepts-19.html"><i>→</i>Where this leads</a></li><li><a href="concepts-20.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-21.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-22.html"><i></i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 7 of 17</span>
+<p class="kicker">Concepts</p>
+<h1>Stray electrons, the weak spot</h1>
+<p class="core"><b class="label">Core idea</b>The one thing topology can't block is an electron jumping into the wire from outside. That changes the even-or-odd count directly, and the count is the stored bit. Engineers call this quasiparticle poisoning.</p>
+<div class="prose">
+<p>In a superconductor, almost all electrons are bound in pairs. A few are left unpaired, called quasiparticles, and they wander around. If one hops into the Majorana wire, it adds one electron, which flips the parity from even to odd or back. Distance between the ends doesn't help, because the electron simply arrives.</p>
+<p>At the chip's temperature, there should be almost no unpaired electrons, since breaking a pair in aluminum takes far more energy than the heat around. Yet every superconducting device has some anyway, kicked loose by stray infrared light or by radiation, including cosmic rays. The same problem limits superconducting qubits.</p>
+<p>Two defenses help. A larger superconducting gap makes pairs harder to break, and Microsoft's 2026 chip swapped aluminum for lead, whose gap is about four times larger. The qubit can also sit on a small floating island, where adding one electron costs extra charging energy, which keeps stray electrons out.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">If a parity flip is an error, does topology help at all?</p><p>It helps against local noise, the main thing that limits other qubits. Poisoning remains, along with a few smaller leftovers such as the coupling between the ends. Those become specific, known error types, and error correction can catch them if they're rare enough.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">If heat doesn't make the quasiparticles, why does temperature matter?</p><p>Because of the topological gap, which is much smaller than the superconductor's own gap. Heat has to stay well below it, or it would excite the wire directly. That's why these chips run at a few hundredths of a degree above absolute zero.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if a quasiparticle arrives during a gate?</p><p>Then the parity flips partway through and the result comes out wrong. Error correction treats it like any other bit flip. Microsoft says operations take about a microsecond, so with lifetimes of seconds such flips would be very rare, as long as running gates doesn't release new quasiparticles, which hasn't been tested.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>At 50 millikelvin, a typical electron temperature for such chips, heat carries about 4.3 microelectronvolts, about a seventh of the 30-microelectronvolt topological gap of aluminum devices. Measured parity lifetimes went from about 2 milliseconds in Microsoft's 2025 Nature paper to about 22 seconds in its 2026 lead chip.</p></aside>
+<figure data-scene="drawing" data-drawing="fig-7" id="fig-7"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 310" role="img" aria-label="A Majorana wire inside a superconductor. Unpaired electrons wander around it, and when one hops into the wire, the wire's parity flips and a trace below jumps between even and odd. Buttons switch between aluminum and lead, which has far fewer stray electrons.">
+        <rect class="f-metal s-line" x="40" y="20" width="600" height="132" rx="10" opacity="0.5" stroke-width="1"/>
+        <text class="lb-xs" x="54" y="36" dominant-baseline="central">superconductor</text>
+        <rect class="f-violet-soft s-violet" x="170" y="78" width="340" height="18" rx="9" stroke-width="1.5"/>
+        <circle class="f-violet" cx="170" cy="87" r="8"/>
+        <circle class="f-violet" cx="510" cy="87" r="8"/>
+        <text id="t7-par" class="lb-s tc-violet" x="340" y="62" text-anchor="middle" dominant-baseline="central"></text>
+        <circle id="t7-fl" class="f-heat" r="10" opacity="0"/>
+        <g id="t7-qp"></g>
+        <text class="lb-xs" x="72" y="196" text-anchor="end" dominant-baseline="central">even</text>
+        <text class="lb-xs" x="72" y="232" text-anchor="end" dominant-baseline="central">odd</text>
+        <line class="s-line" x1="80" y1="250" x2="640" y2="250" stroke-width="1"/>
+        <path id="t7-tr" class="s-violet" fill="none" stroke-width="2"/>
+        <text class="lb-xs" x="640" y="262" text-anchor="end" dominant-baseline="central">time, sped up</text>
+        <text id="t7-r1" class="lb-s" x="40" y="280" dominant-baseline="central"></text>
+        <text id="t7-r2" class="lb" x="40" y="300" dominant-baseline="central"></text>
+      </svg></div></div></div></div><div class="ctrl"><span aria-label="Superconductor" class="grp" role="group"><button aria-pressed="true" id="t7-m0" type="button">Aluminum</button><button aria-pressed="false" id="t7-m1" type="button">Lead</button></span></div>
+<ol class="script" hidden><li>Orange dots are unpaired electrons wandering in the superconductor around the wire.</li><li>When one hops in, the wire's parity flips and the trace below jumps.</li><li>Switch between aluminum and lead to see how a larger gap cuts the flips.</li></ol>
+<figcaption><strong>What to watch.</strong> Orange dots are unpaired electrons wandering in the superconductor around the wire. When one hops in, the wire's parity flips and the trace below jumps. Switch between aluminum and lead to see how a larger gap cuts the flips. Time is sped up and the rates are illustrative, while the readout gives the measured lifetimes.</figcaption></figure>
+<aside class="recap"><b class="label">So far</b>
+<ol>
+<li>Ordinary qubits keep their state in one place, so local noise can change it.</li>
+<li>A topological qubit would split the state between two distant places, so no local disturbance could read or change it.</li>
+<li>Topological properties are whole-number counts that change only when an energy gap closes.</li>
+<li>Majorana halves are halves of an electron state, sitting at the two ends of a special superconducting wire.</li>
+<li>The wire is a semiconductor coated with a superconductor in a strong field, and it turns topological when its gap closes and reopens.</li>
+<li>Electrons arriving from outside flip the parity directly, and they are the main weak spot.</li>
+</ol>
+</aside>
+<div class="pager"><a class="btn slab" href="concepts-7.html">Step 6: A chain of paired halves</a><a class="btn go slab" href="concepts-9.html">Step 8: Four halves make one qubit <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/topological.js?v=430b1cf9"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+---
+title: A chain of paired halves
+mark: 6
+stamp: Step 6 of 17
+group: Part 1 · The idea
+drawings: topological
+---
+
+<p class="core"><b class="label">Core idea</b>The simplest picture of a topological wire is a chain of sites, each holding two halves. If each half pairs with its partner on the same site, nothing is left over. If each pairs with a half on the next site, one unpaired half is left at each end.</p>
+<div class="prose">
+<p>In 2001, the physicist Alexei Kitaev proposed a toy model that makes Majorana halves easy to see. Imagine a row of sites, each with one electron state written as two halves. Two kinds of bond can link the halves. One kind joins the two halves within a site. The other joins the right half of one site to the left half of the next.</p>
+<p>If the within-site bonds are stronger, every half pairs with its own partner and the chain is ordinary. If the between-site bonds are stronger, the halves pair across sites, and the leftmost and rightmost halves have no partner. Those two loose halves are the Majorana halves, and together they hold one electron state, empty or filled, at zero energy.</p>
+<p>The real wire has no separate sites, and the same thing happens inside it anyway. The gate voltage sets which kind of bond wins, and the field and spin-orbit coupling make the between-site kind possible. Where the two kinds are equally strong, the gap closes, which is the transition from step 5.</p>
+<p>Since 2023, a team at QuTech in Delft has built this model directly, using quantum dots as the sites, linked through a superconductor. In February 2026, it reported reading the parity of a two-site chain in a single shot.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Where is the wrap count from step 2?</p><p>In the chain's math. Plot two numbers that describe the chain's electrons as their wavelength changes, and the curve forms a loop. When between-site bonds win, the loop goes around the origin once, and when within-site bonds win, it doesn't. The small panel on the right of the figure shows that loop. It can switch only by passing through the origin, which is the gap closing.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why is a loose half at the end protected?</p><p>To change the parity, you'd have to change the state that both loose halves share. A disturbance in the middle only shuffles bonds that are already paired, and a disturbance at one end has only half a state to work with. Only something reaching both ends, or an electron arriving from outside, can flip it.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the chain is only two sites long?</p><p>Two sites is the minimum, and the Delft devices work there, but the two halves sit close together. They're protected only at a finely tuned sweet spot. Longer chains protect better. A three-site chain was shown in 2025, and each added site should push the protection up.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>In the 2026 Delft experiment, the two-site chain's parity stayed the same for about 1.85 milliseconds on average before flipping, and each reading took 150 microseconds.</p></aside>
+<figure class="gray" data-drawing="fig-6" id="fig-6"><svg viewBox="0 0 680 290" role="img" aria-label="A chain of six sites, each holding two halves joined by bonds. A slider shifts the bonds from within sites to between sites. When between-site bonds win, the halves at the two ends are left unpaired and glow. A small panel shows a loop that wraps around the origin only in the topological case.">
+        <g id="t6-chain"></g>
+        <text class="lb-xs" x="64" y="152" text-anchor="middle" dominant-baseline="central">one site</text>
+        <line class="s-ink2" x1="44" y1="188" x2="68" y2="188" stroke-width="4"/>
+        <text class="lb-xs" x="76" y="188" dominant-baseline="central">within-site bond</text>
+        <line class="s-violet" x1="200" y1="188" x2="224" y2="188" stroke-width="4"/>
+        <text class="lb-xs" x="232" y="188" dominant-baseline="central">between-site bond</text>
+        <circle class="f-violet" cx="372" cy="188" r="5"/>
+        <text class="lb-xs" x="382" y="188" dominant-baseline="central">unpaired half</text>
+        <rect class="f-panel s-line" x="552" y="32" width="118" height="168" rx="10" stroke-width="1"/>
+        <text class="lb-xs" x="611" y="48" text-anchor="middle" dominant-baseline="central">the wire's loop</text>
+        <line class="s-line" x1="560" y1="118" x2="662" y2="118" stroke-width="1"/>
+        <line class="s-line" x1="611" y1="66" x2="611" y2="170" stroke-width="1"/>
+        <path id="t6-loop" class="s-heat" fill="none" stroke-width="2"/>
+        <circle id="t6-ld" class="f-heat" r="3.5"/>
+        <circle class="f-ink" cx="611" cy="118" r="3"/>
+        <text id="t6-w" class="lb-xs" x="611" y="186" text-anchor="middle" dominant-baseline="central"></text>
+        <text id="t6-r1" class="lb-s" x="40" y="228" dominant-baseline="central"></text>
+        <text id="t6-r2" class="lb" x="40" y="250" dominant-baseline="central"></text>
+        <text id="t6-r3" class="lb" x="40" y="272" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="t6-v">Bonds</label><input id="t6-v" max="1" min="0" step="0.01" type="range" value="0.8"/><output for="t6-v" id="t6-out">mostly between</output></div>
+<ol class="script" hidden><li>Each site (gray oval) holds two halves.</li><li>Drag the slider from within-site bonds toward between-site bonds, or press the arrows.</li><li>When between-site bonds win, the halves at the two ends are left unpaired (glowing) and the cost to switch parity falls toward zero.</li><li>The loop on the right goes around the origin, the dot at its center, only in the topological case.</li></ol>
+<figcaption><strong>What to watch.</strong> Each site (gray oval) holds two halves. Drag the slider from within-site bonds toward between-site bonds, or press the arrows. When between-site bonds win, the halves at the two ends are left unpaired (glowing) and the cost to switch parity falls toward zero. The loop on the right goes around the origin, the dot at its center, only in the topological case.</figcaption></figure>

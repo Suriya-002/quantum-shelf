@@ -1,0 +1,62 @@
+---
+title: Turning the qubit with a tiny delay
+mark: 6
+stamp: Step 6 of 17
+group: Part 1 · How it works
+drawings: photons
+---
+
+<p class="core"><b class="label">Core idea</b>Delaying one path by a tiny fraction of a wavelength changes how a photon's two halves recombine. That one delay can steer the photon to either detector, or anywhere in between, which is a single-qubit gate.</p>
+<div class="prose">
+<p>Light's wave goes up and down as it travels. Where a wave is in that cycle is called its phase. If one half of a photon's wave is delayed by half a wavelength, its ups line up with the other half's downs.</p>
+<p>Now add a second beam splitter that brings the two halves back together, and they interfere. With no delay, they add up toward one output and cancel toward the other, so every photon leaves through the top. Delay one half by half a wavelength and the pattern flips, so every photon leaves through the bottom. In between, the photon splits its chances. This setup, a delay between two beam splitters, is called a Mach-Zehnder interferometer. With one more tunable delay on an output, it can make any single-qubit gate.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">What exactly is a phase?</p><p>It's where a wave is in its up-and-down cycle at a given spot. Two waves with the same phase rise and fall together and add up. Two waves half a cycle apart cancel. A photon's two halves are like two waves, so delaying one half changes whether they add or cancel when they meet again.</p></aside>
+<p>The delay comes from a phase shifter, a short stretch of waveguide where the speed of light can be tuned. The simplest kind is a tiny heater, because warmer material slows light slightly. Faster kinds use a voltage across special materials such as barium titanate, which PsiQuantum uses in its switches.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">How can heat move a photon?</p><p>Heat doesn't push the photon. It changes how fast light travels in that stretch of waveguide, so the half of the wave going through the warm arm falls slightly behind the other half.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the room's temperature drifts?</p><p>Then every arm's delay drifts too, and the gates go wrong. Machines hold the chip at a steady temperature and keep checking and resetting the delays.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>For 1,550-nanometer light inside a chip, half a wavelength of delay is less than a micrometer of extra path, and it's enough to flip every photon from the top output to the bottom one.</p></aside>
+<figure data-drawing="fig-6" id="fig-6"><svg viewBox="0 0 680 320" role="img" aria-label="A Mach-Zehnder interferometer: a photon splits at the first beam splitter, a heater delays the top half, and a second beam splitter recombines the halves before two detectors. A chart shows the chance the top detector clicks as the delay changes, and a circle shows the qubit's arrow turning.">
+        <path id="p6-top" class="wg" d="M30 90 H95 C112 90 116 126 130 126 C144 126 148 90 165 90 H355 C372 90 376 126 390 126 C404 126 408 90 425 90 H450"/>
+        <path id="p6-bot" class="wg" d="M30 170 H95 C112 170 116 134 130 134 C144 134 148 170 165 170 H355 C372 170 376 134 390 134 C404 134 408 170 425 170 H450"/>
+        <rect class="f-violet" x="110" y="116" width="40" height="28" rx="8" opacity="0.15"/>
+        <rect class="f-violet" x="370" y="116" width="40" height="28" rx="8" opacity="0.15"/>
+        <text class="lb-xs" x="130" y="192" text-anchor="middle" dominant-baseline="central">splitter 1</text>
+        <text class="lb-xs" x="390" y="192" text-anchor="middle" dominant-baseline="central">splitter 2</text>
+        <rect id="p6-heat" class="f-heat" x="210" y="80" width="110" height="20" rx="4" opacity="0.2"/>
+        <rect class="s-heat" x="210" y="80" width="110" height="20" rx="4" fill="none" stroke-width="1"/>
+        <text class="lb" x="265" y="64" text-anchor="middle" dominant-baseline="central">heater adds a delay</text>
+        <rect class="f-sub" x="450" y="76" width="32" height="28" rx="5"/>
+        <rect id="p6-f0" class="f-gold" x="450" y="76" width="32" height="28" rx="5" opacity="0"/>
+        <rect class="f-sub" x="450" y="156" width="32" height="28" rx="5"/>
+        <rect id="p6-f1" class="f-gold" x="450" y="156" width="32" height="28" rx="5" opacity="0"/>
+        <text class="lb" x="490" y="90" dominant-baseline="central">top</text>
+        <text class="lb" x="490" y="170" dominant-baseline="central">bottom</text>
+        <g id="p6-ph"></g>
+        <text class="lb-xs" x="605" y="44" text-anchor="middle" dominant-baseline="central">chance of a top click</text>
+        <line class="s-ink3" x1="555" y1="60" x2="555" y2="170" stroke-width="1"/>
+        <line class="s-ink3" x1="555" y1="170" x2="655" y2="170" stroke-width="1"/>
+        <path id="p6-curve" class="s-violet" fill="none" stroke-width="2"/>
+        <circle id="p6-mk" class="f-violet" r="5" cx="555" cy="60"/>
+        <text class="lb-m" x="555" y="184" text-anchor="middle" dominant-baseline="central">0</text>
+        <text class="lb-m" x="605" y="184" text-anchor="middle" dominant-baseline="central">½</text>
+        <text class="lb-m" x="655" y="184" text-anchor="middle" dominant-baseline="central">1</text>
+        <text class="lb-xs" x="605" y="200" text-anchor="middle" dominant-baseline="central">delay, in waves</text>
+        <text class="lb" x="40" y="236" dominant-baseline="central">top</text>
+        <rect class="track" x="100" y="228" width="250" height="16" rx="4"/>
+        <rect id="p6-b0" class="f-gold" x="100" y="228" width="0" height="16" rx="4"/>
+        <text id="p6-t0" class="lb-m" x="360" y="236" dominant-baseline="central">0</text>
+        <text class="lb" x="40" y="266" dominant-baseline="central">bottom</text>
+        <rect class="track" x="100" y="258" width="250" height="16" rx="4"/>
+        <rect id="p6-b1" class="f-gold" x="100" y="258" width="0" height="16" rx="4"/>
+        <text id="p6-t1" class="lb-m" x="360" y="266" dominant-baseline="central">0</text>
+        <circle class="s-ink3" cx="605" cy="262" r="30" fill="none" stroke-width="1"/>
+        <line class="s-ink3" x1="605" y1="232" x2="605" y2="292" stroke-width="0.8" stroke-dasharray="3 3"/>
+        <text class="lb-m" x="605" y="222" text-anchor="middle" dominant-baseline="central">0</text>
+        <text class="lb-m" x="605" y="304" text-anchor="middle" dominant-baseline="central">1</text>
+        <line id="p6-arr" class="s-violet" x1="605" y1="262" x2="605" y2="232" stroke-width="2.5" stroke-linecap="round"/>
+        <circle id="p6-tip" class="f-violet" cx="605" cy="232" r="4"/>
+        <text class="lb-xs" x="566" y="262" text-anchor="end" dominant-baseline="central">the qubit's arrow</text>
+      </svg><div class="ctrl"><label for="p6-d">Delay in the top arm</label><input id="p6-d" max="1" min="0" step="0.01" type="range" value="0.25"/><output for="p6-d" id="p6-out">0.25 wave</output></div><div class="live"><span id="p6-status"></span> </div>
+<ol class="script" hidden><li>A Mach-Zehnder interferometer: a photon splits at the first beam splitter, a heater delays the top half, and a second beam splitter recombines the halves before two detectors.</li><li>A photon splits at the first beam splitter, the heater (orange) delays the top half, and the second beam splitter recombines the halves.</li><li>Drag the slider to change the delay. With a delay of 0.00 wave, the top detector should click 100% of the time.</li><li>The chart shows the chance of the top detector clicking, and the counts follow it. With a delay of 0.50 wave, the top detector should click 0% of the time.</li><li>The circle shows the same thing as the qubit's arrow turning from 0 toward 1. With a delay of 1.00 wave, the top detector should click 100% of the time.</li></ol>
+<figcaption><strong>What to watch.</strong> A photon splits at the first beam splitter, the heater (orange) delays the top half, and the second beam splitter recombines the halves. Drag the slider to change the delay. The chart shows the chance of the top detector clicking, and the counts follow it. The circle shows the same thing as the qubit's arrow turning from 0 toward 1.</figcaption></figure>

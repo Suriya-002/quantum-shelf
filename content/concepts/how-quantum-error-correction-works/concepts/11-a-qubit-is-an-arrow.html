@@ -1,0 +1,41 @@
+---
+title: A qubit is an arrow
+mark: 10
+stamp: Step 10 of 26
+group: Part 3 · Why qubits need something new
+drawings: qec
+---
+
+<section class="partline" id="part-3">
+<p class="eyebrow">Part 3</p>
+<h2 id="h-p3">Why qubits need something new</h2>
+<p class="lede">Copies and votes work for ordinary bits. Qubits break both halves of that trick, so these steps build a new one, piece by piece, until it fixes every kind of single mistake.</p>
+</section>
+<p class="core"><b class="label">Core idea</b>A bit is either 0 or 1. A qubit can hold some amount of 0 and some amount of 1 at the same time. Picture it as an arrow. Measuring it gives 0 or 1, with chances equal to those two amounts multiplied by themselves.</p>
+<div class="prose">
+<p>Draw two lines at a right angle, one pointing right and labeled 0, one pointing up and labeled 1. A qubit is an arrow of length 1 that starts where the lines meet. Pointing straight right, the qubit is 0, and pointing straight up, it's 1. Anywhere in between, it's a mix of both, called a superposition.</p>
+<p>The arrow's shadow on the 0 line is the amount of 0, which we'll call a. Its shadow on the 1 line is the amount of 1, called b. When you measure the qubit, it gives 0 with chance a × a, written a², or 1 with chance b². After that, the arrow points at whichever answer came out, and the mix is gone.</p>
+<p>An amount can also be negative, when the arrow points below the 0 line. Squaring a negative number gives a positive one, so the chances look the same. But the sign changes how the qubit behaves later in a program. That sign is called the phase, and it becomes very important in step 13.</p>
+<aside class="derive"><b class="label">Work it out</b><p class="q">Why the chances are the amounts squared</p>
+<ol>
+<li>The squaring rule is one of the basic laws of quantum physics, and experiments confirm it again and again. You can still check that squares are exactly what's needed.</li>
+<li>The arrow has length 1, and its two shadows a and b are the short sides of a right triangle whose long side is the arrow.</li>
+<li>The Pythagorean rule says the two short sides squared add up to the long side squared, so a² + b² = 1² = 1.</li>
+<li>Chances must always add up to 100%, which is 1. The squares a² and b² do that for every direction the arrow can point.</li>
+</ol>
+<p class="formula">chance of 0 = a²    chance of 1 = b²    a² + b² = 1</p>
+<ol start="5">
+<li>Try a = 0.8 and b = 0.6. Then a² = 0.64 and b² = 0.36, which add to 1. Measuring gives 0 about 64% of the time and 1 about 36% of the time.</li>
+</ol>
+</aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is a qubit really a flat arrow?</p><p>Real qubits need a slightly richer picture, an arrow that can point anywhere on a globe. Everything in this guide works the same way on the flat version, so we'll keep it flat.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the arrow points exactly halfway?</p><p>Then a and b are both about 0.707, because 0.707 × 0.707 is about 0.5. The qubit gives 0 or 1 half the time each, like a fair coin.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>An arrow tilted 30 degrees away from 0 has amounts of about 0.87 and 0.5, so it gives 0 about 75% of the time and 1 about 25% of the time.</p></aside>
+<figure class="red" data-drawing="fig-4" id="fig-4"><svg viewBox="0 0 680 300" role="img" aria-label="A qubit drawn as an arrow of length 1 between a line labeled 0 and a line labeled 1. Its shadows on the two lines are the amounts a and b. Bars show the chances of measuring 0 and 1, which are a squared and b squared. A measure button measures 100 fresh copies and counts the results.">
+        <g id="a4-g"></g>
+        <text id="a4-r1" class="lb-s" x="40" y="262" dominant-baseline="central"></text>
+        <text id="a4-r2" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="a4-v">Arrow angle</label><input id="a4-v" max="180" min="-180" step="1" type="range" value="30"/><output for="a4-v" id="a4-out">30°</output><button id="a4-m" type="button">Measure 100 times</button></div>
+<ol class="script" hidden><li>The dashed lines are its shadows, a and b.</li><li>The bars show the chances a² and b², which always add up to 100%.</li><li>Point the arrow below the 0 line and b turns negative while the chances stay the same, which is the phase.</li><li>Press the button to measure 100 freshly prepared qubits and compare the counts with the bars.</li></ol>
+<figcaption><strong>What to watch.</strong> Drag the angle, or press the arrows. The dashed lines are its shadows, a and b. The bars show the chances a² and b², which always add up to 100%. Point the arrow below the 0 line and b turns negative while the chances stay the same, which is the phase. Press the button to measure 100 freshly prepared qubits and compare the counts with the bars.</figcaption></figure>

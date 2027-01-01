@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice, part 10 · Superconducting · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Superconducting</a><span aria-hidden="true">›</span><span>Practice</span></nav><p class="title">Superconducting</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Practice, part 10</p><ol><li><a href="#practice-sums"><i></i>Practice sums</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html" aria-current="page"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 10 of 14</span>
+<p class="kicker">Practice</p>
+<h1>Flipping the qubit with microwave pulses</h1>
+<h2 id="practice-sums">Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A pulse has strength Ω/2π = 25 MHz. How long are its π pulse and its π/2 pulse?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>By (15), t<sub>π</sub> = 1 ÷ (2 × 25 × 10⁶) = 1 ÷ (5 × 10⁷) = 2.0 × 10⁻⁸ s = 20 ns.</li><li>By (16), t<sub>π/2</sub> = 20 ÷ 2 = 10 ns.</li></ol><p><span class="gk">Answer</span> 20 ns and 10 ns.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>A pulse turns the arrow by Ωt = π ÷ 3, which is 60°. What is the chance of reading 1?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Half the angle is 30°.</li><li>sin 30° = 0.5, so by (13) P₁ = 0.5² = 0.25.</li><li>Check with (7), (1 − cos 60°) ÷ 2 = (1 − 0.5) ÷ 2 = 0.25 ✔</li></ol><p><span class="gk">Answer</span> 0.25, so one shot in four reads 1.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A qubit's π pulse lasts 32 ns. Find its strength Ω/2π, and the chance of reading 1 after only 8 ns.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Turn (15) around. Multiply both sides by Ω/2π and divide both sides by t<sub>π</sub>, so Ω/2π = 1 ÷ (2t<sub>π</sub>) = 1 ÷ (2 × 32 × 10⁻⁹) = 1.56 × 10⁷ Hz = 15.6 MHz.</li><li>8 ns is a quarter of 32 ns, so the arrow turns a quarter of π, Ωt = π ÷ 4 = 45°.</li><li>Half of that is 22.5°, and sin 22.5° = 0.3827.</li><li>P₁ = 0.3827² = 0.146.</li></ol><p><span class="gk">Answer</span> 15.6 MHz, and P₁ = 0.146, about 15%.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A Rabi sweep with a fixed length finds its first peak at amplitude A<sub>π</sub> = 0.40. Find P₁ at amplitudes 0.20, 0.60 and 0.80.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>By (20), P₁ = sin²(π × A ÷ 0.80).</li><li>A = 0.20 turns the arrow π × 0.20 ÷ 0.40 = π ÷ 2, so P₁ = sin²45° = 0.5.</li><li>A = 0.60 turns it 3π ÷ 2, so P₁ = sin²135° = 0.7071² = 0.5.</li><li>A = 0.80 turns it 2π, a full turn, so P₁ = sin²180° = 0.</li></ol><p><span class="gk">Answer</span> 0.5, 0.5 and 0. P₁ rises to 1 at 0.40 and falls back to 0 at 0.80.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>A qubit has α = −200 MHz. Its designers want the pulse spread to be at most a fifth of |α|. Find the shortest allowed π pulse, and the strength Ω/2π it needs.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>A fifth of |α| is 200 ÷ 5 = 40 MHz.</li><li>By (18), 1 ÷ τ must be at most 40 × 10⁶, so τ is at least 1 ÷ (40 × 10⁶) = 2.5 × 10⁻⁸ s = 25 ns.</li><li>A π pulse of 25 ns needs, by (15), Ω/2π = 1 ÷ (2 × 25 × 10⁻⁹) = 2.0 × 10⁷ Hz = 20 MHz.</li></ol><p><span class="gk">Answer</span> At least 25 ns, with Ω/2π = 20 MHz. That matches the 25 ns pulses of Google's Willow.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>A π/2 pulse gives P₁ = 0.5. Does a pulse three times as long give 3 × 0.5 = 1.5?
+        </p>
+<details><summary class="tag">Show solution</summary><p>No. A chance can never be bigger than 1. Chances don't add. Angles do. Three π/2 pulses turn the arrow 3π ÷ 2, which is 270°. That takes it past the bottom and back up to the middle on the other side, so by (13) P₁ = sin²135° = 0.5 again. Two π/2 pulses make a π pulse with P₁ = 1, and that happens to equal 0.5 + 0.5, which is why the wrong idea is tempting.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>A pulse at exactly f₀₁ turns the qubit's arrow at a steady rate Ω, from 0 at the top toward 1 at the bottom.</li>
+<li>The height is z = cos(Ωt) and P₁ = (1 − z) ÷ 2, which the half-angle rule turns into P₁ = sin²(Ωt ÷ 2).</li>
+<li>A π pulse lasts t<sub>π</sub> = 1 ÷ (2 × Ω/2π) and flips the qubit. A π/2 pulse lasts half as long and makes an even mix.</li>
+<li>A pulse of length τ spreads about 1 ÷ τ in frequency, which must stay well below |α|, so pulses last about 20 to 50 ns.</li>
+<li>A Rabi sweep finds the strength, and a Ramsey test finds the exact frequency from a wobble that repeats every 1 ÷ δ.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Forgetting the half. P₁ = sin²(Ωt ÷ 2), so a half turn, Ωt = π, gives sin²90° = 1.</li>
+<li>Mixing Ω and Ω/2π. Ω is in radians per second, Ω/2π in turns per second, so t<sub>π</sub> = π ÷ Ω = 1 ÷ (2 × Ω/2π).</li>
+<li>Adding chances instead of angles. Pulses add their turns, and the chance comes from the total turn.</li>
+</ul>
+</aside>
+<div class="pager"><a class="btn slab" href="examples-10.html">Worked examples</a><a class="btn go slab" href="maths-11.html">The maths, part 11 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 10</p><ul><li><a href="maths-10.html#r-1"><span>frequency of the pulse = <i>f</i><sub>01</sub></span><i>(1)</i></a></li><li><a href="maths-10.html#r-2"><span><i>f</i><sub>12</sub> = <i>f</i><sub>01</sub> + <i>α</i></span><i>(2)</i></a></li><li><a href="maths-10.html#r-3"><span><i>z</i> = cos <i>θ</i></span><i>(3)</i></a></li><li><a href="maths-10.html#r-4"><span><i>θ</i> = <i>Ω</i> × <i>t</i></span><i>(4)</i></a></li><li><a href="maths-10.html#r-5"><span><i>z</i> = cos(<i>Ωt</i>)</span><i>(5)</i></a></li><li><a href="maths-10.html#r-6"><span><i>P</i><sub>1</sub> = <span class="fr"><span>1 − <i>z</i></span><span>2</span></span>,&nbsp;&nbsp;&nbsp; <i>P</i><sub>0</sub> = <span class="fr"><span>1 + <i>z</i></span><span>2</span></span></span><i>(6)</i></a></li><li><a href="maths-10.html#r-7"><span><i>P</i><sub>1</sub> = <span class="fr"><span>1 − cos(<i>Ωt</i>)</span><span>2</span></span></span><i>(7)</i></a></li><li><a href="maths-10.html#r-8"><span>sideways = sin <i>θ</i>,&nbsp;&nbsp;&nbsp; down = 1 − cos <i>θ</i></span><i>(8)</i></a></li><li><a href="maths-10.html#r-9"><span>chord<sup>2</sup> = sin<sup>2</sup><i>θ</i> + (1 − cos <i>θ</i>)<sup>2</sup></span><i>(9)</i></a></li><li><a href="maths-10.html#r-10"><span>chord<sup>2</sup> = 2 − 2 cos <i>θ</i></span><i>(10)</i></a></li><li><a href="maths-10.html#r-11"><span>chord = 2 sin<span class="br">(</span><span class="fr"><span><i>θ</i></span><span>2</span></span><span class="br">)</span>,&nbsp;&nbsp;&nbsp; so&nbsp;&nbsp; chord<sup>2</sup> = 4 sin<sup>2</sup><span class="br">(</span><span class="fr"><span><i>θ</i></span><span>2</span></span><span class="br">)</span></span><i>(11)</i></a></li><li><a href="maths-10.html#r-12"><span>1 − cos <i>θ</i> = 2 sin<sup>2</sup><span class="br">(</span><span class="fr"><span><i>θ</i></span><span>2</span></span><span class="br">)</span></span><i>(12)</i></a></li><li><a href="maths-10.html#r-13"><span><i>P</i><sub>1</sub> = sin<sup>2</sup><span class="br">(</span><span class="fr"><span><i>Ωt</i></span><span>2</span></span><span class="br">)</span></span><i>(13)</i></a></li><li><a href="maths-10.html#r-14"><span><i>t</i><sub>π</sub> = <span class="fr"><span>π</span><span><i>Ω</i></span></span></span><i>(14)</i></a></li><li><a href="maths-10.html#r-15"><span><i>t</i><sub>π</sub> = <span class="fr"><span>π</span><span>2π × (<i>Ω</i>/2π)</span></span> = <span class="fr"><span>1</span><span>2 × (<i>Ω</i>/2π)</span></span></span><i>(15)</i></a></li><li><a href="maths-10.html#r-16"><span><i>t</i><sub>π/2</sub> = <span class="fr"><span><i>t</i><sub>π</sub></span><span>2</span></span>,&nbsp;&nbsp;&nbsp; <i>P</i><sub>1</sub> = sin<sup>2</sup>45° = <span class="fr"><span>1</span><span>2</span></span></span><i>(16)</i></a></li><li><a href="maths-10.html#r-17"><span>angle turned = <i>Ω</i> × <i>t</i>,&nbsp;&nbsp; with <i>Ω</i> in step with <i>A</i></span><i>(17)</i></a></li><li><a href="maths-10.html#r-18"><span>spread of a pulse ≈ <span class="fr"><span>1</span><span><i>τ</i></span></span></span><i>(18)</i></a></li><li><a href="maths-10.html#r-19"><span><span class="fr"><span>1</span><span><i>τ</i></span></span> ≪ |<i>α</i>|,&nbsp;&nbsp;&nbsp; so&nbsp;&nbsp; <i>τ</i> ≫ <span class="fr"><span>1</span><span>|<i>α</i>|</span></span></span><i>(19)</i></a></li><li><a href="maths-10.html#r-20"><span><i>P</i><sub>1</sub> = sin<sup>2</sup><span class="br">(</span><span class="fr"><span>π<i>A</i></span><span>2<i>A</i><sub>π</sub></span></span><span class="br">)</span></span><i>(20)</i></a></li><li><a href="maths-10.html#r-21"><span>time for one wobble = <span class="fr"><span>1</span><span><i>δ</i></span></span></span><i>(21)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+</body>
+</html>

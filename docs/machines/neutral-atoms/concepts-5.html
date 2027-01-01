@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exactly one atom in each spot · Neutral atoms · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../" data-lesson="Neutral atoms, Step 4: Exactly one atom in each spot" data-path="machines/neutral-atoms/concepts-5.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Neutral atoms</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Neutral atoms</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · How it works</li><li><a href="concepts-1.html"><i>0</i>The whole machine at a glance</a></li><li><a href="concepts-2.html"><i>1</i>A cloud of very cold atoms</a></li><li><a href="concepts-3.html"><i>2</i>Holding an uncharged atom with light</a></li><li><a href="concepts-4.html"><i>3</i>Thousands of tweezers from one laser</a></li><li><a href="concepts-5.html" aria-current="true"><i>4</i>Exactly one atom in each spot</a></li><li><a href="concepts-6.html"><i>5</i>The qubit inside a neutral atom</a></li><li><a href="concepts-7.html"><i>6</i>Changing qubits with microwaves and light</a></li><li><a href="concepts-8.html"><i>7</i>Rydberg atoms: swelling atoms so they can talk</a></li><li><a href="concepts-9.html"><i>8</i>The two-qubit gate</a></li><li><a href="concepts-10.html"><i>9</i>Reading the answer: is the atom still there?</a></li><li><a href="concepts-11.html"><i>10</i>Why atoms forget, and why they vanish</a></li><li><a href="concepts-12.html"><i>11</i>One full run, start to finish</a></li><li class="heads">Part 2 · Going deeper</li><li><a href="concepts-13.html"><i>12</i>Moving qubits in the middle of a program</a></li><li><a href="concepts-14.html"><i>13</i>Refilling atoms while the machine runs</a></li><li><a href="concepts-15.html"><i>14</i>Error correction, and errors that announce themselves</a></li><li><a href="concepts-16.html"><i>15</i>Analog mode: the same atoms as a simulator</a></li><li><a href="concepts-17.html"><i>16</i>What stops the arrays from growing</a></li><li><a href="concepts-18.html"><i>17</i>Three kinds of quantum computer compared</a></li><li><a href="concepts-19.html"><i>→</i>Where this leads</a></li><li><a href="concepts-20.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-21.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-22.html"><i></i>Sources for the numbers</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 4 of 17</span>
+<p class="kicker">Concepts</p>
+<h1>Exactly one atom in each spot</h1>
+<p class="core"><b class="label">Core idea</b>The tweezers dip into the cold cloud and catch atoms at random, and each spot ends up with one atom or none. A camera checks which spots are full, and moving tweezers carry atoms into the gaps.</p>
+<div class="prose">
+<p>When the cloud from step 1 overlaps the grid of tweezers, atoms fall into the spots at random. Some spots catch one atom. Others catch none, or several.</p>
+<p>Two atoms can't share a spot for long. Under the cooling light they collide, and the collision releases enough energy to throw both out. With three atoms, a pair leaves and one stays. A moment later every spot holds exactly one atom or none, roughly half and half, and nobody gets to choose which.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why not just drop exactly one atom into each spot?</p><p>Nobody can aim one atom at one spot from a cloud of millions. Loading is random, and the pair collisions make sure no spot keeps more than one atom. The price is that roughly half the spots end up empty, so machines make about twice as many spots as they need and fill the gaps afterwards.</p></aside>
+<p>Then the camera takes a picture. Software finds the gaps and plans a set of moves, and a moving tweezer picks up spare atoms and drops them into the empty spots. A second picture checks the result. A few tens of milliseconds after loading, the pattern is complete, with an atom in every spot that's needed. Teams at Harvard and near Paris first showed this in 2016.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">How does the camera see atoms that are invisible?</p><p>The cooling light makes every atom glow faintly, and a very sensitive camera looking through the lens sees each one as a small bright dot. A picture takes a few milliseconds. The glow is near-infrared and far too dim for your eye, so you couldn't see the atoms even if you looked straight into the box.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if two atoms land in the same spot?</p><p>They knock each other out together, so that spot ends up empty. With three, two leave and one stays. A spot never keeps two.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if there aren't enough atoms to fill the pattern?</p><p>Then that attempt fails, and the machine simply loads again, which takes a fraction of a second. Making extra spots keeps this rare. The animation sometimes shows it happening.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Can a moving tweezer drop its atom?</p><p>Sometimes. Each move succeeds about 99% of the time. A move that's too sudden shakes the atom loose, so moves speed up and slow down smoothly. The check picture catches any dropped atom, and the machine fixes the gap or starts over.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>On QuEra's Aquila machine, each spot catches an atom about 60% of the time, so it uses about 600 spots to fill a 256-atom pattern. In 2026, Tsinghua's team reported rearranging an array of about 10,000 atoms in under 20 milliseconds.</p></aside>
+<figure data-scene="drawing" data-drawing="fig-4" id="fig-4"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 336" role="img" aria-label="A grid of 60 tweezer spots. Atoms fall in at random, pairs knock each other out, and a camera checks which spots hold an atom. A moving tweezer then carries spare atoms into the gaps inside a dashed target area of 24 spots.">
+        <text id="n4-fill" class="lb-s" x="40" y="22" dominant-baseline="central">Spots with an atom: 0 of 60</text>
+        <text id="n4-target" class="lb-s" x="640" y="22" text-anchor="end" dominant-baseline="central">Target: 0 of 24 filled</text>
+        <rect class="s-ink2" x="202" y="90" width="276" height="160" rx="8" fill="none" stroke-width="1.4" stroke-dasharray="6 5"/>
+        <g id="n4-sites"></g>
+        <g id="n4-fx"></g>
+        <g id="n4-atoms"></g>
+        <circle id="n4-tw" class="s-heat" cx="340" cy="300" r="12" fill="none" stroke-width="2.5" opacity="0"/>
+        <rect class="s-ink2" x="40" y="311" width="20" height="14" rx="3" fill="none" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text class="lb" x="66" y="318" dominant-baseline="central">target pattern</text>
+        <circle class="f-gold" cx="196" cy="318" r="5.5"/><text class="lb" x="208" y="318" dominant-baseline="central">atom</text>
+        <circle class="s-heat" cx="272" cy="318" r="8" fill="none" stroke-width="2.2"/><text class="lb" x="286" y="318" dominant-baseline="central">moving tweezer</text>
+        <circle class="s-heat" cx="420" cy="318" r="7" fill="none" stroke-width="1.5" stroke-dasharray="2 2"/><text class="lb" x="434" y="318" dominant-baseline="central">pair knocked out</text>
+      </svg></div></div></div></div><div class="ctrl"><button id="n4-again" type="button">Load again</button></div><div class="live"><span id="n4-status"></span> </div>
+<ol class="script" hidden><li>A grid of 60 tweezer spots.</li><li>Tweezers dip into the cloud and catch atoms at random. Some spots catch several.</li><li>Where atoms share a spot, they collide and get thrown out in pairs.</li><li>The camera photographs the array. Every spot now holds one atom or none.</li><li>The moving tweezer carries spare atoms into the gaps in the target pattern.</li><li>A second picture confirms that every target spot holds exactly one atom.</li></ol>
+<figcaption><strong>What to watch.</strong> Atoms fall into the spots at random. Where two or more land together, pairs get knocked out in a flash. The camera then checks the array, and the moving tweezer (orange ring) carries spare atoms into the gaps inside the dashed target. Now and then there aren't enough atoms, and the machine starts over.</figcaption></figure>
+<div class="pager"><a class="btn slab" href="concepts-4.html">Step 3: Thousands of tweezers from one laser</a><a class="btn go slab" href="concepts-6.html">Step 5: The qubit inside a neutral atom <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/neutral-atoms.js?v=f624e2f8"></script>
+</body>
+</html>

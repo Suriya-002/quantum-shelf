@@ -1,0 +1,52 @@
+---
+title: Photons ignore each other, which makes gates hard
+mark: 8
+stamp: Step 8 of 17
+group: Part 1 · How it works
+drawings: photons
+---
+
+<p class="core"><b class="label">Core idea</b>Two-qubit gates need qubits to affect each other, and photons almost never do. Their one social habit is that identical photons meeting at a beam splitter always leave together, and photonic machines build everything on it.</p>
+<div class="prose">
+<p>Shine two flashlight beams across each other and they pass straight through. Photons carry no charge and don't push on each other, which is one reason they keep their quantum states so well. It also means a photonic machine has no built-in way to make two qubits interact, the problem neutral atoms solved by swelling into Rydberg atoms.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Two beams of light really just pass through each other?</p><p>Almost perfectly. Light can scatter off light, but it's so rare that it was only seen directly in 2017, in high-energy particle collisions at CERN. For a quantum computer, photons crossing paths do nothing to each other.</p></aside>
+<p>Photons do have one effect on each other, and it comes from interference. Send two identical photons into a beam splitter at the same moment, one from each side. You might expect them to go their separate ways half the time. They never do. The two ways they could split up cancel each other out exactly, so both photons always leave through the same output, at random which one. This is the Hong-Ou-Mandel effect, discovered in 1987.</p>
+<p>The effect only works if the photons can't be told apart, with the same color, shape, timing and polarization. Make them slightly different and they start splitting up again. That's why sources have to make near-identical photons, and why every path on the chip has to be length-matched.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Then how does a photonic machine entangle anything?</p><p>By combining that interference with measurement. When photons meet at beam splitters and some of them are then detected, the pattern of clicks can leave the remaining photons entangled. Step 9 shows the main way it's done, called fusion.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">How precisely do the photons need to arrive together?</p><p>Their wave packets have to overlap almost completely, so the paths they travel must match to a small fraction of one wave packet's length. Drag the slider in the animation to see how quickly the effect fades as one photon falls behind.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>PsiQuantum reports that two photons from separate sources split up only about 0.25% of the time, instead of the 50% you'd see with photons that could be told apart.</p></aside>
+<figure data-drawing="fig-8" id="fig-8"><svg viewBox="0 0 680 316" role="img" aria-label="Left: two photons reach a beam splitter from opposite sides and go to two detectors. When they arrive together, they always leave together. Right: a chart of the chance they split up as one photon arrives later, dipping from 50% to almost zero when they overlap.">
+        <line class="wg" x1="40" y1="76" x2="190" y2="150"/>
+        <line class="wg" x1="40" y1="224" x2="190" y2="150"/>
+        <line class="wg" x1="190" y1="150" x2="320" y2="86"/>
+        <line class="wg" x1="190" y1="150" x2="320" y2="214"/>
+        <rect class="f-violet s-violet" x="176" y="136" width="28" height="28" rx="3" transform="rotate(45 190 150)" opacity="0.35" stroke-width="1"/>
+        <text class="lb" x="190" y="108" text-anchor="middle" dominant-baseline="central">beam splitter</text>
+        <text class="lb" x="40" y="58" dominant-baseline="central">photon A</text>
+        <text class="lb" x="40" y="244" dominant-baseline="central">photon B</text>
+        <rect class="f-sub" x="320" y="72" width="32" height="28" rx="5"/>
+        <rect id="p8-f0" class="f-gold" x="320" y="72" width="32" height="28" rx="5" opacity="0"/>
+        <rect class="f-sub" x="320" y="200" width="32" height="28" rx="5"/>
+        <rect id="p8-f1" class="f-gold" x="320" y="200" width="32" height="28" rx="5" opacity="0"/>
+        <text id="p8-n0" class="lb-s on-sub" x="336" y="86" text-anchor="middle" dominant-baseline="central"></text>
+        <text id="p8-n1" class="lb-s on-sub" x="336" y="214" text-anchor="middle" dominant-baseline="central"></text>
+        <g id="p8-ph"></g>
+        <text id="p8-c1" class="lb" x="40" y="280" dominant-baseline="central"></text>
+        <text id="p8-c2" class="lb-s" x="40" y="302" dominant-baseline="central"></text>
+        <text class="lb-s" x="390" y="24" dominant-baseline="central">Chance the two photons split up</text>
+        <line class="s-ink3" x1="400" y1="60" x2="400" y2="230" stroke-width="1"/>
+        <line class="s-ink3" x1="400" y1="230" x2="650" y2="230" stroke-width="1"/>
+        <line class="s-ink3" x1="400" y1="70" x2="650" y2="70" stroke-width="1" stroke-dasharray="3 3"/>
+        <text class="lb-xs" x="646" y="60" text-anchor="end" dominant-baseline="central">50% if they can be told apart</text>
+        <text class="lb-m" x="394" y="230" text-anchor="end" dominant-baseline="central">0%</text>
+        <path id="p8-curve" class="s-violet" fill="none" stroke-width="2"/>
+        <circle id="p8-mk" class="f-violet" r="5" cx="525" cy="229"/>
+        <text class="lb-m" x="400" y="246" text-anchor="middle" dominant-baseline="central">−3</text>
+        <text class="lb-m" x="525" y="246" text-anchor="middle" dominant-baseline="central">0</text>
+        <text class="lb-m" x="650" y="246" text-anchor="middle" dominant-baseline="central">+3</text>
+        <text class="lb-xs" x="525" y="264" text-anchor="middle" dominant-baseline="central">how much later photon B arrives, in photon lengths</text>
+        <text id="p8-read" class="lb" x="525" y="292" text-anchor="middle" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="p8-g">Arrival gap</label><input id="p8-g" max="3" min="-3" step="0.1" type="range" value="0"/><output for="p8-g" id="p8-out">0</output></div>
+<ol class="script" hidden><li>Left: two photons reach a beam splitter from opposite sides and go to two detectors.</li><li>When they arrive together, they always leave together, through one output or the other.</li><li>Drag the slider to make photon B arrive later. The chart shows the chance they split up, which is 50% when they can be told apart and almost zero when they overlap.</li><li>That dip is the Hong-Ou-Mandel effect.</li></ol>
+<figcaption><strong>What to watch.</strong> Two photons arrive at the beam splitter from opposite sides. When they arrive together, they always leave together, through one output or the other. Drag the slider to make photon B arrive later. The chart shows the chance they split up, which is 50% when they can be told apart and almost zero when they overlap. That dip is the Hong-Ou-Mandel effect.</figcaption></figure>

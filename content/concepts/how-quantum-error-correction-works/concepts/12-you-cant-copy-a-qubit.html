@@ -1,0 +1,36 @@
+---
+title: You can't copy a qubit
+mark: 11
+stamp: Step 11 of 26
+group: Part 3 · Why qubits need something new
+drawings: qec
+---
+
+<p class="core"><b class="label">Core idea</b>No machine can copy a qubit whose state it doesn't know. So the copy-and-vote trick from step 8 can't be used as it is. Error correction needs a different way to spread information out, and there is one.</p>
+<div class="prose">
+<p>This rule is called the no-cloning theorem, and it was proved in 1982. It applies to every possible machine, however clever.</p>
+<p>There's a loophole, and error correction lives in it. You can't turn a·0 + b·1 into three separate copies. You can turn it into the three-qubit state a·000 + b·111, where all three qubits share one mix. It looks like copies, yet it's one object spread over three places. Measure any one of the three and the other two instantly agree with it.</p>
+<aside class="derive"><b class="label">Work it out</b><p class="q">A short proof that copying is impossible</p>
+<ol>
+<li>Suppose a copier works on plain inputs. It turns 0 into 00 and 1 into 11.</li>
+<li>Quantum machines treat each part of a mix separately and keep the amounts, the way a recipe gets applied to each ingredient. So when you feed in a·0 + b·1, the machine must give out a·00 + b·11.</li>
+<li>A true copy would be two separate qubits, each a·0 + b·1. Multiply out the brackets, just like (x + y)(x + y) in math class.</li>
+</ol>
+<p class="formula">(a·0 + b·1)(a·0 + b·1) = a²·00 + ab·01 + ab·10 + b²·11</p>
+<ol start="4">
+<li>Compare the two. The machine's output has no 01 part and no 10 part. The true copy has an amount ab of each.</li>
+<li>They can match only if ab = 0, which means a = 0 or b = 0. That's a plain 0 or a plain 1, with no mix at all.</li>
+<li>So no machine copies a mix. A machine that copies plain 0s and 1s turns a mix into the shared state a·00 + b·11 instead, and that's exactly what codes use.</li>
+</ol>
+</aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Isn't a·000 + b·111 just three copies anyway?</p><p>With many real copies, you could measure them one at a time and slowly learn a and b. With the shared state, the first measurement decides everything, and you only ever see 000 or 111. The information belongs to the group as a whole.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if I already know what state the qubit is in?</p><p>Then you can make as many as you like, by preparing fresh ones from scratch. The rule only forbids copying states you don't know, which is what a computer's qubits hold in the middle of a calculation.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>For a 50/50 qubit, two true copies would show 01 or 10 half of the time. The shared state a·00 + b·11 never shows 01 or 10 at all.</p></aside>
+<figure class="red" data-drawing="fig-5" id="fig-5"><svg viewBox="0 0 680 300" role="img" aria-label="Two bar charts for the four results 00, 01, 10 and 11. On the left, what two true copies of the qubit would give. On the right, what any real machine can make, the shared state, which never gives 01 or 10. A slider sets the qubit, and the two charts match only when it's a plain 0 or a plain 1.">
+        <g id="a5-g"></g>
+        <text id="a5-r1" class="lb-s" x="40" y="262" dominant-baseline="central"></text>
+        <text id="a5-r2" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="a5-v">The qubit to copy</label><input id="a5-v" max="90" min="0" step="1" type="range" value="45"/><output for="a5-v" id="a5-out">45°</output></div>
+<ol class="script" hidden><li>The bars show the chance of each two-qubit result. A true copier would need the left chart, but a real machine can only make the right one.</li><li>The two charts agree only at the two ends, where the qubit is a plain 0 or a plain 1.</li><li>For a qubit at 90°, true copies would show 01 or 10 0% of the time.</li></ol>
+<figcaption><strong>What to watch.</strong> Drag the slider to choose the qubit, or press the arrows to go from 0 to 1. The bars show the chance of each two-qubit result. A true copier would need the left chart, but a real machine can only make the right one. The two charts agree only at the two ends, where the qubit is a plain 0 or a plain 1.</figcaption></figure>

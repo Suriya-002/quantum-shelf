@@ -1,0 +1,22 @@
+---
+title: Changing one qubit with a laser
+mark: 6
+stamp: Step 6 of 15
+group: Part 1 · How it works
+drawings: trapped-ions
+---
+
+<p class="core"><b class="label">Core idea</b>To change one qubit, a laser beam is focused onto just that ion, and the length of the pulse decides how far its state turns.</p>
+<div class="prose">
+<p>A single-qubit gate works the same way it does on a superconducting chip. Picture the qubit's state as an arrow inside a ball, called the Bloch sphere: straight up is 0 and straight down is 1. A pulse at the qubit's frequency turns the arrow, and a longer or stronger pulse turns it further. A π pulse flips 0 into 1. A π/2 pulse turns it a quarter of the way, into a 50/50 superposition.</p>
+<p>The difference is how the pulse gets to the qubit. The ions are only a few micrometers apart, so the beam has to be focused tightly enough to hit one ion and miss its neighbors. Many machines use two laser beams at once, whose frequencies differ by exactly the qubit frequency. Together they act like a microwave pulse aimed at a single ion. Some machines skip the lasers and use microwaves sent through wires on the chip (step 13).</p>
+<p>One wide beam can also cover every ion at once and turn all of them together.</p>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>A single-qubit gate takes a few to tens of microseconds. On Quantinuum's Helios, these gates are 99.9975% accurate, about 1 error in every 40,000 operations.</p></aside>
+<figure data-drawing="fig-6" id="fig-6"><svg viewBox="0 0 680 300" role="img" aria-label="Five ions in a row, each with a small arrow showing its state. A focused laser beam lands on one ion and flips only its arrow. A wide beam can turn all of them at once.">
+        <g id="t6-static"></g>
+        <rect id="t6-gbeam" class="f-violet" x="96" y="190" width="488" height="20" rx="10" opacity="0" pointer-events="none"/>
+        <polygon id="t6-beam" class="f-violet" points="124,292 156,292 144,208 136,208" opacity="0" pointer-events="none"/>
+      </svg><div class="ctrl"><button id="t6-all" type="button">Half turn on all ions</button><button id="t6-reset" type="button">Reset</button></div><div class="live"><span id="t6-status"></span> </div>
+<ol class="script" hidden><li>All five ions start in 0. Chance of reading 1: ion 1 0%, ion 2 0%, ion 3 0%, ion 4 0%, ion 5 0%.</li><li>The beam lands on ion 4 and flips only that qubit. Chance of reading 1: ion 1 0%, ion 2 100%, ion 3 0%, ion 4 100%, ion 5 0%.</li><li>One wide beam turns every ion a quarter turn, into 50/50 superpositions. Chance of reading 1: ion 1 50%, ion 2 50%, ion 3 50%, ion 4 50%, ion 5 50%.</li></ol>
+<figcaption><strong>What to watch.</strong> A focused beam (purple) comes up from below, lands on one ion and turns only that ion's arrow. Tap any ion to flip it, or send one wide pulse that turns every ion a quarter turn. The arrows run a short demo.</figcaption></figure>

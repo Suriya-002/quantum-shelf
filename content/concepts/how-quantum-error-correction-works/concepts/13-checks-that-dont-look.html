@@ -1,0 +1,43 @@
+---
+title: Checks that don't look
+mark: 12
+stamp: Step 12 of 26
+group: Part 3 · Why qubits need something new
+drawings: qec
+---
+
+<p class="core"><b class="label">Core idea</b>Measuring a qubit forces it to 0 or 1 and destroys the mix. So error correction never measures the qubits holding the data. It measures checks that ask only whether two qubits agree, and that question leaves the mix untouched.</p>
+<div class="prose">
+<p>Picture two sealed envelopes, each with a card inside. A friend peeks at both and tells you only "same" or "different." You learn something useful without learning what either card says. On qubits this is called a parity check.</p>
+<p>A check uses an extra helper qubit. The helper briefly interacts with two data qubits and is then measured. Only the helper gets measured, and its answer is just "same" or "different."</p>
+<p>Here's why that's safe. In the shared state a·000 + b·111, every pair of qubits agrees, in the 000 part and in the 111 part. So the check answers "same" in both parts of the mix. An answer that's the same for both parts can't pick one part over the other, so it leaves a and b alone.</p>
+<p>If a mistake flips qubit 2, the state becomes a·010 + b·101. Now qubits 1 and 2 disagree in both parts, and so do qubits 2 and 3. The checks report the problem, and a and b are still exactly as they were.</p>
+<aside class="derive"><b class="label">Work it out</b><p class="q">Why a check doesn't disturb the mix</p>
+<ol>
+<li>A measurement disturbs a mix only when its answer depends on which part of the mix you're in. Measuring a·0 + b·1 directly gives 0 for one part and 1 for the other, so the measurement has to pick, and the mix is lost.</li>
+<li>Now take the protected state after a flip on qubit 2. Its two parts are 010, with amount a, and 101, with amount b.</li>
+<li>Ask whether qubits 1 and 2 are the same. Part 010 says different, and part 101 also says different.</li>
+<li>Both parts give the same answer, so there's nothing to pick between. The check says "different" with certainty, and a and b come through untouched.</li>
+<li>Two checks, on pairs (1, 2) and (2, 3), give four possible answer patterns, and each one names exactly one situation.</li>
+</ol>
+<div class="cmp-wrap tiny"><table class="cmp tiny">
+<thead><tr><th scope="col">Check 1 and 2</th><th scope="col">Check 2 and 3</th><th scope="col">What it means</th></tr></thead>
+<tbody>
+<tr><td>same</td><td>same</td><td>no mistake</td></tr>
+<tr><td>different</td><td>same</td><td>qubit 1 flipped</td></tr>
+<tr><td>different</td><td>different</td><td>qubit 2 flipped</td></tr>
+<tr><td>same</td><td>different</td><td>qubit 3 flipped</td></tr>
+</tbody>
+</table></div>
+</aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">How can a helper learn "same or different" without learning the values?</p><p>The helper starts at 0 and gets flipped once for every data qubit that holds a 1. Two 0s flip it zero times, and two 1s flip it twice, which lands it back at 0. One of each flips it once, to 1. So the helper ends up holding only the difference.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the helper itself makes a mistake?</p><p>Then the check reports a wrong answer. That's a real danger, and step 21 shows how repeating the checks catches it.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Two checks have 2 × 2 = 4 possible answer patterns, exactly enough to name "no mistake" plus each of the 3 qubits.</p></aside>
+<figure class="red" data-drawing="fig-6" id="fig-6"><svg viewBox="0 0 680 300" role="img" aria-label="The protected state drawn as its two parts, the 000 part with amount a and the 111 part with amount b. Buttons flip one of the three qubits in both parts. Checks between neighboring qubits compare them in each part and always give the same answer in both parts, so the amounts a and b never change.">
+        <g id="a6-g"></g>
+        <text id="a6-r1" class="lb-s" x="40" y="262" dominant-baseline="central"></text>
+        <text id="a6-r2" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><span aria-label="Mistake" class="grp" role="group"><button aria-pressed="true" id="a6-k0" type="button">No mistake</button><button aria-pressed="false" id="a6-k1" type="button">Flip qubit 1</button><button aria-pressed="false" id="a6-k2" type="button">Flip qubit 2</button><button aria-pressed="false" id="a6-k3" type="button">Flip qubit 3</button></span></div>
+<ol class="script" hidden><li>The two rows are the two parts of one shared state.</li><li>A flip changes the same qubit in both rows. Each check compares two neighbors in each row, and its two answers always match, so the check's result is certain and the amounts a and b, shown at the left, never move.</li><li>Qubit 2 flipped in both parts, so the state is now a·010 + b·101. Each check gives the same answer in both parts, so a and b stay put.</li><li>Qubit 3 flipped in both parts, so the state is now a·001 + b·110. Each check gives the same answer in both parts, so a and b stay put.</li></ol>
+<figcaption><strong>What to watch.</strong> The two rows are the two parts of one shared state. A flip changes the same qubit in both rows. Each check compares two neighbors in each row, and its two answers always match, so the check's result is certain and the amounts a and b, shown at the left, never move. Pick a flip, or press the arrows, and read the answer in the table from the box above.</figcaption></figure>

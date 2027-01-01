@@ -1,0 +1,31 @@
+---
+title: Wires for light
+mark: 3
+stamp: Step 3 of 17
+group: Part 1 · How it works
+drawings: photons
+---
+
+<p class="core"><b class="label">Core idea</b>On a chip, photons travel through waveguides, strips of material far thinner than a hair. Light stays inside because the strip's edge acts like a perfect mirror whenever light hits it at a shallow angle.</p>
+<div class="prose">
+<p>A waveguide is a strip of material that slows light more than the material around it. Common choices are silicon and silicon nitride, both handled in ordinary chip factories. When light inside the strip hits the edge at a shallow angle, it reflects completely, so it zigzags along the strip and can't escape.</p>
+<p>You can see the same effect from underwater in a swimming pool. Look up at a shallow angle and the surface turns into a mirror. Optical fibers work the same way, which is how internet traffic crosses oceans.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is this the same as the fiber optics in internet cables?</p><p>It's the same physics in a different package. Fibers are long and flexible, and chip waveguides are short and printed. Both use the same 1,550-nanometer light, so a chip can plug straight into fiber, and photonic machines can be linked to each other with ordinary cable.</p></aside>
+<p>On a chip, waveguides run side by side, cross each other, curve and split. A chip a couple of centimeters across can hold thousands of components, and light crosses it in a fraction of a nanosecond.</p>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What happens if a waveguide bends too sharply?</p><p>Light then hits the edge too steeply, so the mirror effect fails and some light leaks out. That's photon loss, the main enemy of photonic computing (step 10). Waveguides curve gently for this reason, which makes photonic chips large compared with electronic ones.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>PsiQuantum reports that its chip-to-fiber connections lose about 1% of photons, down from about half in standard parts.</p></aside>
+<figure data-drawing="fig-3" id="fig-3"><svg viewBox="0 0 680 270" role="img" aria-label="A side view of a waveguide core surrounded by glass. A ray of light zigzags along the core, reflecting at each edge. When it hits the edges too steeply, some light leaks out at every bounce.">
+        <text class="lb" x="40" y="22" dominant-baseline="central">side view of a waveguide, not to scale</text>
+        <rect class="f-panel s-line" x="40" y="40" width="600" height="168" rx="6" stroke-width="1"/>
+        <text class="lb-xs" x="52" y="56" dominant-baseline="central">glass around the core, which slows light less</text>
+        <rect class="f-ice-soft s-ice" x="40" y="104" width="600" height="40" stroke-width="1"/>
+        <text class="lb-xs" x="52" y="194" dominant-baseline="central">core of silicon nitride, about a micrometer thick</text>
+        <g id="p3-ray"></g>
+        <g id="p3-leaks"></g>
+        <circle id="p3-ph" class="f-gold" r="5" cx="40" cy="124"/>
+        <text id="p3-msg" class="lb-s" x="40" y="230" dominant-baseline="central"></text>
+        <text id="p3-msg2" class="lb" x="40" y="252" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="p3-a">How steeply light hits the edge</label><input id="p3-a" max="70" min="5" step="1" type="range" value="20"/><output for="p3-a" id="p3-out">20°</output></div>
+<ol class="script" hidden><li>A side view of a waveguide core surrounded by glass.</li><li>A ray of light zigzags along the core, reflecting at each edge.</li><li>Drag the slider to make it hit the edges more steeply. Past about 43°, the mirror effect fails. Some light then leaks out at every bounce (orange), and the photon may be lost.</li></ol>
+<figcaption><strong>What to watch.</strong> Light (gold) zigzags along the core, reflecting at each edge. Drag the slider to make it hit the edges more steeply. Past about 43°, the mirror effect fails. Some light then leaks out at every bounce (orange), and the photon may be lost.</figcaption></figure>

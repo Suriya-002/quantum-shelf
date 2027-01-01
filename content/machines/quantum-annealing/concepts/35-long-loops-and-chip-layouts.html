@@ -1,0 +1,30 @@
+---
+title: Long loops and chip layouts
+mark: 13
+stamp: Step 13 of 15
+group: The flux qubit, part 2 · Thousands on one chip
+drawings: flux-qubit
+---
+
+<p class="core"><b class="label">Core idea</b>To let each qubit couple to many others, D-Wave makes its qubits long, narrow loops that pass many neighbors, with a coupler wherever two qubits cross. Each new layout has raised the number of partners per qubit, from 6 on the 2000Q to 20 on Advantage2.</p>
+<div class="prose">
+<p>A qubit can couple only to loops it passes close to. A small round loop would reach a few neighbors, so D-Wave stretches each qubit into a long, narrow loop running either horizontally or vertically. Every place a horizontal qubit crosses a vertical one can hold a coupler.</p>
+<p>The D-Wave 2000Q's layout, called Chimera, grouped qubits in cells of eight, four running each way, with each qubit crossing all four of the other direction and linking to two qubits in neighboring cells, for 6 partners. Advantage's Pegasus layout staggers and lengthens the loops to reach 15 partners, and Advantage2's Zephyr layout reaches 20.</p>
+<p>Longer loops have a cost. They pick up more noise, and their extra inductance and capacitance pull the qubit's energies down. Each new layout trades more connections against those losses.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why not connect every qubit to every other?</p><p>A loop can pass close to only so many others, and each coupler adds a little noise and loading. Problems where everything touches everything are handled in software instead, by chaining qubits together, as the annealing guide shows in step 10.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why does Advantage2 have fewer qubits than Advantage?</p><p>Its design trades qubit count for connections and quality. With 20 partners per qubit, problems need shorter chains, so each problem variable uses fewer qubits.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if a qubit on the chip doesn't work?</p><p>Every chip has a few qubits or couplers that fail calibration. They're switched off and left out of the working graph that users see, and software routes problems around them.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>D-Wave's 2000Q (2017) had 2,048 qubits with 6 partners each. Advantage (2020) has over 5,000 working qubits with up to 15 partners each, and Advantage2 (2025) has over 4,400 with up to 20.</p></aside>
+<figure data-drawing="fig-13" id="fig-13"><svg viewBox="0 0 680 300" role="img" aria-label="On the left, one Chimera cell, four horizontal and four vertical qubit loops crossing, with a coupler at each crossing and links to neighboring cells. One qubit and its partners light up in turn. On the right, a qubit at the center of a ring of its partners, whose number depends on the layout chosen.">
+        <rect class="f-panel s-line" x="16" y="12" width="318" height="228" rx="10" stroke-width="1"/>
+        <text class="lb-s" x="30" y="34" dominant-baseline="central">One Chimera cell, 2000Q</text>
+        <rect class="f-panel s-line" x="346" y="12" width="318" height="228" rx="10" stroke-width="1"/>
+        <text id="a13-t" class="lb-s" x="360" y="34" dominant-baseline="central"></text>
+        <g id="a13-cell"></g>
+        <g id="a13-star"></g>
+        <text id="a13-r1" class="lb-s" x="30" y="264" dominant-baseline="central"></text>
+        <text id="a13-r2" style="font-size:11.6px" class="lb" x="30" y="286" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><span aria-label="Layout" class="grp" role="group"><button aria-pressed="true" id="a13-k0" type="button">Chimera</button><button aria-pressed="false" id="a13-k1" type="button">Pegasus</button><button aria-pressed="false" id="a13-k2" type="button">Zephyr</button></span></div>
+<ol class="script" hidden><li>On the left, one Chimera cell, four horizontal and four vertical qubit loops crossing, with a coupler at each crossing and links to neighboring cells.</li><li>On the left, a highlighted qubit (violet) and its partners light up in turn, the four loops it crosses inside the cell plus two links to the next cells (arrows).</li><li>On the right, pick a layout to see how many partners one qubit has. Pegasus, used by Advantage since 2020.</li><li>The ring is a count, and the real Pegasus and Zephyr layouts are more complicated than the cell drawn here. Zephyr, used by Advantage2 since 2025.</li></ol>
+<figcaption><strong>What to watch.</strong> On the left, a highlighted qubit (violet) and its partners light up in turn, the four loops it crosses inside the cell plus two links to the next cells (arrows). On the right, pick a layout to see how many partners one qubit has. The ring is a count, and the real Pegasus and Zephyr layouts are more complicated than the cell drawn here.</figcaption></figure>

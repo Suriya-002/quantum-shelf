@@ -1,0 +1,159 @@
+---
+title: Deriving the link count and the resonator length
+lesson: What the chip looks like
+drawings: superconducting/kit superconducting/l9
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip odd big"><span><i>N</i> = <i>m</i>(<i>n</i> − 1) + <i>n</i>(<i>m</i> − 1)&nbsp;&nbsp;&nbsp;and&nbsp;&nbsp;&nbsp;<i>ℓ</i> = <span class="fr"><span><i>λ</i></span><span>4</span></span> = <span class="fr"><span><i>c</i></span><span>4<i>f</i> <span class="sq"><span><i>ε</i><sub>eff</sub></span></span></span></span></span></div>
+<p class="label">On the board</p>
+<p>We start from counting the gaps between fence posts, from c = f × λ (doc 1, Lesson 3) and from "one hump is half a wave" (doc 1, Lesson 4). Every step makes one small move.</p>
+<h2 class="heads">Part A · What sits on a chip</h2>
+<h2>Step 1 · Walk across the chip</h2>
+<p>A chip is a flat square of silicon with thin films of superconducting metal printed on top, the way ordinary computer chips are printed with light. Walk across it and you meet five kinds of thing.</p>
+<ul>
+<li><b>Qubits.</b> Each is one junction with one capacitor across it (<a href="maths-8.html">Lesson 8</a>). IBM draws the capacitor as two pads side by side. Some other chips use a plus-shaped cross with the junction at one tip, a design called the Xmon.</li>
+<li><b>Couplers.</b> Short links that join a qubit to the qubits right next to it, so pairs can work together (<a href="maths-12.html">Lesson 12</a>). On today's chips most couplers are tunable, which means they can be turned up and down.</li>
+<li><b>Readout resonators.</b> One per qubit. Each is a thin metal line a few millimeters long, folded into a wiggle, that rings at its own frequency like the circuit of <a href="maths-6.html">Lesson 6</a>. <a href="maths-11.html">Lesson 11</a> shows how it reads the qubit.</li>
+<li><b>Control lines.</b> Each qubit has a line that carries its microwave pulses in (<a href="maths-10.html">Lesson 10</a>). Qubits whose frequency can be tuned also get a second line, for a small magnetic field.</li>
+<li><b>Connections to the outside.</b> Pads along the edge where cables are bonded on, or tiny metal bumps that join the qubit chip face to face with a second chip that carries wiring.</li>
+</ul>
+<p>Press <b>One qubit</b> in <a href="concepts-11.html#fig-L9-m">the main picture</a> to see these parts around one qubit.</p>
+<h2>Step 2 · Why every qubit has its own resonator and line</h2>
+<p>Each qubit has to be flipped on its own and read on its own. A pulse meant for one qubit must not flip the qubit next door, so each qubit gets its own control line. Reading works the same way, with one resonator for each qubit.</p>
+<p>The resonators can still share wires. Several of them hang off one long readout line, and each rings at a slightly different frequency, like radio stations sharing the same air. A signal with one tone for each resonator reads all of them at once, and the electronics outside the fridge sort the tones out again. Google's 2019 Sycamore chip read its qubits in groups of six per line this way.</p>
+<p class="chk"><b>Check with numbers.</b> Sycamore had 54 qubits read in groups of 6, so it needed 54 ÷ 6 = 9 readout lines instead of 54 ✔</p>
+<h2 class="heads">Part B · Counting the links on a square grid</h2>
+<h2>Step 3 · Name the grid</h2>
+<p>Lay the qubits out in rows and columns, like seats in a cinema. We call the number of rows m and the number of columns n. Each row has n qubits and there are m rows, so the number of qubits, which we call Q, is m times n.</p>
+<div class="slip" id="r-1"><span><i>Q</i> = <i>m</i> × <i>n</i></span><b>(1)</b></div>
+<p>A link joins two qubits that sit side by side in a row, or one above the other in a column. Qubits that touch only at a corner, on a slant, are not linked.</p>
+<p class="chk"><b>Check with numbers.</b> 3 rows of 4 qubits make Q = 3 × 4 = 12 qubits. That is the grid in the picture for step 4 ✔</p>
+<h2>Step 4 · Posts and gaps</h2>
+<p>Plant 4 fence posts in a line and count the gaps between them. There are 3, one fewer than the posts, because the first post has no gap before it. A row of qubits is the same, with the qubits as posts and the links as gaps. So a row of n qubits holds n − 1 links.</p>
+<div class="slip odd" id="r-2"><span>links in one row = <i>n</i> − 1</span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> A row of 4 qubits has 4 − 1 = 3 links. Count them in the picture below ✔</p>
+<figure data-drawing="fig-L9-s4" id="fig-L9-s4"><p class="fig-tag">Picture for steps 4 to 9</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A grid of 12 qubits in 3 rows and 4 columns. First the 3 links in one row light up, then all 9 row links. Next the 2 links in one column light up, then all 8 column links. The total, 9 plus 8, is 17 links, which also equals 2 times 12 minus 3 minus 4."><g id="L9s4-g"></g></svg><div class="live"><b id="L9s4-r1"></b> <span id="L9s4-r2"></span> </div>
+<ol class="script" hidden><li><b>A grid of 3 rows and 4 columns, 12 qubits.</b> How many links join neighbors? We count rows first, then columns.</li><li><b>A row of 4 qubits has 3 links.</b> Like 4 fence posts with 3 gaps between them, n qubits in a row have n − 1 links.</li><li><b>3 rows of 3 links, 3 × 3 = 9.</b> That is m(n − 1), rule (3).</li><li><b>A column of 3 qubits has 2 links.</b> The same posts-and-gaps rule, m − 1 = 3 − 1 = 2.</li><li><b>4 columns of 2 links, 4 × 2 = 8.</b> That is n(m − 1), rule (5).</li><li><b>N = 9 + 8 = 17 links.</b> Each link runs along a row or down a column, never both, so none is counted twice.</li><li><b>The tidy rule (7) agrees, 2 × 12 − 3 − 4 = 17 ✔</b> Twice the 12 qubits, take away one for each row and one for each column.</li></ol>
+</figure>
+<h2>Step 5 · Add up all the rows</h2>
+<p>Every row looks the same, with n − 1 links, and there are m rows. So multiply.</p>
+<div class="slip" id="r-3"><span>links along the rows = <i>m</i>(<i>n</i> − 1)</span><b>(3)</b></div>
+<p>Here m(n − 1) means m times (n − 1). The brackets say "work out n − 1 first".</p>
+<p class="chk"><b>Check with numbers.</b> 3 rows of 4 give 3 × (4 − 1) = 3 × 3 = 9 links along the rows ✔</p>
+<h2>Step 6 · One column</h2>
+<p>Now look down one column. It holds one qubit from each row, so it has m qubits stacked up. By the same posts-and-gaps rule it has one link fewer than that.</p>
+<div class="slip odd" id="r-4"><span>links in one column = <i>m</i> − 1</span><b>(4)</b></div>
+<p class="chk"><b>Check with numbers.</b> A column of 3 qubits has 3 − 1 = 2 links ✔</p>
+<h2>Step 7 · Add up all the columns</h2>
+<p>There are n columns, each with m − 1 links.</p>
+<div class="slip" id="r-5"><span>links down the columns = <i>n</i>(<i>m</i> − 1)</span><b>(5)</b></div>
+<p class="chk"><b>Check with numbers.</b> 4 columns of 3 give 4 × (3 − 1) = 4 × 2 = 8 links down the columns ✔</p>
+<h2>Step 8 · Add (3) and (5)</h2>
+<p>Every link runs either along a row or down a column, never both, so no link is counted twice. The total number of links, which we call N, is the sum.</p>
+<div class="slip odd big" id="r-6"><span><i>N</i> = <i>m</i>(<i>n</i> − 1) + <i>n</i>(<i>m</i> − 1)</span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> For 3 rows of 4, N = 9 + 8 = 17 links ✔</p>
+<h2>Step 9 · Tidy it up</h2>
+<p>Multiply out each bracket. m(n − 1) is m × n take away m × 1, so it is mn − m. In the same way n(m − 1) is nm − n. And nm is the same as mn, because 3 × 4 = 4 × 3. Add the two.</p>
+<div class="slip"><span><i>N</i> = <i>mn</i> − <i>m</i> + <i>mn</i> − <i>n</i></span></div>
+<div class="slip odd" id="r-7"><span><i>N</i> = 2<i>mn</i> − <i>m</i> − <i>n</i></span><b>(7)</b></div>
+<p>In words, a big grid has about two links per qubit, because 2mn is twice the number of qubits. The edges take away m + n, since qubits on the edge have no neighbor on their outer side.</p>
+<p class="chk"><b>Check with numbers.</b> For 3 rows of 4, N = 2 × 12 − 3 − 4 = 24 − 7 = 17, the same as step 8 ✔ A 2 × 2 square gives 2 × 4 − 2 − 2 = 4, its four sides ✔</p>
+<h2>Step 10 · Check it by counting link ends</h2>
+<p>Here is a second way to count, so we can test (6). Every link has two ends, one at each qubit it joins. So if we go round every qubit and add up its neighbors, each link gets counted twice, once from each end. Halve that sum and you get the links.</p>
+<div class="slip" id="r-8"><span><i>N</i> = (sum of every qubit's neighbors) ÷ 2</span><b>(8)</b></div>
+<p>This rule works for any layout at all, square grid or not. We call it the link-end rule.</p>
+<p class="chk"><b>Check with numbers.</b> On 3 rows of 4, the 4 corner qubits have 2 neighbors each, the 6 other edge qubits have 3 and the 2 inside qubits have 4. The sum is 4 × 2 + 6 × 3 + 2 × 4 = 8 + 18 + 8 = 34, and 34 ÷ 2 = 17 ✔</p>
+<figure data-drawing="fig-L9-s10" id="fig-L9-s10"><p class="fig-tag">Picture for steps 10 and 11</p>
+<svg viewBox="0 0 680 260" role="img" aria-label="The same 3 by 4 grid. Each qubit is labeled with its number of neighbors, 2 at the corners, 3 on the edges and 4 inside. The labels add up to 34, and 34 divided by 2 gives 17 links. The average is 34 divided by 12, about 2.83 neighbors."><g id="L9s10-g"></g></svg><div class="live"><b id="L9s10-r1"></b> <span id="L9s10-r2"></span> </div>
+<ol class="script" hidden><li><b>The same 12 qubits and 17 links.</b> Now we count from the qubits’ side. Each qubit gets a label with its number of neighbors.</li><li><b>The 4 corner qubits have 2 neighbors each.</b> 4 × 2 = 8.</li><li><b>The 6 other edge qubits have 3 neighbors each.</b> 6 × 3 = 18.</li><li><b>The 2 inside qubits have 4 neighbors each.</b> 2 × 4 = 8.</li><li><b>Add them up, 8 + 18 + 8 = 34 link ends.</b> Each orange dot is one end of a link. Every link has exactly two of them.</li><li><b>34 ÷ 2 = 17 links ✔, and the average is 34 ÷ 12 = 2.83.</b> Halving the ends gives the links, rule (8), and sharing the ends among the qubits gives the average, rule (9).</li></ol>
+</figure>
+<h2>Step 11 · The average number of neighbors</h2>
+<p>Turn (8) around. The sum of every qubit's neighbors is 2N. Share that sum among the Q qubits and you get how many neighbors a qubit has on average.</p>
+<div class="slip odd" id="r-9"><span>average neighbors = <span class="fr"><span>2<i>N</i></span><span><i>Q</i></span></span></span><b>(9)</b></div>
+<p class="chk"><b>Check with numbers.</b> For 3 rows of 4, 2 × 17 ÷ 12 = 34 ÷ 12 = 2.83. So many qubits sit on an edge that the average is well below 4. A bigger grid gets closer to 4 ✔</p>
+<h2 class="heads">Part C · Two street plans, and how many qubits</h2>
+<h2>Step 12 · Square grid or heavy-hex</h2>
+<p>Google's chips and IBM's newest chip, Nighthawk, use the square grid of Part B, where a qubit inside the grid has 4 neighbors. IBM's Heron chips use a plan called heavy-hex instead. Take a honeycomb of hexagons, put a qubit on every corner, and put one more qubit in the middle of every edge. Then each qubit has at most 3 neighbors, and most have only 2.</p>
+<p>Why give a qubit fewer friends? Heron's qubits each have a fixed frequency, set when the chip is made. Two linked qubits whose frequencies land too close together can disturb each other, and IBM explains that the more neighbors each qubit has, the more such frequency clashes the designers must avoid. Heavy-hex keeps that list short, and it cuts down the stray errors a gate causes on the qubits next to it. The price is that information has to hop further to reach a distant partner (<a href="maths-12.html">Lesson 12</a>). Nighthawk goes back to 4 neighbors. Its tunable couplers, built on the ones in Heron, can be turned down when a link isn't in use, so neighbors disturb each other less.</p>
+<p>Press <b>Heavy-hex</b> in <a href="concepts-11.html#fig-L9-m">the main picture</a>. Both plans there hold 32 qubits, but the square grid has 52 links and heavy-hex has 34.</p>
+<h2>Step 13 · Counting heavy-hex</h2>
+<p>IBM builds heavy-hex from long rows of qubits joined by extra qubits that act as bridges. Say there are R rows with C qubits in each row, and b bridge qubits in all. Each bridge qubit sits between two rows and has exactly two links, one up and one down. The qubits are the row qubits plus the bridges.</p>
+<div class="slip" id="r-10"><span><i>Q</i> = <i>R</i> × <i>C</i> + <i>b</i></span><b>(10)</b></div>
+<p>Each row of C qubits has C − 1 links by the posts-and-gaps rule (2), and each bridge brings 2 more.</p>
+<div class="slip odd" id="r-11"><span><i>N</i> = <i>R</i>(<i>C</i> − 1) + 2<i>b</i></span><b>(11)</b></div>
+<p class="chk"><b>Check with numbers.</b> The heavy-hex patch in <a href="concepts-11.html#fig-L9-m">the main picture</a> has 3 rows of 9 and 5 bridges. Q = 3 × 9 + 5 = 32 and N = 3 × 8 + 2 × 5 = 24 + 10 = 34. The link-end rule (8) agrees. In the picture 2 qubits have 1 neighbor, 24 have 2 and 6 have 3, so the neighbors add to 2 + 48 + 18 = 68, and 68 ÷ 2 = 34 ✔</p>
+<h2>Step 14 · Why chips stay near 100 to 150 qubits</h2>
+<p>Today's main chips hold about 100 to 150 qubits. More qubits would help only if each one is good enough, because a program's errors pile up with every gate it runs. Each gate has to work, and the chance that all of them work is their chances multiplied together (doc 1, Toolkit A7, chance and multiplying chances).</p>
+<p class="chk"><b>Check with numbers.</b> If each gate fails 0.3% of the time, it works 0.997 of the time. A program of 1,000 such gates then runs with no error at all only 0.997¹⁰⁰⁰ = 0.050 of the time, about 1 run in 20. Making each gate better helps more than adding qubits ✔</p>
+<p>IBM tested the other road in 2023 with Condor, a single chip with 1,121 qubits. Afterwards IBM said it would focus on making its machines more error-resistant rather than larger. <a href="concepts-11.html#yq6">Your question box</a>, in Concepts, compares today's chips.</p>
+<h2>Step 15 · Linking chips</h2>
+<p>To grow past one chip, IBM plans to join chips with couplers that reach from one chip to the next, which it calls long-range couplers. Its stated aim is Nighthawk-based systems with 1,000 or more connected qubits by 2028. The counting rules of this lesson still work for such a machine, because a link between chips is still a link with two ends.</p>
+<h2 class="heads">Part D · How long is a readout resonator?</h2>
+<h2>Step 16 · A wave trapped on a line</h2>
+<p>A readout resonator is a short length of metal line. A wave running along it bounces off its ends, and only waves that fit ring for long, like the rope of doc 1, Lesson 4. We call the line's length ℓ, a curly l, so it isn't mixed up with the coil's L from <a href="maths-6.html">Lesson 6</a>.</p>
+<p>The usual readout resonator is joined to the metal ground at one end and left open at the other. At the grounded end the voltage is held at zero, just like a rope end tied to a post. At the open end nothing holds the voltage, so it swings more there than anywhere else, like the loose end of a whip.</p>
+<h2>Step 17 · Zero to biggest is a quarter wave</h2>
+<p>Walk along a wave from a point where it is zero to the next point where it is biggest. You have walked half of a hump. One hump is half a wave, so half a hump is a quarter of a wave. The shortest wave that fits has its zero at the grounded end and its biggest swing at the open end, so the line holds exactly a quarter of it.</p>
+<div class="slip" id="r-12"><span><i>ℓ</i> = <span class="fr"><span><i>λ</i></span><span>4</span></span></span><b>(12)</b></div>
+<p>A line held at zero at both ends would need a whole hump, half a wave, the same as the rope in doc 1, Lesson 4. Leaving one end open halves the length. A bottle you blow across works the same way, closed at the bottom and open at the top.</p>
+<p class="chk"><b>Check with numbers.</b> A wave 16.87 mm long fits on a line 16.87 ÷ 4 = 4.22 mm long ✔ (<a href="examples-9.html#example-2">worked example 2</a> finds this wave).</p>
+<figure data-drawing="fig-L9-s17" id="fig-L9-s17"><p class="fig-tag">Picture for steps 16, 17 and 20</p>
+<svg viewBox="0 0 680 250" role="img" aria-label="A line held at zero at both ends holds half a wave. A line grounded at one end and open at the other holds a quarter wave, with the voltage zero at the grounded end and swinging most at the open end. Then the straight quarter-wave line folds into a meander that rings at the same frequency."><g id="L9s17-g"></g></svg><div class="live"><b id="L9s17-r1"></b> <span id="L9s17-r2"></span> </div>
+<ol class="script" hidden><li><b>A line held at zero at both ends.</b> Like the rope of doc 1, Lesson 4, the shortest wave that fits is one hump, half a wave. So ℓ = λ ÷ 2.</li><li><b>Now ground only the left end and leave the right end open.</b> The grounded end stays at zero like a tied rope. The open end swings the most, like the loose end of a whip. The same line now holds only a quarter of a wave.</li><li><b>From a zero to the next biggest point is a quarter of a wave.</b> Half a hump is a quarter of a wave, so a line from a zero to a biggest point is ℓ = λ ÷ 4, rule (12).</li><li><b>Fold the line into a meander.</b> Its length doesn’t change, so it still rings at nearly the same frequency, and it fits beside its qubit.</li></ol>
+</figure>
+<h2>Step 18 · Waves are slower inside a material</h2>
+<p>Light and other electric waves travel at c = 3.00 × 10⁸ m/s in empty space. Inside a material they go slower. How much slower depends on a number called the permittivity, written ε (the Greek letter epsilon). It says how strongly the material answers an electric field. Empty space has ε = 1. The rule, which comes from the laws of electricity and which we take as given, divides the speed by the square root of ε.</p>
+<div class="slip odd" id="r-13"><span><i>v</i> = <span class="fr"><span><i>c</i></span><span><span class="sq"><span><i>ε</i></span></span></span></span></span><b>(13)</b></div>
+<p>Here v is the wave's speed in the material.</p>
+<p class="chk"><b>Check with numbers.</b> For light, glass has ε of about 2.25. Then √2.25 = 1.5, so light in glass is 1.5 times slower than in empty space. That 1.5 is the well-known bending number of glass, its refractive index ✔</p>
+<h2>Step 19 · Half in silicon, half in empty space</h2>
+<p>The resonator line lies on top of the silicon. Its electric field spreads out from the line in all directions, so about half of it runs down through the silicon and half through the empty space above. Silicon has ε of about 11.9, and empty space has 1. The wave feels something close to the average of the two, which we call the effective permittivity, ε<sub>eff</sub>.</p>
+<div class="slip" id="r-14"><span><i>ε</i><sub>eff</sub> ≈ <span class="fr"><span>11.9 + 1</span><span>2</span></span> = 6.45</span><b>(14)</b></div>
+<p class="chk"><b>Check with numbers.</b> (11.9 + 1) ÷ 2 = 12.9 ÷ 2 = 6.45, and √6.45 = 2.54. So the wave on the chip moves at 3.00 × 10⁸ ÷ 2.54 = 1.18 × 10⁸ m/s, a bit under 40% of light's speed in empty space ✔ Very cold silicon has ε nearer 11.45, which makes ε<sub>eff</sub> about 6.2 and the lengths below about 2% longer.</p>
+<figure data-drawing="fig-L9-s19" id="fig-L9-s19"><p class="fig-tag">Picture for step 19</p>
+<svg viewBox="0 0 680 250" role="img" aria-label="A cut through the chip shows a thin metal line between two ground strips on top of the silicon. Electric field lines loop from the line to the ground strips, half of them through the empty space above, where epsilon is 1, and half through the silicon below, where epsilon is about 11.9. The average is 6.45."><g id="L9s19-g"></g></svg><div class="live"><b id="L9s19-r1"></b> <span id="L9s19-r2"></span> </div>
+<ol class="script" hidden><li><b>A cut straight through the chip.</b> The resonator line sits between two ground strips, all lying on top of the silicon.</li><li><b>Half of the field runs through the empty space above.</b> Up there ε = 1, the value for empty space.</li><li><b>The other half runs down through the silicon.</b> Down there ε is about 11.9, so the field is slowed much more.</li><li><b>The wave feels the average, about 6.45.</b> (11.9 + 1) ÷ 2 = 6.45, so the wave moves at 3.00 × 10⁸ ÷ √6.45 = 1.18 × 10⁸ m/s, rule (14).</li></ol>
+</figure>
+<h2>Step 20 · Put it all together</h2>
+<p>Doc 1, Lesson 3 gave c = f × λ for light in empty space. On the chip the wave moves at v, so the same rule reads v = f × λ. Divide both sides by f.</p>
+<div class="slip odd" id="r-15"><span><i>λ</i> = <span class="fr"><span><i>v</i></span><span><i>f</i></span></span></span><b>(15)</b></div>
+<p>Put (15) into (12), so ℓ = v ÷ 4f. Then put (13) in for v, with ε<sub>eff</sub> in place of ε.</p>
+<div class="slip big" id="r-16"><span><i>ℓ</i> = <span class="fr"><span><i>c</i></span><span>4<i>f</i> <span class="sq"><span><i>ε</i><sub>eff</sub></span></span></span></span></span><b>(16)</b></div>
+<p>A straight line 4 mm long would stretch far past its qubit, whose pads are only about 0.3 mm long. So the line is folded back and forth into a wiggle, called a meander. Folding doesn't change its length, so it rings at nearly the same frequency. Resonators that share a readout line get slightly different lengths, so that each rings at its own frequency (step 2).</p>
+<p class="chk"><b>Check with numbers.</b> At 7.00 GHz, (16) gives 3.00 × 10⁸ ÷ (4 × 7.00 × 10⁹ × 2.54) = 4.22 mm. At 7.05 GHz it gives 4.19 mm. Two neighbors on a readout line 50 MHz apart differ in length by only about 0.03 mm ✔</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip big"><span><i>N</i> = <i>m</i>(<i>n</i> − 1) + <i>n</i>(<i>m</i> − 1) = 2<i>mn</i> − <i>m</i> − <i>n</i></span></div>
+<div class="slip odd big"><span><i>ℓ</i> = <span class="fr"><span><i>λ</i></span><span>4</span></span> = <span class="fr"><span><i>c</i></span><span>4<i>f</i> <span class="sq"><span><i>ε</i><sub>eff</sub></span></span></span></span>,&nbsp;&nbsp; <i>ε</i><sub>eff</sub> ≈ 6.45 on silicon</span></div>
+<p>A chip carries qubits, couplers between neighbors, one readout resonator and at least one control line per qubit, and the bumps or bonds that connect it. Today's main chips hold about 100 to 150 qubits. A quarter-wave resonator at 7 GHz is about 4.2 mm long, folded into a meander.</p>
+<p class="label">Rules to cite</p>
+<ul>
+<li>(2) Posts-and-gaps rule · <span class="m">a row of <i>n</i> qubits has <i>n</i> − 1 links</span></li>
+<li>(6) and (7) Grid link count · <span class="m"><i>N</i> = <i>m</i>(<i>n</i> − 1) + <i>n</i>(<i>m</i> − 1) = 2<i>mn</i> − <i>m</i> − <i>n</i></span></li>
+<li>(8) Link-end rule · <span class="m"><i>N</i> = (sum of neighbors) ÷ 2</span></li>
+<li>(9) Average neighbors · <span class="m">2<i>N</i> ÷ <i>Q</i></span></li>
+<li>(10) and (11) Heavy-hex count · <span class="m"><i>Q</i> = <i>RC</i> + <i>b</i></span>, <span class="m"><i>N</i> = <i>R</i>(<i>C</i> − 1) + 2<i>b</i></span></li>
+<li>(12) Quarter-wave rule · <span class="m"><i>ℓ</i> = <i>λ</i> ÷ 4</span></li>
+<li>(13) Speed in a material · <span class="m"><i>v</i> = <i>c</i> ÷ √<i>ε</i></span></li>
+<li>(14) Half-and-half rule · <span class="m"><i>ε</i><sub>eff</sub> ≈ (11.9 + 1) ÷ 2 = 6.45</span></li>
+<li>(16) Resonator length · <span class="m"><i>ℓ</i> = <i>c</i> ÷ (4<i>f</i> √<i>ε</i><sub>eff</sub>)</span></li>
+</ul>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>m</i>, <i>n</i></td><td>rows and columns of a square grid</td><td>none</td></tr>
+<tr><td><i>Q</i></td><td>number of qubits</td><td>none</td></tr>
+<tr><td><i>N</i></td><td>number of links (couplers) between neighbors</td><td>none</td></tr>
+<tr><td><i>R</i>, <i>C</i>, <i>b</i></td><td>heavy-hex rows, qubits per row, and bridge qubits in all</td><td>none</td></tr>
+<tr><td><i>ℓ</i></td><td>length of a readout resonator line</td><td>m</td></tr>
+<tr><td><i>λ</i></td><td>length of one full wave on the chip</td><td>m</td></tr>
+<tr><td><i>f</i></td><td>the resonator's frequency</td><td>Hz</td></tr>
+<tr><td><i>c</i></td><td>speed of light in empty space, 3.00 × 10⁸</td><td>m/s</td></tr>
+<tr><td><i>v</i></td><td>speed of the wave on the chip</td><td>m/s</td></tr>
+<tr><td><i>ε</i>, <i>ε</i><sub>eff</sub></td><td>permittivity of a material, and the average the line feels</td><td>none</td></tr>
+</tbody>
+</table></div>
+</aside>

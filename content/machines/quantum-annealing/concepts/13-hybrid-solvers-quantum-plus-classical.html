@@ -1,0 +1,23 @@
+---
+title: Hybrid solvers, quantum plus classical
+mark: 12
+stamp: Step 12 of 16
+group: Quantum annealing, part 2 · Running it on a real machine
+drawings: annealing
+---
+
+<p class="core"><b class="label">Core idea</b>Most real problems are far bigger than the chip, so D-Wave's cloud service splits them up. Classical software breaks a problem into pieces, sends some pieces to the annealer and stitches the answers back together, round after round.</p>
+<div class="prose">
+<p>D-Wave's largest hybrid solver accepts problems with up to 2 million variables, hundreds of times more than the chip has qubits. The classical side handles the bookkeeping and much of the search, and the quantum side works on subproblems that fit on the chip.</p>
+<p>How much the quantum part contributes is hard to judge from outside. D-Wave doesn't publish the solvers' algorithms in full, and customers rarely report how the same software does with the quantum calls switched off.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Isn't that just a classical solver with a quantum add-on?</p><p>Partly, by design. The fair test is whether the same pipeline does worse with its quantum calls replaced by classical ones, and public data on that is scarce.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What about problems with hard rules, like "no driver works two shifts at once"?</p><p>D-Wave's newer hybrid solvers handle many constraints directly, without turning every rule into a penalty, which suits scheduling problems.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Ford Otosan reported in 2025 that an application built on D-Wave's hybrid solvers cut the time to schedule 1,000 vehicles on its production line from about 30 minutes to under 5. The report gave no breakdown of how much came from the quantum part.</p></aside>
+<figure class="gray" data-drawing="fig-12" id="fig-12"><svg viewBox="0 0 680 260" role="img" aria-label="A pipeline. A large problem goes to classical software, which splits it into small pieces. The pieces go to the quantum processor and come back with answers. Classical software merges them and starts another round. The readout shows the round number and the best cost so far.">
+        <g id="a12-g"></g>
+        <text id="a12-r1" class="lb-s" x="20" y="222" dominant-baseline="central"></text>
+        <text id="a12-r2" class="lb" x="20" y="244" dominant-baseline="central"></text>
+      </svg>
+<ol class="script" hidden><li>A pipeline.</li><li>Each round, classical software (gray) splits the big problem into small pieces, the quantum processor (purple) works on them, and classical software merges the results and improves them.</li><li>The best cost falls over the rounds.</li></ol>
+<figcaption><strong>What to watch.</strong> Each round, classical software (gray) splits the big problem into small pieces, the quantum processor (purple) works on them, and classical software merges the results and improves them. The best cost falls over the rounds. The flow is a simplified picture, since D-Wave doesn't publish its solvers' exact steps.</figcaption></figure>

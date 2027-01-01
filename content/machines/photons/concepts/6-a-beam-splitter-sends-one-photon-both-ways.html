@@ -1,0 +1,43 @@
+---
+title: A beam splitter sends one photon both ways
+mark: 5
+stamp: Step 5 of 17
+group: Part 1 · How it works
+drawings: photons
+---
+
+<p class="core"><b class="label">Core idea</b>A beam splitter takes a photon in one waveguide and puts it into both, half in each. Yet when detectors check, the photon always turns up whole, in one place, at random.</p>
+<div class="prose">
+<p>On a chip, a beam splitter is simply two waveguides brought very close for a short stretch. Light leaks from one into the other across the tiny gap, and the length of the stretch sets how much crosses. Make it just right and exactly half of the wave crosses over.</p>
+<p>Send a single photon in, and its wave leaves in both waveguides. Put a detector on each output, and in every run exactly one detector clicks. It's the top one half the time and the bottom one half the time, with no way to predict which. For a single photon, the two detectors never click together.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does the photon split into two half-photons?</p><p>No. A photon can't be divided. Its wave splits, but energy only ever arrives as whole photons, so a detector either finds the entire photon or nothing. Before detection the photon is in both paths as a superposition, and detection forces it to be in one.</p></aside>
+<p>This is the photon's double life from step 1, in action. A beam splitter is how a photonic machine puts a qubit into superposition, the job a microwave pulse does on a superconducting chip.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">When does it get decided which detector clicks?</p><p>At detection. Until then both possibilities are still in play, and step 6 proves it, because the two halves can be brought back together to interfere. It's the same measurement story as with atoms and ions. The click copies the result into the large, everyday world, and after that it's fixed.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the split isn't exactly 50/50?</p><p>Then the superposition is lopsided, which is an error. Factories can't make the gap perfect, so machines often build each beam splitter from two imperfect ones with a tunable delay between them, which lets them adjust the split after the chip is made.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>PsiQuantum reports 99.999% fidelity for its tunable beam splitters, about 1 slip in 100,000. Step 6 shows how they're built.</p></aside>
+<figure data-drawing="fig-5" id="fig-5"><svg viewBox="0 0 680 290" role="img" aria-label="A single photon enters the top waveguide of a beam splitter. Its wave spreads into both outputs, but only one detector clicks each time. Bars count how often each detector clicks, building toward half and half, and a counter shows the two never click together.">
+        <path id="p5-top" class="wg" d="M40 90 H220 C250 90 255 116 280 116 C305 116 310 90 340 90 H556"/>
+        <path id="p5-bot" class="wg" d="M40 150 H220 C250 150 255 124 280 124 C305 124 310 150 340 150 H556"/>
+        <rect class="f-violet" x="248" y="106" width="64" height="28" rx="8" opacity="0.15"/>
+        <text class="lb" x="280" y="62" text-anchor="middle" dominant-baseline="central">beam splitter</text>
+        <text class="lb" x="40" y="70" dominant-baseline="central">photon in</text>
+        <rect class="f-sub" x="556" y="76" width="40" height="28" rx="5"/>
+        <rect id="p5-f0" class="f-gold" x="556" y="76" width="40" height="28" rx="5" opacity="0"/>
+        <rect class="f-sub" x="556" y="136" width="40" height="28" rx="5"/>
+        <rect id="p5-f1" class="f-gold" x="556" y="136" width="40" height="28" rx="5" opacity="0"/>
+        <text class="lb" x="604" y="90" dominant-baseline="central">top</text>
+        <text class="lb" x="604" y="150" dominant-baseline="central">bottom</text>
+        <g id="p5-ph"></g>
+        <text class="lb" x="40" y="204" dominant-baseline="central">top clicks</text>
+        <rect class="track" x="150" y="196" width="380" height="16" rx="4"/>
+        <rect id="p5-b0" class="f-gold" x="150" y="196" width="0" height="16" rx="4"/>
+        <text id="p5-t0" class="lb-m" x="540" y="204" dominant-baseline="central">0</text>
+        <text class="lb" x="40" y="234" dominant-baseline="central">bottom clicks</text>
+        <rect class="track" x="150" y="226" width="380" height="16" rx="4"/>
+        <rect id="p5-b1" class="f-gold" x="150" y="226" width="0" height="16" rx="4"/>
+        <text id="p5-t1" class="lb-m" x="540" y="234" dominant-baseline="central">0</text>
+        <text id="p5-both" class="lb" x="40" y="270" dominant-baseline="central"></text>
+      </svg><div class="live"><span id="p5-status"></span> </div>
+<ol class="script" hidden><li>Watch the first photon arrive.</li><li>Photon 1 went to the top detector. Only one ever clicks.</li><li>Photon 2 went to the bottom detector. Only one ever clicks.</li><li>The counts build up toward 50/50, and the two detectors never click together for one photon.</li></ol>
+<figcaption><strong>What to watch.</strong> A photon (gold) enters the top waveguide. At the beam splitter its wave spreads into both outputs, shown as two faint halves. At the detectors, only one clicks. The counts build up toward 50/50, and the two detectors never click together for one photon.</figcaption></figure>

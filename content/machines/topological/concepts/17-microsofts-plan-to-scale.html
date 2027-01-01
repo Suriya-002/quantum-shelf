@@ -1,0 +1,32 @@
+---
+title: Microsoft's plan to scale
+mark: 16
+stamp: Step 16 of 17
+group: Part 2 · Building and using one
+drawings: topological
+---
+
+<p class="core"><b class="label">Core idea</b>Microsoft's roadmap goes from one qubit to two, then eight, then arrays that run error correction, and it says a scalable machine is coming by 2029. Its qubits are small and run on simple voltage pulses, which it says will make a million-qubit chip possible.</p>
+<div class="prose">
+<p>Microsoft's 2025 roadmap paper lists four device generations. The first, a single-qubit device, benchmarks one qubit using measurements. The second, with two qubits, runs swaps by measurement (step 12). The third, with eight, should show an operation on error-detected qubits beating the same operation on bare ones. The fourth is an array that runs lattice surgery between logical qubits, the standard way to do logic in error-correcting codes.</p>
+<p>So far, Microsoft has reported data from a single tetron (2025) and from one wire of one tetron in Majorana 2's four-tetron unit cell (2026). It says it has more control data that it hasn't published.</p>
+<p>The design's selling points are size and control. Microsoft says each qubit is about a hundredth of a millimeter across and that a measurement takes about a microsecond. All control is voltage pulses that switch dots on and off, which are simpler to generate than the shaped microwave pulses other chips need.</p>
+<p>In June 2026, Microsoft said it had halved its timeline and expects a scalable quantum computer by 2029. It says AI agents in its Microsoft Discovery platform now run measurement loops that used to take weeks, and that one agent found a miscalibrated temperature sensor that had been skewing fabrication data.</p>
+<p>Microsoft is also building on other hardware in the meantime. With Atom Computing, it's building a neutral-atom machine called Magne, with 50 logical qubits, for a Nordic initiative in Copenhagen, due around early 2027.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why does a small qubit matter so much?</p><p>A million superconducting qubits, each a fraction of a millimeter across and with its own wiring, would fill many fridges. A million qubits at 10 micrometers each would fit on about a square centimeter, if the readout and control lines also fit, which is the hard part.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is 2029 realistic?</p><p>Nobody outside Microsoft can say. The roadmap's second step, swaps by measurement, hasn't been reported, and each later step depends on it. Critics such as Legg say the basic physics isn't established, while Microsoft says it's on track.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the wires aren't all identical?</p><p>Then each must be tuned into its topological state separately, and Microsoft says setting that state takes hundreds of parameters. Automating the tuning, with AI or otherwise, is part of the plan, and it's a problem silicon spin qubits share.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>At about 10 micrometers per qubit, a million qubits would fill a square about 1 centimeter on a side, if nothing else took up space.</p></aside>
+<figure data-drawing="fig-16" id="fig-16"><svg viewBox="0 0 680 360" role="img" aria-label="Left: Microsoft's four-step roadmap, from one qubit to arrays of logical qubits, with only the first step partly reported. Right: unit cells of four qubits tile into a growing array, and a readout gives the chip size at 10 micrometers per qubit.">
+        <text class="lb-s" x="30" y="26" dominant-baseline="central">Microsoft's roadmap</text>
+        <rect id="t16-hl" class="f-violet-soft s-violet" x="26" width="278" height="56" rx="10" stroke-width="1.5"/>
+        <g id="t16-steps"></g>
+        <text class="lb-s" x="340" y="26" dominant-baseline="central">Tiling the chip</text>
+        <rect class="f-panel s-line" x="364" y="44" width="240" height="240" rx="6" stroke-width="1"/>
+        <g id="t16-grid"></g>
+        <text id="t16-r1" class="lb-s" x="30" y="328" dominant-baseline="central"></text>
+        <text id="t16-r2" class="lb" x="30" y="350" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="t16-v">Qubits</label><input id="t16-v" max="1" min="0" step="0.005" type="range" value="1"/><output for="t16-v" id="t16-out">1,000,000</output></div>
+<ol class="script" hidden><li>On the left is Microsoft's four-step roadmap, and the highlight marks how far reported data reaches.</li><li>On the right, unit cells of four qubits tile into an array.</li><li>Drag the slider to change the qubit count and watch the chip size at 10 micrometers per qubit.</li></ol>
+<figcaption><strong>What to watch.</strong> On the left is Microsoft's four-step roadmap, and the highlight marks how far reported data reaches. On the right, unit cells of four qubits tile into an array. Drag the slider to change the qubit count and watch the chip size at 10 micrometers per qubit. Past a few hundred cells, the drawing shows only part of the grid. Readout and control wiring would add more area.</figcaption></figure>

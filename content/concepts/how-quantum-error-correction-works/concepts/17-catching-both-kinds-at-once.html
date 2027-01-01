@@ -1,0 +1,45 @@
+---
+title: Catching both kinds at once
+mark: 16
+stamp: Step 16 of 26
+group: Part 3 · Why qubits need something new
+drawings: qec
+---
+
+<p class="core"><b class="label">Core idea</b>A phase flip is a bit flip seen from the diagonal direction. So the same repetition trick, done in the diagonal view, catches phase flips. Doing both at once takes 3 × 3 = 9 qubits, the code Peter Shor found in 1995. Smarter codes need fewer, and 5 qubits is the smallest number that can fix any single mistake.</p>
+<div class="prose">
+<p>In the diagonal view, the two plain states are plus and minus. A phase flip swaps them, exactly like a bit flip swaps 0 and 1. So if you spread a qubit as a·(plus, plus, plus) + b·(minus, minus, minus) and check pairs in the diagonal view, any single phase flip shows up and gets fixed.</p>
+<p>Shor's idea was to nest the two codes. First protect the qubit against phase flips using three qubits. Then protect each of those three against bit flips using three more. That's 9 qubits, and it fixes any single mistake of either kind, or both kinds on the same qubit.</p>
+<p>A year later, Andrew Steane found a 7-qubit code, and others found a 5-qubit code. Five is the smallest possible, and simple counting shows why.</p>
+<aside class="derive"><b class="label">Work it out</b><p class="q">Why no code smaller than 5 qubits can fix every single mistake</p>
+<ol>
+<li>Store one logical qubit in n physical qubits. Each check pins down one qubit's worth of freedom, and one qubit's worth has to stay free to hold the information. So there's room for n − 1 checks.</li>
+<li>Each check answers yes or no, so n − 1 checks give 2 × 2 × … × 2, which is 2 to the power n − 1, different answer patterns.</li>
+<li>The code has to tell apart every case. There's the case of no mistake. Then each of the n qubits can suffer a bit flip, a phase flip, or both, which is 3 cases per qubit. That makes 1 + 3n cases.</li>
+<li>So the patterns have to cover the cases.</li>
+</ol>
+<p class="formula">2<sup>n − 1</sup> ≥ 1 + 3n</p>
+<ol start="5">
+<li>Try n = 3. There are 4 patterns for 10 cases, too few. Try n = 4. There are 8 patterns for 13 cases, still too few.</li>
+<li>Try n = 5. There are 16 patterns for 16 cases, exactly enough. Five is the first size that fits, and the 5-qubit code uses every pattern. A different argument, which doesn't assume every mistake needs its own pattern, also rules out 4 qubits.</li>
+</ol>
+</aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">If 5 qubits are enough, why do real machines use codes with many more?</p><p>Small clever codes need checks that touch many qubits at once, often far apart on the chip. Those are hard to build, and every extra connection adds its own mistakes. The surface code in step 19 uses more qubits, but every check is a simple one between close neighbors.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What about mistakes on two qubits at once?</p><p>These small codes can't fix them. Fixing more mistakes at once needs bigger codes, and step 17 shows how size buys safety.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Shor's 1995 code uses 9 qubits. The smallest code that fixes any single mistake uses 5, where 16 answer patterns exactly cover 16 cases.</p></aside>
+<figure data-drawing="fig-10" id="fig-10"><svg viewBox="0 0 680 300" role="img" aria-label="On the left, Shor's nine-qubit code as three blocks of three. A bit flip lights the checks inside its block, and a phase flip lights the checks between blocks. On the right, bars compare the answer patterns a code with n qubits can give against the cases it must tell apart, for n from 1 to 9, with the two first matching at 5.">
+        <g id="a10-g"></g>
+        <text id="a10-r1" class="lb-s" x="40" y="262" dominant-baseline="central"></text>
+        <text id="a10-r2" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="a10-v">Qubits n</label><input id="a10-v" max="9" min="1" step="1" type="range" value="5"/><output for="a10-v" id="a10-out">5</output></div>
+<ol class="script" hidden><li>On the left, Shor's nine-qubit code as three blocks of three.</li><li>A phase flip (orange) lights the checks that compare whole blocks.</li><li>Fixed. Every check is quiet again.</li><li>A bit flip (blue) lights the checks inside its own block.</li><li>The gray bar is the number of cases a code must tell apart, and the purple bar is the number of answer patterns its checks can give.</li><li>With n = 4, 3 checks give 8 answer patterns for 13 cases, too few.</li><li>Purple first catches gray at 5.</li></ol>
+<figcaption><strong>What to watch.</strong> On the left, random mistakes hit Shor's code. A bit flip (blue) lights the checks inside its own block. A phase flip (orange) lights the checks that compare whole blocks. On the right, drag n or press the arrows. The gray bar is the number of cases a code must tell apart, and the purple bar is the number of answer patterns its checks can give. Purple first catches gray at 5.</figcaption></figure>
+<aside class="recap"><b class="label">So far</b>
+<ol>
+<li>Good qubits fail about once in a thousand operations, and long programs need far better.</li>
+<li>Copies and votes beat noise, but only below a threshold, and qubits can't be copied anyway.</li>
+<li>Codes instead spread one qubit into a shared state and measure checks that compare qubits without reading them.</li>
+<li>Measuring the checks snaps small nudges into rare whole flips, of two kinds, which codes like Shor's 9-qubit code can fix.</li>
+</ol>
+</aside>

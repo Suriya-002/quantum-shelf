@@ -1,0 +1,46 @@
+---
+title: The qubit: two levels inside one atom
+mark: 3
+stamp: Step 3 of 15
+group: Part 1 · How it works
+drawings: trapped-ions
+---
+
+<p class="core"><b class="label">Core idea</b>The 0 and 1 are two energy levels of the ion's outer electron, and nature makes them exactly the same in every atom of the same kind.</p>
+<div class="prose">
+<p>An ion's nucleus and its outermost electron both behave like tiny magnets. In ytterbium-171, for example, the two tiny magnets can point the same way or opposite ways, and the two arrangements have slightly different energies. The lower one is used as 0 and the higher one as 1. Physicists call these hyperfine levels.</p>
+<p>To flip between them, you send in energy at exactly the right frequency. For ytterbium-171 that's 12.6 GHz, a microwave frequency. So the qubit can be flipped with microwaves, or with a pair of laser beams whose frequencies differ by exactly 12.6 GHz.</p>
+<p>This is the biggest difference from superconducting qubits. A superconducting qubit is a circuit made in a factory, so each one comes out slightly different and needs its own calibrated frequency. Every ytterbium-171 ion has exactly the same frequency, set by nature. That's why the same kind of atoms tick inside atomic clocks.</p>
+<p>Different machines use different atoms. Quantinuum's Helios uses barium-137. Some machines use calcium-40 and store the 1 in a higher level that's reached with laser light, which is called an optical qubit.</p>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Ytterbium-171's qubit frequency is 12,642,812,118 hertz in every single atom. Barium-137, used in Helios, sits at 8.04 GHz.</p></aside>
+<figure data-drawing="fig-3" id="fig-3"><svg viewBox="0 0 680 326" role="img" aria-label="An ion drawn as a nucleus and an outer electron, each a tiny magnet. A 12.6 gigahertz microwave flips the electron's magnet, moving the ion between energy levels 0 and 1. Below, three superconducting qubits have slightly different frequencies while three ytterbium ions are identical.">
+        <defs><marker id="t3-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arw-head" d="M2 1L8 5L2 9" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+        <text class="lb" x="150" y="40" text-anchor="middle" dominant-baseline="central">outer electron: a tiny magnet</text>
+        <circle class="f-ice-soft s-ice" cx="150" cy="140" r="78" stroke-width="1" stroke-dasharray="4 4"/>
+        <path id="t3-wave" class="s-violet" fill="none" stroke-width="2" stroke-linecap="round" opacity="0"/>
+        <circle class="f-ice" cx="150" cy="72" r="14"/>
+        <g id="t3-earrow" transform="rotate(180 150 72)"><line class="s-surface" x1="150" y1="81" x2="150" y2="66" stroke-width="2.2"/><polygon class="f-surface" points="150,60 145,68 155,68"/></g>
+        <circle class="f-gold" cx="150" cy="140" r="16"/>
+        <line class="s-onmetal" x1="150" y1="152" x2="150" y2="133" stroke-width="2.2"/>
+        <polygon class="f-onmetal" points="150,126 145,134 155,134"/>
+        <text class="lb" x="150" y="238" text-anchor="middle" dominant-baseline="central">nucleus: another tiny magnet</text>
+        <line class="s-dot" x1="380" y1="80" x2="530" y2="80" stroke-width="2"/>
+        <line class="s-dot" x1="380" y1="200" x2="530" y2="200" stroke-width="2"/>
+        <text class="lb-s" x="380" y="48" dominant-baseline="central">1</text>
+        <text class="lb" x="396" y="48" dominant-baseline="central">tiny magnets point the same way</text>
+        <text class="lb-s" x="380" y="218" dominant-baseline="central">0</text>
+        <text class="lb" x="396" y="218" dominant-baseline="central">tiny magnets point opposite ways</text>
+        <line class="s-ink2" x1="560" y1="90" x2="560" y2="190" stroke-width="1.2" marker-start="url(#t3-ar)" marker-end="url(#t3-ar)"/>
+        <text class="lb-m" x="570" y="140" dominant-baseline="central">12.6 GHz</text>
+        <circle id="t3-ball" class="f-gold" cx="455" cy="191" r="8"/>
+        <line class="s-line" x1="40" y1="252" x2="640" y2="252" stroke-width="1"/>
+        <text class="lb-s" x="40" y="272" dominant-baseline="central">Superconducting qubits, for example</text>
+        <text class="lb-m" x="40" y="294" dominant-baseline="central">4.97 · 5.06 · 5.12 GHz</text>
+        <text class="lb" x="40" y="314" dominant-baseline="central">each one slightly different</text>
+        <text class="lb-s" x="360" y="272" dominant-baseline="central">Ytterbium-171 ions</text>
+        <text class="lb-m" x="360" y="294" dominant-baseline="central">12.6428 · 12.6428 · 12.6428 GHz</text>
+        <text class="lb" x="360" y="314" dominant-baseline="central">identical, set by nature</text>
+      </svg><div class="live"><span id="t3-status"></span> </div>
+<ol class="script" hidden><li>An ion drawn as a nucleus and an outer electron, each a tiny magnet.</li><li>A 12.6 GHz microwave pulse arrives.</li><li>It flips the electron's tiny magnet, and the ion moves up to 1. State 1: both tiny magnets point the same way.</li><li>Another pulse at the same frequency arrives.</li><li>It flips the electron back, and the ion drops to 0. State 0: the tiny magnets point opposite ways.</li></ol>
+<figcaption><strong>What to watch.</strong> A 12.6 GHz microwave pulse (purple) arrives and flips the electron's tiny magnet, which lifts the ion from 0 to 1 on the energy ladder. The next pulse flips it back. The bottom row compares three superconducting qubits, each slightly different, with three ions, which are identical.</figcaption></figure>

@@ -1,0 +1,42 @@
+---
+title: Other routes to topological protection
+mark: 15
+stamp: Step 15 of 17
+group: Part 2 · Building and using one
+drawings: topological
+---
+
+<p class="core"><b class="label">Core idea</b>Microsoft's wires are one route among several. Some teams build Majorana chains dot by dot or look for anyons in two-dimensional electron liquids. Others create anyons as patterns on existing quantum computers, and the surface code used for error correction works this way already.</p>
+<div class="prose">
+<p><strong>Chains of quantum dots.</strong> QuTech builds the chain from step 6 out of quantum dots joined through superconductors, a bottom-up approach where every site can be tuned. Its 2026 single-shot parity readout is the first step toward a qubit, and coherence, then swapping, come next.</p>
+<p><strong>Quantum Hall liquids.</strong> In very clean two-dimensional layers of electrons in a strong magnetic field, the electrons form liquids whose excitations are anyons. The state at filling 5/2 is predicted to host non-Abelian anyons that carry a Majorana-like piece. Nokia Bell Labs has pursued it in gallium arsenide for decades. In 2026, a team at the Weizmann Institute used interferometers in bilayer graphene to measure anyons carrying a half and a quarter of an electron's charge, in an even-denominator state that's a cousin of 5/2.</p>
+<p><strong>Anyons made from qubits.</strong> On an existing quantum computer, a pattern of entangled qubits can host anyons, which gates can create and carry around each other. Google swapped non-Abelian anyons this way on its superconducting chip in 2023. Quantinuum made them on its trapped-ion machine in 2023, and in a 2026 experiment on 54 qubits it combined swapping and fusion into a complete gate set. These anyons are only as protected as the qubits they're made of, so the experiments test the math of anyons while the hardware stays ordinary.</p>
+<p><strong>The surface code.</strong> The error-correcting code in most roadmaps is topological too. Its errors show up as pairs of anyons at the ends of chains of errors, and a logical error happens only when a chain stretches across the whole patch. The protection comes from constant checking, which costs many physical qubits, where a topological material would provide it through its gap. The checking version already works.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">If the surface code is topological, why build topological hardware?</p><p>Cost. A surface-code logical qubit needs hundreds to a thousand physical qubits and constant measurement. If the hardware protected itself, each logical qubit might need far fewer. Google showed in 2024 that its surface code gets better as it grows, so the software route is proven, while the hardware route is still a bet.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is the 5/2 approach the same physics as Microsoft's?</p><p>Closely related. The 5/2 state's anyons carry a Majorana-like piece, so swapping them would act much like swapping Majorana halves. The materials and devices are completely different, and neither has produced a qubit yet.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Quantinuum's 2026 experiment used 54 trapped-ion qubits to prepare a non-Abelian state and run gates with its anyons, published in Nature in July 2026.</p></aside>
+<figure data-drawing="fig-15" id="fig-15"><svg viewBox="0 0 680 434" role="img" aria-label="Four panels. Top left: two quantum dots joined by a superconductor form the shortest chain, and its parity flips now and then. Top right: current circles an interferometer, and the interference pattern shifts when an anyon enters the middle. Bottom left: an anyon made from qubits is carried around another. Bottom right: a chain of errors in a surface code leaves an anyon at each end until the decoder pairs them up.">
+        <rect class="f-panel s-line" x="16" y="12" width="318" height="200" rx="10" stroke-width="1"/>
+        <rect class="f-panel s-line" x="346" y="12" width="318" height="200" rx="10" stroke-width="1"/>
+        <rect class="f-panel s-line" x="16" y="222" width="318" height="200" rx="10" stroke-width="1"/>
+        <rect class="f-panel s-line" x="346" y="222" width="318" height="200" rx="10" stroke-width="1"/>
+        <text class="lb-s" x="30" y="32" dominant-baseline="central">Chains of quantum dots</text>
+        <text class="lb-xs" x="30" y="50" dominant-baseline="central">QuTech, Delft</text>
+        <text class="lb-s" x="360" y="32" dominant-baseline="central">Quantum Hall liquids</text>
+        <text class="lb-xs" x="360" y="50" dominant-baseline="central">Nokia Bell Labs, Weizmann Institute</text>
+        <text class="lb-s" x="30" y="242" dominant-baseline="central">Anyons made from qubits</text>
+        <text class="lb-xs" x="30" y="260" dominant-baseline="central">Google, Quantinuum</text>
+        <text class="lb-s" x="360" y="242" dominant-baseline="central">Surface code</text>
+        <text class="lb-xs" x="360" y="260" dominant-baseline="central">errors show up as pairs of anyons</text>
+        <g id="t15-a"></g>
+        <g id="t15-b"></g>
+        <g id="t15-c"></g>
+        <g id="t15-d"></g>
+        <text class="lb-xs" x="175" y="198" text-anchor="middle" dominant-baseline="central">a two-site chain, its parity read in one shot</text>
+        <text class="lb-xs" x="505" y="198" text-anchor="middle" dominant-baseline="central">the pattern shifts when an anyon enters</text>
+        <text class="lb-xs" x="175" y="408" text-anchor="middle" dominant-baseline="central">gates create anyons and carry one around another</text>
+        <text class="lb-xs" x="505" y="408" text-anchor="middle" dominant-baseline="central">a logical error needs a chain across the patch</text>
+      </svg>
+<ol class="script" hidden><li>Four panels.</li><li>Top left, two quantum dots joined by a superconductor form the shortest chain, and its parity flips now and then.</li><li>Top right, current circles an interferometer, and its interference pattern shifts when an anyon (gold) enters the island in the middle.</li><li>Bottom left, gates on ordinary qubits carry one anyon around another.</li><li>Bottom right, a chain of errors (orange) leaves an anyon (purple) at each end until the decoder pairs them and the chain is undone.</li></ol>
+<figcaption><strong>What to watch.</strong> Top left, two quantum dots joined by a superconductor form the shortest chain, and its parity flips now and then. Top right, current circles an interferometer, and its interference pattern shifts when an anyon (gold) enters the island in the middle. Bottom left, gates on ordinary qubits carry one anyon around another. Bottom right, a chain of errors (orange) leaves an anyon (purple) at each end until the decoder pairs them and the chain is undone.</figcaption></figure>

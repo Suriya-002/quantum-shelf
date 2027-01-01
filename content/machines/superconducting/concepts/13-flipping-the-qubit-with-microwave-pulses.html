@@ -1,0 +1,34 @@
+---
+title: Flipping the qubit with microwave pulses
+mark: 10
+stamp: Lesson 10
+group: Chapter 4 · Using the qubit
+drawings: superconducting/kit superconducting/l10
+---
+
+<div class="partline">
+<p class="label">Chapter 4</p>
+<h2>Using the qubit</h2>
+<p>A microwave pulse turns the qubit, a nearby resonator reads it without disturbing it, and a link between neighbors lets two qubits work together.</p>
+</div>
+<p class="lede">Every program on a quantum computer turns into a list of microwave pulses. This lesson shows how one pulse turns a qubit from 0 toward 1, how long a full flip takes, why a pulse can't be made too short, and how engineers find the right pulse for each qubit.</p>
+<p class="label">The idea in plain words</p>
+<p>Push a child on a swing. If you push each time the swing comes back to you, every push adds to the last and the swing goes higher and higher. Push at some other rhythm and half your pushes fight the swing, so it never gets far. A qubit works the same way. It has its own rhythm, its frequency f₀₁, about 5 billion wiggles a second. A microwave pulse at exactly that frequency keeps pushing in step, and the qubit climbs steadily from 0 toward 1.</p>
+<p>Physicists draw the qubit's state as an arrow inside a ball. Straight up means 0 and straight down means 1. Anywhere in between, the qubit is a mix of the two. While the pulse is on, the arrow turns at a steady rate. Stop halfway down and you have an even mix. Stop at the bottom and you have flipped 0 into 1. Set the pulse's strength and length in the picture below and watch the arrow turn.</p>
+<figure data-drawing="fig-L10-m" id="fig-L10-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 300" role="img" aria-label="On the left, an arrow inside a ball with 0 at the top and 1 at the bottom turns while a pulse is on. On the right, the pulse is drawn above a graph of the chance of reading 1 against pulse length, a curve that rises and falls. Sliders set the pulse strength and length.">
+        <g id="L10m-g"></g>
+      </svg><div class="ctrl">
+<label for="L10m-s">Strength Ω/2π</label>
+<input id="L10m-s" max="25" min="0" step="0.5" type="range" value="12.5"/>
+<output for="L10m-s" id="L10m-so">12.5 MHz</output>
+<label for="L10m-t">Length</label>
+<input id="L10m-t" max="100" min="0" step="1" type="range" value="40"/>
+<output for="L10m-t" id="L10m-to">40 ns</output>
+</div><div class="live"><b id="L10m-r1"></b> <span id="L10m-r2"></span> </div>
+<ol class="script" hidden><li>On the left, an arrow inside a ball with 0 at the top and 1 at the bottom turns while a pulse is on.</li><li><b>Strength 12.5 MHz for 20 ns turns the arrow 90°, a quarter turn.</b> P₁ = sin²(45°) = 0.50. This is an even mix, like a π/2 pulse.</li><li><b>Strength 12.5 MHz for 40 ns turns the arrow 180°, half a turn.</b> P₁ = sin²(90°) = 1.00. This is a π pulse, so the qubit reads 1 every time.</li><li><b>Strength 12.5 MHz for 80 ns turns the arrow 360°, a full turn.</b> P₁ = sin²(180°) = 0.00. The arrow is back at the top, so it reads 0.</li><li>Double the strength and the same turn takes half the time. <b>Strength 25 MHz for 20 ns turns the arrow 180°, half a turn.</b></li></ol>
+<figcaption><strong>What to watch.</strong> The ball is seen by a camera that spins along with the pulse, so only the slow tipping shows. The graph shows the chance of reading 1 for every pulse length at the strength you chose, and the gold dot marks your pulse. Double the strength and the same turn takes half the time.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Why do real pulses have smooth edges?</p>
+<p>A pulse that switches on and off suddenly spreads its frequencies even wider than 1 ÷ τ, with long tails that can reach the 1 to 2 jump. So real pulses rise and fall smoothly, shaped like a bell. Many machines also add a small correcting part to the pulse, called DRAG, which cancels most of the push on the 1 to 2 jump. With both tricks, pulses of 20 to 40 ns flip a qubit cleanly.</p>
+</aside>

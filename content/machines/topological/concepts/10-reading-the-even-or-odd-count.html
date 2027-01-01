@@ -1,0 +1,58 @@
+---
+title: Reading the even-or-odd count
+mark: 9
+stamp: Step 9 of 17
+group: Part 2 · Building and using one
+drawings: topological
+---
+
+<p class="core"><b class="label">Core idea</b>To read a pair's parity, a tiny quantum dot is connected to both halves at once, forming a loop. The parity changes how easily charge moves around the loop, which shifts the dot's capacitance, and a microwave signal reflected off the dot picks up the shift.</p>
+<div class="prose">
+<p>A quantum dot is a small pocket that holds a few electrons, like the pockets in the silicon guide. Here, the dot connects by tunneling to the two ends of a wire, so an electron can travel from the dot into one end and back out of the other, around a loop.</p>
+<p>Quantum mechanics adds up the paths around the loop like waves. Whether they reinforce or cancel depends on the wire's parity and on the magnetic flux threading the loop. So the parity changes the dot's quantum capacitance, a measure of how easily its charge can shift.</p>
+<p>To read that capacitance, the dot sits in a small microwave circuit. A signal sent down a line reflects off it, and the reflection depends on the capacitance. Electronics outside the fridge average the reflection for some microseconds and decide between even and odd.</p>
+<p>The loop is also why reading works only on pairs. It has to touch both halves, which is exactly the kind of connection noise can't make by accident.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Doesn't connecting the dot disturb the qubit?</p><p>While it's connected, yes, and that's the point. The measurement forces the pair into even or odd, as measuring does to any qubit. Once the reading is done, gate voltages disconnect the dot, and the qubit is left alone again.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why does the flux through the loop matter?</p><p>It shifts the waves going one way around the loop against those going the other way. The signal repeats each time the flux changes by h/2e, one flux quantum for a pair of electrons. Engineers set the field to the point where even and odd differ the most.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the signal is too noisy?</p><p>Then the readings for even and odd overlap, and some come out wrong. Averaging longer cuts the noise, but the parity might flip during the wait. The slider below shows the trade-off.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>In Microsoft's 2025 Nature paper, the parity shifted the dot's capacitance by up to 1 femtofarad, a millionth of a billionth of a farad, and about 1% of readings came out wrong. The signal-to-noise ratio rose from 1 after 3.6 microseconds of averaging to about 5 after 90.</p></aside>
+<figure data-drawing="fig-9" id="fig-9"><svg viewBox="0 0 680 340" role="img" aria-label="Left: a quantum dot connected to both ends of a Majorana wire, forming a loop threaded by magnetic flux, with a microwave line above it. Top right: the dot's capacitance against flux for even and odd parity. Bottom right: readings pile up into two humps that separate as the averaging time grows.">
+        <line class="s-ice" x1="160" y1="18" x2="160" y2="92" stroke-width="2"/>
+        <text class="lb-xs" x="172" y="30" dominant-baseline="central">microwave line</text>
+        <circle id="t9-w1" class="f-ice" r="4"/>
+        <circle id="t9-w2" class="f-ice" r="4"/>
+        <line id="t9-c1" class="s-ice" x1="150" y1="116" x2="64" y2="198" stroke-width="2" stroke-dasharray="4 3"/>
+        <line id="t9-c2" class="s-ice" x1="170" y1="116" x2="256" y2="198" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle id="t9-dot" class="f-ice-soft s-ice" cx="160" cy="106" r="13" stroke-width="1.5"/>
+        <text class="lb-xs" x="182" y="106" dominant-baseline="central">quantum dot</text>
+        <line class="s-violet" x1="60" y1="206" x2="260" y2="206" stroke-width="12" stroke-linecap="round" opacity="0.3"/>
+        <circle class="f-violet" cx="60" cy="206" r="8"/>
+        <circle class="f-violet" cx="260" cy="206" r="8"/>
+        <circle class="s-ink3" cx="160" cy="160" r="9" fill="none" stroke-width="1.2"/>
+        <circle class="f-ink3" cx="160" cy="160" r="2.2"/>
+        <text class="lb-xs" x="160" y="182" text-anchor="middle" dominant-baseline="central">flux through the loop</text>
+        <text id="t9-par" class="lb-xs tc-violet" x="160" y="234" text-anchor="middle" dominant-baseline="central"></text>
+        <text class="lb-s" x="330" y="22" dominant-baseline="central">Dot capacitance against flux</text>
+        <line class="s-ink3" x1="340" y1="140" x2="652" y2="140" stroke-width="1"/>
+        <line class="s-ink3" x1="340" y1="140" x2="340" y2="40" stroke-width="1"/>
+        <path id="t9-ce" class="s-ice" fill="none" stroke-width="2.2"/>
+        <path id="t9-co" class="s-heat" fill="none" stroke-width="2.2"/>
+        <line class="s-ink3" x1="496" y1="40" x2="496" y2="140" stroke-width="1" stroke-dasharray="3 3"/>
+        <text class="lb-m" x="340" y="154" text-anchor="middle" dominant-baseline="central">−1</text>
+        <text class="lb-m" x="496" y="154" text-anchor="middle" dominant-baseline="central">0</text>
+        <text class="lb-m" x="652" y="154" text-anchor="end" dominant-baseline="central">+1</text>
+        <text class="lb-xs" x="580" y="154" text-anchor="middle" dominant-baseline="central">flux quanta</text>
+        <line class="s-ice" x1="560" y1="30" x2="576" y2="30" stroke-width="2.2"/>
+        <text class="lb-xs" x="582" y="30" dominant-baseline="central">even</text>
+        <line class="s-heat" x1="612" y1="30" x2="628" y2="30" stroke-width="2.2"/>
+        <text class="lb-xs" x="634" y="30" dominant-baseline="central">odd</text>
+        <text class="lb-s" x="330" y="182" dominant-baseline="central">Readings at the operating point</text>
+        <g id="t9-hist"></g>
+        <line class="s-ink3" x1="340" y1="282" x2="652" y2="282" stroke-width="1"/>
+        <line id="t9-thr" class="s-ink2" x1="496" y1="196" x2="496" y2="282" stroke-width="1" stroke-dasharray="3 3"/>
+        <text id="t9-r1" class="lb-s" x="30" y="306" dominant-baseline="central"></text>
+        <text id="t9-r2" class="lb" x="30" y="328" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="t9-v">Averaging time</label><input id="t9-v" max="1" min="0" step="0.001" type="range" value="0.977"/><output for="t9-v" id="t9-out">90 µs</output></div>
+<ol class="script" hidden><li>On the left, a quantum dot touches both ends of the wire and closes a loop, and microwave pulses (blue) bounce off it.</li><li>Top right, the dot's capacitance changes with the flux through the loop, differently for even (blue) and odd (orange).</li><li>Bottom right, readings pile up into two humps.</li><li>Drag the slider to average longer or shorter and watch the humps separate or merge.</li></ol>
+<figcaption><strong>What to watch.</strong> On the left, a quantum dot touches both ends of the wire and closes a loop, and microwave pulses (blue) bounce off it. Top right, the dot's capacitance changes with the flux through the loop, differently for even (blue) and odd (orange). Bottom right, readings pile up into two humps. Drag the slider to average longer or shorter and watch the humps separate or merge. The model uses the paper's signal-to-noise numbers, and the error rate is computed from it.</figcaption></figure>

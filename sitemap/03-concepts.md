@@ -2,7 +2,6 @@
 8 pages · Oracles, algorithms, error mitigation, entanglement
 
 ## How quantum error correction works
-earlier: built as its own page
 - Concepts: why qubits make mistakes · voting · parity checks · the surface code · decoders · magic states · the code each kind of qubit uses
 - Maths: the chance a majority vote fails · parity tables · distance and how many errors a code fixes · logical error shrinking with distance · the threshold · qubit counts
 

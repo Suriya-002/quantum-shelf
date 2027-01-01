@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entangling photons by measuring them · Photons · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../" data-lesson="Photons, Step 9: Entangling photons by measuring them" data-path="machines/photons/concepts-10.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Photons</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Photons</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · How it works</li><li><a href="concepts-1.html"><i>0</i>The whole machine at a glance</a></li><li><a href="concepts-2.html"><i>1</i>What a photon is</a></li><li><a href="concepts-3.html"><i>2</i>Making one photon at a time</a></li><li><a href="concepts-4.html"><i>3</i>Wires for light</a></li><li><a href="concepts-5.html"><i>4</i>The qubit is one photon in two paths</a></li><li><a href="concepts-6.html"><i>5</i>A beam splitter sends one photon both ways</a></li><li><a href="concepts-7.html"><i>6</i>Turning the qubit with a tiny delay</a></li><li><a href="concepts-8.html"><i>7</i>Reading the answer with detectors that click</a></li><li><a href="concepts-9.html"><i>8</i>Photons ignore each other, which makes gates hard</a></li><li><a href="concepts-10.html" aria-current="true"><i>9</i>Entangling photons by measuring them</a></li><li><a href="concepts-11.html"><i>10</i>Lost photons and imperfect copies</a></li><li><a href="concepts-12.html"><i>11</i>One full run, start to finish</a></li><li class="heads">Part 2 · Going deeper</li><li><a href="concepts-13.html"><i>12</i>Computing by measuring a web of light</a></li><li><a href="concepts-14.html"><i>13</i>Multiplexing turns maybe into yes</a></li><li><a href="concepts-15.html"><i>14</i>Error correction built for missing photons</a></li><li><a href="concepts-16.html"><i>15</i>Boson sampling, a race photons already ran</a></li><li><a href="concepts-17.html"><i>16</i>Building it big, and why light can't wait</a></li><li><a href="concepts-18.html"><i>17</i>Four kinds of quantum computer compared</a></li><li><a href="concepts-19.html"><i>→</i>Where this leads</a></li><li><a href="concepts-20.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-21.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-22.html"><i></i>Sources for the numbers</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 9 of 17</span>
+<p class="kicker">Concepts</p>
+<h1>Entangling photons by measuring them</h1>
+<p class="core"><b class="label">Core idea</b>Photonic machines entangle qubits with a step called fusion. Two photons from two separate groups meet at beam splitters and get detected, and when it works, their two groups join into one bigger entangled group.</p>
+<div class="prose">
+<p>First, small groups of photons are made already entangled with each other, a few at a time. These are called resource states. Then one photon from each of two groups is sent into a fusion, a small circuit of beam splitters that ends in detectors. The two photons interfere and are detected, so they're used up. If the click pattern is right, the photons left behind in the two groups are now entangled with each other, and the two groups have become one.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Do the two photons fuse into one?</p><p>No. The name refers to the groups. The two measured photons are absorbed by detectors and gone. What fuses is the entanglement, as two separate webs of entangled photons become one bigger web.</p></aside>
+<p>A basic fusion works half the time. When it fails, the clicks say so, and the two groups simply don't join at that spot. Adding extra helper photons can raise the success rate to 75%. Machines are designed around these odds, with enough spare connections that a missing link here and there doesn't matter.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">If fusion fails half the time, how can a computer rely on it?</p><p>Because it fails openly. The detectors show whether it worked, so the machine always knows which links exist. The design assumes some links will be missing and routes around them, much as error correction routes around missing atoms in the neutral-atom guide.</p></aside>
+<p>This idea, building entanglement out of measurements with no direct interaction, goes back to a 2001 proposal known as the KLM scheme, after its three authors. It showed that single photons, steered and measured the right way, are enough for a full quantum computer. Fusion, first proposed in 2005, is a streamlined descendant of it, and PsiQuantum built its whole design around it.</p>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What happens to the photons in a failed fusion?</p><p>They're still detected, so each group loses the photon it sent. The failure isn't hidden, though. It leaves the groups in a known state, which the machine treats as a broken link rather than a scrambled one.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>When a fusion succeeds and no photons are lost, PsiQuantum reports it gives the right result 99.22% of the time.</p></aside>
+<figure data-scene="drawing" data-drawing="fig-9" id="fig-9"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 326" role="img" aria-label="Two small groups of entangled photons each send one photon down into a fusion box. The photons are detected. When the fusion succeeds, a new link joins the two groups into one; when it fails, the groups stay apart.">
+        <text class="lb" x="140" y="70" text-anchor="middle" dominant-baseline="central">group 1</text>
+        <text class="lb" x="540" y="70" text-anchor="middle" dominant-baseline="central">group 2</text>
+        <path id="p9-new" class="s-violet" d="M140 120 Q340 30 540 120" fill="none" stroke-width="2.5" opacity="0"/>
+        <g id="p9-links"></g>
+        <g id="p9-nodes"></g>
+        <g id="p9-box" class="bx"><rect class="kraft" x="276" y="200" width="128" height="56" rx="10"/><text class="lb-s on-kraft" x="340" y="220" text-anchor="middle" dominant-baseline="central">Fusion</text><text class="lb-xs on-kraft tight" x="340" y="240" text-anchor="middle" dominant-baseline="central">beam splitters + detectors</text></g>
+        <g id="p9-x" opacity="0"><line class="s-heat" x1="330" y1="262" x2="350" y2="282" stroke-width="3" stroke-linecap="round"/><line class="s-heat" x1="350" y1="262" x2="330" y2="282" stroke-width="3" stroke-linecap="round"/></g>
+        <g id="p9-ph"></g>
+        <text id="p9-msg" class="lb-s" x="340" y="296" text-anchor="middle" dominant-baseline="central"></text>
+        <text id="p9-cnt" class="lb" x="340" y="316" text-anchor="middle" dominant-baseline="central"></text>
+      </svg></div></div></div></div><div class="ctrl"><button aria-pressed="false" id="p9-boost" type="button">Boosted fusion: off</button></div>
+<ol class="script" hidden><li>Two small groups of entangled photons each send one photon down into a fusion box.</li><li>The two photons meet in the fusion and are detected.</li><li>It failed, and the clicks say so. The groups stay apart.</li><li>Two small entangled groups (purple links) each send one photon into the fusion circuit, where the photons are detected.</li><li>It worked. The two groups are now one entangled group.</li><li>Switch on boosted fusion to raise the odds from 50% to 75%.</li></ol>
+<figcaption><strong>What to watch.</strong> Two small entangled groups (purple links) each send one photon into the fusion circuit, where the photons are detected. Success joins the two groups with a new link. Failure leaves them apart, and the machine tries again with fresh groups. Switch on boosted fusion to raise the odds from 50% to 75%.</figcaption></figure>
+<div class="pager"><a class="btn slab" href="concepts-9.html">Step 8: Photons ignore each other</a><a class="btn go slab" href="concepts-11.html">Step 10: Lost photons and imperfect copies <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/photons.js?v=89dce40d"></script>
+</body>
+</html>

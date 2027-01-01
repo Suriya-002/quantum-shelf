@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computing on protected qubits · How quantum error correction works · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../" data-lesson="How quantum error correction works, Step 22: Computing on protected qubits" data-path="concepts/how-quantum-error-correction-works/concepts-23.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Concepts</a><span aria-hidden="true">›</span><a href="index.html">How quantum error correction works</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">How quantum error correction works</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · Why qubits make mistakes</li><li><a href="concepts-1.html"><i>0</i>The whole idea at a glance</a></li><li><a href="concepts-2.html"><i>1</i>How fast small mistakes pile up</a></li><li><a href="concepts-3.html"><i>2</i>Energy leaks away</a></li><li><a href="concepts-4.html"><i>3</i>Heat kicks it up</a></li><li><a href="concepts-5.html"><i>4</i>The timing drifts</a></li><li><a href="concepts-6.html"><i>5</i>Imperfect controls</a></li><li><a href="concepts-7.html"><i>6</i>Lost qubits and bad readouts</a></li><li><a href="concepts-8.html"><i>7</i>Adding up the errors</a></li><li class="heads">Part 2 · The oldest fix</li><li><a href="concepts-9.html"><i>8</i>Copies and a vote</a></li><li><a href="concepts-10.html"><i>9</i>When more copies make it worse</a></li><li class="heads">Part 3 · Why qubits need something new</li><li><a href="concepts-11.html"><i>10</i>A qubit is an arrow</a></li><li><a href="concepts-12.html"><i>11</i>You can't copy a qubit</a></li><li><a href="concepts-13.html"><i>12</i>Checks that don't look</a></li><li><a href="concepts-14.html"><i>13</i>Two kinds of mistakes</a></li><li><a href="concepts-15.html"><i>14</i>Checks turn small nudges into whole flips</a></li><li><a href="concepts-16.html"><i>15</i>The three-qubit code, start to finish</a></li><li><a href="concepts-17.html"><i>16</i>Catching both kinds at once</a></li><li class="heads">Part 4 · Making it work on a real machine</li><li><a href="concepts-18.html"><i>17</i>Distance, how many mistakes a code survives</a></li><li><a href="concepts-19.html"><i>18</i>The threshold, where bigger starts winning</a></li><li><a href="concepts-20.html"><i>19</i>The surface code, a checkerboard of checks</a></li><li><a href="concepts-21.html"><i>20</i>The decoder, a detective on a deadline</a></li><li><a href="concepts-22.html"><i>21</i>When the checks themselves go wrong</a></li><li><a href="concepts-23.html" aria-current="true"><i>22</i>Computing on protected qubits</a></li><li><a href="concepts-24.html"><i>23</i>What it all costs in qubits</a></li><li class="heads">Part 5 · Different qubits, different codes</li><li><a href="concepts-25.html"><i>24</i>Codes shaped by wiring</a></li><li><a href="concepts-26.html"><i>25</i>Codes shaped by the kind of error</a></li><li><a href="concepts-27.html"><i>26</i>Where every platform stands in 2026</a></li><li><a href="concepts-28.html"><i>→</i>Where this leads</a></li><li><a href="concepts-29.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-30.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-31.html"><i></i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 22 of 26</span>
+<p class="kicker">Concepts</p>
+<h1>Computing on protected qubits</h1>
+<p class="core"><b class="label">Core idea</b>Storing a qubit safely isn't enough, because a computer has to change its qubits too. Many operations on logical qubits are easy. One essential kind, called the T gate, can't be done the easy way, so machines prepare special magic states on the side and use them up.</p>
+<div class="prose">
+<p>Some operations are transversal, meaning you do the same thing to each physical qubit of the code, one by one or all at once. A mistake during the operation stays on one qubit, where the code can fix it.</p>
+<p>On a flat chip, the surface code mostly uses lattice surgery instead. Two patches are joined for a while by measuring new checks along their shared edge, then split apart again, and the results of those measurements carry out an operation between them.</p>
+<p>A 2009 proof showed that no code can do every operation transversally. The surface code is missing the T gate, which programs need constantly. The fix is to prepare a magic state somewhere else and check it carefully. The machine then uses it up to carry out one T gate.</p>
+<p>Making magic states clean enough is costly. The classic method, distillation, turns 15 rough magic states into 1 much cleaner one. A newer method called cultivation grows a good state step by step inside a small code and throws away attempts that fail a check.</p>
+<aside class="derive"><b class="label">Work it out</b><p class="q">Why 15 rough magic states give 1 much cleaner one</p>
+<ol>
+<li>Start with 15 magic states, each faulty with chance p. A small checking circuit takes them in and gives back 1 output state plus some check results.</li>
+<li>If any check complains, the whole batch is thrown away. The circuit is built so that any 1 or 2 faulty inputs always make a check complain.</li>
+<li>Some groups of 3 faulty inputs slip through without a complaint. Among the 15 inputs there are exactly 35 such sneaky groups.</li>
+<li>So the output is faulty only when one of those 35 groups happens, which has chance about 35 × p × p × p.</li>
+</ol>
+<p class="formula">faulty output ≈ 35p³</p>
+<ol start="5">
+<li>With p = 0.01, that's 35 × 0.000001 = 0.000035, about 300 times cleaner than an input.</li>
+<li>Feed outputs into a second round and the error becomes 35 × 0.000035 × 0.000035 × 0.000035, which is far less than one in a billion.</li>
+<li>Most batches pass. The chance that all 15 inputs are fine is (1 − p)<sup>15</sup>, about 86% at p = 0.01, and a few batches with hidden faults pass too.</li>
+</ol>
+</aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why does the T gate matter so much?</p><p>The operations the surface code does easily can, on their own, be imitated quickly by an ordinary computer. Adding the T gate is what lets a quantum computer do things ordinary computers can't keep up with.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if magic states run out in the middle of a program?</p><p>The program has to wait. Designs for big machines set aside whole regions of the chip, called magic state factories, just to keep the supply flowing.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>In October 2026, Google reported making magic states on its Willow chip with 99.99% accuracy using cultivation, about 40 times fewer errors than states prepared without it.</p></aside>
+<figure data-scene="drawing" class="red" data-drawing="fig-16" id="fig-16"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 300" role="img" aria-label="A magic state factory. Batches of 15 rough magic states, some faulty, enter a checking circuit. Batches with a complaint are thrown away, and passing batches give one cleaner state. A slider sets how often inputs are faulty, and counters track batches passed and the predicted error of the output.">
+        <g id="a16-g"></g>
+        <text id="a16-r1" class="lb-s" x="40" y="262" dominant-baseline="central"></text>
+        <text id="a16-r2" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg></div></div></div></div><div class="ctrl"><label for="a16-v">Faulty inputs</label><input id="a16-v" max="0.08" min="0.002" step="0.001" type="range" value="0.03"/><output for="a16-v" id="a16-out">3.0%</output></div>
+<ol class="script" hidden><li>A magic state factory.</li><li>Each batch of 15 inputs (dots, red when faulty) slides into the checking circuit.</li><li>No faults, so the batch passed with a clean output.</li><li>One or two faults always trigger a complaint, so that batch goes to the bin.</li><li>Clean batches, and the rare sneaky groups of three, pass and leave as one output state.</li><li>The counters run thousands of batches using the real rule for which groups slip through. For small p, the output's error settles near 35p³.</li></ol>
+<figcaption><strong>What to watch.</strong> Each batch of 15 inputs (dots, red when faulty) slides into the checking circuit. One or two faults always trigger a complaint, so that batch goes to the bin. Clean batches, and the rare sneaky groups of three, pass and leave as one output state. The counters run thousands of batches using the real rule for which groups slip through. For small p, the output's error settles near 35p³.</figcaption></figure>
+<div class="pager"><a class="btn slab" href="concepts-22.html">Step 21: When the checks themselves go wrong</a><a class="btn go slab" href="concepts-24.html">Step 23: What it all costs in qubits <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/qec.js?v=4a49d295"></script>
+</body>
+</html>

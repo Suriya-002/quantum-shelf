@@ -1,0 +1,44 @@
+---
+title: Why ions remember so long
+mark: 9
+stamp: Step 9 of 15
+group: Part 1 · How it works
+drawings: trapped-ions
+---
+
+<p class="core"><b class="label">Core idea</b>An ion qubit floats in a near-perfect vacuum and uses levels that magnetic noise can barely touch, so it holds its state for seconds or longer. Most errors come from the lasers and electronics, not from the atom.</p>
+<div class="prose">
+<p>An ion floating in a vacuum has almost nothing to interact with. No chip material touches it, and there are no nearby defects to steal its energy, which is the main trouble for superconducting qubits. Its 1 level also lasts far longer than any computation before the ion falls back to 0 on its own.</p>
+<p>The biggest threat to memory is magnetic noise. Small changes in the magnetic field shift most energy levels and make the qubit's arrow drift, just like the spreading arrows in step 9 of the superconducting guide. But some pairs of levels shift together when the field changes, so the gap between them barely moves. These are called clock levels, because atomic clocks use them for the same reason.</p>
+<p>With clock levels and good shielding, memory lasts seconds to minutes. In 2021, a team led by Kihwan Kim at Tsinghua University kept a single ytterbium ion's state for over an hour.</p>
+<p>So where do errors come from? Mostly from control: tiny wobbles in laser power or aim, stray light, electrical noise from the chip that slowly heats the ions' motion, and the time it takes to move ions around. These are engineering problems rather than flaws in the atom.</p>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>In ytterbium-171, an ordinary pair of levels shifts by about 1.4 MHz for every gauss of change in the magnetic field. Earth's field is about half a gauss. The clock pair is hundreds of times less sensitive at the fields these machines use.</p></aside>
+<figure data-drawing="fig-9" id="fig-9"><svg viewBox="0 0 680 330" role="img" aria-label="Left: 24 arrows for an ordinary pair of levels spread apart in magnetic noise and their average shrinks. Right: 24 arrows for clock levels stay together. Plots below track the average arrow length over time.">
+        <text class="lb-s" x="175" y="20" text-anchor="middle" dominant-baseline="central">Ordinary pair of levels</text>
+        <text class="lb-s" x="505" y="20" text-anchor="middle" dominant-baseline="central">Clock pair of levels</text>
+        <circle class="s-ink3" cx="175" cy="108" r="64" fill="none" stroke-width="1"/>
+        <circle class="s-ink3" cx="505" cy="108" r="64" fill="none" stroke-width="1"/>
+        <g id="t9-arrL"></g>
+        <g id="t9-arrR"></g>
+        <line id="t9-avL" class="s-ice-strong" x1="175" y1="108" x2="233" y2="108" stroke-width="3.5" stroke-linecap="round"/>
+        <circle id="t9-avLt" class="f-ice-strong" cx="233" cy="108" r="4"/>
+        <line id="t9-avR" class="s-ice-strong" x1="505" y1="108" x2="563" y2="108" stroke-width="3.5" stroke-linecap="round"/>
+        <circle id="t9-avRt" class="f-ice-strong" cx="563" cy="108" r="4"/>
+        <text class="lb" x="175" y="190" text-anchor="middle" dominant-baseline="central">thick arrow: average of 24 runs</text>
+        <text class="lb" x="505" y="190" text-anchor="middle" dominant-baseline="central">thick arrow: average of 24 runs</text>
+        <text class="lb" x="50" y="206" dominant-baseline="central">Average arrow length</text>
+        <line class="s-ink3" x1="50" y1="220" x2="50" y2="300" stroke-width="1"/>
+        <line class="s-ink3" x1="50" y1="300" x2="300" y2="300" stroke-width="1"/>
+        <path id="t9-i1" class="s-ink3" fill="none" stroke-width="1" stroke-dasharray="3 3"/>
+        <path id="t9-l1" class="s-ice" fill="none" stroke-width="2"/>
+        <text class="lb" x="300" y="316" text-anchor="end" dominant-baseline="central">time</text>
+        <text class="lb" x="380" y="206" dominant-baseline="central">Average arrow length</text>
+        <line class="s-ink3" x1="380" y1="220" x2="380" y2="300" stroke-width="1"/>
+        <line class="s-ink3" x1="380" y1="300" x2="630" y2="300" stroke-width="1"/>
+        <path id="t9-i2" class="s-ink3" fill="none" stroke-width="1" stroke-dasharray="3 3"/>
+        <path id="t9-l2" class="s-ice" fill="none" stroke-width="2"/>
+        <text class="lb" x="630" y="316" text-anchor="end" dominant-baseline="central">time</text>
+      </svg><div class="ctrl"><label for="t9-noise">Magnetic noise</label><input id="t9-noise" max="10" min="1" step="1" type="range" value="5"/><output for="t9-noise" id="t9-out">medium</output></div><div class="live"><span id="t9-status"></span> </div>
+<ol class="script" hidden><li>Each panel repeats an experiment 24 times and draws one arrow per run, while the magnetic field wobbles a little differently in each run.</li><li>Left: 24 arrows for an ordinary pair of levels spread apart in magnetic noise and their average shrinks. Average arrow length: ordinary levels 4%, clock levels 100%.</li><li>Right: 24 arrows for clock levels stay together. Average arrow length: ordinary levels 3%, clock levels 100%.</li><li>Drag the slider to add more magnetic noise. Average arrow length: ordinary levels 10%, clock levels 100%.</li></ol>
+<figcaption><strong>What to watch.</strong> Each panel repeats an experiment 24 times and draws one arrow per run, while the magnetic field wobbles a little differently in each run. With ordinary levels, the arrows spread out and their average (the thick arrow) shrinks. With clock levels, the arrows stay together. Drag the slider to add more magnetic noise.</figcaption></figure>

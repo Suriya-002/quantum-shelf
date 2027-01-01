@@ -1,0 +1,47 @@
+---
+title: Stray electrons, the weak spot
+mark: 7
+stamp: Step 7 of 17
+group: Part 1 · The idea
+drawings: topological
+---
+
+<p class="core"><b class="label">Core idea</b>The one thing topology can't block is an electron jumping into the wire from outside. That changes the even-or-odd count directly, and the count is the stored bit. Engineers call this quasiparticle poisoning.</p>
+<div class="prose">
+<p>In a superconductor, almost all electrons are bound in pairs. A few are left unpaired, called quasiparticles, and they wander around. If one hops into the Majorana wire, it adds one electron, which flips the parity from even to odd or back. Distance between the ends doesn't help, because the electron simply arrives.</p>
+<p>At the chip's temperature, there should be almost no unpaired electrons, since breaking a pair in aluminum takes far more energy than the heat around. Yet every superconducting device has some anyway, kicked loose by stray infrared light or by radiation, including cosmic rays. The same problem limits superconducting qubits.</p>
+<p>Two defenses help. A larger superconducting gap makes pairs harder to break, and Microsoft's 2026 chip swapped aluminum for lead, whose gap is about four times larger. The qubit can also sit on a small floating island, where adding one electron costs extra charging energy, which keeps stray electrons out.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">If a parity flip is an error, does topology help at all?</p><p>It helps against local noise, the main thing that limits other qubits. Poisoning remains, along with a few smaller leftovers such as the coupling between the ends. Those become specific, known error types, and error correction can catch them if they're rare enough.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">If heat doesn't make the quasiparticles, why does temperature matter?</p><p>Because of the topological gap, which is much smaller than the superconductor's own gap. Heat has to stay well below it, or it would excite the wire directly. That's why these chips run at a few hundredths of a degree above absolute zero.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if a quasiparticle arrives during a gate?</p><p>Then the parity flips partway through and the result comes out wrong. Error correction treats it like any other bit flip. Microsoft says operations take about a microsecond, so with lifetimes of seconds such flips would be very rare, as long as running gates doesn't release new quasiparticles, which hasn't been tested.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>At 50 millikelvin, a typical electron temperature for such chips, heat carries about 4.3 microelectronvolts, about a seventh of the 30-microelectronvolt topological gap of aluminum devices. Measured parity lifetimes went from about 2 milliseconds in Microsoft's 2025 Nature paper to about 22 seconds in its 2026 lead chip.</p></aside>
+<figure data-drawing="fig-7" id="fig-7"><svg viewBox="0 0 680 310" role="img" aria-label="A Majorana wire inside a superconductor. Unpaired electrons wander around it, and when one hops into the wire, the wire's parity flips and a trace below jumps between even and odd. Buttons switch between aluminum and lead, which has far fewer stray electrons.">
+        <rect class="f-metal s-line" x="40" y="20" width="600" height="132" rx="10" opacity="0.5" stroke-width="1"/>
+        <text class="lb-xs" x="54" y="36" dominant-baseline="central">superconductor</text>
+        <rect class="f-violet-soft s-violet" x="170" y="78" width="340" height="18" rx="9" stroke-width="1.5"/>
+        <circle class="f-violet" cx="170" cy="87" r="8"/>
+        <circle class="f-violet" cx="510" cy="87" r="8"/>
+        <text id="t7-par" class="lb-s tc-violet" x="340" y="62" text-anchor="middle" dominant-baseline="central"></text>
+        <circle id="t7-fl" class="f-heat" r="10" opacity="0"/>
+        <g id="t7-qp"></g>
+        <text class="lb-xs" x="72" y="196" text-anchor="end" dominant-baseline="central">even</text>
+        <text class="lb-xs" x="72" y="232" text-anchor="end" dominant-baseline="central">odd</text>
+        <line class="s-line" x1="80" y1="250" x2="640" y2="250" stroke-width="1"/>
+        <path id="t7-tr" class="s-violet" fill="none" stroke-width="2"/>
+        <text class="lb-xs" x="640" y="262" text-anchor="end" dominant-baseline="central">time, sped up</text>
+        <text id="t7-r1" class="lb-s" x="40" y="280" dominant-baseline="central"></text>
+        <text id="t7-r2" class="lb" x="40" y="300" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><span aria-label="Superconductor" class="grp" role="group"><button aria-pressed="true" id="t7-m0" type="button">Aluminum</button><button aria-pressed="false" id="t7-m1" type="button">Lead</button></span></div>
+<ol class="script" hidden><li>Orange dots are unpaired electrons wandering in the superconductor around the wire.</li><li>When one hops in, the wire's parity flips and the trace below jumps.</li><li>Switch between aluminum and lead to see how a larger gap cuts the flips.</li></ol>
+<figcaption><strong>What to watch.</strong> Orange dots are unpaired electrons wandering in the superconductor around the wire. When one hops in, the wire's parity flips and the trace below jumps. Switch between aluminum and lead to see how a larger gap cuts the flips. Time is sped up and the rates are illustrative, while the readout gives the measured lifetimes.</figcaption></figure>
+<aside class="recap"><b class="label">So far</b>
+<ol>
+<li>Ordinary qubits keep their state in one place, so local noise can change it.</li>
+<li>A topological qubit would split the state between two distant places, so no local disturbance could read or change it.</li>
+<li>Topological properties are whole-number counts that change only when an energy gap closes.</li>
+<li>Majorana halves are halves of an electron state, sitting at the two ends of a special superconducting wire.</li>
+<li>The wire is a semiconductor coated with a superconductor in a strong field, and it turns topological when its gap closes and reopens.</li>
+<li>Electrons arriving from outside flip the parity directly, and they are the main weak spot.</li>
+</ol>
+</aside>

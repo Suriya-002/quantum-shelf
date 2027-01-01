@@ -1,0 +1,34 @@
+---
+title: Writing a problem as energy
+mark: 2
+stamp: Step 2 of 16
+group: Quantum annealing, part 1 · The idea
+drawings: annealing
+---
+
+<p class="core"><b class="label">Core idea</b>An annealer understands one kind of problem, called the Ising model. Each variable is a spin that points up or down. Biases nudge single spins toward one direction, and couplings make pairs prefer to agree or disagree. The energy adds these up, and the lowest-energy arrangement is the answer.</p>
+<div class="prose">
+<p>The formula is short. Each spin s takes the value +1 for up or −1 for down, and the energy is the sum of every bias times its spin plus every coupling times the two spins it joins.</p>
+<p class="formula">E = Σ hᵢ sᵢ + Σ Jᵢⱼ sᵢ sⱼ</p>
+<p>A negative bias hᵢ rewards spin i for pointing up. A negative coupling Jᵢⱼ rewards spins i and j for agreeing, and a positive one rewards them for disagreeing. Programming the annealer means choosing these numbers, and nothing else.</p>
+<p>The same model can use 0 and 1 instead of +1 and −1. That version is called a QUBO, for quadratic unconstrained binary optimization, and a simple change of variables turns one into the other.</p>
+<p>Some arrangements can't satisfy every coupling at once. Three spins that each want to disagree with both others can't all get their way, because with only two directions, some pair must agree. This is called frustration, and it's what makes landscapes rugged and problems hard.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Can every problem be written this way?</p><p>Many can, including graph problems and many models from physics. Problems where three or more variables interact at once need extra helper spins to break those terms into pairs, which costs qubits.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">How do rules fit in?</p><p>As penalties. A rule like "exactly one of these is chosen" becomes a term that's lowest when exactly one of its spins is up. Too small a penalty and the best answer breaks the rule. Too large and the rest of the problem gets squeezed into a sliver of the range the hardware can set precisely.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>D-Wave's Advantage processors accept biases from −4 to +4 and couplings from −1 to +1, in their own units, so every problem has to be scaled to fit those ranges.</p></aside>
+<figure data-drawing="fig-2" id="fig-2"><svg viewBox="0 0 680 300" role="img" aria-label="A small network of spins joined by couplings. Couplings that want agreement are blue and those that want disagreement are orange, drawn dashed when they aren't satisfied. Spins flip one at a time to lower the total energy. A second mode shows three spins that all want to disagree, where one coupling always stays unsatisfied.">
+        <g id="a2-g"></g>
+        <text id="a2-r1" class="lb-s" x="440" y="54" dominant-baseline="central"></text>
+        <text id="a2-r2" class="lb" x="440" y="80" dominant-baseline="central"></text>
+        <text id="a2-r3" class="lb" x="440" y="104" dominant-baseline="central"></text>
+        <line class="s-ice" x1="440" y1="150" x2="470" y2="150" stroke-width="3"/>
+        <text class="lb-xs" x="478" y="150" dominant-baseline="central">wants the pair to agree</text>
+        <line class="s-heat" x1="440" y1="174" x2="470" y2="174" stroke-width="3"/>
+        <text class="lb-xs" x="478" y="174" dominant-baseline="central">wants the pair to disagree</text>
+        <line class="s-ink3" x1="440" y1="198" x2="470" y2="198" stroke-width="2" stroke-dasharray="4 3"/>
+        <text class="lb-xs" x="478" y="198" dominant-baseline="central">dashed when not satisfied</text>
+        <text class="lb-m" x="440" y="246" dominant-baseline="central">E = Σ h·s + Σ J·s·s</text>
+      </svg><div class="ctrl"><span aria-label="Example" class="grp" role="group"><button aria-pressed="true" id="a2-k0" type="button">Five spins</button><button aria-pressed="false" id="a2-k1" type="button">Frustrated triangle</button></span></div>
+<ol class="script" hidden><li>Each circle is a spin with its arrow up or down, and small numbers show biases.</li><li>One spin at a time flips when that lowers the energy, with an occasional random flip, and the readout tracks the energy and how many couplings are satisfied.</li><li>Switch to the triangle, where three spins all want to disagree. However they arrange themselves, one coupling stays unhappy.</li></ol>
+<figcaption><strong>What to watch.</strong> Each circle is a spin with its arrow up or down, and small numbers show biases. One spin at a time flips when that lowers the energy, with an occasional random flip, and the readout tracks the energy and how many couplings are satisfied. Switch to the triangle, where three spins all want to disagree. However they arrange themselves, one coupling stays unhappy.</figcaption></figure>

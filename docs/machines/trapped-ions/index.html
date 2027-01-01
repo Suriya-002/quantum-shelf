@@ -6,8 +6,9 @@
 <title>Trapped ions · The Quantum Shelf</title>
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../theme/fonts.css?v=41ad0a8b">
-<link rel="stylesheet" href="../../theme/site.css?v=b821bade">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
 </head>
 <body data-root="../../">
 <div class="page">
@@ -25,11 +26,19 @@
 <div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><span>Trapped ions</span></nav></div>
 <div class="cols front wrap">
 <aside class="rail"><div class="rail-box slab"><p>On this page</p><ol><li><a href="#concepts"><i>1</i>Concepts</a></li><li><a href="#tools"><i>2</i>Maths you need first</a></li><li><a href="#maths"><i>3</i>The maths</a></li><li><a href="#examples"><i>4</i>Worked examples</a></li><li><a href="#practice"><i>5</i>Practice</a></li></ol></div></aside>
-<div class="mid"><div class="sheet"><article class="paper"><span class="stamp">Moving in</span>
+<div class="mid"><div class="sheet"><article class="paper"><span class="stamp">Part written</span>
 <p class="kicker">Machines</p>
 <h1>Trapped ions</h1>
-<p>This page already exists in an older look (built as its own page). It moves in here next, re-cut into the five sections.</p><h2 class="sec" id="concepts"><span class="num">1</span>Concepts</h2>
-<p class="kicker">Planned, not written yet</p><ol class="toc"><li class="todo"><i></i><span>making single ions</span></li><li class="todo"><i></i><span>holding them with electric fields</span></li><li class="todo"><i></i><span>cooling with lasers</span></li><li class="todo"><i></i><span>the qubit inside one ion</span></li><li class="todo"><i></i><span>gates through shared motion</span></li><li class="todo"><i></i><span>reading by glow</span></li><li class="todo"><i></i><span>linking traps with light</span></li></ol>
+<h2 class="sec" id="concepts"><span class="num">1</span>Concepts</h2>
+<p class="eyebrow">A plain-language guide · 15 steps · 16 animated diagrams</p>
+<p class="lede">A trapped-ion quantum computer uses single atoms as its qubits. Each atom has one electron removed, so it carries an electric charge, and electric fields hold it floating in a vacuum just above a chip. Lasers cool the atoms, change their states and read out the answers. Because every qubit is a real atom, they're all identical, and they can hold their state for seconds or even minutes.</p>
+<p class="series">Part of a series. Earlier: <a href="../../machines/superconducting/index.html">How a superconducting quantum computer works</a></p>
+<div aria-label="Four numbers to remember" class="specs" role="list">
+<div class="spec" role="listitem"><span class="num">5 µm</span><span class="what">between neighboring ions in a line</span></div>
+<div class="spec" role="listitem"><span class="num">100 µs</span><span class="what">for a typical two-qubit gate</span></div>
+<div class="spec" role="listitem"><span class="num">1 hour+</span><span class="what">longest a single ion qubit has held its state</span></div>
+<div class="spec" role="listitem"><span class="num">99.92%</span><span class="what">accuracy of two-qubit gates on Quantinuum's Helios</span></div>
+</div><ol class="toc"><li class="heads">Part 1 · How it works</li><li><i>0</i><a href="concepts-1.html">The whole machine at a glance</a></li><li><i>1</i><a href="concepts-2.html">Making the ions</a></li><li><i>2</i><a href="concepts-3.html">Holding an ion with a flipping saddle</a></li><li><i>3</i><a href="concepts-4.html">The qubit: two levels inside one atom</a></li><li><i>4</i><a href="concepts-5.html">Laser cooling: stopping atoms with light</a></li><li><i>5</i><a href="concepts-6.html">Ions line up into a crystal</a></li><li><i>6</i><a href="concepts-7.html">Changing one qubit with a laser</a></li><li><i>7</i><a href="concepts-8.html">Reading the answer: bright or dark</a></li><li><i>8</i><a href="concepts-9.html">Two qubits talk through shared motion</a></li><li><i>9</i><a href="concepts-10.html">Why ions remember so long</a></li><li><i>10</i><a href="concepts-11.html">One full run, start to finish</a></li><li class="heads">Part 2 · Going deeper</li><li><i>11</i><a href="concepts-12.html">Moving ions around the chip</a></li><li><i>12</i><a href="concepts-13.html">Any qubit can talk to any other</a></li><li><i>13</i><a href="concepts-14.html">Fewer lasers: control from the chip</a></li><li><i>14</i><a href="concepts-15.html">Linking separate traps with light</a></li><li><i>15</i><a href="concepts-16.html">Speed vs memory: ions and chips compared</a></li><li><i>→</i><a href="concepts-17.html">Where this leads</a></li><li><i>A–Z</i><a href="concepts-18.html">Glossary</a></li><li><i></i><a href="concepts-19.html">Sources for the numbers</a></li></ol>
 <h2 class="sec" id="tools"><span class="num">2</span>Maths you need first</h2>
 <p class="kicker">Comes with the maths</p>
 <h2 class="sec" id="maths"><span class="num">3</span>The maths</h2>
@@ -46,6 +55,6 @@
 <div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
 </footer>
 </div>
-<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
 </body>
 </html>

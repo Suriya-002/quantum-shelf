@@ -1,0 +1,47 @@
+---
+title: Why qubits forget
+drawings: superconducting/kit superconducting/l13
+---
+
+<h2>Worked example 1 · Half of T₁ later</h2>
+<p class="given"><span class="gk">Given</span> a qubit with T₁ = 100 µs, put in 1 and left alone for t = 50 µs. <span class="gk">Find</span> the chance it is still 1, and check it with the staircase.</p>
+<figure data-drawing="fig-L13-e1" id="fig-L13-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="The decay curve for T1 = 100 microseconds. A bracket marks t = 50 microseconds, half of T1. The curve there is at 0.607. A block of 1,000 runs shows 607 still in 1 and 393 dropped. A staircase of 50 slices, each keeping 0.99, ends at 0.605, close to the curve."><g id="L13e1-g"></g></svg><div class="live"><b id="L13e1-r1"></b> <span id="L13e1-r2"></span> </div>
+<ol class="script" hidden><li><b>A qubit with T₁ = 100 µs, left alone for 50 µs.</b> What share is still 1? Follow the working below, one line at a time.</li><li><b>x = t ÷ T₁ = 50 ÷ 100 = 0.5.</b> Half of T₁ has passed. The µs cancel, so x is a plain number.</li><li><b>P₁ = e<sup>−0.5</sup> = 1 ÷ 1.6487 = 0.607.</b> The gold dot sits on the decay curve at t = 50 µs.</li><li><b>60.7% are still 1, and 39.3% have dropped.</b> Each dot in the block is one run. 607 of the 1,000 are orange.</li><li><b>The staircase check, 0.99<sup>50</sup> = 0.605 ✔</b> The violet staircase makes 50 slices of 1 µs, each keeping 0.99. It ends just below the curve.</li><li><b>Out of 1,000 runs, about 607 still read 1.</b> 1,000 × 0.607 = 607. Half are gone only after 0.693 T₁, so half a T₁ costs just 39%.</li></ol>
+</figure>
+<ol class="work" id="L13-ex1-w">
+<li>Work out x = t ÷ T₁ = 50 µs ÷ 100 µs = 0.5. The µs cancel, so x is a plain number.</li>
+<li>Put it into the decay law (4), P₁ = e<sup>−0.5</sup> = 1 ÷ e<sup>0.5</sup> = 1 ÷ 1.6487 = 0.607.</li>
+<li>So 60.7% of the qubits are still 1, and 100% − 60.7% = 39.3% have dropped to 0.</li>
+<li>Check with the staircase rule (3). 50 slices of 1 µs each keep 1 − 1/100 = 0.99, and 0.99<sup>50</sup> = 0.605, very close to 0.607 ✔</li>
+<li>Out of 1,000 runs, about 1,000 × 0.607 = 607 still read 1.</li>
+</ol>
+<p class="answer"><b>Answer</b> The chance is e<sup>−0.5</sup> = 0.607, so about 61% are still 1 after half a T₁. Half of T₁ is not the half-life. Even a whole T₁ leaves 37%, and half the qubits are gone only after 0.693 T₁ (practice sum 3).</p>
+<h2>Worked example 2 · What one gate costs</h2>
+<p class="given"><span class="gk">Given</span> a gate that lasts 30 ns on a qubit with T₁ = 100 µs. <span class="gk">Find</span> the chance the qubit drops during the gate, and how many such gates fit into T₁.</p>
+<figure data-drawing="fig-L13-e2" id="fig-L13-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A bar stands for T1 = 100 microseconds, which is 100,000 nanoseconds. A zoom on its first 60 nanoseconds shows the straight short-time line dropping by 0.0003 at 30 nanoseconds. Then the bar fills with blocks of 100 gates, 3,333 gates in all."><g id="L13e2-g"></g></svg><div class="live"><b id="L13e2-r1"></b> <span id="L13e2-r2"></span> </div>
+<ol class="script" hidden><li><b>A 30 ns gate on a qubit with T₁ = 100 µs.</b> How much does one gate cost, and how many fit? Follow the working below.</li><li><b>Same unit first, T₁ = 100 µs = 100,000 ns.</b> A µs is 1,000 ns, so the bar is 100,000 ns long. The gate is the thin orange sliver at its start.</li><li><b>x = t ÷ T₁ = 30 ÷ 100,000 = 0.0003.</b> Zoom on the first 60 ns. The gate is three ten-thousandths of T₁.</li><li><b>Short-time rule, chance of dropping ≈ 0.0003 = 0.03%.</b> At 30 ns the curve has dropped by 0.0003, three chances in 10,000.</li><li><b>Check, 1 − e<sup>−0.0003</sup> = 0.00029996 ✔</b> The exact curve (gold) and the straight short-time line (blue dashes) can’t be told apart this close to t = 0.</li><li><b>Gate count, N ≈ 100,000 ÷ 30 = 3,333 gates.</b> Each orange block is 100 gates. 33 full blocks and a third fill the bar, about 3,000 gates.</li></ol>
+</figure>
+<ol class="work" id="L13-ex2-w">
+<li>Put both times in the same unit, T₁ = 100 µs = 100 × 1,000 ns = 100,000 ns.</li>
+<li>x = t ÷ T₁ = 30 ns ÷ 100,000 ns = 0.0003.</li>
+<li>x is tiny, so the short-time rule (5) holds, and the chance of dropping ≈ x = 0.0003 = 0.03%.</li>
+<li>Check with the decay law (4), 1 − e<sup>−0.0003</sup> = 1 − 0.99970004 = 0.00029996, the same as 0.0003 to four decimal places ✔</li>
+<li>Gates that fit, by the gate count (6), N ≈ 100,000 ns ÷ 30 ns = 3,333, about 3,000 gates.</li>
+</ol>
+<p class="answer"><b>Answer</b> Each 30 ns gate costs about 0.03%, three chances in 10,000, and about 3,000 gates fit into one T₁. A program much longer than that needs the error catching of Lesson 14.</p>
+<h2>Worked example 3 · Two holes in the bucket</h2>
+<p class="given"><span class="gk">Given</span> a qubit with T₁ = 100 µs and Tφ = 200 µs. <span class="gk">Find</span> T₂, and check it against the limit 2T₁.</p>
+<figure data-drawing="fig-L13-e3" id="fig-L13-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="Two rate bars of 1/200 per microsecond each, one for energy loss and one for wobbles, stack up to 1/100 per microsecond. On the right, the energy part e to the minus t over 200 and the wobble part, which is the same curve, multiply into e to the minus t over 100. At t = 100 microseconds, 0.607 times 0.607 = 0.368."><g id="L13e3-g"></g></svg><div class="live"><b id="L13e3-r1"></b> <span id="L13e3-r2"></span> </div>
+<ol class="script" hidden><li><b>A qubit with T₁ = 100 µs and Tφ = 200 µs.</b> Find T₂. Follow the working below, one line at a time.</li><li><b>Energy part, 1 ÷ (2T₁) = 1/200 per µs.</b> Energy loss alone shrinks the average arrow as e<sup>−t/200</sup>, the orange curve.</li><li><b>Wobble part, 1 ÷ Tφ = 1/200 per µs.</b> The wobbles alone shrink it as e<sup>−t/200</sup> too, so the violet dashes lie on the orange curve.</li><li><b>Add the rates, 1/T₂ = 1/200 + 1/200 = 1/100 per µs.</b> Two holes in a bucket. The rates stack up, and the gold curve e<sup>−t/100</sup> falls twice as fast.</li><li><b>Turn it upside down, T₂ = 100 µs.</b> At t = 100 µs each part leaves 0.607, and 0.607 × 0.607 = 0.368 = e<sup>−1</sup> ✔</li><li><b>Check the limit, T₂ = 100 µs is below 2T₁ = 200 µs ✔</b> With no wobbles at all, only the orange curve would act, and T₂ would reach 200 µs.</li></ol>
+</figure>
+<ol class="work" id="L13-ex3-w">
+<li>Energy part, 1 ÷ (2T₁) = 1 ÷ (2 × 100 µs) = 1/200 per µs.</li>
+<li>Wobble part, 1 ÷ Tφ = 1 ÷ 200 µs = 1/200 per µs.</li>
+<li>Add them as the T₂ rule (10) says, 1/T₂ = 1/200 + 1/200 = 2/200 = 1/100 per µs.</li>
+<li>Turn both sides upside down, T₂ = 100 µs. Check at t = 100 µs, e<sup>−100/200</sup> × e<sup>−100/200</sup> = 0.607 × 0.607 = 0.368 = e<sup>−1</sup> ✔</li>
+<li>Check the limit, T₂ = 100 µs is below 2T₁ = 200 µs ✔ With no wobbles at all, T₂ would reach 200 µs.</li>
+</ol>
+<p class="answer"><b>Answer</b> T₂ = 100 µs. The two leaks are equal here, so each one alone would give 200 µs, and together they halve it.</p>

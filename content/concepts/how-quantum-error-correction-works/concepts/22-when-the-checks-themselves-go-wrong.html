@@ -1,0 +1,33 @@
+---
+title: When the checks themselves go wrong
+mark: 21
+stamp: Step 21 of 26
+group: Part 4 · Making it work on a real machine
+drawings: qec
+---
+
+<p class="core"><b class="label">Core idea</b>The helper qubits and the operations that run the checks can fail too. A wrong check result looks like a mistake that appears for one round and disappears in the next. Repeating the checks every round and comparing rounds lets the decoder tell the two apart.</p>
+<div class="prose">
+<p>A real mistake on a data qubit stays until it's fixed, so the checks next to it stay lit round after round. A faulty check result is a one-time glitch. It flashes in one round and is gone in the next.</p>
+<p>So decoders watch for changes from one round to the next, called detection events. A data mistake makes one change at each of its neighboring checks, and then those checks stay as they are. A glitch makes two changes at the same check, one when it appears and one when it disappears, one round apart.</p>
+<p>The decoder now works on a stack of rounds, a picture in space and time, and pairs up changes anywhere in that stack. A code is called fault tolerant when no single fault anywhere, even inside the checking circuits, can grow into a mistake the code can't fix.</p>
+<aside class="derive"><b class="label">Work it out</b><p class="q">Telling a glitch from a real mistake</p>
+<ol>
+<li>Write each check's result as 1 if it changed since the last round and 0 if it didn't.</li>
+<li>A real flip on a data qubit in round 5 changes its two neighboring checks in round 5. After that they stay put, so each shows a single 1.</li>
+<li>A glitch in one check's measurement in round 5 makes that check change in round 5 and change back in round 6. That's two 1s at the same check, one round apart.</li>
+<li>So in the space-and-time picture, a data mistake is a short line across space, and a glitch is a short line across time. The decoder pairs both kinds the same way, choosing the shortest lines.</li>
+</ol>
+<p class="formula">data mistake → two changes, same round, neighboring checks<br/>check glitch → two changes, same check, neighboring rounds</p>
+</aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why not just measure each check twice and compare?</p><p>That's roughly what happens, round after round. Repeating gives the decoder enough history to spot glitches, and each new round catches new mistakes too. Before trusting an important decision, codes often repeat their checks about d times.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if one faulty helper spreads its mistake to two data qubits?</p><p>That's a classic danger, called a hook error. The operations inside each check are done in a carefully chosen order, so that a single helper fault can only spread in harmless directions.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Google's chip repeats its full round of checks every 1.1 microseconds, so a glitch that lasts one round is gone about a millionth of a second later.</p></aside>
+<figure class="red" data-drawing="fig-15" id="fig-15"><svg viewBox="0 0 680 300" role="img" aria-label="A grid where each column is a check and each row is a round of checking, with time going up. A data mistake shows as two marked changes side by side in one round. A measurement glitch shows as two marked changes at the same check in two rounds in a row. The decoder joins each pair with a line, across space or across time.">
+        <g id="a15-g"></g>
+        <text id="a15-r1" class="lb-s" x="40" y="262" dominant-baseline="central"></text>
+        <text id="a15-r2" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><button id="a15-d" type="button">Add a data mistake</button><button id="a15-m" type="button">Add a check glitch</button></div>
+<ol class="script" hidden><li>Time runs upward, one row per round, and each column is one check in a line of qubits.</li><li>A data mistake makes two dots side by side in one row, and the decoder joins them across space.</li><li>A glitch makes two dots stacked in one column, and the decoder joins them across time.</li></ol>
+<figcaption><strong>What to watch.</strong> Time runs upward, one row per round, and each column is one check in a line of qubits. Changes are marked as dots. A data mistake makes two dots side by side in one row, and the decoder joins them across space. A glitch makes two dots stacked in one column, and the decoder joins them across time. Add your own of either kind, or let random ones appear.</figcaption></figure>

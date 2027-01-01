@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What stops the arrays from growing · Neutral atoms · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../" data-lesson="Neutral atoms, Step 16: What stops the arrays from growing" data-path="machines/neutral-atoms/concepts-17.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Neutral atoms</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Neutral atoms</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · How it works</li><li><a href="concepts-1.html"><i>0</i>The whole machine at a glance</a></li><li><a href="concepts-2.html"><i>1</i>A cloud of very cold atoms</a></li><li><a href="concepts-3.html"><i>2</i>Holding an uncharged atom with light</a></li><li><a href="concepts-4.html"><i>3</i>Thousands of tweezers from one laser</a></li><li><a href="concepts-5.html"><i>4</i>Exactly one atom in each spot</a></li><li><a href="concepts-6.html"><i>5</i>The qubit inside a neutral atom</a></li><li><a href="concepts-7.html"><i>6</i>Changing qubits with microwaves and light</a></li><li><a href="concepts-8.html"><i>7</i>Rydberg atoms: swelling atoms so they can talk</a></li><li><a href="concepts-9.html"><i>8</i>The two-qubit gate</a></li><li><a href="concepts-10.html"><i>9</i>Reading the answer: is the atom still there?</a></li><li><a href="concepts-11.html"><i>10</i>Why atoms forget, and why they vanish</a></li><li><a href="concepts-12.html"><i>11</i>One full run, start to finish</a></li><li class="heads">Part 2 · Going deeper</li><li><a href="concepts-13.html"><i>12</i>Moving qubits in the middle of a program</a></li><li><a href="concepts-14.html"><i>13</i>Refilling atoms while the machine runs</a></li><li><a href="concepts-15.html"><i>14</i>Error correction, and errors that announce themselves</a></li><li><a href="concepts-16.html"><i>15</i>Analog mode: the same atoms as a simulator</a></li><li><a href="concepts-17.html" aria-current="true"><i>16</i>What stops the arrays from growing</a></li><li><a href="concepts-18.html"><i>17</i>Three kinds of quantum computer compared</a></li><li><a href="concepts-19.html"><i>→</i>Where this leads</a></li><li><a href="concepts-20.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-21.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-22.html"><i></i>Sources for the numbers</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 16 of 17</span>
+<p class="kicker">Concepts</p>
+<h1>What stops the arrays from growing</h1>
+<p class="core"><b class="label">Core idea</b>Holding atoms is the easy part. Every extra atom needs more laser power and more room in the lens's sharp view, and it adds to the losses and errors that error correction has to absorb.</p>
+<div class="prose">
+<p>Neutral atoms hold the record for the most qubits in one place, so it's tempting to think the race is won. It isn't, because holding atoms is the easy part. A useful computer needs gates that stay accurate across the whole array, again and again, for a long time.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">So if a lab holds 6,100 atoms, does it have a 6,100-qubit computer?</p><p>It has 6,100 physical qubits, each of which can be controlled and read on its own. Caltech's array hadn't entangled any of them yet. A computer needs two-qubit gates across the whole array at high accuracy, and error correction then turns many physical qubits into far fewer logical ones. Atom Computing and Microsoft plan to get 50 logical qubits from 1,225 atoms, which gives a feel for the ratio.</p></aside>
+<p>Laser power is the first limit. Each tweezer needs a few milliwatts, so 100,000 atoms would need hundreds of watts of light that stays perfectly steady, because any flicker shakes the atoms. Optics are the second. A lens forms sharp spots only over a small area, on the order of a millimeter across, and atoms near the edge of a large array get blurrier spots and worse gates.</p>
+<p>Speed is the third. Pictures and moves take milliseconds, so one round of error checks takes around a millisecond too, about a thousand times longer than on a superconducting chip. Accuracy is the fourth. Two-qubit gates have reached 99.85% in the best lab results, but holding that across thousands of atoms at once, with every beam equally strong everywhere, is much harder than on a few pairs. And all the while, atoms keep vanishing and have to be replaced.</p>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Why not just build a bigger lens and a stronger laser?</p><p>Both help, but neither scales easily. A lens that's sharp over a wider area is much harder to make free of distortions, and stronger lasers heat the optics they pass through. Some teams plan to link several arrays with photons instead of building one giant one, much like the ion machines.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Could the machine run out of atoms?</p><p>No. A few milligrams of rubidium hold more than ten billion billion atoms, and a machine traps a few hundred thousand a second at most. Most of the atoms from the source end up stuck to the walls rather than in tweezers, and a source still lasts months to years.</p></aside>
+<p>Researchers are working on each limit. Metasurfaces and stronger lasers can make more spots. Readout that keeps atoms in place saves loading time, and links made of photons could join separate arrays into one machine.</p>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>The records so far are 6,100 atoms held as qubits (Caltech, 2025) and about 11,000 atoms trapped at once (Tsinghua, June 2026 preprint). The largest error-correction experiments use a few hundred atoms.</p></aside>
+<figure data-scene="drawing" data-drawing="fig-16" id="fig-16"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 330" role="img" aria-label="Left: a square array drawn to scale inside a circle showing the lens's sharp area, about 1 millimeter across. The square grows with the number of atoms and turns orange when its corners leave the circle. Right: bars for laser power, atoms lost per second and gate errors per round.">
+        <defs><clipPath id="n16-clip"><rect x="20" y="24" width="290" height="262"/></clipPath></defs>
+        <circle class="f-ice-soft s-ice" cx="160" cy="150" r="120" stroke-width="1.5" stroke-dasharray="6 5" fill-opacity="0.5"/>
+        <g clip-path="url(#n16-clip)"><rect id="n16-sq" class="f-green-soft s-green" x="150" y="140" width="20" height="20" stroke-width="1.5"/><g id="n16-dots"></g></g>
+        <text class="lb" x="160" y="294" text-anchor="middle" dominant-baseline="central">dashed circle: the lens's sharp area,</text>
+        <text class="lb" x="160" y="312" text-anchor="middle" dominant-baseline="central">about 1 mm across</text>
+        <g id="n16-rows"></g>
+        <text id="n16-N" class="lb-xl" x="350" y="276" dominant-baseline="central">6,100 atoms</text>
+        <text id="n16-w" class="lb" x="350" y="302" dominant-baseline="central"></text>
+      </svg></div></div></div></div><div class="ctrl"><label for="n16-n">Atoms</label><input id="n16-n" max="5" min="2" step="0.01" type="range" value="3.79"/><output for="n16-n" id="n16-out">6,100</output><i class="gap"></i><button id="n16-b0" type="button">256: Aquila</button><button id="n16-b1" type="button">1,225: Magne</button><button id="n16-b2" type="button">6,100: Caltech</button><button id="n16-b3" type="button">11,000: Tsinghua</button><button id="n16-b4" type="button">100,000</button></div>
+<ol class="script" hidden><li>Left: the array drawn to scale inside the lens's sharp area, turning orange once its corners leave that area. 256: Aquila</li><li>Right: the three bars give rough figures for that many atoms. 1,225: Magne</li><li>6,100: Caltech</li><li>11,000: Tsinghua</li><li>They assume about 5 milliwatts per atom, 5 micrometers between atoms, Caltech's 23-minute atom lifetime and gates that are 99.85% accurate. 100,000</li></ol>
+<figcaption><strong>What to watch.</strong> Drag the slider or pick a preset. Left: the array drawn to scale inside the lens's sharp area, turning orange once its corners leave that area. Right: the three bars give rough figures for that many atoms. They assume about 5 milliwatts per atom, 5 micrometers between atoms, Caltech's 23-minute atom lifetime and gates that are 99.85% accurate.</figcaption></figure>
+<div class="pager"><a class="btn slab" href="concepts-16.html">Step 15: Analog mode</a><a class="btn go slab" href="concepts-18.html">Step 17: Three kinds of quantum computer compared <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/neutral-atoms.js?v=f624e2f8"></script>
+</body>
+</html>

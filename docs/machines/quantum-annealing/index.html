@@ -6,8 +6,9 @@
 <title>Quantum annealing · The Quantum Shelf</title>
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../theme/fonts.css?v=41ad0a8b">
-<link rel="stylesheet" href="../../theme/site.css?v=b821bade">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
 </head>
 <body data-root="../../">
 <div class="page">
@@ -25,11 +26,23 @@
 <div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><span>Quantum annealing</span></nav></div>
 <div class="cols front wrap">
 <aside class="rail"><div class="rail-box slab"><p>On this page</p><ol><li><a href="#concepts"><i>1</i>Concepts</a></li><li><a href="#tools"><i>2</i>Maths you need first</a></li><li><a href="#maths"><i>3</i>The maths</a></li><li><a href="#examples"><i>4</i>Worked examples</a></li><li><a href="#practice"><i>5</i>Practice</a></li></ol></div></aside>
-<div class="mid"><div class="sheet"><article class="paper"><span class="stamp">Moving in</span>
+<div class="mid"><div class="sheet"><article class="paper"><span class="stamp">Part written</span>
 <p class="kicker">Machines</p>
 <h1>Quantum annealing</h1>
-<p>This page already exists in an older look (built as two pages, the concept and the flux qubit). It moves in here next, re-cut into the five sections.</p><h2 class="sec" id="concepts"><span class="num">1</span>Concepts</h2>
-<p class="kicker">Planned, not written yet</p><ol class="toc"><li class="todo"><i></i><span>a problem written as an energy landscape</span></li><li class="todo"><i></i><span>settling into the lowest valley</span></li><li class="todo"><i></i><span>the flux qubit, its couplers and on-chip control</span></li><li class="todo"><i></i><span>the fluxonium</span></li><li class="todo"><i></i><span>the debate over speedups</span></li></ol>
+<h2 class="sec" id="concepts"><span class="num">1</span>Concepts</h2>
+<p class="eyebrow">A plain-language guide · 16 steps · 17 animated diagrams</p>
+<p class="lede">Quantum annealing is a way of computing, and it doesn't need a new kind of qubit. You write your problem as a landscape of hills and valleys, where the lowest valley is the best answer. Then you start a set of qubits in a blur of every possible answer at once and slowly reshape their surroundings into your landscape. Go slowly enough and they settle into the lowest valley, or close to it, and reading them out gives the answer. D-Wave's machines do this with thousands of superconducting flux qubits, which have a guide of their own.</p>
+<p class="series">Companion guide: <a href="concepts-22.html" id="companion-link">How a flux qubit works</a>, the hardware that runs D-Wave's annealers. Earlier in the series: <a href="../../machines/superconducting/index.html">superconducting</a> · <a href="../../machines/trapped-ions/index.html">trapped ions</a> · <a href="../../machines/neutral-atoms/index.html">neutral atoms</a> · <a href="../../machines/photons/index.html">photonic</a> · <a href="../../machines/silicon-spins/index.html">silicon spin</a> · <a href="../../machines/topological/index.html">topological</a></p>
+<div aria-label="Four numbers to remember" class="specs" role="list">
+<div class="spec" role="listitem"><span class="num">20 µs</span><span class="what">D-Wave's default anneal, one try at a problem, repeated hundreds or thousands of times</span></div>
+<div class="spec" role="listitem"><span class="num">4,400+</span><span class="what">qubits on D-Wave's Advantage2 (2025), each linked to up to 20 others</span></div>
+<div class="spec" role="listitem"><span class="num">2 million</span><span class="what">variables D-Wave's largest hybrid solver accepts, by splitting problems between classical and quantum parts</span></div>
+<div class="spec" role="listitem"><span class="num">1998</span><span class="what">the year two Japanese physicists proposed the form of quantum annealing D-Wave runs, 15 years after its classical cousin</span></div>
+</div>
+<div class="howto">
+<p><strong>How to read this page.</strong> Each step starts with the core idea, explains it in plain words, gives one number and then shows it moving. Along the way, <span class="chip d">Doubt</span> boxes answer the questions you'll probably have at that exact point, and <span class="chip e">Edge case</span> boxes cover what happens when something goes wrong or behaves strangely.</p>
+<p>This guide is about the method. The other guides in the series are each about a kind of hardware, and the companion guide on flux qubits covers the hardware D-Wave uses to run this method.</p>
+</div><ol class="toc"><li class="heads">Quantum annealing, part 1 · The idea</li><li><i>0</i><a href="concepts-1.html">The whole idea at a glance</a></li><li><i>1</i><a href="concepts-2.html">Problems with too many choices</a></li><li><i>2</i><a href="concepts-3.html">Writing a problem as energy</a></li><li><i>3</i><a href="concepts-4.html">Splitting a network in two, a worked example</a></li><li><i>4</i><a href="concepts-5.html">Simulated annealing, the classical version</a></li><li><i>5</i><a href="concepts-6.html">Start blurred, then sharpen</a></li><li><i>6</i><a href="concepts-7.html">The two knobs, A and B</a></li><li><i>7</i><a href="concepts-8.html">Why it has to be slow</a></li><li><i>8</i><a href="concepts-9.html">The smallest gap decides the run time</a></li><li class="heads">Quantum annealing, part 2 · Running it on a real machine</li><li><i>9</i><a href="concepts-10.html">Why it takes many runs</a></li><li><i>10</i><a href="concepts-11.html">Fitting a problem onto the chip</a></li><li><i>11</i><a href="concepts-12.html">Controls beyond a plain anneal</a></li><li><i>12</i><a href="concepts-13.html">Hybrid solvers, quantum plus classical</a></li><li><i>13</i><a href="concepts-14.html">Does it beat classical computers?</a></li><li><i>14</i><a href="concepts-15.html">Annealing on other machines</a></li><li><i>15</i><a href="concepts-16.html">Where annealing is used today</a></li><li><i>16</i><a href="concepts-17.html">Annealing compared with gate-based computing</a></li><li><i>→</i><a href="concepts-18.html">Where this leads</a></li><li><i>?</i><a href="concepts-19.html">What nobody knows yet</a></li><li><i>A–Z</i><a href="concepts-20.html">Glossary</a></li><li><i></i><a href="concepts-21.html">Sources</a></li><li class="heads">The flux qubit, part 1 · One loop</li><li><i>0</i><a href="concepts-22.html">The whole idea at a glance</a></li><li><i>1</i><a href="concepts-23.html">Metal with no resistance</a></li><li><i>2</i><a href="concepts-24.html">Magnetism comes in steps</a></li><li><i>3</i><a href="concepts-25.html">The weak spot, a Josephson junction</a></li><li><i>4</i><a href="concepts-26.html">One loop, two valleys</a></li><li><i>5</i><a href="concepts-27.html">Current both ways at once</a></li><li><i>6</i><a href="concepts-28.html">Tunneling between the valleys</a></li><li><i>7</i><a href="concepts-29.html">Tilt and tunneling, the qubit's two numbers</a></li><li class="heads">The flux qubit, part 2 · Thousands on one chip</li><li><i>8</i><a href="concepts-30.html">A barrier you can raise and lower</a></li><li><i>9</i><a href="concepts-31.html">Couplers, how qubits feel each other</a></li><li><i>10</i><a href="concepts-32.html">Programming thousands of qubits with a few wires</a></li><li><i>11</i><a href="concepts-33.html">Reading the answer</a></li><li><i>12</i><a href="concepts-34.html">Cold and quiet</a></li><li><i>13</i><a href="concepts-35.html">Long loops and chip layouts</a></li><li><i>14</i><a href="concepts-36.html">The flux qubit family</a></li><li><i>15</i><a href="concepts-37.html">Flux qubits compared with transmons</a></li><li><i>→</i><a href="concepts-38.html">Where this leads</a></li><li><i>?</i><a href="concepts-39.html">What nobody knows yet</a></li><li><i>A–Z</i><a href="concepts-40.html">Glossary</a></li><li><i></i><a href="concepts-41.html">Sources</a></li></ol>
 <h2 class="sec" id="tools"><span class="num">2</span>Maths you need first</h2>
 <p class="kicker">Comes with the maths</p>
 <h2 class="sec" id="maths"><span class="num">3</span>The maths</h2>
@@ -46,6 +59,6 @@
 <div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
 </footer>
 </div>
-<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
 </body>
 </html>

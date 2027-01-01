@@ -1,0 +1,35 @@
+---
+title: The three-qubit code, start to finish
+mark: 15
+stamp: Step 15 of 26
+group: Part 3 · Why qubits need something new
+drawings: qec
+---
+
+<p class="core"><b class="label">Core idea</b>Now put the pieces together. Spread one qubit into three, measure two neighbor checks, look up the answer in a small table and flip the guilty qubit back. This code fixes any single bit flip without ever reading the data.</p>
+<div class="prose">
+<p>First comes encoding. The qubit a·0 + b·1 and two fresh qubits become a·000 + b·111, using the trick from step 11. Then the qubits sit, and noise may flip one of them.</p>
+<p>Next come the checks. Two helpers measure the pairs (1, 2) and (2, 3), and each reports same or different. That pair of answers is called the syndrome, a word doctors use for a pattern of symptoms.</p>
+<p>Last comes the fix. The table from step 12 turns the syndrome into a diagnosis, and the machine flips that qubit back. Then the whole cycle repeats.</p>
+<aside class="derive"><b class="label">Work it out</b><p class="q">How often the three-qubit code fails</p>
+<ol>
+<li>A single flip always gets fixed, by the table.</li>
+<li>Two flips fool it. If qubits 1 and 2 both flip, 000 becomes 110. Pair (1, 2) now says same, and pair (2, 3) says different, which the table reads as "qubit 3 flipped." Flipping qubit 3 turns 110 into 111, the wrong answer.</li>
+<li>So the code fails exactly when two or three qubits flip in the same round, the same counting as the vote in step 8.</li>
+</ol>
+<p class="formula">code fails ≈ 3p² − 2p³ ≈ 3p² when p is small</p>
+<ol start="4">
+<li>With p = 0.01 per qubit per round, that's about 0.0003, or 3 failures in 10,000 rounds.</li>
+</ol>
+</aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does this code protect against phase flips?</p><p>No. A phase flip on any one of the three qubits flips the sign of the whole 111 part, and checks that compare 0s and 1s can't see a sign. Step 16 adds the missing protection.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if two qubits flip at once?</p><p>The table points at the third qubit, and the "fix" completes the damage, turning the stored 0 into a 1. This is called a logical error, a mistake in the protected information itself. Codes can't prevent them, only make them rare.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>With a 1% chance of a flip per qubit per round, the three-qubit code fails about 3 times in 10,000 rounds, while a lone qubit would fail 100 times.</p></aside>
+<figure class="red" data-drawing="fig-9" id="fig-9"><svg viewBox="0 0 680 300" role="img" aria-label="A three-qubit code running in a loop. Three data qubits hold one value, two helper qubits measure the pairs between them, and a lookup table on the right highlights the matching row. Buttons choose the mistake, including a double flip that fools the code.">
+        <g id="a9-g"></g>
+        <text id="a9-r1" class="lb-s" x="40" y="262" dominant-baseline="central"></text>
+        <text id="a9-r2" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><span aria-label="Mistake" class="grp" role="group"><button aria-pressed="true" id="a9-k0" type="button">Random one</button><button aria-pressed="false" id="a9-k1" type="button">Flip 1</button><button aria-pressed="false" id="a9-k2" type="button">Flip 2</button><button aria-pressed="false" id="a9-k3" type="button">Flip 3</button><button aria-pressed="false" id="a9-k4" type="button">Flip 1 and 2</button></span></div>
+<ol class="script" hidden><li>Each cycle runs four stages, shown at the top.</li><li>A mistake flipped qubit 1.</li><li>The helpers report different for pair 1, 2 and same for pair 2, 3.</li><li>The table says qubit 1 flipped.</li><li>All three read 000 again. Fixed, without reading the value.</li><li>The helpers report same for pair 1, 2 and different for pair 2, 3.</li><li>The table says qubit 3 flipped.</li><li>Flipping qubit 3 back.</li><li>All three now read 111, so the stored 0 became a 1, a logical error.</li></ol>
+<figcaption><strong>What to watch.</strong> Each cycle runs four stages, shown at the top. A mistake flips a qubit (red). The helpers between the qubits light up for "different." The matching row of the table lights up, and the qubit it names flips back. Pick "Flip 1 and 2" to see a double mistake fool the table, so the fix flips the wrong qubit and the stored value goes wrong.</figcaption></figure>

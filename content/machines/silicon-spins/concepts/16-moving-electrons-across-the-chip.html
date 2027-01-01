@@ -1,0 +1,32 @@
+---
+title: Moving electrons across the chip
+mark: 15
+stamp: Step 15 of 17
+group: Part 2 · Going deeper
+drawings: silicon-spins
+---
+
+<p class="core"><b class="label">Core idea</b>Exchange only reaches about 100 nanometers, so distant qubits need a way to meet. Silicon chips can carry an electron, spin intact, along a channel on a moving wave of voltage and drop it next to its partner.</p>
+<div class="prose">
+<p>Moving an electron is called shuttling. The simplest way passes it from dot to dot like a bucket brigade, adjusting each pair's voltages in turn. A smoother way, called conveyor mode, puts repeating wave-shaped voltages on a row of gates, so the pockets themselves travel along the channel and carry the electron inside, like a ball on a conveyor belt.</p>
+<p>In 2025 a QuTech team carried a spin back and forth over 10 micrometers in under 200 nanoseconds, with 99.5% fidelity. In May 2026, the same group brought two moving spins together and ran a two-qubit gate at about 99%, then teleported a qubit's state between spins 320 nanometers apart.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Doesn't moving the electron scramble its spin?</p><p>Not if the move is smooth. The spin rides along with the electron, the way a compass needle keeps pointing north in a moving car. Errors creep in where the valley splitting is small or the magnetic field changes along the path, which is why conveyor mode beat the bucket brigade in QuTech's tests.</p></aside>
+<p>Shuttling also turns electrons into probes. Watching how a moving spin's frequency changes along the channel maps the valley splitting and the magnetic field across the chip, which helps engineers find good spots for qubits.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why not just wire distant qubits together?</p><p>Exchange needs the electrons to physically overlap, so a wire can't carry it. The alternatives are moving the electrons, or passing a spin's state through microwave photons in a superconducting resonator, which has also been shown but is harder.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the electron gets left behind?</p><p>Then the pocket arrives empty and the qubit is lost. Smoother waves and deeper pockets make this rare, and a sensor at the end of the channel can check that the electron arrived.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>QuTech moved a spin 10 micrometers, about 100 dots' widths, in under 200 nanoseconds with 99.5% fidelity.</p></aside>
+<figure data-drawing="fig-15" id="fig-15"><svg viewBox="0 0 680 280" role="img" aria-label="A row of gates above a channel in the silicon. In conveyor mode, the energy landscape is a moving wave, and an electron rides in one dip with its spin arrow intact. In bucket-brigade mode, the electron is handed from fixed pocket to fixed pocket, and occasionally a handoff fails.">
+        <g id="q15-gates"></g>
+        <rect class="f-panel s-line" x="40" y="80" width="600" height="120" rx="8" stroke-width="1"/>
+        <text class="lb-xs" x="48" y="214" dominant-baseline="central">channel in the silicon, not to scale</text>
+        <path id="q15-pot" class="s-ink2" fill="none" stroke-width="2"/>
+        <circle id="q15-e" class="f-ice" r="9"/>
+        <line id="q15-a" class="s-violet" stroke-width="2.6" stroke-linecap="round"/>
+        <circle id="q15-at" class="f-violet" r="3.5"/>
+        <circle id="q15-x" class="f-heat" r="16" opacity="0"/>
+        <text id="q15-r1" class="lb-s" x="40" y="242" dominant-baseline="central"></text>
+        <text id="q15-r2" class="lb" x="40" y="264" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><button aria-pressed="true" id="q15-cv" type="button">Conveyor mode</button><button aria-pressed="false" id="q15-bb" type="button">Bucket brigade</button></div>
+<ol class="script" hidden><li>A row of gates above a channel in the silicon.</li><li>Gates along the top carry repeating voltages that make the pockets, the dips in the curve, travel along the channel. The electron (blue) rides in one dip with its spin arrow intact.</li><li>In conveyor mode, the energy landscape is a moving wave, and an electron rides in one dip with its spin arrow intact.</li><li>In bucket-brigade mode, the electron is handed from fixed pocket to fixed pocket, and occasionally a handoff fails.</li></ol>
+<figcaption><strong>What to watch.</strong> Gates along the top carry repeating voltages that make the pockets, the dips in the curve, travel along the channel. The electron (blue) rides in one dip with its spin arrow intact. Switch to bucket brigade to see the older dot-to-dot method, where the electron is handed from pocket to pocket and the occasional handoff fails (orange). Speeds are slowed down for viewing, and the failure rate is illustrative.</figcaption></figure>

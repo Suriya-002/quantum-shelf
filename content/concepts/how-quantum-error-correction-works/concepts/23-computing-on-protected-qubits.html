@@ -1,0 +1,39 @@
+---
+title: Computing on protected qubits
+mark: 22
+stamp: Step 22 of 26
+group: Part 4 · Making it work on a real machine
+drawings: qec
+---
+
+<p class="core"><b class="label">Core idea</b>Storing a qubit safely isn't enough, because a computer has to change its qubits too. Many operations on logical qubits are easy. One essential kind, called the T gate, can't be done the easy way, so machines prepare special magic states on the side and use them up.</p>
+<div class="prose">
+<p>Some operations are transversal, meaning you do the same thing to each physical qubit of the code, one by one or all at once. A mistake during the operation stays on one qubit, where the code can fix it.</p>
+<p>On a flat chip, the surface code mostly uses lattice surgery instead. Two patches are joined for a while by measuring new checks along their shared edge, then split apart again, and the results of those measurements carry out an operation between them.</p>
+<p>A 2009 proof showed that no code can do every operation transversally. The surface code is missing the T gate, which programs need constantly. The fix is to prepare a magic state somewhere else and check it carefully. The machine then uses it up to carry out one T gate.</p>
+<p>Making magic states clean enough is costly. The classic method, distillation, turns 15 rough magic states into 1 much cleaner one. A newer method called cultivation grows a good state step by step inside a small code and throws away attempts that fail a check.</p>
+<aside class="derive"><b class="label">Work it out</b><p class="q">Why 15 rough magic states give 1 much cleaner one</p>
+<ol>
+<li>Start with 15 magic states, each faulty with chance p. A small checking circuit takes them in and gives back 1 output state plus some check results.</li>
+<li>If any check complains, the whole batch is thrown away. The circuit is built so that any 1 or 2 faulty inputs always make a check complain.</li>
+<li>Some groups of 3 faulty inputs slip through without a complaint. Among the 15 inputs there are exactly 35 such sneaky groups.</li>
+<li>So the output is faulty only when one of those 35 groups happens, which has chance about 35 × p × p × p.</li>
+</ol>
+<p class="formula">faulty output ≈ 35p³</p>
+<ol start="5">
+<li>With p = 0.01, that's 35 × 0.000001 = 0.000035, about 300 times cleaner than an input.</li>
+<li>Feed outputs into a second round and the error becomes 35 × 0.000035 × 0.000035 × 0.000035, which is far less than one in a billion.</li>
+<li>Most batches pass. The chance that all 15 inputs are fine is (1 − p)<sup>15</sup>, about 86% at p = 0.01, and a few batches with hidden faults pass too.</li>
+</ol>
+</aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why does the T gate matter so much?</p><p>The operations the surface code does easily can, on their own, be imitated quickly by an ordinary computer. Adding the T gate is what lets a quantum computer do things ordinary computers can't keep up with.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if magic states run out in the middle of a program?</p><p>The program has to wait. Designs for big machines set aside whole regions of the chip, called magic state factories, just to keep the supply flowing.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>In October 2026, Google reported making magic states on its Willow chip with 99.99% accuracy using cultivation, about 40 times fewer errors than states prepared without it.</p></aside>
+<figure class="red" data-drawing="fig-16" id="fig-16"><svg viewBox="0 0 680 300" role="img" aria-label="A magic state factory. Batches of 15 rough magic states, some faulty, enter a checking circuit. Batches with a complaint are thrown away, and passing batches give one cleaner state. A slider sets how often inputs are faulty, and counters track batches passed and the predicted error of the output.">
+        <g id="a16-g"></g>
+        <text id="a16-r1" class="lb-s" x="40" y="262" dominant-baseline="central"></text>
+        <text id="a16-r2" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="a16-v">Faulty inputs</label><input id="a16-v" max="0.08" min="0.002" step="0.001" type="range" value="0.03"/><output for="a16-v" id="a16-out">3.0%</output></div>
+<ol class="script" hidden><li>A magic state factory.</li><li>Each batch of 15 inputs (dots, red when faulty) slides into the checking circuit.</li><li>No faults, so the batch passed with a clean output.</li><li>One or two faults always trigger a complaint, so that batch goes to the bin.</li><li>Clean batches, and the rare sneaky groups of three, pass and leave as one output state.</li><li>The counters run thousands of batches using the real rule for which groups slip through. For small p, the output's error settles near 35p³.</li></ol>
+<figcaption><strong>What to watch.</strong> Each batch of 15 inputs (dots, red when faulty) slides into the checking circuit. One or two faults always trigger a complaint, so that batch goes to the bin. Clean batches, and the rare sneaky groups of three, pass and leave as one output state. The counters run thousands of batches using the real rule for which groups slip through. For small p, the output's error settles near 35p³.</figcaption></figure>

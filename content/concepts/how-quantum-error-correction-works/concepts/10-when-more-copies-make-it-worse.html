@@ -1,0 +1,41 @@
+---
+title: When more copies make it worse
+mark: 9
+stamp: Step 9 of 26
+group: Part 2 · The oldest fix
+drawings: qec
+---
+
+<p class="core"><b class="label">Core idea</b>Voting only helps if each copy is right more often than wrong. Below that point, adding copies makes the vote better and better. Above it, more copies make things worse. That break-even point is called the threshold, and it's the most important idea in error correction.</p>
+<div class="prose">
+<p>Go back to the noisy room. If the listener mishears half your shouts, each shout is a pure coin toss, and a vote of coin tosses is just another coin toss. If they mishear more than half, the vote is more likely to land on the wrong answer than any single shout.</p>
+<p>More copies push the result further in whichever direction it was already going. Below the threshold, five copies beat three, and seven beat five. Above it, every extra copy hurts.</p>
+<aside class="derive"><b class="label">Work it out</b><p class="q">Where does voting stop helping?</p>
+<ol>
+<li>Voting helps when the vote fails less often than a single copy, meaning 3p² − 2p³ is smaller than p.</li>
+<li>Test some values. At p = 0.1 the vote fails 0.028 of the time, better than 0.1. At p = 0.3 it fails 0.216, still better than 0.3. At p = 0.5 it fails 0.5, exactly the same. At p = 0.6 it fails 0.648, worse than 0.6.</li>
+<li>So the threshold for this code sits at p = 0.5, where each copy is a coin toss.</li>
+<li>For five copies, the vote fails when at least 3 of the 5 flip. Counting the patterns, there are 10 ways to pick 3 copies out of 5. There are 5 ways to pick 4, and just 1 way to pick all 5.</li>
+</ol>
+<p class="formula">5 copies fail = 10p³(1 − p)² + 5p⁴(1 − p) + p⁵</p>
+<ol start="5">
+<li>At p = 0.1, that's 0.0081 + 0.00045 + 0.00001, about 0.0086. Five copies fail 0.86% of the time, against 2.8% for three. Every extra pair of copies needs one more flip to fool the vote, so it multiplies in one more small p.</li>
+</ol>
+<p>For the curious, here is the same test done with algebra. Divide both sides of 3p² − 2p³ &lt; p by p and move everything to one side to get 2p² − 3p + 1 &gt; 0. That factors into (2p − 1)(p − 1) &gt; 0, which holds for every p below one half.</p>
+</aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">If the threshold is 50%, why do quantum computers need 99.9% good parts?</p><p>Because quantum codes are much harder to run. They have two kinds of mistakes to catch, and the checks themselves are made of the same faulty parts. All of that pulls the threshold for real quantum codes down to around 1%. Step 18 comes back to this.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if p sits exactly at the threshold?</p><p>Then extra copies neither help nor hurt. Real machines want to sit well below the threshold, because the further below it they are, the faster each extra copy pays off.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>At a 10% error rate, three copies fail 2.8% of the time and five copies only 0.86%. At a 60% error rate, the same three copies fail 64.8% of the time, worse than a single copy.</p></aside>
+<figure class="red" data-drawing="fig-3" id="fig-3"><svg viewBox="0 0 680 300" role="img" aria-label="A plot of how often a majority vote fails against how often a single copy fails, for 1, 3, 5, 7 and 9 copies. All the curves cross at one half. Below that, more copies give lower curves, and above it, higher curves.">
+        <g id="a3-ax"></g>
+        <g id="a3-c"></g>
+        <line id="a3-vl" class="s-violet" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <g id="a3-mk"></g>
+        <text class="lb-xs" x="70" y="26" dominant-baseline="central">how often the vote is wrong</text>
+        <text class="lb-xs" x="290" y="245" text-anchor="middle" dominant-baseline="central">how often a single copy is wrong (p)</text>
+        <text id="a3-r1" class="lb-s" x="70" y="264" dominant-baseline="central"></text>
+        <text id="a3-r2" class="lb" x="70" y="286" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="a3-v">Chance a copy is wrong</label><input id="a3-v" max="0.99" min="0.01" step="0.01" type="range" value="0.2"/><output for="a3-v" id="a3-out">20%</output></div>
+<ol class="script" hidden><li>The gray diagonal is a single copy. Each colored curve is a vote over more copies, and the dots show where each curve sits at your chosen p.</li><li>Left of one half, more copies mean lower curves.</li><li>Right of it, the order flips.</li><li>Every curve passes through the same crossing point, the threshold.</li></ol>
+<figcaption><strong>What to watch.</strong> Drag the slider, or press the arrows. The gray diagonal is a single copy. Each colored curve is a vote over more copies, and the dots show where each curve sits at your chosen p. Left of one half, more copies mean lower curves. Right of it, the order flips. Every curve passes through the same crossing point, the threshold.</figcaption></figure>

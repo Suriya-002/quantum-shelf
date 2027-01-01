@@ -42,10 +42,26 @@ A scene used to play by itself when it scrolled into view, and it ran too fast t
 
 A page asks for `site.css?v=094e0f76`, where the eight characters come from what is in the file. A browser keeps a stylesheet or a script for some minutes after a visit, and without the fingerprint a page that had changed could run with the old script for that long. The cost is that a change to the stylesheet or the main script touches every page in `docs/`.
 
-## A small fourth font for the maths signs (December 2026)
+## Small cuts of other fonts for the signs (December 2026)
 
-The three fonts of the site have no Greek letters, no pointed brackets and no ≤, so those used to come from whatever font the reader's system had. A cut of Noto Sans Math with 57 signs (7 KB) now covers them. A sign that is not in the cut falls back to the system font again, so a new one has to be added to the cut.
+The three fonts of the site have no Greek letters, no pointed brackets and no ≤, so those used to come from whatever font the reader's system had. A cut of Noto Sans Math with 71 signs (6 KB) now covers them. The guides about the machines brought more signs with them, so there are three more cuts of about 2 KB each: ticks and crosses, small raised and lowered digits, and small raised and lowered letters. A sign that is in none of the cuts falls back to the system font again, so a new one has to be added to a cut.
 
 ## The scenes of the worked examples are written as text (December 2026)
 
 I find a worked example much easier to follow when I can watch it, so each one gets a scene with one step for each of its lines. Drawing every scene by hand, as I do for the lessons, would mean two files for each example and hundreds of files in the end. So these scenes are a list of pieces inside the examples file, next to the lines they belong to, and `stage.py` turns the list into a picture. The lengths and angles come from the numbers in the list. The cost is that a scene can only show what `stage.py` knows how to draw, and a new kind of piece means a change to that file and to the stylesheet.
+
+## Guides that were moved in keep their words (December 2026)
+
+I had written guides about the machines before this site existed, each of them as one long page in another look. Here they are cut where their own steps begin, with one page for each step, and their words stay as they were. The exceptions are the sentences that told the reader how a picture played by itself, and a few that said above or below about something that now stands on another page. The guides are kept as HTML, because that is what they were, and turning them into Markdown would have been a chance to lose something. The cost is that `content/` now holds two kinds of files.
+
+## The drawings of those guides are run as films (December 2026)
+
+Their pictures are small programs that never stood still. I kept the programs and changed how they are run. One picture stands for a twentieth of a second of the drawing's own time, twelve pictures are shown per second, and a step is the stretch of pictures from one stop to the next. Chance starts from the same number each time, so a step looks the same when I come back to it. The sliders and buttons under a drawing still work, and the drawing runs on for some seconds after I touch one. The cost is that the stops are picture numbers, so when a drawing changes its steps have to be found again.
+
+## A press late in a long step also starts the next one (December 2026)
+
+A second press during a step used to jump to the end of that step and stop there. Some steps of the drawings take ten seconds, and a press that far into a step is usually meant for the next one. So from five seconds on, a press finishes the step on screen and starts the next.
+
+## The glossary has a row of letters (December 2026)
+
+With the guides in, the glossary went from 144 words to about 500, so it now has a heading for each letter and a row of letters at the top to jump to them. A word that several pages explain stands there once, with every explanation and the page it comes from.

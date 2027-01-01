@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked examples, part 4 · Superconducting · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Superconducting</a><span aria-hidden="true">›</span><span>Worked examples</span></nav><p class="title">Superconducting</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Examples in part 4</p><ol><li><a href="#example-1"><i>1</i>A 1 Ω wire and a superconductor, each carrying 1 mA</a></li><li><a href="#example-2"><i>2</i>Aluminum's gap, and how it compares with a qubit photon</a></li><li><a href="#example-3"><i>3</i>Niobium's gap, estimated and measured</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html" aria-current="page"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 4 of 14</span>
+<p class="kicker">Worked examples</p>
+<h1>Superconductivity, electricity with zero resistance</h1>
+<h2 id="example-1"><i>Worked example 1</i><span>A 1 Ω wire and a superconductor, each carrying 1 mA</span></h2>
+<p class="given"><span class="gk">Given</span> an ordinary wire with R = 1 Ω and a superconducting wire, each carrying I = 1 mA. <span class="gk">Find</span> the heat each one makes every second, and every day.</p>
+<figure data-scene="drawing" data-drawing="fig-L4-e1" id="fig-L4-e1"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="Two wires carry the same current of 1 milliamp, with electrons moving at the same speed in both. The ordinary wire of 1 ohm glows and makes 1 microwatt of heat, adding up to 0.086 joules in a day. The superconducting wire stays dark and makes no heat at all."><g id="L4e1-g"></g></svg></div></div></div></div><div class="live"><b id="L4e1-r1"></b> <span id="L4e1-r2"></span> </div>
+<ol class="script" hidden><li><b>Two wires, each carrying 1 mA.</b> One is ordinary metal with R = 1 Ω, the other is a superconductor. Follow the working below.</li><li><b>Rule (5), the heat made each second is P = I² × R.</b> The same current flows in both, so only R can make a difference.</li><li><b>In amperes, I = 1 mA = 0.001 A = 10⁻³ A.</b> The electrons move at the same speed in both wires.</li><li><b>Square it, I² = 10⁻³ × 10⁻³ = 10⁻⁶.</b> Powers of ten multiply by adding their powers, (−3) + (−3) = −6.</li><li><b>Ordinary wire, P = 10⁻⁶ × 1 = 1 µW.</b> The wire glows with heat. Over one day, 86,400 s, that adds up to 0.086 J.</li><li><b>Superconductor, P = 10⁻⁶ × 0 = 0 W.</b> No resistance, no heat, for as long as the current flows.</li></ol>
+</figure>
+<ol class="work" id="L4-ex1-w">
+<li>Rule (5) says the heat made each second is P = I² × R.</li>
+<li>Write the current in amperes, I = 1 mA = 0.001 A = 10⁻³ A.</li>
+<li>Square it, I² = 10⁻³ × 10⁻³ = 10⁻⁶.</li>
+<li>Ordinary wire, P = 10⁻⁶ × 1 = 10⁻⁶ W = 1 µW. A day has 86,400 s, so that is 10⁻⁶ × 86,400 = 0.086 J a day.</li>
+<li>Superconductor, P = 10⁻⁶ × 0 = 0 W, for as long as the current flows.</li>
+</ol>
+<p class="answer"><b>Answer</b> The ordinary wire makes 1 µW of heat, 0.086 J every day. The superconductor makes none. A microwatt sounds tiny, but the bottom plate of the fridge can remove only a few microwatts in all (<a href="maths-2.html">Lesson 2</a>), so a single such wire on the chip would use up a big part of it.</p>
+<h2 id="example-2"><i>Worked example 2</i><span>Aluminum's gap, and how it compares with a qubit photon</span></h2>
+<p class="given"><span class="gk">Given</span> aluminum, with T<sub>c</sub> = 1.2 K, and a 5 GHz qubit. <span class="gk">Find</span> the gap 2Δ in meV, the matching frequency, and how many times bigger it is than one qubit photon.</p>
+<figure data-scene="drawing" data-drawing="fig-L4-e2" id="fig-L4-e2"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="An energy scale in micro-electron-volts with a frequency scale beside it. A bar for k times Tc, 103 micro-electron-volts, appears, then the gap bar, 3.53 of those blocks stacked to 365 micro-electron-volts, which is 88.3 gigahertz. A thin bar for one 5 gigahertz photon, 20.7 micro-electron-volts, is 17.7 times shorter."><g id="L4e2-g"></g></svg></div></div></div></div><div class="live"><b id="L4e2-r1"></b> <span id="L4e2-r2"></span> </div>
+<ol class="script" hidden><li><b>Aluminum, Tc = 1.2 K.</b> How much energy does it take to break one of its pairs? Follow the working below.</li><li><b>Rule (9), 2Δ ≈ 3.53 × k × Tc.</b> k is Boltzmann’s constant in eV per kelvin, so k × Tc is one heat kick at Tc.</li><li><b>k × Tc = 8.617 × 10⁻⁵ × 1.2 = 1.034 × 10⁻⁴ eV, which is 103 µeV.</b> The orange bar is one heat kick at Tc, drawn to scale.</li><li><b>2Δ ≈ 3.53 × 1.034 × 10⁻⁴ = 3.65 × 10⁻⁴ eV = 0.365 meV.</b> The gap is 3.53 of those kicks stacked up.</li><li><b>f = 2Δ ÷ h = 8.83 × 10¹⁰ Hz = 88.3 GHz.</b> Read across to the frequency scale. A photon would need 88.3 GHz to break a pair.</li><li><b>88.3 GHz ÷ 5 GHz = 17.7.</b> The qubit’s photon is the thin gold bar, 17.7 times shorter than the gap.</li></ol>
+</figure>
+<ol class="work" id="L4-ex2-w">
+<li>Rule (9) is 2Δ ≈ 3.53 × k × T<sub>c</sub>, with k = 8.617 × 10⁻⁵ eV per K and T<sub>c</sub> = 1.2 K.</li>
+<li>k × T<sub>c</sub> = 8.617 × 10⁻⁵ × 1.2 = 1.034 × 10⁻⁴ eV, which is 103 µeV.</li>
+<li>2Δ ≈ 3.53 × 1.034 × 10⁻⁴ = 3.65 × 10⁻⁴ eV = 0.365 meV.</li>
+<li>Rule (11) gives f = 2Δ ÷ h = 3.65 × 10⁻⁴ ÷ (4.1357 × 10⁻¹⁵) = 8.83 × 10¹⁰ Hz = 88.3 GHz.</li>
+<li>Compare with the qubit, 88.3 GHz ÷ 5 GHz = 17.7.</li>
+</ol>
+<p class="answer"><b>Answer</b> 2Δ ≈ 0.365 meV, which matches a photon of 88.3 GHz, about 18 times the qubit's 5 GHz photon. The qubit's photons are far too small to break aluminum's pairs.</p>
+<h2 id="example-3"><i>Worked example 3</i><span>Niobium's gap, estimated and measured</span></h2>
+<p class="given"><span class="gk">Given</span> niobium, with T<sub>c</sub> = 9.2 K. <span class="gk">Find</span> its gap by rule (9), the matching frequency, how it compares with aluminum's, and how the estimate compares with the measured value.</p>
+<figure data-scene="drawing" data-drawing="fig-L4-e3" id="fig-L4-e3"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="Bars on a scale in milli-electron-volts. k times Tc for niobium is 0.793. The gap estimate is 3.53 times that, 2.80, which is 677 gigahertz. Aluminum's gap, 0.365, is 7.7 times shorter. A band at 3.0 to 3.1 shows the measured gap of niobium, a little above the estimate."><g id="L4e3-g"></g></svg></div></div></div></div><div class="live"><b id="L4e3-r1"></b> <span id="L4e3-r2"></span> </div>
+<ol class="script" hidden><li><b>Niobium, Tc = 9.2 K.</b> Same rule, a metal whose Tc is almost eight times higher.</li><li><b>k × Tc = 8.617 × 10⁻⁵ × 9.2 = 7.93 × 10⁻⁴ eV.</b> One heat kick at niobium’s Tc, about 0.8 meV.</li><li><b>2Δ ≈ 3.53 × 7.93 × 10⁻⁴ = 2.80 × 10⁻³ eV = 2.80 meV.</b> The estimate is 3.53 of those kicks, 2.80 meV.</li><li><b>f = 2Δ ÷ h = 6.77 × 10¹¹ Hz, about 680 GHz.</b> That is 677 GHz, 135 times the qubit’s 5 GHz.</li><li><b>Aluminum’s gap is 7.7 times smaller, just as its Tc is 7.7 times lower.</b> Rule (9) is 3.53 k times Tc for every metal, so the gaps keep the same ratio as the Tc values.</li><li><b>Measured, niobium’s gap is about 3.0 to 3.1 meV, roughly a tenth more than the estimate.</b> Its pairs are bound a little more strongly than the simple BCS estimate says, so its gap ratio is about 3.8 to 3.9 in place of 3.53.</li></ol>
+</figure>
+<ol class="work" id="L4-ex3-w">
+<li>k × T<sub>c</sub> = 8.617 × 10⁻⁵ × 9.2 = 7.93 × 10⁻⁴ eV.</li>
+<li>2Δ ≈ 3.53 × 7.93 × 10⁻⁴ = 2.80 × 10⁻³ eV = 2.80 meV.</li>
+<li>f = 2Δ ÷ h = 2.80 × 10⁻³ ÷ (4.1357 × 10⁻¹⁵) = 6.77 × 10¹¹ Hz, about 680 GHz.</li>
+<li>Compare with aluminum, 2.80 ÷ 0.365 = 7.7, the same as 9.2 ÷ 1.2 = 7.7, because the rule is 3.53 k times T<sub>c</sub> for every metal.</li>
+<li>Measured, niobium's gap is about 3.0 to 3.1 meV (Δ ≈ 1.5 meV), roughly a tenth more than the estimate.</li>
+</ol>
+<p class="answer"><b>Answer</b> The rule gives 2Δ ≈ 2.80 meV, a photon of about 680 GHz, 7.7 times aluminum's gap. Real niobium measures about 3.0 to 3.1 meV. Its pairs are bound a little more strongly than the simple BCS estimate says, so its gap ratio is about 3.8 to 3.9 in place of 3.53.</p>
+<div class="pager"><a class="btn slab" href="maths-4.html">The maths</a><a class="btn go slab" href="practice-4.html">Practice <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 4</p><ul><li><a href="maths-4.html#r-1"><span><i>I</i> = <span class="fr"><span><i>q</i></span><span><i>t</i></span></span></span><i>(1)</i></a></li><li><a href="maths-4.html#r-2"><span>energy = <i>q</i> × <i>V</i></span><i>(2)</i></a></li><li><a href="maths-4.html#r-3"><span><i>V</i> = <i>I</i> × <i>R</i></span><i>(3)</i></a></li><li><a href="maths-4.html#r-4"><span><i>P</i> = <span class="fr"><span><i>I</i> × <i>t</i> × <i>V</i></span><span><i>t</i></span></span> = <i>V</i> × <i>I</i></span><i>(4)</i></a></li><li><a href="maths-4.html#r-5"><span><i>P</i> = <i>I</i><sup>2</sup> × <i>R</i></span><i>(5)</i></a></li><li><a href="maths-4.html#r-6"><span><i>R</i> = 0 exactly,&nbsp;&nbsp; when <i>T</i> &lt; <i>T</i><sub>c</sub></span><i>(6)</i></a></li><li><a href="maths-4.html#r-7"><span><i>P</i> = <i>I</i><sup>2</sup> × 0 = 0</span><i>(7)</i></a></li><li><a href="maths-4.html#r-8"><span>charge of a pair = 2<i>e</i> = 2 × 1.602 × 10<sup>−19</sup> = 3.204 × 10<sup>−19</sup> C</span><i>(8)</i></a></li><li><a href="maths-4.html#r-9"><span>2<i>Δ</i> ≈ 3.53 × <i>k</i> × <i>T</i><sub>c</sub></span><i>(9)</i></a></li><li><a href="maths-4.html#r-10"><span>2<i>Δ</i> ≈ 3.53 × 1.034 × 10<sup>−4</sup> = 3.65 × 10<sup>−4</sup> eV = 0.365 meV</span><i>(10)</i></a></li><li><a href="maths-4.html#r-11"><span><i>f</i><sub>gap</sub> = 0.883 × 10<sup>11</sup> = 8.83 × 10<sup>10</sup> Hz = 88.3 GHz</span><i>(11)</i></a></li><li><a href="maths-4.html#r-12"><span><span class="fr"><span>2<i>Δ</i></span><span><i>hf</i></span></span> = <span class="fr"><span>88.3 GHz</span><span>5 GHz</span></span> = 17.7</span><i>(12)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/superconducting/kit.js?v=29bbe8ec"></script>
+<script src="../../theme/drawings/superconducting/l4.js?v=ce7c8c57"></script>
+</body>
+</html>

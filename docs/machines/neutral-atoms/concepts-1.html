@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The whole machine at a glance · Neutral atoms · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../" data-lesson="Neutral atoms, The whole machine at a glance" data-path="machines/neutral-atoms/concepts-1.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Neutral atoms</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Neutral atoms</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · How it works</li><li><a href="concepts-1.html" aria-current="true"><i>0</i>The whole machine at a glance</a></li><li><a href="concepts-2.html"><i>1</i>A cloud of very cold atoms</a></li><li><a href="concepts-3.html"><i>2</i>Holding an uncharged atom with light</a></li><li><a href="concepts-4.html"><i>3</i>Thousands of tweezers from one laser</a></li><li><a href="concepts-5.html"><i>4</i>Exactly one atom in each spot</a></li><li><a href="concepts-6.html"><i>5</i>The qubit inside a neutral atom</a></li><li><a href="concepts-7.html"><i>6</i>Changing qubits with microwaves and light</a></li><li><a href="concepts-8.html"><i>7</i>Rydberg atoms: swelling atoms so they can talk</a></li><li><a href="concepts-9.html"><i>8</i>The two-qubit gate</a></li><li><a href="concepts-10.html"><i>9</i>Reading the answer: is the atom still there?</a></li><li><a href="concepts-11.html"><i>10</i>Why atoms forget, and why they vanish</a></li><li><a href="concepts-12.html"><i>11</i>One full run, start to finish</a></li><li class="heads">Part 2 · Going deeper</li><li><a href="concepts-13.html"><i>12</i>Moving qubits in the middle of a program</a></li><li><a href="concepts-14.html"><i>13</i>Refilling atoms while the machine runs</a></li><li><a href="concepts-15.html"><i>14</i>Error correction, and errors that announce themselves</a></li><li><a href="concepts-16.html"><i>15</i>Analog mode: the same atoms as a simulator</a></li><li><a href="concepts-17.html"><i>16</i>What stops the arrays from growing</a></li><li><a href="concepts-18.html"><i>17</i>Three kinds of quantum computer compared</a></li><li><a href="concepts-19.html"><i>→</i>Where this leads</a></li><li><a href="concepts-20.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-21.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-22.html"><i></i>Sources for the numbers</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Before we start</span>
+<p class="kicker">Concepts</p>
+<h1>The whole machine at a glance</h1>
+<p class="core"><b class="label">Core idea</b>The qubits are single atoms floating in a small glass box, each held in place by a spot of laser light. Nearly everything the machine does to them, it does with light.</p>
+<div class="prose">
+<p>Open up a neutral-atom machine and you won't find a giant fridge or a chip covered in electrodes. Its heart is a glass box a few centimeters across, pumped almost completely empty of air. In the middle of that box, far from any surface, hundreds or thousands of single atoms float in a neat pattern.</p>
+<p>Around the box sit lasers, plus the lenses and mirrors that steer their light. One laser, split into thousands of tiny spots, holds the atoms in place. Other lasers, plus some microwaves, run the program. A camera looks through a lens to photograph the atoms and read the answer. In a lab, all of this fills a large table. Companies pack it into a row of cabinets.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Wait. In the ion machine, the trap needed the atom's charge to hold it. These atoms have no charge, so what holds them?</p><p>Light. A tightly focused laser beam pulls an uncharged atom toward its brightest point, the way a comb you've run through your hair picks up tiny bits of paper that carry no charge. Step 2 shows how that works. There's no electric trap here and no trap chip.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is there a giant fridge, like the superconducting machine?</p><p>No. The glass box sits at room temperature. Lasers cool the atoms themselves to around 10 millionths of a degree above absolute zero, about a thousand times colder than the inside of a superconducting fridge. A warm box can hold atoms that cold because nothing touches them. The empty space around them insulates them the way the vacuum gap in a flask keeps coffee hot. Some newer machines do cool the box to about 4 K, which improves the vacuum (step 10).</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">So what exactly is one qubit here?</p><p>One atom. The spot of light only holds it, and the box only keeps the air away. Each atom stores its own 0 or 1 inside itself (step 5), so a grid of 1,000 trapped atoms is 1,000 physical qubits. Whether they make a useful computer is a separate question (step 16).</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>The atoms sit a few micrometers apart. Even a grid of 10,000 atoms spaced 5 micrometers apart covers a square only half a millimeter wide, smaller than a pinhead. The box holds about a hundred trillion times less gas than the air you breathe.</p></aside>
+<figure data-scene="drawing" data-drawing="fig-0" id="fig-0"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 384" role="img" aria-label="Your program goes to a control system. A tweezer laser reflects off a mirror and up through a lens to hold a grid of atoms inside a glass vacuum box. A gate laser runs the program from the side. At the end, the atoms' glow travels back down through the lens to a camera, which produces the answer.">
+        <defs><marker id="n0-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arw-head" d="M2 1L8 5L2 9" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+        <g class="bx"><rect class="kraft" x="20" y="24" width="170" height="58" rx="10"/><text class="lb-s on-kraft" x="105" y="44" text-anchor="middle" dominant-baseline="central">Your program</text><text class="lb on-kraft" x="105" y="63" text-anchor="middle" dominant-baseline="central">a quantum circuit</text></g>
+        <line class="s-ink2" x1="105" y1="82" x2="105" y2="140" stroke-width="1.5" marker-end="url(#n0-ar)"/>
+        <g class="bx"><rect class="kraft" x="20" y="146" width="170" height="58" rx="10"/><text class="lb-s on-kraft" x="105" y="166" text-anchor="middle" dominant-baseline="central">Control system</text><text class="lb on-kraft" x="105" y="185" text-anchor="middle" dominant-baseline="central">lasers and microwaves</text></g>
+        <g class="bx"><rect class="kraft" x="20" y="312" width="170" height="56" rx="10"/><text class="lb-s on-kraft" x="105" y="331" text-anchor="middle" dominant-baseline="central">Answer</text><text class="lb on-kraft" x="105" y="350" text-anchor="middle" dominant-baseline="central">0s and 1s</text></g>
+        <rect class="f-ice-soft s-ice" x="300" y="34" width="330" height="190" rx="14" stroke-width="1.2" fill-opacity="0.55"/>
+        <text class="lb" x="314" y="54" dominant-baseline="central">glass vacuum box</text>
+        <polygon id="n0-cone" class="f-heat" points="353,254 577,254 566,90 364,90" opacity="0"/>
+        <rect id="n0-band" class="f-violet" x="360" y="88" width="210" height="80" rx="12" opacity="0"/>
+        <g id="n0-grid"></g>
+        <path class="s-violet" d="M190 175 H250 V128 H362" fill="none" stroke-width="2" opacity="0.25"/>
+        <path id="n0-gateOn" class="s-violet" d="M190 175 H250 V128 H362" fill="none" stroke-width="2.5" stroke-dasharray="10 8" opacity="0"/>
+        <text class="lb" x="198" y="160" dominant-baseline="central">gate laser</text>
+        <ellipse class="f-ice-soft s-ice" cx="465" cy="262" rx="112" ry="9" stroke-width="1.5"/>
+        <text class="lb" x="590" y="262" dominant-baseline="central">lens</text>
+        <g class="bx"><rect class="kraft" x="230" y="288" width="128" height="32" rx="8"/><text class="lb-s on-kraft" x="294" y="304" text-anchor="middle" dominant-baseline="central">Tweezer laser</text></g>
+        <path class="s-ink3" d="M190 194 H210 V304 H230" fill="none" stroke-width="1.5"/>
+        <path class="s-heat" d="M358 304 H465 V271" fill="none" stroke-width="2" opacity="0.3"/>
+        <path id="n0-twOn" class="s-heat" d="M358 304 H465 V271" fill="none" stroke-width="2.5" stroke-dasharray="8 7" opacity="0"/>
+        <line class="s-ink2" x1="438" y1="318" x2="492" y2="290" stroke-width="3" stroke-linecap="round"/>
+        <text class="lb" x="500" y="310" dominant-baseline="central">mirror</text>
+        <g class="bx"><rect class="kraft" x="415" y="336" width="100" height="34" rx="8"/><text class="lb-s on-kraft" x="465" y="353" text-anchor="middle" dominant-baseline="central">Camera</text></g>
+        <path class="s-ink3" d="M415 353 H192" fill="none" stroke-width="1.5" marker-end="url(#n0-ar)"/>
+        <g id="n0-ph"></g>
+        <circle id="n0-ans" class="f-gold" r="5" cx="415" cy="353" opacity="0"/>
+      </svg></div></div></div></div><div class="live"><span id="n0-status"></span> </div>
+<ol class="script" hidden><li>Your program goes to a control system.</li><li>One laser, split into a grid of spots, holds one atom in each spot.</li><li>Laser pulses and microwaves run your program on the atoms.</li><li>A beam pushes away every atom that ended in 1.</li><li>The atoms left behind glow. Their light goes back down through the lens to the camera.</li><li>The camera picture becomes the answer. An atom there reads 0, and an empty spot reads 1.</li><li>Then the atoms are reloaded and the run repeats.</li></ol>
+<figcaption><strong>What to watch.</strong> The tweezer laser (orange) reflects off a mirror and up through the lens, making one spot of light for each atom. Purple pulses run the program. At the end, a beam pushes away the atoms that finished in 1. The rest glow, and their light (gold) travels back down through the lens to the camera.</figcaption></figure>
+<div class="pager"><a class="btn slab" href="index.html">All of Neutral atoms</a><a class="btn go slab" href="concepts-2.html">Step 1: A cloud of very cold atoms <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/neutral-atoms.js?v=f624e2f8"></script>
+</body>
+</html>

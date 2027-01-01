@@ -1,0 +1,40 @@
+---
+title: Imperfect controls
+mark: 5
+stamp: Step 5 of 26
+group: Part 1 · Why qubits make mistakes
+drawings: qec
+---
+
+<p class="core"><b class="label">Core idea</b>Every operation is a timed pulse of microwaves or laser light that turns the qubit's arrow. If a pulse is a little too strong or too long, the arrow overshoots. A steady overshoot repeats in every operation and adds up far faster than random mistakes do.</p>
+<div class="prose">
+<p>Picture the qubit as an arrow that points right for 0 and up for 1, the picture step 10 explains fully. To flip it from 0 to 1, the machine sends a pulse that turns the arrow a quarter turn, 90°. How far it turns depends on the pulse's strength multiplied by its length. Make the pulse 1% too strong and the arrow turns 1% too far.</p>
+<p>Pulses also spill over. A pulse aimed at one qubit can nudge its neighbors slightly, an error called crosstalk. The electronics that make the pulses drift as they warm and cool, so machines re-tune their pulses again and again, a job called calibration.</p>
+<p>These mistakes come from the machine itself, and they repeat the same way every time. That makes them sneaky, because repeated small errors line up instead of averaging out.</p>
+<aside class="derive"><b class="label">Work it out</b><p class="q">How a tiny overshoot becomes a big error</p>
+<ol>
+<li>Say a flip should turn the arrow 90° but turns it 90.9°, an overshoot of 0.9° from a pulse 1% too strong.</li>
+<li>The arrow now leans slightly past 1, so it holds a small amount of the wrong answer. For small angles, that amount equals the angle measured in radians, where a full turn is 6.28 radians. So 0.9° is 0.9 × 6.28 ÷ 360 = 0.0157.</li>
+<li>Quantum rules say the chance of seeing an answer is its amount squared, and step 10 shows why. So the chance of a wrong result is 0.0157 × 0.0157 = 0.00025, or 2.5 in 10,000.</li>
+</ol>
+<p class="formula">chance of a wrong result ≈ (overshoot in radians)²</p>
+<ol start="4">
+<li>Repeat the same flip 10 times. A steady overshoot adds up to 10 × 0.0157 = 0.157, and the chance becomes 0.157² ≈ 0.025, or 2.5%. That's 100 times worse after only 10 operations.</li>
+<li>If each overshoot were random, sometimes forward and sometimes back, the √n rule from step 4 would apply instead. The total is about 0.0157 × √10 = 0.050, and the chance is about 0.0025, only 10 times worse.</li>
+</ol>
+<p class="formula">after n operations, steady errors grow like n² and random errors like n</p>
+<ol start="6">
+<li>After 100 repeats, the steady overshoot adds up to a full 90°, and the arrow points at the wrong answer every time.</li>
+</ol>
+</aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Can't the machine just measure the overshoot and fix the pulse?</p><p>It does, constantly, and calibration removes most of it. Repeating an operation many times on purpose is one of the best ways to spot a tiny overshoot, because steady errors add up where they're easy to see. What's left is too small to measure quickly, and it creeps back as the electronics drift.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What happens to steady errors inside an error-correcting code?</p><p>Measuring the checks breaks them up. Step 14 shows that each check snaps a small turn into either nothing or a whole flip, so a steady overshoot turns into rare, random flips, the kind codes are built for.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>A pulse that's 1% too strong causes about 2.5 errors in 10,000. Google lists Willow's average single-qubit operation error as 3.5 in 10,000, so even tiny calibration errors matter.</p></aside>
+<figure class="red" data-drawing="fig-e4" id="fig-e4"><svg viewBox="0 0 680 300" role="img" aria-label="The qubit arrow is flipped again and again, each turn slightly too far. A dashed arrow shows where it should be. A plot compares how the error grows with a steady overshoot and with a random one. Buttons pick the kind of overshoot and a slider sets its size.">
+        <g id="e4-g"></g>
+        <text id="e4-r1" class="lb-s" x="40" y="262" dominant-baseline="central"></text>
+        <text id="e4-r2" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><span aria-label="Kind of overshoot" class="grp" role="group"><button aria-pressed="true" id="e4-k0" type="button">Steady overshoot</button><button aria-pressed="false" id="e4-k1" type="button">Random overshoot</button></span><label for="e4-v">Overshoot</label><input id="e4-v" max="4" min="0.2" step="0.1" type="range" value="1"/><output for="e4-v" id="e4-out">1.0%</output></div>
+<ol class="script" hidden><li>The qubit arrow is flipped again and again, each turn slightly too far.</li><li>The arrow is flipped again and again, each turn 90° plus a small overshoot, and the dashed arrow shows where it should be.</li><li>With a steady overshoot, the gap grows every flip and the dot climbs the steep curve.</li><li>With a random overshoot, the gap wanders and the dot follows the gentle curve.</li></ol>
+<figcaption><strong>What to watch.</strong> The arrow is flipped again and again, each turn 90° plus a small overshoot, and the dashed arrow shows where it should be. With a steady overshoot, the gap grows every flip and the dot climbs the steep curve. With a random overshoot, the gap wanders and the dot follows the gentle curve. The chart's height goes up in steps of ten, so the steady curve's lead is bigger than it looks.</figcaption></figure>

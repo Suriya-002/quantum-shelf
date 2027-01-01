@@ -1,0 +1,154 @@
+---
+title: Deriving f<sub>01</sub> ≈ (√(8E<sub>J</sub>E<sub>C</sub>) − E<sub>C</sub>) ÷ h
+lesson: The transmon qubit
+drawings: superconducting/kit superconducting/l8
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip big"><span><i>E</i><sub>C</sub> = <span class="fr"><span><i>e</i><sup>2</sup></span><span>2<i>C</i></span></span>,&nbsp;&nbsp;&nbsp; <i>hf</i><sub>01</sub> ≈ <span class="sq"><span>8<i>E</i><sub>J</sub><i>E</i><sub>C</sub></span></span> − <i>E</i><sub>C</sub>,&nbsp;&nbsp;&nbsp; <i>α</i> ≈ −<span class="fr"><span><i>E</i><sub>C</sub></span><span><i>h</i></span></span></span></div>
+<p class="label">On the board</p>
+<p>We start from Lesson 6's ringing frequency, f = 1 ÷ (2π√(LC)), and from Lesson 7's junction. Every substitution gets its own line.</p>
+<h2 class="heads">Part A · The circuit</h2>
+<h2>Step 1 · A transmon is one junction with one capacitor across it</h2>
+<p>Look at a transmon from above. Two big metal pads sit side by side with a gap between them. A thin bridge of metal crosses the gap, and in the middle of the bridge is the junction. Charge can slosh from one pad to the other only through the junction.</p>
+<p>The two pads face each other across the gap, so together they form a capacitor, with one pad as each plate. The junction connects the same two pads. So the junction and the capacitor are joined side by side, and the whole thing is a loop with two parts in it.</p>
+<figure data-drawing="fig-L8-s1" id="fig-L8-s1"><p class="fig-tag">Picture for steps 1 and 2</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A transmon seen from above, a pad, a thin lead, the junction, a thin lead and a second pad. Field lines run across the gap from one pad to the other, so the pads are the two plates of one capacitor. Below, the circuit drawing shows the capacitor and the junction joined side by side between pad 1 and pad 2. Then Lesson 6's coil and capacitor circuit is shown with its coil swapped for the junction."><g id="L8s1-g"></g></svg><div class="live"><b id="L8s1-r1"></b> <span id="L8s1-r2"></span> </div>
+<ol class="script" hidden><li><b>A transmon from above · pad, bridge, pad.</b> The junction sits in the middle of the thin bridge that crosses the gap.</li><li><b>The two pads face each other across the gap.</b> Field lines run from one pad to the other, so the pads are the two plates of one capacitor.</li><li><b>Draw it as a circuit.</b> Pad 1 is the top wire and pad 2 the bottom wire. The capacitor and the junction both join them, side by side.</li><li><b>It is Lesson 6’s circuit with the coil swapped for the junction.</b> So it rings at f = 1 ÷ 2π√(L<sub>J</sub>C), with the junction’s L<sub>J</sub> in place of the coil’s L.</li></ol>
+</figure>
+<h2>Step 2 · It is Lesson 6's circuit with the coil swapped</h2>
+<p>For small currents the junction is a coil of size L<sub>J</sub> (<a href="maths-7.html">Lesson 7</a>). Put it where Lesson 6 had its coil, and the circuit rings at Lesson 6's frequency with L<sub>J</sub> in place of L. The pads give the capacitance C.</p>
+<div class="slip" id="r-1"><span><i>f</i><sub>p</sub> = <span class="fr"><span>1</span><span>2π<span class="sq"><span><i>L</i><sub>J</sub><i>C</i></span></span></span></span></span><b>(1)</b></div>
+<p>We call this the plasma frequency, f<sub>p</sub>. The name comes from a plasma, a hot gas of loose electrons whose charge sloshes back and forth the same way. Our job now is to write it with E<sub>J</sub> and E<sub>C</sub>.</p>
+<h2 class="heads">Part B · The plasma frequency, line by line</h2>
+<h2>Step 3 · Write L<sub>J</sub> using E<sub>J</sub></h2>
+<p>Lesson 7 found L<sub>J</sub> = Φ<sub>0</sub> ÷ 2πI<sub>c</sub> and E<sub>J</sub> = Φ<sub>0</sub>I<sub>c</sub> ÷ 2π. Multiply the two. I<sub>c</sub> is on the bottom of one and the top of the other, so it cancels.</p>
+<div class="slip odd" id="r-2"><span><i>L</i><sub>J</sub> × <i>E</i><sub>J</sub> = <span class="fr"><span><i>Φ</i><sub>0</sub></span><span>2π<i>I</i><sub>c</sub></span></span> × <span class="fr"><span><i>Φ</i><sub>0</sub><i>I</i><sub>c</sub></span><span>2π</span></span> = <span class="br">(</span><span class="fr"><span><i>Φ</i><sub>0</sub></span><span>2π</span></span><span class="br">)</span><sup>2</sup></span><b>(2)</b></div>
+<p>Divide both sides by E<sub>J</sub>.</p>
+<div class="slip big" id="r-3"><span><i>L</i><sub>J</sub> = <span class="fr"><span>(<i>Φ</i><sub>0</sub>/2π)<sup>2</sup></span><span><i>E</i><sub>J</sub></span></span></span><b>(3)</b></div>
+<p class="chk"><b>Check with numbers.</b> E<sub>J</sub>/h = 15 GHz means E<sub>J</sub> = 6.626 × 10⁻³⁴ × 15 × 10⁹ = 9.939 × 10⁻²⁴ J. Φ<sub>0</sub>/2π = 3.291 × 10⁻¹⁶ Wb, and its square is 1.0831 × 10⁻³¹. So L<sub>J</sub> = 1.0831 × 10⁻³¹ ÷ (9.939 × 10⁻²⁴) = 1.0897 × 10⁻⁸ H = 10.897 nH.</p>
+<h2>Step 4 · The charging energy, E<sub>C</sub></h2>
+<p>Lesson 6 showed that a capacitor holding charge q stores the energy q²/2C. Move the charge of one electron, e, from one pad to the other. One pad is left with +e and the other gets −e, so the capacitor holds q = e. The energy that costs is the charging energy.</p>
+<div class="slip odd big" id="r-4"><span><i>E</i><sub>C</sub> = <span class="fr"><span><i>e</i><sup>2</sup></span><span>2<i>C</i></span></span></span><b>(4)</b></div>
+<p>Turn it around to get C. Multiply both sides by 2C, then divide both sides by 2E<sub>C</sub>.</p>
+<div class="slip" id="r-5"><span><i>C</i> = <span class="fr"><span><i>e</i><sup>2</sup></span><span>2<i>E</i><sub>C</sub></span></span></span><b>(5)</b></div>
+<p>A bigger capacitor means a smaller E<sub>C</sub>. Charge is cheap to move onto big pads.</p>
+<p class="chk"><b>Check with numbers.</b> Worked example 2 finds that E<sub>C</sub>/h = 0.25 GHz needs C = 77.5 fF, where 1 fF (femtofarad) is 10⁻¹⁵ F.</p>
+<h2>Step 5 · Multiply L<sub>J</sub> by C</h2>
+<p>Equation (1) needs L<sub>J</sub>C. Put (3) and (5) side by side and multiply tops together and bottoms together.</p>
+<div class="slip odd" id="r-6"><span><i>L</i><sub>J</sub><i>C</i> = <span class="fr"><span>(<i>Φ</i><sub>0</sub>/2π)<sup>2</sup></span><span><i>E</i><sub>J</sub></span></span> × <span class="fr"><span><i>e</i><sup>2</sup></span><span>2<i>E</i><sub>C</sub></span></span> = <span class="fr"><span>(<i>Φ</i><sub>0</sub>/2π)<sup>2</sup> <i>e</i><sup>2</sup></span><span>2<i>E</i><sub>J</sub><i>E</i><sub>C</sub></span></span></span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> With L<sub>J</sub> = 10.897 nH from step 3 and C = 77.48 fF from <a href="examples-8.html#example-2">worked example 2</a>, L<sub>J</sub>C = 1.0897 × 10⁻⁸ × 7.748 × 10⁻¹⁴ = 8.443 × 10⁻²² (in H × F, which is s²). Step 10 checks (6) gives the same.</p>
+<h2>Step 6 · Use Φ<sub>0</sub> = h/2e</h2>
+<p>Lesson 7's flux quantum is Φ<sub>0</sub> = h/2e. Divide it by 2π, which puts a 2π on the bottom next to the 2e, and 2 × 2π = 4π. Then square it, squaring the top and the bottom.</p>
+<div class="slip"><span><span class="fr"><span><i>Φ</i><sub>0</sub></span><span>2π</span></span> = <span class="fr"><span><i>h</i></span><span>2<i>e</i> × 2π</span></span> = <span class="fr"><span><i>h</i></span><span>4π<i>e</i></span></span></span></div>
+<div class="slip odd" id="r-7"><span><span class="br">(</span><span class="fr"><span><i>Φ</i><sub>0</sub></span><span>2π</span></span><span class="br">)</span><sup>2</sup> = <span class="fr"><span><i>h</i><sup>2</sup></span><span>16π<sup>2</sup><i>e</i><sup>2</sup></span></span></span><b>(7)</b></div>
+<p class="chk"><b>Check with numbers.</b> h ÷ 4πe = 6.626 × 10⁻³⁴ ÷ (2.0134 × 10⁻¹⁸) = 3.291 × 10⁻¹⁶, the same as Φ<sub>0</sub>/2π in step 3 ✔</p>
+<h2>Step 7 · Put (7) into (6)</h2>
+<p>Replace (Φ<sub>0</sub>/2π)² in (6) with h²/16π²e². Now e² sits on the top and on the bottom, so it cancels. On the bottom, 16 × 2 = 32.</p>
+<div class="slip"><span><i>L</i><sub>J</sub><i>C</i> = <span class="fr"><span><i>h</i><sup>2</sup></span><span>16π<sup>2</sup><i>e</i><sup>2</sup></span></span> × <span class="fr"><span><i>e</i><sup>2</sup></span><span>2<i>E</i><sub>J</sub><i>E</i><sub>C</sub></span></span></span></div>
+<div class="slip odd" id="r-8"><span><i>L</i><sub>J</sub><i>C</i> = <span class="fr"><span><i>h</i><sup>2</sup></span><span>32π<sup>2</sup><i>E</i><sub>J</sub><i>E</i><sub>C</sub></span></span></span><b>(8)</b></div>
+<h2>Step 8 · Take the square root</h2>
+<p>The square root of a fraction is the root of the top over the root of the bottom, and √(a × b) = √a × √b. So √(h²) = h, √(π²) = π, and the rest stays under its own root.</p>
+<div class="slip" id="r-9"><span><span class="sq"><span><i>L</i><sub>J</sub><i>C</i></span></span> = <span class="fr"><span><i>h</i></span><span><span class="sq"><span>32</span></span> × π × <span class="sq"><span><i>E</i><sub>J</sub><i>E</i><sub>C</sub></span></span></span></span></span><b>(9)</b></div>
+<h2>Step 9 · Multiply by 2π</h2>
+<p>Equation (1) has 2π√(L<sub>J</sub>C) on its bottom. Multiply (9) by 2π. The π on top cancels the π on the bottom. What is left in front is 2 ÷ √32, and since √32 = √(4 × 8) = 2√8, that is 2 ÷ 2√8 = 1 ÷ √8.</p>
+<div class="slip odd" id="r-10"><span>2π<span class="sq"><span><i>L</i><sub>J</sub><i>C</i></span></span> = <span class="fr"><span>2π<i>h</i></span><span><span class="sq"><span>32</span></span> π <span class="sq"><span><i>E</i><sub>J</sub><i>E</i><sub>C</sub></span></span></span></span> = <span class="fr"><span><i>h</i></span><span><span class="sq"><span>8</span></span> <span class="sq"><span><i>E</i><sub>J</sub><i>E</i><sub>C</sub></span></span></span></span></span><b>(10)</b></div>
+<h2>Step 10 · Turn it upside down</h2>
+<p>(1) says f<sub>p</sub> = 1 ÷ 2π√(L<sub>J</sub>C), so flip (10) over. Then join the two roots, √8 × √(E<sub>J</sub>E<sub>C</sub>) = √(8E<sub>J</sub>E<sub>C</sub>), and multiply both sides by h.</p>
+<div class="slip"><span><i>f</i><sub>p</sub> = <span class="fr"><span><span class="sq"><span>8</span></span> <span class="sq"><span><i>E</i><sub>J</sub><i>E</i><sub>C</sub></span></span></span><span><i>h</i></span></span></span></div>
+<div class="slip odd big" id="r-11"><span><i>hf</i><sub>p</sub> = <span class="sq"><span>8<i>E</i><sub>J</sub><i>E</i><sub>C</sub></span></span></span><b>(11)</b></div>
+<p>We usually give E<sub>J</sub> and E<sub>C</sub> as frequencies, E<sub>J</sub>/h and E<sub>C</sub>/h in GHz. Divide (11) by h and take the h inside the root as h², one h for each energy. Then GHz numbers go straight in and the answer comes out in GHz.</p>
+<div class="slip" id="r-12"><span><i>f</i><sub>p</sub> = <span class="sq"><span>8 × <span class="fr"><span><i>E</i><sub>J</sub></span><span><i>h</i></span></span> × <span class="fr"><span><i>E</i><sub>C</sub></span><span><i>h</i></span></span></span></span></span><b>(12)</b></div>
+<p class="chk"><b>Check with numbers.</b> E<sub>J</sub>/h = 15 GHz and E<sub>C</sub>/h = 0.25 GHz give f<sub>p</sub> = √(8 × 15 × 0.25) = √30 = 5.477 GHz. The long way gives the same. L<sub>J</sub> = 10.897 nH and C = 77.48 fF make L<sub>J</sub>C = 8.443 × 10⁻²², whose root is 2.906 × 10⁻¹¹, and 1 ÷ (6.283 × 2.906 × 10⁻¹¹) = 5.477 × 10⁹ Hz ✔</p>
+<h2 class="heads">Part C · The uneven ladder</h2>
+<h2>Step 11 · The coil part alone gives equal rungs</h2>
+<p>Lesson 7 split the junction's bowl into a φ² part, which is an ordinary coil, and a φ⁴ part. With only the φ² part, the circuit is Lesson 6's pendulum, and its rungs sit at equal steps of hf<sub>p</sub>, measured up from the bottom of the bowl.</p>
+<div class="slip odd" id="r-13"><span>rung <i>n</i> of the coil part&nbsp; = (<i>n</i> + ½) × <i>hf</i><sub>p</sub>,&nbsp;&nbsp; <i>n</i> = 0, 1, 2, …</span><b>(13)</b></div>
+<h2>Step 12 · The φ⁴ part pulls each rung down</h2>
+<p>The plain reason is Lesson 7's step 20. The φ⁴ part makes the bowl flatter than a parabola up high, and a wider bowl has lower, closer rungs. A higher rung swings the phase further, and φ⁴ grows very fast with the swing (twice the swing makes φ⁴ sixteen times bigger), so higher rungs are pulled down much more.</p>
+<p>How far each rung drops needs a standard tool of quantum physics that this course doesn't teach. It is called perturbation theory, and here it averages the φ⁴ part over each rung's wave. Its answer, first worked out for the transmon by Koch and colleagues in 2007, is a drop for rung n of</p>
+<div class="slip" id="r-14"><span>drop of rung <i>n</i> = <span class="fr"><span><i>E</i><sub>C</sub></span><span>12</span></span> × (6<i>n</i><sup>2</sup> + 6<i>n</i> + 3)</span><b>(14)</b></div>
+<p>We take (14) as given and check it against a computer in step 16. Put in n = 0, 1, 2 and 3. Rung 0 drops (0 + 0 + 3) ÷ 12 = ¼ of E<sub>C</sub>. Rung 1 drops (6 + 6 + 3) ÷ 12 = 15/12 = 5/4 of E<sub>C</sub>. Rung 2 drops (24 + 12 + 3) ÷ 12 = 39/12 = 13/4 of E<sub>C</sub>. Rung 3 drops (54 + 18 + 3) ÷ 12 = 75/12 = 25/4 of E<sub>C</sub>.</p>
+<h2>Step 13 · The rungs of the transmon</h2>
+<p>Take each drop (14) away from the coil rung (13).</p>
+<div class="slip odd" id="r-15"><span><i>E</i><sub><i>n</i></sub> ≈ (<i>n</i> + ½)<i>hf</i><sub>p</sub> − <span class="fr"><span><i>E</i><sub>C</sub></span><span>12</span></span>(6<i>n</i><sup>2</sup> + 6<i>n</i> + 3)</span><b>(15)</b></div>
+<p class="chk"><b>Check with numbers.</b> With f<sub>p</sub> = 5.477 GHz and E<sub>C</sub>/h = 0.25 GHz, rung 0 sits 0.5 × 5.477 − 0.0625 = 2.676 GHz above the bottom, rung 1 at 1.5 × 5.477 − 0.3125 = 7.903 GHz, and rung 2 at 2.5 × 5.477 − 0.8125 = 12.880 GHz.</p>
+<h2>Step 14 · The first gap is the qubit</h2>
+<p>The qubit uses rungs 0 and 1. Their gap is E<sub>1</sub> − E<sub>0</sub>. The coil parts differ by (1 + ½) − (0 + ½) = 1 step of hf<sub>p</sub>. The drops differ by 15/12 − 3/12 = 12/12 = 1 E<sub>C</sub>.</p>
+<div class="slip"><span><i>E</i><sub>1</sub> − <i>E</i><sub>0</sub> = <i>hf</i><sub>p</sub> − <i>E</i><sub>C</sub></span></div>
+<div class="slip odd big" id="r-16"><span><i>hf</i><sub>01</sub> ≈ <span class="sq"><span>8<i>E</i><sub>J</sub><i>E</i><sub>C</sub></span></span> − <i>E</i><sub>C</sub></span><b>(16)</b></div>
+<p class="chk"><b>Check with numbers.</b> From step 13, 7.903 − 2.676 = 5.227 GHz, and (16) gives 5.477 − 0.25 = 5.227 GHz ✔</p>
+<h2>Step 15 · The second gap is smaller</h2>
+<p>Rungs 1 and 2. The coil parts again differ by one step of hf<sub>p</sub>. The drops differ by 39/12 − 15/12 = 24/12 = 2 E<sub>C</sub>.</p>
+<div class="slip" id="r-17"><span><i>hf</i><sub>12</sub> = <i>E</i><sub>2</sub> − <i>E</i><sub>1</sub> ≈ <i>hf</i><sub>p</sub> − 2<i>E</i><sub>C</sub></span><b>(17)</b></div>
+<p class="chk"><b>Check with numbers.</b> From step 13, 12.880 − 7.903 = 4.977 GHz, and (17) gives 5.477 − 0.5 = 4.977 GHz ✔</p>
+<h2>Step 16 · The anharmonicity, α</h2>
+<p>The word anharmonicity means how far a ladder is from even. We call it α (the Greek letter alpha) and define it as the second gap minus the first. Take (16) away from (17). The hf<sub>p</sub> cancels, and −2E<sub>C</sub> − (−E<sub>C</sub>) = −E<sub>C</sub>.</p>
+<div class="slip odd big" id="r-18"><span><i>α</i> = <i>f</i><sub>12</sub> − <i>f</i><sub>01</sub> ≈ −<span class="fr"><span><i>E</i><sub>C</sub></span><span><i>h</i></span></span></span><b>(18)</b></div>
+<p>Each step up the ladder is about E<sub>C</sub> smaller than the one below it. A pulse at f<sub>01</sub> misses the 1 → 2 step by |α|, so a gentle pulse at f<sub>01</sub> hardly pushes the qubit up to rung 2 (<a href="maths-10.html">Lesson 10</a> uses this).</p>
+<p class="chk"><b>Check with numbers.</b> With f<sub>p</sub> = 5.477 GHz and E<sub>C</sub>/h = 0.25 GHz, f<sub>01</sub> = 5.477 − 0.25 = 5.227 GHz, f<sub>12</sub> = 5.477 − 0.5 = 4.977 GHz and α = −250 MHz. A computer that solves the exact cosine bowl, the same one that draws the main figure, gives f<sub>01</sub> = 5.214 GHz, f<sub>12</sub> = 4.931 GHz and α = −283 MHz. The formula for f<sub>01</sub> is only 13 MHz off (0.25%). The rule α ≈ −E<sub>C</sub> is a good first guess that comes out about 12% short, because (14) keeps only the first, biggest piece of what the φ⁴ part does. Its next piece squeezes the ladder about 50 MHz more, and the φ⁶ part of the cosine gives back about 20 MHz. Real designs use the computer's numbers.</p>
+<figure data-drawing="fig-L8-s16" id="fig-L8-s16"><p class="fig-tag">Picture for steps 11 to 16</p>
+<svg viewBox="0 0 680 290" role="img" aria-label="Two ladders. On the left, the coil part alone, with rungs 5.477 gigahertz apart. On the right, the phi to the fourth part pulls each rung down by a quarter, five quarters, thirteen quarters and twenty-five quarters of E_C, so the gaps become 5.227, 4.977 and 4.727 gigahertz. A pulse at 5.227 gigahertz lifts the qubit from rung 0 to rung 1 but misses the step from 1 to 2. A computer check gives 5.214, 4.931 and 4.618 gigahertz."><g id="L8s16-g"></g></svg><div class="live"><b id="L8s16-r1"></b> <span id="L8s16-r2"></span> </div>
+<ol class="script" hidden><li><b>The φ² part alone is a coil. Its rungs are 5.477 GHz apart.</b> Rung n sits at (n + ½) × 5.477 GHz above the bottom of the bowl, rule (13).</li><li><b>The φ⁴ part pulls the bottom rung down by ¼E<sub>C</sub> = 0.0625 GHz.</b> Rule (14) with n = 0 gives (0 + 0 + 3) ÷ 12 = ¼ of E<sub>C</sub>. That is too small to see here.</li><li><b>Higher rungs drop more · 0.3125, 0.8125 and 1.5625 GHz.</b> With n = 1, 2 and 3, rule (14) gives 15/12, 39/12 and 75/12 of E<sub>C</sub>, which is 5/4, 13/4 and 25/4 of 0.25 GHz.</li><li><b>So the gaps shrink · 5.227, 4.977 and 4.727 GHz.</b> Each gap is E<sub>C</sub> = 0.25 GHz smaller than the one below it. That is α = −E<sub>C</sub>/h.</li><li><b>A pulse at 5.227 GHz lifts the qubit from 0 to 1.</b> Its frequency matches the 0 → 1 gap exactly.</li><li><b>The same pulse can’t lift it from 1 to 2.</b> That step needs 4.977 GHz, so the pulse misses by 250 MHz and the qubit stays on rungs 0 and 1.</li><li><b>A computer check · 5.214, 4.931 and 4.618 GHz.</b> Solving the exact cosine bowl gives f<sub>01</sub> within 13 MHz of the formula, and α = −283 MHz, a little more squeezing than −E<sub>C</sub>.</li></ol>
+</figure>
+<h2 class="heads">Part D · Why the pads are big</h2>
+<h2>Step 17 · Stray charges shake a small capacitor</h2>
+<p>The surfaces of a chip hold stray electric charges that now and then hop from place to place. A stray charge near the pads pulls a little charge onto them, a bit like a gust of wind pushing on a swing. What that pull does to the energy is set by E<sub>C</sub>, the price of charge on the pads. With a small capacitor E<sub>C</sub> is big, so every hop moves the rungs, and f<sub>01</sub> wanders. A qubit whose frequency wanders loses track of its timing, the way a clock that keeps changing speed soon shows the wrong time (<a href="maths-13.html">Lesson 13</a>).</p>
+<p>That is how the first superconducting qubit, the Cooper-pair box of 1999, lost its information. In that box E<sub>J</sub> was only about half of E<sub>C</sub> (51.8 µeV against 117 µeV), and its swings could be followed for only about 2 ns. The fix is a big capacitor and a big ratio E<sub>J</sub>/E<sub>C</sub>. Koch and colleagues showed in 2007 that the wander then shrinks exponentially, roughly like e<sup>−√(8E<sub>J</sub>/E<sub>C</sub>)</sup>. A computer gives the exact wander of f<sub>01</sub>. At E<sub>J</sub>/E<sub>C</sub> = 1 it is more than f<sub>01</sub> itself, at 10 it is 3.2%, at 20 it is 0.15%, and at 60 it is 1.9 kHz out of 5.2 GHz, about 4 parts in 10 million.</p>
+<p class="chk"><b>Check with numbers.</b> √(8 × 60) = √480 = 21.9, and e<sup>−21.9</sup> = 3 × 10⁻¹⁰. Going from E<sub>J</sub>/E<sub>C</sub> = 20 to 60 shrinks the computer's wander from 0.15% to 0.000036%, about 4,000 times smaller.</p>
+<figure data-drawing="fig-L8-s17" id="fig-L8-s17"><p class="fig-tag">Picture for step 17</p>
+<svg viewBox="0 0 680 300" role="img" aria-label="The three lowest rungs of a circuit drawn against the stray charge, from minus 1 to 1 pair, worked out by a computer. Buttons pick E_J over E_C = 1, 10 or 60. At 1 the rungs swing up and down wildly, at 10 they only wiggle, and at 60 they are flat lines, so the qubit frequency hardly changes. A marker drifts along the stray charge and shows the gap between rungs 0 and 1."><g id="L8s17-g"></g></svg><div class="ctrl"><span class="grp"><button aria-pressed="false" id="L8s17-b0" type="button">Box, E<sub>J</sub>/E<sub>C</sub> = 1</button><button aria-pressed="false" id="L8s17-b1" type="button">E<sub>J</sub>/E<sub>C</sub> = 10</button><button aria-pressed="true" id="L8s17-b2" type="button">Transmon, E<sub>J</sub>/E<sub>C</sub> = 60</button></span></div><div class="live"><b id="L8s17-r1"></b> <span id="L8s17-r2"></span> </div>
+<ol class="script" hidden><li>The three lowest rungs of a circuit drawn against the stray charge, from minus 1 to 1 pair, worked out by a computer.</li><li><b>Box, E<sub>J</sub>/E<sub>C</sub> = 1. The rungs swing up and down wildly.</b> As the stray charge drifts, f<sub>01</sub> swings between about 1 and 4 times E<sub>C</sub>. The 1999 Cooper-pair box was like this, with E<sub>J</sub>/E<sub>C</sub> near 0.44, and its swings faded within about 2 ns.</li><li><b>E<sub>J</sub>/E<sub>C</sub> = 10. The rungs only wiggle.</b> As the stray charge drifts, f<sub>01</sub> still wanders by about 3.2%, far too much for a qubit that must keep time.</li><li><b>Transmon, E<sub>J</sub>/E<sub>C</sub> = 60. The rungs are flat lines.</b> As the stray charge drifts, f<sub>01</sub> moves by at most 1.9 kHz out of 5.2 GHz, about 4 parts in 10 million.</li></ol>
+</figure>
+<h2>Step 18 · The trade-off</h2>
+<p>Bigger pads make E<sub>C</sub> smaller, and by (18) that also makes the anharmonicity smaller. How big is α next to the qubit's own frequency? Divide (18) by (11), and write E<sub>C</sub> as √(E<sub>C</sub> × E<sub>C</sub>) so one E<sub>C</sub> cancels under the root.</p>
+<div class="slip" id="r-19"><span><span class="fr"><span><i>α</i></span><span><i>f</i><sub>p</sub></span></span> ≈ −<span class="fr"><span><i>E</i><sub>C</sub></span><span><span class="sq"><span>8<i>E</i><sub>J</sub><i>E</i><sub>C</sub></span></span></span></span> = −<span class="sq"><span><span class="fr"><span><i>E</i><sub>C</sub></span><span>8<i>E</i><sub>J</sub></span></span></span></span></span><b>(19)</b></div>
+<p>So α shrinks only like a square root as E<sub>J</sub>/E<sub>C</sub> grows, while the stray-charge wander shrinks exponentially. A ratio of about 50 to 100 gets both. The wander is tiny, and α is still a few hundred MHz, enough to keep pulses off rung 2. Make the pads far bigger and α gets so small that every pulse must be slow and gentle (<a href="maths-10.html">Lesson 10</a>).</p>
+<p class="chk"><b>Check with numbers.</b> At E<sub>J</sub>/E<sub>C</sub> = 60, √(1 ÷ (8 × 60)) = √(1/480) = 0.046, so α is about 4.6% of f<sub>p</sub>. Directly, −0.25 ÷ 5.477 = −4.6% ✔</p>
+<h2 class="heads">Part E · Size and sensitivity</h2>
+<h2>Step 19 · A square root grows half as fast</h2>
+<p>By (11), f<sub>p</sub> grows like √E<sub>J</sub>. Suppose E<sub>J</sub> grows by a small share x, to (1 + x)E<sub>J</sub>. Then √E<sub>J</sub> grows by the factor √(1 + x). To see how big that is, square 1 + x/2.</p>
+<div class="slip odd"><span>(1 + <span class="fr"><span><i>x</i></span><span>2</span></span>)<sup>2</sup> = 1 + <i>x</i> + <span class="fr"><span><i>x</i><sup>2</sup></span><span>4</span></span></span></div>
+<p>For a small x, the last part is tiny (0.000025 for x = 0.01), so (1 + x/2)² is almost exactly 1 + x. Take the square root of both sides.</p>
+<div class="slip" id="r-20"><span><span class="sq"><span>1 + <i>x</i></span></span> ≈ 1 + <span class="fr"><span><i>x</i></span><span>2</span></span></span><b>(20)</b></div>
+<p class="chk"><b>Check with numbers.</b> √1.01 = 1.004988 on a calculator, and 1 + 0.01/2 = 1.005 ✔</p>
+<h2>Step 20 · A bigger junction raises f<sub>01</sub> by half as much</h2>
+<p>Make the junction's area a share x bigger with the same oxide. By Lesson 7, E<sub>J</sub> grows by the same share x. The pads haven't changed, so E<sub>C</sub> stays the same, and the −E<sub>C</sub> in (16) doesn't move. Only √(8E<sub>J</sub>E<sub>C</sub>) grows, by the factor 1 + x/2 from (20). So f<sub>01</sub> rises by x/2 of f<sub>p</sub>.</p>
+<div class="slip odd big" id="r-21"><span>Δ<i>f</i><sub>01</sub> ≈ <span class="fr"><span>1</span><span>2</span></span> × <span class="fr"><span>Δ<i>E</i><sub>J</sub></span><span><i>E</i><sub>J</sub></span></span> × <i>f</i><sub>p</sub></span><b>(21)</b></div>
+<p>Here Δ (a capital delta) means "the change in".</p>
+<p class="chk"><b>Check with numbers.</b> For 1% more area, Δf<sub>01</sub> ≈ ½ × 0.01 × 5.477 GHz = 0.0274 GHz = 27.4 MHz. The computer gets 27.4 MHz too ✔</p>
+<h2>Step 21 · Sizes, from pad to junction</h2>
+<p>A pad is a few hundred micrometers long, about 300 µm in the drawings here. The junction is about 0.2 µm across. So the pad is 300 ÷ 0.2 = 1,500 times longer, and almost everything you see of a qubit under a microscope is capacitor.</p>
+<p>Yet the junction, the smallest part, sets the frequency most sharply. A 200 nm junction made 1 nm wider on each side has 1% more area (Lesson 7, <a href="examples-8.html#example-3">worked example 3</a>), and (21) says that moves f<sub>01</sub> by about 27 MHz. That is why every qubit comes out a little different and must be measured. IBM even heats finished junctions with a laser to nudge each qubit toward its planned frequency, which made its frequencies about ten times more precise.</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip odd big"><span><i>E</i><sub>C</sub> = <span class="fr"><span><i>e</i><sup>2</sup></span><span>2<i>C</i></span></span>,&nbsp;&nbsp;&nbsp; <i>hf</i><sub>p</sub> = <span class="sq"><span>8<i>E</i><sub>J</sub><i>E</i><sub>C</sub></span></span></span></div>
+<div class="slip big"><span><i>hf</i><sub>01</sub> ≈ <span class="sq"><span>8<i>E</i><sub>J</sub><i>E</i><sub>C</sub></span></span> − <i>E</i><sub>C</sub>,&nbsp;&nbsp;&nbsp; <i>α</i> ≈ −<i>E</i><sub>C</sub>/<i>h</i></span></div>
+<p>A transmon is one Josephson junction with one capacitor across it, and the capacitor is the two big metal pads, one pad for each plate. E<sub>J</sub>/E<sub>C</sub> of about 50 or more makes it nearly blind to stray charges, at the price of a smaller α. Near the design point f<sub>01</sub> grows like √E<sub>J</sub>, so a junction 1% bigger in area raises f<sub>01</sub> by about ½%, roughly 25 MHz.</p>
+<p class="label">Rules to cite</p>
+<ul>
+<li>(3) Junction coil from E<sub>J</sub> · <span class="m"><i>L</i><sub>J</sub> = (<i>Φ</i><sub>0</sub>/2π)<sup>2</sup> ÷ <i>E</i><sub>J</sub></span></li>
+<li>(4) Charging energy · <span class="m"><i>E</i><sub>C</sub> = <i>e</i><sup>2</sup>/2<i>C</i></span></li>
+<li>(11) and (12) Plasma frequency · <span class="m"><i>hf</i><sub>p</sub> = √(8<i>E</i><sub>J</sub><i>E</i><sub>C</sub>)</span>, or <span class="m"><i>f</i><sub>p</sub> = √(8 × <i>E</i><sub>J</sub>/<i>h</i> × <i>E</i><sub>C</sub>/<i>h</i>)</span> in GHz</li>
+<li>(15) Transmon rungs · <span class="m"><i>E</i><sub><i>n</i></sub> ≈ (<i>n</i> + ½)<i>hf</i><sub>p</sub> − (<i>E</i><sub>C</sub>/12)(6<i>n</i><sup>2</sup> + 6<i>n</i> + 3)</span></li>
+<li>(16) Qubit frequency · <span class="m"><i>hf</i><sub>01</sub> ≈ √(8<i>E</i><sub>J</sub><i>E</i><sub>C</sub>) − <i>E</i><sub>C</sub></span></li>
+<li>(18) Anharmonicity · <span class="m"><i>α</i> = <i>f</i><sub>12</sub> − <i>f</i><sub>01</sub> ≈ −<i>E</i><sub>C</sub>/<i>h</i></span></li>
+<li>(19) Anharmonicity share · <span class="m"><i>α</i>/<i>f</i><sub>p</sub> ≈ −√(<i>E</i><sub>C</sub>/8<i>E</i><sub>J</sub>)</span></li>
+<li>(21) Size rule · <span class="m">Δ<i>f</i><sub>01</sub> ≈ ½ × (Δ<i>E</i><sub>J</sub>/<i>E</i><sub>J</sub>) × <i>f</i><sub>p</sub></span></li>
+</ul>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>E</i><sub>C</sub></td><td>charging energy, the price of moving one electron's charge from pad to pad</td><td>J (or GHz after ÷ h)</td></tr>
+<tr><td><i>C</i></td><td>capacitance of the two pads</td><td>F (often fF)</td></tr>
+<tr><td><i>e</i></td><td>charge of one electron, 1.602 × 10⁻¹⁹</td><td>C</td></tr>
+<tr><td><i>E</i><sub>J</sub></td><td>Josephson energy of the junction (Lesson 7)</td><td>J (or GHz after ÷ h)</td></tr>
+<tr><td><i>f</i><sub>p</sub></td><td>plasma frequency, the coil part's rung gap</td><td>Hz (GHz)</td></tr>
+<tr><td><i>f</i><sub>01</sub>, <i>f</i><sub>12</sub></td><td>gaps from rung 0 to 1 (the qubit) and from 1 to 2</td><td>Hz (GHz)</td></tr>
+<tr><td><i>α</i></td><td>anharmonicity, f<sub>12</sub> − f<sub>01</sub></td><td>Hz (MHz)</td></tr>
+<tr><td><i>n</i></td><td>rung number, 0, 1, 2, …</td><td>none</td></tr>
+<tr><td>Δ</td><td>"the change in", as in ΔE<sub>J</sub> and Δf<sub>01</sub></td><td>same as the thing changed</td></tr>
+</tbody>
+</table></div>
+</aside>

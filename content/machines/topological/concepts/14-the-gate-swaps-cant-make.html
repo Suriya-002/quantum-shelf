@@ -1,0 +1,37 @@
+---
+title: The gate swaps can't make
+mark: 13
+stamp: Step 13 of 17
+group: Part 2 · Building and using one
+drawings: topological
+---
+
+<p class="core"><b class="label">Core idea</b>Swaps of Majorana halves give only Clifford gates, which an ordinary computer can simulate easily. A useful quantum computer needs at least one more gate, usually the T gate, and Microsoft's design has to make it without topological protection.</p>
+<div class="prose">
+<p>A theorem by Daniel Gottesman and Emanuel Knill says circuits built only from Clifford gates can be simulated efficiently on an ordinary computer, however many qubits they use. So Clifford gates alone can't give a quantum speedup. The missing piece is a gate like T, an eighth of a turn around the vertical axis, half of a quarter turn.</p>
+<p>The usual plan is a magic state, a qubit prepared at the T point on the sphere and used up to apply one T gate through measurements. A magic state made without protection is noisy. A routine called distillation takes many noisy ones and makes fewer, better ones, using only Clifford gates and measurements, which topological hardware would do well.</p>
+<p>So a topological machine would still have one unprotected step. Its advantage would be that everything else, memory and Clifford gates, comes cheaply. T gates are a minority of the gates in most algorithms, though making them is often the most expensive part.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Are there anyons that can do everything by swapping?</p><p>In theory, yes. Fibonacci anyons can approximate any gate by swaps alone. They're predicted in some fractional quantum Hall states, such as filling 12/5, but no device has shown them. Quantinuum has made anyons as patterns on its trapped-ion machine, and in a 2026 experiment it got a complete gate set by combining swaps with fusion, which measures what two anyons merge into.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">How noisy can the starting magic states be?</p><p>Fairly noisy. A standard recipe takes 15 noisy states and returns one whose error is about 35 times the input error cubed. It only helps if the input error is already fairly small, below roughly 10%, and running it again on its own output goes far lower.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if distillation needs too many qubits?</p><p>Distillation factories can take up a large share of a machine. Microsoft researchers have argued since 2017 that their designs can prepare unusually precise magic states to start with, which would shrink the factories, but that hasn't been tested on hardware.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>One round of the 15-to-1 recipe turns states with a 1% error into one with an error of about 0.0035%, using 15 noisy states for each good one.</p></aside>
+<figure data-drawing="fig-13" id="fig-13"><svg viewBox="0 0 680 320" role="img" aria-label="Left: a sphere with six purple points where swaps can land, and a gold point between them that a T gate needs. Right: noisy magic states flow 15 at a time into a distillation step, and one better state comes out.">
+        <circle class="f-panel s-ink3" cx="170" cy="150" r="104" stroke-width="1"/>
+        <ellipse class="s-line" cx="170" cy="150" rx="104" ry="32" fill="none" stroke-width="1"/>
+        <line class="s-line" x1="170" y1="46" x2="170" y2="254" stroke-width="1" stroke-dasharray="3 3"/>
+        <path id="t13-hop" class="s-violet" fill="none" stroke-width="2" opacity="0.5"/>
+        <g id="t13-pts"></g>
+        <text class="lb-xs" x="170" y="278" text-anchor="middle" dominant-baseline="central">swaps land only on the purple points</text>
+        <text class="lb-xs" x="510" y="30" text-anchor="middle" dominant-baseline="central">15 noisy magic states</text>
+        <g id="t13-in"></g>
+        <path class="f-panel s-ink3" d="M410 124 L610 124 L524 190 L496 190 Z" stroke-width="1"/>
+        <text class="lb-xs" x="510" y="146" text-anchor="middle" dominant-baseline="central">distillation</text>
+        <text class="lb-xs tight" x="510" y="162" text-anchor="middle" dominant-baseline="central">Cliffords and measurements</text>
+        <circle id="t13-out" class="f-gold" r="8"/>
+        <text class="lb-xs" x="540" y="232" dominant-baseline="central">1 better one</text>
+        <text id="t13-r1" style="font-size:13.5px" class="lb-s" x="360" y="276" dominant-baseline="central"></text>
+        <text id="t13-r2" class="lb" x="360" y="298" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="t13-v">Input error</label><input id="t13-v" max="1" min="0" step="0.005" type="range" value="0.5"/><output for="t13-v" id="t13-out-v">1.0%</output></div>
+<ol class="script" hidden><li>Left: a sphere with six purple points where swaps can land, and a gold point between them that a T gate needs.</li><li>On the left, swaps hop the state between the six purple points, and a T gate needs the gold point between them.</li><li>On the right, noisy magic states flow into a distillation step 15 at a time, and one better state comes out.</li><li>Drag the slider to change the input error and watch the output error, which falls with its cube.</li></ol>
+<figcaption><strong>What to watch.</strong> On the left, swaps hop the state between the six purple points, and a T gate needs the gold point between them. On the right, noisy magic states flow into a distillation step 15 at a time, and one better state comes out. Drag the slider to change the input error and watch the output error, which falls with its cube.</figcaption></figure>

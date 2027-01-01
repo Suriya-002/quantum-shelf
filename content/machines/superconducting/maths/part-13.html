@@ -1,0 +1,149 @@
+---
+title: Deriving P₁ = e<sup>−t/T₁</sup> and the T₂ rule
+lesson: Why qubits forget
+drawings: superconducting/kit superconducting/l13
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip odd big"><span><i>P</i><sub>1</sub>(<i>t</i>) = e<sup>−<i>t</i>/<i>T</i><sub>1</sub></sup>&nbsp;&nbsp;&nbsp; and &nbsp;&nbsp;&nbsp;<span class="fr"><span>1</span><span><i>T</i><sub>2</sub></span></span> = <span class="fr"><span>1</span><span>2<i>T</i><sub>1</sub></span></span> + <span class="fr"><span>1</span><span><i>T</i><sub>φ</sub></span></span></span></div>
+<p class="label">On the board</p>
+<p>We start from one fact about energy loss, the same small chance in every moment, and from the chance rules of doc 1, Toolkit A7. Every step makes one small move.</p>
+<h2 class="heads">Part A · Losing energy, T₁</h2>
+<h2>Step 1 · A 1 is one packet of energy</h2>
+<p>Lesson 1 drew the qubit as two rungs of a ladder, hf apart. In 1 the qubit holds one packet of energy hf. In 0 it holds none, and 0 is the bottom rung, so a qubit in 0 has nothing to lose. A qubit in 1 can hand its packet to its surroundings and drop to 0. We call this energy loss, or decay. At the cold of Lesson 1, heat almost never hands the packet back, so a drop goes one way only.</p>
+<div class="slip"><span>1 &nbsp;→&nbsp; 0 &nbsp;+&nbsp; one packet <i>hf</i> given to the surroundings</span></div>
+<p class="chk"><b>Check with numbers.</b> For a 5 GHz qubit the packet is hf = 6.626 × 10⁻³⁴ × 5 × 10⁹ = 3.31 × 10⁻²⁴ J, which is 20.7 µeV, the same step as in Lesson 1.</p>
+<h2>Step 2 · The same small chance in every slice of time</h2>
+<p>Cut time into short slices, each Δt long. The sign Δ, read "delta", means "a small piece of", so Δt is a small piece of time. In each slice a qubit in 1 has a small chance of dropping. Two facts describe that chance. It is the same in every slice, however long the qubit has already waited. And a slice twice as long has twice the chance. So the chance is the slice's length divided by a fixed time, which we call T₁. The decay curves measured on real qubits match what this rule predicts, as the next steps show.</p>
+<div class="slip odd" id="r-1"><span>chance of dropping in one slice = <span class="fr"><span>Δ<i>t</i></span><span><i>T</i><sub>1</sub></span></span></span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> With T₁ = 100 µs and slices of Δt = 1 µs, each slice has a chance of 1 ÷ 100 = 0.01, one in a hundred. A slice of 2 µs has 2 ÷ 100 = 0.02.</p>
+<h2>Step 3 · The chance of surviving one slice</h2>
+<p>In each slice the qubit either drops or it doesn't. Those two chances add up to 1 (doc 1, Toolkit A7), so the chance of surviving the slice is 1 take away the chance of dropping.</p>
+<div class="slip" id="r-2"><span>chance of surviving one slice = 1 − <span class="fr"><span>Δ<i>t</i></span><span><i>T</i><sub>1</sub></span></span></span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> 1 − 0.01 = 0.99. The qubit keeps its 1 through 99 slices out of 100.</p>
+<h2>Step 4 · Survive every slice, a staircase of multiplications</h2>
+<p>To still be 1 at time t, the qubit must survive the first slice and then every slice after it. The slices don't affect each other, because the die has no memory. So the "and" rule of doc 1, Toolkit A7 says to multiply their chances. Say time t holds n slices. Then each slice is Δt = t ÷ n long, and (2) is multiplied by itself n times.</p>
+<div class="slip odd"><span><i>P</i><sub>1</sub>(<i>t</i>) = <span class="br">(</span>1 − <span class="fr"><span>Δ<i>t</i></span><span><i>T</i><sub>1</sub></span></span><span class="br">)</span> × <span class="br">(</span>1 − <span class="fr"><span>Δ<i>t</i></span><span><i>T</i><sub>1</sub></span></span><span class="br">)</span> × … &nbsp;(<i>n</i> times)</span></div>
+<p>Here P₁(t) is the chance that the qubit is still 1 at time t. A number multiplied by itself n times is written with a power n (doc 1, Toolkit A2). Put Δt = t ÷ n into the bracket.</p>
+<div class="slip" id="r-3"><span><i>P</i><sub>1</sub>(<i>t</i>) = <span class="br">(</span>1 − <span class="fr"><span><i>t</i></span><span><i>n</i> <i>T</i><sub>1</sub></span></span><span class="br">)</span><sup><i>n</i></sup></span><b>(3)</b></div>
+<p>Each multiplication is one step down a staircase. The picture cuts the same 100 µs into 2, then 4, then 10, then 100 slices.</p>
+<p class="chk"><b>Check with numbers.</b> T₁ = 100 µs and t = 100 µs. Two slices of 50 µs each keep 1 − 50/100 = 0.5, and 0.5 × 0.5 = 0.25. Four slices of 25 µs each keep 0.75, and 0.75 × 0.75 × 0.75 × 0.75 = 0.316.</p>
+<figure data-drawing="fig-L13-s4" id="fig-L13-s4"><p class="fig-tag">Picture for steps 4 and 5</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A staircase of the chance still in 1 against time, out to 100 microseconds, with T1 = 100 microseconds. With 2 slices it ends at 0.25, with 4 slices at 0.316, with 10 slices at 0.349 and with 100 slices at 0.366. The last staircase lies on the smooth curve e to the minus t over T1, which ends at 0.368."><g id="L13s4-g"></g></svg><div class="live"><b id="L13s4-r1"></b> <span id="L13s4-r2"></span> </div>
+<ol class="script" hidden><li><b>2 slices of 50 µs · each keeps 1 − 50/100 = 0.5.</b> 0.5 × 0.5 = 0.25 is still in 1 at t = 100 µs. Slices this thick are too crude.</li><li><b>4 slices of 25 µs · each keeps 1 − 25/100 = 0.75.</b> 0.75 × 0.75 × 0.75 × 0.75 = 0.316. The staircase has more, smaller steps.</li><li><b>10 slices of 10 µs · each keeps 1 − 10/100 = 0.9.</b> 0.9<sup>10</sup> = 0.349. The steps are getting hard to tell apart.</li><li><b>100 slices of 1 µs · each keeps 1 − 1/100 = 0.99.</b> 0.99<sup>100</sup> = 0.366. Now the staircase looks almost smooth.</li><li><b>Thin slices close in on the smooth curve e<sup>−t/T₁</sup>.</b> At t = T₁ = 100 µs the curve gives e<sup>−1</sup> = 0.368, and the 100-slice staircase gave 0.366.</li></ol>
+</figure>
+<h2>Step 5 · Make the slices thinner and thinner</h2>
+<p>Thinner slices give a truer answer, because the rule of step 2 is made for short slices. Doc 1, Toolkit A5 showed what this kind of product does as n grows. Losing the share x/n, n times over, closes in on e<sup>−x</sup>. In (3) the share lost per slice is t/(nT₁), so here x = t/T₁.</p>
+<div class="slip odd big" id="r-4"><span><i>P</i><sub>1</sub>(<i>t</i>) = e<sup>−<i>t</i>/<i>T</i><sub>1</sub></sup></span><b>(4)</b></div>
+<p class="chk"><b>Check with numbers.</b> Take t = T₁ = 100 µs. 100 slices of 1 µs give 0.99¹⁰⁰ = 0.3660. 1,000 slices of 0.1 µs give 0.999¹⁰⁰⁰ = 0.3677. The rule gives e<sup>−1</sup> = 0.3679. Thinner slices barely change the answer ✔</p>
+<h2>Step 6 · What T₁ means</h2>
+<p>Put t = T₁ into (4). The power becomes −1, and e<sup>−1</sup> = 1 ÷ 2.718 = 0.368. So T₁ is the time after which about 37% of the qubits still hold their 1. Each extra T₁ multiplies the share by 0.368 again.</p>
+<div class="slip"><span><i>P</i><sub>1</sub>(<i>T</i><sub>1</sub>) = 0.368,&nbsp;&nbsp; <i>P</i><sub>1</sub>(2<i>T</i><sub>1</sub>) = 0.135,&nbsp;&nbsp; <i>P</i><sub>1</sub>(3<i>T</i><sub>1</sub>) = 0.050</span></div>
+<p class="chk"><b>Check with numbers.</b> e<sup>−2</sup> = 0.368 × 0.368 = 0.135, and e<sup>−3</sup> = 0.135 × 0.368 = 0.050 ✔</p>
+<h2>Step 7 · The short-time rule</h2>
+<p>Most gates are far shorter than T₁, so for a gate x = t/T₁ is a small number. Doc 1, Toolkit A5 gave the shortcut e<sup>x</sup> ≈ 1 + x for small x. It works just as well for a small minus number, so put −t/T₁ in place of x.</p>
+<div class="slip odd"><span>e<sup>−<i>t</i>/<i>T</i><sub>1</sub></sup> ≈ 1 − <span class="fr"><span><i>t</i></span><span><i>T</i><sub>1</sub></span></span></span></div>
+<p>The chance of having dropped is 1 take away the chance of still being 1, so the 1s cancel and t/T₁ is left.</p>
+<div class="slip" id="r-5"><span>chance of dropping during a short time <i>t</i> ≈ <span class="fr"><span><i>t</i></span><span><i>T</i><sub>1</sub></span></span></span><b>(5)</b></div>
+<p class="chk"><b>Check with numbers.</b> For t/T₁ = 0.01, e<sup>−0.01</sup> = 0.99005, so the true chance of dropping is 1 − 0.99005 = 0.00995, against the rule's 0.01 ✔ The rule is just (1) again, with the whole short time as one slice. For long times it fails. At t = T₁ it says 1, while the truth is 1 − 0.368 = 0.632.</p>
+<figure data-drawing="fig-L13-s7" id="fig-L13-s7"><p class="fig-tag">Picture for step 7</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="The decay curve e to the minus t over T1 with T1 = 100 microseconds, and the straight line 1 minus t over T1 starting at the same point. A zoom on the first 10 microseconds shows the two almost on top of each other. At t = T1 the line reaches 0 while the curve is still at 0.368."><g id="L13s7-g"></g></svg><div class="live"><b id="L13s7-r1"></b> <span id="L13s7-r2"></span> </div>
+<ol class="script" hidden><li><b>The decay curve e<sup>−t/T₁</sup>, here with T₁ = 100 µs.</b> This is rule (4), drawn out to 200 µs, two T₁.</li><li><b>The straight line 1 − t/T₁ starts at the same point, heading the same way.</b> It is the shortcut e<sup>−t/T₁</sup> ≈ 1 − t/T₁ from doc 1, Toolkit A5.</li><li><b>Zoom in on the first 10 µs. The two are almost the same.</b> At t = 1 µs the curve gives 0.99005 and the line 0.99. At t = 10 µs they are 0.905 and 0.900.</li><li><b>For long times the short-time rule fails.</b> At t = T₁ the line says 0 is left, while the curve says 0.368. Use the short-time rule only when t is much shorter than T₁.</li></ol>
+</figure>
+<h2>Step 8 · How many gates fit before the qubit forgets</h2>
+<p>Each gate of length t<sub>gate</sub> loses about t<sub>gate</sub>/T₁ by (5). Dividing the qubit's memory time by the gate's length counts how many gates fit into it. That is a rough measure of how many steps a program can take before the qubit's memory is mostly gone. We write the memory time T<sub>mem</sub>, and it is the shorter of T₁ and T₂, which Part B brings in.</p>
+<div class="slip odd" id="r-6"><span><i>N</i> ≈ <span class="fr"><span><i>T</i><sub>mem</sub></span><span><i>t</i><sub>gate</sub></span></span></span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> With T<sub>mem</sub> = T₁ = 100 µs = 100,000 ns and t<sub>gate</sub> = 30 ns, N = 100,000 ÷ 30 = 3,333, about 3,000 gates.</p>
+<h2 class="heads">Part B · Losing the rhythm, T₂</h2>
+<h2>Step 9 · The phase is where the arrow points around the equator</h2>
+<p>Lesson 10 drew the qubit as an arrow on a ball, with 0 at the top and 1 at the bottom. A π/2 pulse lays the arrow on the equator, an even mix of 0 and 1. There the arrow spins round at the qubit's frequency f₀₁. The computer's clock spins along with it, so we watch from the clock's point of view, and a perfect arrow stands still. The direction the arrow points around the equator is called its phase. The phase is information too, and Lesson 10's Ramsey run reads it.</p>
+<h2>Step 10 · A tiny frequency wobble makes the phase slip</h2>
+<p>Say the qubit's frequency is off by a small amount δf, read "delta f". Then the arrow gains δf turns every second on the clock, so after time t it has slipped δf × t turns. One turn is 360°.</p>
+<div class="slip" id="r-7"><span>phase slip = 360° × <i>δf</i> × <i>t</i></span><b>(7)</b></div>
+<p class="chk"><b>Check with numbers.</b> δf = 1,000 Hz (1 kHz) for t = 100 µs = 0.0001 s gives 1,000 × 0.0001 = 0.1 turn, which is 0.1 × 360° = 36°.</p>
+<h2>Step 11 · Many runs, many slips, and the average arrow shrinks</h2>
+<p>The wobble is different in every run, sometimes ahead and sometimes behind. Run the same program many times and the arrows fan out around the equator. Their average arrow gets shorter, and the information about where they pointed fades away. This is called dephasing, and no energy is lost in it. We call the time the wobbles alone take to shrink the average arrow to 37% the dephasing time, Tφ.</p>
+<p>When the wobbles are fast and random, each slice of time shrinks the average arrow by the same small share, whatever happened before. The staircase of steps 4 and 5 then gives the same kind of curve.</p>
+<div class="slip odd" id="r-8"><span>average arrow, from wobbles alone = e<sup>−<i>t</i>/<i>T</i><sub>φ</sub></sup></span><b>(8)</b></div>
+<p class="chk"><b>Check with numbers.</b> If the wobbles alone give Tφ = 200 µs, then after 100 µs the average arrow is e<sup>−100/200</sup> = e<sup>−0.5</sup> = 0.607 of its full length, and after 200 µs it is e<sup>−1</sup> = 0.368.</p>
+<p>Slow wobbles, which stay the same during a run, give a curve of a different shape. Step 14 shows a trick that removes them.</p>
+<figure data-drawing="fig-L13-s11" id="fig-L13-s11"><p class="fig-tag">Picture for steps 11 and 14</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="Twelve arrows on the equator, seen from above, start together and fan out because each has its own small frequency error. Their thick average arrow shrinks, and a graph on the right tracks its length. At time tau a pi pulse flips every arrow over. The arrows keep their speeds, catch up and meet again at two tau, so the average arrow grows back to full length. This is the spin echo."><g id="L13s11-g"></g></svg><div class="live"><b id="L13s11-r1"></b> <span id="L13s11-r2"></span> </div>
+<ol class="script" hidden><li><b>A π/2 pulse lays every copy’s arrow on the equator, all pointing the same way.</b> Their average, the thick gold arrow, is full length.</li><li><b>Each copy has its own small frequency error, so the arrows fan out.</b> The fast ones run ahead and the slow ones fall behind. The average arrow gets shorter.</li><li><b>At time τ the arrows are spread wide and their average is short.</b> Without help, the information about where they pointed fades away. This is dephasing.</li><li><b>Now a π pulse flips every arrow over.</b> An arrow that was ahead by some angle is now behind by the same angle, and the same for all of them.</li><li><b>Each arrow keeps its own speed, so the ones that were ahead now catch up from behind.</b> The gap each one has to make up is exactly the gap it opened, because its speed hasn’t changed.</li><li><b>At 2τ all the arrows meet again. This is the spin echo.</b> The echo undoes slips from steady frequency errors. It can’t undo fast wobbles or a lost packet of energy.</li></ol>
+</figure>
+<h2>Step 12 · Energy loss shrinks the arrow too, at half the speed</h2>
+<p>A drop from 1 to 0 also wrecks the rhythm, because a plain 0 sits at the top of the ball and has no phase at all. How fast does it shrink the arrow? The arrow's reach around the equator needs both the 0 part and the 1 part of the mix, and it grows with the size of the 1 part. <a href="maths-5.html">Lesson 5</a> showed that a chance is a size squared. The chance of the 1 part survives as e<sup>−t/T₁</sup>, so its size survives as the square root of that.</p>
+<div class="slip"><span>size of the 1 part shrinks by <span class="sq"><span>e<sup>−<i>t</i>/<i>T</i><sub>1</sub></sup></span></span></span></div>
+<p>A square root halves a power. Doc 1, Toolkit A5 gave e<sup>a</sup> × e<sup>b</sup> = e<sup>a+b</sup>, so e<sup>a/2</sup> × e<sup>a/2</sup> = e<sup>a/2 + a/2</sup> = e<sup>a</sup>. A number that times itself gives e<sup>a</sup> is its square root, so the square root of e<sup>a</sup> is e<sup>a/2</sup>.</p>
+<div class="slip odd" id="r-9"><span>average arrow, from energy loss alone = e<sup>−<i>t</i>/(2<i>T</i><sub>1</sub>)</sup></span><b>(9)</b></div>
+<p class="chk"><b>Check with numbers.</b> At t = T₁ the chance of the 1 part is 0.368 and its size is √0.368 = 0.607 = e<sup>−0.5</sup> ✔ Squaring 0.607 gives back the chance, 0.607 × 0.607 = 0.368.</p>
+<h2>Step 13 · Put the two together, the T₂ rule</h2>
+<p>Both things shrink the average arrow at the same time, and they don't affect each other. So their shrink factors multiply, like two discounts taken off the same price one after the other. Doc 1, Toolkit A5 gave e<sup>a</sup> × e<sup>b</sup> = e<sup>a+b</sup>, so the powers add.</p>
+<div class="slip"><span>e<sup>−<i>t</i>/(2<i>T</i><sub>1</sub>)</sup> × e<sup>−<i>t</i>/<i>T</i><sub>φ</sub></sup> = e<sup>−<i>t</i>/(2<i>T</i><sub>1</sub>) − <i>t</i>/<i>T</i><sub>φ</sub></sup></span></div>
+<p>We call the time the average arrow takes to shrink to 37% in all T₂, so the total is e<sup>−t/T₂</sup>. The two powers must be equal.</p>
+<div class="slip odd"><span><span class="fr"><span><i>t</i></span><span><i>T</i><sub>2</sub></span></span> = <span class="fr"><span><i>t</i></span><span>2<i>T</i><sub>1</sub></span></span> + <span class="fr"><span><i>t</i></span><span><i>T</i><sub>φ</sub></span></span></span></div>
+<p>Divide both sides by t.</p>
+<div class="slip big" id="r-10"><span><span class="fr"><span>1</span><span><i>T</i><sub>2</sub></span></span> = <span class="fr"><span>1</span><span>2<i>T</i><sub>1</sub></span></span> + <span class="fr"><span>1</span><span><i>T</i><sub>φ</sub></span></span></span><b>(10)</b></div>
+<p>One over a time is a rate, how much shrinking happens per µs. So the rule says the two rates add, like water running out of a bucket through two holes. 1/Tφ can't be below zero. At best there are no wobbles at all, Tφ is endless and 1/Tφ = 0, which leaves 1/T₂ = 1/(2T₁) and T₂ = 2T₁. Any wobble makes 1/T₂ bigger and T₂ shorter. The sign ≤ means "is less than or equal to".</p>
+<div class="slip odd"><span><i>T</i><sub>2</sub> ≤ 2<i>T</i><sub>1</sub></span></div>
+<p class="chk"><b>Check with numbers.</b> T₁ = 100 µs and Tφ = 200 µs give 1/T₂ = 1/200 + 1/200 = 2/200 = 1/100, so T₂ = 100 µs, which is below 2T₁ = 200 µs ✔ Google's Willow qubits have a mean T₁ of 68 µs and a mean T₂ of 89 µs, measured with echoes, and 89 is below 2 × 68 = 136 ✔</p>
+<h2>Step 14 · The echo, undoing slow slips</h2>
+<p>If a qubit's frequency is off by the same δf for a whole run, there is a neat fix. At a chosen time τ (the Greek letter tau), flip every arrow over with a π pulse (Lesson 10). A slip of +φ becomes −φ. The arrow keeps slipping at the same speed, so by time 2τ it has gained back exactly what it lost. Picture runners on a track who all turn round at a whistle. The fast ones went furthest, so they have furthest to come back, and everyone reaches the start line together. The picture in step 11 shows it from its fourth stage on.</p>
+<div class="slip" id="r-11"><span>phase at 2<i>τ</i> = −(360° × <i>δf</i> × <i>τ</i>) + 360° × <i>δf</i> × <i>τ</i> = 0</span><b>(11)</b></div>
+<p class="chk"><b>Check with numbers.</b> δf = 2 kHz and τ = 50 µs. The slip at τ is 2,000 × 0.00005 = 0.1 turn = 36°. The flip makes it −36°. Another 50 µs adds 36° again, and −36° + 36° = 0 ✔</p>
+<p>This trick is called a spin echo. It cancels slow wobbles, which is why T₂ measured with echoes is usually longer than without them. It can't undo fast wobbles that change during the run, and it can't bring back a lost packet of energy.</p>
+<h2 class="heads">Part C · What makes qubits forget</h2>
+<h2>Step 15 · The things that steal the packet or shake the rhythm</h2>
+<p>Everything above says how fast a qubit forgets. Here is what does it. Each cause has its own stage in the picture below.</p>
+<ul>
+<li><b>Tiny defects in the surfaces.</b> The metal and the chip are coated with thin, messy oxide layers. In them some atoms can sit in either of two nearby spots, so each such defect is a tiny two-rung ladder of its own, called a two-level system. When its gap matches the qubit's hf, it soaks up the packet. These defects are the biggest energy thief in today's best qubits. Their gaps drift over hours, which is why a qubit's T₁ can change from one day to the next.</li>
+<li><b>Broken Cooper pairs.</b> Lesson 4 showed that breaking a pair costs far more than the qubit's packet, so the qubit can't break one itself. Stray radiation can, and the loose electrons it leaves, called quasiparticles, wander through the junction and carry the qubit's packet away.</li>
+<li><b>Leaking out through the readout line.</b> The qubit is linked to its readout resonator (Lesson 11), and the resonator is linked to the line that leaves the chip. A little of the packet can escape that way. This is called Purcell decay, and a filter that lets through only the readout frequency blocks most of it.</li>
+<li><b>Stray radiation.</b> Infrared light from warmer parts of the fridge, natural radioactivity and cosmic rays all reach the chip now and then. A cosmic ray can break pairs across a whole chip at once, so many qubits fail together. Shielding and filters keep most of it out.</li>
+<li><b>Heat.</b> Lesson 1 showed that a few heat photons still sneak in. They can kick a 0 up to 1, and a stray photon sitting in the readout resonator shifts the qubit's frequency (Lesson 11), which makes the phase slip. In one careful experiment (Lesson 1) a qubit acted as if it were at about 35 mK, with about 0.1% of runs starting in 1 by accident. Other chips run warmer, near 50 mK and 0.8%.</li>
+</ul>
+<p>Tunable qubits, like Google's, also feel tiny wobbles of magnetic field through their loop, and those shake the frequency too.</p>
+<p class="chk"><b>Check with numbers.</b> Lesson 1's rule at 35 mK gives x = 0.048 × 5 ÷ 0.035 = 6.86 for a 5 GHz qubit, and e<sup>−6.86</sup> = 0.00105, about 0.1% of runs kicked up to 1 ✔ That matches the 0.1% measured. At 50 mK, x = 0.048 × 5 ÷ 0.05 = 4.8 and e<sup>−4.8</sup> = 0.0082, about 0.8% ✔</p>
+<figure data-drawing="fig-L13-s13" id="fig-L13-s13"><p class="fig-tag">Picture for step 15</p>
+<svg viewBox="0 0 680 290" role="img" aria-label="A transmon qubit with its two pads and junction, its readout resonator and the readout line. Each stage shows one thief. A defect in the surface oxide soaks up the packet. A broken Cooper pair sends a loose electron through the junction. The packet leaks out through the resonator and the line until a filter blocks it. A cosmic ray hits the chip and ripples break pairs everywhere. A heat photon comes down the line and kicks the qubit from 0 to 1."><g id="L13s13-g"></g></svg><div class="live"><b id="L13s13-r1"></b> <span id="L13s13-r2"></span> </div>
+<ol class="script" hidden><li><b>A qubit in 1 holds one packet of energy, the orange dot.</b> The qubit is two pads with a junction between them. Its readout resonator and the readout line sit beside it.</li><li><b>Thief 1 · tiny defects in the surface oxide.</b> An atom in the oxide can sit in two spots, so it acts as a tiny two-rung ladder. When its gap matches hf it swallows the packet.</li><li><b>Thief 2 · broken Cooper pairs.</b> Stray radiation breaks a pair into two loose electrons, called quasiparticles. One crosses the junction and carries the packet away.</li><li><b>Thief 3 · leaking out through the readout line.</b> A little of the packet escapes through the resonator into the line. A Purcell filter on the line lets the readout tone through and blocks the qubit’s frequency.</li><li><b>Thief 4 · stray radiation.</b> A cosmic ray or a speck of radioactivity hits the chip. The energy spreads and breaks pairs everywhere, so many qubits fail at once.</li><li><b>Thief 5 · heat.</b> A heat photon sneaks down the line and kicks a 0 up to 1. Photons left in the resonator also shift the qubit’s frequency and make its phase slip.</li></ol>
+</figure>
+<h2>Step 16 · How long real qubits remember</h2>
+<p>Large processors today have typical T₁ values from about 70 µs to a few hundred µs. Google's 105-qubit Willow chip has a mean T₁ of 68 µs. IBM's first 120-qubit Nighthawk (ibm_miami) reported a median T₁ of roughly 350 µs, and Nighthawk r2 about 200 µs. In 2025 a Princeton team made transmons with T₁ up to 1.68 ms by using tantalum, whose surfaces hold fewer defects, on very pure silicon in place of sapphire.</p>
+<p class="chk"><b>Check with numbers.</b> With 30 ns gates, rule (6) fits 68,000 ÷ 30 = 2,267 gates into Willow's 68 µs, and 1,680,000 ÷ 30 = 56,000 gates into the record 1.68 ms.</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip big"><span><i>P</i><sub>1</sub>(<i>t</i>) = e<sup>−<i>t</i>/<i>T</i><sub>1</sub></sup></span></div>
+<div class="slip odd"><span>chance of dropping in a short time <i>t</i> ≈ <span class="fr"><span><i>t</i></span><span><i>T</i><sub>1</sub></span></span></span></div>
+<div class="slip big"><span><span class="fr"><span>1</span><span><i>T</i><sub>2</sub></span></span> = <span class="fr"><span>1</span><span>2<i>T</i><sub>1</sub></span></span> + <span class="fr"><span>1</span><span><i>T</i><sub>φ</sub></span></span>,&nbsp;&nbsp; so &nbsp;<i>T</i><sub>2</sub> ≤ 2<i>T</i><sub>1</sub></span></div>
+<p>A qubit in 1 drops at random, with the same small chance in every slice of time, and that makes the share still in 1 fall as e<sup>−t/T₁</sup>. After one T₁ about 37% is left. About T<sub>mem</sub> ÷ t<sub>gate</sub> gates fit before the qubit forgets, with T<sub>mem</sub> the shorter of T₁ and T₂. The phase lasts T₂, which energy loss and frequency wobbles both shorten. A spin echo undoes slow wobbles.</p>
+<p class="label">Rules to cite</p>
+<ul>
+<li>(1) Slice rule · chance of dropping in a slice <span class="m">= Δ<i>t</i>/<i>T</i><sub>1</sub></span></li>
+<li>(3) Staircase rule · <span class="m"><i>P</i><sub>1</sub>(<i>t</i>) = (1 − <i>t</i>/(<i>n</i><i>T</i><sub>1</sub>))<sup><i>n</i></sup></span></li>
+<li>(4) Decay law · <span class="m"><i>P</i><sub>1</sub>(<i>t</i>) = e<sup>−<i>t</i>/<i>T</i><sub>1</sub></sup></span></li>
+<li>(5) Short-time rule · chance of dropping <span class="m">≈ <i>t</i>/<i>T</i><sub>1</sub></span> when t is much shorter than T₁</li>
+<li>(6) Gate count · <span class="m"><i>N</i> ≈ <i>T</i><sub>mem</sub>/<i>t</i><sub>gate</sub></span>, with T<sub>mem</sub> the shorter of T₁ and T₂</li>
+<li>(7) Phase slip · <span class="m">360° × <i>δf</i> × <i>t</i></span></li>
+<li>(9) Energy part of dephasing · <span class="m">e<sup>−<i>t</i>/(2<i>T</i><sub>1</sub>)</sup></span></li>
+<li>(10) T₂ rule · <span class="m">1/<i>T</i><sub>2</sub> = 1/(2<i>T</i><sub>1</sub>) + 1/<i>T</i><sub>φ</sub></span>, so <span class="m"><i>T</i><sub>2</sub> ≤ 2<i>T</i><sub>1</sub></span></li>
+<li>(11) Echo rule · a π pulse at τ brings a steady slip back to 0 at 2τ</li>
+</ul>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>P</i><sub>1</sub>(<i>t</i>)</td><td>chance that a qubit which started in 1 is still 1 at time t</td><td>none</td></tr>
+<tr><td><i>t</i></td><td>time since the qubit was put in 1 (or on the equator)</td><td>ns or µs</td></tr>
+<tr><td>Δ<i>t</i>, <i>n</i></td><td>length of one short slice of time, and the number of slices</td><td>µs, none</td></tr>
+<tr><td><i>T</i><sub>1</sub></td><td>energy lifetime, after which 37% are still 1</td><td>µs</td></tr>
+<tr><td><i>T</i><sub>φ</sub></td><td>dephasing time from frequency wobbles alone</td><td>µs</td></tr>
+<tr><td><i>T</i><sub>2</sub></td><td>phase lifetime, after which the average arrow is 37% long</td><td>µs</td></tr>
+<tr><td><i>T</i><sub>mem</sub></td><td>memory time, the shorter of T₁ and T₂</td><td>µs</td></tr>
+<tr><td><i>t</i><sub>gate</sub>, <i>N</i></td><td>length of one gate, and how many gates fit into the memory time T<sub>mem</sub></td><td>ns, none</td></tr>
+<tr><td><i>δf</i></td><td>small error in the qubit's frequency</td><td>Hz</td></tr>
+<tr><td><i>τ</i></td><td>waiting time before the echo's π pulse</td><td>µs</td></tr>
+<tr><td>e</td><td>the number 2.718…</td><td>none</td></tr>
+</tbody>
+</table></div>
+</aside>

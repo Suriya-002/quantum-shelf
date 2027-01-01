@@ -1,0 +1,42 @@
+---
+title: The whole machine at a glance
+mark: 0
+stamp: Before we start
+group: Part 1 · How it works
+drawings: photons
+---
+
+<p class="core"><b class="label">Core idea</b>The qubits are single photons racing through tiny channels on a chip. Each photon lives only a few billionths of a second before a detector catches it, so the machine computes while the light is still moving.</p>
+<div class="prose">
+<p>A photonic machine looks more like a telecom data center than a physics experiment. Its heart is a chip, often made in the same kind of factory as phone chips, covered in channels for light called waveguides. Laser pulses enter at one edge. Sources on the chip turn those pulses into single photons, which race through a maze of beam splitters and tiny delays and then hit detectors at the far side.</p>
+<p>Next to the chip sits an ordinary computer. It reads every detector click within nanoseconds and changes the settings for photons that haven't arrived yet. That fast back-and-forth between clicks and settings is how a photonic machine runs a program.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Where's the qubit, then? In the chip?</p><p>In the photon. The chip is only the road. The photon carries the 0 or 1, usually as which of two channels it's traveling in (step 4). When the photon is detected it's gone, and so is that qubit.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">If the photons never stop moving, what holds them in place?</p><p>Nothing does. Photonic machines don't hold qubits still the way ion and atom machines do. A photon is steered and then measured on its way across the chip, and new photons keep arriving behind it, like items on a conveyor belt.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does it need a giant fridge like the superconducting machine?</p><p>Not that kind. Light works fine at room temperature, but the best single-photon detectors are superconducting wires that have to be cooled to a few degrees above absolute zero. PsiQuantum puts whole chips in cabinets at 2 to 4 K. That's a few hundred times warmer than a superconducting chip's 0.01 K, and much easier to reach.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Light covers about 20 centimeters of optical fiber in a nanosecond, so a photon crosses a chip in well under a billionth of a second.</p></aside>
+<figure data-drawing="fig-0" id="fig-0"><svg viewBox="0 0 680 384" role="img" aria-label="Your program goes to a control computer. Inside a cold cabinet, a pump laser feeds sources on a photonic chip, which send single photons through beam splitters and delays to detectors. The clicks go back to the control computer, which adjusts the settings ahead of the next photons and finally produces the answer.">
+        <defs><marker id="p0-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arw-head" d="M2 1L8 5L2 9" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+        <g class="bx"><rect class="kraft" x="20" y="24" width="170" height="58" rx="10"/><text class="lb-s on-kraft" x="105" y="44" text-anchor="middle" dominant-baseline="central">Your program</text><text class="lb on-kraft" x="105" y="63" text-anchor="middle" dominant-baseline="central">a quantum circuit</text></g>
+        <line class="s-ink2" x1="105" y1="82" x2="105" y2="138" stroke-width="1.5" marker-end="url(#p0-ar)"/>
+        <g id="p0-ctl" class="bx"><rect class="kraft" x="20" y="144" width="170" height="62" rx="10"/><text class="lb-s on-kraft" x="105" y="165" text-anchor="middle" dominant-baseline="central">Control computer</text><text class="lb on-kraft" x="105" y="185" text-anchor="middle" dominant-baseline="central">reads clicks, sets delays</text></g>
+        <line class="s-ink2" x1="105" y1="206" x2="105" y2="312" stroke-width="1.5" marker-end="url(#p0-ar)"/>
+        <g class="bx"><rect class="kraft" x="20" y="318" width="170" height="54" rx="10"/><text class="lb-s on-kraft" x="105" y="337" text-anchor="middle" dominant-baseline="central">Answer</text><text class="lb on-kraft" x="105" y="356" text-anchor="middle" dominant-baseline="central">0s and 1s</text></g>
+        <rect class="f-ice-soft s-ice" x="232" y="20" width="420" height="272" rx="14" stroke-width="1.2" fill-opacity="0.5"/>
+        <text class="lb" x="640" y="36" text-anchor="end" dominant-baseline="central">cold cabinet, 2 to 4 K</text>
+        <rect class="f-panel s-line" x="262" y="56" width="368" height="212" rx="8" stroke-width="1"/>
+        <text class="lb" x="276" y="74" dominant-baseline="central">photonic chip</text>
+        <path class="s-violet" d="M327 316 V282 H280 V104" fill="none" stroke-width="2" opacity="0.25"/>
+        <path id="p0-pump" class="s-violet" d="M327 316 V282 H280 V104" fill="none" stroke-width="2.5" stroke-dasharray="8 7"/>
+        <g id="p0-chip"></g>
+        <g class="bx"><rect class="kraft" x="262" y="318" width="130" height="34" rx="8"/><text class="lb-s on-kraft" x="327" y="335" text-anchor="middle" dominant-baseline="central">Pump laser</text></g>
+        <path id="p0-fb" class="s-ink3" d="M612 268 V304 H210 V178 H192" fill="none" stroke-width="1.5" marker-end="url(#p0-ar)"/>
+        <text class="lb" x="482" y="320" dominant-baseline="central">clicks</text>
+        <path id="p0-set" class="s-violet" d="M190 160 H246 V46 H435 V98" fill="none" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.7"/>
+        <text class="lb" x="300" y="34" dominant-baseline="central">settings</text>
+        <g id="p0-ph"></g>
+        <g id="p0-sig"></g>
+        <circle id="p0-ans" class="f-gold" r="5" cx="105" cy="206" opacity="0"/>
+      </svg><div class="live"><span id="p0-status"></span> </div>
+<ol class="script" hidden><li>Your program goes to a control computer.</li><li>Laser pulses (purple) reach the sources, and some of them release a single photon (gold).</li><li>The photons race through beam splitters and delays. On a real chip the trip takes well under a nanosecond.</li><li>Each detector clicks when a photon arrives, and the clicks go to the control computer.</li><li>The control computer changes the delays (orange) ahead of the next photons.</li></ol>
+<figcaption><strong>What to watch.</strong> Laser pulses (purple) hit the sources, which send single photons (gold) into the chip's channels. Beam splitters and delays steer them, and detectors click when they arrive. The clicks go to the control computer, which changes the settings ahead of the next photons.</figcaption></figure>

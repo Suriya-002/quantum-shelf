@@ -6,8 +6,9 @@
 <title>Topological · The Quantum Shelf</title>
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../theme/fonts.css?v=41ad0a8b">
-<link rel="stylesheet" href="../../theme/site.css?v=b821bade">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
 </head>
 <body data-root="../../">
 <div class="page">
@@ -25,11 +26,23 @@
 <div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><span>Topological</span></nav></div>
 <div class="cols front wrap">
 <aside class="rail"><div class="rail-box slab"><p>On this page</p><ol><li><a href="#concepts"><i>1</i>Concepts</a></li><li><a href="#tools"><i>2</i>Maths you need first</a></li><li><a href="#maths"><i>3</i>The maths</a></li><li><a href="#examples"><i>4</i>Worked examples</a></li><li><a href="#practice"><i>5</i>Practice</a></li></ol></div></aside>
-<div class="mid"><div class="sheet"><article class="paper"><span class="stamp">Moving in</span>
+<div class="mid"><div class="sheet"><article class="paper"><span class="stamp">Part written</span>
 <p class="kicker">Machines</p>
 <h1>Topological</h1>
-<p>This page already exists in an older look (built as its own page). It moves in here next, re-cut into the five sections.</p><h2 class="sec" id="concepts"><span class="num">1</span>Concepts</h2>
-<p class="kicker">Planned, not written yet</p><ol class="toc"><li class="todo"><i></i><span>one electron’s state split between the two ends of a wire</span></li><li class="todo"><i></i><span>why local noise can’t reach it</span></li><li class="todo"><i></i><span>braiding as gates</span></li><li class="todo"><i></i><span>Microsoft’s Majorana chips and the dispute over the evidence</span></li></ol>
+<h2 class="sec" id="concepts"><span class="num">1</span>Concepts</h2>
+<p class="eyebrow">A plain-language guide · 17 steps · 18 animated diagrams</p>
+<p class="lede">A topological quantum computer would store each qubit where small disturbances can't reach it. The qubit's state would be split between the two ends of a wire, as two halves of one electron's state, and neither end alone would hold any information. Errors would be rare from the start, which could cut the number of qubits a useful machine needs. The catch is that nobody has yet shown, to most physicists' satisfaction, that these split states exist in any device, and Microsoft, the main company building one, is in a public dispute over its evidence.</p>
+<p class="series">Part of a series. Earlier: <a href="../../machines/superconducting/index.html">How a superconducting quantum computer works</a> · <a href="../../machines/trapped-ions/index.html">How a trapped-ion quantum computer works</a> · <a href="../../machines/neutral-atoms/index.html">How a neutral-atom quantum computer works</a> · <a href="../../machines/photons/index.html">How a photonic quantum computer works</a> · <a href="../../machines/silicon-spins/index.html">How a silicon spin quantum computer works</a></p>
+<div aria-label="Four numbers to remember" class="specs" role="list">
+<div class="spec" role="listitem"><span class="num">4</span><span class="what">halves of electron states, one at each tip of an H-shaped device, make one qubit in Microsoft's design</span></div>
+<div class="spec" role="listitem"><span class="num">3 µm</span><span class="what">how far apart the two halves of a pair sat in Microsoft's 2025 device, at the two ends of a wire</span></div>
+<div class="spec" role="listitem"><span class="num">22 s</span><span class="what">how long one wire's even-or-odd electron count held in Microsoft's 2026 chip, in a paper not yet peer reviewed</span></div>
+<div class="spec" role="listitem"><span class="num">0</span><span class="what">swaps of these halves shown in a real material so far, the test most physicists want to see</span></div>
+</div>
+<div class="howto">
+<p><strong>How to read this page.</strong> Each step starts with the core idea, explains it in plain words, gives one number and then shows it moving. Along the way, <span class="chip d">Doubt</span> boxes answer the questions you'll probably have at that exact point, and <span class="chip e">Edge case</span> boxes cover what happens when something goes wrong or behaves strangely.</p>
+<p>This guide is different from the earlier ones in one way. The other five machines exist and their numbers are measured. Here, the physics is well understood on paper, and whether real devices behave that way is still being argued. The page marks which numbers are measured and which are Microsoft's own claims, and step 14 covers the dispute.</p>
+</div><ol class="toc"><li class="heads">Part 1 · The idea</li><li><i>0</i><a href="concepts-1.html">The whole machine at a glance</a></li><li><i>1</i><a href="concepts-2.html">Store a bit where noise can't reach it</a></li><li><i>2</i><a href="concepts-3.html">What "topological" means</a></li><li><i>3</i><a href="concepts-4.html">Anyons, particles that remember swaps</a></li><li><i>4</i><a href="concepts-5.html">Half an electron at each end of a wire</a></li><li><i>5</i><a href="concepts-6.html">The recipe for a Majorana wire</a></li><li><i>6</i><a href="concepts-7.html">A chain of paired halves</a></li><li><i>7</i><a href="concepts-8.html">Stray electrons, the weak spot</a></li><li class="heads">Part 2 · Building and using one</li><li><i>8</i><a href="concepts-9.html">Four halves make one qubit</a></li><li><i>9</i><a href="concepts-10.html">Reading the even-or-odd count</a></li><li><i>10</i><a href="concepts-11.html">Two lifetimes, X and Z</a></li><li><i>11</i><a href="concepts-12.html">What swapping two halves does</a></li><li><i>12</i><a href="concepts-13.html">Swapping by measuring</a></li><li><i>13</i><a href="concepts-14.html">The gate swaps can't make</a></li><li><i>14</i><a href="concepts-15.html">Why it's so hard to prove</a></li><li><i>15</i><a href="concepts-16.html">Other routes to topological protection</a></li><li><i>16</i><a href="concepts-17.html">Microsoft's plan to scale</a></li><li><i>17</i><a href="concepts-18.html">Six kinds of quantum computer compared</a></li><li><i>→</i><a href="concepts-19.html">Where this leads</a></li><li><i>?</i><a href="concepts-20.html">What nobody knows yet</a></li><li><i>A–Z</i><a href="concepts-21.html">Glossary</a></li><li><i></i><a href="concepts-22.html">Sources</a></li></ol>
 <h2 class="sec" id="tools"><span class="num">2</span>Maths you need first</h2>
 <p class="kicker">Comes with the maths</p>
 <h2 class="sec" id="maths"><span class="num">3</span>The maths</h2>
@@ -46,6 +59,6 @@
 <div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
 </footer>
 </div>
-<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
 </body>
 </html>

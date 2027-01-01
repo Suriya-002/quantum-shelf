@@ -1,0 +1,27 @@
+---
+title: Catching errors, and growing the machine
+mark: 14
+stamp: Lesson 14
+group: Chapter 5 · Errors, and growing the machine
+drawings: superconducting/kit superconducting/l14
+---
+
+<p class="lede"><a href="concepts-17.html">Lesson 13</a> showed that a qubit forgets after a few thousand gates, while useful programs need millions. The only way through is to catch errors while the program runs, without ever looking at the answer. This lesson builds the checks that do it and counts the qubits they cost. It ends with what limits a much bigger machine, which brings back the wires and the fridge of Chapter 1.</p>
+<p class="label">The idea in plain words</p>
+<p>Shout a yes-or-no answer across a noisy playground three times, and let your friend go with whatever they heard at least twice. One misheard shout gets outvoted by the other two. That is the oldest way to beat noise, and it is called a repetition code.</p>
+<p>Qubits make this harder in two ways. Looking at a qubit wrecks its mix of 0 and 1, and no machine can copy a qubit it doesn't know. The way round both is to ask only questions of the form "do these two qubits agree?". Think of two sealed envelopes with a card in each. A friend peeks at both and tells you only "same" or "different". You learn whether something went wrong without learning what either card says.</p>
+<p>The surface code lays this out on a grid. Data qubits sit at the corners of a chessboard, and each square holds a helper qubit that checks its corners. An error lights up the checks next to it, like smoke alarms in the rooms around a fire. A qubit can go wrong in two ways, a bit flip (X) that swaps 0 and 1, and a phase flip (Z) that turns its arrow half way round the equator, so there is one kind of check for each. In the picture below, drop either kind of error on any data qubit and watch which checks light up.</p>
+<figure data-drawing="fig-L14-m" id="fig-L14-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 300" role="img" aria-label="A distance-3 surface code. Nine data qubits, numbered 1 to 9, sit on a 3 by 3 grid. Eight checks sit in the gaps, four for bit flips and four for phase flips. Buttons drop a bit flip or a phase flip on any data qubit. The checks that touch an error light up gold, and the most likely fix is circled in green.">
+        <g id="L14m-g"></g>
+      </svg><div class="ctrl">
+<span class="grp"><button aria-pressed="true" id="L14m-x" type="button">Bit flip (X)</button><button aria-pressed="false" id="L14m-z" type="button">Phase flip (Z)</button></span>
+<span class="grp"><button id="L14m-q1" type="button">Qubit 1</button><button id="L14m-q2" type="button">Qubit 2</button><button id="L14m-q3" type="button">Qubit 3</button><button id="L14m-q4" type="button">Qubit 4</button><button id="L14m-q5" type="button">Qubit 5</button><button id="L14m-q6" type="button">Qubit 6</button><button id="L14m-q7" type="button">Qubit 7</button><button id="L14m-q8" type="button">Qubit 8</button><button id="L14m-q9" type="button">Qubit 9</button></span>
+<button id="L14m-clr" type="button">Clear</button>
+</div><div class="live"><b id="L14m-r1"></b> <span id="L14m-r2"></span> </div>
+<ol class="script" hidden><li>A distance-3 surface code. Nine data qubits, numbered 1 to 9, sit on a 3 by 3 grid. The blue squares and half-discs are bit-flip checks, and the violet ones are phase-flip checks.</li><li><b>A bit flip on qubit 5 lights 2 bit-flip checks.</b> The lit checks point to qubit 5, so the fix is to flip it back. No check ever reads a data qubit’s value.</li><li><b>A bit flip on qubit 1 lights 1 bit-flip check.</b> The lit checks point to qubit 1, so the fix is to flip it back. No check ever reads a data qubit’s value.</li><li><b>A phase flip on qubit 5 lights 2 phase-flip checks.</b> The lit checks point to qubit 5, so the fix is to flip it back. No check ever reads a data qubit’s value.</li><li>Drop two errors far apart and the fix goes wrong, because a distance-3 code can only promise to fix one. <b>Bit flips on qubits 1 and 9 light 2 bit-flip checks.</b> The most likely fix, qubit 5, joins the errors into a chain across the grid and flips the stored value. A distance-3 code can only promise to fix 1 error.</li></ol>
+<figcaption><strong>What to watch.</strong> Circles are data qubits. The blue squares and half-discs are bit-flip checks, and the violet ones are phase-flip checks. Choose the kind of error, then press a qubit to drop it there, and press again to remove it. A check lights gold when an odd number of errors of its kind sit at its corners. The green ring marks the most likely fix. Drop two errors far apart and the fix goes wrong, because a distance-3 code can only promise to fix one.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">The check qubits are made of the same faulty parts. What if a check itself goes wrong?</p>
+<p>It does happen, often. A helper can flip, or its reading can come out wrong. That is why the checks are measured round after round, about once a microsecond, and the decoder looks at how each check changes from one round to the next. A real error on a data qubit leaves its checks lit from then on, while a single bad reading lights a check for just one round. The threshold near 1% already counts these faulty checks, which is a big part of why it is so much lower than the 50% of the simple vote.</p>
+</aside>

@@ -1,0 +1,40 @@
+---
+title: Holding an ion with a flipping saddle
+mark: 2
+stamp: Step 2 of 15
+group: Part 1 · How it works
+drawings: trapped-ions
+---
+
+<p class="core"><b class="label">Core idea</b>Fixed electric fields can't hold a charge still, so the trap flips its fields back and forth millions of times a second, and the ion never gets the chance to fall out.</p>
+<div class="prose">
+<p>You might expect electric fields to hold an ion as easily as a bowl holds a marble. They can't. A rule of physics called Earnshaw's theorem says no arrangement of fixed electric fields can trap a charge from every side. If the fields push the ion inward from the left and right, they always push it outward somewhere else, for example up and down. The shape is like a horse's saddle, and a marble on a saddle rolls off one of the sides.</p>
+<p>The trick, worked out by Wolfgang Paul in the 1950s, is to keep flipping the saddle. Just as the ion starts to slide off one side, the fields swap, and that side becomes uphill. Flip fast enough and the ion gets pushed back toward the middle more than it gets pushed away, so on average it stays put. It still makes a tiny jiggle at the flipping rate, which is called micromotion.</p>
+<p>A real trap does this with a radio-frequency voltage on the chip's electrodes. Paul and Hans Dehmelt shared half of the 1989 Nobel Prize in Physics for developing ion traps.</p>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>A typical chip trap applies a few hundred volts that flip direction tens of millions of times a second. Speed matters: in the animation, slow the flipping below about 3 flips a second and the ball escapes.</p></aside>
+<figure data-drawing="fig-2" id="fig-2"><svg viewBox="0 0 680 336" role="img" aria-label="Two saddle-shaped traps seen from above. On the left the fields stay still and a ball rolls off the downhill side. On the right the fields keep flipping, and the ball wobbles but stays in the middle.">
+        <text class="lb-s" x="175" y="22" text-anchor="middle" dominant-baseline="central">Fields held still</text>
+        <text class="lb-s" x="505" y="22" text-anchor="middle" dominant-baseline="central">Fields flipping back and forth</text>
+        <g id="t2-L"></g>
+        <g id="t2-RA"></g>
+        <g id="t2-RB" opacity="0"></g>
+        <circle class="s-ink3" cx="175" cy="160" r="110" fill="none" stroke-width="1"/>
+        <circle class="s-ink3" cx="505" cy="160" r="110" fill="none" stroke-width="1"/>
+        <text class="lb" x="252" y="160" text-anchor="middle" dominant-baseline="central">uphill</text>
+        <text class="lb" x="98" y="160" text-anchor="middle" dominant-baseline="central">uphill</text>
+        <text class="lb" x="226" y="92" text-anchor="middle" dominant-baseline="central">downhill</text>
+        <text class="lb" x="226" y="228" text-anchor="middle" dominant-baseline="central">downhill</text>
+        <path id="t2-trL" class="s-gold" fill="none" stroke-width="1.5" opacity="0.7"/>
+        <path id="t2-trR" class="s-gold" fill="none" stroke-width="1.5" opacity="0.7"/>
+        <circle id="t2-bL" class="f-gold" r="7" cx="189" cy="160"/>
+        <circle id="t2-bR" class="f-gold" r="7" cx="521" cy="172"/>
+        <text class="lb" x="175" y="290" text-anchor="middle" dominant-baseline="central">The ball rolls off the downhill side</text>
+        <text id="t2-sR" class="lb" x="505" y="290" text-anchor="middle" dominant-baseline="central">Fast enough: the ball stays</text>
+        <rect class="f-heat-soft s-heat" x="150" y="312" width="14" height="14" rx="3" stroke-width="1"/>
+        <text class="lb" x="171" y="319" dominant-baseline="central">pushes the ball back to the middle</text>
+        <rect class="f-ice-soft s-ice" x="420" y="312" width="14" height="14" rx="3" stroke-width="1"/>
+        <text class="lb" x="441" y="319" dominant-baseline="central">lets the ball roll away</text>
+      </svg><div class="ctrl"><label for="t2-speed">Flip speed</label><input id="t2-speed" max="100" min="0" step="1" type="range" value="46"/><output for="t2-speed" id="t2-out">4.4 flips a second</output></div>
+<ol class="script" hidden><li>Two saddle-shaped traps seen from above.</li><li>On the left the fields stay still and a ball rolls off the downhill side.</li><li>On the right the fields keep flipping, and the ball wobbles but stays in the middle.</li><li>Drag the slider to flip more slowly and watch the ball escape.</li></ol>
+<figcaption><strong>What to watch.</strong> Orange areas push the ball back toward the middle, and blue areas let it roll away. On the left the fields stay still, so the ball rolls off. On the right they keep swapping, so the ball wobbles but stays. Drag the slider to flip more slowly and watch the ball escape. A real trap flips millions of times faster.</figcaption></figure>

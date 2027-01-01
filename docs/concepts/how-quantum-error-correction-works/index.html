@@ -6,8 +6,9 @@
 <title>How quantum error correction works · The Quantum Shelf</title>
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../theme/fonts.css?v=41ad0a8b">
-<link rel="stylesheet" href="../../theme/site.css?v=b821bade">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
 </head>
 <body data-root="../../">
 <div class="page">
@@ -25,11 +26,23 @@
 <div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Concepts</a><span aria-hidden="true">›</span><span>How quantum error correction works</span></nav></div>
 <div class="cols front wrap">
 <aside class="rail"><div class="rail-box slab"><p>On this page</p><ol><li><a href="#concepts"><i>1</i>Concepts</a></li><li><a href="#tools"><i>2</i>Maths you need first</a></li><li><a href="#maths"><i>3</i>The maths</a></li><li><a href="#examples"><i>4</i>Worked examples</a></li><li><a href="#practice"><i>5</i>Practice</a></li></ol></div></aside>
-<div class="mid"><div class="sheet"><article class="paper"><span class="stamp">Moving in</span>
+<div class="mid"><div class="sheet"><article class="paper"><span class="stamp">Part written</span>
 <p class="kicker">Concepts</p>
 <h1>How quantum error correction works</h1>
-<p>This page already exists in an older look (built as its own page). It moves in here next, re-cut into the five sections.</p><h2 class="sec" id="concepts"><span class="num">1</span>Concepts</h2>
-<p class="kicker">Planned, not written yet</p><ol class="toc"><li class="todo"><i></i><span>why qubits make mistakes</span></li><li class="todo"><i></i><span>voting</span></li><li class="todo"><i></i><span>parity checks</span></li><li class="todo"><i></i><span>the surface code</span></li><li class="todo"><i></i><span>decoders</span></li><li class="todo"><i></i><span>magic states</span></li><li class="todo"><i></i><span>the code each kind of qubit uses</span></li></ol>
+<h2 class="sec" id="concepts"><span class="num">1</span>Concepts</h2>
+<p class="eyebrow">A very simple guide · 26 steps · 27 animated diagrams</p>
+<p class="lede">Qubits make mistakes all the time, far more often than the chips in your phone. Quantum error correction is the trick for catching and fixing those mistakes without ever looking at the answer they hold. It spreads one qubit's worth of information across many qubits and keeps checking how they relate to each other. When a check changes, it points to the mistake, and the machine undoes it. This guide starts inside a single qubit to show exactly how mistakes happen. Then it builds the fix up from a coin-flip example, working out every formula from scratch with simple arithmetic, and ends with the different codes each kind of qubit uses.</p>
+<p class="series">Part of the series: <a href="../../machines/superconducting/index.html">superconducting</a> · <a href="../../machines/trapped-ions/index.html">trapped ions</a> · <a href="../../machines/neutral-atoms/index.html">neutral atoms</a> · <a href="../../machines/photons/index.html">photonic</a> · <a href="../../machines/silicon-spins/index.html">silicon spin</a> · <a href="../../machines/topological/index.html">topological</a> · <a href="../../machines/quantum-annealing/index.html">quantum annealing</a> · <a href="../../machines/quantum-annealing/index.html">flux qubits</a></p>
+<div aria-label="Four numbers to remember" class="specs" role="list">
+<div class="spec" role="listitem"><span class="num">1 in 1,000</span><span class="what">roughly how often a good two-qubit operation fails on today's machines</span></div>
+<div class="spec" role="listitem"><span class="num">1 in 10⁹</span><span class="what">roughly how rare failures must become for big, useful programs</span></div>
+<div class="spec" role="listitem"><span class="num">2.14×</span><span class="what">how much Google's errors shrank each time it made its code one size bigger, in 2024</span></div>
+<div class="spec" role="listitem"><span class="num">1995</span><span class="what">the year Peter Shor published the first quantum error-correcting code</span></div>
+</div>
+<div class="howto">
+<p><strong>How to read this page.</strong> Each step starts with the core idea, explains it in plain words, gives one number and then shows it moving. <span class="chip w">Work it out</span> boxes derive each formula from scratch, one small step at a time, using nothing harder than multiplying and counting. <span class="chip d">Doubt</span> boxes answer the questions you'll probably have at that point, and <span class="chip e">Edge case</span> boxes cover what happens when something goes wrong.</p>
+<p>This guide is about the idea, which works the same way on every kind of qubit. Part 5 shows how each kind of hardware bends the idea to fit its own strengths and weaknesses.</p>
+</div><ol class="toc"><li class="heads">Part 1 · Why qubits make mistakes</li><li><i>0</i><a href="concepts-1.html">The whole idea at a glance</a></li><li><i>1</i><a href="concepts-2.html">How fast small mistakes pile up</a></li><li><i>2</i><a href="concepts-3.html">Energy leaks away</a></li><li><i>3</i><a href="concepts-4.html">Heat kicks it up</a></li><li><i>4</i><a href="concepts-5.html">The timing drifts</a></li><li><i>5</i><a href="concepts-6.html">Imperfect controls</a></li><li><i>6</i><a href="concepts-7.html">Lost qubits and bad readouts</a></li><li><i>7</i><a href="concepts-8.html">Adding up the errors</a></li><li class="heads">Part 2 · The oldest fix</li><li><i>8</i><a href="concepts-9.html">Copies and a vote</a></li><li><i>9</i><a href="concepts-10.html">When more copies make it worse</a></li><li class="heads">Part 3 · Why qubits need something new</li><li><i>10</i><a href="concepts-11.html">A qubit is an arrow</a></li><li><i>11</i><a href="concepts-12.html">You can't copy a qubit</a></li><li><i>12</i><a href="concepts-13.html">Checks that don't look</a></li><li><i>13</i><a href="concepts-14.html">Two kinds of mistakes</a></li><li><i>14</i><a href="concepts-15.html">Checks turn small nudges into whole flips</a></li><li><i>15</i><a href="concepts-16.html">The three-qubit code, start to finish</a></li><li><i>16</i><a href="concepts-17.html">Catching both kinds at once</a></li><li class="heads">Part 4 · Making it work on a real machine</li><li><i>17</i><a href="concepts-18.html">Distance, how many mistakes a code survives</a></li><li><i>18</i><a href="concepts-19.html">The threshold, where bigger starts winning</a></li><li><i>19</i><a href="concepts-20.html">The surface code, a checkerboard of checks</a></li><li><i>20</i><a href="concepts-21.html">The decoder, a detective on a deadline</a></li><li><i>21</i><a href="concepts-22.html">When the checks themselves go wrong</a></li><li><i>22</i><a href="concepts-23.html">Computing on protected qubits</a></li><li><i>23</i><a href="concepts-24.html">What it all costs in qubits</a></li><li class="heads">Part 5 · Different qubits, different codes</li><li><i>24</i><a href="concepts-25.html">Codes shaped by wiring</a></li><li><i>25</i><a href="concepts-26.html">Codes shaped by the kind of error</a></li><li><i>26</i><a href="concepts-27.html">Where every platform stands in 2026</a></li><li><i>→</i><a href="concepts-28.html">Where this leads</a></li><li><i>?</i><a href="concepts-29.html">What nobody knows yet</a></li><li><i>A–Z</i><a href="concepts-30.html">Glossary</a></li><li><i></i><a href="concepts-31.html">Sources</a></li></ol>
 <h2 class="sec" id="tools"><span class="num">2</span>Maths you need first</h2>
 <p class="kicker">Comes with the maths</p>
 <h2 class="sec" id="maths"><span class="num">3</span>The maths</h2>
@@ -46,6 +59,6 @@
 <div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
 </footer>
 </div>
-<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
 </body>
 </html>

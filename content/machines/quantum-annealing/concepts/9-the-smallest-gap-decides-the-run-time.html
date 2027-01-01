@@ -1,0 +1,46 @@
+---
+title: The smallest gap decides the run time
+mark: 8
+stamp: Step 8 of 16
+group: Quantum annealing, part 1 · The idea
+drawings: annealing
+---
+
+<p class="core"><b class="label">Core idea</b>Every problem has a point in its anneal where the gap between the lowest two levels is smallest. For hard problems, that minimum gap can shrink exponentially as problems grow, and the anneal time needed grows exponentially with it.</p>
+<div class="prose">
+<p>At the start of an anneal the gap is large, set by the transverse field. At the end it's whatever separates the best answer from the second best. In between, it dips to a minimum, often near where the qubits freeze.</p>
+<p>For easy problems, the minimum gap shrinks slowly as the problem grows, for example in proportion to one over the number of spins. Studies of some hard problem families have found gaps that shrink like a number below 1 raised to the number of spins, which is exponential. Then the slow-enough anneal time explodes, and annealing loses any speed advantage on those instances.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Can you know the gap ahead of time?</p><p>Usually not. Computing it is about as hard as solving the problem. Researchers estimate it on small examples and infer how it grows.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does an exponentially small gap make annealing useless?</p><p>It rules out an exponential speedup on those instances. An annealer can still find good approximate answers quickly, and step 13 covers results where it does that well.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the gap closes completely?</p><p>If the lowest two levels cross exactly, usually because of a symmetry, the state can't follow at any speed. Tiny imperfections in real hardware open a small gap instead, which is nearly as bad.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>If the minimum gap halves, the anneal time needed grows about four times, because it scales roughly as one over the gap squared.</p></aside>
+<figure data-drawing="fig-8" id="fig-8"><svg viewBox="0 0 680 300" role="img" aria-label="On the left, the lowest two energy levels during an anneal, with a gap that narrows as the problem grows. On the right, the anneal time needed, on a scale where each tick is ten times longer, for an easy family where the gap shrinks slowly and a hard family where it shrinks exponentially.">
+        <text class="lb-s" x="40" y="26" dominant-baseline="central">The lowest two levels</text>
+        <path id="a8-e1" class="s-ink3" fill="none" stroke-width="2.5"/>
+        <path id="a8-e0" class="s-ink2" fill="none" stroke-width="2.5"/>
+        <line id="a8-gl" class="s-violet" stroke-width="2"/>
+        <text id="a8-gt" class="lb-xs tc-violet" dominant-baseline="central">smallest gap</text>
+        <text class="lb-xs" x="320" y="232" text-anchor="end" dominant-baseline="central">anneal progress</text>
+        <text class="lb-s" x="340" y="26" dominant-baseline="central">Anneal time needed</text>
+        <g id="a8-ax"></g>
+        <path id="a8-ce" class="s-green" fill="none" stroke-width="2.2"/>
+        <path id="a8-ch" class="s-heat" fill="none" stroke-width="2.2"/>
+        <circle id="a8-mk" class="f-violet" r="6"/>
+        <text class="lb-xs tc-green" x="640" y="196" text-anchor="end" dominant-baseline="central">easy family</text>
+        <text class="lb-xs tc-heat" x="520" y="60" text-anchor="end" dominant-baseline="central">hard family</text>
+        <text id="a8-r1" class="lb-s" x="40" y="262" dominant-baseline="central"></text>
+        <text id="a8-r2" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><span aria-label="Problem family" class="grp" role="group"><button aria-pressed="false" id="a8-k0" type="button">Easy family</button><button aria-pressed="true" id="a8-k1" type="button">Hard family</button></span><label for="a8-v">Spins</label><input id="a8-v" max="60" min="4" step="1" type="range" value="24"/><output for="a8-v" id="a8-out">24 spins</output></div>
+<ol class="script" hidden><li>On the left, the lowest two energy levels during an anneal, with a gap that narrows as the problem grows.</li><li>On the left, the gap at the avoided crossing narrows. Easy family, 56 spins. The smallest gap is 7.1% of its size at 4 spins.</li><li>Hard family, 8 spins. The smallest gap is 52.2% of its size at 4 spins.</li><li>On the right, the needed anneal time climbs slowly for the easy family and explodes for the hard one. Hard family, 56 spins. The smallest gap is 0.021% of its size at 4 spins.</li></ol>
+<figcaption><strong>What to watch.</strong> Pick a family and drag the slider to grow the problem, or press the arrows. On the left, the gap at the avoided crossing narrows. On the right, the needed anneal time climbs slowly for the easy family and explodes for the hard one. The gap formulas are illustrative stand-ins for the two kinds of behavior.</figcaption></figure>
+<aside class="recap"><b class="label">So far</b>
+<ol>
+<li>Annealing solves one kind of problem, finding the lowest-energy arrangement of up-or-down spins.</li>
+<li>Real problems, such as scheduling or Max-Cut, become biases and couplings, with rules added as penalties.</li>
+<li>Simulated annealing searches with heat and has to climb over ridges.</li>
+<li>Quantum annealing starts in a superposition of every answer and can tunnel through ridges.</li>
+<li>Two energies, A and B, trade places during the anneal, and qubits freeze partway through.</li>
+<li>The anneal has to be slow near the smallest gap, and for hard problems that gap can shrink exponentially.</li>
+</ol>
+</aside>

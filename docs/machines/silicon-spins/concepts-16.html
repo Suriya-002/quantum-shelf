@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving electrons across the chip · Silicon spins · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../" data-lesson="Silicon spins, Step 15: Moving electrons across the chip" data-path="machines/silicon-spins/concepts-16.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Silicon spins</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Silicon spins</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · How it works</li><li><a href="concepts-1.html"><i>0</i>The whole machine at a glance</a></li><li><a href="concepts-2.html"><i>1</i>What spin is</a></li><li><a href="concepts-3.html"><i>2</i>Why silicon, and why it has to be purified</a></li><li><a href="concepts-4.html"><i>3</i>A pocket for one electron</a></li><li><a href="concepts-5.html"><i>4</i>The qubit is which way the spin points</a></li><li><a href="concepts-6.html"><i>5</i>Turning the spin with microwaves</a></li><li><a href="concepts-7.html"><i>6</i>Reading a spin by turning it into charge</a></li><li><a href="concepts-8.html"><i>7</i>Why spins forget</a></li><li><a href="concepts-9.html"><i>8</i>Two qubits talk when their electrons overlap</a></li><li><a href="concepts-10.html"><i>9</i>How cold it has to be, and why</a></li><li><a href="concepts-11.html"><i>10</i>Valleys, a problem only silicon has</a></li><li><a href="concepts-12.html"><i>11</i>One full run, start to finish</a></li><li class="heads">Part 2 · Going deeper</li><li><a href="concepts-13.html"><i>12</i>Qubits from a chip factory</a></li><li><a href="concepts-14.html"><i>13</i>Single atoms instead of dots</a></li><li><a href="concepts-15.html"><i>14</i>Holes in germanium, a close cousin</a></li><li><a href="concepts-16.html" aria-current="true"><i>15</i>Moving electrons across the chip</a></li><li><a href="concepts-17.html"><i>16</i>The wiring problem</a></li><li><a href="concepts-18.html"><i>17</i>Five kinds of quantum computer compared</a></li><li><a href="concepts-19.html"><i>→</i>Where this leads</a></li><li><a href="concepts-20.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-21.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-22.html"><i></i>Sources for the numbers</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 15 of 17</span>
+<p class="kicker">Concepts</p>
+<h1>Moving electrons across the chip</h1>
+<p class="core"><b class="label">Core idea</b>Exchange only reaches about 100 nanometers, so distant qubits need a way to meet. Silicon chips can carry an electron, spin intact, along a channel on a moving wave of voltage and drop it next to its partner.</p>
+<div class="prose">
+<p>Moving an electron is called shuttling. The simplest way passes it from dot to dot like a bucket brigade, adjusting each pair's voltages in turn. A smoother way, called conveyor mode, puts repeating wave-shaped voltages on a row of gates, so the pockets themselves travel along the channel and carry the electron inside, like a ball on a conveyor belt.</p>
+<p>In 2025 a QuTech team carried a spin back and forth over 10 micrometers in under 200 nanoseconds, with 99.5% fidelity. In May 2026, the same group brought two moving spins together and ran a two-qubit gate at about 99%, then teleported a qubit's state between spins 320 nanometers apart.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Doesn't moving the electron scramble its spin?</p><p>Not if the move is smooth. The spin rides along with the electron, the way a compass needle keeps pointing north in a moving car. Errors creep in where the valley splitting is small or the magnetic field changes along the path, which is why conveyor mode beat the bucket brigade in QuTech's tests.</p></aside>
+<p>Shuttling also turns electrons into probes. Watching how a moving spin's frequency changes along the channel maps the valley splitting and the magnetic field across the chip, which helps engineers find good spots for qubits.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why not just wire distant qubits together?</p><p>Exchange needs the electrons to physically overlap, so a wire can't carry it. The alternatives are moving the electrons, or passing a spin's state through microwave photons in a superconducting resonator, which has also been shown but is harder.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the electron gets left behind?</p><p>Then the pocket arrives empty and the qubit is lost. Smoother waves and deeper pockets make this rare, and a sensor at the end of the channel can check that the electron arrived.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>QuTech moved a spin 10 micrometers, about 100 dots' widths, in under 200 nanoseconds with 99.5% fidelity.</p></aside>
+<figure data-scene="drawing" data-drawing="fig-15" id="fig-15"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 280" role="img" aria-label="A row of gates above a channel in the silicon. In conveyor mode, the energy landscape is a moving wave, and an electron rides in one dip with its spin arrow intact. In bucket-brigade mode, the electron is handed from fixed pocket to fixed pocket, and occasionally a handoff fails.">
+        <g id="q15-gates"></g>
+        <rect class="f-panel s-line" x="40" y="80" width="600" height="120" rx="8" stroke-width="1"/>
+        <text class="lb-xs" x="48" y="214" dominant-baseline="central">channel in the silicon, not to scale</text>
+        <path id="q15-pot" class="s-ink2" fill="none" stroke-width="2"/>
+        <circle id="q15-e" class="f-ice" r="9"/>
+        <line id="q15-a" class="s-violet" stroke-width="2.6" stroke-linecap="round"/>
+        <circle id="q15-at" class="f-violet" r="3.5"/>
+        <circle id="q15-x" class="f-heat" r="16" opacity="0"/>
+        <text id="q15-r1" class="lb-s" x="40" y="242" dominant-baseline="central"></text>
+        <text id="q15-r2" class="lb" x="40" y="264" dominant-baseline="central"></text>
+      </svg></div></div></div></div><div class="ctrl"><button aria-pressed="true" id="q15-cv" type="button">Conveyor mode</button><button aria-pressed="false" id="q15-bb" type="button">Bucket brigade</button></div>
+<ol class="script" hidden><li>A row of gates above a channel in the silicon.</li><li>Gates along the top carry repeating voltages that make the pockets, the dips in the curve, travel along the channel. The electron (blue) rides in one dip with its spin arrow intact.</li><li>In conveyor mode, the energy landscape is a moving wave, and an electron rides in one dip with its spin arrow intact.</li><li>In bucket-brigade mode, the electron is handed from fixed pocket to fixed pocket, and occasionally a handoff fails.</li></ol>
+<figcaption><strong>What to watch.</strong> Gates along the top carry repeating voltages that make the pockets, the dips in the curve, travel along the channel. The electron (blue) rides in one dip with its spin arrow intact. Switch to bucket brigade to see the older dot-to-dot method, where the electron is handed from pocket to pocket and the occasional handoff fails (orange). Speeds are slowed down for viewing, and the failure rate is illustrative.</figcaption></figure>
+<div class="pager"><a class="btn slab" href="concepts-15.html">Step 14: Holes in germanium</a><a class="btn go slab" href="concepts-17.html">Step 16: The wiring problem <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/silicon-spins.js?v=73e818a7"></script>
+</body>
+</html>

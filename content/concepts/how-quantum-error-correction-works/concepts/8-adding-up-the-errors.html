@@ -1,0 +1,59 @@
+---
+title: Adding up the errors
+mark: 7
+stamp: Step 7 of 26
+group: Part 1 · Why qubits make mistakes
+drawings: qec
+---
+
+<p class="core"><b class="label">Core idea</b>Every operation suffers several of these effects at once. When each one is small, the total error is simply their sum. Codes then use an even simpler picture, where each operation has a small chance of causing one of the three kinds of mistake.</p>
+<div class="prose">
+<p>Engineers keep an error budget for each operation, the way a family tracks where its money goes each month. A two-qubit operation might lose a little to energy decay and a little to phase drift. Imperfect pulses and leakage take their share too.</p>
+<p>The budget shows where to work next. If phase drift is the biggest item, better shielding or echoes help most. If pulse errors are biggest, better calibration does.</p>
+<p>Each kind of hardware has its own biggest items.</p>
+<div class="cmp-wrap tiny"><table class="cmp tiny">
+<thead><tr><th scope="col">Platform</th><th scope="col">Biggest sources of mistakes</th></tr></thead>
+<tbody>
+<tr><td>Superconducting circuits</td><td>Material flaws that steal energy or wobble the frequency, leakage to a third level, radiation bursts</td></tr>
+<tr><td>Trapped ions</td><td>Laser noise and the ions' own wobbling motion during two-qubit operations, while the stored qubit can last seconds or far longer</td></tr>
+<tr><td>Neutral atoms</td><td>Laser noise, the short life of the high-energy states used for two-qubit operations, atoms lost from their traps</td></tr>
+<tr><td>Photons</td><td>Photons absorbed or scattered away, sources that sometimes fail to make a photon, photons that aren't perfectly identical</td></tr>
+<tr><td>Silicon spins</td><td>Jittery electric charges near the qubit, and tiny nuclear magnets in natural silicon</td></tr>
+</tbody>
+</table></div>
+<p>Codes don't need every detail. They need to know how often each kind of mistake happens. The simplest model gives the three kinds equal chances. Applied to every operation, including the ones that run the checks, it's the model behind the roughly 1% threshold in step 18.</p>
+<aside class="derive"><b class="label">Work it out</b><p class="q">Adding up an error budget</p>
+<ol>
+<li>Say one problem has chance a and another has chance b, and they happen independently. The operation works only if neither happens, so its chance of working is (1 − a) × (1 − b).</li>
+<li>Multiply out the brackets. (1 − a)(1 − b) = 1 − a − b + ab, so the chance of a failure is a + b − ab.</li>
+<li>When a and b are small, ab is tiny. With a = b = 0.001, ab = 0.000001, a thousand times smaller than either. So the total is a + b, near enough.</li>
+</ol>
+<p class="formula">total error ≈ a + b + c + …   when each part is small</p>
+<ol start="4">
+<li>Here's an illustrative budget for a 30-nanosecond two-qubit operation. Energy decay costs 30 ÷ 68,000 ≈ 0.044% for a qubit sitting in 1, but averaged over everything a qubit might hold, it sits in 1 about half the time. So call it 0.022% each, or 0.044% for two. Add 0.03% for phase drift, 0.15% for pulse errors and 0.07% for leakage. The total is about 0.29%, the size of two-qubit errors on Google's Willow error-correction chip. The best superconducting chips now do about twice as well.</li>
+<li>Codes then use the simplest model. Each qubit, at each step, has a chance p of a mistake, split evenly between three kinds that step 13 explains.</li>
+</ol>
+<p class="formula">bit flip p ÷ 3    phase flip p ÷ 3    both at once p ÷ 3    no mistake 1 − p</p>
+<ol start="6">
+<li>With p = 0.001, each kind happens 1 time in 3,000. Real noise is rarely this even, and step 25 shows codes that take advantage when one kind dominates.</li>
+</ol>
+</aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why add the chances of failure instead of multiplying them?</p><p>The chances of success get multiplied. Adding the chances of failure is a shortcut that gives almost the same answer when they're all small, as item 3 shows. For big chances the shortcut breaks, and two 60% risks don't add up to 120%.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the mistakes aren't independent?</p><p>Then the simple sum can be wrong, and codes suffer most when one event causes several mistakes at once, like the radiation bursts in step 6. Engineers test for this by checking whether neighboring qubits fail together more often than chance would allow.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>On Google's Willow chip, two-qubit operations fail 0.33% of the time and measurements fail 0.77%. Single-qubit operations are about ten times better, at 0.035%.</p></aside>
+<figure class="red" data-drawing="fig-e6" id="fig-e6"><svg viewBox="0 0 680 300" role="img" aria-label="A bar adds up the parts of one operation's error, energy loss, phase drift and pulse error, against marks for the 1% threshold and ten times below it. Below, the simple model codes use runs a million operations a second and counts each kind of mistake. Sliders set the operation time, T1, T2 and the pulse overshoot.">
+        <g id="e6-g"></g>
+        <text id="e6-r1" class="lb-s" x="40" y="262" dominant-baseline="central"></text>
+        <text id="e6-r2" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="e6-a">Operation time</label><input id="e6-a" max="2.7" min="1" step="0.01" type="range" value="1.48"/><output for="e6-a" id="e6-ao">30 ns</output><label for="e6-b">T1</label><input id="e6-b" max="3" min="1" step="0.01" type="range" value="1.83"/><output for="e6-b" id="e6-bo">68 µs</output><label for="e6-c">T2</label><input id="e6-c" max="3.3" min="1" step="0.01" type="range" value="2"/><output for="e6-c" id="e6-co">100 µs</output><label for="e6-d">Overshoot</label><input id="e6-d" max="3" min="0" step="0.1" type="range" value="1"/><output for="e6-d" id="e6-do">1.0%</output></div>
+<ol class="script" hidden><li>A bar adds up the parts of one operation's error, energy loss, phase drift and pulse error, against marks for the 1% threshold and ten times below it.</li><li>The bar adds up the parts of one operation's error using the rules from steps 2, 4 and 5, against marks for the 1% threshold and ten times below it.</li><li>Below the bar, the simple model codes use runs a million operations a second, splitting the total evenly between the three kinds of mistake.</li><li>Better qubits shrink the first two parts, and better calibration shrinks the third.</li></ol>
+<figcaption><strong>What to watch.</strong> Drag the sliders, or press the arrows. The bar adds up the parts of one operation's error using the rules from steps 2, 4 and 5, against marks for the 1% threshold and ten times below it. Energy loss counts as t ÷ 2T1, because a qubit sits in 1 about half the time. Below the bar, the simple model codes use runs a million operations a second, splitting the total evenly between the three kinds of mistake. Better qubits shrink the first two parts, and better calibration shrinks the third. The simple sum counts a little of the energy loss twice, because T2 already includes it, so treat it as a rough estimate, good to about a factor of two.</figcaption></figure>
+<aside class="recap"><b class="label">So far</b>
+<ol>
+<li>Small mistakes ruin long programs, because the chances of success multiply.</li>
+<li>A qubit's 1 leaks its energy over a time T1, and heat can kick a 0 up to 1 unless the qubit is very cold.</li>
+<li>Wobbling frequencies scramble the phase over a time T2, and imperfect pulses add steady errors that grow fast when repeated.</li>
+<li>Lost qubits and bad readouts add their own mistakes. For small chances, all the errors simply add up.</li>
+</ol>
+</aside>

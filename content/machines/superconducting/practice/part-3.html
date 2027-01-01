@@ -1,0 +1,133 @@
+---
+title: The wires, and how the pulses get cold
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>An attenuator keeps 10% of the power. How many decibels is it?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>A = 10% = 0.1.</li><li>Rule (12) gives 10 × log₁₀ 0.1 = 10 × (−1) = −10 dB, because 10⁻¹ = 0.1.</li></ol><p><span class="gk">Answer</span> −10 dB, which engineers call a 10 dB attenuator.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>A part is sold as a 30 dB attenuator. What share of the power does it keep?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>It keeps −30 dB, so 10 × log₁₀ A = −30.</li><li>Divide both sides by 10, log₁₀ A = −3.</li><li>So A = 10⁻³ = 0.001.</li></ol><p><span class="gk">Answer</span> 0.001 of the power, which is 0.1%.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>On the 4 K plate, someone fits a 10 dB attenuator (A = 0.1) in place of the 20 dB one. The noise arriving is 1,250 photons at 5 GHz. How many photons leave it, and what noise temperature is that?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Rule (5) with n<sub>plate</sub> = 16.2 gives n = 0.1 × 1,250 + 0.9 × 16.2.</li><li>0.1 × 1,250 = 125 and 0.9 × 16.2 = 14.6, so n = 125 + 14.6 = 139.6.</li><li>Rule (9) gives x = ln(1 + 1 ÷ 139.6) = ln 1.00716 = 0.00714.</li><li>Rule (10) gives T = 0.240 K ÷ 0.00714 = 33.6 K.</li></ol><p><span class="gk">Answer</span> About 140 photons, a noise temperature near 34 K. That is far warmer than the 4 K plate, because 10% of the warm noise still gets through.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A pulse line has 20 dB on the 4 K plate, 10 dB on the cold plate and 20 dB on the bottom plate. The electronics send 1 mW. How much power reaches the chip?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>By rule (13) the chain is 20 + 10 + 20 = 50 dB.</li><li>−50 dB means 10 × log₁₀(share) = −50, so log₁₀(share) = −5 and the share is 10⁻⁵.</li><li>1 mW = 10⁻³ W, so the chip gets 10⁻³ × 10⁻⁵ = 10⁻⁸ W.</li></ol><p><span class="gk">Answer</span> 10⁻⁸ W, which is 10 nW.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>After the 4 K and 0.1 K stages of Worked example 1, 0.384 photons arrive at the bottom plate. You want only 0.001 photons at the chip. What share A must the bottom attenuator keep, how many dB is that, and what noise temperature will the chip see?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Rule (5) gives n<sub>out</sub> = A × 0.384 + (1 − A) × 3.8 × 10⁻¹¹. The second part is far too small to matter, so n<sub>out</sub> ≈ A × 0.384.</li><li>We want A × 0.384 = 0.001. Divide both sides by 0.384, so A = 0.001 ÷ 0.384 = 0.0026.</li><li>Rule (12) gives 10 × log₁₀ 0.0026 = 10 × (−2.58) = −25.8 dB, so about a 26 dB attenuator.</li><li>Rule (9) gives x = ln(1 + 1 ÷ 0.001) = ln 1,001 = 6.91.</li><li>Rule (10) gives T = 0.240 K ÷ 6.91 = 0.035 K.</li></ol><p><span class="gk">Answer</span> A = 0.0026, about 26 dB, and the chip sees about 0.035 K. Even this is warmer than the 0.01 K plate, because what is left is mostly noise let through from above.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Why not put all 60 dB of attenuation in one block at room temperature, where there is plenty of space?
+        </p>
+<details><summary class="tag">Show solution</summary><p>Rule (5) says an attenuator mixes what it lets through with its own plate's noise. A block at 300 K keeps 10⁻⁶ of the 1,250 warm photons, but it adds (1 − 10⁻⁶) × 1,250 of its own, so about 1,250 still come out. The pulse is a million times weaker, and the noise is just as bad. An attenuator can only bring the noise down toward its own temperature, which is why each one must sit on a cold plate.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>A cable from room temperature carries noise photons, about 1,250 at 5 GHz.</li>
+<li>An attenuator keeps a share A of everything and adds its own plate's noise, n<sub>out</sub> = A × n<sub>in</sub> + (1 − A) × n<sub>plate</sub>.</li>
+<li>Three 1% stages take 1,250 down to 0.00384, a noise temperature of about 0.043 K.</li>
+<li>The pulse keeps 10⁻⁶ of its power, so it is sent a million times stronger. Its shape and timing are unchanged.</li>
+<li>The reply goes up through isolators and amplifiers. NbTi cable carries it from the bottom plate to 4 K, and stainless steel is used elsewhere.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Forgetting the attenuator's own noise. No attenuator can make the noise colder than its own plate.</li>
+<li>Putting the attenuation at room temperature. A 300 K attenuator puts back 300 K noise.</li>
+<li>Mixing up power and height. Keeping 1% of the power keeps 10% of the wave's height.</li>
+</ul>
+</aside>
+<h2 id="chapter-1-test">Chapter 1 test · Test yourself on cold and quiet</h2>
+<p>These eight sums mix Lessons 1 to 3. Try each one on paper first, then open the solution. The 0.048 rule of Lesson 1 takes the frequency in GHz and the temperature in K, and ln is the natural logarithm of Lesson 3.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A 6 GHz qubit sits on a plate at 25 mK (0.025 K). Find x and the kick ratio. Then do the same at 50 mK. What did halving the temperature do to the kick ratio?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>The 0.048 rule of <a href="maths-1.html">Lesson 1</a> gives x = 0.048 × 6 ÷ 0.025. First 0.048 × 6 = 0.288, and 0.288 ÷ 0.025 = 11.5. So the qubit's step hf is 11.5 times a heat kick kT.</li>
+<li>The kick ratio of Lesson 1, from Boltzmann's rule, is <span class="m"><i>P</i>₁/<i>P</i>₀ = e<sup>−<i>x</i></sup></span> = <span class="m">e<sup>−11.5</sup></span> = 1.0 × 10⁻⁵, about 1 in 100,000.</li>
+<li>At 50 mK, x = 0.288 ÷ 0.05 = 5.76, and <span class="m">e<sup>−5.76</sup></span> = 3.15 × 10⁻³, about 1 in 320.</li>
+<li>Halving T doubled x, from 5.76 to 11.5. Powers add when you multiply, so <span class="m">e<sup>−11.5</sup></span> = <span class="m">e<sup>−5.76</sup></span> × <span class="m">e<sup>−5.76</sup></span>.</li>
+<li>Check, (3.15 × 10⁻³)² = 9.9 × 10⁻⁶, which is 1.0 × 10⁻⁵ ✔</li>
+</ol><p><span class="gk">Answer</span> At 25 mK, x = 11.5 and the kick ratio is 1.0 × 10⁻⁵. At 50 mK, x = 5.76 and the kick ratio is 3.15 × 10⁻³. Halving the temperature squared the kick ratio, so each halving of T makes heat kicks far rarer than the one before.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>A dilution fridge can remove 120 µW of heat from its bottom plate when that plate is at 60 mK. How much can it remove at 30 mK, and at 15 mK?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>The square rule of <a href="maths-2.html">Lesson 2</a> says the cooling power goes as the temperature squared, P(T<sub>b</sub>) = P(T<sub>a</sub>) × (T<sub>b</sub> ÷ T<sub>a</sub>)². Here T<sub>a</sub> = 60 mK and P(T<sub>a</sub>) = 120 µW.</li>
+<li>At T<sub>b</sub> = 30 mK, (30 ÷ 60)² = 0.5² = 0.25, so P = 120 µW × 0.25 = 30 µW.</li>
+<li>At T<sub>b</sub> = 15 mK, (15 ÷ 60)² = 0.25² = 0.0625, which is 1/16. So P = 120 µW ÷ 16 = 7.5 µW.</li>
+</ol><p><span class="gk">Answer</span> 30 µW at 30 mK and 7.5 µW at 15 mK. Each halving of the temperature leaves a quarter of the cooling power, so two halvings leave a sixteenth.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Another fridge removes 25 µW at 20 mK. With all its wires connected and no pulses running, its bottom plate settles at 12 mK. (a) How much heat is flowing into the plate? (b) Running pulses adds more heat. How much extra can the pulses add before the plate warms past 15 mK?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>The heat balance of <a href="maths-2.html">Lesson 2</a> says a plate settles at the temperature where the fridge takes heat away exactly as fast as heat comes in. So the heat coming in equals the cooling power at 12 mK.</li>
+<li>(a) By the square rule of Lesson 2, with T<sub>a</sub> = 20 mK, P at 12 mK = 25 µW × (12 ÷ 20)² = 25 µW × 0.36 = 9 µW. That is the heat the wires bring.</li>
+<li>At 15 mK the fridge could remove 25 µW × (15 ÷ 20)² = 25 µW × 0.5625 = 14.1 µW.</li>
+<li>(b) The plate stays at 15 mK or below as long as the total heat coming in is 14.1 µW or less. The wires already bring 9 µW, so the pulses may add 14.1 − 9 = 5.1 µW.</li>
+</ol><p><span class="gk">Answer</span> (a) 9 µW. (b) About 5.1 µW. A few microwatts is the whole allowance for pulses at the bottom of a fridge, which is why Lesson 2 counts the heat of every wire.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>In <a href="concepts-1.html#yq2">your question</a> in Lesson 1 you asked whether the cold is there so that electricity can flow freely. Test that idea with numbers. An aluminum chip with a 7 GHz qubit sits in a cheaper fridge that only reaches 0.3 K. (a) Is the chip superconducting? (b) Find the kick ratio and the number of heat photons at 7 GHz. (c) How cold would the chip need to be for the kick ratio to fall to 1 in a million?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>(a) Aluminum superconducts below about 1.2 K, and 0.3 K is below that. So the chip superconducts, but for a qubit's microwave currents aluminum should be below about 0.15 K, so job 1 of the two jobs of <a href="maths-1.html">Lesson 1</a> is only partly done. Heat still breaks a few Cooper pairs (<a href="maths-4.html">Lesson 4</a>), about 8 in every 10,000 at 0.3 K, and the broken pairs soak up the qubit's microwave energy. At 0.15 K only about 5 in 10 million are broken.</li>
+<li>(b) The 0.048 rule gives x = 0.048 × 7 ÷ 0.3 = 0.336 ÷ 0.3 = 1.12.</li>
+<li>The kick ratio is <span class="m">e<sup>−1.12</sup></span> = 0.33. Heat kicks the qubit up about one time for every three times it leaves it alone.</li>
+<li>The heat-photon rule of Lesson 1 gives <span class="m"><i>n̄</i> = 1 ÷ (e<sup><i>x</i></sup> − 1)</span> = 1 ÷ (3.06 − 1) = 1 ÷ 2.06 = 0.48 heat photons.</li>
+<li>(c) We want <span class="m">e<sup>−<i>x</i></sup></span> = 10⁻⁶, so <span class="m">e<sup><i>x</i></sup></span> = 10⁶ = 1,000,000. The ln key on a calculator undoes e, and a calculator gives x = ln 1,000,000 = 13.8. As a check, <span class="m">e<sup>13.8</sup></span> = 985,000, about a million&nbsp;✔</li>
+<li>Turn the 0.048 rule around, T = 0.048 × f ÷ x = 0.048 × 7 ÷ 13.8 = 0.336 ÷ 13.8 = 0.024 K.</li>
+</ol><p><span class="gk">Answer</span> (a) It superconducts, but job 1 is only partly done, because a qubit's aluminum should be below about 0.15 K. (b) A kick ratio of 0.33 and 0.48 heat photons, so this qubit is useless. (c) About 0.024 K (24 mK). Steady current flows freely below 1.2 K, and the qubit's microwave currents need about 0.15 K. Quiet needs 24 mK, about 6 times colder again. That is job 2.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>The qubit's reply travels up its own cable as a faint 7 GHz tone with a power of 10⁻¹⁶ W, and one readout lasts 500 ns. (a) How many photons does one reply carry? (b) Suppose someone fitted this cable with three 20 dB attenuators, like the pulse line. On average, how many photons of the reply would reach the top?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>(a) One photon at 7 GHz carries hf = 6.626 × 10⁻³⁴ J·s × 7 × 10⁹ Hz = 4.64 × 10⁻²⁴ J.</li>
+<li>Power is energy per second, so the reply brings 10⁻¹⁶ W ÷ (4.64 × 10⁻²⁴ J) = 2.16 × 10⁷ photons each second.</li>
+<li>In 500 ns, which is 5 × 10⁻⁷ s, that makes 2.16 × 10⁷ × 5 × 10⁻⁷ = 10.8 photons.</li>
+<li>(b) Stages add in dB (<a href="maths-3.html">Lesson 3</a>), so three 20 dB attenuators make 60 dB. The decibel rule turns −60 dB into a share of 10⁻⁶, so each photon has a one in a million chance of getting through.</li>
+<li>On average 10.8 × 10⁻⁶ = 1.1 × 10⁻⁵ photons reach the top in each readout. That is one photon in about 93,000 readouts.</li>
+</ol><p><span class="gk">Answer</span> (a) About 11 photons. (b) About 1.1 × 10⁻⁵ photons, so nearly every readout would arrive empty. That is why the reply line of Lesson 3 has isolators and amplifiers in place of attenuators.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>In <a href="concepts-3.html#yq1">your question</a> in Lesson 3 you asked whether the pulses are cooled. What gets cooled is the noise, and only by attenuators that are cold themselves. A 4 GHz line brings 0.53 noise photons to its last 20 dB attenuator. (a) How many reach the chip if that attenuator is bolted firmly to the bottom plate at 0.01 K? (b) How many if a loose clamp leaves it sitting at 0.1 K? (c) What noise temperature does the chip see in each case?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>A 20 dB attenuator keeps A = 0.01. The attenuator stage rule of <a href="maths-3.html">Lesson 3</a> is <span class="m"><i>n</i><sub>out</sub> = <i>A</i> × <i>n</i><sub>in</sub> + (1 − <i>A</i>) × <i>n</i><sub>plate</sub></span>, where n<sub>plate</sub> is the heat-photon number for the attenuator's own temperature.</li>
+<li>At 0.01 K, x = 0.048 × 4 ÷ 0.01 = 19.2, so n<sub>plate</sub> = 1 ÷ (<span class="m">e<sup>19.2</sup></span> − 1) = 4.6 × 10⁻⁹, which is 0 for our purposes.</li>
+<li>(a) Tight clamp, n<sub>out</sub> = 0.01 × 0.53 + 0.99 × 0 = 0.0053 photons.</li>
+<li>At 0.1 K, x = 0.048 × 4 ÷ 0.1 = 1.92, so n<sub>plate</sub> = 1 ÷ (6.82 − 1) = 1 ÷ 5.82 = 0.172 photons.</li>
+<li>(b) Loose clamp, n<sub>out</sub> = 0.01 × 0.53 + 0.99 × 0.172 = 0.0053 + 0.170 = 0.175 photons. That is 0.175 ÷ 0.0053 = 33 times more.</li>
+<li>(c) The noise-temperature rule of Lesson 3 is x = ln(1 + 1 ÷ n̄), and then T = 0.048 × f ÷ x. Tight, x = ln(1 + 1 ÷ 0.0053) = ln 190 = 5.25, so T = 0.192 ÷ 5.25 = 0.037 K.</li>
+<li>Loose, x = ln(1 + 1 ÷ 0.175) = ln 6.71 = 1.90, so T = 0.192 ÷ 1.90 = 0.10 K.</li>
+</ol><p><span class="gk">Answer</span> (a) 0.0053 photons, a noise temperature of about 37 mK. (b) 0.175 photons, about 0.10 K. The loose attenuator still blocks 99% of what comes from above, but it adds its own 0.1 K noise, so the chip sees the attenuator's own temperature. An attenuator only cools the noise down to its own temperature.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Take the 6 GHz qubit of sum 1 and the usual pulse line, with a 20 dB attenuator on the 4 K plate, another on the 0.1 K plate and a third on the 0.01 K plate. (a) Follow the noise down the line plate by plate. (b) The noise at the chip is a mix of four parts, one from the room and one from each attenuator. Find each part. Which one is biggest? (c) What noise temperature does the chip see?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>First the heat-photon numbers at 6 GHz, with x = 0.288 ÷ T. Room, 300 K, x = 0.00096 and n̄ = 1 ÷ (<span class="m">e<sup>0.00096</sup></span> − 1) = 1,041.</li>
+<li>At 4 K, x = 0.072 and n̄ = 1 ÷ 0.0747 = 13.4. At 0.1 K, x = 2.88 and n̄ = 1 ÷ (17.8 − 1) = 0.0595. At 0.01 K, x = 28.8 and n̄ = 3 × 10⁻¹³, which is 0.</li>
+<li>(a) The attenuator stage rule of <a href="maths-3.html">Lesson 3</a> with A = 0.01 on each plate. After the 4 K attenuator, 0.01 × 1,041 + 0.99 × 13.4 = 10.4 + 13.3 = 23.7 photons.</li>
+<li>After the 0.1 K attenuator, 0.01 × 23.7 + 0.99 × 0.0595 = 0.237 + 0.0589 = 0.296 photons.</li>
+<li>After the 0.01 K attenuator, 0.01 × 0.296 + 0.99 × 0 = 0.00296 photons at the chip.</li>
+<li>(b) Each part is cut to 1% by every attenuator below the place where it starts. The room's 1,041 photons pass all three, 1,041 × 0.01 × 0.01 × 0.01 = 0.00104.</li>
+<li>The 4 K attenuator gives out 0.99 × 13.4 = 13.3 of its own, and two attenuators lie below it, so 13.3 × 0.01 × 0.01 = 0.00133 arrive. The 0.1 K attenuator gives out 0.99 × 0.0595 = 0.0589, and one lies below it, so 0.000589 arrive. The bottom attenuator gives out almost nothing.</li>
+<li>Check, 0.00104 + 0.00133 + 0.000589 = 0.00296 ✔, the same as (a). The 4 K attenuator's share is 0.00133 ÷ 0.00296 = 45%, the room's is 35% and the 0.1 K attenuator's is 20%.</li>
+<li>(c) The noise-temperature rule gives x = ln(1 + 1 ÷ 0.00296) = ln 339 = 5.83, so T = 0.288 ÷ 5.83 = 0.049 K.</li>
+</ol><p><span class="gk">Answer</span> (a) 1,041, then 23.7, then 0.296, then 0.00296 photons. (b) 0.00133 from the 4 K attenuator, the biggest part, 0.00104 from the room and 0.00059 from the 0.1 K attenuator. (c) About 49 mK, five times warmer than the 10 mK plate. If this line were the only thing the qubit felt, the kick ratio would be <span class="m">e<sup>−5.83</sup></span> = 0.0029, so the qubit would spend about 0.3% of its time in 1. This is one reason real qubits behave as if they were a little warmer than their fridge (Lesson 1).</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Only the total in dB sets how much weaker the pulse gets. So why not put one 60 dB attenuator on the bottom plate and none higher up? Use the attenuator stage rule for the noise, then think about where the power an attenuator soaks up ends up.
+      </p>
+<details><summary class="tag">Show solution</summary><p>For the noise, the attenuator stage rule with A = 10⁻⁶ at 0.01 K gives 10⁻⁶ × 1,041 + (1 − 10⁻⁶) × 0 = 0.00104 photons at 6 GHz, even fewer than the 0.00296 of sum 7. So the noise alone would be fine.</p>
+<p>The trouble is heat. An attenuator works by soaking up power, and what it soaks up turns into heat in the plate it is bolted to (<a href="maths-3.html">Lesson 3</a>). Say the electronics send 1 mW while a pulse is on. One 60 dB attenuator at the bottom would soak up 99.9999% of it, almost the whole 1 mW, which is 1,000 µW. The ETH Zurich fridge of <a href="maths-2.html">Lesson 2</a> can remove only 19 µW from its bottom plate at 20 mK, so that is about 50 times too much, and the plate would warm up.</p>
+<p>With 20 dB on each plate, the 4 K attenuator soaks up 0.99 mW, and that plate can remove about 1.5 W. The cold plate's attenuator soaks up 9.9 µW of its 200 µW budget, and the bottom one soaks up only 0.099 µW. That is 10,000 times less heat on the coldest plate than in the one-attenuator plan.</p>
+<p><span class="gk">Answer</span> The noise would allow it, and the heat would not. Spreading the attenuators lets the warmer plates soak up nearly all the power, where removing heat is easy, and leaves only a tiny share for the plate that can remove just microwatts.</p>
+</details></li>
+</ol>

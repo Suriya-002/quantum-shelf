@@ -1,0 +1,48 @@
+---
+title: Flipping the qubit with microwave pulses
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A pulse has strength Ω/2π = 25 MHz. How long are its π pulse and its π/2 pulse?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>By (15), t<sub>π</sub> = 1 ÷ (2 × 25 × 10⁶) = 1 ÷ (5 × 10⁷) = 2.0 × 10⁻⁸ s = 20 ns.</li><li>By (16), t<sub>π/2</sub> = 20 ÷ 2 = 10 ns.</li></ol><p><span class="gk">Answer</span> 20 ns and 10 ns.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>A pulse turns the arrow by Ωt = π ÷ 3, which is 60°. What is the chance of reading 1?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Half the angle is 30°.</li><li>sin 30° = 0.5, so by (13) P₁ = 0.5² = 0.25.</li><li>Check with (7), (1 − cos 60°) ÷ 2 = (1 − 0.5) ÷ 2 = 0.25 ✔</li></ol><p><span class="gk">Answer</span> 0.25, so one shot in four reads 1.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A qubit's π pulse lasts 32 ns. Find its strength Ω/2π, and the chance of reading 1 after only 8 ns.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Turn (15) around. Multiply both sides by Ω/2π and divide both sides by t<sub>π</sub>, so Ω/2π = 1 ÷ (2t<sub>π</sub>) = 1 ÷ (2 × 32 × 10⁻⁹) = 1.56 × 10⁷ Hz = 15.6 MHz.</li><li>8 ns is a quarter of 32 ns, so the arrow turns a quarter of π, Ωt = π ÷ 4 = 45°.</li><li>Half of that is 22.5°, and sin 22.5° = 0.3827.</li><li>P₁ = 0.3827² = 0.146.</li></ol><p><span class="gk">Answer</span> 15.6 MHz, and P₁ = 0.146, about 15%.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A Rabi sweep with a fixed length finds its first peak at amplitude A<sub>π</sub> = 0.40. Find P₁ at amplitudes 0.20, 0.60 and 0.80.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>By (20), P₁ = sin²(π × A ÷ 0.80).</li><li>A = 0.20 turns the arrow π × 0.20 ÷ 0.40 = π ÷ 2, so P₁ = sin²45° = 0.5.</li><li>A = 0.60 turns it 3π ÷ 2, so P₁ = sin²135° = 0.7071² = 0.5.</li><li>A = 0.80 turns it 2π, a full turn, so P₁ = sin²180° = 0.</li></ol><p><span class="gk">Answer</span> 0.5, 0.5 and 0. P₁ rises to 1 at 0.40 and falls back to 0 at 0.80.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>A qubit has α = −200 MHz. Its designers want the pulse spread to be at most a fifth of |α|. Find the shortest allowed π pulse, and the strength Ω/2π it needs.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>A fifth of |α| is 200 ÷ 5 = 40 MHz.</li><li>By (18), 1 ÷ τ must be at most 40 × 10⁶, so τ is at least 1 ÷ (40 × 10⁶) = 2.5 × 10⁻⁸ s = 25 ns.</li><li>A π pulse of 25 ns needs, by (15), Ω/2π = 1 ÷ (2 × 25 × 10⁻⁹) = 2.0 × 10⁷ Hz = 20 MHz.</li></ol><p><span class="gk">Answer</span> At least 25 ns, with Ω/2π = 20 MHz. That matches the 25 ns pulses of Google's Willow.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>A π/2 pulse gives P₁ = 0.5. Does a pulse three times as long give 3 × 0.5 = 1.5?
+        </p>
+<details><summary class="tag">Show solution</summary><p>No. A chance can never be bigger than 1. Chances don't add. Angles do. Three π/2 pulses turn the arrow 3π ÷ 2, which is 270°. That takes it past the bottom and back up to the middle on the other side, so by (13) P₁ = sin²135° = 0.5 again. Two π/2 pulses make a π pulse with P₁ = 1, and that happens to equal 0.5 + 0.5, which is why the wrong idea is tempting.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>A pulse at exactly f₀₁ turns the qubit's arrow at a steady rate Ω, from 0 at the top toward 1 at the bottom.</li>
+<li>The height is z = cos(Ωt) and P₁ = (1 − z) ÷ 2, which the half-angle rule turns into P₁ = sin²(Ωt ÷ 2).</li>
+<li>A π pulse lasts t<sub>π</sub> = 1 ÷ (2 × Ω/2π) and flips the qubit. A π/2 pulse lasts half as long and makes an even mix.</li>
+<li>A pulse of length τ spreads about 1 ÷ τ in frequency, which must stay well below |α|, so pulses last about 20 to 50 ns.</li>
+<li>A Rabi sweep finds the strength, and a Ramsey test finds the exact frequency from a wobble that repeats every 1 ÷ δ.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Forgetting the half. P₁ = sin²(Ωt ÷ 2), so a half turn, Ωt = π, gives sin²90° = 1.</li>
+<li>Mixing Ω and Ω/2π. Ω is in radians per second, Ω/2π in turns per second, so t<sub>π</sub> = π ÷ Ω = 1 ÷ (2 × Ω/2π).</li>
+<li>Adding chances instead of angles. Pulses add their turns, and the chance comes from the total turn.</li>
+</ul>
+</aside>

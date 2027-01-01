@@ -1,0 +1,26 @@
+---
+title: Programming thousands of qubits with a few wires
+mark: 10
+stamp: Step 10 of 15
+group: The flux qubit, part 2 · Thousands on one chip
+drawings: flux-qubit
+---
+
+<p class="core"><b class="label">Core idea</b>Every qubit and coupler needs its own steady flux setting, tens of thousands in all. A wire to each from room temperature would flood the refrigerator with heat, so D-Wave stores each setting on the chip, in a tiny superconducting memory that a few shared lines can write.</p>
+<div class="prose">
+<p>Each setting is held by an on-chip flux source, a small superconducting loop that stores a whole number of flux quanta. Trapped flux in a superconductor doesn't leak away, so the setting holds steady for the whole run with nothing flowing in from outside.</p>
+<p>To write one, the control system selects it with address lines, the way a spreadsheet cell is picked by its row and column, and pulses flux in or out. In 2010, D-Wave showed 64 flux sources programmed through just 8 digital lines, 6 to address them and 2 for power.</p>
+<p>This is also why programming a problem takes milliseconds while one anneal takes microseconds. Writing thousands of settings through shared lines is slow, so the machine programs once and repeats the anneal many times.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why not just run a wire to every qubit?</p><p>Every wire from room temperature carries heat and electrical noise into the refrigerator. A chip with thousands of qubits, each needing several settings, would need tens of thousands of wires, far more than the refrigerator could cool. Gate-based machines face the same squeeze, which is why several companies, D-Wave among them, are moving control electronics onto cold chips.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Can the settings change during an anneal?</p><p>The stored biases and couplings stay fixed through a run. What changes with time is driven by a few shared analog lines, such as the annealing lines that raise every qubit's hump together.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if a flux source stores the wrong amount?</p><p>That qubit's bias or coupling comes out off, and the chip solves a slightly different problem. Calibration measures how each qubit responds, so the control system knows how many flux quanta each requested h or J needs, and leftover mistakes show up as small control errors.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>In D-Wave's 2010 demonstration, 8 digital control lines programmed 64 on-chip flux sources, a ratio of 8 settings per line.</p></aside>
+<figure data-drawing="fig-10" id="fig-10"><svg viewBox="0 0 680 300" role="img" aria-label="A grid of 64 on-chip flux sources, eight by eight. Address bits along two edges light up to select one source, and two power lines fill it with flux quanta until it holds its setting.">
+        <g id="a10-g"></g>
+        <text id="a10-r1" class="lb-s" x="430" y="120" dominant-baseline="central"></text>
+        <text id="a10-r2" class="lb" x="430" y="144" dominant-baseline="central"></text>
+        <text id="a10-r3" class="lb" x="430" y="168" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><button id="a10-new" type="button">New problem</button></div>
+<ol class="script" hidden><li>A grid of 64 on-chip flux sources, eight by eight.</li><li>Six address bits, three for the row and three for the column, light up in binary to pick one of 64 flux sources.</li><li>The two power lines then push flux quanta (dots) into it until it holds its value, shown by the shade.</li><li>One source is written at a time, which is why programming is slow and anneals are fast.</li></ol>
+<figcaption><strong>What to watch.</strong> Six address bits, three for the row and three for the column, light up in binary to pick one of 64 flux sources. The two power lines then push flux quanta (dots) into it until it holds its value, shown by the shade. One source is written at a time, which is why programming is slow and anneals are fast. The layout is a simplified sketch of the 2010 design.</figcaption></figure>

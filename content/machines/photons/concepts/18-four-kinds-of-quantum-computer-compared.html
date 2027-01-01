@@ -1,0 +1,56 @@
+---
+title: Four kinds of quantum computer compared
+mark: 17
+stamp: Step 17 of 17
+group: Part 2 · Going deeper
+drawings: photons
+---
+
+<p class="core"><b class="label">Core idea</b>Photons are the odd one out. Their qubits fly instead of sitting still, and their two-qubit steps succeed only part of the time, by design. In exchange, they keep their state while they travel, and they come off ordinary chip production lines.</p>
+<div class="prose">
+<p>The other three kinds hold their qubits in place and work on them over and over. Superconducting circuits sit on a chip, and ions and neutral atoms float in traps. A photonic machine makes each qubit and uses it up within nanoseconds, because measuring a photon destroys it. Its memory is however long a photon can travel without being lost.</p>
+<p>Each kind's weak spot comes from how it holds its qubits. Superconducting chips have short memories and need a dilution fridge full of wiring. Ions are accurate but slow. Neutral atoms come in huge numbers but get lost and move slowly. Photons barely interact, so their two-qubit steps depend on measurement and luck, and every lost photon is a lost qubit.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">So which one will win?</p><p>Nobody knows yet, and it may not be just one. Photonics is the biggest bet on manufacturing. If its chips can be made with low enough loss, the factories that could make millions of them already exist. The last post in this series weighs all four against each other.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>The largest photonic machines built to run general programs have about 12 qubits, among them Xanadu's Aurora and Quandela's Belenos, while boson sampling machines have detected over 3,000 photons in one run.</p></aside>
+<figure data-drawing="fig-17" id="fig-17"><svg viewBox="0 0 680 340" role="img" aria-label="Four panels. Superconducting: two circuits on a chip pass a unit of energy back and forth through a coupler. Trapped ions: a line of ions wobbles together while lasers hit two of them. Neutral atoms: two atoms in a row swell into Rydberg atoms and block each other. Photons: photons fly through waveguides into a fusion and are detected.">
+        <rect class="f-panel s-line" x="16" y="12" width="318" height="150" rx="10" stroke-width="1"/>
+        <rect class="f-panel s-line" x="346" y="12" width="318" height="150" rx="10" stroke-width="1"/>
+        <rect class="f-panel s-line" x="16" y="176" width="318" height="150" rx="10" stroke-width="1"/>
+        <rect class="f-panel s-line" x="346" y="176" width="318" height="150" rx="10" stroke-width="1"/>
+        <text class="lb-s" x="30" y="32" dominant-baseline="central">Superconducting</text>
+        <text class="lb-xs" x="30" y="50" dominant-baseline="central">circuits printed on a chip</text>
+        <text class="lb-s" x="360" y="32" dominant-baseline="central">Trapped ions</text>
+        <text class="lb-xs" x="360" y="50" dominant-baseline="central">charged atoms held by electric fields</text>
+        <text class="lb-s" x="30" y="196" dominant-baseline="central">Neutral atoms</text>
+        <text class="lb-xs" x="30" y="214" dominant-baseline="central">uncharged atoms held by spots of light</text>
+        <text class="lb-s" x="360" y="196" dominant-baseline="central">Photons</text>
+        <text class="lb-xs" x="360" y="214" dominant-baseline="central">particles of light flying through waveguides</text>
+        <g id="p17-sc"></g>
+        <g id="p17-ion"></g>
+        <g id="p17-na"></g>
+        <g id="p17-ph"></g>
+        <text class="lb-xs" x="175" y="146" text-anchor="middle" dominant-baseline="central">a gate swaps energy through a coupler</text>
+        <text class="lb-xs" x="505" y="146" text-anchor="middle" dominant-baseline="central">a gate uses the ions' shared wobble</text>
+        <text class="lb-xs" x="175" y="312" text-anchor="middle" dominant-baseline="central">a gate uses atoms that swell and block each other</text>
+        <text class="lb-xs" x="505" y="312" text-anchor="middle" dominant-baseline="central">a fusion interferes photons, then measures them</text>
+      </svg>
+<ol class="script" hidden><li>Four panels.</li><li>Superconducting: two circuits on a chip pass a unit of energy back and forth through a coupler.</li><li>Trapped ions: a line of ions wobbles together while lasers hit two of them.</li><li>Neutral atoms: two atoms in a row swell into Rydberg atoms and block each other.</li><li>Photons: photons fly through waveguides into a fusion and are detected.</li></ol>
+<figcaption><strong>What to watch.</strong> Each panel shows what holds the qubit and how two qubits are made to interact. On the chip, a unit of energy (gold) swaps between two circuits through a coupler. The ions wobble together, and lasers (orange) use that shared wobble. Two neutral atoms swell into Rydberg atoms (purple), and each blocks its neighbor. Photons fly through waveguides into a fusion, where detectors catch them.</figcaption></figure>
+<div class="cmp-wrap">
+<table class="cmp cmp4">
+<thead><tr><th scope="col"></th><th scope="col">Superconducting</th><th scope="col">Trapped ions</th><th scope="col">Neutral atoms</th><th scope="col">Photons</th></tr></thead>
+<tbody>
+<tr><th scope="row">What a qubit is</th><td>A circuit printed on a chip</td><td>A single charged atom</td><td>A single uncharged atom</td><td>A single photon in a pair of waveguides</td></tr>
+<tr><th scope="row">Are the qubits identical?</th><td>No, each one needs calibrating</td><td>Yes, set by nature</td><td>Yes, though each spot of light shifts them slightly</td><td>Nearly, if the sources are well matched</td></tr>
+<tr><th scope="row">Held in place by</th><td>Wiring on the chip</td><td>Flipping electric fields</td><td>Spots of laser light</td><td>Nothing, since the photons fly through waveguides and fiber</td></tr>
+<tr><th scope="row">Kept cold by</th><td>A dilution fridge at 0.01 K</td><td>Lasers; the chamber is at room temperature or about 4 to 15 K</td><td>Lasers; the glass box is usually at room temperature</td><td>The light needs no cooling; the detectors sit at about 2 to 4 K</td></tr>
+<tr><th scope="row">Two-qubit gate time</th><td>Tens of nanoseconds</td><td>Tens to hundreds of microseconds</td><td>A few hundred nanoseconds, plus hundreds of microseconds for any move</td><td>Nanoseconds, but a basic fusion succeeds only 50% of the time, or 75% boosted</td></tr>
+<tr><th scope="row">Memory</th><td>Around 100 µs</td><td>Seconds to minutes</td><td>About 1 to 13 seconds</td><td>None while waiting; each microsecond in fiber loses about 1% of photons</td></tr>
+<tr><th scope="row">Best two-qubit accuracy</th><td>About 99.7% to 99.9%</td><td>99.92% on Helios; above 99.99% on IonQ prototypes</td><td>99.85% (Harvard and MIT, 2026)</td><td>99.22% for fusions with no photon lost (PsiQuantum)</td></tr>
+<tr><th scope="row">Which qubits can interact</th><td>Neighbors only</td><td>Any pair</td><td>Atoms within about 10 µm, so any pair after a move</td><td>Any photons whose paths can be brought together, even on different chips</td></tr>
+<tr><th scope="row">Qubits per machine today</th><td>About 100 to 156</td><td>98 on Helios</td><td>256 on Aquila, about 1,200 on Atom Computing's machines, 6,100 held in a lab</td><td>About 12 in general-purpose machines; over 3,000 photons in boson sampling</td></tr>
+<tr><th scope="row">Biggest weak spot</th><td>Short memory and heavy wiring</td><td>Slow gates and slow ion moves</td><td>Lost atoms and slow pictures and moves</td><td>Photon loss and two-qubit steps that often fail</td></tr>
+</tbody>
+</table>
+</div>

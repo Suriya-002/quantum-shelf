@@ -1,0 +1,30 @@
+---
+title: Superconductivity, electricity with zero resistance
+mark: 4
+stamp: Lesson 4
+group: Chapter 2 · Superconductivity and tunneling
+drawings: superconducting/kit superconducting/l4
+---
+
+<div class="partline">
+<p class="label">Chapter 2</p>
+<h2>Superconductivity and tunneling</h2>
+<p>Two pieces of physics make the qubit possible. Below a certain temperature some metals carry current with no loss at all, and a particle's wave can leak through a wall it could never climb.</p>
+</div>
+<p class="lede">The qubit is a circuit whose current sloshes back and forth. In ordinary metal every slosh would lose a little energy as heat, and the qubit would fade almost at once. This lesson shows why a superconductor loses exactly nothing, and why a qubit's tiny photon is far too small to break the electron pairs that carry its current.</p>
+<p class="label">The idea in plain words</p>
+<p>Electricity in a wire is a flow of electrons, tiny particles with an electric charge. Picture water pushed through a pipe full of pebbles. The water keeps bumping into the pebbles, and every bump wastes a little of the push as heat. In a metal the pebbles are the metal's own atoms, and the waste is called resistance. It is the reason your phone charger gets warm.</p>
+<p>For a qubit, every bump is worse than wasted energy. It is a disturbance, and the qubit's fragile state can't survive disturbances.</p>
+<p>Some metals, aluminum among them, change completely below a certain temperature, called the critical temperature. Their electrons join up in pairs, called Cooper pairs, and all the pairs move together in perfect step, as one single wave. The atoms can't knock them around one at a time, so nothing slows them down, and the resistance drops to exactly zero. This is superconductivity. Slide the temperature in the picture below past aluminum's critical temperature, 1.2 K, and watch the bumping stop.</p>
+<figure data-drawing="fig-L4-m" id="fig-L4-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 290" role="img" aria-label="Inside an aluminum wire, a grid of atoms with electrons moving among them. Above the critical temperature of 1.2 kelvin, single electrons bump into the atoms and each hit makes an atom flash orange. Below it, electrons travel in pairs that glide between the rows of atoms without hitting anything. A graph beside it shows the resistance staying at 1 ohm above 1.2 kelvin and dropping to exactly 0 below."><g id="L4m-g"></g></svg><div class="ctrl">
+<label for="L4m-T">Temperature</label>
+<input id="L4m-T" max="3" min="0.1" step="0.1" type="range" value="1.8"/>
+<output for="L4m-T" id="L4m-To">1.8 K</output>
+</div><div class="live"><b id="L4m-r1"></b> <span id="L4m-r2"></span> </div>
+<ol class="script" hidden><li>Inside an aluminum wire, a grid of atoms with electrons moving among them.</li><li><b>2.6 K is above aluminum’s Tc of 1.2 K, so electrons bump into the atoms and R = 1 Ω.</b> With 1 mA flowing, P = I²R = (0.001)² × 1 = 1 µW turns into heat. Each orange flash is an atom being shaken.</li><li>Just above Tc the resistance hardly changes with temperature, because flaws in the metal set it.</li><li>At Tc it drops straight to zero, and the single electrons give way to pairs that move in step. <b>0.6 K is below Tc = 1.2 K, so the electrons pair up and glide, and R = 0 exactly.</b> With 1 mA flowing, P = I²R = (0.001)² × 0 = 0. Nothing gets hit and no heat is made.</li></ol>
+<figcaption><strong>What to watch.</strong> The wire in this picture has a resistance of 1 Ω above Tc and carries 1 mA, the numbers of Worked example 1. Just above Tc the resistance hardly changes with temperature, because flaws in the metal set it. At Tc it drops straight to zero, and the single electrons give way to pairs that move in step.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Is the resistance really zero, or only very, very small?</p>
+<p>As far as anyone can measure, it is zero. The best tests start a current in a superconducting ring and watch it for a long time. No fading has ever been seen, and the measurements show any fading would take at least 100,000 years. For a qubit this means its current loses nothing to resistance. Qubits still lose their energy in other ways, through tiny flaws in surfaces and broken pairs, and <a href="concepts-17.html">Lesson 13</a> covers those.</p>
+</aside>

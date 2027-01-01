@@ -1,0 +1,33 @@
+---
+title: What "topological" means
+mark: 2
+stamp: Step 2 of 17
+group: Part 1 · The idea
+drawings: topological
+---
+
+<p class="core"><b class="label">Core idea</b>A topological property is one you can't change by stretching or bending, only by cutting or gluing. Such properties are whole numbers, so small disturbances can't nudge them a little.</p>
+<div class="prose">
+<p>Topology is the math of shapes that ignores distances. A coffee mug and a donut count as the same shape, because each has exactly one hole, and you could reshape one into the other without tearing anything. The number of holes can be 0, 1, 2 and so on. There's no such thing as 1.01 holes, so no small push can change it.</p>
+<p>Here's the version that matters for qubits. Put a rubber band around a peg. You can wiggle the band and stretch it, and it still goes around the peg exactly once. The only way to change that count is to cut the band and tie it again somewhere else.</p>
+<p>Physicists found in the 1970s and 1980s that some materials have properties like this. The way their electrons are arranged carries a whole-number count, and the count can change only if the material's energy gap closes, which is the electronic version of cutting the band. In a topological qubit, the stored bit is tied to such a count. Step 6 shows the count for the kind of wire Microsoft builds.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">What's the energy gap?</p><p>The smallest amount of energy that can disturb the material's electrons at all. Below that amount, nothing can happen to them, so a cold material with a large gap sits still. A topological state is protected only as long as its gap stays open.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does topological mean the qubit can never fail?</p><p>No. It means small, local disturbances can't change it. Big ones can, like heating the chip until heat swamps the gap, or changing the field so much that the wire leaves its topological state. An electron arriving from outside also flips the bit (step 7).</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>The 2016 Nobel Prize in Physics went to three theorists for discovering topological phases of matter, in work done in the 1970s and 1980s.</p></aside>
+<figure data-drawing="fig-2" id="fig-2"><svg viewBox="0 0 680 270" role="img" aria-label="Two wiggling rubber bands. The left one goes around a peg, and its count stays at 1 however much it wiggles. The right one doesn't go around its peg, and its count stays at 0. A button cuts the left band, slides it off the peg and ties it again.">
+        <rect class="f-panel s-line" x="16" y="12" width="318" height="246" rx="10" stroke-width="1"/>
+        <rect class="f-panel s-line" x="346" y="12" width="318" height="246" rx="10" stroke-width="1"/>
+        <text class="lb-s" x="30" y="34" dominant-baseline="central">Goes around the peg</text>
+        <text class="lb-s" x="360" y="34" dominant-baseline="central">Doesn't go around</text>
+        <path id="t2-b1" class="s-heat" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <path id="t2-b2" class="s-heat" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle class="f-ink2" cx="175" cy="140" r="7"/>
+        <circle class="f-ink2" cx="628" cy="140" r="7"/>
+        <text class="lb-xs" x="175" y="160" text-anchor="middle" dominant-baseline="central">peg</text>
+        <text class="lb-xs" x="628" y="160" text-anchor="middle" dominant-baseline="central">peg</text>
+        <text id="t2-r1" class="lb-s" x="30" y="236" dominant-baseline="central"></text>
+        <text id="t2-r2" class="lb-s" x="360" y="236" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><button id="t2-cut" type="button">Cut and re-tie</button><label for="t2-v">Wiggle</label><input id="t2-v" max="1" min="0" step="0.01" type="range" value="0.5"/><output for="t2-v" id="t2-out">medium</output></div>
+<ol class="script" hidden><li>Two wiggling rubber bands.</li><li>The left one goes around a peg, and its count stays at 1 however much it wiggles.</li><li>The right one doesn't go around its peg, and its count stays at 0.</li><li>Their shapes change, but the counts stay at 1 and 0.</li><li>Press Cut and re-tie to see the only way a count can change.</li><li>Wraps around the peg once</li></ol>
+<figcaption><strong>What to watch.</strong> The left band goes around a peg, and the right one doesn't. Drag the slider to wiggle the bands harder. Their shapes change, but the counts stay at 1 and 0. Press Cut and re-tie to see the only way a count can change.</figcaption></figure>

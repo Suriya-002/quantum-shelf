@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why spins forget · Silicon spins · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../" data-lesson="Silicon spins, Step 7: Why spins forget" data-path="machines/silicon-spins/concepts-8.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Silicon spins</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Silicon spins</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · How it works</li><li><a href="concepts-1.html"><i>0</i>The whole machine at a glance</a></li><li><a href="concepts-2.html"><i>1</i>What spin is</a></li><li><a href="concepts-3.html"><i>2</i>Why silicon, and why it has to be purified</a></li><li><a href="concepts-4.html"><i>3</i>A pocket for one electron</a></li><li><a href="concepts-5.html"><i>4</i>The qubit is which way the spin points</a></li><li><a href="concepts-6.html"><i>5</i>Turning the spin with microwaves</a></li><li><a href="concepts-7.html"><i>6</i>Reading a spin by turning it into charge</a></li><li><a href="concepts-8.html" aria-current="true"><i>7</i>Why spins forget</a></li><li><a href="concepts-9.html"><i>8</i>Two qubits talk when their electrons overlap</a></li><li><a href="concepts-10.html"><i>9</i>How cold it has to be, and why</a></li><li><a href="concepts-11.html"><i>10</i>Valleys, a problem only silicon has</a></li><li><a href="concepts-12.html"><i>11</i>One full run, start to finish</a></li><li class="heads">Part 2 · Going deeper</li><li><a href="concepts-13.html"><i>12</i>Qubits from a chip factory</a></li><li><a href="concepts-14.html"><i>13</i>Single atoms instead of dots</a></li><li><a href="concepts-15.html"><i>14</i>Holes in germanium, a close cousin</a></li><li><a href="concepts-16.html"><i>15</i>Moving electrons across the chip</a></li><li><a href="concepts-17.html"><i>16</i>The wiring problem</a></li><li><a href="concepts-18.html"><i>17</i>Five kinds of quantum computer compared</a></li><li><a href="concepts-19.html"><i>→</i>Where this leads</a></li><li><a href="concepts-20.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-21.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-22.html"><i></i>Sources for the numbers</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 7 of 17</span>
+<p class="kicker">Concepts</p>
+<h1>Why spins forget</h1>
+<p class="core"><b class="label">Core idea</b>A spin forgets when stray fields make its wobble speed drift, so its timing slips away from the machine's clock. Purified silicon removes most of the magnetic drift. Echo pulses undo much of what's left.</p>
+<div class="prose">
+<p>A qubit in superposition keeps time by its wobble. If the wobble speeds up or slows down even slightly, the qubit's arrow drifts ahead or behind, and after a while nobody can say where it points. That loss of timing is called dephasing, and it's how spin qubits usually forget.</p>
+<p>With silicon-29 mostly gone, the biggest source of drift is electric. Defects in the insulating layers trap and release electrons at random, so the electric field around each dot flickers. That nudges the electron slightly within its pocket, and because the micromagnet's field varies across the chip, the spin then feels a slightly different magnetic field and its wobble shifts.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">How can electric noise disturb something magnetic?</p><p>Through the electron's position. The field from a micromagnet is stronger in some spots than others, so when electric jitter moves the electron a tiny bit, the field it feels changes too. Electric fields also shift the spin's frequency slightly by changing how the electron sits in the crystal.</p></aside>
+<p>Much of the drift is slow, so an echo can cancel it. Halfway through, a pulse flips every spin over. Whatever made a spin run ahead in the first half now makes it fall behind by the same amount, and the spins realign at the end. Repeating the flip many times stretches the memory further.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">How long does a spin remember?</p><p>In purified silicon, a quantum-dot spin keeps its timing for about 100 microseconds on its own and tens of milliseconds with echoes. A spin on a single phosphorus atom does far better (step 13).</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Do spins also flip on their own?</p><p>Rarely. A spin-up electron can drop to spin down by handing its energy to vibrations of the crystal, but in silicon this usually takes milliseconds to seconds. Losing timing happens much sooner, so that's the limit that matters.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>In purified silicon, a quantum-dot spin kept its timing for 120 microseconds on its own and 28 milliseconds with echo pulses (UNSW, 2014).</p></aside>
+<figure data-scene="drawing" data-drawing="fig-7" id="fig-7"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 290" role="img" aria-label="Left: ten purple arrows seen from above, ten repeats of one qubit with slightly different wobble speeds. Without an echo they fan out. With an echo, a flip halfway makes them realign. Right: a chart of the signal over time for both cases.">
+        <circle class="s-ink3" cx="170" cy="140" r="96" fill="none" stroke-width="1"/>
+        <circle id="q7-fl" class="s-heat" cx="170" cy="140" r="102" fill="none" stroke-width="4" opacity="0"/>
+        <g id="q7-arr"></g>
+        <text class="lb-xs" x="170" y="256" text-anchor="middle" dominant-baseline="central">ten repeats, seen from above</text>
+        <text class="lb-xs" x="330" y="42" dominant-baseline="central">signal left</text>
+        <line class="s-ink3" x1="330" y1="54" x2="330" y2="222" stroke-width="1"/>
+        <line class="s-ink3" x1="330" y1="222" x2="640" y2="222" stroke-width="1"/>
+        <line id="q7-fm" class="s-heat" y1="54" y2="222" stroke-width="1.2" stroke-dasharray="4 4" opacity="0"/>
+        <text id="q7-fml" class="lb-xs tc-heat" y="64" text-anchor="middle" dominant-baseline="central" opacity="0">flip</text>
+        <path id="q7-c0" class="s-ink3" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+        <path id="q7-c1" class="s-violet" fill="none" stroke-width="2.2"/>
+        <line id="q7-mk" class="s-gold" y1="54" y2="222" stroke-width="2"/>
+        <text class="lb-xs" x="485" y="240" text-anchor="middle" dominant-baseline="central">time →</text>
+        <line class="s-ink3" x1="340" y1="268" x2="360" y2="268" stroke-width="2" stroke-dasharray="5 4"/>
+        <text class="lb-xs" x="366" y="268" dominant-baseline="central">no echo</text>
+        <line class="s-violet" x1="440" y1="268" x2="460" y2="268" stroke-width="2.2"/>
+        <text class="lb-xs" x="466" y="268" dominant-baseline="central">with an echo</text>
+      </svg></div></div></div></div><div class="ctrl"><button aria-pressed="true" id="q7-no" type="button">No echo</button><button aria-pressed="false" id="q7-ec" type="button">With echo</button></div><div class="live"><span id="q7-status"></span> </div>
+<ol class="script" hidden><li>Left: ten purple arrows seen from above, ten repeats of one qubit with slightly different wobble speeds.</li><li>Without an echo, the arrows keep fanning out and the signal fades. The timing is lost. Measuring now would give a coin flip.</li><li>Each repeat wobbles at a slightly different speed, so the arrows fan out.</li><li>The flip turns every arrow over, so the fast ones now trail behind.</li><li>The fast ones catch up, and the arrows realign.</li><li>Most of the signal is back. Slow random noise took the rest.</li></ol>
+<figcaption><strong>What to watch.</strong> The ten purple arrows are ten repeats of the same qubit, each with a slightly different wobble speed. Without an echo they fan out, and the signal on the chart decays. With an echo, a flip halfway through (orange flash) makes them realign at the end, and most of the signal comes back.</figcaption></figure>
+<div class="pager"><a class="btn slab" href="concepts-7.html">Step 6: Reading a spin by turning it into charge</a><a class="btn go slab" href="concepts-9.html">Step 8: Two qubits talk when their electrons overlap <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/silicon-spins.js?v=73e818a7"></script>
+</body>
+</html>

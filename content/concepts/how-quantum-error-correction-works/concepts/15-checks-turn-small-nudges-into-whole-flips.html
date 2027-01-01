@@ -1,0 +1,36 @@
+---
+title: Checks turn small nudges into whole flips
+mark: 14
+stamp: Step 14 of 26
+group: Part 3 · Why qubits need something new
+drawings: qec
+---
+
+<p class="core"><b class="label">Core idea</b>Real mistakes are usually small nudges. When a check is measured, a nudge snaps one of two ways. Usually it vanishes completely. Once in a while it becomes a whole flip, which the code already knows how to fix.</p>
+<div class="prose">
+<p>After a nudge, the state is mostly the correct state plus a small amount of the flipped state, as step 13 showed. The check asks one question, "flipped or not?"</p>
+<p>The chance rule from step 10 answers it. The check says "flipped" with a chance equal to that small amount squared. If it says "not flipped," the state snaps all the way back to correct, and the nudge is simply gone. If it says "flipped," the state becomes exactly the flipped version, a clean whole mistake that the code fixes in the usual way.</p>
+<p>This is why codes built from yes-or-no checks can fix mistakes of any size and direction. Measuring the checks turns smooth drifting into rare, whole, countable flips.</p>
+<aside class="derive"><b class="label">Work it out</b><p class="q">How often a nudge becomes a flip</p>
+<ol>
+<li>Call the small amount of the flipped state ε, the Greek letter epsilon. The rest of the state is almost entirely the correct one.</li>
+<li>By the squaring rule, the check finds "flipped" with chance ε × ε = ε².</li>
+</ol>
+<p class="formula">chance a nudge becomes a whole flip = ε²</p>
+<ol start="3">
+<li>For ε = 0.1, that's 0.01, so a whole flip happens 1% of the time.</li>
+<li>For ε = 0.03, it's 0.0009, about once in 1,100 checks.</li>
+<li>The rest of the time the check says "not flipped," and the state is exactly right again, with nothing left to fix.</li>
+</ol>
+</aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Where does the rest of the nudge go?</p><p>It disappears. Measuring forces a choice, and after the choice the state is exactly one of the two options. It's the same snapping that makes looking at a qubit dangerous, put to work on our side.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if nudges keep piling up between checks?</p><p>A nudge that grows for longer becomes a bigger ε, and the chance of a whole flip grows as ε². That's why checks run all the time, about once a microsecond on superconducting chips. Frequent checks keep every nudge small.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>A nudge of size 0.1 turns into a whole flip only 1% of the time. The other 99% of the time, the check makes the nudge vanish.</p></aside>
+<figure class="red" data-drawing="fig-8" id="fig-8"><svg viewBox="0 0 680 300" role="img" aria-label="A slider sets the size of a small nudge. Each check is drawn as a dot in a growing strip, green when the nudge snapped back to correct and red when it became a whole flip that then got fixed. A counter compares the share of red dots with the formula, the nudge size squared.">
+        <g id="a8-g"></g>
+        <text id="a8-r1" class="lb-s" x="40" y="262" dominant-baseline="central"></text>
+        <text id="a8-r2" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="a8-v">Nudge size ε</label><input id="a8-v" max="0.5" min="0.02" step="0.01" type="range" value="0.2"/><output for="a8-v" id="a8-out">0.20</output></div>
+<ol class="script" hidden><li>A slider sets the size of a small nudge.</li><li>Each round, the arrow on the left gets nudged by ε, then a check snaps it. Most rounds it snaps back to correct (green).</li><li>Now and then it snaps into a whole flip (red), which gets fixed.</li><li>The counter compares the share of red rounds with ε².</li><li>Shrink the nudge and red rounds get much rarer, because squaring a small number makes it far smaller.</li></ol>
+<figcaption><strong>What to watch.</strong> Each round, the arrow on the left gets nudged by ε, then a check snaps it. Most rounds it snaps back to correct (green). Now and then it snaps into a whole flip (red), which gets fixed. The counter compares the share of red rounds with ε². Shrink the nudge and red rounds get much rarer, because squaring a small number makes it far smaller.</figcaption></figure>

@@ -1,0 +1,48 @@
+---
+title: The timing drifts
+mark: 4
+stamp: Step 4 of 26
+group: Part 1 · Why qubits make mistakes
+drawings: qec
+---
+
+<p class="core"><b class="label">Core idea</b>Inside a mix of 0 and 1, the two parts keep a rhythm called the phase, which turns at the qubit's frequency. If that frequency wobbles even slightly, the phase drifts away from where the computer expects it. How long the phase lasts is called T2.</p>
+<div class="prose">
+<p>A qubit can hold some of 0 and some of 1 at the same time, a mix that step 10 draws as an arrow. Think of the two parts as two runners on a circular track. The phase is how far apart they are. The computer keeps time with its own clock and expects the gap between them to be exactly right whenever it looks.</p>
+<p>If the qubit's frequency is slightly off, the gap grows or shrinks a little each moment. After a while the phase sits somewhere unexpected. That's called a phase error, and step 13 shows why it matters even though measuring 0 or 1 can't see it.</p>
+<p>The frequency wobbles because the qubit feels its surroundings. Tiny magnetic specks on metal surfaces shift superconducting qubits, and stray electric charges shift spin qubits. Ions and atoms feel noise in their lasers and in the magnetic field around them.</p>
+<p>A phase drift needs no energy at all, which makes it common. Anything that nudges the frequency even briefly leaves a mark.</p>
+<aside class="derive"><b class="label">Work it out</b><p class="q">How fast the phase drifts, and how much it hurts</p>
+<ol>
+<li>Say the frequency is off by δf cycles per second, read "delta f." Then the phase slips δf full turns every second, and after time t it has slipped δf × t turns.</li>
+</ol>
+<p class="formula">phase slip = 360° × δf × t</p>
+<ol start="2">
+<li>An example. Off by 1,000 cycles per second for 100 microseconds is 1,000 × 0.0001 = 0.1 turn, which is 36°.</li>
+<li>To see the harm, draw the phase as a hand on a dial. Plus, at 0°, means the two parts are in step, and minus, at 180°, means they're exactly out of step. The hand's shadow on the plus-minus line is called cos φ, read "cosine of phi." It's 1 at plus and −1 at minus. The chance of reading minus is how far the shadow has moved, out of the full distance of 2.</li>
+</ol>
+<p class="formula">chance of a phase flip = (1 − cos φ) ÷ 2</p>
+<ol start="4">
+<li>At 36°, cos φ = 0.81, so the chance is 0.095, almost 10%. At 18°, it's 0.024. Halve the slip and the chance drops about four times. Small errors hurt in proportion to their square, a pattern that keeps coming back.</li>
+<li>Real wobbles are random, nudging the phase forward or back at every moment. Take two nudges of size s. The totals can be 2s, 0, 0 or −2s, and their squares average 2s². After n nudges the squares average n × s², so the typical slip is s × √n.</li>
+</ol>
+<p class="formula">typical slip after n random nudges = s × √n</p>
+<ol start="6">
+<li>The chance of a flip goes like the slip squared, which grows like n. So it grows in step with time, just like energy loss in step 2. In fact the dial's average shadow shrinks like e<sup>−t ÷ T2</sup>, the same curve as in step 2, and that's what defines T2. Step 2's shortcut then gives the chance of a phase flip after a short wait.</li>
+</ol>
+<p class="formula">chance of a phase flip after a short wait t ≈ t ÷ (2 × T2)</p>
+<ol start="7">
+<li>Losing energy also scrambles the phase, so T2 can never be longer than 2 × T1.</li>
+</ol>
+</aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">What's the difference between T1 and T2?</p><p>T1 is how long the energy lasts. T2 is how long the rhythm between the 0 part and the 1 part lasts. A drop from 1 to 0 ruins the rhythm too, so T2 is at most twice T1, and on many qubits it's shorter.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the frequency is off by the same amount for the whole run?</p><p>Then the slip grows steadily, and a trick called a spin echo can undo it. Halfway through, the machine flips the qubit over, so the part that was running ahead falls behind. By the end the slip has unwound itself. Erwin Hahn discovered echoes in 1950. Fast wobbles that keep changing can't be undone this way.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>In a 2021 test, a single trapped ion's phase faded so slowly that researchers estimated it would last over an hour. Nuclear-spin qubits in neutral atoms have held theirs for about 40 seconds, in 2022. Superconducting qubits hold it for tens of microseconds up to about a millisecond.</p></aside>
+<figure class="red" data-drawing="fig-e3" id="fig-e3"><svg viewBox="0 0 680 300" role="img" aria-label="A dial with plus on the right and minus on the left. Many hands, one per run of an experiment, start at plus and fan out as the qubit's frequency wobbles. A plot shows how often a check would find a phase flip. Buttons pick slow or fast wobbles and turn on an echo halfway through.">
+        <g id="e3-g"></g>
+        <text id="e3-r1" class="lb-s" x="40" y="262" dominant-baseline="central"></text>
+        <text id="e3-r2" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><span aria-label="Kind of wobble" class="grp" role="group"><button aria-pressed="true" id="e3-k0" type="button">Slow wobble</button><button aria-pressed="false" id="e3-k1" type="button">Fast wobble</button></span><button aria-pressed="false" id="e3-e" type="button">Echo halfway</button><label for="e3-v">Wobble size</label><input id="e3-v" max="5" min="0.5" step="0.1" type="range" value="2"/><output for="e3-v" id="e3-out">2.0 kHz</output></div>
+<ol class="script" hidden><li>Each hand is one run of the same experiment, and all of them start at plus.</li><li>Either way the hands fan out, and the curve shows how often a check would now find a phase flip, rising toward a coin toss at 50%.</li><li>After 100 µs, a check would find a phase flip 26% of the time.</li><li>Turn on the echo to flip every hand halfway. Slow wobbles unwind by the end, and fast ones don't.</li></ol>
+<figcaption><strong>What to watch.</strong> Each hand is one run of the same experiment, and all of them start at plus. Pick slow wobbles, where each run's frequency is off by its own fixed amount, or fast wobbles, where the phase takes random steps. Either way the hands fan out, and the curve shows how often a check would now find a phase flip, rising toward a coin toss at 50%. Turn on the echo to flip every hand halfway. Slow wobbles unwind by the end, and fast ones don't.</figcaption></figure>

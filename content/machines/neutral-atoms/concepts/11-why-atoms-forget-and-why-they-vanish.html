@@ -1,0 +1,59 @@
+---
+title: Why atoms forget, and why they vanish
+mark: 10
+stamp: Step 10 of 17
+group: Part 1 · How it works
+drawings: neutral-atoms
+---
+
+<p class="core"><b class="label">Core idea</b>A neutral-atom qubit can fail in two ways. Its state can slowly blur, mostly because the tweezer light makes each atom's qubit tick at a slightly different rate. Or the atom can vanish outright, knocked out of its shallow trap by a stray gas molecule.</p>
+<div class="prose">
+<p>The tweezer light shifts the atom's two qubit levels by slightly different amounts, and how much depends on how bright the light is where the atom sits. A colder atom stays near the bright center while a warmer one swings out toward the dimmer edges, so each atom's qubit ticks at a slightly different rate. Over time their arrows drift apart, much like the spreading arrows in step 9 of the ion guide.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">The atoms are identical. Why would they tick at different rates?</p><p>The atoms are identical, but their surroundings aren't. Each one moves around inside its spot of light with a slightly different energy, so each sees a slightly different average brightness. The difference comes from the light around each atom.</p></aside>
+<p>Machines undo most of this drift with an echo. Halfway through, a pulse flips every qubit over. An atom that was ticking fast and had pulled ahead is now behind by the same amount, and as it keeps ticking fast it catches up exactly. Think of runners on a track who all turn around when a whistle blows. The fastest runner went farthest, but also comes back fastest, so everyone reaches the start line together.</p>
+<p>Repeated echoes keep qubits going for seconds. Some machines also pick a tweezer color that shifts both levels by the same amount, called a magic wavelength, or use nuclear-magnet qubits that the light barely shifts at all.</p>
+</div>
+<figure data-drawing="fig-10" id="fig-10"><svg viewBox="0 0 680 296" role="img" aria-label="Left: 24 arrows, one per qubit, fan out because each ticks at a slightly different rate, and their average shrinks. With an echo, a flip at the halfway point brings them back together. Right: a chart of the average arrow length over time, with and without the echo.">
+        <text class="lb-s" x="170" y="18" text-anchor="middle" dominant-baseline="central">24 qubits, one arrow each</text>
+        <circle class="s-ink3" cx="170" cy="132" r="74" fill="none" stroke-width="1"/>
+        <circle id="n10-flash" class="s-violet" cx="170" cy="132" r="84" fill="none" stroke-width="5" opacity="0"/>
+        <g id="n10-arr"></g>
+        <line id="n10-av" class="s-ice-strong" x1="170" y1="132" x2="236" y2="132" stroke-width="3.5" stroke-linecap="round"/>
+        <circle id="n10-avt" class="f-ice-strong" cx="236" cy="132" r="4"/>
+        <text class="lb" x="170" y="226" text-anchor="middle" dominant-baseline="central">thick arrow: their average</text>
+        <text class="lb-s" x="360" y="24" dominant-baseline="central">Average arrow length</text>
+        <line class="s-ink3" x1="360" y1="50" x2="360" y2="230" stroke-width="1"/>
+        <line class="s-ink3" x1="360" y1="230" x2="640" y2="230" stroke-width="1"/>
+        <text class="lb-m" x="352" y="60" text-anchor="end" dominant-baseline="central">100%</text>
+        <text class="lb-m" x="352" y="230" text-anchor="end" dominant-baseline="central">0%</text>
+        <line class="s-violet" x1="500" y1="50" x2="500" y2="230" stroke-width="1" stroke-dasharray="3 4" opacity="0.6"/>
+        <text class="lb" x="506" y="46" dominant-baseline="central">echo pulse</text>
+        <path id="n10-r0" class="s-ink3" fill="none" stroke-width="1" stroke-dasharray="3 3"/>
+        <path id="n10-r1" class="s-ink3" fill="none" stroke-width="1" stroke-dasharray="3 3"/>
+        <text class="lb" x="636" y="74" text-anchor="end" dominant-baseline="central">with echo</text>
+        <text class="lb" x="636" y="246" text-anchor="end" dominant-baseline="central">no echo</text>
+        <path id="n10-line" class="s-ice" fill="none" stroke-width="2.2"/>
+        <text class="lb" x="360" y="246" dominant-baseline="central">time →</text>
+      </svg><div class="ctrl"><button aria-pressed="false" id="n10-echo" type="button">Echo: off</button></div><div class="live"><span id="n10-status"></span> </div>
+<ol class="script" hidden><li>Each of the 24 arrows is one atom's qubit, ticking at a slightly different rate.</li><li>Without an echo, they fan out and their average (the thick arrow) shrinks. No echo. Average arrow length: 5%.</li><li>Echo on. Average arrow length: 22%.</li><li>With an echo, a flip at the halfway point (the purple flash) sends them back together. Echo on. Average arrow length: 86%.</li></ol>
+<figcaption><strong>What to watch.</strong> Each of the 24 arrows is one atom's qubit, ticking at a slightly different rate. Without an echo, they fan out and their average (the thick arrow) shrinks. With an echo, a flip at the halfway point (the purple flash) sends them back together. The arrows show one after the other, and the button switches between the two.</figcaption></figure>
+<div class="prose">
+<p>The second problem is special to neutral atoms. The tweezer's bowl is very shallow, so a single collision with a leftover gas molecule knocks the atom out. In a good room-temperature vacuum, an atom lasts from tens of seconds to a few minutes on average before this happens, and the best arrays do far better.</p>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Why do ions survive gas collisions when neutral atoms don't?</p><p>Depth. An ion trap's bowl is around a million times deeper than a tweezer's, so a hit from a gas molecule usually just warms the ion up, and the cooling lasers calm it down again. A tweezer is so shallow that almost any hit sends the atom flying.</p></aside>
+<p>When an atom vanishes, its qubit and all the information in it are gone. That's a different kind of error from a qubit drifting to the wrong state, and machines have to notice it and replace the atom (steps 13 and 14).</p>
+<aside class="edge"><b class="label">Edge case</b><p class="q">If 3,000 atoms each last about 30 seconds, how often does one vanish?</p><p>About 100 times a second. Even with Caltech's 23-minute average, a 6,100-atom array loses about 4 atoms every second. For a long program that's far too many to ignore, which is why refilling (step 13) and error correction that handles missing atoms (step 14) matter so much.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">So does the room-temperature box cause problems after all?</p><p>A little. Warm glass gives off infrared light that can nudge Rydberg atoms and shorten their lives. Leftover gas also sticks to very cold walls, so a box cooled to about 4 K keeps a better vacuum, and one group kept atoms in tweezers for about 6,000 seconds this way. That's why some newer machines cool the box even though the atoms themselves don't need it.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Caltech's cesium qubits held their state for about 12.6 seconds, and the atoms stayed in their tweezers for about 23 minutes on average, both records for an array that size.</p></aside>
+<figure data-drawing="fig-10b" id="fig-10b"><svg viewBox="0 0 680 290" role="img" aria-label="An array of 96 atoms with gas molecules drifting past. Now and then a molecule hits an atom and knocks it out of its tweezer, leaving an empty spot. Counters show how many atoms are left and how many a larger array would lose each second.">
+        <defs><clipPath id="n10b-clip"><rect x="40" y="16" width="600" height="212" rx="10"/></clipPath></defs>
+        <rect class="f-panel s-line" x="40" y="16" width="600" height="212" rx="10" stroke-width="1"/>
+        <g id="n10b-sites"></g>
+        <g clip-path="url(#n10b-clip)"><g id="n10b-atoms"></g><g id="n10b-gas"></g></g>
+        <text id="n10b-left" class="lb-s" x="40" y="252" dominant-baseline="central">Atoms left: 96 of 96</text>
+        <text id="n10b-time" class="lb" x="40" y="276" dominant-baseline="central">Elapsed: 0 s</text>
+        <text id="n10b-rate" class="lb" x="640" y="252" text-anchor="end" dominant-baseline="central"></text>
+        <text id="n10b-note" class="lb" x="640" y="276" text-anchor="end" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="n10b-life">How long an atom lasts</label><input id="n10b-life" max="4" min="0" step="1" type="range" value="1"/><output for="n10b-life" id="n10b-out">30 s</output><button id="n10b-refill" type="button">Refill</button></div>
+<ol class="script" hidden><li>An array of 96 atoms with gas molecules drifting past.</li><li>Now and then a molecule hits an atom and knocks it out of its tweezer, leaving an empty spot.</li><li>Change how long an atom lasts on average and watch how fast the array empties.</li><li>At this lifetime, a 3,000-atom array loses about one atom every 2 seconds and a 6,100-atom array loses about one atom every 1 seconds</li></ol>
+<figcaption><strong>What to watch.</strong> Gray dots are leftover gas molecules. Now and then one hits an atom and knocks it out of its tweezer for good. Change how long an atom lasts on average and watch how fast the array empties. The clock runs at real speed, and the array refills itself when it gets too empty.</figcaption></figure>

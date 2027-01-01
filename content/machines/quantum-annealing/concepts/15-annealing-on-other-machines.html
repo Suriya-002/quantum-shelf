@@ -1,0 +1,26 @@
+---
+title: Annealing on other machines
+mark: 14
+stamp: Step 14 of 16
+group: Quantum annealing, part 2 · Running it on a real machine
+drawings: annealing
+---
+
+<p class="core"><b class="label">Core idea</b>Annealing isn't tied to D-Wave's hardware. Neutral-atom and gate-based machines can both run versions of it. A fully general form, adiabatic quantum computing, is as powerful as gate-based computing.</p>
+<div class="prose">
+<p><strong>Neutral atoms.</strong> In 2022, a Harvard and QuEra team used up to 289 atoms, excited into large Rydberg states by lasers, to tackle the maximum independent set problem, a cousin of Max-Cut. They changed the lasers slowly in an annealing-like sweep and reported a speedup over simulated annealing on the hardest graphs they studied.</p>
+<p><strong>Gate-based machines.</strong> The quantum approximate optimization algorithm, QAOA, proposed in 2014, alternates two kinds of gate layers, one that applies the problem and one that mixes 0 and 1. Together they mimic an anneal chopped into steps. More layers follow a smooth anneal more closely, at the cost of deeper circuits.</p>
+<p><strong>Adiabatic quantum computing.</strong> In 2004, a group of theorists proved that slowly changing the energy of a quantum system can compute anything a gate-based machine can, given the right kinds of energy terms. D-Wave's chips offer a limited set of terms, so they aren't believed to be universal.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">If adiabatic computing is universal, why isn't a D-Wave machine a general quantum computer?</p><p>Universality needs energy terms that D-Wave's hardware doesn't have. It also needs error correction, which annealers can't do in the usual way. And their energy terms belong to a family that classical simulation methods handle comparatively well.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is D-Wave building a gate-based machine too?</p><p>Yes. In January 2026 it agreed to buy Quantum Circuits, a gate-model company using dual-rail qubits with built-in error detection, for $550 million, and it plans an initial gate-based system in 2026. It has also shown on-chip control electronics for fluxonium qubits, a cousin of the flux qubit.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>The 2022 neutral-atom experiment used up to 289 atoms arranged in two dimensions.</p></aside>
+<figure data-drawing="fig-14" id="fig-14"><svg viewBox="0 0 680 260" role="img" aria-label="At the top, a smooth anneal, with the transverse field falling and the problem energy rising. At the bottom, QAOA, the same path chopped into alternating blocks of mixer gates and problem gates. A slider sets the number of layers, and more layers follow the smooth path more closely.">
+        <text class="lb-s" x="40" y="22" dominant-baseline="central">A smooth anneal</text>
+        <g id="a14-top"></g>
+        <text class="lb-s" x="40" y="138" dominant-baseline="central">QAOA, the same path in steps</text>
+        <g id="a14-bot"></g>
+        <text id="a14-r1" class="lb" x="40" y="246" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="a14-v">Layers</label><input id="a14-v" max="10" min="1" step="1" type="range" value="3"/><output for="a14-v" id="a14-out">3 layers</output></div>
+<ol class="script" hidden><li>The top strip shows a smooth anneal, with the mixing (orange) fading and the problem (blue) growing.</li><li>The bottom strip shows QAOA, alternating blocks of mixing gates and problem gates whose sizes follow the same path.</li><li>Drag the slider to add layers and watch the steps track the smooth curve more closely.</li></ol>
+<figcaption><strong>What to watch.</strong> The top strip shows a smooth anneal, with the mixing (orange) fading and the problem (blue) growing. The bottom strip shows QAOA, alternating blocks of mixing gates and problem gates whose sizes follow the same path. Drag the slider to add layers and watch the steps track the smooth curve more closely.</figcaption></figure>

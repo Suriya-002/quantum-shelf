@@ -1,0 +1,38 @@
+---
+title: Half an electron at each end of a wire
+mark: 4
+stamp: Step 4 of 17
+group: Part 1 · The idea
+drawings: topological
+---
+
+<p class="core"><b class="label">Core idea</b>Any electron state can be written as two halves, called Majorana modes. In a special kind of superconducting wire, the two halves come apart and sit at the wire's two ends, so the electron state is shared between them.</p>
+<div class="prose">
+<p>An electron state in a material can be empty or filled. The math lets you write that state as two halves, much as a complex number can be written as a real part plus an imaginary part. Each half is called a Majorana mode, after Ettore Majorana, who described particles that are their own antiparticles.</p>
+<p>Normally the two halves sit in the same place, and nobody thinks of them separately. In a topological superconducting wire, they separate. One half sits at the left end and the other at the right end, and the middle of the wire holds nothing at low energy. The state the halves share, empty or filled, is called the wire's parity, meaning whether it holds an even or an odd number of electrons.</p>
+<p>Because each end holds only half, looking at one end tells you nothing about the parity, since even and odd look identical there. And because even and odd have almost exactly the same energy, the wire doesn't drift toward either. That's the "zero" in Majorana zero mode, zero extra energy to be odd.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is it really half an electron?</p><p>It isn't a piece of an electron you could pull out. It's half of an electron state, spread over many electrons near the wire's end. On average it carries no charge, because in a superconductor it's an equal mix of an electron and a missing electron.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Are these the Majorana particles that neutrino experiments look for?</p><p>Same math, different thing. Particle physicists ask whether neutrinos are their own antiparticles. The halves here are patterns in a material that share that property, and they behave as non-Abelian anyons when swapped, which neutrinos don't.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the wire is short?</p><p>Then the two halves overlap a little in the middle, and even and odd no longer have quite the same energy. The difference makes the balance between them turn steadily, which ruins a stored superposition unless it's tracked exactly. The overlap falls off exponentially with length, so a few extra micrometers help a lot. The slider below shows how fast.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Each time the wire gets longer by one coherence length, the distance over which its electrons stay linked, the leftover coupling between the halves drops by a factor of about 2.7. If the coherence length were 0.3 micrometers, a 3-micrometer wire would cut the coupling about 22,000 times.</p></aside>
+<figure data-drawing="fig-4" id="fig-4"><svg viewBox="0 0 680 320" role="img" aria-label="An electron state in the middle of a wire splits into two halves that move to the wire's ends. A probe touching one end learns nothing, and a loop touching both ends reads the parity. Below, a log scale shows how small the leftover coupling between the halves gets as the wire grows longer.">
+        <rect id="t4-wire" class="f-violet-soft s-violet" y="100" height="24" rx="12" stroke-width="1.5"/>
+        <path id="t4-loop" class="s-ice" fill="none" stroke-width="2" stroke-dasharray="5 4" opacity="0"/>
+        <circle id="t4-ld" class="f-ice" r="6" opacity="0"/>
+        <circle id="t4-e" class="f-ice" r="12"/>
+        <circle id="t4-h1" class="f-violet" r="10"/>
+        <circle id="t4-h2" class="f-violet" r="10"/>
+        <path id="t4-probe" class="f-ink3" opacity="0"/>
+        <text id="t4-l1" class="lb-xs" y="142" text-anchor="middle" dominant-baseline="central">half</text>
+        <text id="t4-l2" class="lb-xs" y="142" text-anchor="middle" dominant-baseline="central">half</text>
+        <text id="t4-r1" class="lb-s" x="40" y="174" dominant-baseline="central"></text>
+        <text id="t4-r2" class="lb" x="40" y="196" dominant-baseline="central"></text>
+        <text class="lb-xs" x="60" y="232" dominant-baseline="central">Leftover coupling between the halves, as a share of the gap (log scale)</text>
+        <line class="s-ink3" x1="60" y1="262" x2="620" y2="262" stroke-width="1"/>
+        <g id="t4-ax"></g>
+        <circle id="t4-mk" class="f-violet" cy="262" r="6.5"/>
+        <text id="t4-r3" class="lb" x="40" y="306" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="t4-v">Wire length</label><input id="t4-v" max="4.5" min="0.3" step="0.1" type="range" value="3"/><output for="t4-v" id="t4-out">3.0 µm</output></div>
+<ol class="script" hidden><li>One electron state, empty or filled. Right now it sits in one place.</li><li>In a topological wire, the state splits in two. The halves settle at the two ends.</li><li>A probe touching one end can't tell even from odd. Both look the same there, so it learns nothing.</li><li>A loop touching both ends reads the parity. This time it reads even.</li><li>Drag the slider to change the wire's length and watch the leftover coupling on the scale below.</li></ol>
+<figcaption><strong>What to watch.</strong> An electron state (blue) splits into two halves (purple) that move to the ends of the wire. A probe touching one end finds the same picture whether the parity is even or odd, so it learns nothing. A loop touching both ends reads the parity. Drag the slider to change the wire's length and watch the leftover coupling on the scale below. The coherence length is set to 0.3 µm as an example.</figcaption></figure>

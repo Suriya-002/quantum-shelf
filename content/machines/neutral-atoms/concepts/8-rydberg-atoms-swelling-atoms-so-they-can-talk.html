@@ -1,0 +1,56 @@
+---
+title: Rydberg atoms: swelling atoms so they can talk
+mark: 7
+stamp: Step 7 of 17
+group: Part 1 · How it works
+drawings: neutral-atoms
+---
+
+<p class="core"><b class="label">Core idea</b>Ordinary atoms a few micrometers apart ignore each other. To make them interact, a laser lifts one electron into a huge orbit, and the swollen atom, called a Rydberg atom, reaches out and affects its neighbors.</p>
+<div class="prose">
+<p>This is the central puzzle of the platform. Neutral atoms have no charge, so two of them 5 micrometers apart feel almost nothing from each other. That's why thousands of them can sit close together without disturbing each other's qubits. It's also why a two-qubit gate looks impossible at first, because a gate needs the atoms to affect each other.</p>
+<p>The solution is to make the atoms temporarily enormous. Lasers, usually two working together, give one electron so much energy that it moves out into an orbit far from the nucleus while staying attached to the atom. The atom swells to about a thousand times its normal width. An atom in this state is called a Rydberg atom, after the Swedish physicist Johannes Rydberg.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">If the electron goes that far out, isn't the atom an ion now?</p><p>No. The electron is still bound to the atom, just loosely, in a huge and slow orbit. It doesn't take much to knock it off, though. If a photon from the tweezer light hits it, the electron flies away and the atom does become an ion, which the tweezer can't hold. That's one reason the tweezers are switched off for the split second that atoms spend swollen.</p></aside>
+<p>A Rydberg atom is lopsided and very easy to stretch, so two of them a few micrometers apart push on each other strongly, more than a trillion times more strongly than two ordinary atoms at the same distance. That push changes the energy it takes for both atoms to be swollen at once.</p>
+<p>The change has a striking result, called the Rydberg blockade. Once one atom is swollen, the laser can't swell any neighbor within about 5 to 10 micrometers, because for that neighbor, swelling now takes a different amount of energy than the laser's color provides. One atom being up blocks the other from going up. That either-or behavior is exactly what a two-qubit gate needs (step 8).</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why not keep the atoms swollen all the time so they're always connected?</p><p>A Rydberg atom lasts only about a hundred microseconds before the electron falls back down on its own, often to the wrong level. It's also extremely sensitive to stray electric fields. So atoms visit Rydberg states only for the few hundred nanoseconds a gate takes, then come straight back.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Stray electric fields? From where?</p><p>Mostly from tiny amounts of charge on the inside of the glass, often from atoms that have stuck there. A Rydberg atom's huge orbit reacts strongly to any electric field, so a small stray field shifts its energy and throws off the gate. Machines keep the atoms far from the walls, and some use electrodes around the box to cancel stray fields.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What decides which atoms block each other?</p><p>Distance. Inside the blockade radius, atoms block each other. Outside it, they act independently. So which pairs can interact is set by where the atoms sit, and machines move atoms around to choose partners (step 12).</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Machines typically use orbit numbers around 50 to 100, while rubidium's outer electron normally sits in orbit number 5. At orbit 70, a rubidium atom is about half a micrometer across, the size of a small bacterium, compared with about half a nanometer normally.</p></aside>
+<figure data-drawing="fig-7" id="fig-7"><svg viewBox="0 0 680 312" role="img" aria-label="Two atoms, A and B, under a Rydberg laser. When one swells, a dashed bubble shows how far its blockade reaches. If B is inside the bubble, only one atom can swell at a time; outside, both can. A chart on the right shows the extra energy needed for both to swell at each distance.">
+        <defs><clipPath id="n7-clip"><rect x="0" y="0" width="428" height="312"/></clipPath></defs>
+        <rect id="n7-laser" class="f-violet" x="20" y="118" width="400" height="64" rx="12" opacity="0.08"/>
+        <g clip-path="url(#n7-clip)">
+          <circle id="n7-radA" class="s-violet" cx="140" cy="150" r="128" fill="none" stroke-width="1.5" stroke-dasharray="6 5" opacity="0"/>
+          <circle id="n7-radB" class="s-violet" cx="236" cy="150" r="128" fill="none" stroke-width="1.5" stroke-dasharray="6 5" opacity="0"/>
+        </g>
+        <circle id="n7-swA" class="f-violet" cx="140" cy="150" r="24" opacity="0"/>
+        <circle id="n7-swB" class="f-violet" cx="236" cy="150" r="24" opacity="0"/>
+        <circle id="n7-a" class="f-gold" cx="140" cy="150" r="6"/>
+        <circle id="n7-b" class="f-gold" cx="236" cy="150" r="6"/>
+        <text class="lb-s" x="140" y="194" text-anchor="middle" dominant-baseline="central">A</text>
+        <text id="n7-bl" class="lb-s" x="236" y="194" text-anchor="middle" dominant-baseline="central">B</text>
+        <g id="n7-x" opacity="0"><line class="s-heat" x1="-6" y1="-6" x2="6" y2="6" stroke-width="2.5" stroke-linecap="round"/><line class="s-heat" x1="6" y1="-6" x2="-6" y2="6" stroke-width="2.5" stroke-linecap="round"/></g>
+        <line id="n7-rul" class="s-ink3" x1="140" y1="226" x2="236" y2="226" stroke-width="1.2"/>
+        <line class="s-ink3" x1="140" y1="220" x2="140" y2="232" stroke-width="1.2"/>
+        <line id="n7-tk" class="s-ink3" x1="236" y1="220" x2="236" y2="232" stroke-width="1.2"/>
+        <text id="n7-dist" class="lb-m" x="188" y="242" text-anchor="middle" dominant-baseline="central">6 µm</text>
+        <line class="s-violet" x1="22" y1="298" x2="46" y2="298" stroke-width="1.5" stroke-dasharray="6 5"/>
+        <text class="lb" x="52" y="298" dominant-baseline="central">blockade bubble around a swollen atom (sizes not to scale)</text>
+        <text class="lb-s" x="452" y="24" dominant-baseline="central">Extra energy if both swell</text>
+        <rect class="f-green-soft" x="470" y="176" width="170" height="64" opacity="0.7"/>
+        <line class="s-ink3" x1="470" y1="48" x2="470" y2="240" stroke-width="1"/>
+        <line class="s-ink3" x1="470" y1="240" x2="640" y2="240" stroke-width="1"/>
+        <line class="s-ink2" x1="470" y1="176" x2="640" y2="176" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text class="lb-xs" x="638" y="166" text-anchor="end" dominant-baseline="central">laser's reach</text>
+        <text class="lb-xs tc-green" x="476" y="226" dominant-baseline="central">both can swell</text>
+        <text class="lb-xs" x="636" y="64" text-anchor="end" dominant-baseline="central">only one can swell</text>
+        <path id="n7-curve" class="s-violet" fill="none" stroke-width="2"/>
+        <line id="n7-mline" class="s-ink3" x1="520" y1="150" x2="520" y2="240" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>
+        <circle id="n7-mk" class="f-violet" cx="520" cy="150" r="5"/>
+        <g id="n7-ticks"></g>
+        <text class="lb" x="555" y="276" text-anchor="middle" dominant-baseline="central">distance between the atoms (µm)</text>
+      </svg><div class="ctrl"><label for="n7-d">Distance</label><input id="n7-d" max="14" min="2" step="0.5" type="range" value="5"/><output for="n7-d" id="n7-out">5 µm</output></div><div class="live"><span id="n7-status"></span> </div>
+<ol class="script" hidden><li>The purple laser tries to swell both atoms. Inside the bubble: only one atom can swell at a time. Chance both swell: under 1%.</li><li>The dashed bubble shows how far a swollen atom's blockade reaches. Drag B inside the bubble and only one atom can swell at a time. Inside the bubble: only one atom can swell at a time. Chance both swell: under 1%.</li><li>Move it outside and both can. Outside the bubble: each atom swells on its own. Chance both swell: over 99%.</li><li>The chart shows the extra energy needed for both to swell: closer atoms push harder, and above the dashed line the laser can't make up the difference. Inside the bubble: only one atom can swell at a time. Chance both swell: under 1%.</li></ol>
+<figcaption><strong>What to watch.</strong> The purple laser tries to swell both atoms. The dashed bubble shows how far a swollen atom's blockade reaches. Drag B inside the bubble and only one atom can swell at a time. Move it outside and both can. The chart shows the extra energy needed for both to swell: closer atoms push harder, and above the dashed line the laser can't make up the difference.</figcaption></figure>

@@ -1,0 +1,46 @@
+---
+title: What a photon is
+mark: 1
+stamp: Step 1 of 17
+group: Part 1 · How it works
+drawings: photons
+---
+
+<p class="core"><b class="label">Core idea</b>A photon is the smallest possible amount of light. It travels like a wave, spreading out and able to interfere with itself, but it always arrives in one place, all at once, like a particle.</p>
+<div class="prose">
+<p>In 1905 Einstein argued that light comes in packets, and in 1926 the chemist Gilbert Lewis named them photons. The color of light sets how much energy each packet carries. Blue photons carry more than red ones, and infrared photons, which your eye can't see, carry less.</p>
+<p>Most photonic machines use infrared photons with a wavelength of 1,550 nanometers. That's the color fiber-optic internet cables use, because glass absorbs it the least, so photonic machines get decades of telecom engineering for free.</p>
+<p>The strange part is how a photon behaves. While it travels, it acts like a wave. It can take two paths at once, and those paths can add up or cancel out, which is what lets photons compute. When it hits a detector, though, it lands in one place as a whole. You never catch half a photon. The rest of this page builds on that double life.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">So is light a wave or a particle?</p><p>Both behaviors are real, and which one you see depends on what you do. Moving light shows wave behavior, and detected light shows particle behavior. Physicists argued about this for 300 years, starting with Newton and Huygens. A photonic quantum computer uses both sides on purpose.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Can you see these photons?</p><p>No. They're infrared, which the eye can't see at all, and even with visible light your eye needs several photons arriving together to notice a flash. Detectors do the seeing.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Light is radiation. Can single photons hurt you?</p><p>Light is electromagnetic radiation, but a 1,550-nanometer photon carries only about 0.8 electronvolts of energy, roughly a fifth of what an ultraviolet photon carries when it damages skin. A single photon is harmless. The lasers that feed the sources are bright enough to harm your eyes, so, as with the atom machines, the lasers are the real hazard.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Are radio waves and microwaves photons too?</p><p>Yes. All electromagnetic waves come in photons, from radio to X-rays. A superconducting chip is controlled with microwave photons, and its readout counts them too. The difference here is that the qubit is the photon itself.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>A 1-milliwatt laser beam at 1,550 nanometers carries about 8 thousand trillion photons a second. A photonic qubit is just one of them.</p></aside>
+<figure data-drawing="fig-1" id="fig-1"><svg viewBox="0 0 680 296" role="img" aria-label="A wave packet travels left to right and lands on a detector as a single click. Below, a spectrum bar from violet through red into infrared shows where the chosen wavelength sits, with its energy per photon.">
+        <defs>
+          <linearGradient id="p1-spec" x1="60" y1="0" x2="620" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#6A00A8"/><stop offset="0.049" stop-color="#2B2BFF"/><stop offset="0.09" stop-color="#00A6FF"/><stop offset="0.107" stop-color="#00C060"/><stop offset="0.164" stop-color="#E8D800"/><stop offset="0.217" stop-color="#FF4A10"/><stop offset="0.262" stop-color="#C80000"/><stop offset="0.303" stop-color="#6E1010"/><stop offset="0.426" stop-color="#6A5656"/><stop offset="1" stop-color="#8E8E8E"/>
+          </linearGradient>
+        </defs>
+        <text class="lb" x="40" y="22" dominant-baseline="central">one photon, traveling as a wave packet</text>
+        <line class="s-line" x1="40" y1="86" x2="604" y2="86" stroke-width="1" stroke-dasharray="2 5"/>
+        <path id="p1-wave" class="s-ink" fill="none" stroke-width="2.2"/>
+        <rect class="f-sub" x="606" y="60" width="40" height="52" rx="6"/>
+        <rect id="p1-flash" class="f-gold" x="606" y="60" width="40" height="52" rx="6" opacity="0"/>
+        <text class="lb" x="626" y="126" text-anchor="middle" dominant-baseline="central">detector</text>
+        <text id="p1-clicks" class="lb-m" x="626" y="144" text-anchor="middle" dominant-baseline="central">0 clicks</text>
+        <text class="lb" x="145" y="164" text-anchor="middle" dominant-baseline="central">visible</text>
+        <text class="lb" x="425" y="164" text-anchor="middle" dominant-baseline="central">infrared</text>
+        <rect x="60" y="174" width="560" height="18" rx="4" fill="url(#p1-spec)"/>
+        <line id="p1-mk" class="s-ink" x1="597" y1="168" x2="597" y2="198" stroke-width="2.5"/>
+        <text class="lb-m" x="69" y="212" text-anchor="middle" dominant-baseline="central">400</text>
+        <text class="lb-m" x="207" y="212" text-anchor="middle" dominant-baseline="central">700</text>
+        <text class="lb-m" x="345" y="212" text-anchor="middle" dominant-baseline="central">1,000</text>
+        <text class="lb-m" x="597" y="212" text-anchor="middle" dominant-baseline="central">1,550 nm</text>
+        <text id="p1-r1" class="lb-s" x="40" y="242" dominant-baseline="central"></text>
+        <text id="p1-r2" class="lb" x="40" y="264" dominant-baseline="central"></text>
+        <text id="p1-r3" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="p1-wl">Wavelength</label><input id="p1-wl" max="1600" min="400" step="10" type="range" value="1550"/><output for="p1-wl" id="p1-out">1,550 nm</output></div>
+<ol class="script" hidden><li>Below, a spectrum bar from violet through red into infrared shows where the chosen wavelength sits, with its energy per photon.</li><li>A wave packet travels left to right and lands on a detector as a single click.</li><li>Drag the slider to change its color.</li><li>Shorter wavelengths carry more energy per photon, and the marker shows where the color sits, from visible light to the infrared that fiber cables use.</li></ol>
+<figcaption><strong>What to watch.</strong> A photon travels as a wave packet and lands on the detector as a single click. Drag the slider to change its color. Shorter wavelengths carry more energy per photon, and the marker shows where the color sits, from visible light to the infrared that fiber cables use.</figcaption></figure>

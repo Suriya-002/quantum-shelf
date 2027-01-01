@@ -1,0 +1,60 @@
+---
+title: One full run, start to finish
+mark: 11
+stamp: Step 11 of 17
+group: Part 1 · How it works
+drawings: neutral-atoms
+---
+
+<p class="core"><b class="label">Core idea</b>The computing part of each shot takes microseconds. Everything around it, from loading the atoms to photographing them, takes about a fifth of a second.</p>
+<div class="prose">
+<p>A compiler turns your circuit into the machine's gates, then into a timed list of pulses and moves. Then every shot follows the same recipe. The cloud is loaded, the tweezers catch atoms, the camera finds the gaps and the moving tweezers fill them. A check picture confirms the pattern. The atoms are cooled and set to 0 by a laser, a step called optical pumping. Your program runs, and finally the push-out and picture from step 9 read the answer.</p>
+<p>Look at how long each part takes. The gates take microseconds, and even a long program takes about a millisecond. Loading the atoms and taking pictures take tens to hundreds of milliseconds. So a neutral-atom machine runs only a few shots a second, compared with thousands a second on a superconducting chip.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">If the gates are so fast, why is the whole machine so slow?</p><p>Because most of the work is preparation, and preparation means moving real atoms and collecting faint light with a camera, both of which take milliseconds. QuEra's Aquila, for example, runs fewer than 10 shots a second, even though the computing in each shot takes only about 10 microseconds.</p></aside>
+<p>There are two ways around this. For small circuits, the array can run many copies at once, so an array of 200 atoms can run 100 copies of a two-qubit circuit in a single shot. Newer machines also read out without throwing atoms away, or refill only the gaps, so they don't rebuild the array from scratch every time.</p>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Does the same atom get used again in the next shot?</p><p>With push-out readout, the atoms in 1 are thrown away, so the array has to be refilled. Machines that read out without losing atoms keep most of them and only top up the missing ones, which saves loading time.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>At about 0.2 seconds per shot, 4,000 shots of a two-qubit circuit would take over 13 minutes. Running 100 copies side by side cuts that to 40 shots, about 8 seconds.</p></aside>
+<figure data-drawing="fig-11" id="fig-11"><svg viewBox="0 0 680 430" role="img" aria-label="A bar shows one shot drawn to scale: loading the cloud takes most of it, then catching, sorting, checking, preparing, a thin sliver for the program, and reading. Below, a panel shows the atoms at each stage, and a histogram of results from ten parallel Bell circuits builds up, almost entirely 00 and 11.">
+        <g id="n11-segs"></g>
+        <line id="n11-head" class="s-violet" x1="40" y1="32" x2="40" y2="84" stroke-width="2.5"/>
+        <line class="s-ink3" x1="559.6" y1="34" x2="559.6" y2="26" stroke-width="1"/>
+        <text class="lb" x="555" y="20" text-anchor="end" dominant-baseline="central">your program: about 10 µs</text>
+        <text id="n11-time" class="lb" x="40" y="100" dominant-baseline="central"></text>
+        <text class="lb" x="640" y="100" text-anchor="end" dominant-baseline="central">one shot: about 0.19 s</text>
+        <rect class="f-panel s-line" x="40" y="114" width="600" height="138" rx="10" stroke-width="1"/>
+        <g id="n11-cloud"></g>
+        <g id="n11-links"></g>
+        <g id="n11-atoms"></g>
+        <text class="lb" x="40" y="272" dominant-baseline="central">This shot:</text>
+        <g id="n11-res"></g>
+        <text id="n11-ht" class="lb-s" x="40" y="300" dominant-baseline="central">Results so far: 0</text>
+        <line class="s-ink3" x1="120" y1="400" x2="560" y2="400" stroke-width="1"/>
+        <rect id="n11-h0" class="f-violet-soft s-violet" x="140" y="400" width="70" height="0" rx="4" stroke-width="1"/>
+        <rect id="n11-h1" class="f-violet-soft s-violet" x="250" y="400" width="70" height="0" rx="4" stroke-width="1"/>
+        <rect id="n11-h2" class="f-violet-soft s-violet" x="360" y="400" width="70" height="0" rx="4" stroke-width="1"/>
+        <rect id="n11-h3" class="f-violet-soft s-violet" x="470" y="400" width="70" height="0" rx="4" stroke-width="1"/>
+        <text id="n11-p0" class="lb-m" x="175" y="390" text-anchor="middle" dominant-baseline="central"></text>
+        <text id="n11-p1" class="lb-m" x="285" y="390" text-anchor="middle" dominant-baseline="central"></text>
+        <text id="n11-p2" class="lb-m" x="395" y="390" text-anchor="middle" dominant-baseline="central"></text>
+        <text id="n11-p3" class="lb-m" x="505" y="390" text-anchor="middle" dominant-baseline="central"></text>
+        <text class="lb-s" x="175" y="418" text-anchor="middle" dominant-baseline="central">00</text>
+        <text class="lb-s" x="285" y="418" text-anchor="middle" dominant-baseline="central">01</text>
+        <text class="lb-s" x="395" y="418" text-anchor="middle" dominant-baseline="central">10</text>
+        <text class="lb-s" x="505" y="418" text-anchor="middle" dominant-baseline="central">11</text>
+      </svg><div class="live"><span id="n11-status"></span> </div>
+<ol class="script" hidden><li>A bar shows one shot drawn to scale: loading the cloud takes most of it, then catching, sorting, checking, preparing, a thin sliver for the program, and reading.</li><li>Loading the cloud of cold atoms takes the biggest share of each shot.</li><li>The tweezers catch atoms at random, and the camera takes a picture.</li><li>Moving tweezers sort the atoms into two full rows.</li><li>A check picture confirms every spot in the two rows is filled.</li><li>The atoms are cooled and set to 0 by a laser.</li><li>Your program runs: ten copies of a Bell circuit, one per pair. In real time it's the thin sliver on the bar.</li><li>The push-out beam and one picture read all twenty qubits at once.</li><li>After three slow shots, the run fast-forwards to 4,000 results.</li><li>Almost all are 00 or 11 because each pair is entangled, and the few 01 and 10 results come from errors.</li></ol>
+<figcaption><strong>What to watch.</strong> The bar at the top is one shot, drawn to scale, and your program is the thin sliver near the end. The panel shows the atoms at each stage, and every shot runs ten copies of a Bell circuit, one per pair. After three slow shots, the run fast-forwards to 4,000 results. Almost all are 00 or 11 because each pair is entangled, and the few 01 and 10 results come from errors. The numbers are typical, not from one specific machine.</figcaption></figure>
+<div class="recap">
+<p class="label">Let me get this straight</p>
+<ol>
+<li>Atoms of rubidium, cesium, strontium or ytterbium come off a heated source into a glass vacuum box. They stay neutral the whole time.</li>
+<li>Laser beams from six directions slow them into a cloud about 10 millionths of a degree above absolute zero.</li>
+<li>One laser, shaped by a pixel screen, makes thousands of tiny spots of light. Each spot pulls one atom toward its brightest point.</li>
+<li>A camera finds the empty spots, and moving tweezers fill them, so every spot in the pattern holds exactly one atom.</li>
+<li>Each atom is one qubit, stored in how its tiny magnets point.</li>
+<li>Microwaves and lasers turn single qubits. Swelling atoms into Rydberg atoms lets nearby pairs block each other, and that blockade makes the two-qubit gate.</li>
+<li>At the end, a beam pushes out every atom in 1 and a camera photographs the rest. An atom present reads 0, and an empty spot reads 1.</li>
+<li>The whole run repeats many times, because each run gives one random sample of the answer.</li>
+</ol>
+</div>

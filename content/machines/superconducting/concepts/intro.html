@@ -1,0 +1,46 @@
+---
+drawings: superconducting/kit superconducting/h0
+---
+
+<p class="lede">A superconducting quantum computer is an electrical circuit printed on a chip. Cool that circuit to almost absolute zero and it starts behaving like a single atom, one whose energy you can set and read with microwaves. That artificial atom is the qubit. Everything else in the machine is there to keep it cold and to talk to it without disturbing it. This course builds the whole machine from school maths, one small step at a time, with every formula derived on the board.</p>
+<p class="series">This edition rebuilds the first one with full derivations, worked examples and practice sums. The seven questions you asked after the first edition are answered inside the lessons, each in a gold box marked Your question.</p>
+<div aria-label="What is in this course" class="specs" role="list">
+<div class="spec" role="listitem"><span class="num">14</span><span class="what">lessons in 5 chapters</span></div>
+<div class="spec" role="listitem"><span class="num">124</span><span class="what">animations, including one for every worked example</span></div>
+<div class="spec" role="listitem"><span class="num">42</span><span class="what">worked examples, solved line by line</span></div>
+<div class="spec" role="listitem"><span class="num">124</span><span class="what">practice and test sums, each with a full solution</span></div>
+</div>
+<div class="howto yourqs">
+<p><strong>Your seven questions, and where they are answered</strong></p>
+<ol>
+<li><a href="concepts-3.html#yq1">Are the electric pulses cooled as well?</a> <span class="where">Lesson 3</span></li>
+<li><a href="concepts-1.html#yq2">By cooling the wire, do we let electricity flow freely?</a> <span class="where">Lesson 1</span></li>
+<li><a href="concepts-10.html#yq3">Is each Josephson junction a qubit?</a> <span class="where">Lesson 8</span></li>
+<li><a href="concepts-9.html#yq4">Are we using a real Josephson junction, or only the idea of it?</a> <span class="where">Lesson 7</span></li>
+<li><a href="concepts-10.html#yq5">Does a capacitor, a junction and another capacitor make one qubit?</a> <span class="where">Lesson 8</span></li>
+<li><a href="concepts-11.html#yq6">How many of these are on one chip?</a> <span class="where">Lesson 9</span></li>
+<li><a href="concepts-6.html#yq7">How does quantum tunneling happen? We don't know, right?</a> <span class="where">Lesson 5</span></li>
+</ol>
+</div>
+<figure data-drawing="fig-H0-m" id="fig-H0-m"><p class="fig-tag">Animation · the whole machine at a glance</p>
+<svg viewBox="0 0 680 320" role="img" aria-label="A cutaway of the whole machine. On the left is a rack of electronics at room temperature. On the right is the dilution fridge, six plates from 300 kelvin down to 0.01 kelvin, with the chip hanging below the coldest plate. A blue pulse travels down one cable through three attenuators to the chip, and the gold reply travels up another cable through an isolator and three amplifiers, back to the rack. A side panel shows a picture for each step."><g id="H0m-g"></g></svg><div class="live"><b id="H0m-r1"></b> <span id="H0m-r2"></span> </div>
+<ol class="script" hidden><li><b>The whole machine, from the rack of electronics to the chip at 0.01 K.</b> Follow one pulse down to the chip (blue) and the qubit’s reply back up (gold). The numbers on the parts match the list below.</li><li><b>The control electronics turn one gate into a microwave pulse.</b> It wiggles at 5 GHz for about 40 ns, which is about 200 wiggles. Warm noise from the cable rides along with it (orange dots).</li><li><b>The dilution fridge has six plates, from 300 K down to 0.01 K.</b> Each plate is colder than the one above. The coldest is 270 times colder than outer space, which is 2.7 K.</li><li><b>Each attenuator lets through only 1% of what goes in.</b> The warm noise falls from 1,250 photons to 28.5, then 0.38, then about 0.004 at the chip. The pulse shrinks too, so the rack sends it a million times stronger.</li><li><b>The pulse reaches the chip and turns the qubit from 0 to 1.</b> At 0.01 K heat kicks the qubit up only about 4 times in 100 billion, so the pulse is the only thing that moves it.</li><li><b>A weak probe tone bounces off the qubit’s readout resonator.</b> The qubit moves the resonator’s frequency about a megahertz up or down, so the wave that comes back carries the answer in its phase.</li><li><b>An isolator and a quantum amplifier sit on the coldest plate.</b> The reply is only a few photons. The isolator lets it go up and stops noise from coming down, and the amplifier makes it bigger.</li><li><b>A superconducting cable carries the reply up to a HEMT amplifier at 4 K.</b> The niobium-titanium cable loses almost nothing on the way, and the HEMT, a transistor amplifier, makes the reply much bigger again.</li><li><b>Back in the rack, the reply becomes a 0 or a 1.</b> One more amplifier at room temperature, then the electronics read the phase and mark it as a dot. From pulse to answer takes about a microsecond.</li></ol>
+<ol class="work" id="H0-w">
+<li><b>The control electronics</b> in the rack turn one gate of your program into a microwave pulse. It wiggles at 5 GHz for about 40 ns, which is about 200 wiggles (<a href="concepts-13.html">Lesson 10</a>).</li>
+<li><b>The dilution fridge</b> carries the cable down past plates at about 300 K, 50 K, 4 K, 0.8 K, 0.1 K and 0.01 K (<a href="concepts-2.html">Lesson 2</a>). The coldest is 270 times colder than outer space, which is 2.7 K, and <a href="concepts-1.html">Lesson 1</a> shows why the chip needs it.</li>
+<li><b>The attenuators</b> on the 4 K, 0.1 K and 0.01 K plates each let through 1% of what goes in. The warm noise falls from about 1,250 photons to 28.5, then 0.38, then about 0.004, and the pulse is sent a million times stronger to make up for the loss (<a href="concepts-3.html">Lesson 3</a>).</li>
+<li><b>The chip</b> hangs below the coldest plate (<a href="concepts-11.html">Lesson 9</a>). The pulse turns one transmon qubit from 0 to 1 (<a href="concepts-10.html">Lesson 8</a>), and at 0.01 K heat kicks it up only about 4 times in 100 billion. Lessons <a href="concepts-5.html">4</a> to <a href="concepts-9.html">7</a> build the qubit’s circuit piece by piece.</li>
+<li><b>The readout resonator</b> next to the qubit gets a weak probe tone. The qubit moves the resonator’s frequency about a megahertz up or down, so the wave that bounces back carries the answer in its phase (<a href="concepts-14.html">Lesson 11</a>).</li>
+<li><b>The isolator and the quantum amplifier</b> sit on the coldest plate. The reply is only a few photons, so the isolator lets it travel up while stopping noise from coming down, and an amplifier built from Josephson junctions makes it bigger (<a href="concepts-3.html">Lesson 3</a>).</li>
+<li><b>The superconducting cable and the HEMT amplifier.</b> A niobium-titanium cable carries the reply up to the 4 K plate with almost no loss, and a transistor amplifier there, called a HEMT, makes it much bigger again (<a href="concepts-3.html">Lesson 3</a>).</li>
+<li>After one more amplifier at room temperature, <b>the readout electronics</b> back in the rack read the reply’s phase and call the qubit 0 or 1. From pulse to answer takes about a microsecond, and a program repeats the whole trip thousands of times (<a href="concepts-14.html">Lesson 11</a>, and <a href="concepts-20.html">one full run</a> at the end of the course).</li>
+</ol><figcaption><strong>What to watch.</strong> Use the arrows to go one part at a time, and the matching line of the list lights up. The orange dots are heat noise riding along the cable, and they thin out at each attenuator. <a href="concepts-15.html">Lesson 12</a> links two qubits, and Lessons <a href="concepts-17.html">13</a> and <a href="concepts-18.html">14</a> deal with errors and with growing the machine.</figcaption></figure>
+<div class="howto">
+<p><strong>How to use this course</strong></p>
+<ol>
+<li>Go in order. Every lesson lists what it needs first. A few lessons borrow a rule from doc 1, the blackbody course, and link to it.</li>
+<li>Every lesson has the same parts in the same order. The idea in plain words and the main animation, what you need, the goal, the derivation on the board, the result, worked examples, practice sums and a remember box.</li>
+<li>Animations move on one step each time you press an arrow. In a worked example, use the arrows to go one line at a time, and the matching line of the working lights up below.</li>
+<li>Try each practice sum on paper before you open its solution. Each chapter ends with a test and a short story from history.</li>
+</ol>
+</div>

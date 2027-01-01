@@ -1,0 +1,53 @@
+---
+title: Two qubits talk through shared motion
+mark: 8
+stamp: Step 8 of 15
+group: Part 1 · How it works
+drawings: trapped-ions
+---
+
+<p class="core"><b class="label">Core idea</b>Ions never touch. Lasers push them in a way that depends on their states, which sets the shared motion going and then brings it back to rest, leaving the two qubits entangled.</p>
+<div class="prose">
+<p>Two ions 5 micrometers apart can't interact directly the way two neighboring circuits on a chip can. Instead they use their shared motion from step 5 as a messenger.</p>
+<p>The laser beams push on the ions with a force whose direction depends on each ion's state. That push sets the line swaying, and how it sways depends on both qubits at once. The lasers are tuned slightly away from the line's natural swaying rhythm, so the push first builds the motion up and then, after one carefully timed loop, brings it back to exactly zero.</p>
+<p>When the motion returns to rest, it leaves something behind: a quantum shift in the qubits whose size depends on the area of the loop the motion traced, and on the states of both ions. Time it right, and a pair that started as 00 ends up in a 50/50 mix of 00 and 11. That's entanglement, the same result a coupler gives on a superconducting chip, reached a different way. Because the motion ends exactly at rest, it carries no leftover information, and the two qubits keep the entanglement.</p>
+<p>This is called a Mølmer–Sørensen gate, after the two physicists who proposed it in 1999.</p>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>A two-qubit gate takes tens to hundreds of microseconds, roughly a thousand times slower than on a superconducting chip. In return it's very accurate: 99.921% on Helios, and IonQ reported prototypes above 99.99% in October 2025, fewer than 1 error in 10,000.</p></aside>
+<figure data-drawing="fig-8" id="fig-8"><svg viewBox="0 0 680 204" role="img" aria-label="Left: two ions sway together as a laser pushes them, then come back to rest. Middle: the same motion drawn as a loop that leaves the center and returns, with the enclosed area shaded. Right: bars show the chance of each result, ending at half 00 and half 11.">
+        <text class="lb-s" x="130" y="14" text-anchor="middle" dominant-baseline="central">Two ions</text>
+        <rect class="f-violet" x="36" y="86" width="188" height="48" rx="24" opacity="0.12"/>
+        <text class="lb" x="130" y="66" text-anchor="middle" dominant-baseline="central">laser push</text>
+        <path id="t8-spring" class="s-ink3" fill="none" stroke-width="1.5"/>
+        <circle id="t8-a" class="f-gold" cx="90" cy="110" r="10"/>
+        <circle id="t8-b" class="f-gold" cx="170" cy="110" r="10"/>
+        <text class="lb-s" x="90" y="152" text-anchor="middle" dominant-baseline="central">A</text>
+        <text class="lb-s" x="170" y="152" text-anchor="middle" dominant-baseline="central">B</text>
+        <text class="lb-s" x="360" y="14" text-anchor="middle" dominant-baseline="central">The motion, drawn as a loop</text>
+        <line class="s-ink3" x1="282" y1="170" x2="438" y2="170" stroke-width="1"/>
+        <line class="s-ink3" x1="360" y1="28" x2="360" y2="190" stroke-width="1"/>
+        <text class="lb" x="438" y="186" text-anchor="end" dominant-baseline="central">position</text>
+        <text class="lb" x="366" y="34" dominant-baseline="central">speed</text>
+        <path id="t8-area" class="f-violet" opacity="0.18"/>
+        <path id="t8-trace" class="s-violet" fill="none" stroke-width="2"/>
+        <circle id="t8-dot" class="f-violet" cx="360" cy="170" r="6"/>
+        <text class="lb-s" x="500" y="14" dominant-baseline="central">Chance of each result</text>
+        <text class="lb-m" x="500" y="64" dominant-baseline="central">00</text>
+        <rect class="track" x="530" y="58" width="110" height="12" rx="3"/>
+        <rect id="t8-p0" class="f-gold" x="530" y="58" width="110" height="12" rx="3"/>
+        <text id="t8-t0" class="lb-m" x="640" y="46" text-anchor="end" dominant-baseline="central">100%</text>
+        <text class="lb-m" x="500" y="102" dominant-baseline="central">01</text>
+        <rect class="track" x="530" y="96" width="110" height="12" rx="3"/>
+        <rect id="t8-p1" class="f-gold" x="530" y="96" width="0" height="12" rx="3"/>
+        <text id="t8-t1" class="lb-m" x="640" y="84" text-anchor="end" dominant-baseline="central">0%</text>
+        <text class="lb-m" x="500" y="140" dominant-baseline="central">10</text>
+        <rect class="track" x="530" y="134" width="110" height="12" rx="3"/>
+        <rect id="t8-p2" class="f-gold" x="530" y="134" width="0" height="12" rx="3"/>
+        <text id="t8-t2" class="lb-m" x="640" y="122" text-anchor="end" dominant-baseline="central">0%</text>
+        <text class="lb-m" x="500" y="178" dominant-baseline="central">11</text>
+        <rect class="track" x="530" y="172" width="110" height="12" rx="3"/>
+        <rect id="t8-p3" class="f-gold" x="530" y="172" width="0" height="12" rx="3"/>
+        <text id="t8-t3" class="lb-m" x="640" y="160" text-anchor="end" dominant-baseline="central">0%</text>
+      </svg><div class="ctrl"><button id="t8-run" type="button">Run the gate</button><button id="t8-reset" type="button">Reset</button></div><div class="live"><span id="t8-status"></span> </div>
+<ol class="script" hidden><li>Both ions start in 0, so the pair reads 00.</li><li>The laser pushes the pair, and their shared motion grows.</li><li>The motion loops back toward rest, leaving a shift that depends on both qubits. The motion is back at rest and the pair is entangled: 50% 00, 50% 11.</li></ol>
+<figcaption><strong>What to watch.</strong> Left: the two ions start swaying together as the laser pushes, then come back to rest. Middle: the same motion drawn as a loop. The dot leaves the center, travels around and returns, and the shaded area is what entangles the qubits. Right: the chances of each result start at 100% for 00 and end at 50% for 00 and 50% for 11.</figcaption></figure>

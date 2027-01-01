@@ -89,7 +89,7 @@ In the maths files:
 A scene is a figure that plays like stop motion, one step at a time. `theme/scenes/NAME.html` holds the picture in its finished state. `theme/scenes/NAME.js` lists the poses that lead up to it, the poses where the scene waits (`stops`), one line for each of those (`says`) and the time from one pose to the next (`pace`). The puppets are in `theme/cast/`.
 
 - Things jump from pose to pose and never glide, and they jump slowly, about once a second, so that the eye can follow.
-- A scene does not play by itself. It opens on its first stop, and the two arrows under it go one step on or one step back. A step plays and then waits for the next press. A second press while it plays takes it to the end of the step.
+- A scene does not play by itself. It opens on its first stop, and the two arrows under it go one step on or one step back. A step plays and then waits for the next press. A second press while it plays takes it to the end of the step, and once a step has run for five seconds that press starts the next one as well.
 - The line under the arrows says in one or two sentences what the step shows. It follows the rules of the lesson text.
 - Only what comes into view in a pose lands. Pieces that are already there stay still. A new kind of piece lands only once its class is added to the `land` rule in the stop motion block of `site.css`.
 - If the reader's system asks for less motion, a press shows the end of the step at once.
@@ -175,3 +175,34 @@ cap The tilted square holds everything that can be done without entanglement.
 
 - The steps are counted from 0, and the last one is the highest number that has a `says` line. There is no question and no answer, so the player shows "Step 1 of 6" in place of the line numbers.
 - No line of the text is marked while it plays, because a story has no numbered lines to follow.
+
+## Guides that were moved in
+
+The pages about the machines, and the one about how error correction works, were written before the site. Their files are HTML with the same names and the same order as the Markdown files of the other pages, and the style rules above do not apply to them, because their words stay as they were.
+
+```
+---
+title: Why the chip must be so cold
+mark: 1
+stamp: Lesson 1
+group: Chapter 1 · Cold and quiet
+drawings: superconducting/kit superconducting/l1
+---
+```
+
+`mark` stands in front of the title in the list beside the page, `stamp` is what the stamp on the sheet says, and `group` is the heading above it in the list. `drawings` names the scripts in `theme/drawings/` that the page needs.
+
+A drawing in such a file is a `<figure data-drawing="fig-L1-m">`. It holds the picture as SVG, the sliders and buttons under it if there are any, and a hidden list with one line for each stop, which is what the reader sees under the arrows. The script of the drawing knows how to move on by a little time and how to draw itself. Its films stand at the end of the script:
+
+```
+"fig-13": {"steps": [[0, 0], [0, 90], [90, 360, 2]], "acts": [{"press": "n13-tog", "at": 91}]},
+```
+
+- The numbers count pictures, and twenty pictures are one second of the drawing's own time.
+- The first pair is the stop the drawing opens on. Every pair after it is one press, from its first picture to its last. A third number of 2 shows only every second picture, for a step that would take too long.
+- `acts` turns a slider or presses a button at a picture, as a reader would do it.
+- `pace` is how many milliseconds one picture stands. It is 83 when nothing is given.
+- `live` is how many seconds the drawing runs on after a reader presses one of its buttons, `seed` picks other chances, and `careful` is needed when a drawing counts something each time it is drawn.
+- There have to be as many lines in the hidden list as there are stops.
+
+The colours, the letters and the dark edges of these drawings are in `theme/machines.css`.

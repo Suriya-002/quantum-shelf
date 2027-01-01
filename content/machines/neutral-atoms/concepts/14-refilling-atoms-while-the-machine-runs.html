@@ -1,0 +1,36 @@
+---
+title: Refilling atoms while the machine runs
+mark: 13
+stamp: Step 13 of 17
+group: Part 2 · Going deeper
+drawings: neutral-atoms
+---
+
+<p class="core"><b class="label">Core idea</b>Since atoms keep getting lost, the newest machines refill the array while it runs, carrying fresh atoms in on a moving pattern of light without disturbing the qubits already in place.</p>
+<div class="prose">
+<p>In step 10, a 3,000-atom array was losing about a hundred atoms a second. For short programs that doesn't matter, because the array is rebuilt every shot anyway. A long error-corrected computation, though, can't stop and start over every time an atom disappears.</p>
+<p>In 2025, a Harvard and MIT team showed a fix. Two laser beams crossing each other make a pattern of tiny bowls called an optical lattice. Shifting the beams' colors slightly makes the whole pattern slide like a conveyor belt, carrying fresh cold atoms from a reservoir to the edge of the array. Moving tweezers pick atoms off the belt and drop them into empty spots, while nearby atoms keep their qubits undisturbed.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does a new atom bring back the lost atom's information?</p><p>No. A fresh atom arrives blank, usually set to 0, and the information the lost atom carried is gone. Getting it back is the job of error correction (step 14), which spreads each piece of information across many atoms so the others can rebuild what one of them lost.</p></aside>
+<p>The team kept an array of more than 3,000 atoms running for over two hours this way. That moves the platform from machines that run in bursts toward machines that run continuously, the way ordinary computers do.</p>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Doesn't the refilling light disturb the qubits sitting nearby?</p><p>It could, so the reservoir and the loading happen in a separate region, and the light used there is chosen to leave the stored qubits alone. The Harvard and MIT team checked that stored qubits kept their superpositions while the array was refilled around them.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>The team loaded 300,000 atoms a second into tweezers, enough to keep more than 3,000 atoms in place for over two hours.</p></aside>
+<figure data-drawing="fig-13" id="fig-13"><svg viewBox="0 0 680 316" role="img" aria-label="An array of 40 atoms with a conveyor belt of light along the bottom carrying fresh atoms from a reservoir. When an atom in the array vanishes, a moving tweezer takes a fresh atom off the belt and drops it into the gap.">
+        <text id="n13-in" class="lb-s" x="40" y="20" dominant-baseline="central">Atoms in place: 40 of 40</text>
+        <text id="n13-ct" class="lb" x="640" y="20" text-anchor="end" dominant-baseline="central">Lost: 0 · Refilled: 0</text>
+        <rect class="f-panel s-line" x="170" y="36" width="412" height="158" rx="10" stroke-width="1"/>
+        <text class="lb" x="182" y="208" dominant-baseline="central">the array</text>
+        <text id="n13-time" class="lb" x="582" y="208" text-anchor="end" dominant-baseline="central">Time: 0 s</text>
+        <defs><clipPath id="n13-clip"><rect x="170" y="36" width="412" height="158" rx="10"/></clipPath></defs>
+        <g id="n13-sites"></g>
+        <g clip-path="url(#n13-clip)"><g id="n13-atoms"></g></g>
+        <ellipse class="f-gold" cx="72" cy="262" rx="54" ry="28" opacity="0.14"/>
+        <ellipse class="f-gold" cx="72" cy="262" rx="34" ry="17" opacity="0.2"/>
+        <text class="lb" x="72" y="302" text-anchor="middle" dominant-baseline="central">reservoir</text>
+        <path id="n13-belt" class="s-violet" fill="none" stroke-width="1.6" opacity="0.7"/>
+        <g id="n13-ride"></g>
+        <text class="lb" x="380" y="302" text-anchor="middle" dominant-baseline="central">conveyor belt of light</text>
+        <circle id="n13-tw" class="s-heat" cx="600" cy="262" r="11" fill="none" stroke-width="2.5" opacity="0"/>
+      </svg><div class="ctrl"><button aria-pressed="true" id="n13-tog" type="button">Refilling: on</button></div><div class="live"><span id="n13-status"></span> </div>
+<ol class="script" hidden><li>An array of 40 atoms with a conveyor belt of light along the bottom carrying fresh atoms from a reservoir.</li><li>When an atom in the array vanishes, a moving tweezer takes a fresh atom off the belt and drops it into the gap. Refilling is on. Each gap gets a fresh atom from the belt within about a second.</li><li>Turn refilling off to watch the array drain. Refilling is off. The array drains, losing an atom about every 0.7 seconds here.</li></ol>
+<figcaption><strong>What to watch.</strong> Fresh atoms ride the conveyor belt along the bottom. Atoms in the array vanish now and then, and the moving tweezer (orange ring) takes a fresh atom off the belt and drops it into the gap. New atoms arrive blank, with their line pointing straight up. Turn refilling off to watch the array drain.</figcaption></figure>

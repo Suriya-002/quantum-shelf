@@ -1,0 +1,29 @@
+---
+title: Couplers, how qubits feel each other
+mark: 9
+stamp: Step 9 of 15
+group: The flux qubit, part 2 · Thousands on one chip
+drawings: flux-qubit
+---
+
+<p class="core"><b class="label">Core idea</b>Qubits interact through their magnetic fields. A coupler is a small tunable loop between two qubits that sets how strongly, and with which sign, one qubit's current pushes on the other's flux. That's the J in the annealing guide.</p>
+<div class="prose">
+<p>A qubit's circulating current makes flux, and any nearby loop feels some of it. D-Wave puts a coupler loop where two qubits pass each other. The coupler has its own tunable junction, and setting its flux changes how it responds to the qubits' currents. That decides whether qubit A's current pushes qubit B toward the same direction or the opposite one, and how hard.</p>
+<p>In energy terms the coupling adds J σ<sub>z</sub> σ<sub>z</sub>, which favors pairs that agree when J is negative and pairs that disagree when J is positive. Its physical size is a mutual inductance, a measure of how much of one loop's flux reaches the other, times the square of the persistent current.</p>
+<p>A coupler that pushes qubits to agree is called ferromagnetic, like neighboring atoms in a magnet lining up. One that pushes them to disagree is antiferromagnetic.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Can a coupling be switched off completely?</p><p>Yes, to within calibration error. One setting of the coupler's flux makes its net effect zero, and that's where unused couplers are parked.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Can one qubit couple to many others?</p><p>Yes. Each qubit is a long loop that passes many others, and each crossing can hold a coupler. Step 13 shows the layouts.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if a coupler's setting is slightly off?</p><p>Then the chip solves a slightly different problem from the one programmed. D-Wave calls these integrated control errors, and they're one reason repeated runs of the same problem don't all find the same answers.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>On one Advantage processor, the strongest coupling comes from a mutual inductance of about 1.6 picohenries. At freeze-out, that's worth about 2 GHz of energy.</p></aside>
+<figure data-drawing="fig-9" id="fig-9"><svg viewBox="0 0 680 300" role="img" aria-label="Two qubit loops with a coupler loop between them. A slider sets the coupling J from minus 1 to plus 1. Bars show the energy of the four arrangements of the two currents, and the qubits settle into the lowest one, agreeing when J is negative and disagreeing when it's positive.">
+        <rect class="f-panel s-line" x="16" y="12" width="356" height="228" rx="10" stroke-width="1"/>
+        <g id="a9-loops"></g>
+        <g id="a9-bars"></g>
+        <text class="lb-s" x="400" y="34" dominant-baseline="central">Energy of each arrangement</text>
+        <text class="lb-xs" x="400" y="52" dominant-baseline="central">in the problem's energy units, lowest wins</text>
+        <text id="a9-r1" class="lb-s" x="30" y="264" dominant-baseline="central"></text>
+        <text id="a9-r2" class="lb" x="30" y="286" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="a9-v">Coupling J</label><input id="a9-v" max="1" min="-1" step="0.02" type="range" value="-0.6"/><output for="a9-v" id="a9-out">−0.60</output></div>
+<ol class="script" hidden><li>The coupler (purple) sits between the two qubits.</li><li>Each cycle the qubits start undecided and settle into the lowest arrangement, picking at random between ties.</li><li>J = −0.60, so the qubits prefer to agree. Agreeing arrangements sit 1.20 units lower, so the pair settles pointing the same way.</li><li>J = 0.70, so the qubits prefer to disagree. Disagreeing arrangements sit 1.40 units lower, so the pair settles pointing opposite ways.</li><li>J = 0.02, almost no coupling. The qubits settle independently, each at random.</li></ol>
+<figcaption><strong>What to watch.</strong> Drag J, or press the arrows. The coupler (purple) sits between the two qubits. On the right, the bars give the energy J × (first direction) × (second direction) for each arrangement, counting clockwise as +1 and counterclockwise as −1. Each cycle the qubits start undecided and settle into the lowest arrangement, picking at random between ties.</figcaption></figure>

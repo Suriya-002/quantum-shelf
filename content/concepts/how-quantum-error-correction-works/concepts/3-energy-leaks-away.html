@@ -1,0 +1,44 @@
+---
+title: Energy leaks away
+mark: 2
+stamp: Step 2 of 26
+group: Part 1 · Why qubits make mistakes
+drawings: qec
+---
+
+<p class="core"><b class="label">Core idea</b>A qubit stores 1 as a tiny bit of extra energy, and energy always tends to leak into the surroundings. So a 1 slowly turns into a 0 on its own. The typical time this takes is called T1, the qubit's energy lifetime.</p>
+<div class="prose">
+<p>Picture a ball on a shelf. On the floor it means 0, and on the shelf it means 1. A shake can knock the ball off the shelf, but no shake will lift it back up, because the floor is the lowest place it can go. A qubit's 1 is the shelf and its 0 is the floor.</p>
+<p>In a superconducting qubit, the 1 is a tiny electric current swinging back and forth billions of times a second. The swinging slowly loses energy to its surroundings. Tiny flaws in the thin oxide layers that coat the metal can swallow it, and so can the wires that control the qubit. Each time a packet of energy escapes, the qubit drops to 0.</p>
+<p>Nobody can say when one particular qubit will drop. The chance per moment stays the same, though. Like a fair die, the qubit has no memory of how long it has already waited, and that one fact sets the shape of the whole decay curve.</p>
+<aside class="derive"><b class="label">Work it out</b><p class="q">Why the decay curve is e<sup>−t ÷ T1</sup></p>
+<ol>
+<li>Cut the waiting time into many tiny slices, each of length Δt, read "delta t," which just means a small piece of time. In each slice, a qubit holding 1 has the same small chance Δt ÷ T1 of dropping.</li>
+<li>To still be 1 at time t, it has to survive every slice. That's the multiplying rule from step 1, with t ÷ Δt slices.</li>
+</ol>
+<p class="formula">chance still 1 = (1 − Δt ÷ T1) × (1 − Δt ÷ T1) × … = (1 − Δt ÷ T1)<sup>t ÷ Δt</sup></p>
+<ol start="3">
+<li>Try T1 = 100 microseconds and t = 100 microseconds. With 1-microsecond slices, that's 0.99<sup>100</sup> = 0.366. With 0.1-microsecond slices, it's 0.999<sup>1000</sup> = 0.368. Thinner slices barely change the answer, which settles at 0.3679, or 1 ÷ 2.718.</li>
+<li>The number 2.718 is called e. It appears whenever something shrinks by the same tiny fraction over and over, like money earning tiny interest very often, only shrinking instead of growing.</li>
+</ol>
+<p class="formula">chance still 1 after time t = e<sup>−t ÷ T1</sup></p>
+<ol start="5">
+<li>After one T1, about 37% of qubits are still 1. After two, about 14%. After three, about 5%.</li>
+<li>For a quick operation, the chance of dropping is almost exactly its length divided by T1. Check it with t ÷ T1 = 0.01, where e<sup>−0.01</sup> = 0.99005, so the chance of dropping is 0.00995.</li>
+</ol>
+<p class="formula">chance of dropping during a short operation ≈ t ÷ T1</p>
+<ol start="7">
+<li>A 25-nanosecond operation on a qubit with T1 = 68 microseconds gives 25 ÷ 68,000, about 0.04%.</li>
+</ol>
+</aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">If a plain 0 can't drop any lower, is it safe?</p><p>From energy loss, yes, because a plain 0 has no extra energy to lose. A mix of 0 and 1 isn't safe, because its 1 part can still drop. Codes treat that damage as a mix of bit flips and phase flips, which step 13 explains.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if one flaw happens to match the qubit's frequency?</p><p>Then it can drain the qubit far faster, and that qubit's T1 can collapse. These flaws drift in frequency over minutes to hours, so a qubit that was fine yesterday can be poor today. Machines measure their qubits often and steer around the bad ones.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Google's Willow chip has an average T1 of 68 microseconds. In 2025, a Princeton team built tantalum qubits on silicon, the best of which kept their energy for over a millisecond, about 15 times longer than is typical in large processors.</p></aside>
+<figure class="red" data-drawing="fig-e1" id="fig-e1"><svg viewBox="0 0 680 300" role="img" aria-label="Sixty qubits that all start in 1 drop to 0 at random moments. A plot shows the share still in 1 over time next to the smooth decay curve. A slider sets T1.">
+        <g id="e1-g"></g>
+        <text id="e1-r1" class="lb-s" x="40" y="262" dominant-baseline="central"></text>
+        <text id="e1-r2" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="e1-v">T1</label><input id="e1-v" max="200" min="20" step="1" type="range" value="68"/><output for="e1-v" id="e1-out">68 µs</output><button id="e1-n" type="button">New qubits</button></div>
+<ol class="script" hidden><li>Sixty qubits start in 1 (gold).</li><li>Every moment, each one has the same small chance of dropping to 0 (blue), so nobody can tell which will go next.</li><li>The jagged line counts how many are still 1, and the dashed line is the smooth curve from the box.</li><li>Drag T1 to make the qubits last longer or shorter. Wherever you set it, waiting one T1 leaves about 37%.</li></ol>
+<figcaption><strong>What to watch.</strong> Sixty qubits start in 1 (gold). Every moment, each one has the same small chance of dropping to 0 (blue), so nobody can tell which will go next. The jagged line counts how many are still 1, and the dashed line is the smooth curve from the box. Drag T1 to make the qubits last longer or shorter. Wherever you set it, waiting one T1 leaves about 37%.</figcaption></figure>

@@ -1,0 +1,39 @@
+---
+title: Heat kicks it up
+mark: 3
+stamp: Step 3 of 26
+group: Part 1 · Why qubits make mistakes
+drawings: qec
+---
+
+<p class="core"><b class="label">Core idea</b>Heat is random jiggling, and a big enough jiggle can kick a qubit from 0 up to 1. Superconducting qubits hold so little energy in their 1 that they must be kept colder than outer space, or heat would scramble them.</p>
+<div class="prose">
+<p>Everything that has a temperature jiggles. The warmer it is, the bigger the jiggles. Temperature is really a measure of how big a typical jiggle is.</p>
+<p>A superconducting qubit's 1 holds the energy of a single microwave photon, a tiny packet. At room temperature, typical jiggles are about a thousand times bigger than that packet, so heat would knock the qubit between 0 and 1 constantly.</p>
+<p>That's why these chips sit in dilution refrigerators at around 10 to 20 thousandths of a kelvin, just above absolute zero, the coldest temperature there is. There, a jiggle big enough to lift the qubit almost never happens.</p>
+<p>Other qubits get around heat in other ways. Ions and atoms float in a near-perfect vacuum, where they touch almost nothing, and lasers cool their motion. Light carries far bigger packets of energy than microwaves, so room-temperature heat almost never makes photons of visible or telecom light, and photon qubits can fly through ordinary fiber.</p>
+<aside class="derive"><b class="label">Work it out</b><p class="q">How rare a heat kick is</p>
+<ol>
+<li>Call the energy of the qubit's 1 E. Call the typical jiggle energy at temperature T kT, where k is a fixed number called Boltzmann's constant.</li>
+<li>Ludwig Boltzmann worked out nature's rule for heat around 1870. A state with extra energy E is rarer than the lowest state by a factor e<sup>−E ÷ kT</sup>, using the same e as step 2. Each extra kT of energy makes a state about 2.7 times rarer.</li>
+</ol>
+<p class="formula">chance of 1 ÷ chance of 0 = e<sup>−E ÷ kT</sup></p>
+<ol start="3">
+<li>For a microwave qubit, E ÷ kT works out to 0.048 × (frequency in GHz) ÷ (temperature in kelvin). For a 5 GHz qubit, that's 0.24 ÷ T.</li>
+<li>At 15 thousandths of a kelvin, written 15 mK, E ÷ kT = 0.24 ÷ 0.015 = 16. Then e<sup>−16</sup> is about 0.0000001, so roughly 1 qubit in 9 million sits in 1 by accident.</li>
+<li>At 4 kelvin, the temperature of liquid helium, E ÷ kT = 0.06 and e<sup>−0.06</sup> = 0.94. The two chances are nearly equal, so the qubit is almost a coin toss.</li>
+<li>To turn the ratio into a chance, use the rule below. At room temperature the ratio is 0.999, so the qubit is 50/50, pure noise.</li>
+</ol>
+<p class="formula">chance of 1 = ratio ÷ (1 + ratio)</p>
+</aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Do real qubits really get that cold?</p><p>Not quite. Stray radiation sneaks in and leaves a few hot, unpaired electrons in the metal, so qubits often act as if they were a few tens of millikelvin. A 2015 study measured a qubit acting like 35 mK, with about 0.1% of its runs starting in 1 by accident. So machines actively reset their qubits to 0 before each run instead of relying on the cold alone.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the qubit's frequency is lower?</p><p>Then each 1 holds less energy, and heat kicks it more easily. A 1 GHz qubit at 15 mK has E ÷ kT = 3.2, and about 4% of the time it sits in 1. That's one reason most superconducting qubits run at about 4 to 8 GHz, and why low-frequency designs lean on active resetting.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>A dilution refrigerator keeps superconducting chips near 10 thousandths of a kelvin, about 270 times colder than outer space, which sits at 2.7 kelvin.</p></aside>
+<figure class="red" data-drawing="fig-e2" id="fig-e2"><svg viewBox="0 0 680 300" role="img" aria-label="A temperature scale from a few thousandths of a kelvin up to room temperature, with a marker. A grid of 100 qubits shows how many heat has kicked into 1, and bars show the chances of 0 and 1. Sliders set the temperature and the qubit's frequency.">
+        <g id="e2-g"></g>
+        <text id="e2-r1" class="lb-s" x="40" y="262" dominant-baseline="central"></text>
+        <text id="e2-r2" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="e2-t">Temperature</label><input id="e2-t" max="2.48" min="-2.3" step="0.01" type="range" value="-1.82"/><output for="e2-t" id="e2-to">15 mK</output><label for="e2-f">Frequency</label><input id="e2-f" max="10" min="1" step="0.1" type="range" value="5"/><output for="e2-f" id="e2-fo">5 GHz</output></div>
+<ol class="script" hidden><li>The 100 qubits are redrawn every moment with heat's random kicks, and the bars show the chances of 0 and 1 from Boltzmann's rule. Near 10 thousandths of a kelvin almost nothing gets kicked.</li><li>By a few tenths of a kelvin kicks are common, and at room temperature the qubits are a coin toss.</li><li>Lower the frequency to see why low-energy qubits need even colder fridges.</li></ol>
+<figcaption><strong>What to watch.</strong> Drag the temperature, or press the arrows to go from fridge-cold to room temperature. The 100 qubits are redrawn every moment with heat's random kicks, and the bars show the chances of 0 and 1 from Boltzmann's rule. Near 10 thousandths of a kelvin almost nothing gets kicked. By a few tenths of a kelvin kicks are common, and at room temperature the qubits are a coin toss. Lower the frequency to see why low-energy qubits need even colder fridges.</figcaption></figure>

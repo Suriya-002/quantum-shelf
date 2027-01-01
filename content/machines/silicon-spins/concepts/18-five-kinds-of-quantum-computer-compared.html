@@ -1,0 +1,61 @@
+---
+title: Five kinds of quantum computer compared
+mark: 17
+stamp: Step 17 of 17
+group: Part 2 · Going deeper
+drawings: silicon-spins
+---
+
+<p class="core"><b class="label">Core idea</b>Silicon spins are the smallest qubits of the five, made in the most familiar factories. They also have some of the smallest working arrays today, because every qubit is slightly different and needs its own tuning and wires.</p>
+<div class="prose">
+<p>Silicon spins sit closest to superconducting chips in how they run. Both are chips cooled in a dilution fridge, and both run fast gates, tens to hundreds of nanoseconds for silicon. The big difference is size. A superconducting qubit spans a fraction of a millimeter, while a silicon dot is about 100 nanometers, thousands of times smaller.</p>
+<p>Purified silicon spins remember longer than superconducting qubits, tens of milliseconds with echoes, though ions and atoms still last longer. Silicon's gates have reached the same 99% to 99.9% range as the other platforms, but its largest working arrays are about a dozen qubits, level with general-purpose photonic machines and far behind the rest.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">So which one will win?</p><p>Nobody knows yet, and it may not be just one. Silicon is the bet that the chip industry's 60 years of manufacturing skill will matter most once machines need millions of qubits. The final guide in this series compares all of them.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Silicon's two-qubit gates take roughly 10 to 200 nanoseconds, about as fast as a superconducting chip's and around a thousand times faster than a trapped ion's.</p></aside>
+<figure data-drawing="fig-17" id="fig-17"><svg viewBox="0 0 680 500" role="img" aria-label="Five panels. Superconducting: two circuits pass a unit of energy through a coupler. Trapped ions: a line of ions wobbles together while lasers hit two of them. Neutral atoms: two atoms swell into Rydberg atoms and block each other. Photons: photons fly through waveguides into a fusion and are detected. Silicon spins: two electrons under gates swap their spins when the barrier between them lowers.">
+        <rect class="f-panel s-line" x="16" y="12" width="318" height="150" rx="10" stroke-width="1"/>
+        <rect class="f-panel s-line" x="346" y="12" width="318" height="150" rx="10" stroke-width="1"/>
+        <rect class="f-panel s-line" x="16" y="176" width="318" height="150" rx="10" stroke-width="1"/>
+        <rect class="f-panel s-line" x="346" y="176" width="318" height="150" rx="10" stroke-width="1"/>
+        <rect class="f-violet-soft s-violet" x="16" y="340" width="648" height="150" rx="10" stroke-width="1"/>
+        <text class="lb-s" x="30" y="32" dominant-baseline="central">Superconducting</text>
+        <text class="lb-xs" x="30" y="50" dominant-baseline="central">circuits printed on a chip</text>
+        <text class="lb-s" x="360" y="32" dominant-baseline="central">Trapped ions</text>
+        <text class="lb-xs" x="360" y="50" dominant-baseline="central">charged atoms held by electric fields</text>
+        <text class="lb-s" x="30" y="196" dominant-baseline="central">Neutral atoms</text>
+        <text class="lb-xs" x="30" y="214" dominant-baseline="central">uncharged atoms held by spots of light</text>
+        <text class="lb-s" x="360" y="196" dominant-baseline="central">Photons</text>
+        <text class="lb-xs" x="360" y="214" dominant-baseline="central">particles of light flying through waveguides</text>
+        <text class="lb-s" x="30" y="360" dominant-baseline="central">Silicon spins</text>
+        <text class="lb-xs" x="30" y="378" dominant-baseline="central">single electrons held by gate voltages in a chip</text>
+        <g id="q17-sc"></g>
+        <g id="q17-ion"></g>
+        <g id="q17-na"></g>
+        <g id="q17-ph"></g>
+        <g id="q17-si"></g>
+        <text class="lb-xs" x="175" y="146" text-anchor="middle" dominant-baseline="central">a gate swaps energy through a coupler</text>
+        <text class="lb-xs" x="505" y="146" text-anchor="middle" dominant-baseline="central">a gate uses the ions' shared wobble</text>
+        <text class="lb-xs" x="175" y="312" text-anchor="middle" dominant-baseline="central">a gate uses atoms that swell and block each other</text>
+        <text class="lb-xs" x="505" y="312" text-anchor="middle" dominant-baseline="central">a fusion interferes photons, then measures them</text>
+        <text class="lb-xs" x="340" y="476" text-anchor="middle" dominant-baseline="central">a gate lowers the wall between two electrons so their spins swap</text>
+      </svg>
+<ol class="script" hidden><li>Five panels.</li><li>Superconducting: two circuits pass a unit of energy through a coupler.</li><li>Trapped ions: a line of ions wobbles together while lasers hit two of them.</li><li>Neutral atoms: two atoms swell into Rydberg atoms and block each other.</li><li>Photons: photons fly through waveguides into a fusion and are detected.</li><li>Silicon spins: two electrons under gates swap their spins when the barrier between them lowers.</li></ol>
+<figcaption><strong>What to watch.</strong> The four top panels are the same as in the photonic guide, and the new panel at the bottom adds silicon. There, two electrons sit under gates, and when the barrier between them lowers (purple), the 1 swaps between their spins through exchange.</figcaption></figure>
+<div class="cmp-wrap">
+<table class="cmp cmp5">
+<thead><tr><th scope="col"></th><th scope="col">Superconducting</th><th scope="col">Trapped ions</th><th scope="col">Neutral atoms</th><th scope="col">Photons</th><th scope="col">Silicon spins</th></tr></thead>
+<tbody>
+<tr><th scope="row">What a qubit is</th><td>A circuit printed on a chip</td><td>A single charged atom</td><td>A single uncharged atom</td><td>A single photon in a pair of waveguides</td><td>The spin of one electron held in a silicon chip</td></tr>
+<tr><th scope="row">Are the qubits identical?</th><td>No, each one needs calibrating</td><td>Yes, set by nature</td><td>Yes, though each spot of light shifts them slightly</td><td>Nearly, if the sources are well matched</td><td>No, each dot differs and needs tuning; phosphorus atoms come closer</td></tr>
+<tr><th scope="row">Held in place by</th><td>Wiring on the chip</td><td>Flipping electric fields</td><td>Spots of laser light</td><td>Nothing, since the photons fly through waveguides and fiber</td><td>Voltages on metal gates</td></tr>
+<tr><th scope="row">Kept cold by</th><td>A dilution fridge at 0.01 K</td><td>Lasers; the chamber is at room temperature or about 4 to 15 K</td><td>Lasers; the glass box is usually at room temperature</td><td>The light needs no cooling; the detectors sit at about 2 to 4 K</td><td>A dilution fridge at about 0.01 to 0.1 K; some run above 1 K</td></tr>
+<tr><th scope="row">Two-qubit gate time</th><td>Tens of nanoseconds</td><td>Tens to hundreds of microseconds</td><td>A few hundred nanoseconds, plus hundreds of microseconds for any move</td><td>Nanoseconds, but a basic fusion succeeds only 50% of the time, or 75% boosted</td><td>Roughly 10 to 200 nanoseconds</td></tr>
+<tr><th scope="row">Memory</th><td>Around 100 µs</td><td>Seconds to minutes</td><td>About 1 to 13 seconds</td><td>None while waiting; each microsecond in fiber loses about 1% of photons</td><td>About 0.1 ms alone, tens of ms with echoes; seconds for phosphorus nuclei</td></tr>
+<tr><th scope="row">Best two-qubit accuracy</th><td>About 99.7% to 99.9%</td><td>99.92% on Helios; above 99.99% on IonQ prototypes</td><td>99.85% (Harvard and MIT, 2026)</td><td>99.22% for fusions with no photon lost (PsiQuantum)</td><td>Above 99% on factory-made chips; 99.64% with phosphorus atoms</td></tr>
+<tr><th scope="row">Which qubits can interact</th><td>Neighbors only</td><td>Any pair</td><td>Atoms within about 10 µm, so any pair after a move</td><td>Any photons whose paths can be brought together, even on different chips</td><td>Neighbors about 100 nm apart, or farther ones after shuttling</td></tr>
+<tr><th scope="row">Qubits per machine today</th><td>About 100 to 156</td><td>98 on Helios</td><td>256 on Aquila, about 1,200 on Atom Computing's machines, 6,100 held in a lab</td><td>About 12 in general-purpose machines; over 3,000 photons in boson sampling</td><td>About 6 to 12 in silicon; 18 in germanium</td></tr>
+<tr><th scope="row">Biggest weak spot</th><td>Short memory and heavy wiring</td><td>Slow gates and slow ion moves</td><td>Lost atoms and slow pictures and moves</td><td>Photon loss and two-qubit steps that often fail</td><td>Every qubit is slightly different and needs its own tuning and wires</td></tr>
+</tbody>
+</table>
+</div>

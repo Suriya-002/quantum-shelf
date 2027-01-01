@@ -1,0 +1,135 @@
+---
+title: Deriving P = I²R, why it becomes 0, and the gap 2Δ ≈ 3.53 kT<sub>c</sub>
+lesson: Superconductivity, electricity with zero resistance
+drawings: superconducting/kit superconducting/l4
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip odd big"><span><i>P</i> = <i>I</i><sup>2</sup> × <i>R</i> = 0 &nbsp;below&nbsp; <i>T</i><sub>c</sub>,&nbsp;&nbsp;&nbsp; 2<i>Δ</i> ≈ 3.53 <i>kT</i><sub>c</sub></span></div>
+<p class="label">On the board</p>
+<p>We start from what current and voltage mean, using water in a pipe, and end with the energy it takes to break an electron pair. Every step makes one small move.</p>
+<h2 class="heads">Part A · Current, push and resistance</h2>
+<h2>Step 1 · Current is charge flowing past each second</h2>
+<p>Electric charge is measured in coulombs (C). One electron carries a tiny charge, e = 1.602 × 10⁻¹⁹ C. The current I is how much charge flows past a point each second, like liters of water per second in a pipe. It is measured in amperes (A), and 1 A means 1 C flowing past every second. If a charge q flows past in a time t,</p>
+<div class="slip" id="r-1"><span><i>I</i> = <span class="fr"><span><i>q</i></span><span><i>t</i></span></span></span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> A current of 1 mA is 0.001 C each second. That is 0.001 ÷ (1.602 × 10⁻¹⁹) = 6.24 × 10¹⁵ electrons flowing past each second.</p>
+<h2>Step 2 · Voltage is the push given to each charge</h2>
+<p>Voltage V is the push behind the flow, like the pressure a pump puts on water. It is measured in volts, and 1 volt gives every coulomb 1 joule of energy. So a charge q pushed through a voltage V picks up, and later gives away, this much energy.</p>
+<div class="slip odd" id="r-2"><span>energy = <i>q</i> × <i>V</i></span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> One electron pushed through 1 V gets 1.602 × 10⁻¹⁹ × 1 = 1.602 × 10⁻¹⁹ J. We call this amount one electron-volt, 1 eV = 1.602 × 10⁻¹⁹ J. It is the handy energy unit for single particles, and we use it again in part D.</p>
+<h2>Step 3 · Resistance and Ohm's law</h2>
+<p>In an ordinary wire, double the push and you get double the flow. So V and I always keep the same ratio. We call that ratio the wire's resistance R, measured in ohms (Ω). A pipe packed with pebbles has a big resistance, because it needs a big push for even a small flow. This rule is called Ohm's law.</p>
+<div class="slip" id="r-3"><span><i>V</i> = <i>I</i> × <i>R</i></span><b>(3)</b></div>
+<p class="chk"><b>Check with numbers.</b> A current of 1 mA through 1 Ω needs V = 0.001 × 1 = 0.001 V, which is 1 mV.</p>
+<h2>Step 4 · Power is the energy given away each second</h2>
+<p>Power P is energy per second, measured in watts (W), where 1 W is 1 joule each second. Let a current I flow for a time t. Multiply both sides of (1) by t to get the charge that flows past.</p>
+<div class="slip odd"><span><i>q</i> = <i>I</i> × <i>t</i></span></div>
+<p>By (2), each coulomb of it gives away V joules in the wire, so the energy given away is q × V. Put in q = I × t.</p>
+<div class="slip"><span>energy in time <i>t</i> = <i>I</i> × <i>t</i> × <i>V</i></span></div>
+<p>Power is that energy divided by the time t. The t on top and the t below cancel.</p>
+<div class="slip odd" id="r-4"><span><i>P</i> = <span class="fr"><span><i>I</i> × <i>t</i> × <i>V</i></span><span><i>t</i></span></span> = <i>V</i> × <i>I</i></span><b>(4)</b></div>
+<p class="chk"><b>Check with numbers.</b> A phone charger pushes about 2 A with 5 V, so P = 5 × 2 = 10 W.</p>
+<h2>Step 5 · Put Ohm's law into the power rule</h2>
+<p>Replace V in (4) with I × R from (3).</p>
+<div class="slip"><span><i>P</i> = (<i>I</i> × <i>R</i>) × <i>I</i></span></div>
+<p>The order of multiplying doesn't matter, so (I × R) × I = I × I × R. And I × I is I squared, written I².</p>
+<div class="slip odd big" id="r-5"><span><i>P</i> = <i>I</i><sup>2</sup> × <i>R</i></span><b>(5)</b></div>
+<p>This is the energy the wire turns into heat every second. Because the current is squared, twice the current makes four times the heat.</p>
+<p class="chk"><b>Check with numbers.</b> 1 mA through 1 Ω gives P = 0.001 × 0.001 × 1 = 10⁻⁶ W = 1 µW. Double the current to 2 mA and P = 0.002 × 0.002 × 1 = 4 × 10⁻⁶ W = 4 µW, four times as much ✔</p>
+<figure data-drawing="fig-L4-s5" id="fig-L4-s5"><p class="fig-tag">Picture for step 5</p>
+<svg viewBox="0 0 680 260" role="img" aria-label="A wire of resistance 1 ohm glows orange as current flows, more brightly for more current. A graph beside it shows the heat P against the current I, a curve that rises as the square of the current, 1 microwatt at 1 milliamp, 4 at 2 and 9 at 3. Switching to a superconductor makes the glow vanish and the curve flat at zero."><g id="L4s5-g"></g></svg><div class="ctrl"><label for="L4s5-i">Current</label><input id="L4s5-i" max="3" min="0" step="0.5" type="range" value="1"/><output for="L4s5-i" id="L4s5-io">1 mA</output><span class="grp"><button aria-pressed="true" id="L4s5-b0" type="button">Ordinary wire</button><button aria-pressed="false" id="L4s5-b1" type="button">Superconductor</button></span></div><div class="live"><b id="L4s5-r1"></b> <span id="L4s5-r2"></span> </div>
+<ol class="script" hidden><li><b>P = I²R = (1 mA)² × 1 Ω = 1 µW.</b></li><li><b>P = I²R = (2 mA)² × 1 Ω = 4 µW.</b> Double the current and the heat goes up four times, because the current is squared.</li><li><b>P = I²R = (3 mA)² × 1 Ω = 9 µW.</b></li><li><b>P = I²R = (3 mA)² × 0 = 0.</b> With no resistance, any current flows without making heat. The glow is gone.</li></ol>
+</figure>
+<h2>Step 6 · Where the heat comes from</h2>
+<p>The push speeds the electrons up, and they keep crashing into the metal's atoms, which are always jiggling with heat, and into flaws in the metal. Each crash hands a little energy to the atoms, which then jiggle harder. Jiggling atoms are what heat is. Cooling a metal calms its atoms, so its resistance drops. In copper or gold it never reaches zero, though, because the flaws are still there at the lowest temperatures. A very cold copper wire keeps a small leftover resistance.</p>
+<h2 class="heads">Part B · The jump to zero</h2>
+<h2>Step 7 · Below a critical temperature the resistance is exactly zero</h2>
+<p>In 1911 Heike Kamerlingh Onnes cooled mercury with liquid helium and watched its resistance. His notebook entry for 8 April 1911, made at about 3 K, reads "Kwik nagenoeg nul", Dutch for "mercury practically zero". Later that year his team measured the drop itself and found it sudden, at about 4.2 K, down to zero as far as their instruments could tell (<a href="https://physicstoday.aip.org/features/the-discovery-of-superconductivity" rel="noopener" target="_blank">van Delft and Kes, Physics Today, 2010</a>). The temperature where this happens is called the critical temperature, written T<sub>c</sub>. Below it the metal is a superconductor.</p>
+<div class="slip" id="r-6"><span><i>R</i> = 0 exactly,&nbsp;&nbsp; when <i>T</i> &lt; <i>T</i><sub>c</sub></span><b>(6)</b></div>
+<div class="table-box"><table>
+<thead><tr><th scope="col">Metal</th><th scope="col">T<sub>c</sub></th><th scope="col">Where you meet it in this course</th></tr></thead>
+<tbody>
+<tr><th scope="row">Mercury</th><td class="mth">4.2 K</td><td>The first superconductor, found in 1911</td></tr>
+<tr><th scope="row">Aluminum</th><td class="mth">1.2 K</td><td>The qubit's circuit and its Josephson junction</td></tr>
+<tr><th scope="row">Niobium</th><td class="mth">9.2 K</td><td>Wiring, pads and resonators on many chips</td></tr>
+<tr><th scope="row">Niobium-titanium</th><td class="mth">about 9 to 10 K</td><td>The reply cable in the fridge (<a href="maths-3.html">Lesson 3</a>)</td></tr>
+</tbody>
+</table></div>
+<p>The chip at 0.01 K (10 mK) is 120 times colder than aluminum's T<sub>c</sub>, so its circuit is deep in the superconducting state.</p>
+<h2>Step 8 · Zero resistance means zero loss</h2>
+<p>Put R = 0 from (6) into (5).</p>
+<div class="slip odd" id="r-7"><span><i>P</i> = <i>I</i><sup>2</sup> × 0 = 0</span><b>(7)</b></div>
+<p>Whatever current flows, no energy turns into heat. Ohm's law (3) also gives V = I × 0 = 0, so the current needs no push at all to keep flowing.</p>
+<p class="chk"><b>Check with numbers.</b> 1 mA in a superconductor gives P = 0.001 × 0.001 × 0 = 0 W, and the voltage along it is 0.001 × 0 = 0 V.</p>
+<h2>Step 9 · A current that never stops</h2>
+<p>If no push is needed, a current started in a closed superconducting ring should keep going by itself. It does, and it is called a persistent current. Careful measurements show that such a current would take at least 100,000 years to fade (File and Mills, 1963). In a gravity-measuring instrument in Belgium, which floats a small niobium ball on the currents in superconducting coils, the currents kept running for 28 years, 7 months and 27 days, from 4 August 1995 to 31 March 2024. Both results are reported on <a href="https://en.wikipedia.org/wiki/Superconductivity" rel="noopener" target="_blank">Wikipedia’s superconductivity page</a>.</p>
+<h2 class="heads">Part C · Why the resistance vanishes</h2>
+<h2>Step 10 · Two electrons can pull together through the atoms</h2>
+<p>Two electrons both carry negative charge, so they push each other away. How can they pair up? Through the metal's atoms. The atoms sit in a springy grid, and each one has given up some of its electrons (three, for aluminum), so it carries a positive charge. Think of a trampoline. A heavy ball makes a dip, and a second ball rolls into the dip, so the two balls end up together, as if they attract, though they never touch.</p>
+<p>In a metal, a passing electron pulls the positive atoms toward it a little. The electron moves on fast, but the atoms are heavy and slow to spring back, so for a moment they leave a patch of extra positive charge behind it. A second electron is pulled into that patch. The two electrons are now bound together as a Cooper pair, named after Leon Cooper, who worked this out in 1956. A pair carries the charge of two electrons.</p>
+<div class="slip" id="r-8"><span>charge of a pair = 2<i>e</i> = 2 × 1.602 × 10<sup>−19</sup> = 3.204 × 10<sup>−19</sup> C</span><b>(8)</b></div>
+<figure data-drawing="fig-L4-s10" id="fig-L4-s10"><p class="fig-tag">Picture for step 10</p>
+<svg viewBox="0 0 680 260" role="img" aria-label="A trampoline bed. A heavy ball lands and makes a dip, and a second ball rolls into the dip. Then the same idea inside a metal. An electron passes between two rows of positive atoms, the atoms lean toward it and leave a patch of extra positive charge behind it, and a second electron is pulled into the patch, forming a Cooper pair."><g id="L4s10-g"></g></svg><div class="live"><b id="L4s10-r1"></b> <span id="L4s10-r2"></span> </div>
+<ol class="script" hidden><li><b>A trampoline, stretched flat.</b> Think of the springy grid of atoms inside a metal as a trampoline bed.</li><li><b>A heavy ball makes a dip.</b> The bed sinks under it and stays sunk while the ball sits there.</li><li><b>A second ball rolls into the dip.</b> The two balls end up together, as if they attract, though they never touch.</li><li><b>In a metal, a passing electron pulls the positive atoms toward it.</b> The atoms are heavy and slow to spring back, so a patch of extra positive charge (gold) trails behind the electron.</li><li><b>A second electron is pulled into that patch, and the two are bound as a Cooper pair.</b> The pair carries charge 2e = 3.204 × 10⁻¹⁹ C and moves as one.</li></ol>
+</figure>
+<h2>Step 11 · All the pairs share one wave</h2>
+<p>In quantum physics every particle also travels as a wave (<a href="maths-5.html">Lesson 5</a>). Below T<sub>c</sub> something special happens. All the Cooper pairs fall into one and the same wave, like a huge crowd marching in perfect step. A bump can't knock one pair out of step on its own. To scatter a pair at all, the bump would have to break it apart, and step 12 shows that this costs a fixed amount of energy. Ordinary small bumps don't have it, so the whole wave flows on untouched. That is why the resistance is exactly zero, and why a circuit big enough to see under a simple microscope can act as one quantum object.</p>
+<h2>Step 12 · Breaking a pair costs the gap energy</h2>
+<p>Breaking one pair into two free electrons costs a fixed amount of energy. We call it the gap energy and write it 2Δ. Δ is the Greek capital letter delta, and the 2 is there because each of the two electrons carries half of it. The theory of Bardeen, Cooper and Schrieffer (BCS, 1957) gives a simple estimate of the gap, which this course takes as given. It ties the gap to the critical temperature.</p>
+<div class="slip odd big" id="r-9"><span>2<i>Δ</i> ≈ 3.53 × <i>k</i> × <i>T</i><sub>c</sub></span><b>(9)</b></div>
+<p>Here k is Boltzmann's constant, 8.617 × 10⁻⁵ eV for every kelvin, so kT<sub>c</sub> is the size of a typical heat kick at the critical temperature (<a href="maths-1.html">Lesson 1</a>). The plain reason for the link is that heat breaks pairs. A metal whose pairs are bound more strongly, with a bigger gap, stays superconducting up to a higher temperature. Measured gaps come out close to this estimate. Niobium's is a little bigger, as Worked example 3 shows.</p>
+<h2 class="heads">Part D · How big is the gap?</h2>
+<h2>Step 13 · Aluminum's gap in electron-volts</h2>
+<p>Put T<sub>c</sub> = 1.2 K into (9), multiplying one pair of numbers at a time.</p>
+<div class="slip"><span><i>k</i> × <i>T</i><sub>c</sub> = 8.617 × 10<sup>−5</sup> × 1.2 = 1.034 × 10<sup>−4</sup> eV</span></div>
+<div class="slip odd" id="r-10"><span>2<i>Δ</i> ≈ 3.53 × 1.034 × 10<sup>−4</sup> = 3.65 × 10<sup>−4</sup> eV = 0.365 meV</span><b>(10)</b></div>
+<p>A meV is a milli-electron-volt, a thousandth of an eV, and a µeV is a millionth of an eV. So 0.365 meV is also 365 µeV.</p>
+<h2>Step 14 · The gap as a frequency</h2>
+<p><a href="maths-1.html">Lesson 1</a> says a photon of frequency f carries energy E = hf. Divide both sides by h to get f = E ÷ h. With h = 4.1357 × 10⁻¹⁵ eV·s, the photon whose energy just matches the gap has this frequency.</p>
+<div class="slip"><span><i>f</i><sub>gap</sub> = <span class="fr"><span>2<i>Δ</i></span><span><i>h</i></span></span> = <span class="fr"><span>3.65 × 10<sup>−4</sup></span><span>4.1357 × 10<sup>−15</sup></span></span></span></div>
+<p>Divide the front numbers, 3.65 ÷ 4.1357 = 0.883, and the powers of ten, 10⁻⁴ ÷ 10⁻¹⁵ = 10<sup>−4 − (−15)</sup> = 10<sup>−4 + 15</sup> = 10¹¹, because dividing powers of ten takes their powers away.</p>
+<div class="slip odd" id="r-11"><span><i>f</i><sub>gap</sub> = 0.883 × 10<sup>11</sup> = 8.83 × 10<sup>10</sup> Hz = 88.3 GHz</span><b>(11)</b></div>
+<h2>Step 15 · Compare with the qubit's photon</h2>
+<p>The qubit's photon at 5 GHz carries hf = 4.1357 × 10⁻¹⁵ × 5 × 10⁹ = 2.07 × 10⁻⁵ eV, which is 20.7 µeV. The gap is 365 µeV. Comparing the two frequencies is quickest.</p>
+<div class="slip" id="r-12"><span><span class="fr"><span>2<i>Δ</i></span><span><i>hf</i></span></span> = <span class="fr"><span>88.3 GHz</span><span>5 GHz</span></span> = 17.7</span><b>(12)</b></div>
+<p>So the gap is about 18 times taller than one qubit photon, and a single photon can't climb a step 18 times its own height. Press <b>Niobium</b> in the picture to see a gap about 135 photons tall.</p>
+<figure data-drawing="fig-L4-s15" id="fig-L4-s15"><p class="fig-tag">Picture for step 15</p>
+<svg viewBox="0 0 680 260" role="img" aria-label="The gap drawn as a wall built of photon-sized bricks. For aluminum the wall is about 18 bricks tall, and a single 5 gigahertz photon is only one brick tall, so it cannot break a pair and leaves it untouched. For niobium the wall is about 135 bricks tall."><g id="L4s15-g"></g></svg><div class="ctrl"><span class="grp"><button aria-pressed="true" id="L4s15-b0" type="button">Aluminum</button><button aria-pressed="false" id="L4s15-b1" type="button">Niobium</button></span></div><div class="live"><b id="L4s15-r1"></b> <span id="L4s15-r2"></span> </div>
+<ol class="script" hidden><li>The gap drawn as a wall built of photon-sized bricks.</li><li><b>Aluminum’s gap is 0.365 meV, about 18 times one 5 GHz photon.</b> A pair can only take a whole gap at once, so a photon one brick tall can’t break it and leaves it untouched.</li><li><b>Niobium’s gap is 2.80 meV, about 135 times one 5 GHz photon.</b> Its gap is 7.7 times aluminum’s, because its Tc is 7.7 times higher. The bricks are now too thin to see one by one.</li></ol>
+</figure>
+<h2>Step 16 · Why this keeps the qubit's energy in</h2>
+<p>The qubit's energy is stored in the sloshing current of its pairs (<a href="maths-6.html">Lesson 6</a>). For that energy to leak into the metal, something in the metal would have to take it, one photon's worth, 20.7 µeV, at a time. In an ordinary metal the free electrons can take any small amount, and that is exactly what resistance is. In a superconductor the only way to take energy from the pairs is to break one, which costs 365 µeV. So the qubit's photons have nowhere to go, and the energy stays in the circuit.</p>
+<p class="chk"><b>Check with numbers.</b> Heat can't break pairs at the chip's temperature either. At 0.01 K a heat kick is kT = 8.617 × 10⁻⁵ × 0.01 = 8.617 × 10⁻⁷ eV, about 0.862 µeV, and 365 ÷ 0.8617 = 424, so the gap is 424 times bigger. In practice a few pairs still get broken, by stray radiation for example, and that is one of the causes of errors in <a href="maths-13.html">Lesson 13</a>.</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip big"><span><i>P</i> = <i>I</i><sup>2</sup> × <i>R</i>,&nbsp;&nbsp; and below <i>T</i><sub>c</sub>&nbsp; <i>R</i> = 0, so <i>P</i> = 0</span></div>
+<div class="slip odd big"><span>2<i>Δ</i> ≈ 3.53 <i>kT</i><sub>c</sub></span></div>
+<p>Below its critical temperature a superconductor has exactly zero resistance, so a current loses no energy and can circle a ring for years. Its electrons travel as Cooper pairs, each with charge 2e, all sharing one wave. Breaking a pair costs at least the gap 2Δ. For aluminum that is about 0.365 meV, or 88.3 GHz, about 18 times a 5 GHz qubit photon. T<sub>c</sub> is about 1.2 K for aluminum, 9.2 K for niobium and 9 to 10 K for niobium-titanium.</p>
+<p class="label">Rules to cite</p>
+<ul>
+<li>(1) Current · <span class="m"><i>I</i> = <i>q</i> ÷ <i>t</i></span></li>
+<li>(3) Ohm's law · <span class="m"><i>V</i> = <i>I</i> × <i>R</i></span></li>
+<li>(4) Power · <span class="m"><i>P</i> = <i>V</i> × <i>I</i></span></li>
+<li>(5) Heat in a wire · <span class="m"><i>P</i> = <i>I</i><sup>2</sup> × <i>R</i></span></li>
+<li>(6) and (7) Zero resistance, zero loss · <span class="m"><i>R</i> = 0</span> below <span class="m"><i>T</i><sub>c</sub></span>, so <span class="m"><i>P</i> = 0</span></li>
+<li>(8) Pair charge · <span class="m">2<i>e</i> = 3.204 × 10<sup>−19</sup> C</span></li>
+<li>(9) BCS gap · <span class="m">2<i>Δ</i> ≈ 3.53 × <i>k</i> × <i>T</i><sub>c</sub></span></li>
+<li>(11) Gap frequency · <span class="m"><i>f</i><sub>gap</sub> = 2<i>Δ</i> ÷ <i>h</i></span></li>
+</ul>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>I</i></td><td>current, charge flowing past each second</td><td>A</td></tr>
+<tr><td><i>q</i>, <i>e</i></td><td>a charge, and one electron's charge 1.602 × 10⁻¹⁹ C</td><td>C</td></tr>
+<tr><td><i>V</i></td><td>voltage, the push given to each coulomb</td><td>V</td></tr>
+<tr><td><i>R</i></td><td>resistance, push needed for each ampere of flow</td><td>Ω</td></tr>
+<tr><td><i>P</i></td><td>power, energy turned into heat each second</td><td>W</td></tr>
+<tr><td><i>T</i>, <i>T</i><sub>c</sub></td><td>temperature, and the critical temperature</td><td>K</td></tr>
+<tr><td>2<i>Δ</i></td><td>gap energy, the least energy that breaks a Cooper pair</td><td>eV</td></tr>
+<tr><td><i>k</i></td><td>Boltzmann's constant, 8.617 × 10⁻⁵</td><td>eV/K</td></tr>
+<tr><td><i>h</i></td><td>Planck's constant, 4.1357 × 10⁻¹⁵</td><td>eV·s</td></tr>
+<tr><td><i>f</i><sub>gap</sub></td><td>frequency of a photon with the gap's energy</td><td>Hz</td></tr>
+</tbody>
+</table></div>
+</aside>

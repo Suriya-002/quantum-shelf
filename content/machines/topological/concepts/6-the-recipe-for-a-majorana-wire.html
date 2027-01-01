@@ -1,0 +1,49 @@
+---
+title: The recipe for a Majorana wire
+mark: 5
+stamp: Step 5 of 17
+group: Part 1 · The idea
+drawings: topological
+---
+
+<p class="core"><b class="label">Core idea</b>No natural material is known to host Majorana halves reliably, so engineers make one. They coat a semiconductor wire with a superconductor and put it in a strong magnetic field. Then a gate tunes the wire's electrons until its energy gap closes and opens again.</p>
+<div class="prose">
+<p>The semiconductor is usually indium arsenide or indium antimonide. In these materials, an electron's spin is tightly tied to its motion, an effect called spin-orbit coupling. The superconductor, aluminum in most devices so far, lends the wire its pairing, so the semiconductor's electrons pair up too. The magnetic field along the wire pulls the two spin directions apart in energy.</p>
+<p>As the field rises, the wire's energy gap shrinks. At a critical field it closes completely, and then it opens again. Before the closing the wire is ordinary, and after it the wire is topological, with a Majorana half at each end. This closing and reopening is the cutting of the rubber band from step 2, the only way the count can change.</p>
+<p>The field has to be strong enough to close the gap without destroying the superconductor. Thin films of aluminum survive a couple of tesla when the field runs along their surface, which is why the field points along the wire.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why not use a material that's topological on its own?</p><p>Some are being studied, such as chains of iron atoms on lead and certain layered crystals. None yet gives devices clean and controllable enough to build qubits from. The engineered wire lets each ingredient be tuned separately.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why indium arsenide instead of silicon?</p><p>Silicon's spin-orbit coupling is weak, and its electrons respond weakly to magnetic fields. Indium arsenide is strong in both. Aluminum also grows on it in clean layers with sharp, atom-scale interfaces, which the pairing needs.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the wire is disordered?</p><p>Impurities and rough edges create extra low-energy states inside the wire. They can make the gap close in patches, and they can mimic Majorana halves. Disorder is the main suspect critics name when they doubt Microsoft's devices (step 14).</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Microsoft's devices run at about 2 tesla, roughly the field of a hospital MRI magnet. The topological gap, the energy that protects the halves, was about 30 microelectronvolts in its aluminum devices and up to about 70 in the best regions of its 2026 lead chip.</p></aside>
+<figure data-drawing="fig-5" id="fig-5"><svg viewBox="0 0 680 320" role="img" aria-label="Left: a semiconductor wire with a superconducting coating on top, a gate below and a magnetic field along it. Right: a plot of the wire's energy gap against the field. The gap shrinks, closes at a critical field and opens again, and in the topological region a zero-energy state appears at each end of the wire.">
+        <line class="s-ink2" x1="50" y1="74" x2="226" y2="74" stroke-width="2"/>
+        <path class="s-ink2" d="M218 68 L228 74 L218 80" fill="none" stroke-width="2"/>
+        <text class="lb-xs" x="138" y="56" text-anchor="middle" dominant-baseline="central">magnetic field, along the wire</text>
+        <rect class="f-metal s-ink3" x="50" y="100" width="180" height="14" rx="3" stroke-width="1"/>
+        <text class="lb-xs on-metal" x="140" y="107" text-anchor="middle" dominant-baseline="central">aluminum coating</text>
+        <rect class="f-ice-soft s-ice" x="50" y="114" width="180" height="26" rx="3" stroke-width="1"/>
+        <text class="lb-xs" x="140" y="127" text-anchor="middle" dominant-baseline="central">indium arsenide wire</text>
+        <rect class="f-sub" x="50" y="150" width="180" height="12" rx="3"/>
+        <text class="lb-xs" x="140" y="178" text-anchor="middle" dominant-baseline="central">gate, sets the electron density</text>
+        <circle id="t5-m1" class="f-violet" cx="50" cy="127" r="8"/>
+        <circle id="t5-m2" class="f-violet" cx="230" cy="127" r="8"/>
+        <text id="t5-st" class="lb-s" x="140" y="212" text-anchor="middle" dominant-baseline="central"></text>
+        <text id="t5-r1" class="lb" x="30" y="246" dominant-baseline="central"></text>
+        <text id="t5-r2" class="lb" x="30" y="268" dominant-baseline="central"></text>
+        <text class="lb-s" x="330" y="26" dominant-baseline="central">Energy gap of the wire</text>
+        <rect id="t5-shT" class="f-violet-soft" y="48" height="220"/>
+        <g id="t5-ax"></g>
+        <line class="s-ink3" x1="330" y1="268" x2="652" y2="268" stroke-width="1"/>
+        <line class="s-ink3" x1="330" y1="268" x2="330" y2="48" stroke-width="1"/>
+        <path id="t5-gap" class="s-ice" fill="none" stroke-width="2.5"/>
+        <path id="t5-zero" class="s-violet" fill="none" stroke-width="3.5"/>
+        <line id="t5-vl" class="s-ink3" y1="76" y2="268" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle id="t5-mk" class="f-ice" r="5.5"/>
+        <text id="t5-lo" class="lb-xs" y="62" text-anchor="middle" dominant-baseline="central">ordinary</text>
+        <text id="t5-lt" class="lb-xs tc-violet" y="62" text-anchor="middle" dominant-baseline="central">topological</text>
+        <text class="lb-xs" x="491" y="304" text-anchor="middle" dominant-baseline="central">magnetic field (tesla)</text>
+        <text class="lb-xs" x="286" y="158" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 286 158)">gap (µeV)</text>
+      </svg><div class="ctrl"><label for="t5-v">Magnetic field</label><input id="t5-v" max="2.95" min="0" step="0.01" type="range" value="2"/><output for="t5-v" id="t5-out">2.00 T</output></div>
+<ol class="script" hidden><li>Left: a semiconductor wire with a superconducting coating on top, a gate below and a magnetic field along it. Right: a plot of the wire's energy gap against the field.</li><li>The plot shows the wire's energy gap.</li><li>It shrinks, closes at the critical field, then opens again as a topological gap, and a zero-energy state (purple) appears at each end of the wire.</li><li>Push the field higher and the superconductor itself starts to give way.</li></ol>
+<figcaption><strong>What to watch.</strong> Drag the slider to raise the magnetic field, or press the arrows. The plot shows the wire's energy gap. It shrinks, closes at the critical field, then opens again as a topological gap, and a zero-energy state (purple) appears at each end of the wire. Push the field higher and the superconductor itself starts to give way. The curve comes from a standard model of these wires with illustrative settings.</figcaption></figure>

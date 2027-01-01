@@ -29,8 +29,8 @@
   --squares: linear-gradient(rgba(70, 110, 160, .17) 1px, transparent 1px),
              linear-gradient(90deg, rgba(70, 110, 160, .17) 1px, transparent 1px);
 
-  --head: Fredoka, "Noto Sans Math", "Trebuchet MS", sans-serif;
-  --text: "Atkinson Hyperlegible", "Noto Sans Math", Verdana, sans-serif;
+  --head: Fredoka, "Noto Sans Math", "Small Digits", "Trebuchet MS", sans-serif;
+  --text: "Atkinson Hyperlegible", "Noto Sans Math", "Small Digits", Verdana, sans-serif;
   --stencil: "Stardos Stencil", "Noto Sans Math", "Arial Black", sans-serif;
 }
 
@@ -417,11 +417,13 @@ a.card:hover { color: var(--ink); filter: brightness(1.03); }
 .paper > .stamp { position: absolute; right: clamp(12px, 3cqi, 34px); top: clamp(10px, 2.4cqi, 26px); color: var(--red); font-size: 17px; transform: rotate(6deg); }
 
 .paper .kicker { margin: 0 0 8px; font: 700 15px/1.5 var(--stencil); letter-spacing: 1.5px; text-transform: uppercase; color: var(--mute); }
+.paper > .stamp + .kicker { padding-right: min(160px, 42cqi); }
 .paper h1 { margin: 0 0 26px; max-width: 15em; padding-right: min(110px, 12cqi); font: 700 clamp(30px, 3.9cqi, 46px)/1.08 var(--head); }
 .paper p, .paper li { font-size: clamp(17.5px, 1.5cqi, 19.5px); line-height: 1.75; text-wrap: pretty; }
 .paper p { margin: 0 0 24px; }
-.paper h2 { display: flex; align-items: baseline; gap: 12px; margin: 38px 0 16px; font: 600 clamp(22px, 2.3cqi, 28px)/1.2 var(--head); scroll-margin-top: 16px; }
+.paper h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 38px 0 16px; font: 600 clamp(22px, 2.3cqi, 28px)/1.2 var(--head); scroll-margin-top: 16px; }
 .paper h2 i { flex: none; color: var(--red); font: 700 .78em/1 var(--stencil); letter-spacing: 1px; text-transform: uppercase; }
+.paper h2 > i + span { flex: 1 1 7em; min-width: 0; }                   /* next to its number, or under a long one on a phone */
 .paper h3 { margin: 30px 0 12px; font: 600 clamp(19px, 1.9cqi, 22px)/1.25 var(--head); }
 .paper ol:not([class]), .paper ul:not([class]) { margin: 0 0 24px; padding-left: 1.5em; }
 .paper :not([class]) > li { margin-bottom: 10px; padding-left: 4px; }
@@ -565,6 +567,20 @@ details > :last-child { margin-bottom: 8px; }
 .gloss dt { margin-top: 22px; font: 600 22px/1.2 var(--head); scroll-margin-top: 16px; }
 .gloss dd { margin: 4px 0 0; font-size: clamp(17px, 1.45cqi, 19px); line-height: 1.6; }
 .gloss dd a { font-size: 15px; font-weight: 700; white-space: nowrap; }
+
+.gloss dd + dd { margin-top: 10px; }
+.az { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.az a {
+  display: grid;
+  place-items: center;
+  min-width: 42px; min-height: 42px;
+  padding: 0 10px;
+  border-radius: 4px;
+  background: var(--kraft) var(--grain) 0 0 / 320px;
+  box-shadow: 0 2px 0 var(--kraft-edge), 0 5px 6px -4px var(--shadow);
+  font: 600 17px/1 var(--head);
+  text-decoration: none;
+}
 
 /* ---------- figures and scenes ---------- */
 

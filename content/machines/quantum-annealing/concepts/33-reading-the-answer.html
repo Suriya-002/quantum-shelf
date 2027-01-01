@@ -1,0 +1,31 @@
+---
+title: Reading the answer
+mark: 11
+stamp: Step 11 of 15
+group: The flux qubit, part 2 · Thousands on one chip
+drawings: flux-qubit
+---
+
+<p class="core"><b class="label">Core idea</b>At the end of an anneal each qubit's current points one way. A latch beside each qubit copies that tiny signal and amplifies it into a big, steady one, and readout circuits carry the bits off the chip.</p>
+<div class="prose">
+<p>A qubit's flux is too small to read reliably on its own. D-Wave places a latch next to each qubit, itself a loop with a tunable junction, much like a small rf SQUID. The latch starts with one valley. As its hump is raised, the qubit's flux tilts it slightly, and it falls into the valley on the qubit's side, now holding a much larger and steadier current.</p>
+<p>Reading happens only after the anneal, when the qubits' humps are tall and their states are frozen, so the latch can take its time. D-Wave's 2010 readout system read a 128-qubit chip with an error rate of 8 in 100,000. Newer chips send the bits out through tiny microwave resonators, many of them sharing one line at different frequencies.</p>
+<p>Reading out takes tens to hundreds of microseconds per run, which is often longer than the anneal itself.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does reading destroy the qubit's state?</p><p>It forces a definite answer, which is fine, because the anneal is over and the answer is all that's wanted. The next run starts fresh.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why not read during the anneal to watch it happen?</p><p>Reading forces the state to one direction, so watching would change the outcome. Researchers instead stop anneals early with a quench, which the annealing guide covers in step 11, and read the frozen state at different points across many runs.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if a qubit is still undecided when the latch reads it?</p><p>Then noise decides which way the latch falls, and the reading is effectively random. That's why readout waits until every qubit's hump is tall and its state is frozen.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>D-Wave lists a readout error of at most 0.1% per qubit for one Advantage processor.</p></aside>
+<figure data-drawing="fig-11" id="fig-11"><svg viewBox="0 0 680 300" role="img" aria-label="On the left, a qubit frozen in one of its two valleys. In the middle, the latch's energy, which starts as one valley slightly tilted by the qubit's flux. Its hump rises, and the latch falls into the valley on the qubit's side. On the right, the bit travels along a readout line to a detector, and a tally counts the qubits read.">
+        <rect class="f-panel s-line" x="16" y="12" width="200" height="228" rx="10" stroke-width="1"/>
+        <text class="lb-s" x="30" y="34" dominant-baseline="central">Qubit, frozen</text>
+        <rect class="f-panel s-line" x="228" y="12" width="230" height="228" rx="10" stroke-width="1"/>
+        <text class="lb-s" x="242" y="34" dominant-baseline="central">Latch</text>
+        <rect class="f-panel s-line" x="470" y="12" width="194" height="228" rx="10" stroke-width="1"/>
+        <text class="lb-s" x="484" y="34" dominant-baseline="central">Off the chip</text>
+        <g id="a11-g"></g>
+        <text id="a11-r1" class="lb-s" x="30" y="264" dominant-baseline="central"></text>
+        <text id="a11-r2" class="lb" x="30" y="286" dominant-baseline="central"></text>
+      </svg>
+<ol class="script" hidden><li>On the left, a qubit frozen in one of its two valleys.</li><li>Its small flux tilts the latch's single valley a little.</li><li>Then the latch's hump rises and the latch drops into the matching valley, turning a faint signal into a solid one.</li><li>The bit then travels off the chip and is counted.</li></ol>
+<figcaption><strong>What to watch.</strong> Each cycle, a qubit sits frozen in one valley. Its small flux tilts the latch's single valley a little. Then the latch's hump rises and the latch drops into the matching valley, turning a faint signal into a solid one. The bit then travels off the chip and is counted. The tilt is exaggerated so you can see it.</figcaption></figure>

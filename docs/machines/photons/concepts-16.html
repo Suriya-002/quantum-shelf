@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boson sampling, a race photons already ran · Photons · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../" data-lesson="Photons, Step 15: Boson sampling" data-path="machines/photons/concepts-16.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Photons</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Photons</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · How it works</li><li><a href="concepts-1.html"><i>0</i>The whole machine at a glance</a></li><li><a href="concepts-2.html"><i>1</i>What a photon is</a></li><li><a href="concepts-3.html"><i>2</i>Making one photon at a time</a></li><li><a href="concepts-4.html"><i>3</i>Wires for light</a></li><li><a href="concepts-5.html"><i>4</i>The qubit is one photon in two paths</a></li><li><a href="concepts-6.html"><i>5</i>A beam splitter sends one photon both ways</a></li><li><a href="concepts-7.html"><i>6</i>Turning the qubit with a tiny delay</a></li><li><a href="concepts-8.html"><i>7</i>Reading the answer with detectors that click</a></li><li><a href="concepts-9.html"><i>8</i>Photons ignore each other, which makes gates hard</a></li><li><a href="concepts-10.html"><i>9</i>Entangling photons by measuring them</a></li><li><a href="concepts-11.html"><i>10</i>Lost photons and imperfect copies</a></li><li><a href="concepts-12.html"><i>11</i>One full run, start to finish</a></li><li class="heads">Part 2 · Going deeper</li><li><a href="concepts-13.html"><i>12</i>Computing by measuring a web of light</a></li><li><a href="concepts-14.html"><i>13</i>Multiplexing turns maybe into yes</a></li><li><a href="concepts-15.html"><i>14</i>Error correction built for missing photons</a></li><li><a href="concepts-16.html" aria-current="true"><i>15</i>Boson sampling, a race photons already ran</a></li><li><a href="concepts-17.html"><i>16</i>Building it big, and why light can't wait</a></li><li><a href="concepts-18.html"><i>17</i>Four kinds of quantum computer compared</a></li><li><a href="concepts-19.html"><i>→</i>Where this leads</a></li><li><a href="concepts-20.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-21.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-22.html"><i></i>Sources for the numbers</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 15 of 17</span>
+<p class="kicker">Concepts</p>
+<h1>Boson sampling, a race photons already ran</h1>
+<p class="core"><b class="label">Core idea</b>The first time photons beat supercomputers, they ran a task with no practical use. Boson sampling sends identical photons through a big maze of beam splitters and records where they come out, and predicting those patterns is believed to be extremely hard for ordinary computers.</p>
+<div class="prose">
+<p>In 2011, the computer scientists Scott Aaronson and Alex Arkhipov proposed a test for quantum hardware. Send identical photons into a large, random network of beam splitters and record where they come out. Each photon takes every path at once, and all those paths interfere, as two photons did in step 8, only with many photons and many outputs.</p>
+<p>The odds of each output pattern depend on a quantity called a permanent, and the best known ways of calculating permanents take exponentially longer as photons are added. The photonic machine calculates nothing. It just runs, and each run hands you one pattern drawn from those odds. Producing patterns with the right odds is the whole task, and for big enough versions, ordinary computers can't keep up.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">If it beats supercomputers, why isn't it useful?</p><p>The task is a test, not a problem anyone needed solved. Sampling patterns from a random maze has no known practical use, and the machine can't run other programs. Its value is evidence that carefully controlled quantum light can do something ordinary computers struggle with.</p></aside>
+<p>China's Jiuzhang machines first claimed this kind of advantage in 2020. Xanadu's Borealis followed in 2022, sending its light through loops of fiber instead of a fixed maze. In 2026, Jiuzhang 4.0 detected up to 3,050 photons in a single run.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">If no computer can predict the result, how does anyone know it worked?</p><p>Teams check smaller versions that ordinary computers can still simulate, then run statistical tests on the big ones. One test checks that the patterns match identical photons better than photons that could be told apart. The animation shows that difference on a small scale.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Couldn't a clever ordinary algorithm catch up?</p><p>It has happened. Several earlier claims were later matched by better methods on ordinary computers, which took advantage of lost photons and other imperfections. Each new machine raises the bar, and the debate goes on.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Do the record-setting machines use single photons?</p><p>No. Jiuzhang and Borealis use squeezed light, a kind of light whose photons appear in pairs, which is easier to produce in large numbers. Their task, called Gaussian boson sampling, is a close cousin of the original.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Jiuzhang 4.0 spread its photons across 8,176 outputs and took 25 microseconds per sample. Its team estimates that the fastest supercomputers would need more than 10<sup>42</sup> years for the same task.</p></aside>
+<figure data-scene="drawing" data-drawing="fig-15" id="fig-15"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 376" role="img" aria-label="Three photons enter a maze of beam splitters with six outputs. Their light spreads through every path, and three clicks appear at the detectors. Each run's pattern is logged on the right. Bars at the bottom count how often each of the 56 possible patterns comes up, with ticks marking the odds worked out with permanents for identical photons and for photons that can be told apart.">
+        <text class="lb" x="40" y="22" dominant-baseline="central">3 photons in, a random maze, 6 outputs</text>
+        <g id="p15-maze"></g>
+        <g id="p15-wash"></g>
+        <g id="p15-ph"></g>
+        <g id="p15-det"></g>
+        <text class="lb-s" x="410" y="46" dominant-baseline="central">Last 6 runs</text>
+        <text class="lb-xs" x="410" y="64" dominant-baseline="central">photons at each output, top to bottom</text>
+        <g id="p15-log"></g>
+        <text id="p15-b1" class="lb-s" x="410" y="212" dominant-baseline="central"></text>
+        <text id="p15-b2" class="lb" x="410" y="232" dominant-baseline="central"></text>
+        <text class="lb" x="40" y="250" dominant-baseline="central">How often each pattern has come up</text>
+        <text id="p15-n" class="lb-m" x="640" y="250" text-anchor="end" dominant-baseline="central"></text>
+        <rect class="f-gold" x="40" y="263" width="10" height="10" rx="2"/><text class="lb-xs" x="56" y="268" dominant-baseline="central">runs so far</text>
+        <line class="s-violet" x1="150" y1="268" x2="164" y2="268" stroke-width="2.5"/><text class="lb-xs" x="170" y="268" dominant-baseline="central">odds for identical photons</text>
+        <line class="s-ink2" x1="330" y1="268" x2="344" y2="268" stroke-width="2.5" stroke-dasharray="3 2"/><text class="lb-xs" x="350" y="268" dominant-baseline="central">odds if they could be told apart</text>
+        <g id="p15-hist"></g>
+        <line class="s-ink3" x1="40" y1="346" x2="640" y2="346" stroke-width="1"/>
+        <text class="lb-xs" x="40" y="362" dominant-baseline="central">all 56 possible patterns, the likeliest for identical photons first</text>
+      </svg></div></div></div></div><div class="ctrl"><button aria-pressed="true" id="p15-id" type="button">Identical photons</button><button aria-pressed="false" id="p15-di" type="button">Photons that can be told apart</button></div>
+<ol class="script" hidden><li>Three photons enter a maze of beam splitters with six outputs.</li><li>Their light spreads through every path, and three clicks appear at the detectors.</li><li>Each run's pattern is logged on the right. Bars at the bottom count how often each of the 56 possible patterns comes up, with ticks marking the odds worked out with permanents for identical photons and for photons that can be told apart.</li><li>Switch to photons that can be told apart and the bars drift to the dashed ticks, because their paths no longer interfere.</li></ol>
+<figcaption><strong>What to watch.</strong> Three identical photons (gold) enter a maze of beam splitters (purple boxes), their light spreads through every path, and three clicks come out. Each run gives one pattern, logged on the right. The bars count how often each of the 56 possible patterns has come up, and the ticks show the odds worked out with permanents. Switch to photons that can be told apart and the bars drift to the dashed ticks, because their paths no longer interfere. The maze is one fixed random example.</figcaption></figure>
+<div class="pager"><a class="btn slab" href="concepts-15.html">Step 14: Error correction built for missing photons</a><a class="btn go slab" href="concepts-17.html">Step 16: Building it big <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/photons.js?v=89dce40d"></script>
+</body>
+</html>

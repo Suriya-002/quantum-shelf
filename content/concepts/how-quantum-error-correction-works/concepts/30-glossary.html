@@ -1,0 +1,60 @@
+---
+title: Glossary
+mark: A–Z
+stamp: Reference
+group: Part 5 · Different qubits, different codes
+---
+
+<dl class="gloss">
+<div><dt>Biased noise</dt><dd>Noise where one kind of mistake is much more common than the other, which lets codes guard mainly against one kind.</dd></div>
+<div><dt>Bit flip</dt><dd>A mistake that swaps a qubit's amounts of 0 and 1.</dd></div>
+<div><dt>Break-even</dt><dd>The point where a protected qubit outlasts the best unprotected part it's built from.</dd></div>
+<div><dt>Calibration</dt><dd>Re-tuning control pulses again and again so each operation turns qubits by exactly the right amount.</dd></div>
+<div><dt>Cat qubit</dt><dd>A qubit stored in two patterns of microwave light, where bit flips are extremely rare.</dd></div>
+<div><dt>Check</dt><dd>A measurement that asks whether qubits agree, without reading their values. Also called a parity check or stabilizer.</dd></div>
+<div><dt>Coherent error</dt><dd>A steady, repeating mistake, such as a pulse that's always slightly too strong. Its harm grows with the square of the number of repeats.</dd></div>
+<div><dt>Color code</dt><dd>A code drawn on a pattern of colored tiles, which allows more operations to be done transversally than the surface code.</dd></div>
+<div><dt>Crosstalk</dt><dd>A pulse meant for one qubit nudging its neighbors.</dd></div>
+<div><dt>Cultivation</dt><dd>A newer way of making magic states by growing one inside a small code and discarding attempts that fail a check.</dd></div>
+<div><dt>Decoder</dt><dd>The program that turns check results into a best guess of which mistakes happened.</dd></div>
+<div><dt>Decoherence</dt><dd>A qubit losing its quantum behavior to its surroundings, through energy loss or phase drift.</dd></div>
+<div><dt>Dephasing</dt><dd>Loss of the rhythm, or phase, between a qubit's 0 part and 1 part. Its time scale is T2.</dd></div>
+<div><dt>Depolarizing noise</dt><dd>The simplest error model, where each of the three kinds of mistake happens with the same chance, p ÷ 3.</dd></div>
+<div><dt>Detection event</dt><dd>A check whose result changed since the previous round.</dd></div>
+<div><dt>Dilution refrigerator</dt><dd>The fridge that cools superconducting chips to about 10 thousandths of a kelvin.</dd></div>
+<div><dt>Distance (d)</dt><dd>The smallest number of flips that turns one valid state into another. A code fixes up to (d − 1) ÷ 2 hidden mistakes.</dd></div>
+<div><dt>Distillation</dt><dd>Turning many rough magic states into fewer, cleaner ones, for example 15 into 1.</dd></div>
+<div><dt>Erasure</dt><dd>A mistake whose location is known. A code of distance d can fix up to d − 1 of them.</dd></div>
+<div><dt>Error budget</dt><dd>The breakdown of one operation's error into its separate causes.</dd></div>
+<div><dt>Fault tolerance</dt><dd>Designing every part of a computation so that no single fault can grow into a mistake the code can't fix.</dd></div>
+<div><dt>GKP code</dt><dd>A code that stores a qubit in a grid pattern of a light or microwave field, named after Gottesman, Kitaev and Preskill.</dd></div>
+<div><dt>Helper qubit</dt><dd>An extra qubit used to measure a check. Also called an ancilla.</dd></div>
+<div><dt>Iceberg code</dt><dd>A code that detects mistakes in many logical qubits using only 2 extra qubits.</dd></div>
+<div><dt>Lambda (Λ)</dt><dd>The factor by which failures shrink each time the code distance grows by 2. Above 1 means below threshold.</dd></div>
+<div><dt>Lattice surgery</dt><dd>Joining and splitting surface code patches to carry out operations between them.</dd></div>
+<div><dt>Leakage</dt><dd>A qubit escaping its two working states, such as a circuit jumping to a third energy level.</dd></div>
+<div><dt>Logical error</dt><dd>A mistake in the protected information itself, after the code's fix has gone wrong.</dd></div>
+<div><dt>Logical qubit</dt><dd>One qubit of protected information, spread across many physical qubits.</dd></div>
+<div><dt>Magic state</dt><dd>A specially prepared state that gets used up to perform a T gate.</dd></div>
+<div><dt>Minimum-weight matching</dt><dd>A decoding method that joins lit checks in pairs using the fewest total mistakes.</dd></div>
+<div><dt>No-cloning theorem</dt><dd>The rule that no machine can copy an unknown qubit.</dd></div>
+<div><dt>Phase flip</dt><dd>A mistake that flips the sign between a qubit's two amounts, with no everyday twin.</dd></div>
+<div><dt>Physical qubit</dt><dd>An actual piece of hardware holding one qubit, such as one atom or one circuit.</dd></div>
+<div><dt>qLDPC code</dt><dd>A quantum low-density parity-check code, which uses some long-range checks to need far fewer qubits.</dd></div>
+<div><dt>Quasiparticle</dt><dd>A broken pair of electrons in a superconductor, which can steal a qubit's energy.</dd></div>
+<div><dt>Readout error</dt><dd>A measurement that reports the wrong answer.</dd></div>
+<div><dt>Relaxation</dt><dd>A qubit losing its energy and falling from 1 to 0. Its time scale is T1.</dd></div>
+<div><dt>Repetition code</dt><dd>Storing one bit as several copies and fixing it by a majority vote, the simplest code.</dd></div>
+<div><dt>Shor code</dt><dd>The first quantum code, from 1995, using 9 qubits to fix any single mistake.</dd></div>
+<div><dt>Spin echo</dt><dd>Flipping a qubit halfway through a wait so that slow phase drifts undo themselves.</dd></div>
+<div><dt>Superposition</dt><dd>A qubit holding some amount of 0 and some amount of 1 at once.</dd></div>
+<div><dt>Surface code</dt><dd>A code on a square grid where every check touches only neighbors, using 2d² − 1 qubits per logical qubit.</dd></div>
+<div><dt>Syndrome</dt><dd>The full pattern of check results in a round, the clue the decoder works from.</dd></div>
+<div><dt>T gate</dt><dd>An operation the surface code can't do the easy way, needed for a quantum computer to beat ordinary ones.</dd></div>
+<div><dt>T1</dt><dd>The energy lifetime of a qubit. After one T1, about 37% of qubits that held 1 still do.</dd></div>
+<div><dt>T2</dt><dd>The phase lifetime of a qubit, never more than twice T1.</dd></div>
+<div><dt>Thermal excitation</dt><dd>Heat kicking a qubit from 0 up to 1.</dd></div>
+<div><dt>Threshold</dt><dd>The error rate below which making a code bigger makes it fail less often.</dd></div>
+<div><dt>Transversal operation</dt><dd>An operation done by applying the same step to each physical qubit of a code, so a fault stays on one qubit.</dd></div>
+<div><dt>Two-level-system defect</dt><dd>A tiny flaw in a material, often in a thin oxide layer, that can absorb a qubit's energy.</dd></div>
+</dl>

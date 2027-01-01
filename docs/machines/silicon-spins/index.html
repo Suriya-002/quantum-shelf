@@ -6,8 +6,9 @@
 <title>Silicon spins · The Quantum Shelf</title>
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../theme/fonts.css?v=41ad0a8b">
-<link rel="stylesheet" href="../../theme/site.css?v=b821bade">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
 </head>
 <body data-root="../../">
 <div class="page">
@@ -25,11 +26,22 @@
 <div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><span>Silicon spins</span></nav></div>
 <div class="cols front wrap">
 <aside class="rail"><div class="rail-box slab"><p>On this page</p><ol><li><a href="#concepts"><i>1</i>Concepts</a></li><li><a href="#tools"><i>2</i>Maths you need first</a></li><li><a href="#maths"><i>3</i>The maths</a></li><li><a href="#examples"><i>4</i>Worked examples</a></li><li><a href="#practice"><i>5</i>Practice</a></li></ol></div></aside>
-<div class="mid"><div class="sheet"><article class="paper"><span class="stamp">Moving in</span>
+<div class="mid"><div class="sheet"><article class="paper"><span class="stamp">Part written</span>
 <p class="kicker">Machines</p>
 <h1>Silicon spins</h1>
-<p>This page already exists in an older look (built as its own page). It moves in here next, re-cut into the five sections.</p><h2 class="sec" id="concepts"><span class="num">1</span>Concepts</h2>
-<p class="kicker">Planned, not written yet</p><ol class="toc"><li class="todo"><i></i><span>trapping one electron in a quantum dot</span></li><li class="todo"><i></i><span>the spin as the qubit</span></li><li class="todo"><i></i><span>flipping it</span></li><li class="todo"><i></i><span>two-qubit gates</span></li><li class="todo"><i></i><span>reading the spin</span></li><li class="todo"><i></i><span>factory-made chips, shuttling and the wiring problem</span></li></ol>
+<h2 class="sec" id="concepts"><span class="num">1</span>Concepts</h2>
+<p class="eyebrow">A plain-language guide · 17 steps · 18 animated diagrams</p>
+<p class="lede">A silicon spin quantum computer stores each qubit in the spin of a single electron, the electron's built-in magnetism, trapped in a tiny pocket inside a silicon chip. The chips come from the same kind of factory as the processors in phones and laptops, and the qubits are so small that a million of them would fit in a square about as wide as a human hair. The hard part is that no two pockets come out quite alike, so every qubit needs its own tuning and its own wires.</p>
+<p class="series">Part of a series. Earlier: <a href="../../machines/superconducting/index.html">How a superconducting quantum computer works</a> · <a href="../../machines/trapped-ions/index.html">How a trapped-ion quantum computer works</a> · <a href="../../machines/neutral-atoms/index.html">How a neutral-atom quantum computer works</a> · <a href="../../machines/photons/index.html">How a photonic quantum computer works</a></p>
+<div aria-label="Four numbers to remember" class="specs" role="list">
+<div class="spec" role="listitem"><span class="num">100 nm</span><span class="what">about how wide one quantum dot is, the pocket that holds a qubit's electron</span></div>
+<div class="spec" role="listitem"><span class="num">35.6 s</span><span class="what">how long a single phosphorus nucleus in silicon held its quantum state in a 2014 experiment</span></div>
+<div class="spec" role="listitem"><span class="num">1 K</span><span class="what">where silicon qubits have run two-qubit gates at about 99%, a hundred times warmer than a superconducting chip</span></div>
+<div class="spec" role="listitem"><span class="num">300 mm</span><span class="what">the wafer size the best silicon qubits are now made on, the same as for phone chips</span></div>
+</div>
+<div class="howto">
+<p><strong>How to read this page.</strong> Each step starts with the core idea, explains it in plain words, gives one number and then shows it moving. Along the way, <span class="chip d">Doubt</span> boxes answer the questions you'll probably have at that exact point, and <span class="chip e">Edge case</span> boxes cover what happens when something goes wrong or behaves strangely.</p>
+</div><ol class="toc"><li class="heads">Part 1 · How it works</li><li><i>0</i><a href="concepts-1.html">The whole machine at a glance</a></li><li><i>1</i><a href="concepts-2.html">What spin is</a></li><li><i>2</i><a href="concepts-3.html">Why silicon, and why it has to be purified</a></li><li><i>3</i><a href="concepts-4.html">A pocket for one electron</a></li><li><i>4</i><a href="concepts-5.html">The qubit is which way the spin points</a></li><li><i>5</i><a href="concepts-6.html">Turning the spin with microwaves</a></li><li><i>6</i><a href="concepts-7.html">Reading a spin by turning it into charge</a></li><li><i>7</i><a href="concepts-8.html">Why spins forget</a></li><li><i>8</i><a href="concepts-9.html">Two qubits talk when their electrons overlap</a></li><li><i>9</i><a href="concepts-10.html">How cold it has to be, and why</a></li><li><i>10</i><a href="concepts-11.html">Valleys, a problem only silicon has</a></li><li><i>11</i><a href="concepts-12.html">One full run, start to finish</a></li><li class="heads">Part 2 · Going deeper</li><li><i>12</i><a href="concepts-13.html">Qubits from a chip factory</a></li><li><i>13</i><a href="concepts-14.html">Single atoms instead of dots</a></li><li><i>14</i><a href="concepts-15.html">Holes in germanium, a close cousin</a></li><li><i>15</i><a href="concepts-16.html">Moving electrons across the chip</a></li><li><i>16</i><a href="concepts-17.html">The wiring problem</a></li><li><i>17</i><a href="concepts-18.html">Five kinds of quantum computer compared</a></li><li><i>→</i><a href="concepts-19.html">Where this leads</a></li><li><i>?</i><a href="concepts-20.html">What nobody knows yet</a></li><li><i>A–Z</i><a href="concepts-21.html">Glossary</a></li><li><i></i><a href="concepts-22.html">Sources for the numbers</a></li></ol>
 <h2 class="sec" id="tools"><span class="num">2</span>Maths you need first</h2>
 <p class="kicker">Comes with the maths</p>
 <h2 class="sec" id="maths"><span class="num">3</span>The maths</h2>
@@ -46,6 +58,6 @@
 <div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
 </footer>
 </div>
-<script src="../../theme/site.js?v=fad42e99"></script>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
 </body>
 </html>

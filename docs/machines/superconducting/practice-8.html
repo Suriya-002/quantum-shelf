@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice, part 8 · Superconducting · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Superconducting</a><span aria-hidden="true">›</span><span>Practice</span></nav><p class="title">Superconducting</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Practice, part 8</p><ol><li><a href="#practice-sums"><i></i>Practice sums</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html" aria-current="page"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 8 of 14</span>
+<p class="kicker">Practice</p>
+<h1>The transmon qubit</h1>
+<h2 id="practice-sums">Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A transmon has E<sub>J</sub>/h = 20 GHz and E<sub>C</sub>/h = 0.2 GHz. Find f<sub>01</sub>, α and E<sub>J</sub>/E<sub>C</sub>.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>8 × 20 × 0.2 = 32, and √32 = 5.657 GHz.</li><li>f<sub>01</sub> = 5.657 − 0.2 = 5.457 GHz.</li><li>α ≈ −E<sub>C</sub>/h = −200 MHz, and E<sub>J</sub>/E<sub>C</sub> = 20 ÷ 0.2 = 100.</li></ol><p><span class="gk">Answer</span> f<sub>01</sub> ≈ 5.46 GHz, α ≈ −200 MHz and E<sub>J</sub>/E<sub>C</sub> = 100.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>Two pads have C = 100 fF. Find E<sub>C</sub>/h.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>E<sub>C</sub> = e² ÷ 2C = 2.567 × 10⁻³⁸ ÷ (2 × 100 × 10⁻¹⁵) = 2.567 × 10⁻³⁸ ÷ (2 × 10⁻¹³) = 1.283 × 10⁻²⁵ J.</li><li>÷ h gives 1.283 × 10⁻²⁵ ÷ (6.626 × 10⁻³⁴) = 1.94 × 10⁸ Hz.</li></ol><p><span class="gk">Answer</span> E<sub>C</sub>/h = 194 MHz. Bigger pads than example 2, so a smaller E<sub>C</sub>.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>You want f<sub>01</sub> = 5.0 GHz with pads giving E<sub>C</sub>/h = 0.3 GHz. What E<sub>J</sub>/h do you need, and what is E<sub>J</sub>/E<sub>C</sub>?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>By (16), √(8 × E<sub>J</sub>/h × 0.3) − 0.3 = 5.0, so the root must be 5.3.</li><li>Square both sides, 8 × 0.3 × E<sub>J</sub>/h = 5.3² = 28.09.</li><li>Divide both sides by 8 × 0.3 = 2.4, E<sub>J</sub>/h = 28.09 ÷ 2.4 = 11.70 GHz.</li><li>E<sub>J</sub>/E<sub>C</sub> = 11.70 ÷ 0.3 = 39.</li></ol><p><span class="gk">Answer</span> E<sub>J</sub>/h ≈ 11.7 GHz, giving E<sub>J</sub>/E<sub>C</sub> ≈ 39. That is a little below 50, so a careful designer might pick slightly bigger pads.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A transmon has E<sub>J</sub>/h = 20 GHz and E<sub>C</sub>/h = 0.2 GHz. Its junction comes out 2% smaller in area than planned. Estimate the change in f<sub>01</sub> with the size rule, then check it with (16).
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>f<sub>p</sub> = √(8 × 20 × 0.2) = √32 = 5.657 GHz.</li><li>Rule (21) with ΔE<sub>J</sub>/E<sub>J</sub> = −0.02 gives Δf<sub>01</sub> ≈ ½ × (−0.02) × 5.657 = −0.0566 GHz.</li><li>With (16), E<sub>J</sub>/h = 19.6 GHz gives f<sub>01</sub> = √(8 × 19.6 × 0.2) − 0.2 = √31.36 − 0.2 = 5.600 − 0.2 = 5.400 GHz. Before, it was 5.657 − 0.2 = 5.457 GHz, so the change is −0.057 GHz.</li></ol><p><span class="gk">Answer</span> f<sub>01</sub> drops by about 57 MHz, and the rule and the exact sum agree.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Take a junction with E<sub>J</sub>/h = 15 GHz whose own capacitance is 3 fF (an example value). Find E<sub>C</sub>/h and E<sub>J</sub>/E<sub>C</sub> for the junction alone. Then find the total capacitance needed for E<sub>J</sub>/E<sub>C</sub> = 50, and how much of it the pads must add.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>E<sub>C</sub> = e² ÷ 2C = 2.567 × 10⁻³⁸ ÷ (6 × 10⁻¹⁵) = 4.278 × 10⁻²⁴ J, and ÷ h gives 6.46 GHz.</li><li>E<sub>J</sub>/E<sub>C</sub> = 15 ÷ 6.46 = 2.3, far below 50, so stray charges would shake it badly (<a href="maths-8.html#step-17">step 17</a>).</li><li>For E<sub>J</sub>/E<sub>C</sub> = 50 we need E<sub>C</sub>/h = 15 ÷ 50 = 0.3 GHz.</li><li>By (5), C = e² ÷ 2E<sub>C</sub> = 2.567 × 10⁻³⁸ ÷ (2 × 6.626 × 10⁻³⁴ × 0.3 × 10⁹) = 2.567 × 10⁻³⁸ ÷ (3.976 × 10⁻²⁵) = 6.46 × 10⁻¹⁴ F = 64.6 fF.</li><li>The pads must add 64.6 − 3 = 61.6 fF.</li></ol><p><span class="gk">Answer</span> Alone, E<sub>C</sub>/h ≈ 6.5 GHz and E<sub>J</sub>/E<sub>C</sub> ≈ 2.3. A total of 64.6 fF reaches E<sub>J</sub>/E<sub>C</sub> = 50, and the pads supply about 62 fF of it. That is why a transmon needs its big pads.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>If big pads make the qubit so calm, why not make them even bigger, so E<sub>C</sub> is tiny?
+        </p>
+<details><summary class="tag">Show solution</summary><p>By (18), α ≈ −E<sub>C</sub>/h, so tiny E<sub>C</sub> means a tiny anharmonicity. The ladder would be nearly even again, and a pulse tuned to 0 → 1 would also start lifting 1 → 2. To avoid that, every pulse would have to be slow and gentle (<a href="maths-10.html">Lesson 10</a>), and slow pulses leave more time for the qubit to forget (<a href="maths-13.html">Lesson 13</a>). Huge pads also take up room on the chip. So designers stop at E<sub>J</sub>/E<sub>C</sub> of about 50 to 100, where the stray-charge wander is already tiny and α is still a few hundred MHz.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>A transmon is one junction with one capacitor across it, and the two pads are that capacitor's two plates.</li>
+<li>E<sub>C</sub> = e²/2C. E<sub>C</sub>/h = 0.25 GHz needs C = 77.5 fF.</li>
+<li>hf<sub>01</sub> ≈ √(8E<sub>J</sub>E<sub>C</sub>) − E<sub>C</sub>, and each higher step is about E<sub>C</sub> smaller, so α ≈ −E<sub>C</sub>/h.</li>
+<li>E<sub>J</sub>/E<sub>C</sub> of 50 or more makes the stray-charge wander tiny while α stays a few hundred MHz.</li>
+<li>f<sub>01</sub> grows like √E<sub>J</sub>, so 1% more junction area raises f<sub>01</sub> by about ½%, roughly 25 MHz.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Counting the pads as two capacitors. They are the two plates of one.</li>
+<li>Forgetting to take away E<sub>C</sub>. √(8E<sub>J</sub>E<sub>C</sub>) on its own is the plasma frequency, a little above f<sub>01</sub>.</li>
+<li>Mixing joules and GHz under the root. Put E<sub>J</sub>/h and E<sub>C</sub>/h in GHz into (12) and the answer comes out in GHz.</li>
+</ul>
+</aside>
+<div class="pager"><a class="btn slab" href="examples-8.html">Worked examples</a><a class="btn go slab" href="maths-9.html">The maths, part 9 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 8</p><ul><li><a href="maths-8.html#r-1"><span><i>f</i><sub>p</sub> = <span class="fr"><span>1</span><span>2π<span class="sq"><span><i>L</i><sub>J</sub><i>C</i></span></span></span></span></span><i>(1)</i></a></li><li><a href="maths-8.html#r-2"><span><i>L</i><sub>J</sub> × <i>E</i><sub>J</sub> = <span class="fr"><span><i>Φ</i><sub>0</sub></span><span>2π<i>I</i><sub>c</sub></span></span> × <span class="fr"><span><i>Φ</i><sub>0</sub><i>I</i><sub>c</sub></span><span>2π</span></span> = <span class="br">(</span><span class="fr"><span><i>Φ</i><sub>0</sub></span><span>2π</span></span><span class="br">)</span><sup>2</sup></span><i>(2)</i></a></li><li><a href="maths-8.html#r-3"><span><i>L</i><sub>J</sub> = <span class="fr"><span>(<i>Φ</i><sub>0</sub>/2π)<sup>2</sup></span><span><i>E</i><sub>J</sub></span></span></span><i>(3)</i></a></li><li><a href="maths-8.html#r-4"><span><i>E</i><sub>C</sub> = <span class="fr"><span><i>e</i><sup>2</sup></span><span>2<i>C</i></span></span></span><i>(4)</i></a></li><li><a href="maths-8.html#r-5"><span><i>C</i> = <span class="fr"><span><i>e</i><sup>2</sup></span><span>2<i>E</i><sub>C</sub></span></span></span><i>(5)</i></a></li><li><a href="maths-8.html#r-6"><span><i>L</i><sub>J</sub><i>C</i> = <span class="fr"><span>(<i>Φ</i><sub>0</sub>/2π)<sup>2</sup></span><span><i>E</i><sub>J</sub></span></span> × <span class="fr"><span><i>e</i><sup>2</sup></span><span>2<i>E</i><sub>C</sub></span></span> = <span class="fr"><span>(<i>Φ</i><sub>0</sub>/2π)<sup>2</sup> <i>e</i><sup>2</sup></span><span>2<i>E</i><sub>J</sub><i>E</i><sub>C</sub></span></span></span><i>(6)</i></a></li><li><a href="maths-8.html#r-7"><span><span class="br">(</span><span class="fr"><span><i>Φ</i><sub>0</sub></span><span>2π</span></span><span class="br">)</span><sup>2</sup> = <span class="fr"><span><i>h</i><sup>2</sup></span><span>16π<sup>2</sup><i>e</i><sup>2</sup></span></span></span><i>(7)</i></a></li><li><a href="maths-8.html#r-8"><span><i>L</i><sub>J</sub><i>C</i> = <span class="fr"><span><i>h</i><sup>2</sup></span><span>32π<sup>2</sup><i>E</i><sub>J</sub><i>E</i><sub>C</sub></span></span></span><i>(8)</i></a></li><li><a href="maths-8.html#r-9"><span><span class="sq"><span><i>L</i><sub>J</sub><i>C</i></span></span> = <span class="fr"><span><i>h</i></span><span><span class="sq"><span>32</span></span> × π × <span class="sq"><span><i>E</i><sub>J</sub><i>E</i><sub>C</sub></span></span></span></span></span><i>(9)</i></a></li><li><a href="maths-8.html#r-10"><span>2π<span class="sq"><span><i>L</i><sub>J</sub><i>C</i></span></span> = <span class="fr"><span>2π<i>h</i></span><span><span class="sq"><span>32</span></span> π <span class="sq"><span><i>E</i><sub>J</sub><i>E</i><sub>C</sub></span></span></span></span> = <span class="fr"><span><i>h</i></span><span><span class="sq"><span>8</span></span> <span class="sq"><span><i>E</i><sub>J</sub><i>E</i><sub>C</sub></span></span></span></span></span><i>(10)</i></a></li><li><a href="maths-8.html#r-11"><span><i>hf</i><sub>p</sub> = <span class="sq"><span>8<i>E</i><sub>J</sub><i>E</i><sub>C</sub></span></span></span><i>(11)</i></a></li><li><a href="maths-8.html#r-12"><span><i>f</i><sub>p</sub> = <span class="sq"><span>8 × <span class="fr"><span><i>E</i><sub>J</sub></span><span><i>h</i></span></span> × <span class="fr"><span><i>E</i><sub>C</sub></span><span><i>h</i></span></span></span></span></span><i>(12)</i></a></li><li><a href="maths-8.html#r-13"><span>rung <i>n</i> of the coil part&nbsp; = (<i>n</i> + ½) × <i>hf</i><sub>p</sub>,&nbsp;&nbsp; <i>n</i> = 0, 1, 2, …</span><i>(13)</i></a></li><li><a href="maths-8.html#r-14"><span>drop of rung <i>n</i> = <span class="fr"><span><i>E</i><sub>C</sub></span><span>12</span></span> × (6<i>n</i><sup>2</sup> + 6<i>n</i> + 3)</span><i>(14)</i></a></li><li><a href="maths-8.html#r-15"><span><i>E</i><sub><i>n</i></sub> ≈ (<i>n</i> + ½)<i>hf</i><sub>p</sub> − <span class="fr"><span><i>E</i><sub>C</sub></span><span>12</span></span>(6<i>n</i><sup>2</sup> + 6<i>n</i> + 3)</span><i>(15)</i></a></li><li><a href="maths-8.html#r-16"><span><i>hf</i><sub>01</sub> ≈ <span class="sq"><span>8<i>E</i><sub>J</sub><i>E</i><sub>C</sub></span></span> − <i>E</i><sub>C</sub></span><i>(16)</i></a></li><li><a href="maths-8.html#r-17"><span><i>hf</i><sub>12</sub> = <i>E</i><sub>2</sub> − <i>E</i><sub>1</sub> ≈ <i>hf</i><sub>p</sub> − 2<i>E</i><sub>C</sub></span><i>(17)</i></a></li><li><a href="maths-8.html#r-18"><span><i>α</i> = <i>f</i><sub>12</sub> − <i>f</i><sub>01</sub> ≈ −<span class="fr"><span><i>E</i><sub>C</sub></span><span><i>h</i></span></span></span><i>(18)</i></a></li><li><a href="maths-8.html#r-19"><span><span class="fr"><span><i>α</i></span><span><i>f</i><sub>p</sub></span></span> ≈ −<span class="fr"><span><i>E</i><sub>C</sub></span><span><span class="sq"><span>8<i>E</i><sub>J</sub><i>E</i><sub>C</sub></span></span></span></span> = −<span class="sq"><span><span class="fr"><span><i>E</i><sub>C</sub></span><span>8<i>E</i><sub>J</sub></span></span></span></span></span><i>(19)</i></a></li><li><a href="maths-8.html#r-20"><span><span class="sq"><span>1 + <i>x</i></span></span> ≈ 1 + <span class="fr"><span><i>x</i></span><span>2</span></span></span><i>(20)</i></a></li><li><a href="maths-8.html#r-21"><span>Δ<i>f</i><sub>01</sub> ≈ <span class="fr"><span>1</span><span>2</span></span> × <span class="fr"><span>Δ<i>E</i><sub>J</sub></span><span><i>E</i><sub>J</sub></span></span> × <i>f</i><sub>p</sub></span><i>(21)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+---
+title: Laser cooling: stopping atoms with light
+mark: 4
+stamp: Step 4 of 15
+group: Part 1 · How it works
+drawings: trapped-ions
+---
+
+<p class="core"><b class="label">Core idea</b>Light carries a tiny push. Tune a laser so the ion only absorbs it while moving toward the beam, and every absorbed photon slows the ion down.</p>
+<div class="prose">
+<p>A freshly trapped ion zips back and forth in its pocket. Before it can be a good qubit it has to be almost perfectly still, because later its motion will carry messages between ions (step 8).</p>
+<p>Every photon of light carries a tiny bit of momentum. When an ion absorbs a photon, it gets a small kick in the direction the light was traveling. It then gives the energy back out as a new photon in a random direction, so those second kicks average out to nothing.</p>
+<p>The trick is the laser's color. It's tuned slightly below the frequency the ion absorbs best. An ion moving toward the laser sees the light's frequency shifted up a little by the Doppler effect, the same effect that makes an ambulance siren sound higher as it comes toward you. That shift brings the light into the ion's sweet spot, so the ion absorbs it and slows down. An ion moving away sees the light shifted further down and mostly ignores it. So the ion gets slowed every time it moves toward the beam.</p>
+<p>This Doppler cooling bottoms out at about half a thousandth of a degree above absolute zero. A second technique, sideband cooling, then removes almost all of the remaining motion.</p>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>An ion moving at 200 meters per second, about the speed of a cruising airliner, slows by about 6 millimeters per second with each photon it absorbs. Stopping it takes over 30,000 kicks. The ion can absorb millions of photons every second, so the whole job takes a few milliseconds.</p></aside>
+<figure data-drawing="fig-4" id="fig-4"><svg viewBox="0 0 680 290" role="img" aria-label="An ion swings back and forth in its trap while a laser shines from the right. Each time it absorbs a photon while moving toward the laser it slows down, until it is nearly still. Readouts show its speed and temperature falling.">
+        <text id="t4-speed" class="lb-s" x="40" y="30" dominant-baseline="central">Speed: 200 m/s</text>
+        <text id="t4-temp" class="lb-s" x="40" y="56" dominant-baseline="central">Temperature: 300 K</text>
+        <rect class="track" x="260" y="24" width="380" height="12" rx="3"/>
+        <rect id="t4-bar" class="f-ice" x="260" y="24" width="380" height="12" rx="3"/>
+        <text class="lb-m" x="260" y="52" dominant-baseline="central">0.1 m/s</text>
+        <text class="lb-m" x="640" y="52" text-anchor="end" dominant-baseline="central">300 m/s</text>
+        <rect class="f-violet" x="110" y="150" width="438" height="76" rx="8" opacity="0.08"/>
+        <g id="t4-ph"></g>
+        <path class="s-ink2" d="M110 149 Q290 311 470 149" fill="none" stroke-width="1.5"/>
+        <circle id="t4-flash" class="s-gold" cx="290" cy="220" r="9" fill="none" stroke-width="2" opacity="0"/>
+        <circle id="t4-ion" class="f-gold" cx="290" cy="220" r="9"/>
+        <g id="t4-em"></g>
+        <g class="bx"><rect class="kraft" x="548" y="166" width="92" height="44" rx="8"/><text class="lb-s on-kraft" x="594" y="188" text-anchor="middle" dominant-baseline="central">Laser</text></g>
+        <text class="lb" x="594" y="228" text-anchor="middle" dominant-baseline="central">tuned a bit low</text>
+        <text class="lb" x="290" y="262" text-anchor="middle" dominant-baseline="central">the trap's pocket</text>
+      </svg><div class="live"><span id="t4-status"></span> </div>
+<ol class="script" hidden><li>An ion swings back and forth in its trap while a laser shines from the right.</li><li>The ion mostly absorbs light while moving toward the laser, so each kick slows it.</li><li>Each time the ion absorbs a photon while moving toward the laser, it flashes and slows, and a new photon (gold) flies off in a random direction. The swing shrinks until the ion is nearly still.</li><li>Cooled to about half a thousandth of a degree above absolute zero.</li></ol>
+<figcaption><strong>What to watch.</strong> Laser light (purple dots) streams in from the right. Each time the ion absorbs a photon while moving toward the laser, it flashes and slows, and a new photon (gold) flies off in a random direction. The swing shrinks until the ion is nearly still. The animation is slowed down enormously.</figcaption></figure>

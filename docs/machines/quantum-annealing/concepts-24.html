@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnetism comes in steps · Quantum annealing · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../" data-lesson="Quantum annealing, Step 2: Magnetism comes in steps" data-path="machines/quantum-annealing/concepts-24.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Quantum annealing</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Quantum annealing</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Quantum annealing, part 1 · The idea</li><li><a href="concepts-1.html"><i>0</i>The whole idea at a glance</a></li><li><a href="concepts-2.html"><i>1</i>Problems with too many choices</a></li><li><a href="concepts-3.html"><i>2</i>Writing a problem as energy</a></li><li><a href="concepts-4.html"><i>3</i>Splitting a network in two, a worked example</a></li><li><a href="concepts-5.html"><i>4</i>Simulated annealing, the classical version</a></li><li><a href="concepts-6.html"><i>5</i>Start blurred, then sharpen</a></li><li><a href="concepts-7.html"><i>6</i>The two knobs, A and B</a></li><li><a href="concepts-8.html"><i>7</i>Why it has to be slow</a></li><li><a href="concepts-9.html"><i>8</i>The smallest gap decides the run time</a></li><li class="heads">Quantum annealing, part 2 · Running it on a real machine</li><li><a href="concepts-10.html"><i>9</i>Why it takes many runs</a></li><li><a href="concepts-11.html"><i>10</i>Fitting a problem onto the chip</a></li><li><a href="concepts-12.html"><i>11</i>Controls beyond a plain anneal</a></li><li><a href="concepts-13.html"><i>12</i>Hybrid solvers, quantum plus classical</a></li><li><a href="concepts-14.html"><i>13</i>Does it beat classical computers?</a></li><li><a href="concepts-15.html"><i>14</i>Annealing on other machines</a></li><li><a href="concepts-16.html"><i>15</i>Where annealing is used today</a></li><li><a href="concepts-17.html"><i>16</i>Annealing compared with gate-based computing</a></li><li><a href="concepts-18.html"><i>→</i>Where this leads</a></li><li><a href="concepts-19.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-20.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-21.html"><i></i>Sources</a></li><li class="heads">The flux qubit, part 1 · One loop</li><li><a href="concepts-22.html"><i>0</i>The whole idea at a glance</a></li><li><a href="concepts-23.html"><i>1</i>Metal with no resistance</a></li><li><a href="concepts-24.html" aria-current="true"><i>2</i>Magnetism comes in steps</a></li><li><a href="concepts-25.html"><i>3</i>The weak spot, a Josephson junction</a></li><li><a href="concepts-26.html"><i>4</i>One loop, two valleys</a></li><li><a href="concepts-27.html"><i>5</i>Current both ways at once</a></li><li><a href="concepts-28.html"><i>6</i>Tunneling between the valleys</a></li><li><a href="concepts-29.html"><i>7</i>Tilt and tunneling, the qubit's two numbers</a></li><li class="heads">The flux qubit, part 2 · Thousands on one chip</li><li><a href="concepts-30.html"><i>8</i>A barrier you can raise and lower</a></li><li><a href="concepts-31.html"><i>9</i>Couplers, how qubits feel each other</a></li><li><a href="concepts-32.html"><i>10</i>Programming thousands of qubits with a few wires</a></li><li><a href="concepts-33.html"><i>11</i>Reading the answer</a></li><li><a href="concepts-34.html"><i>12</i>Cold and quiet</a></li><li><a href="concepts-35.html"><i>13</i>Long loops and chip layouts</a></li><li><a href="concepts-36.html"><i>14</i>The flux qubit family</a></li><li><a href="concepts-37.html"><i>15</i>Flux qubits compared with transmons</a></li><li><a href="concepts-38.html"><i>→</i>Where this leads</a></li><li><a href="concepts-39.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-40.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-41.html"><i></i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 2 of 15</span>
+<p class="kicker">Concepts</p>
+<h1>Magnetism comes in steps</h1>
+<p class="core"><b class="label">Core idea</b>The quantum wave in a superconducting loop has to join up with itself after one trip around. That forces the magnetic flux held by the loop to come in whole steps, called flux quanta, each 2.07 × 10⁻¹⁵ webers.</p>
+<div class="prose">
+<p>Flux is magnetic field strength times the area it passes through. In an ordinary wire loop it can take any value. In a superconducting loop, the single wave shared by the Cooper pairs has to fit around the loop a whole number of times, the way a necklace has to close, and that makes the flux held inside come in whole multiples of one flux quantum, written Φ₀ and read phi-zero.</p>
+<p>The step size is Planck's constant divided by twice the electron's charge. The 2 is there because the current is carried by pairs of electrons, and measurements of this step in 1961 were early proof that the pairs exist.</p>
+<p>Put the loop in a small outside field and it pushes back. It sets up a circulating current whose own field cancels the outside one, keeping the flux inside at a whole number of steps. Raise the outside field and that current grows, until at half a step it becomes equally good to jump up to the next whole number by adding flux instead of cancelling it.</p>
+<p>That tie at half a flux quantum is the heart of the flux qubit. Two states, one with current circling clockwise and one counterclockwise, have exactly the same energy.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is it really the flux that comes in steps?</p><p>Strictly, it's a combination of the flux and the circulating current, called the fluxoid. For a loop of thick superconducting wire the two are nearly the same, so thinking of whole steps of flux works well.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does the outside field have to be exactly half a step?</p><p>For the two states to tie, yes. A qubit chip sets each loop's outside flux with on-chip controls, and moving it slightly off half a step favors one direction. Step 7 turns that into the qubit's bias.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Can a plain ring actually switch to the next step?</p><p>Practically never. Switching means the wave unwinding by one full turn, which would require superconductivity to break down somewhere in the ring. A solid ring stays stuck in whichever step it cooled into. The loop needs a weak spot where the wave can slip, which is the Josephson junction in step 3.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Earth's magnetic field, about 50 microtesla, passing through a square 10 micrometers on a side adds up to about 2.4 flux quanta. That's why qubit chips sit inside heavy magnetic shielding.</p></aside>
+<figure data-scene="drawing" data-drawing="fig-2" id="fig-2"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 300" role="img" aria-label="On the left, a superconducting ring in an outside magnetic field, with a circulating current whose direction and size change as the field grows. On the right, the energy of holding each whole number of flux quanta, plotted against the outside flux as overlapping bowls. The lowest bowl wins, and neighboring bowls tie at every half step.">
+        <rect class="f-panel s-line" x="16" y="12" width="318" height="228" rx="10" stroke-width="1"/>
+        <g id="a2-ring"></g>
+        <g id="a2-ax"></g>
+        <g id="a2-curves"></g>
+        <circle id="a2-mk" class="f-violet" r="6"/>
+        <text class="lb-xs" x="380" y="26" dominant-baseline="central">energy</text>
+        <text class="lb-xs" x="515" y="245" text-anchor="middle" dominant-baseline="central">outside flux, in flux quanta</text>
+        <text id="a2-r1" class="lb-s" x="30" y="264" dominant-baseline="central"></text>
+        <text id="a2-r2" class="lb" x="30" y="286" dominant-baseline="central"></text>
+      </svg></div></div></div></div><div class="ctrl"><label for="a2-v">Outside flux</label><input id="a2-v" max="2" min="0" step="0.005" type="range" value="0.3"/><output for="a2-v" id="a2-out">0.30 Φ₀</output></div>
+<ol class="script" hidden><li>The gray dots stand for the outside field.</li><li>The ring's current (moving dots) cancels the extra flux to keep a whole number of steps inside, and grows until the next whole step becomes cheaper.</li><li>At every half step two bowls tie, one with current circling each way.</li><li>On the right, each bowl is the energy of holding one particular whole number of flux quanta, and the ring takes the lowest.</li></ol>
+<figcaption><strong>What to watch.</strong> Drag the outside flux, or press the arrows. The gray dots stand for the outside field. The ring's current (moving dots) cancels the extra flux to keep a whole number of steps inside, and grows until the next whole step becomes cheaper. On the right, each bowl is the energy of holding one particular whole number of flux quanta, and the ring takes the lowest. At every half step two bowls tie, one with current circling each way.</figcaption></figure>
+<div class="pager"><a class="btn slab" href="concepts-23.html">Step 1: Metal with no resistance</a><a class="btn go slab" href="concepts-25.html">Step 3: The weak spot <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/flux-qubit.js?v=4736a142"></script>
+</body>
+</html>

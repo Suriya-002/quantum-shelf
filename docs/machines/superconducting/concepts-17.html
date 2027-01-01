@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why qubits forget · Superconducting · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../" data-lesson="Superconducting, Lesson 13: Why qubits forget" data-path="machines/superconducting/concepts-17.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Superconducting</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Superconducting</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Chapter 1 · Cold and quiet</li><li><a href="concepts-1.html"><i>1</i>Why the chip must be so cold</a></li><li><a href="concepts-2.html"><i>2</i>The dilution fridge</a></li><li><a href="concepts-3.html"><i>3</i>The wires, and how the pulses get cold</a></li><li><a href="concepts-4.html"><i></i>How people learned to make things this cold</a></li><li class="heads">Chapter 2 · Superconductivity and tunneling</li><li><a href="concepts-5.html"><i>4</i>Superconductivity, electricity with zero resistance</a></li><li><a href="concepts-6.html"><i>5</i>Quantum tunneling</a></li><li><a href="concepts-7.html"><i></i>Zero resistance, and walls that leak</a></li><li class="heads">Chapter 3 · The qubit circuit</li><li><a href="concepts-8.html"><i>6</i>The circuit is an electrical pendulum</a></li><li><a href="concepts-9.html"><i>7</i>The Josephson junction</a></li><li><a href="concepts-10.html"><i>8</i>The transmon qubit</a></li><li><a href="concepts-11.html"><i>9</i>What the chip looks like</a></li><li><a href="concepts-12.html"><i></i>A circuit that behaves like an atom</a></li><li class="heads">Chapter 4 · Using the qubit</li><li><a href="concepts-13.html"><i>10</i>Flipping the qubit with microwave pulses</a></li><li><a href="concepts-14.html"><i>11</i>Reading the answer</a></li><li><a href="concepts-15.html"><i>12</i>Two qubits working together</a></li><li><a href="concepts-16.html"><i></i>A qubit learns to talk to a resonator</a></li><li class="heads">Chapter 5 · Errors, and growing the machine</li><li><a href="concepts-17.html" aria-current="true"><i>13</i>Why qubits forget</a></li><li><a href="concepts-18.html"><i>14</i>Catching errors, and growing the machine</a></li><li><a href="concepts-19.html"><i></i>Learning to catch errors</a></li><li class="heads">After the course</li><li><a href="concepts-20.html"><i></i>One full run, start to finish</a></li><li class="heads">Reference</li><li><a href="concepts-21.html"><i></i>The numbers used in this course</a></li><li><a href="concepts-22.html"><i></i>How the story unfolded</a></li><li><a href="concepts-23.html"><i></i>Words used in this course</a></li><li><a href="concepts-24.html"><i></i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson 13</span>
+<p class="kicker">Concepts</p>
+<h1>Why qubits forget</h1>
+<div class="partline">
+<p class="label">Chapter 5</p>
+<h2>Errors, and growing the machine</h2>
+<p>Qubits slowly forget. This chapter measures how fast, shows how errors can be caught without looking at the answer, and ends with what limits a much bigger machine.</p>
+</div>
+<p class="lede">A program on a quantum chip is a long string of gates, and every one of them has to finish before the qubits forget what they hold. This lesson measures how fast a qubit forgets in its two different ways and names the tiny things that make it forget. <a href="concepts-18.html">Lesson 14</a> then uses these numbers to show why errors must be caught while the program runs.</p>
+<p class="label">The idea in plain words</p>
+<p>A qubit in 1 holds one tiny packet of energy, the step hf of Lesson 1. Its surroundings are always ready to take that packet. Sooner or later something does, and the qubit drops to 0. Nobody can say when one particular qubit will drop. It is like rolling a 100-sided die once every microsecond and dropping whenever it shows 1. The die has no memory, so a qubit that has already waited a long time is no more likely to drop next than a fresh one.</p>
+<p>Watch 100 copies of a qubit and their random drops add up to a smooth curve. The time it takes that curve to fall to about 37% is called T₁, the energy lifetime. A qubit can also forget without losing any energy. A mix of 0 and 1 keeps a rhythm, called its phase, and tiny wobbles in the qubit's frequency make the rhythm drift. How long the rhythm lasts is called T₂.</p>
+<p>In the picture below, 100 copies all start in 1. Each one drops at a random moment, and the violet line counts how many are left. Slide T₁ and watch the dashed curve, the rule this lesson derives, move to match.</p>
+<figure data-scene="drawing" data-drawing="fig-L13-m" id="fig-L13-m"><p class="fig-tag">Animation · the main idea</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 290" role="img" aria-label="On the left, 100 copies of a qubit start in 1, drawn orange, and drop to 0, drawn gray, at random moments. On the right, a violet line counts the share still in 1 against time and follows the dashed gold curve e to the minus t over T1. A slider sets T1 from 20 to 300 microseconds.">
+        <g id="L13m-g"></g>
+      </svg></div></div></div></div><div class="ctrl">
+<button id="L13m-new" type="button">New run</button>
+<label for="L13m-T">T₁</label>
+<input id="L13m-T" max="300" min="20" step="10" type="range" value="100"/>
+<output for="L13m-T" id="L13m-To">100 µs</output>
+</div><div class="live"><b id="L13m-r1"></b> <span id="L13m-r2"></span> </div>
+<ol class="script" hidden><li><b>All 100 copies start in 1.</b> With T₁ = 100 µs, the rule e<sup>−t/T₁</sup> says about 37 of them are left at t = 100 µs.</li><li>When it drops to 0 it flashes and turns gray. <b>t = 150 µs · 21 of 100 copies are still 1.</b> The rule e<sup>−t/T₁</sup> with T₁ = 100 µs predicts 22.3 of 100. Each run lands a little above or below it.</li><li><b>t = 300 µs · 8 of 100 copies are still 1.</b> The rule e<sup>−t/T₁</sup> with T₁ = 100 µs predicts 5.0 of 100. Each run lands a little above or below it.</li><li>Every run is different, yet each one stays close to the curve, and at t = T₁ about 37 copies are left. <b>t = 300 µs · 6 of 100 copies are still 1.</b></li></ol>
+<figcaption><strong>What to watch.</strong> Each orange dot is one copy still holding its 1. When it drops to 0 it flashes and turns gray. The violet line counts the copies still in 1, and the dashed gold curve is the rule e<sup>−t/T₁</sup>. Every run is different, yet each one stays close to the curve, and at t = T₁ about 37 copies are left. Time is slowed down about 30,000 times.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">A 0 can't drop any lower. So is a qubit in 0 safe forever?</p>
+<p>From energy loss, yes, because a plain 0 has no packet to lose. Heat can still kick it up now and then, as Lesson 1 showed. And a mix of 0 and 1 isn't safe at all, because its 1 part can drop and its phase can slip. A program keeps most of its qubits in mixes, which is why Lesson 14 checks every qubit, whatever it holds.</p>
+</aside>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Why not just make every gate much faster?</p>
+<p>Faster gates do fit more steps into T₁, and gate makers push hard on this. A pulse can't get too short, though. Lesson 10 showed that a pulse lasting 4 ns spreads over about 250 MHz, as wide as the qubit's anharmonicity, so it would also lift the qubit up to level 2. Gates therefore stay at tens of nanoseconds, and longer T₁ and T₂ matter just as much as faster pulses.</p>
+</aside>
+<div class="pager"><a class="btn slab" href="concepts-16.html">A qubit learns to talk to a resonator</a><a class="btn go slab" href="concepts-18.html">Lesson 14: Catching errors <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/superconducting/kit.js?v=29bbe8ec"></script>
+<script src="../../theme/drawings/superconducting/l13.js?v=e86cf3b0"></script>
+</body>
+</html>

@@ -75,11 +75,35 @@
   src: url(fonts/stardos-stencil-latin-700-normal.woff2) format("woff2");
   unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
 }
+/* small raised and lowered digits, for the drawings and the guides about the machines: cut out of Nunito */
+@font-face {
+  font-family: "Small Digits";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/small-digits-600.woff2) format("woff2");
+  unicode-range: U+B2-B3, U+B9, U+2070, U+2074-207B, U+207F, U+2080-208B;
+}
+/* and the small letters that go with them, such as the x in eˣ and the t and h in pₜₕ: cut out of Noto Sans */
+@font-face {
+  font-family: "Small Digits";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/small-letters-600.woff2) format("woff2");
+  unicode-range: U+2B0, U+2B2-2B3, U+2B7-2B8, U+2E1-2E3, U+1D43, U+1D47-1D49, U+1D4D, U+1D4F-1D50, U+1D52, U+1D56-1D58, U+1D5B, U+1D62-1D65, U+1D9C, U+1DA0, U+1DBB, U+1E45, U+2071, U+207D-207E, U+2090-2093, U+2095-209C, U+2C7C;
+}
 /* Greek letters, brackets and signs for the maths, which the three fonts above do not have */
 @font-face {
   font-family: "Noto Sans Math";
   font-weight: 400;
   font-display: swap;
   src: url(fonts/noto-sans-math-subset-400-normal.woff2) format("woff2");
-  unicode-range: U+393-394, U+398, U+39B, U+39E, U+3A0, U+3A3, U+3A6, U+3A8-3A9, U+3B1-3B8, U+3BA-3BE, U+3C0-3C1, U+3C3-3C4, U+3C6-3C9, U+2016, U+2020, U+2032, U+210F, U+2192, U+2208, U+220F, U+2211, U+2218-221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+2295, U+2297, U+27E8-27E9;
+  unicode-range: U+393-394, U+398, U+39B, U+39E, U+3A0, U+3A3, U+3A6, U+3A8-3A9, U+3B1-3B8, U+3BA-3BE, U+3C0-3C1, U+3C3-3C4, U+3C6-3C9, U+2016, U+2020, U+2032, U+210F, U+2190-2194, U+2202, U+2207-2208, U+220B, U+220F, U+2211, U+2218-221A, U+221D-221E, U+222B, U+223C-223D, U+2245, U+2248, U+224C, U+2260-2261, U+2264-2265, U+226A-226B, U+2272-2273, U+2295, U+2297, U+22A5, U+22EF, U+27E8-27E9;
+}
+/* ticks and crosses, under the same name so that every list of fonts finds them: cut out of Noto Sans Symbols 2 */
+@font-face {
+  font-family: "Noto Sans Math";
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/signs-400.woff2) format("woff2");
+  unicode-range: U+2713-2714, U+2717-2718;
 }

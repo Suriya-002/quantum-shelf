@@ -1,0 +1,53 @@
+---
+title: Computing by measuring a web of light
+mark: 12
+stamp: Step 12 of 17
+group: Part 2 · Going deeper
+drawings: photons
+---
+
+<div class="partline" id="part-2">
+<p class="eyebrow">Part 2 · Going deeper</p>
+<h2>How engineers turn light into a computer</h2>
+<p class="lede">Part 1 showed how photons are made, steered, entangled and measured. Part 2 covers what it takes to compute with them at scale, from measuring a web of entangled light to building a million-qubit machine, and it ends with all four kinds of quantum computer side by side.</p>
+</div>
+<p class="core"><b class="label">Core idea</b>A photonic machine runs its gates by measuring. Photons are first tied into a big entangled web and then measured one at a time, and each measurement passes the qubit's information to the next photon in the web, turned by an amount the measurement's setting decides.</p>
+<div class="prose">
+<p>This way of computing is called measurement-based, or one-way, quantum computing. Robert Raussendorf and Hans Briegel proposed it in 2001, and the entangled web it uses is called a cluster state. It's "one-way" because the web gets used up as it's measured, with no way back.</p>
+<p>Picture a row of photons, each entangled with its neighbors. Measure the first one and its qubit's information isn't lost. It moves onto the next photon, turned by an angle that depends on how the measurement was set up. Measure that photon and the information moves again. A row of photons works like a wire that carries one qubit forward, and the measurement settings along it are the single-qubit gates. Where two rows are linked, measuring the photons at the link makes a two-qubit gate.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Doesn't measuring destroy the information?</p><p>It destroys the photon you measure. The information was never only in that photon, though. Entanglement spread it across the web, and in a cluster state each single result comes out 0 or 1 at random, which tells you nothing about the qubit itself. The information moves on to the photons that remain.</p></aside>
+<p>Because each result is random, half the time it adds an unwanted flip to the information. The machine keeps track of every flip and cancels it by reversing the setting of a later measurement. This is the feed-forward from step 11, and it's why photonic machines need electronics that react within nanoseconds.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is this a different kind of computing from the other machines?</p><p>It computes exactly the same things. Any circuit of gates can be rewritten as a pattern of measurements on a web, and back again. Other platforms can compute this way too, but it suits photons best. Measuring is the easiest way to entangle photons, and photons can't be kept anyway, so using each one exactly once fits them.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Does the whole web have to exist before the program starts?</p><p>No. The web only has to stay a step or two ahead of the measurements. The machine builds the web at one edge and measures it away at the other, as in step 11, so a long program never needs a web holding all its photons at once.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>The first demonstration, in Vienna in 2005, used a web of four entangled photons to run a tiny search, finding one marked item among four.</p></aside>
+<figure data-drawing="fig-12" id="fig-12"><svg viewBox="0 0 680 330" role="img" aria-label="A web of photons in two rows, linked to their neighbors, with one link between the rows. Column by column, each photon gets a measurement setting and is measured. A ring marks where each qubit's information sits, and it jumps to the next column after each measurement. Dials on the right show each qubit turning. Random results of 1 reverse the next setting.">
+        <text class="lb" x="40" y="24" dominant-baseline="central">a web of entangled photons</text>
+        <text class="lb-s" x="56" y="110" text-anchor="middle" dominant-baseline="central">A</text>
+        <text class="lb-s" x="56" y="210" text-anchor="middle" dominant-baseline="central">B</text>
+        <g id="p12-links"></g>
+        <g id="p12-set"></g>
+        <g id="p12-info"></g>
+        <g id="p12-nodes"></g>
+        <g id="p12-lab"></g>
+        <text class="lb" x="556" y="110" text-anchor="end" dominant-baseline="central">qubit A</text>
+        <text class="lb" x="556" y="210" text-anchor="end" dominant-baseline="central">qubit B</text>
+        <circle class="s-ink3" cx="610" cy="110" r="26" fill="none" stroke-width="1"/>
+        <circle class="s-ink3" cx="610" cy="210" r="26" fill="none" stroke-width="1"/>
+        <line class="s-ink3" x1="610" y1="84" x2="610" y2="136" stroke-width="0.8" stroke-dasharray="3 3"/>
+        <line class="s-ink3" x1="610" y1="184" x2="610" y2="236" stroke-width="0.8" stroke-dasharray="3 3"/>
+        <text class="lb-m" x="610" y="75" text-anchor="middle" dominant-baseline="central">0</text>
+        <text class="lb-m" x="610" y="145" text-anchor="middle" dominant-baseline="central">1</text>
+        <text class="lb-m" x="610" y="175" text-anchor="middle" dominant-baseline="central">0</text>
+        <text class="lb-m" x="610" y="245" text-anchor="middle" dominant-baseline="central">1</text>
+        <path id="p12-ent" class="s-violet" d="M638 112 Q668 160 638 208" fill="none" stroke-width="2" stroke-dasharray="4 3" opacity="0"/>
+        <text id="p12-entl" class="lb-xs tc-violet" x="610" y="160" text-anchor="middle" dominant-baseline="central" opacity="0">entangled</text>
+        <line id="p12-aA" class="s-violet" x1="610" y1="110" x2="610" y2="88" stroke-width="2.5" stroke-linecap="round"/>
+        <circle id="p12-tA" class="f-violet" cx="610" cy="88" r="3.5"/>
+        <line id="p12-aB" class="s-violet" x1="610" y1="210" x2="610" y2="188" stroke-width="2.5" stroke-linecap="round"/>
+        <circle id="p12-tB" class="f-violet" cx="610" cy="188" r="3.5"/>
+        <text id="p12-msg" class="lb-s" x="40" y="286" dominant-baseline="central"></text>
+        <text id="p12-cnt" class="lb" x="40" y="310" dominant-baseline="central"></text>
+      </svg>
+<ol class="script" hidden><li>First, photons are tied into a web. Each line is entanglement.</li><li>Column 1. The control computer sets how each photon will be measured.</li><li>Measuring passes each qubit to the next photon, turned by the setting.</li><li>Column 2. A result of 1 just before means this setting is reversed (orange).</li><li>Measuring passes each qubit to the next photon, turned by the setting.</li><li>Column 3. A result of 1 just before means this setting is reversed (orange).</li><li>Measuring passes each qubit to the next photon, turned by the setting.</li><li>Column 4. The control computer sets how each photon will be measured.</li><li>Measuring across the link makes a two-qubit gate, so A and B are now entangled.</li><li>Column 5. A result of 1 just before means this setting is reversed (orange).</li><li>Measuring passes each qubit to the next photon, turned by the setting.</li><li>Column 6. A result of 1 just before means this setting is reversed (orange).</li><li>Measuring passes each qubit to the next photon, turned by the setting.</li><li>Reading the last photons gives the answer, here A = 0 and B = 1.</li></ol>
+<figcaption><strong>What to watch.</strong> Photons (gold) are tied into a web of two rows, and the purple ring marks where each qubit's information sits. Column by column, the control computer sets each measurement, shown as a short line through the photon with its angle beside it, and then measures. The information jumps to the next column, and the dials on the right show each qubit turning. A result of 1 (orange) reverses the next setting to cancel the flip it caused. The link between the rows makes a two-qubit gate. The angles are illustrative, and the corrections are simplified.</figcaption></figure>

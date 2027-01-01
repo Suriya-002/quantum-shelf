@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codes shaped by the kind of error · How quantum error correction works · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../" data-lesson="How quantum error correction works, Step 25: Codes shaped by the kind of error" data-path="concepts/how-quantum-error-correction-works/concepts-26.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Concepts</a><span aria-hidden="true">›</span><a href="index.html">How quantum error correction works</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">How quantum error correction works</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · Why qubits make mistakes</li><li><a href="concepts-1.html"><i>0</i>The whole idea at a glance</a></li><li><a href="concepts-2.html"><i>1</i>How fast small mistakes pile up</a></li><li><a href="concepts-3.html"><i>2</i>Energy leaks away</a></li><li><a href="concepts-4.html"><i>3</i>Heat kicks it up</a></li><li><a href="concepts-5.html"><i>4</i>The timing drifts</a></li><li><a href="concepts-6.html"><i>5</i>Imperfect controls</a></li><li><a href="concepts-7.html"><i>6</i>Lost qubits and bad readouts</a></li><li><a href="concepts-8.html"><i>7</i>Adding up the errors</a></li><li class="heads">Part 2 · The oldest fix</li><li><a href="concepts-9.html"><i>8</i>Copies and a vote</a></li><li><a href="concepts-10.html"><i>9</i>When more copies make it worse</a></li><li class="heads">Part 3 · Why qubits need something new</li><li><a href="concepts-11.html"><i>10</i>A qubit is an arrow</a></li><li><a href="concepts-12.html"><i>11</i>You can't copy a qubit</a></li><li><a href="concepts-13.html"><i>12</i>Checks that don't look</a></li><li><a href="concepts-14.html"><i>13</i>Two kinds of mistakes</a></li><li><a href="concepts-15.html"><i>14</i>Checks turn small nudges into whole flips</a></li><li><a href="concepts-16.html"><i>15</i>The three-qubit code, start to finish</a></li><li><a href="concepts-17.html"><i>16</i>Catching both kinds at once</a></li><li class="heads">Part 4 · Making it work on a real machine</li><li><a href="concepts-18.html"><i>17</i>Distance, how many mistakes a code survives</a></li><li><a href="concepts-19.html"><i>18</i>The threshold, where bigger starts winning</a></li><li><a href="concepts-20.html"><i>19</i>The surface code, a checkerboard of checks</a></li><li><a href="concepts-21.html"><i>20</i>The decoder, a detective on a deadline</a></li><li><a href="concepts-22.html"><i>21</i>When the checks themselves go wrong</a></li><li><a href="concepts-23.html"><i>22</i>Computing on protected qubits</a></li><li><a href="concepts-24.html"><i>23</i>What it all costs in qubits</a></li><li class="heads">Part 5 · Different qubits, different codes</li><li><a href="concepts-25.html"><i>24</i>Codes shaped by wiring</a></li><li><a href="concepts-26.html" aria-current="true"><i>25</i>Codes shaped by the kind of error</a></li><li><a href="concepts-27.html"><i>26</i>Where every platform stands in 2026</a></li><li><a href="concepts-28.html"><i>→</i>Where this leads</a></li><li><a href="concepts-29.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-30.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-31.html"><i></i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 25 of 26</span>
+<p class="kicker">Concepts</p>
+<h1>Codes shaped by the kind of error</h1>
+<p class="core"><b class="label">Core idea</b>If one kind of mistake hardly ever happens, a code can skip guarding against it and get much cheaper. If mistakes reveal where they happened, a code can fix about twice as many. Qubits made of light or of microwave fields get codes of their own.</p>
+<div class="prose">
+<p><strong>Biased noise, cat qubits (AWS, Alice &amp; Bob).</strong> A cat qubit stores 0 and 1 as two patterns of microwave light in a tiny superconducting resonator on a chip, and bit flips between them become extremely rare. What's left is mostly phase flips, which a repetition code in a single line can handle, the code from step 15 turned to face phase flips. In February 2025, Amazon's Ocelot chip did exactly this, with five cat qubits in a row and four helpers.</p>
+<p><strong>Erasures (neutral atoms, dual-rail qubits).</strong> Some qubits can be designed so that a mistake leaves a visible trace, for example by knocking an atom into a state that glows when checked. A mistake whose location is known is called an erasure, and erasures are much easier to fix than mistakes that hide.</p>
+<p><strong>Light (PsiQuantum, Xanadu).</strong> Photons rarely get bumped, but they often get lost. Photonic designs weave huge entangled patterns of light and check them by measuring photons, called fusion-based or measurement-based error correction. Some designs shape photons into GKP states, named after their three inventors, which let small drifts be spotted and undone.</p>
+<p><strong>Oscillator codes (bosonic codes).</strong> One microwave box can hold many photons, so a single box can store a whole code. Cat codes and GKP codes are two such designs. In 2023, a Yale team kept a GKP qubit alive 2.27 times longer than the best part it was built from, an early milestone called beating break-even.</p>
+<p><strong>Topological qubits (Microsoft) and annealers (D-Wave).</strong> Topological designs hope the physics itself protects the qubit, so much smaller codes would be needed on top, and whether those qubits work is still being tested. Annealers don't run the full codes in this guide, though researchers have shown partial protection called quantum annealing correction.</p>
+<aside class="derive"><b class="label">Work it out</b><p class="q">Why a known location doubles what a code can fix</p>
+<ol>
+<li>A code of distance d takes d flips to turn one valid state into another. So fewer than d changes can never make one valid state look exactly like another.</li>
+<li>With hidden mistakes, the decoder has to guess where they are, and it guesses right only when fewer than half of d went wrong. That's (d − 1) ÷ 2, from step 17.</li>
+<li>With erasures, the decoder knows exactly which qubits might be wrong. It just needs the one valid state that matches all the other qubits, and if fewer than d qubits are erased, only one valid state can match.</li>
+</ol>
+<p class="formula"><span class="lone">hidden mistakes fixed = (d − 1) ÷ 2</span> <span class="lone">erasures fixed = d − 1</span></p>
+<ol start="4">
+<li>So a distance-5 code fixes 2 hidden mistakes, or 4 erasures.</li>
+<li>In the three-qubit code, if you know qubits 1 and 2 got scrambled, qubit 3 alone tells you the answer.</li>
+<li>For biased noise, a line of d cat qubits needs only d − 1 helpers, 2d − 1 qubits in all. At distance 7 that's 13 qubits, against 97 for a surface code.</li>
+</ol>
+</aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Do cat qubits get rid of bit flips completely?</p><p>They make them exponentially rarer as the cat holds more photons, though never zero. Once phase flips are well handled, the leftover bit flips set the limit, and designs have to keep them below it.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if a mistake fails to raise its flag?</p><p>Then it behaves like an ordinary hidden mistake, and the code falls back to its normal strength. Real erasure schemes flag most mistakes, and the code still has to handle the rest.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>A 2022 study found that if 98% of mistakes in neutral atoms can be turned into erasures, the surface code's threshold rises from about 0.94% to about 4.15%.</p></aside>
+<figure data-scene="drawing" class="red" data-drawing="fig-19" id="fig-19"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 300" role="img" aria-label="A row of five qubits holding one value in a distance-5 code. Buttons switch between hidden mistakes, where the decoder must vote, and erasures, where the damaged qubits are marked. A slider adds mistakes. The vote fails beyond 2 hidden mistakes, but the code survives up to 4 erasures.">
+        <g id="a19-g"></g>
+        <text id="a19-r1" class="lb-s" x="40" y="262" dominant-baseline="central"></text>
+        <text id="a19-r2" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg></div></div></div></div><div class="ctrl"><span aria-label="Kind of mistake" class="grp" role="group"><button aria-pressed="true" id="a19-k0" type="button">Hidden mistakes</button><button aria-pressed="false" id="a19-k1" type="button">Erasures</button></span><label for="a19-v">Mistakes</label><input id="a19-v" max="4" min="0" step="1" type="range" value="2"/><output for="a19-v" id="a19-out">2</output></div>
+<ol class="script" hidden><li>Five qubits hold one value, 0.</li><li>Mistakes land on random qubits.</li><li>When mistakes hide, the decoder can only vote, so three wrong qubits outvote two right ones.</li><li>When mistakes are erasures, the damaged qubits are marked with a question mark and simply ignored, and any one clean qubit gives the answer.</li><li>The decoder ignores the 4 marked qubits and reads 0 from the other 1.</li></ol>
+<figcaption><strong>What to watch.</strong> Five qubits hold one value, 0. Mistakes land on random qubits. When mistakes hide, the decoder can only vote, so three wrong qubits outvote two right ones. When mistakes are erasures, the damaged qubits are marked with a question mark and simply ignored, and any one clean qubit gives the answer. Drag the slider, or press the arrows, and compare the two at 3 and 4 mistakes.</figcaption></figure>
+<div class="pager"><a class="btn slab" href="concepts-25.html">Step 24: Codes shaped by wiring</a><a class="btn go slab" href="concepts-27.html">Step 26: Where every platform stands in 2026 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/qec.js?v=4a49d295"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+---
+title: Why qubits forget
+mark: 13
+stamp: Lesson 13
+group: Chapter 5 · Errors, and growing the machine
+drawings: superconducting/kit superconducting/l13
+---
+
+<div class="partline">
+<p class="label">Chapter 5</p>
+<h2>Errors, and growing the machine</h2>
+<p>Qubits slowly forget. This chapter measures how fast, shows how errors can be caught without looking at the answer, and ends with what limits a much bigger machine.</p>
+</div>
+<p class="lede">A program on a quantum chip is a long string of gates, and every one of them has to finish before the qubits forget what they hold. This lesson measures how fast a qubit forgets in its two different ways and names the tiny things that make it forget. <a href="concepts-18.html">Lesson 14</a> then uses these numbers to show why errors must be caught while the program runs.</p>
+<p class="label">The idea in plain words</p>
+<p>A qubit in 1 holds one tiny packet of energy, the step hf of Lesson 1. Its surroundings are always ready to take that packet. Sooner or later something does, and the qubit drops to 0. Nobody can say when one particular qubit will drop. It is like rolling a 100-sided die once every microsecond and dropping whenever it shows 1. The die has no memory, so a qubit that has already waited a long time is no more likely to drop next than a fresh one.</p>
+<p>Watch 100 copies of a qubit and their random drops add up to a smooth curve. The time it takes that curve to fall to about 37% is called T₁, the energy lifetime. A qubit can also forget without losing any energy. A mix of 0 and 1 keeps a rhythm, called its phase, and tiny wobbles in the qubit's frequency make the rhythm drift. How long the rhythm lasts is called T₂.</p>
+<p>In the picture below, 100 copies all start in 1. Each one drops at a random moment, and the violet line counts how many are left. Slide T₁ and watch the dashed curve, the rule this lesson derives, move to match.</p>
+<figure data-drawing="fig-L13-m" id="fig-L13-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 290" role="img" aria-label="On the left, 100 copies of a qubit start in 1, drawn orange, and drop to 0, drawn gray, at random moments. On the right, a violet line counts the share still in 1 against time and follows the dashed gold curve e to the minus t over T1. A slider sets T1 from 20 to 300 microseconds.">
+        <g id="L13m-g"></g>
+      </svg><div class="ctrl">
+<button id="L13m-new" type="button">New run</button>
+<label for="L13m-T">T₁</label>
+<input id="L13m-T" max="300" min="20" step="10" type="range" value="100"/>
+<output for="L13m-T" id="L13m-To">100 µs</output>
+</div><div class="live"><b id="L13m-r1"></b> <span id="L13m-r2"></span> </div>
+<ol class="script" hidden><li><b>All 100 copies start in 1.</b> With T₁ = 100 µs, the rule e<sup>−t/T₁</sup> says about 37 of them are left at t = 100 µs.</li><li>When it drops to 0 it flashes and turns gray. <b>t = 150 µs · 21 of 100 copies are still 1.</b> The rule e<sup>−t/T₁</sup> with T₁ = 100 µs predicts 22.3 of 100. Each run lands a little above or below it.</li><li><b>t = 300 µs · 8 of 100 copies are still 1.</b> The rule e<sup>−t/T₁</sup> with T₁ = 100 µs predicts 5.0 of 100. Each run lands a little above or below it.</li><li>Every run is different, yet each one stays close to the curve, and at t = T₁ about 37 copies are left. <b>t = 300 µs · 6 of 100 copies are still 1.</b></li></ol>
+<figcaption><strong>What to watch.</strong> Each orange dot is one copy still holding its 1. When it drops to 0 it flashes and turns gray. The violet line counts the copies still in 1, and the dashed gold curve is the rule e<sup>−t/T₁</sup>. Every run is different, yet each one stays close to the curve, and at t = T₁ about 37 copies are left. Time is slowed down about 30,000 times.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">A 0 can't drop any lower. So is a qubit in 0 safe forever?</p>
+<p>From energy loss, yes, because a plain 0 has no packet to lose. Heat can still kick it up now and then, as Lesson 1 showed. And a mix of 0 and 1 isn't safe at all, because its 1 part can drop and its phase can slip. A program keeps most of its qubits in mixes, which is why Lesson 14 checks every qubit, whatever it holds.</p>
+</aside>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Why not just make every gate much faster?</p>
+<p>Faster gates do fit more steps into T₁, and gate makers push hard on this. A pulse can't get too short, though. Lesson 10 showed that a pulse lasting 4 ns spreads over about 250 MHz, as wide as the qubit's anharmonicity, so it would also lift the qubit up to level 2. Gates therefore stay at tens of nanoseconds, and longer T₁ and T₂ matter just as much as faster pulses.</p>
+</aside>

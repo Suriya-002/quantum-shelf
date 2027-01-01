@@ -1,0 +1,39 @@
+---
+title: Why spins forget
+mark: 7
+stamp: Step 7 of 17
+group: Part 1 · How it works
+drawings: silicon-spins
+---
+
+<p class="core"><b class="label">Core idea</b>A spin forgets when stray fields make its wobble speed drift, so its timing slips away from the machine's clock. Purified silicon removes most of the magnetic drift. Echo pulses undo much of what's left.</p>
+<div class="prose">
+<p>A qubit in superposition keeps time by its wobble. If the wobble speeds up or slows down even slightly, the qubit's arrow drifts ahead or behind, and after a while nobody can say where it points. That loss of timing is called dephasing, and it's how spin qubits usually forget.</p>
+<p>With silicon-29 mostly gone, the biggest source of drift is electric. Defects in the insulating layers trap and release electrons at random, so the electric field around each dot flickers. That nudges the electron slightly within its pocket, and because the micromagnet's field varies across the chip, the spin then feels a slightly different magnetic field and its wobble shifts.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">How can electric noise disturb something magnetic?</p><p>Through the electron's position. The field from a micromagnet is stronger in some spots than others, so when electric jitter moves the electron a tiny bit, the field it feels changes too. Electric fields also shift the spin's frequency slightly by changing how the electron sits in the crystal.</p></aside>
+<p>Much of the drift is slow, so an echo can cancel it. Halfway through, a pulse flips every spin over. Whatever made a spin run ahead in the first half now makes it fall behind by the same amount, and the spins realign at the end. Repeating the flip many times stretches the memory further.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">How long does a spin remember?</p><p>In purified silicon, a quantum-dot spin keeps its timing for about 100 microseconds on its own and tens of milliseconds with echoes. A spin on a single phosphorus atom does far better (step 13).</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Do spins also flip on their own?</p><p>Rarely. A spin-up electron can drop to spin down by handing its energy to vibrations of the crystal, but in silicon this usually takes milliseconds to seconds. Losing timing happens much sooner, so that's the limit that matters.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>In purified silicon, a quantum-dot spin kept its timing for 120 microseconds on its own and 28 milliseconds with echo pulses (UNSW, 2014).</p></aside>
+<figure data-drawing="fig-7" id="fig-7"><svg viewBox="0 0 680 290" role="img" aria-label="Left: ten purple arrows seen from above, ten repeats of one qubit with slightly different wobble speeds. Without an echo they fan out. With an echo, a flip halfway makes them realign. Right: a chart of the signal over time for both cases.">
+        <circle class="s-ink3" cx="170" cy="140" r="96" fill="none" stroke-width="1"/>
+        <circle id="q7-fl" class="s-heat" cx="170" cy="140" r="102" fill="none" stroke-width="4" opacity="0"/>
+        <g id="q7-arr"></g>
+        <text class="lb-xs" x="170" y="256" text-anchor="middle" dominant-baseline="central">ten repeats, seen from above</text>
+        <text class="lb-xs" x="330" y="42" dominant-baseline="central">signal left</text>
+        <line class="s-ink3" x1="330" y1="54" x2="330" y2="222" stroke-width="1"/>
+        <line class="s-ink3" x1="330" y1="222" x2="640" y2="222" stroke-width="1"/>
+        <line id="q7-fm" class="s-heat" y1="54" y2="222" stroke-width="1.2" stroke-dasharray="4 4" opacity="0"/>
+        <text id="q7-fml" class="lb-xs tc-heat" y="64" text-anchor="middle" dominant-baseline="central" opacity="0">flip</text>
+        <path id="q7-c0" class="s-ink3" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+        <path id="q7-c1" class="s-violet" fill="none" stroke-width="2.2"/>
+        <line id="q7-mk" class="s-gold" y1="54" y2="222" stroke-width="2"/>
+        <text class="lb-xs" x="485" y="240" text-anchor="middle" dominant-baseline="central">time →</text>
+        <line class="s-ink3" x1="340" y1="268" x2="360" y2="268" stroke-width="2" stroke-dasharray="5 4"/>
+        <text class="lb-xs" x="366" y="268" dominant-baseline="central">no echo</text>
+        <line class="s-violet" x1="440" y1="268" x2="460" y2="268" stroke-width="2.2"/>
+        <text class="lb-xs" x="466" y="268" dominant-baseline="central">with an echo</text>
+      </svg><div class="ctrl"><button aria-pressed="true" id="q7-no" type="button">No echo</button><button aria-pressed="false" id="q7-ec" type="button">With echo</button></div><div class="live"><span id="q7-status"></span> </div>
+<ol class="script" hidden><li>Left: ten purple arrows seen from above, ten repeats of one qubit with slightly different wobble speeds.</li><li>Without an echo, the arrows keep fanning out and the signal fades. The timing is lost. Measuring now would give a coin flip.</li><li>Each repeat wobbles at a slightly different speed, so the arrows fan out.</li><li>The flip turns every arrow over, so the fast ones now trail behind.</li><li>The fast ones catch up, and the arrows realign.</li><li>Most of the signal is back. Slow random noise took the rest.</li></ol>
+<figcaption><strong>What to watch.</strong> The ten purple arrows are ten repeats of the same qubit, each with a slightly different wobble speed. Without an echo they fan out, and the signal on the chart decays. With an echo, a flip halfway through (orange flash) makes them realign at the end, and most of the signal comes back.</figcaption></figure>

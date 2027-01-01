@@ -1,0 +1,152 @@
+---
+title: Catching errors, and growing the machine
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A surface code has distance d = 11. How many data qubits, check qubits and qubits in all does it use, and how many mistakes can it fix?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Data, d² = 11 × 11 = 121.</li><li>Checks, d² − 1 = 120.</li><li>Total, 2 × 121 − 1 = 241.</li><li>Mistakes fixed, (11 − 1) ÷ 2 = 5.</li></ol><p><span class="gk">Answer</span> 121 data qubits and 120 checks, 241 in all, fixing 5 mistakes.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>Three copies each flip with chance p = 0.1. What is the chance the vote fails?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>p² = 0.01 and p³ = 0.001.</li><li>Vote rule, 3p² − 2p³ = 3 × 0.01 − 2 × 0.001 = 0.03 − 0.002 = 0.028.</li></ol><p><span class="gk">Answer</span> 0.028, or 2.8%, against 10% for one copy.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A surface code uses 161 qubits. Find its distance and how many mistakes it can fix.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>2d² − 1 = 161.</li><li>Add 1 to both sides, 2d² = 162.</li><li>Divide both sides by 2, d² = 81.</li><li>81 = 9 × 9, so d = 9.</li><li>Mistakes fixed, (9 − 1) ÷ 2 = 4.</li></ol><p><span class="gk">Answer</span> d = 9, fixing 4 mistakes.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A machine has 1,000 qubits. Each needs 2 control lines, and each readout line serves 8 qubits. How many lines go down the fridge? If each line leaks 21 nW into the coldest plate, can a fridge that removes 19 µW there hold them?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Control lines, 2 × 1,000 = 2,000.</li><li>Readout lines, 1,000 ÷ 8 = 125.</li><li>Lines in all, 2,000 + 125 = 2,125.</li><li>Idle heat, 2,125 × 21 nW = 44,625 nW = 44.6 µW.</li><li>44.6 µW is more than 19 µW, more than twice as much.</li></ol><p><span class="gk">Answer</span> 2,125 lines, and no, that fridge can't hold them. Their idle heat alone is 44.6 µW.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Willow's d = 7 code failed 0.143% per round, with Λ = 2.14. If Λ stays the same, what is the smallest odd distance that fails less than 0.01% per round, and how many qubits does it need?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>d = 9, 0.143% ÷ 2.14 = 0.0668%.</li><li>d = 11, 0.0668% ÷ 2.14 = 0.0312%.</li><li>d = 13, 0.0312% ÷ 2.14 = 0.0146%, still above 0.01%.</li><li>d = 15, 0.0146% ÷ 2.14 = 0.0068%, below 0.01% ✔</li><li>Qubits, 2 × 15² − 1 = 2 × 225 − 1 = 449.</li></ol><p><span class="gk">Answer</span> d = 15, with 449 qubits for one protected qubit. Four steps past Willow cut the failures by 2.14⁴ = 21 times.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>A chip's parts fail 2% per step, above the surface code's threshold of about 1%. Someone suggests a bigger code to fix it. Will that help?
+        </p>
+<details><summary class="tag">Show solution</summary><p>No. Λ ≈ p<sub>th</sub> ÷ p = 1% ÷ 2% = 0.5, which is below 1. Each step of 2 in distance then multiplies the failures by about 2 instead of dividing them, because a bigger code adds more faulty parts than its extra checks can handle. The parts have to be made better first, until they fail well below 1% per step. Only then does growing the code pay off.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>A check qubit asks only "same or different?", so it finds errors without reading the data.</li>
+<li>Three copies with a vote fail with chance 3p² − 2p³, about 3p² when p is small, found by listing the 8 cases.</li>
+<li>A surface code of distance d uses d² data qubits and d² − 1 checks, 2d² − 1 in all, and fixes (d − 1) ÷ 2 mistakes.</li>
+<li>Below the threshold, near 1% per step, each step of 2 in d divides failures by Λ. Willow measured Λ = 2.14 and 0.143% per round at d = 7.</li>
+<li>Growing the machine is limited by wires, two to four per qubit, by heat at the coldest plate, and by crowded frequencies.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Forgetting the p³ case, or counting only one of the three two-flip patterns.</li>
+<li>Writing 2d² for the qubit count. There is one check fewer than data qubits, so it is 2d² − 1.</li>
+<li>Expecting a bigger code to help above the threshold. There Λ is below 1, and bigger codes fail more often.</li>
+</ul>
+</aside>
+<h2 id="chapter-5-test">Chapter 5 test · Test yourself on errors and growing the machine</h2>
+<p>These eight sums mix Lessons 13 and 14. Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Qubit A has T₁&nbsp;=&nbsp;50&nbsp;µs and qubit B has T₁&nbsp;=&nbsp;250&nbsp;µs. Both are put in 1 and left alone for 100&nbsp;µs. What share of the runs is still 1 for each? Why can’t you use the short-time rule for A?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>The decay law of <a href="maths-13.html">Lesson 13</a> says the share still in 1 is e<sup>−t/T₁</sup>.</li>
+<li>For A, t ÷ T₁ = 100&nbsp;µs ÷ 50&nbsp;µs = 2, so the share is e<sup>−2</sup> = 0.135, about 14%.</li>
+<li>For B, t ÷ T₁ = 100&nbsp;µs ÷ 250&nbsp;µs = 0.4, so the share is e<sup>−0.4</sup> = 0.670, about 67%.</li>
+<li>B keeps 0.670 ÷ 0.135 = 4.96, about 5 times as many of its 1s.</li>
+<li>The short-time rule of <a href="maths-13.html">Lesson 13</a>, a drop chance of about t ÷ T₁, works only when t is much shorter than T₁. For A it would give a drop chance of 2, which leaves 1 − 2 = −1 still in 1, and a share can never be below 0. Even for B it gives 1 − 0.4 = 0.6, already 0.07 below the true 0.670.</li>
+</ol><p><span class="gk">Answer</span> About 14% for A and about 67% for B. For A, 100&nbsp;µs is twice its T₁, far too long for the short-time rule.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>A team wants a surface code that can fix 6 mistakes. What distance d does it need? How many data qubits, check qubits and qubits in all? How many such patches fit on a chip of 1,000 qubits, if every qubit could be used?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>The distance rule of <a href="maths-14.html">Lesson 14</a> says a code fixes (d − 1) ÷ 2 mistakes, so (d − 1) ÷ 2 = 6. Multiply both sides by 2 to get d − 1 = 12, then add 1 to both sides, d = 13.</li>
+<li>The surface code count of <a href="maths-14.html">Lesson 14</a> gives d² = 13 × 13 = 169 data qubits and d² − 1 = 168 check qubits.</li>
+<li>In all, 2d² − 1 = 2 × 169 − 1 = 337 qubits.</li>
+<li>1,000 ÷ 337 = 2.97, so only 2 whole patches fit. Three would need 3 × 337 = 1,011 qubits, 11 more than the chip has.</li>
+</ol><p><span class="gk">Answer</span> d = 13, with 169 data qubits and 168 check qubits, 337 in all. Only 2 patches fit, so a 1,000-qubit chip holds just 2 qubits protected this well.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A qubit has T₁&nbsp;=&nbsp;120&nbsp;µs. Measured without an echo, its T₂ is 90&nbsp;µs. With a spin echo, T₂ rises to 180&nbsp;µs. Find the dephasing time T<sub>φ</sub> in each case. What is the longest T₂ any echo could give this qubit?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>The T₂ rule of <a href="maths-13.html">Lesson 13</a> is 1/T₂ = 1/(2T₁) + 1/T<sub>φ</sub>. Take 1/(2T₁) from both sides, 1/T<sub>φ</sub> = 1/T₂ − 1/(2T₁).</li>
+<li>Here 2T₁ = 240&nbsp;µs. Write every fraction over 720&nbsp;µs, which 90, 180 and 240 all divide into, so 1/90 = 8/720, 1/180 = 4/720 and 1/240 = 3/720.</li>
+<li>Without the echo, 1/T<sub>φ</sub> = 8/720 − 3/720 = 5/720 per µs, so T<sub>φ</sub> = 720&nbsp;µs ÷ 5 = 144&nbsp;µs.</li>
+<li>With the echo, 1/T<sub>φ</sub> = 4/720 − 3/720 = 1/720 per µs, so T<sub>φ</sub> = 720&nbsp;µs. The echo undoes slow wobbles in the qubit’s frequency (the echo rule of <a href="maths-13.html">Lesson 13</a>), so the dephasing that is left is 5 times slower.</li>
+<li>1/T<sub>φ</sub> can’t be below 0, so 1/T₂ is never below 1/(2T₁). That means T₂ is at most 2T₁ = 240&nbsp;µs, a limit set by energy loss alone.</li>
+<li>Check, 1 ÷ (1/240 + 1/144) = 90&nbsp;µs ✔ and 1 ÷ (1/240 + 1/720) = 180&nbsp;µs ✔</li>
+</ol><p><span class="gk">Answer</span> T<sub>φ</sub> = 144&nbsp;µs without the echo and 720&nbsp;µs with it. No echo can push T₂ past 2T₁ = 240&nbsp;µs, because a qubit that loses its energy loses its phase with it.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A qubit has T₁&nbsp;=&nbsp;40&nbsp;µs. Use the staircase rule to find the chance it is still 1 after 80&nbsp;µs, first with 4 slices of time, then 10, then 100. Compare with the decay law. Why do 2 slices give nonsense?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>The staircase rule of <a href="maths-13.html">Lesson 13</a> is P₁ = (1 − t/(nT₁))<sup>n</sup>, with n slices. Here t ÷ T₁ = 80&nbsp;µs ÷ 40&nbsp;µs = 2.</li>
+<li>With 4 slices, each 20&nbsp;µs slice has a drop chance of 2 ÷ 4 = 0.5, so P₁ = (1 − 0.5)⁴ = 0.5⁴ = 0.0625.</li>
+<li>With 10 slices of 8&nbsp;µs, P₁ = (1 − 0.2)¹⁰ = 0.8¹⁰ = 0.107.</li>
+<li>With 100 slices of 0.8&nbsp;µs, P₁ = (1 − 0.02)¹⁰⁰ = 0.98¹⁰⁰ = 0.133.</li>
+<li>The decay law gives e<sup>−2</sup> = 0.135. The staircase climbs toward it as the slices get thinner ✔</li>
+<li>With 2 slices, each 40&nbsp;µs slice would have a drop chance of 2 ÷ 2 = 1, so P₁ = (1 − 1)² = 0. A slice as long as T₁ is far too long, because the slice rule of <a href="maths-13.html">Lesson 13</a> needs each slice’s chance to be small.</li>
+</ol><p><span class="gk">Answer</span> 0.0625, then 0.107, then 0.133, closing in on e<sup>−2</sup> = 0.135. The staircase works only when the slices are thin.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Three copies of a bit each flip with chance p&nbsp;=&nbsp;0.5%, which is 0.005. What is the chance the majority vote fails, and how many times better is that than one copy? How small must p be for the vote to fail less than once in a million tries?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>The vote rule of <a href="maths-14.html">Lesson 14</a> is P<sub>fail</sub> = 3p² − 2p³.</li>
+<li>p² = 0.005 × 0.005 = 0.000025, so 3p² = 0.000075.</li>
+<li>p³ = 0.000025 × 0.005 = 0.000000125, so 2p³ = 0.00000025.</li>
+<li>P<sub>fail</sub> = 0.000075 − 0.00000025 = 0.00007475, about 0.0075%. The 2p³ part changes the answer by only 0.3%, so for small p, P<sub>fail</sub> ≈ 3p² is enough.</li>
+<li>One copy fails 0.5% of the time, so the vote is 0.005 ÷ 0.00007475 = 67 times better.</li>
+<li>For less than once in a million, 3p² &lt; 10⁻⁶. Divide both sides by 3, p² &lt; 3.33 × 10⁻⁷, and take the square root, p &lt; 5.8 × 10⁻⁴, which is 0.058%.</li>
+</ol><p><span class="gk">Answer</span> The vote fails about 0.0075% of the time, about 67 times less often than one copy. To fail less than once in a million tries, each copy must flip less than about 0.058% of the time.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Three data qubits sit in a row. Check A asks whether qubits 1 and 2 agree, and check B asks whether qubits 2 and 3 agree. A check reads 1 when its pair disagrees. Which checks read 1 after a flip of qubit 1, of qubit 2, or of qubit 3? Now flip qubits 1 and 2 together. What do the checks read, and what goes wrong when the fixing software believes them?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>With no flip all three qubits agree, so both checks read 0 (the parity check of <a href="maths-14.html">Lesson 14</a>).</li>
+<li>A flip of qubit 1 makes qubits 1 and 2 disagree, so A reads 1 and B reads 0.</li>
+<li>A flip of qubit 2 makes it disagree with both neighbors, so A and B both read 1.</li>
+<li>A flip of qubit 3 gives A = 0 and B = 1. Each single flip has its own pattern, which is the syndrome count of <a href="maths-14.html">Lesson 14</a>, 4 patterns for “no flip” and the 3 qubits.</li>
+<li>Now flip qubits 1 and 2 together. Both are wrong, so they agree with each other and A reads 0. Qubit 2 now disagrees with qubit 3, so B reads 1.</li>
+<li>A = 0 with B = 1 is the pattern for a flip of qubit 3. The software flips qubit 3 back, and now all three qubits are wrong. Both checks then read 0, so nothing looks amiss.</li>
+</ol><p><span class="gk">Answer</span> A flip of qubit 1 lights check A, qubit 2 lights both checks, and qubit 3 lights check B. Two flips look exactly like one flip on the other side, so the fix makes all three wrong. That is why the vote fails when two or more copies flip, the 3p² part of the vote rule.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>One round of checks on Google’s Willow chip takes 1.1&nbsp;µs. Suppose losing energy were the only kind of error. (a) With T₁&nbsp;=&nbsp;100&nbsp;µs, what is the chance that a qubit drops during one round? Compare it with a rough budget of 1% per round. (b) What T₁ would bring the chance down to a tenth of that budget, 0.1%? (c) If each step’s error were p&nbsp;=&nbsp;0.1%, about how much would each increase of d by 2 divide the failure rate, and how much would going from d&nbsp;=&nbsp;7 to d&nbsp;=&nbsp;13 divide it?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>One round is much shorter than T₁, so the short-time rule of <a href="maths-13.html">Lesson 13</a> applies. The chance of a drop is t ÷ T₁ = 1.1&nbsp;µs ÷ 100&nbsp;µs = 0.011, which is 1.1%. The decay law gives 1 − e<sup>−0.011</sup> = 1.09%, nearly the same.</li>
+<li>1.1% is just over that rough budget, so energy loss alone would use it all up. Real chips beat this rough count. The threshold of about 1% in <a href="maths-14.html">Lesson 14</a> is per operation, and one round holds several operations, which is how Willow got below threshold with qubits whose T₁ is far shorter than the 1.1&nbsp;ms of part (b).</li>
+<li>For 0.1% we need t ÷ T₁ = 0.001. Turn it around, T₁ = 1.1&nbsp;µs ÷ 0.001 = 1,100&nbsp;µs, which is 1.1&nbsp;ms.</li>
+<li>The Λ rule of <a href="maths-14.html">Lesson 14</a> says Λ ≈ p<sub>th</sub> ÷ p = 1% ÷ 0.1% = 10. So each increase of d by 2 divides the failure rate by about 10.</li>
+<li>From d = 7 to d = 13 is three steps of 2, 7 to 9 to 11 to 13. The failure rate is divided by about 10 × 10 × 10 = 1,000.</li>
+<li>The surface code count gives the cost, 2 × 13² − 1 = 337 qubits instead of 2 × 7² − 1 = 97 qubits.</li>
+</ol><p><span class="gk">Answer</span> (a) About 1.1% per round, just over the 1% budget. (b) A T₁ of about 1.1&nbsp;ms. (c) About 10 for each step, so about 1,000 from d = 7 to d = 13, for 337 qubits instead of 97. This is a rough count, so read these numbers as a guide.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>A friend says, “Why bother with check qubits? Just make three copies of the qubit and go with whatever most of them say when you measure them.” Why would that wreck a quantum computation, and how do the parity checks of Lesson 14 get around it?
+      </p>
+<details><summary class="tag">Show solution</summary><p>Measuring a qubit forces it to give 0 or 1. A qubit that was a mix of 0 and 1 is no longer a mix after it has been measured, and a quantum program needs those mixes all the way through the run. So reading the copies would destroy the very thing the code is meant to protect. The “copies” can’t be true copies either, because an unknown qubit state can’t be copied. What a code does is spread one qubit’s mix of 0 and 1 over three qubits as a mix of 000 and 111 (the page <a href="../../concepts/how-quantum-error-correction-works/index.html">How quantum error correction works</a> explains why).</p>
+<p>A parity check asks only whether two qubits agree. That question has the same answer for 000 and for 111, so the check learns nothing about which of the two the qubits hold, and the mix survives. A flip still shows up, because it makes a pair disagree. So the checks of <a href="maths-14.html">Lesson 14</a> find errors without ever reading the answer.</p>
+<p><span class="gk">Answer</span> Measuring the copies would turn the mix into a plain 0 or 1 and ruin the computation. Parity checks only ask “do these two agree?”, which spots flips while saying nothing about the answer.</p>
+</details></li>
+</ol>
+<h2 id="every-result-on-one-sheet">Every result on one sheet</h2>
+<div class="table-box"><table>
+<thead><tr><th scope="col">Lesson</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="maths-1.html">1</a> Why so cold</th><td class="mth">kick-to-step number x&nbsp;= hf/kT,&nbsp; kick ratio P₁/P₀&nbsp;= e<sup>−x</sup>,&nbsp; share in 1 P₁&nbsp;= r/(1 +&nbsp;r), r&nbsp;= e<sup>−x</sup><br/>the 0.048 rule x&nbsp;≈ 0.048 ×&nbsp;(f in GHz) ÷ (T in K),&nbsp; step's temperature hf/k ≈ 0.048 ×&nbsp;(f in GHz) K<br/>heat photons n̄&nbsp;= 1/(e<sup>x</sup> −&nbsp;1),&nbsp; shortcuts n̄&nbsp;≈ 1/x when warm, n̄&nbsp;≈ e<sup>−x</sup> when cold<br/>the two jobs, T &lt; T<sub>c</sub> and T ≪ hf/k</td></tr>
+<tr><th scope="row"><a href="maths-2.html">2</a> The dilution fridge</th><td class="mth">plates near 50 K, 4 K, 0.8 K (still), 0.1 K (cold plate) and 0.01 K (mixing chamber)<br/>dilution keeps going, 6.6% helium-3 stays dissolved as T → 0<br/>heat held per atom ∝ T²,&nbsp; cooling power P&nbsp;= ṅ ×&nbsp;q ∝ T²,&nbsp; P&nbsp;≈ 84 ṅT² W (ṅ in moles per second)<br/>the square rule P(T<sub>b</sub>)&nbsp;= P(T<sub>a</sub>) ×&nbsp;(T<sub>b</sub>/T<sub>a</sub>)²,&nbsp; heat balance, the plate settles where P(T)&nbsp;= heat in</td></tr>
+<tr><th scope="row"><a href="maths-3.html">3</a> The wires</th><td class="mth">attenuator stage rule n<sub>out</sub>&nbsp;= A ×&nbsp;n<sub>in</sub> +&nbsp;(1 −&nbsp;A) ×&nbsp;n<sub>plate</sub><br/>noise temperature x&nbsp;= ln(1 +&nbsp;1/n̄),&nbsp; T<sub>noise</sub>&nbsp;= 0.240 K ÷ x at 5 GHz<br/>pulse shrink P<sub>chip</sub>&nbsp;= A³ ×&nbsp;P<sub>sent</sub>&nbsp;= 10⁻⁶ ×&nbsp;P<sub>sent</sub><br/>decibels dB&nbsp;= 10 ×&nbsp;log₁₀(P<sub>out</sub> ÷ P<sub>in</sub>),&nbsp; −20 dB keeps 1%, and stages add in dB</td></tr>
+<tr><th scope="row"><a href="maths-4.html">4</a> Superconductivity</th><td class="mth">Ohm's law V&nbsp;= IR,&nbsp; power P&nbsp;= VI,&nbsp; heat in a wire P&nbsp;= I²R<br/>zero resistance, zero loss, R&nbsp;=&nbsp;0 below T<sub>c</sub> so P&nbsp;=&nbsp;0,&nbsp; pair charge 2e<br/>BCS gap 2Δ&nbsp;≈ 3.53 kT<sub>c</sub>,&nbsp; gap frequency f<sub>gap</sub>&nbsp;= 2Δ/h,&nbsp; aluminum 0.365 meV&nbsp;= 88.3 GHz</td></tr>
+<tr><th scope="row"><a href="maths-5.html">5</a> Tunneling</th><td class="mth">size-squared rule, the chance goes as the wave's size squared<br/>fading-wave rule ψ&nbsp;= ψ₀e<sup>−κx</sup>,&nbsp; tunneling chance P&nbsp;≈ e<sup>−2κd</sup>,&nbsp; fade rate κ&nbsp;= √(2m(V −&nbsp;E))/ħ<br/>electron 1 eV short, κ&nbsp;= 5.12 per nm,&nbsp; each extra nm divides P by about 28,000<br/>tunneling current, through each second&nbsp;= arriving each second ×&nbsp;P</td></tr>
+<tr><th scope="row"><a href="maths-6.html">6</a> The electrical pendulum</th><td class="mth">capacitor rule C&nbsp;= q/V,&nbsp; coil rule V&nbsp;= L ×&nbsp;δI/δt<br/>capacitor energy U<sub>C</sub>&nbsp;= q²/2C&nbsp;= ½CV²,&nbsp; coil energy U<sub>L</sub>&nbsp;= ½LI²<br/>wheel swing q&nbsp;= Q cos(2πft),&nbsp; peak current I<sub>max</sub>&nbsp;= 2πfQ<br/>LC frequency f&nbsp;= 1/(2π√(LC)),&nbsp; even ladder E<sub>n</sub>&nbsp;= (n +&nbsp;½)hf, all hf apart</td></tr>
+<tr><th scope="row"><a href="maths-7.html">7</a> The Josephson junction</th><td class="mth">area rule I<sub>c</sub>&nbsp;= J<sub>c</sub> ×&nbsp;A,&nbsp; Josephson's current rule I&nbsp;= I<sub>c</sub> sin φ<br/>Josephson's voltage rule V&nbsp;= (Φ₀/2π) ×&nbsp;δφ/δt,&nbsp; Φ₀&nbsp;= h/2e<br/>Josephson energy E<sub>J</sub>&nbsp;= Φ₀I<sub>c</sub>/2π,&nbsp; junction bowl U&nbsp;= −E<sub>J</sub> cos φ<br/>junction coil L<sub>J</sub>&nbsp;= Φ₀/(2πI<sub>c</sub> cos φ),&nbsp; cos φ&nbsp;= 1 −&nbsp;φ²/2 +&nbsp;φ⁴/24 −&nbsp;…</td></tr>
+<tr><th scope="row"><a href="maths-8.html">8</a> The transmon</th><td class="mth">junction coil from E<sub>J</sub>, L<sub>J</sub>&nbsp;= (Φ₀/2π)² ÷ E<sub>J</sub>,&nbsp; charging energy E<sub>C</sub>&nbsp;= e²/2C<br/>plasma frequency hf<sub>p</sub>&nbsp;= √(8E<sub>J</sub>E<sub>C</sub>),&nbsp; transmon rungs E<sub>n</sub>&nbsp;≈ (n +&nbsp;½)hf<sub>p</sub> −&nbsp;(E<sub>C</sub>/12)(6n² +&nbsp;6n +&nbsp;3)<br/>qubit frequency hf₀₁&nbsp;≈ √(8E<sub>J</sub>E<sub>C</sub>) −&nbsp;E<sub>C</sub>,&nbsp; anharmonicity α&nbsp;= f₁₂ −&nbsp;f₀₁ ≈ −E<sub>C</sub>/h<br/>anharmonicity share α/f<sub>p</sub>&nbsp;≈ −√(E<sub>C</sub>/8E<sub>J</sub>),&nbsp; size rule Δf₀₁&nbsp;≈ ½ ×&nbsp;(ΔE<sub>J</sub>/E<sub>J</sub>) ×&nbsp;f<sub>p</sub><br/>E<sub>J</sub>/E<sub>C</sub> of about 50 or more keeps it nearly blind to stray charges</td></tr>
+<tr><th scope="row"><a href="maths-9.html">9</a> The chip</th><td class="mth">posts-and-gaps rule, a row of n qubits has n −&nbsp;1 links<br/>grid link count N&nbsp;= m(n −&nbsp;1) +&nbsp;n(m −&nbsp;1)&nbsp;= 2mn −&nbsp;m −&nbsp;n,&nbsp; link-end rule N&nbsp;= (sum of neighbors) ÷ 2<br/>quarter-wave rule ℓ&nbsp;= λ/4,&nbsp; speed in a material v&nbsp;= c/√ε,&nbsp; ε<sub>eff</sub>&nbsp;≈ (11.9 +&nbsp;1)/2&nbsp;= 6.45<br/>resonator length ℓ&nbsp;= c/(4f√ε<sub>eff</sub>), about 4.2 mm at 7 GHz</td></tr>
+<tr><th scope="row"><a href="maths-10.html">10</a> Microwave pulses</th><td class="mth">arrow height z&nbsp;= cos θ,&nbsp; steady turning θ&nbsp;= Ωt,&nbsp; height-to-chance rule P₁&nbsp;= (1 −&nbsp;z)/2<br/>half-angle rule 1 −&nbsp;cos θ&nbsp;= 2 sin²(θ/2),&nbsp; Rabi rule P₁&nbsp;= sin²(Ωt/2)<br/>π-pulse time t<sub>π</sub>&nbsp;= π/Ω&nbsp;= 1/(2 ×&nbsp;Ω/2π),&nbsp; a π/2 pulse takes half that and gives P₁&nbsp;= ½<br/>spread rule ≈ 1/τ,&nbsp; speed limit 1/τ ≪ |α|,&nbsp; Ramsey wobble, one every 1/δ</td></tr>
+<tr><th scope="row"><a href="maths-11.html">11</a> Reading the answer</th><td class="mth">linked-levels rule E<sub>±</sub>&nbsp;= ½(E₁ +&nbsp;E₂) ±&nbsp;½√(Δ² +&nbsp;4g²)<br/>small-push rule s&nbsp;≈ 2g²/Δ,&nbsp; dispersive shift χ&nbsp;= g²/Δ<br/>readout shift rule f<sub>r</sub>(0)&nbsp;= f<sub>r</sub> +&nbsp;χ,&nbsp; f<sub>r</sub>(1)&nbsp;= f<sub>r</sub> −&nbsp;χ, 2χ apart<br/>listening-time rule τ ≳ 1/2χ,&nbsp; readout-drop rule P(drop)&nbsp;= 1 −&nbsp;e<sup>−t/T₁</sup> ≈ t/T₁</td></tr>
+<tr><th scope="row"><a href="maths-12.html">12</a> Two qubits</th><td class="mth">slosh rule P<sub>B</sub>&nbsp;= sin²(2πgt),&nbsp; swap time t<sub>swap</sub>&nbsp;= 1/4g<br/>CZ table, only |11⟩ → −|11⟩,&nbsp; CZ tuning rule f<sub>A</sub>&nbsp;= f<sub>B</sub> +&nbsp;|α|,&nbsp; √2 link<br/>full-trip sign cos π&nbsp;= −1,&nbsp; CZ time t<sub>CZ</sub>&nbsp;= 1/(2√2&nbsp;g)<br/>Bell recipe H on both, CZ, H on B,&nbsp; SWAP cost 3 two-qubit gates,&nbsp; error pile-up 1 −&nbsp;(1 −&nbsp;p)<sup>n</sup> ≈ np</td></tr>
+<tr><th scope="row"><a href="maths-13.html">13</a> Why qubits forget</th><td class="mth">slice rule, chance of a drop in a slice&nbsp;= Δt/T₁,&nbsp; staircase rule P₁(t)&nbsp;= (1 −&nbsp;t/(nT₁))<sup>n</sup><br/>decay law P₁(t)&nbsp;= e<sup>−t/T₁</sup>,&nbsp; short-time rule ≈ t/T₁,&nbsp; gate count N&nbsp;≈ T<sub>mem</sub>/t<sub>gate</sub><br/>phase slip 360° ×&nbsp;δf ×&nbsp;t,&nbsp; T₂ rule 1/T₂&nbsp;= 1/(2T₁) +&nbsp;1/T<sub>φ</sub>, so T₂ ≤ 2T₁<br/>echo rule, a π pulse at τ brings a steady slip back to 0 at 2τ</td></tr>
+<tr><th scope="row"><a href="maths-14.html">14</a> Catching errors</th><td class="mth">parity check, the helper reads 0 when two data qubits agree and 1 when they disagree<br/>vote rule P<sub>fail</sub>&nbsp;= 3p² −&nbsp;2p³,&nbsp; distance rule, mistakes fixed&nbsp;= (d −&nbsp;1)/2<br/>surface code count, d² data and d² −&nbsp;1 checks, N&nbsp;= 2d² −&nbsp;1,&nbsp; Λ rule ε<sub>d+2</sub>&nbsp;= ε<sub>d</sub> ÷ Λ<br/>line count&nbsp;= lines per qubit ×&nbsp;qubits,&nbsp; heat budget, lines ×&nbsp;heat per line &lt; cooling power</td></tr>
+</tbody>
+</table></div>

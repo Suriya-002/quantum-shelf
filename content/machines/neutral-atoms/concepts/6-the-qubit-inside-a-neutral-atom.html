@@ -1,0 +1,66 @@
+---
+title: The qubit inside a neutral atom
+mark: 5
+stamp: Step 5 of 17
+group: Part 1 · How it works
+drawings: neutral-atoms
+---
+
+<p class="core"><b class="label">Core idea</b>Each atom is one qubit. Its 0 and 1 are two energy levels set by the tiny magnets inside the atom, as in a trapped ion.</p>
+<div class="prose">
+<p>Electrons and many nuclei behave like tiny magnets. Rubidium-87 has a single outer electron. When the electron's magnet and the nucleus's magnet point opposite ways, the atom sits in the lower level, which is the qubit's 0. When they point the same way, it sits in a level a tiny bit higher, the qubit's 1. The gap between them corresponds to a microwave frequency of 6,834,682,610.904 hertz, about 6.8 GHz.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is this the same as the ion qubit?</p><p>Very close. The ion guide used ytterbium-171 ions with a 12.6 GHz gap, set by the same kind of magnet line-up. The differences are in how the qubit is held and how qubits talk to each other, which is the rest of this page.</p></aside>
+<p>Cesium works the same way, with a gap of exactly 9,192,631,770 hertz. That number defines the second. Atomic clocks count 9,192,631,770 cycles of cesium's gap and call that one second, so the qubits in Caltech's 6,100-atom array are the same atoms that keep the world's time.</p>
+<p>Strontium-87 and ytterbium-171 work differently. They have two outer electrons, which line up opposite each other so their magnets cancel. That leaves only the nucleus's magnet, and the qubit is simply whether the nucleus points up or down. A nucleus is at least a thousand times weaker as a magnet than an electron, so stray magnetic fields barely affect it, which helps the qubit hold its state. Atom Computing builds its machines this way, with ytterbium-171.</p>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Wait, ytterbium-171 again? Is a neutral ytterbium-171 atom the same qubit as the ion?</p><p>No, and the reason is the electron the ion lost. The ion has one outer electron, whose magnet combines with the nucleus's to make the 12.6 GHz qubit. The neutral atom keeps both outer electrons, and their magnets cancel, leaving only the nucleus. Same isotope, different qubit. Flip between the two in the animation.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why these elements? Could you use any atom?</p><p>In principle many atoms would work. A practical one needs colors of light that lasers make easily and a clean pair of levels to store the qubit, plus a simple path up to the swollen Rydberg states used for gates (step 7). Rubidium and cesium have one outer electron, which keeps their levels simple, and their light comes from cheap, reliable lasers. Rubidium's 780-nanometer color is the same as the laser in a CD player. Strontium and ytterbium have two outer electrons, which gives them the nuclear-magnet qubit and some very narrow colors that help with cooling and readout.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does the isotope matter, like with the ions?</p><p>Yes. Ytterbium-171 has a magnetic nucleus, so it can hold a nuclear-magnet qubit. Ytterbium-174 has a nucleus with no magnet, so there's nothing to store that qubit in. Both rubidium isotopes have magnetic nuclei, but their levels sit at different colors, and the lasers are tuned to rubidium-87.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Are all the atoms identical?</p><p>As atoms, yes, exactly, which is a big advantage over qubits printed on a chip. But each atom sits in its own spot of light, and small differences in brightness shift each atom's levels by a tiny, different amount. So machines still calibrate, just far less than a superconducting chip needs.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Rubidium-87's levels are 6.8 GHz apart and cesium's are 9.2 GHz apart. In a nuclear-magnet qubit the gap is much smaller, and it's set by a magnetic field the machine applies.</p></aside>
+<figure data-drawing="fig-5" id="fig-5"><svg viewBox="0 0 680 278" role="img" aria-label="Left: in rubidium-87, a microwave pulse flips the electron's magnet relative to the nucleus, moving the atom from level 0 to level 1, 6.8 GHz apart. Right: in neutral ytterbium-171, two electron magnets cancel, so the pulse flips the nucleus across a much smaller gap. A button swaps in the ytterbium-171 ion.">
+        <defs>
+          <marker id="n5-ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L9 5L1 9Z" class="f-ice-strong"/></marker>
+        </defs>
+        <text class="lb-s" x="170" y="18" text-anchor="middle" dominant-baseline="central">Rubidium-87</text>
+        <text class="lb" x="170" y="38" text-anchor="middle" dominant-baseline="central">one outer electron</text>
+        <circle class="s-line" cx="100" cy="150" r="58" fill="none" stroke-width="1.2" stroke-dasharray="3 4"/>
+        <circle class="f-gold-soft s-gold" cx="100" cy="150" r="17" stroke-width="1.5"/>
+        <path class="s-ink" d="M100 160 V140 M94 146 L100 140 L106 146" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text class="lb-xs" x="100" y="182" text-anchor="middle" dominant-baseline="central">nucleus</text>
+        <circle class="f-ice-soft s-ice" cx="100" cy="92" r="11" stroke-width="1.5"/>
+        <g id="n5-eL"><path class="s-ice-strong" d="M100 99 V85 M95 90 L100 85 L105 90" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text class="lb-xs" x="118" y="76" dominant-baseline="central">electron</text>
+        <path id="n5-wL" class="s-ice" fill="none" stroke-width="2" opacity="0"/>
+        <line class="s-ink2" x1="196" y1="110" x2="300" y2="110" stroke-width="2"/>
+        <line class="s-ink2" x1="196" y1="190" x2="300" y2="190" stroke-width="2"/>
+        <text class="lb-m" x="308" y="110" dominant-baseline="central">1</text>
+        <text class="lb-m" x="308" y="190" dominant-baseline="central">0</text>
+        <text class="lb-m" x="266" y="150" text-anchor="middle" dominant-baseline="central">6.8 GHz</text>
+        <circle id="n5-bL" class="f-gold" cx="222" cy="181" r="7"/>
+        <text class="lb" x="170" y="234" text-anchor="middle" dominant-baseline="central">0: the two magnets point opposite ways</text>
+        <text class="lb" x="170" y="254" text-anchor="middle" dominant-baseline="central">1: they point the same way</text>
+        <line class="s-line" x1="330" y1="8" x2="330" y2="266" stroke-width="1"/>
+        <text id="n5-rt" class="lb-s" x="510" y="18" text-anchor="middle" dominant-baseline="central">Ytterbium-171 atom</text>
+        <text id="n5-rs" class="lb" x="510" y="38" text-anchor="middle" dominant-baseline="central">two outer electrons, magnets cancel</text>
+        <circle class="s-line" cx="580" cy="150" r="58" fill="none" stroke-width="1.2" stroke-dasharray="3 4"/>
+        <circle class="f-gold-soft s-gold" cx="580" cy="150" r="17" stroke-width="1.5"/>
+        <g id="n5-nuc"><path class="s-ink" d="M580 160 V140 M574 146 L580 140 L586 146" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text class="lb-xs" x="580" y="182" text-anchor="middle" dominant-baseline="central">nucleus</text>
+        <circle class="f-ice-soft s-ice" cx="580" cy="92" r="11" stroke-width="1.5"/>
+        <g id="n5-e1"><path class="s-ice-strong" d="M580 99 V85 M575 90 L580 85 L585 90" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <circle id="n5-e2c" class="f-ice-soft s-ice" cx="580" cy="208" r="11" stroke-width="1.5"/>
+        <g id="n5-e2"><path class="s-ice-strong" d="M580 201 V215 M575 210 L580 215 L585 210" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text id="n5-e2t" class="lb-xs" x="598" y="214" dominant-baseline="central" opacity="0">removed</text>
+        <path id="n5-wR" class="s-ice" fill="none" stroke-width="2" opacity="0"/>
+        <line id="n5-l1" class="s-ink2" x1="360" y1="136" x2="464" y2="136" stroke-width="2"/>
+        <line id="n5-l0" class="s-ink2" x1="360" y1="164" x2="464" y2="164" stroke-width="2"/>
+        <text id="n5-t1" class="lb-m" x="352" y="136" text-anchor="end" dominant-baseline="central">1</text>
+        <text id="n5-t0" class="lb-m" x="352" y="164" text-anchor="end" dominant-baseline="central">0</text>
+        <text id="n5-gap" class="lb-m" x="430" y="150" text-anchor="middle" dominant-baseline="central">tiny gap</text>
+        <circle id="n5-bR" class="f-gold" cx="386" cy="155" r="7"/>
+        <text id="n5-r1" class="lb" x="510" y="234" text-anchor="middle" dominant-baseline="central">only the nucleus's magnet is left</text>
+        <text id="n5-r2" class="lb" x="510" y="254" text-anchor="middle" dominant-baseline="central">0 and 1: the nucleus points down or up</text>
+      </svg><div class="ctrl"><button aria-pressed="false" id="n5-ion" type="button">Show the ytterbium-171 ion instead</button></div><div class="live"><span id="n5-status"></span> </div>
+<ol class="script" hidden><li>Left: in rubidium-87, a microwave pulse flips the electron's magnet relative to the nucleus, moving the atom from level 0 to level 1, 6.8 GHz apart.</li><li>A 6.8 GHz microwave pulse reaches the rubidium atom.</li><li>Its electron magnet flips to match the nucleus, so the atom moves up to 1.</li><li>A pulse tuned to the much smaller nuclear gap reaches the ytterbium atom.</li><li>The nucleus flips from down to up, which is this qubit's 0 to 1. Both qubits are now in 1.</li><li>A second pulse at each qubit's own frequency flips both back down to 0.</li></ol>
+<figcaption><strong>What to watch.</strong> Left: a 6.8 GHz microwave pulse flips rubidium's electron magnet, and the atom moves from 0 up to 1. Right: in neutral ytterbium-171 the two electron magnets cancel, so the pulse flips the nucleus instead, across a much smaller gap. Press the button to swap in the ytterbium-171 ion from the last guide and compare.</figcaption></figure>

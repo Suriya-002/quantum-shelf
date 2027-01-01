@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked examples, part 9 · Superconducting · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Superconducting</a><span aria-hidden="true">›</span><span>Worked examples</span></nav><p class="title">Superconducting</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Examples in part 9</p><ol><li><a href="#example-1"><i>1</i>Nighthawk's 218 couplers</a></li><li><a href="#example-2"><i>2</i>A 7 GHz readout resonator</a></li><li><a href="#example-3"><i>3</i>Heron r2 against Willow</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html" aria-current="page"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 9 of 14</span>
+<p class="kicker">Worked examples</p>
+<h1>What the chip looks like</h1>
+<h2 id="example-1"><i>Worked example 1</i><span>Nighthawk's 218 couplers</span></h2>
+<p class="given"><span class="gk">Given</span> IBM's Nighthawk chip lays its 120 qubits out as a 12 × 10 square grid. Take it as m = 10 rows of n = 12 qubits. <span class="gk">Find</span> the number of neighbor links, and compare it with the 218 tunable couplers IBM says the chip has.</p>
+<figure data-scene="drawing" data-drawing="fig-L9-e1" id="fig-L9-e1"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 280" role="img" aria-label="A grid of 10 rows of 12 qubits. One row's 11 links light up, then all 110 row links. One column's 9 links light up, then all 108 column links. The total of 218 matches Nighthawk's 218 couplers."><g id="L9e1-g"></g></svg></div></div></div></div><div class="live"><b id="L9e1-r1"></b> <span id="L9e1-r2"></span> </div>
+<ol class="script" hidden><li><b>Nighthawk’s grid, 10 rows of 12 qubits.</b> How many neighbor links does it have? Follow the working below, one line at a time.</li><li><b>Q = 10 × 12 = 120 qubits ✔</b> Rule (1), the same 120 qubits IBM counts.</li><li><b>A row of 12 has 12 − 1 = 11 links.</b> Posts and gaps, rule (2). The gold links are along the top row.</li><li><b>All 10 rows · 10 × 11 = 110 links.</b> Rule (3), m(n − 1). Every row lights up.</li><li><b>A column of 10 has 9 links, and 12 columns give 12 × 9 = 108.</b> Rule (5), n(m − 1). The blue links run down the columns.</li><li><b>N = 110 + 108 = 218, exactly IBM’s 218 couplers ✔</b> Rule (6). The tidy rule (7) agrees, 2 × 120 − 10 − 12 = 218.</li></ol>
+</figure>
+<ol class="work" id="L9-ex1-w">
+<li>Qubits by (1), Q = m × n = 10 × 12 = 120 ✔, IBM's count.</li>
+<li>Links in one row of 12 by (2), 12 − 1 = 11.</li>
+<li>All 10 rows by (3), 10 × 11 = 110 links along the rows.</li>
+<li>One column holds 10 qubits, so 10 − 1 = 9 links, and all 12 columns by (5) give 12 × 9 = 108 links.</li>
+<li>Total by (6), N = 110 + 108 = 218, exactly IBM's 218 couplers ✔ The tidy form (7) agrees, 2 × 120 − 10 − 12 = 218.</li>
+</ol>
+<p class="answer"><b>Answer</b> 218 links, the same as Nighthawk's 218 couplers, so every neighbor pair on the grid has a coupler of its own. On average each qubit has 2 × 218 ÷ 120 = 3.63 neighbors. Turning the grid on its side, 12 rows of 10, gives 12 × 9 + 10 × 11 = 218 again.</p>
+<h2 id="example-2"><i>Worked example 2</i><span>A 7 GHz readout resonator</span></h2>
+<p class="given"><span class="gk">Given</span> a quarter-wave readout resonator on silicon, with ε<sub>eff</sub> = 6.45, that should ring at f = 7.00 GHz. <span class="gk">Find</span> how long the line must be, working out the wave's speed and wavelength on the chip along the way.</p>
+<figure data-scene="drawing" data-drawing="fig-L9-e2" id="fig-L9-e2"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="A wave on a silicon chip slows to 1.18 times ten to the eight meters per second. One full wave at 7 gigahertz is drawn 16.87 millimeters long. A quarter of it, 4.22 millimeters, is marked, and that straight line folds into a meander beside a qubit whose pad is 0.3 millimeters long."><g id="L9e2-g"></g></svg></div></div></div></div><div class="live"><b id="L9e2-r1"></b> <span id="L9e2-r2"></span> </div>
+<ol class="script" hidden><li><b>A resonator line on silicon, to ring at 7.00 GHz.</b> How long must the line be? Follow the working below, one line at a time.</li><li><b>√6.45 = 2.54.</b> The wave on the chip is 2.54 times slower than light in empty space.</li><li><b>v = 3.00 × 10⁸ ÷ 2.54 = 1.181 × 10⁸ m/s.</b> Rule (13). That is a bit under 40% of c.</li><li><b>λ = 1.181 × 10⁸ ÷ (7.00 × 10⁹) = 16.87 mm.</b> Rule (15). One full wave on the chip, drawn against a millimeter ruler.</li><li><b>ℓ = 16.87 ÷ 4 = 4.22 mm.</b> Rule (12). The gold part runs from a zero to the first biggest point.</li><li><b>Fold the 4.22 mm line into a meander.</b> The line is 4.22 ÷ 0.3 = 14 pads long, so it is folded up to sit beside its qubit.</li></ol>
+</figure>
+<ol class="work" id="L9-ex2-w">
+<li>The square root first, √6.45 = 2.54.</li>
+<li>Speed by (13), v = c ÷ √ε<sub>eff</sub> = 3.00 × 10⁸ ÷ 2.54 = 1.181 × 10⁸ m/s.</li>
+<li>Wavelength by (15), λ = v ÷ f = 1.181 × 10⁸ ÷ (7.00 × 10⁹) = 0.01687 m = 16.87 mm.</li>
+<li>Length by (12), ℓ = λ ÷ 4 = 16.87 ÷ 4 = 4.22 mm.</li>
+<li>Compare with a pad about 0.3 mm long, 4.22 ÷ 0.3 = 14. The line is 14 pads long, so it is folded into a meander beside its qubit.</li>
+</ol>
+<p class="answer"><b>Answer</b> The wave moves at 1.18 × 10⁸ m/s, one wave is 16.87 mm long, and the resonator is about 4.2 mm long, folded up to fit. Formula (16) gives the same in one go, 3.00 × 10⁸ ÷ (4 × 7.00 × 10⁹ × 2.54) = 4.22 mm.</p>
+<h2 id="example-3"><i>Worked example 3</i><span>Heron r2 against Willow</span></h2>
+<p class="given"><span class="gk">Given</span> IBM's Heron r2 has R = 8 rows of C = 16 qubits, with 4 bridge qubits in each of the 7 gaps between rows. Google's Willow has 105 qubits with 3.47 neighbors on average. <span class="gk">Find</span> how many qubits and links Heron has, and how many neighbors its qubits have on average. Then find how many links Willow has.</p>
+<figure data-scene="drawing" data-drawing="fig-L9-e3" id="fig-L9-e3"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 290" role="img" aria-label="IBM Heron r2's heavy-hex map of 8 rows of 16 qubits with 28 bridge qubits. The rows light up, then the bridges, giving 156 qubits and 176 links. Bars then compare Heron with Willow, 176 against 182 links and 2.26 against 3.47 neighbors on average."><g id="L9e3-g"></g></svg></div></div></div></div><div class="live"><b id="L9e3-r1"></b> <span id="L9e3-r2"></span> </div>
+<ol class="script" hidden><li><b>IBM Heron r2, 8 rows of 16 qubits joined by bridge qubits.</b> Count its qubits and links, then compare with Google’s Willow. Follow the working below, one line at a time.</li><li><b>b = 7 × 4 = 28 bridges, so Q = 128 + 28 = 156 ✔</b> Rule (10). The blue dots are the 28 bridge qubits, 4 in each of the 7 gaps between rows.</li><li><b>N = 8 × 15 + 2 × 28 = 120 + 56 = 176 ✔</b> Rule (11). Each row of 16 has 15 gold links, and each bridge brings 2 blue links.</li><li><b>Average = 2N ÷ Q = 352 ÷ 156 = 2.26 neighbors.</b> Rule (9). Most Heron qubits have only 2 neighbors.</li><li><b>Willow · N = 105 × 3.47 ÷ 2 = 182 links.</b> The link-end rule (8), worked backward from Google’s average of 3.47 neighbors.</li><li><b>Willow has 51 fewer qubits than Heron, yet 6 more links.</b> A square grid packs in more links per qubit than heavy-hex.</li></ol>
+</figure>
+<ol class="work" id="L9-ex3-w">
+<li>Bridges b = 7 × 4 = 28, so by (10) Q = R × C + b = 8 × 16 + 28 = 128 + 28 = 156 ✔, IBM's count.</li>
+<li>Links by (11), N = R(C − 1) + 2b = 8 × 15 + 2 × 28 = 120 + 56 = 176 ✔, the number in IBM's device data.</li>
+<li>Heron's average by (9), 2N ÷ Q = 352 ÷ 156 = 2.26 neighbors.</li>
+<li>Willow's links by the link-end rule (8), N = 105 × 3.47 ÷ 2 = 182.</li>
+<li>Willow has 156 − 105 = 51 fewer qubits than Heron, yet 182 − 176 = 6 more links.</li>
+</ol>
+<p class="answer"><b>Answer</b> Heron r2 has 156 qubits and 176 links, about 2.3 neighbors per qubit. Willow has about 182 links, about 3.5 neighbors per qubit. The square grid packs in more links per qubit, which is why IBM's Nighthawk, also a square grid, has 218 couplers for only 120 qubits.</p>
+<div class="pager"><a class="btn slab" href="maths-9.html">The maths</a><a class="btn go slab" href="practice-9.html">Practice <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 9</p><ul><li><a href="maths-9.html#r-1"><span><i>Q</i> = <i>m</i> × <i>n</i></span><i>(1)</i></a></li><li><a href="maths-9.html#r-2"><span>links in one row = <i>n</i> − 1</span><i>(2)</i></a></li><li><a href="maths-9.html#r-3"><span>links along the rows = <i>m</i>(<i>n</i> − 1)</span><i>(3)</i></a></li><li><a href="maths-9.html#r-4"><span>links in one column = <i>m</i> − 1</span><i>(4)</i></a></li><li><a href="maths-9.html#r-5"><span>links down the columns = <i>n</i>(<i>m</i> − 1)</span><i>(5)</i></a></li><li><a href="maths-9.html#r-6"><span><i>N</i> = <i>m</i>(<i>n</i> − 1) + <i>n</i>(<i>m</i> − 1)</span><i>(6)</i></a></li><li><a href="maths-9.html#r-7"><span><i>N</i> = 2<i>mn</i> − <i>m</i> − <i>n</i></span><i>(7)</i></a></li><li><a href="maths-9.html#r-8"><span><i>N</i> = (sum of every qubit's neighbors) ÷ 2</span><i>(8)</i></a></li><li><a href="maths-9.html#r-9"><span>average neighbors = <span class="fr"><span>2<i>N</i></span><span><i>Q</i></span></span></span><i>(9)</i></a></li><li><a href="maths-9.html#r-10"><span><i>Q</i> = <i>R</i> × <i>C</i> + <i>b</i></span><i>(10)</i></a></li><li><a href="maths-9.html#r-11"><span><i>N</i> = <i>R</i>(<i>C</i> − 1) + 2<i>b</i></span><i>(11)</i></a></li><li><a href="maths-9.html#r-12"><span><i>ℓ</i> = <span class="fr"><span><i>λ</i></span><span>4</span></span></span><i>(12)</i></a></li><li><a href="maths-9.html#r-13"><span><i>v</i> = <span class="fr"><span><i>c</i></span><span><span class="sq"><span><i>ε</i></span></span></span></span></span><i>(13)</i></a></li><li><a href="maths-9.html#r-14"><span><i>ε</i><sub>eff</sub> ≈ <span class="fr"><span>11.9 + 1</span><span>2</span></span> = 6.45</span><i>(14)</i></a></li><li><a href="maths-9.html#r-15"><span><i>λ</i> = <span class="fr"><span><i>v</i></span><span><i>f</i></span></span></span><i>(15)</i></a></li><li><a href="maths-9.html#r-16"><span><i>ℓ</i> = <span class="fr"><span><i>c</i></span><span>4<i>f</i> <span class="sq"><span><i>ε</i><sub>eff</sub></span></span></span></span></span><i>(16)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/superconducting/kit.js?v=29bbe8ec"></script>
+<script src="../../theme/drawings/superconducting/l9.js?v=0dce2d60"></script>
+</body>
+</html>

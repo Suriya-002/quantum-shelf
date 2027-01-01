@@ -1,0 +1,38 @@
+---
+title: The wiring problem
+mark: 16
+stamp: Step 16 of 17
+group: Part 2 · Going deeper
+drawings: silicon-spins
+---
+
+<p class="core"><b class="label">Core idea</b>Each spin qubit needs several gates, and each gate needs a signal. With one cable per gate from room temperature, a million qubits would need millions of cables into a fridge, so the plan is to bring the control electronics down next to the qubits.</p>
+<div class="prose">
+<p>A spin qubit uses a plunger, usually barriers on each side, and a share of a sensor and a microwave line. In today's experiments, almost every one of those has its own cable from room temperature. Each cable carries heat down into the fridge and takes up room, and a fridge only holds so many.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why not just use more cables?</p><p>Every cable conducts a little heat from the warmer stages above, and the coldest stage of a dilution fridge can only remove about 10 to 20 millionths of a watt. Thousands of cables already strain today's biggest fridges, and millions would be impossible.</p></aside>
+<p>One idea is to share lines. In a crossbar layout, gates run in rows and columns, and a qubit is picked by where its row and column cross, so the number of lines grows far more slowly than the number of qubits. Another is to put switching electronics inside the fridge. Intel's Pando Tree chip, working at 10 to 20 millikelvin, fans one input out to up to 64 qubit terminals, and Intel says this approach could control a million qubits with about 20 cables.</p>
+<p>Silicon has an advantage here that the other platforms lack. Control electronics are made from the same kind of silicon transistors as the qubits, so in principle both could share one chip. Equal1 is building that way, and Intel's Horse Ridge II controller already works at 4 K.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Doesn't putting electronics next to the qubits heat them up?</p><p>Yes, and that's the central design fight. Every transistor switching near the qubits gives off heat, and at 0.01 K there's almost no budget for it. That's why running qubits at 1 K, where coolers remove far more heat, matters so much for silicon.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What happens to qubits that share a line?</p><p>They can't all be driven completely independently, so the compiler has to schedule operations around the sharing. Making that work across large arrays, with every dot slightly different, is one of the hardest open problems.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Intel's Pando Tree chip routes signals to up to 64 qubit terminals from inside the fridge, and Intel estimates the approach could control a million qubits with about 20 cables instead of more than a million.</p></aside>
+<figure data-drawing="fig-16" id="fig-16"><svg viewBox="0 0 680 300" role="img" aria-label="Three bars comparing how many cables would enter the fridge for a chosen number of qubits, with one cable per gate, with shared row and column lines, and with switching electronics inside the fridge, on a scale where each tick is ten times more.">
+        <text class="lb-s" x="40" y="24" dominant-baseline="central">Cables entering the fridge</text>
+        <g id="q16-ax"></g>
+        <text class="lb" x="40" y="74" dominant-baseline="central">one cable per gate</text>
+        <rect class="track" x="230" y="64" width="410" height="20" rx="4"/>
+        <rect id="q16-b0" class="f-heat" x="230" y="64" width="0" height="20" rx="4"/>
+        <text id="q16-t0" class="lb-m" x="236" y="74" dominant-baseline="central"></text>
+        <text class="lb" x="40" y="126" dominant-baseline="central">shared rows and columns</text>
+        <rect class="track" x="230" y="116" width="410" height="20" rx="4"/>
+        <rect id="q16-b1" class="f-gold" x="230" y="116" width="0" height="20" rx="4"/>
+        <text id="q16-t1" class="lb-m" x="236" y="126" dominant-baseline="central"></text>
+        <text class="lb" x="40" y="178" dominant-baseline="central">switches inside the fridge</text>
+        <rect class="track" x="230" y="168" width="410" height="20" rx="4"/>
+        <rect id="q16-b2" class="f-green" x="230" y="168" width="0" height="20" rx="4"/>
+        <text id="q16-t2" class="lb-m" x="236" y="178" dominant-baseline="central"></text>
+        <text id="q16-r1" class="lb-s" x="40" y="250" dominant-baseline="central"></text>
+        <text id="q16-r2" class="lb" x="40" y="274" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="q16-n">Qubits</label><input id="q16-n" max="6" min="1" step="0.01" type="range" value="3"/><output for="q16-n" id="q16-out">1,000</output></div>
+<ol class="script" hidden><li>Three bars comparing how many cables would enter the fridge for a chosen number of qubits, with one cable per gate, with shared row and column lines, and with switching electronics inside the fridge, on a scale where each tick is ten times more.</li><li>The bars compare the cables needed for three wiring schemes, on a scale where each tick is ten times more.</li><li>10,000 qubits need about 30,000 cables with one per gate.</li><li>The counts are rough and assume about three gates per qubit.</li></ol>
+<figcaption><strong>What to watch.</strong> Drag the slider to choose how many qubits a chip has, or press the arrows. The bars compare the cables needed for three wiring schemes, on a scale where each tick is ten times more. The counts are rough and assume about three gates per qubit.</figcaption></figure>

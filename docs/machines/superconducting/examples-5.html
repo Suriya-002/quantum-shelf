@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked examples, part 5 · Superconducting · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Superconducting</a><span aria-hidden="true">›</span><span>Worked examples</span></nav><p class="title">Superconducting</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Examples in part 5</p><ol><li><a href="#example-1"><i>1</i>Through a 1 nm wall</a></li><li><a href="#example-2"><i>2</i>One extra nanometer</a></li><li><a href="#example-3"><i>3</i>A real current from a tiny chance</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html" aria-current="page"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 5 of 14</span>
+<p class="kicker">Worked examples</p>
+<h1>Quantum tunneling</h1>
+<h2 id="example-1"><i>Worked example 1</i><span>Through a 1 nm wall</span></h2>
+<p class="given"><span class="gk">Given</span> an electron 1 eV short of the top of a wall 1 nm thick. <span class="gk">Find</span> the chance that it gets through, as a number and as "1 in …".</p>
+<figure data-scene="drawing" data-drawing="fig-L5-e1" id="fig-L5-e1"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="A wave meets a wall 1 nanometer thick and fades inside it. The working appears below line by line, 2 kappa = 10.25 per nanometer, 2 kappa d = 10.25, the chance e to the minus 10.25 = 3.55 times ten to the minus 5, which is about 1 in 28,200, and a check that the leftover size 0.00596 squared gives the same chance."><g id="L5e1-g"></g></svg></div></div></div></div><div class="live"><b id="L5e1-r1"></b> <span id="L5e1-r2"></span> </div>
+<ol class="script" hidden><li><b>An electron 1 eV short of the top of a 1 nm wall.</b> What is its chance of getting through? Follow the working below, one line at a time.</li><li><b>2κ = 2 × 5.123 = 10.246 per nm.</b> κ comes from rule (7). The 2 is there because the chance is the size squared.</li><li><b>2κd = 10.246 per nm × 1 nm = 10.246.</b> The nm units cancel, so the power of e is a plain number, as it must be.</li><li><b>P = e⁻¹⁰·²⁴⁶ = 1 ÷ 28,200 = 3.55 × 10⁻⁵.</b> The violet mark shows where this chance sits on the scale.</li><li><b>1 ÷ (3.55 × 10⁻⁵) = 28,200, about 1 in 28,000.</b> So about one electron in every 28,000 gets through.</li><li><b>Check · the leftover size is e⁻⁵·¹²³ = 0.00596, and 0.00596² = 3.55 × 10⁻⁵ ✔</b> The size squared gives the same chance, so the working holds together.</li></ol>
+</figure>
+<ol class="work" id="L5-ex1-w">
+<li>From (7), κ = 5.123 per nm, so 2κ = 2 × 5.123 = 10.246 per nm.</li>
+<li>Multiply by the thickness, 2κd = 10.246 per nm × 1 nm = 10.246. The nm cancels, so it is a plain number, as a power of e must be.</li>
+<li>By (5), the chance is P = e<sup>−10.246</sup> = 1 ÷ e<sup>10.246</sup> = 1 ÷ 28,200 = 3.55 × 10⁻⁵.</li>
+<li>As "1 in …", 1 ÷ (3.55 × 10⁻⁵) = 28,200. So about 1 electron in 28,000 gets through.</li>
+<li>Check with the size. By (4) the leftover size is e<sup>−5.123</sup> = 0.00596, and by (2) the chance is 0.00596² = 3.55 × 10⁻⁵ ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> P = 3.55 × 10⁻⁵, about 1 in 28,000. All the others bounce back, yet the few that get through are enough to make a current (Worked example 3).</p>
+<h2 id="example-2"><i>Worked example 2</i><span>One extra nanometer</span></h2>
+<p class="given"><span class="gk">Given</span> the same electron, 1 eV short, and two walls, 1 nm and 2 nm thick. <span class="gk">Find</span> how many times more likely it is to get through the 1 nm wall.</p>
+<figure data-scene="drawing" data-drawing="fig-L5-e2" id="fig-L5-e2"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="A 1 nanometer wall and a 2 nanometer wall, one above the other. On the right, a chance scale marks 3.55 times ten to the minus 5 and 1.26 times ten to the minus 9, with an arrow between them labeled divide by 28,200. A third mark for a 3 nanometer wall appears another 28,200 times lower."><g id="L5e2-g"></g></svg></div></div></div></div><div class="live"><b id="L5e2-r1"></b> <span id="L5e2-r2"></span> </div>
+<ol class="script" hidden><li><b>Two walls, 1 nm and 2 nm thick, and an electron 1 eV short.</b> From Worked example 1, the 1 nm wall lets through 3.55 × 10⁻⁵ of them.</li><li><b>2 nm · 2κd = 20.49, so P = e⁻²⁰·⁴⁹ = 1.26 × 10⁻⁹.</b> The 2 nm wall lets through about 1 in 794 million.</li><li><b>3.55 × 10⁻⁵ ÷ (1.26 × 10⁻⁹) = 28,200.</b> The thinner wall is 28,200 times easier to get through.</li><li><b>With powers, the 2 nm power takes away the 1 nm power and leaves e¹⁰·²⁴⁶ = 28,200.</b> Only the extra 1 nm is left in the power, whatever thickness you start from.</li><li><b>A 3 nm wall is another 28,200 times harder, 1.26 × 10⁻⁹ ÷ 28,200 = 4.47 × 10⁻¹⁴.</b> Every extra nanometer is another equal step down the chance scale, as rule (8) says.</li></ol>
+</figure>
+<ol class="work" id="L5-ex2-w">
+<li>For 2 nm, 2κd = 10.246 × 2 = 20.49, so P = e<sup>−20.49</sup> = 1.26 × 10⁻⁹.</li>
+<li>Divide the two chances, 3.55 × 10⁻⁵ ÷ (1.26 × 10⁻⁹) = 2.82 × 10⁴ = 28,200.</li>
+<li>With powers, e<sup>−2κ × 1 nm</sup> ÷ e<sup>−2κ × 2 nm</sup> = e<sup>−2κ × 1 nm + 2κ × 2 nm</sup> = e<sup>2κ × 1 nm</sup> = e<sup>10.246</sup> = 28,200. Dividing powers of e takes their powers away, a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m − n</sup> (doc 1, Toolkit A2).</li>
+<li>Only the extra 1 nm is left in the answer. So a 3 nm wall is another 28,200 times harder, 1.26 × 10⁻⁹ ÷ 28,200 = 4.47 × 10⁻¹⁴.</li>
+</ol>
+<p class="answer"><b>Answer</b> The 1 nm wall is about 28,000 times easier to get through. Each extra nanometer divides the chance by 28,000 again, as rule (8) says.</p>
+<h2 id="example-3"><i>Worked example 3</i><span>A real current from a tiny chance</span></h2>
+<p class="given"><span class="gk">Given</span> a 1 nm wall that 10¹⁵ electrons hit every second. That number is an illustration, picked to show the size of the effect. <span class="gk">Find</span> how many get through each second, and the current they make.</p>
+<figure data-scene="drawing" data-drawing="fig-L5-e3" id="fig-L5-e3"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="A stream of electrons hits a 1 nanometer wall. Nearly all bounce back, and a few get through. Counters show 10 to the 15 arriving each second, times the chance 3.55 times ten to the minus 5, giving 3.55 times ten to the 10 through each second. Times the charge of one electron that is a current of 5.7 nanoamperes on a meter."><g id="L5e3-g"></g></svg></div></div></div></div><div class="live"><b id="L5e3-r1"></b> <span id="L5e3-r2"></span> </div>
+<ol class="script" hidden><li><b>10¹⁵ electrons hit a 1 nm wall every second.</b> Each one gets its own try. How many make it, and what current do they carry?</li><li><b>Each one gets through with chance 3.55 × 10⁻⁵.</b> That is the 1 nm chance from Worked example 1. Nearly every electron bounces back.</li><li><b>10¹⁵ × 3.55 × 10⁻⁵ = 3.55 × 10¹⁰ get through each second.</b> The dots on the right stand for these few, drawn far fewer than the real number.</li><li><b>I = 3.55 × 10¹⁰ × 1.602 × 10⁻¹⁹ = 5.69 × 10⁻⁹ A.</b> Current is charge per second, and each electron carries 1.602 × 10⁻¹⁹ C.</li><li><b>That is 5.7 nA.</b> A chance of 1 in 28,000 still makes a current that a meter can read.</li></ol>
+</figure>
+<ol class="work" id="L5-ex3-w">
+<li>From Worked example 1, each electron gets through a 1 nm wall with chance 3.55 × 10⁻⁵.</li>
+<li>By (9), electrons through each second = 10¹⁵ × 3.55 × 10⁻⁵ = 3.55 × 10¹⁰. The powers of ten add, 15 + (−5) = 10 (doc 1, Toolkit A1).</li>
+<li>By (10), I = 3.55 × 10¹⁰ × 1.602 × 10⁻¹⁹ C each second = 5.69 × 10⁻⁹ A.</li>
+<li>One nanoampere is 10⁻⁹ A, so I = 5.7 nA.</li>
+</ol>
+<p class="answer"><b>Answer</b> 3.55 × 10¹⁰ electrons get through each second, a current of 5.7 nA. A chance of 1 in 28,000 still gives tens of billions of crossings every second, an easy current to measure.</p>
+<div class="pager"><a class="btn slab" href="maths-5.html">The maths</a><a class="btn go slab" href="practice-5.html">Practice <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 5</p><ul><li><a href="maths-5.html#r-1"><span>shortfall = <i>V</i> − <i>E</i>,&nbsp;&nbsp; and for a ball the chance of getting past is 0</span><i>(1)</i></a></li><li><a href="maths-5.html#r-2"><span><span class="fr"><span>chance of finding it at B</span><span>chance of finding it at A</span></span> = <span class="br">(</span><span class="fr"><span><i>ψ</i><sub>B</sub></span><span><i>ψ</i><sub>A</sub></span></span><span class="br">)</span><sup>2</sup></span><i>(2)</i></a></li><li><a href="maths-5.html#r-3"><span><i>ψ</i> = <i>ψ</i><sub>0</sub> × <i>r</i><sup><i>n</i></sup></span><i>(3)</i></a></li><li><a href="maths-5.html#r-4"><span><i>ψ</i> = <i>ψ</i><sub>0</sub> e<sup>−<i>κx</i></sup></span><i>(4)</i></a></li><li><a href="maths-5.html#r-5"><span><i>P</i> ≈ e<sup>−2<i>κd</i></sup></span><i>(5)</i></a></li><li><a href="maths-5.html#r-6"><span><i>κ</i> = <span class="fr"><span><span class="sq"><span>2<i>m</i>(<i>V</i> − <i>E</i>)</span></span></span><span><i>ħ</i></span></span></span><i>(6)</i></a></li><li><a href="maths-5.html#r-7"><span><i>κ</i> = 5.12 per nm,&nbsp;&nbsp; 2<i>κ</i> = 10.246 per nm</span><i>(7)</i></a></li><li><a href="maths-5.html#r-8"><span>e<sup>−2<i>κ</i>(<i>d</i> + 1 nm)</sup> = e<sup>−2<i>κd</i></sup> ÷ 28,200</span><i>(8)</i></a></li><li><a href="maths-5.html#r-9"><span>electrons through each second = (electrons arriving each second) × <i>P</i></span><i>(9)</i></a></li><li><a href="maths-5.html#r-10"><span><i>I</i> = (electrons through each second) × 1.602 × 10⁻¹⁹ C</span><i>(10)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/superconducting/kit.js?v=29bbe8ec"></script>
+<script src="../../theme/drawings/superconducting/l5.js?v=8a7bfbec"></script>
+</body>
+</html>

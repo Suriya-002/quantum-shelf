@@ -1,0 +1,33 @@
+---
+title: The circuit is an electrical pendulum
+mark: 6
+stamp: Lesson 6
+group: Chapter 3 · The qubit circuit
+drawings: superconducting/kit superconducting/l6
+---
+
+<div class="partline">
+<p class="label">Chapter 3</p>
+<h2>The qubit circuit</h2>
+<p>A capacitor and a coil ring like a pendulum. Swapping the coil for a Josephson junction makes the rungs of its energy ladder uneven, and the bottom two rungs become the qubit. The chapter ends on a real chip.</p>
+</div>
+<p class="lede">A qubit is a tiny circuit whose energy sloshes back and forth billions of times a second. This lesson builds that circuit from a capacitor and a coil and finds how fast it rings. Then it shows why its energy ladder has equal rungs. Equal rungs are exactly what stops it from being a qubit, and <a href="concepts-9.html">Lesson 7</a> fixes them with a Josephson junction.</p>
+<p class="label">The idea in plain words</p>
+<p>The qubit circuit is built from two simple parts. A capacitor is two metal plates sitting close together, and it stores electric charge. A coil, also called an inductor, is a wire wound into loops. When current flows through a coil, it builds a magnetic field, and that field tries to keep the current flowing.</p>
+<p>Connect the two in a loop and charge the capacitor. The charge rushes out through the coil as a current. The coil keeps the current going even after the capacitor is empty, so the capacitor fills up again, with the charge the other way round. Then the whole thing runs backwards, and it keeps repeating.</p>
+<p>That is how a pendulum behaves. A full capacitor is like the pendulum at the top of its swing, with all the energy stored and nothing moving. The moment of biggest current is like the bottom of the swing, moving fastest with nothing stored. In the picture below, change the coil and the capacitor and watch the swing speed up or slow down.</p>
+<figure data-drawing="fig-L6-m" id="fig-L6-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 300" role="img" aria-label="A capacitor and a coil joined in a loop, next to a pendulum. Charge sloshes from plate to plate through the coil while the pendulum swings in step. Two bars at the bottom show the energy stored in the capacitor and in the coil trading places. Sliders set the coil from 2 to 40 nanohenries and the capacitor from 25 to 400 femtofarads, and the readout gives the ringing frequency."><g id="L6m-g"></g></svg><div class="ctrl">
+<label for="L6m-L">Coil L</label>
+<input id="L6m-L" max="40" min="2" step="1" type="range" value="10"/>
+<output for="L6m-L" id="L6m-Lo">10 nH</output>
+<label for="L6m-C">Capacitor C</label>
+<input id="L6m-C" max="400" min="25" step="5" type="range" value="100"/>
+<output for="L6m-C" id="L6m-Co">100 fF</output>
+</div><div class="live"><b id="L6m-r1"></b> <span id="L6m-r2"></span> </div>
+<ol class="script" hidden><li>A capacitor and a coil joined in a loop, next to a pendulum.</li><li>The capacitor is empty and the current is at its biggest, like the pendulum at the bottom of its swing.</li><li>The capacitor is full and no current flows, like the pendulum at the top of its swing.</li><li>The bars at the bottom trade places twice in every swing, and their total never changes.</li><li><b>L = 10 nH and C = 400 fF ring at f = 2.52 GHz, one swing every 0.397 ns.</b></li><li><b>L = 2 nH and C = 100 fF ring at f = 11.25 GHz, one swing every 0.0889 ns.</b></li></ol>
+<figcaption><strong>What to watch.</strong> Orange lines between the plates show energy stored in the capacitor. Blue rings around the coil show energy stored in its magnetic field. The bars at the bottom trade places twice in every swing, and their total never changes. The real circuit swings 10 billion times faster than this picture.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Are there real wound coils on a quantum chip?</p>
+<p>No. Any long, thin strip of metal already behaves a little like a coil, so a chip makes its coils from lines printed on the surface. The readout resonator of <a href="concepts-11.html">Lesson 9</a> is an LC circuit made of a few millimeters of such a line, folded into a zigzag. In the qubit itself, the coil's place is taken by the Josephson junction, which acts like a coil whose size depends on the current (<a href="concepts-9.html">Lesson 7</a>).</p>
+</aside>

@@ -1,0 +1,29 @@
+---
+title: Problems with too many choices
+mark: 1
+stamp: Step 1 of 16
+group: Quantum annealing, part 1 · The idea
+drawings: annealing
+---
+
+<p class="core"><b class="label">Core idea</b>Many practical problems ask for the best combination of choices, and the number of combinations doubles with every extra yes-or-no choice. Checking them all becomes impossible very quickly.</p>
+<div class="prose">
+<p>Think of scheduling shifts, routing delivery vans, packing a warehouse or choosing which stocks to hold. Each is a list of yes-or-no decisions with a score attached. Put driver 3 on shift 7, yes or no. Send van 2 down this street, yes or no.</p>
+<p>With 10 such decisions there are 1,024 combinations, easy to check one by one. With 50 there are about a million billion. Every added decision doubles the count, so no computer, classical or quantum, can check them all for problems of real size.</p>
+<p>Mathematicians call the hardest of these problems NP-hard. Nobody knows a method that solves every instance quickly, and most researchers believe none exists. So the realistic goal for an annealer is to find very good answers faster, or more often, than classical methods do.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Will a quantum computer solve NP-hard problems quickly?</p><p>Almost certainly not in general. Most complexity theorists expect that even a perfect quantum computer can't solve every NP-hard instance quickly. Quantum methods might still help on particular instances, or find good approximate answers faster.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Then why bother?</p><p>Because in practice people need good answers to the instances in front of them, and perfect answers to every possible instance aren't required. Classical solvers rely on clever shortcuts called heuristics, and annealing is one more heuristic, one that uses quantum physics.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if my problem has rules, like "each driver works one shift"?</p><p>Rules become penalties, extra cost added whenever a rule is broken. If the penalty is big enough, the cheapest answers all follow the rules. Step 2 shows how they fit into the energy.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>With 88 yes-or-no choices, checking a billion combinations every second would take about 10 billion years, roughly the age of the universe.</p></aside>
+<figure data-drawing="fig-1" id="fig-1"><svg viewBox="0 0 680 250" role="img" aria-label="A slider sets the number of yes-or-no choices. The count of combinations is two to that power, and a scale where each tick is ten times longer shows how long checking them all would take at a billion per second, compared with a second, a day, a year and the age of the universe.">
+        <text id="a1-n" class="lb-xl" x="40" y="42" dominant-baseline="central"></text>
+        <text id="a1-r1" class="lb-s" x="40" y="78" dominant-baseline="central"></text>
+        <text class="lb-xs" x="40" y="118" dominant-baseline="central">Time to check every combination at a billion per second, each tick ten times longer</text>
+        <line class="s-ink3" x1="40" y1="160" x2="640" y2="160" stroke-width="1"/>
+        <g id="a1-ax"></g>
+        <circle id="a1-mk" class="f-violet" cy="160" r="7"/>
+        <text id="a1-r2" class="lb" x="40" y="226" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="a1-v">Yes-or-no choices</label><input id="a1-v" max="120" min="10" step="1" type="range" value="50"/><output for="a1-v" id="a1-out">50</output></div>
+<ol class="script" hidden><li>A slider sets the number of yes-or-no choices.</li><li>The count doubles with each one, and the purple dot moves along a scale where each tick is ten times longer than the last.</li><li>Checking a billion a second would take 37 years.</li><li>Past about 90 choices, checking everything would outlast the universe so far.</li></ol>
+<figcaption><strong>What to watch.</strong> Drag the slider to add choices, or press the arrows. The count doubles with each one, and the purple dot moves along a scale where each tick is ten times longer than the last. Past about 90 choices, checking everything would outlast the universe so far.</figcaption></figure>

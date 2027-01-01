@@ -1,0 +1,30 @@
+---
+title: The flux qubit family
+mark: 14
+stamp: Step 14 of 15
+group: The flux qubit, part 2 · Thousands on one chip
+drawings: flux-qubit
+---
+
+<p class="core"><b class="label">Core idea</b>D-Wave's loop is one member of a family. Rebalancing the same ingredients, such as the loop's inductance against its junctions, gives qubits with very different strengths, including the fluxonium, now among the best-performing superconducting qubits.</p>
+<div class="prose">
+<p><strong>Three-junction flux qubit.</strong> Proposed by researchers at Delft and MIT in 1999, it shrinks the loop to a few micrometers and uses three junctions, one smaller than the others, to make the two valleys. Its currents are a few hundred nanoamperes, and in 2003 it became the first flux qubit to show clean, controlled quantum oscillations.</p>
+<p><strong>Capacitively shunted flux qubit.</strong> An MIT team added a large capacitor across the small junction in 2016. The qubit became more reproducible and less sensitive to noise, with coherence times of about 85 microseconds.</p>
+<p><strong>Fluxonium.</strong> Invented at Yale in 2009, it replaces the loop's wire with a chain of many large junctions acting as a huge inductor. Its qubit frequency is low, often well under 1 GHz. In 2023 a fluxonium kept its coherence for about 1.5 milliseconds, and two-qubit gates between fluxoniums have passed 99.9% accuracy.</p>
+<p><strong>Transmon.</strong> The family's close cousin is the same junction shunted by a large capacitor, with no loop inductance at all. Its energy is a single cosine-shaped valley, and its 0 and 1 are the two lowest levels in that valley. It's the workhorse of gate-based superconducting computers.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">If fluxonium is so good, why does D-Wave use the plain rf SQUID?</p><p>They're good at different jobs. An annealer needs large persistent currents, so qubits couple strongly to each other and to programmed flux, plus a hump that can be swept over a wide range. Fluxonium's long coherence and precise gates matter most in gate-based machines. D-Wave has started working with fluxonium for its own gate-based program.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is the fluxonium's low frequency a problem?</p><p>It means heat can excite it, since kT at 15 millikelvin is about 0.3 GHz, comparable to its frequency. Fluxonium experiments often reset the qubit actively before each use.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if a fluxonium's flux drifts off half a flux quantum?</p><p>It loses its protection. At exactly half a flux quantum, small flux changes barely move its frequency, its sweet spot. Off that point, flux noise shifts the frequency and coherence drops.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>In 2023, a fluxonium kept its coherence for about 1.5 milliseconds, against about 85 microseconds for the capacitively shunted flux qubit of 2016.</p></aside>
+<figure data-drawing="fig-14" id="fig-14"><svg viewBox="0 0 680 300" role="img" aria-label="The energy landscape of five superconducting qubits, chosen with buttons, with their lowest energy levels and the shapes of the two lowest states. The rf SQUID and three-junction qubit have two valleys, the capacitively shunted qubit a single flat valley, the fluxonium a wide bowl rippled into valleys and the transmon one cosine valley.">
+        <g id="a14-ax"></g>
+        <path id="a14-u" class="s-ink2" fill="none" stroke-width="2.5" stroke-linejoin="round"/>
+        <g id="a14-lv"></g>
+        <text class="lb-xs" x="60" y="26" dominant-baseline="central">energy above the lowest point (GHz)</text>
+        <text class="lb-xs" x="350" y="238" text-anchor="middle" dominant-baseline="central">phase, the circuit's position coordinate</text>
+        <text id="a14-r1" class="lb-s" x="60" y="264" dominant-baseline="central"></text>
+        <text id="a14-r2" class="lb" x="60" y="286" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><span aria-label="Qubit type" class="grp" role="group"><button aria-pressed="true" id="a14-k0" type="button">rf SQUID</button><button aria-pressed="false" id="a14-k1" type="button">Three-junction</button><button aria-pressed="false" id="a14-k2" type="button">C-shunted</button><button aria-pressed="false" id="a14-k3" type="button">Fluxonium</button><button aria-pressed="false" id="a14-k4" type="button">Transmon</button></span></div>
+<ol class="script" hidden><li>rf SQUID, as in D-Wave’s qubits. Qubit frequency 0.46 GHz in this model. Two deep valleys, one per current direction, shown midway through an anneal.</li><li>Three-junction flux qubit. Qubit frequency 3.38 GHz in this model. Two valleys again, made by three small junctions in a loop micrometers across.</li><li>Capacitively shunted flux qubit. Qubit frequency 4.41 GHz in this model. One flat-bottomed valley, with uneven level spacing that lets 0 and 1 be driven alone.</li><li>Fluxonium. Qubit frequency 0.42 GHz in this model. A wide bowl from the huge inductor, rippled by the junction into valleys.</li><li>Transmon. Qubit frequency 5.68 GHz in this model. One cosine valley with nearly even spacing, and 0 and 1 the bottom two levels.</li></ol>
+<figcaption><strong>What to watch.</strong> Pick a qubit, or go through them with the arrows. The gray curve is the circuit's energy, the horizontal lines are its lowest levels, and the two colored waves are its two lowest states, drawn on their levels. The gap between the bottom two levels is the qubit's frequency. Each comes from a simple one-dimensional model with parameters typical of published devices, solved numerically.</figcaption></figure>

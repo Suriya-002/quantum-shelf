@@ -1,0 +1,29 @@
+---
+title: One loop, two valleys
+mark: 4
+stamp: Step 4 of 15
+group: The flux qubit, part 1 · One loop
+drawings: flux-qubit
+---
+
+<p class="core"><b class="label">Core idea</b>Close a superconducting loop through one junction and its energy, plotted against the phase across the junction, can have two valleys. With the outside flux at half a flux quantum, the valleys are mirror images, one holding current that circles clockwise and the other counterclockwise.</p>
+<div class="prose">
+<p>A loop with one junction is called an rf SQUID, short for radio-frequency superconducting quantum interference device, after the way it was first read out. Its energy has two parts. The loop's inductance stores energy in a smooth bowl, and the junction adds a ripple that rises and falls with the phase.</p>
+<p>With the outside flux set to exactly half a flux quantum, the ripple sits upside down in the middle of the bowl and pushes up a hump. If the junction is strong compared with the loop, the hump splits the bowl into two valleys. The number that decides this is called β, read beta, which is 2π times the loop's inductance times the junction's critical current, divided by the flux quantum. Above 1 there are two valleys, and below 1 there's one.</p>
+<p>The two valley bottoms hold two different amounts of flux, one a bit above the outside flux and one a bit below. Extra flux means current circling one way, and missing flux means the other way. These are the two tied states from step 2, now separated by a hump that the state can cross only by tunneling.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">The horizontal axis is a phase. Is that a real place?</p><p>It's a way of counting flux. Each full turn of phase across the junction, 2π, is one flux quantum inside the loop, so moving along the axis means changing how much flux the loop holds. The quantum state then behaves like a particle rolling in this landscape.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why exactly half a flux quantum?</p><p>That's where the two valleys are mirror images, so neither direction is favored. Move the outside flux a little off half and one valley drops while the other rises. Step 7 uses that to set each qubit's bias.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if β is below 1?</p><p>Then there's a single valley and no pair of current states to choose between. D-Wave's qubits start every anneal in that regime, with one broad valley, and the hump grows during the anneal (step 8).</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>D-Wave lists a loop inductance of 372 picohenries and a critical current of 2.1 microamperes for one Advantage processor's qubits. Together they allow a β of up to about 2.4, plenty for two deep valleys.</p></aside>
+<figure data-drawing="fig-4" id="fig-4"><svg viewBox="0 0 680 300" role="img" aria-label="The energy of an rf SQUID at half a flux quantum, plotted against the phase across its junction. A slider sets beta. Below 1 the curve is a single valley, and above 1 a hump rises in the middle and splits it into two valleys, one for each direction of current.">
+        <g id="a4-ax"></g>
+        <path id="a4-u" class="s-ink2" fill="none" stroke-width="2.5" stroke-linejoin="round"/>
+        <g id="a4-mk"></g>
+        <text class="lb-xs" x="64" y="26" dominant-baseline="central">energy (GHz, in a loop with D-Wave's inductance)</text>
+        <text class="lb-xs" x="350" y="238" text-anchor="middle" dominant-baseline="central">phase across the junction, counted from the middle (radians)</text>
+        <text id="a4-r1" class="lb-s" x="64" y="264" dominant-baseline="central"></text>
+        <text id="a4-r2" class="lb" x="64" y="286" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="a4-v">β</label><input id="a4-v" max="2.4" min="0.5" step="0.01" type="range" value="1.4"/><output for="a4-v" id="a4-out">1.40</output></div>
+<ol class="script" hidden><li>Below 1 the energy is one valley.</li><li>Above 1 a hump rises in the middle and two valleys appear, blue for current circling clockwise and gold for counterclockwise.</li><li>The vertical scale zooms to fit, so read the numbers on the axis. The hump grows slowly just above 1 and quickly after that.</li></ol>
+<figcaption><strong>What to watch.</strong> Drag β, or press the arrows. Below 1 the energy is one valley. Above 1 a hump rises in the middle and two valleys appear, blue for current circling clockwise and gold for counterclockwise. The vertical scale zooms to fit, so read the numbers on the axis. The hump grows slowly just above 1 and quickly after that.</figcaption></figure>

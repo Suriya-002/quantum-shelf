@@ -1,0 +1,48 @@
+---
+title: Holding an uncharged atom with light
+mark: 2
+stamp: Step 2 of 17
+group: Part 1 · How it works
+drawings: neutral-atoms
+---
+
+<p class="core"><b class="label">Core idea</b>A tightly focused laser beam pulls an uncharged atom toward its brightest point. The light's electric field stretches the atom slightly, and a stretched atom gets drawn to where the field is strongest.</p>
+<div class="prose">
+<p>Light is an electric field that wobbles back and forth very fast. When it passes over an atom, it pulls the atom's electrons one way and its nucleus the other, so the atom stretches a little and gets a slightly negative end and a slightly positive end. The atom still has no overall charge, but now it has two ends that a field can tug on.</p>
+<p>In a field that's the same everywhere, the two tugs cancel. At the focus of a laser beam, though, the light is far brighter in the middle than at the edges, so the end sitting in the stronger field gets tugged harder, and the atom feels a steady pull toward the brightest point. It's the same effect that lets a comb you've run through your hair pick up bits of paper. The paper has no charge, but the comb's field stretches it and then pulls on it.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Light pushes things. That's how the cooling worked. How can it pull?</p><p>Light can do two different things to an atom. When the atom absorbs a photon, it gets a kick along the beam, which is the push used for cooling. When the light only stretches the atom without being absorbed, the atom gets pulled toward bright light. Tweezers use a color the atom almost never absorbs, often infrared light with a wavelength of 1,064 nanometers, so the push nearly vanishes and the pull is what's left.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why does the color matter so much?</p><p>Picture the atom's electrons as a child on a swing and the light's wobble as your pushes. Push slower than the swing's natural rhythm and it moves along with you. Push faster and it ends up moving against you. Light redder than the atom's own color is the slow push, so the atom stretches along with the field and gets pulled into the bright spot. Light bluer than the atom's color stretches it the opposite way and pushes it out of the bright spot. Try both in the animation.</p></aside>
+<p>A spot of laser light focused this tightly is called an optical tweezer. Arthur Ashkin won the 2018 Nobel Prize in Physics for inventing optical tweezers, which biologists also use to hold living cells.</p>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Why doesn't the atom just fall? Gravity still works in there.</p><p>It does, but the tweezer's grip is hundreds to thousands of times stronger than gravity's pull on a single atom. The atom sits in the spot like a marble in a bowl.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the atom is too warm?</p><p>Then it climbs out. The bowl is very shallow, and its depth corresponds to a temperature of about 1 thousandth of a degree above absolute zero. A room-temperature atom has about 300,000 times more energy than that and would fly straight through, which is why the cooling in step 1 has to come first.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Doesn't shining light on the atom disturb its qubit?</p><p>A little. The tweezer light shifts the atom's energy levels, and step 10 shows how that slowly blurs the qubit. The tweezers are also switched off for a split second during two-qubit gates (step 8).</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>A tweezer's spot is about 1 micrometer wide, around a hundredth of the width of a human hair, and each one uses a few milliwatts of laser power, similar to a laser pointer.</p></aside>
+<figure data-drawing="fig-2" id="fig-2"><svg viewBox="0 0 680 326" role="img" aria-label="Left: the light's electric field flips back and forth and the atom stretches with it, with plus and minus ends. Right: a focused tweezer beam, and below it the atom's energy across the beam, which forms a bowl for redder light and a hill for bluer light. A ball shows the atom.">
+        <defs><marker id="n2-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="arw-heat" d="M2 1L8 5L2 9" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+        <text class="lb-s" x="160" y="18" text-anchor="middle" dominant-baseline="central">1. The light stretches the atom</text>
+        <text class="lb" x="160" y="44" text-anchor="middle" dominant-baseline="central">the light's electric field</text>
+        <line id="n2-field" class="s-heat" x1="120" y1="68" x2="200" y2="68" stroke-width="2.5" stroke-linecap="round" marker-end="url(#n2-ar)"/>
+        <ellipse id="n2-cloud" class="f-ice-soft s-ice" cx="160" cy="134" rx="40" ry="32" stroke-width="1.2"/>
+        <circle id="n2-nuc" class="f-ink2" cx="160" cy="134" r="4.5"/>
+        <text id="n2-plus" class="lb-s tc-heat" x="214" y="134" text-anchor="middle" dominant-baseline="central">+</text>
+        <text id="n2-minus" class="lb-s tc-ice" x="106" y="134" text-anchor="middle" dominant-baseline="central">−</text>
+        <text class="lb" x="160" y="196" text-anchor="middle" dominant-baseline="central">the nucleus (+) gets pulled one way</text>
+        <text class="lb" x="160" y="214" text-anchor="middle" dominant-baseline="central">and the electrons (−) the other</text>
+        <text id="n2-step" class="lb-s" x="160" y="246" text-anchor="middle" dominant-baseline="central"></text>
+        <line class="s-line" x1="330" y1="10" x2="330" y2="300" stroke-width="1"/>
+        <text class="lb-s" x="505" y="18" text-anchor="middle" dominant-baseline="central">2. The bright spot pulls it in</text>
+        <path id="n2-beam" class="f-heat" opacity="0.22"/>
+        <text id="n2-beamT" class="lb" x="552" y="44" dominant-baseline="central">tweezer beam</text>
+        <text class="lb" x="534" y="96" dominant-baseline="central">brightest point</text>
+        <line class="s-ink3" x1="345" y1="230" x2="655" y2="230" stroke-width="1" stroke-dasharray="3 4"/>
+        <text class="lb" x="345" y="200" dominant-baseline="central">energy</text>
+        <path id="n2-curve" class="s-ink" fill="none" stroke-width="2"/>
+        <line id="n2-depth" class="s-ink3" x1="618" y1="230" x2="618" y2="282" stroke-width="1.2"/>
+        <text id="n2-depthT" class="lb" x="610" y="268" text-anchor="end" dominant-baseline="central">1 mK deep</text>
+        <circle id="n2-ball" class="f-gold" cx="505" cy="275" r="7"/>
+        <text class="lb" x="655" y="300" text-anchor="end" dominant-baseline="central">position across the beam</text>
+        <text id="n2-msg" class="lb" x="505" y="318" text-anchor="middle" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><button aria-pressed="true" id="n2-red" type="button">Use redder light</button><button aria-pressed="false" id="n2-blue" type="button">Use bluer light</button><i class="gap"></i><label for="n2-temp">Atom temperature</label><input id="n2-temp" max="4" min="0" step="1" type="range" value="0"/><output for="n2-temp" id="n2-out">10 µK</output></div>
+<ol class="script" hidden><li>Left: the light's electric field flips back and forth and the atom stretches with it, with plus and minus ends. Right: a focused tweezer beam, and below it the atom's energy across the beam, which forms a bowl for redder light and a hill for bluer light.</li><li>Left: the light's field flips back and forth, and the atom stretches with it, so its + and − ends flip too.</li><li>Right: across the beam, the atom's energy forms a bowl, and the atom (gold) rolls around near the bottom.</li><li>Raise the temperature to see when the atom escapes. Just about holding on near the rim.</li><li>Switch to bluer light and the bowl turns into a hill. Pushed out of the bright spot.</li></ol>
+<figcaption><strong>What to watch.</strong> Left: the light's field flips back and forth, and the atom stretches with it, so its + and − ends flip too. Right: across the beam, the atom's energy forms a bowl, and the atom (gold) rolls around near the bottom. Switch to bluer light and the bowl turns into a hill. Raise the temperature to see when the atom escapes.</figcaption></figure>

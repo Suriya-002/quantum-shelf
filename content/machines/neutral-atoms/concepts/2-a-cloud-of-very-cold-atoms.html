@@ -1,0 +1,36 @@
+---
+title: A cloud of very cold atoms
+mark: 1
+stamp: Step 1 of 17
+group: Part 1 · How it works
+drawings: neutral-atoms
+---
+
+<p class="core"><b class="label">Core idea</b>First the machine makes a small cloud of very cold atoms. Laser beams from six directions slow the atoms down until they're barely moving, and a magnetic field herds them into the middle.</p>
+<div class="prose">
+<p>The atoms start as a pinch of metal, usually rubidium or cesium, sometimes strontium or ytterbium. A small heated source releases a thin vapor of atoms into the glass box. At room temperature these atoms fly at around 270 meters per second, about as fast as a passenger jet.</p>
+<p>Six laser beams cross in the middle of the box, two along each direction. They use the same Doppler trick as step 4 of the ion guide. The light is tuned slightly redder than the color the atom absorbs, so an atom only absorbs it strongly when it's moving toward the beam, and each absorbed photon gives it a small kick backward. With beams coming from every side, motion in any direction gets slowed, and the atoms behave as if they're moving through thick honey. Physicists call this optical molasses.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Do these lasers knock off electrons, like the ionizing lasers in the ion machine?</p><p>No. These lasers only slow the atoms down. Every atom keeps all of its electrons for the whole computation, which is what "neutral" means here. If an atom ever does lose an electron by accident, the machine loses that atom (step 7).</p></aside>
+<p>Two coils outside the box add a gentle magnetic field that makes the kicks a little stronger on the side facing away from the center. The slowed atoms drift together into a cloud about a millimeter wide. The whole setup is called a magneto-optical trap, or MOT, and it collects millions of atoms in a fraction of a second.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does the cloud catch every atom that comes out of the source?</p><p>No, only one isotope. Natural rubidium is about 72% rubidium-85 and 28% rubidium-87, and the two absorb slightly different colors. The lasers are tuned to rubidium-87's exact colors, so rubidium-85 atoms fly straight through as if the beams weren't there. Atoms that are simply too fast also escape before the light can stop them. Watch for both in the animation.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Is rubidium radioactive? Is any of this harmful?</p><p>Rubidium-87 is, very slightly. Its half-life is about 50 billion years, more than three times the age of the universe, so the few milligrams inside a machine give off only a few weak decays a second. A banana gives off about 15. The other atoms these machines use aren't radioactive at all. The real danger in the lab is the lasers, which are strong enough to damage an eye in an instant, so everyone near them wears safety goggles.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>With a final cooling stage, the cloud reaches about 10 millionths of a degree above absolute zero, written 10 µK. At that temperature a rubidium atom moves at only a few centimeters per second, about the pace of a walking ant.</p></aside>
+<figure data-drawing="fig-1" id="fig-1"><svg viewBox="0 0 680 320" role="img" aria-label="Atoms stream out of a heated source. Slow enough rubidium-87 atoms are braked by crossed laser beams and gather into a cloud in the middle. Fast ones overshoot and escape, and rubidium-85 atoms ignore the light and fly straight through.">
+        <rect class="f-heat-soft s-heat" x="22" y="114" width="58" height="52" rx="8" stroke-width="1"/>
+        <text class="lb-s" x="51" y="182" text-anchor="middle" dominant-baseline="central">Source</text>
+        <rect class="f-violet" x="250" y="100" width="360" height="80" opacity="0.1"/>
+        <rect class="f-violet" x="390" y="22" width="80" height="236" opacity="0.1"/>
+        <line id="n1-d0" class="s-violet" x1="250" y1="130" x2="610" y2="130" stroke-width="1.6" stroke-dasharray="6 10" opacity="0.6"/>
+        <line id="n1-d1" class="s-violet" x1="610" y1="150" x2="250" y2="150" stroke-width="1.6" stroke-dasharray="6 10" opacity="0.6"/>
+        <line id="n1-d2" class="s-violet" x1="420" y1="22" x2="420" y2="258" stroke-width="1.6" stroke-dasharray="6 10" opacity="0.6"/>
+        <line id="n1-d3" class="s-violet" x1="440" y1="258" x2="440" y2="22" stroke-width="1.6" stroke-dasharray="6 10" opacity="0.6"/>
+        <text class="lb" x="22" y="34" dominant-baseline="central">cooling beams from four sides,</text>
+        <text class="lb" x="22" y="52" dominant-baseline="central">plus two in and out of the screen</text>
+        <g id="n1-atoms"></g>
+        <circle class="f-gold" cx="30" cy="282" r="4.5"/><text class="lb" x="42" y="282" dominant-baseline="central">rubidium-87: the lasers are tuned to it</text>
+        <circle class="f-dot" cx="330" cy="282" r="4.5"/><text class="lb" x="342" y="282" dominant-baseline="central">rubidium-85: the lasers ignore it</text>
+        <text id="n1-count" class="lb-s" x="22" y="306" dominant-baseline="central">Rubidium-87 atoms in the cloud: 0</text>
+      </svg><div class="live"><span id="n1-status"></span> </div>
+<ol class="script" hidden><li>Atoms stream out of a heated source.</li><li>Slow enough rubidium-87 atoms are braked by crossed laser beams and gather into a cloud in the middle.</li><li>Fast ones overshoot and escape, and rubidium-85 atoms ignore the light and fly straight through.</li><li>A real cloud holds millions of atoms, not dozens.</li></ol>
+<figcaption><strong>What to watch.</strong> Atoms stream out of the source on the left. Gold rubidium-87 atoms that are slow enough get braked by the purple beams and gather into a cloud in the middle. Fast ones overshoot and escape. Gray rubidium-85 atoms ignore the light and fly straight through. A real cloud holds millions of atoms, not dozens.</figcaption></figure>

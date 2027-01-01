@@ -1,0 +1,35 @@
+---
+title: Why it has to be slow
+mark: 7
+stamp: Step 7 of 16
+group: Quantum annealing, part 1 · The idea
+drawings: annealing
+---
+
+<p class="core"><b class="label">Core idea</b>A rule of quantum mechanics, the adiabatic theorem, says a system stays in its lowest state if its conditions change slowly enough. The danger zone is wherever the lowest state and the next one come close in energy. Go too fast there and the system jumps to the wrong one.</p>
+<div class="prose">
+<p>Think of carrying a full cup of coffee. Walk slowly and nothing spills. Hurry around a sharp corner and it does. In an anneal, the sharp corners are points where the lowest energy level and the next one nearly touch, called avoided crossings.</p>
+<p>The chance of jumping at a single avoided crossing has a formula, worked out by Lev Landau and Clarence Zener in 1932. The chance of a jump falls exponentially with the time spent crossing and with the square of the gap. In practice, the time an anneal needs grows roughly as one over the smallest gap squared.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">So is slower always better?</p><p>Only up to a point. A real chip sits in a slightly warm, noisy environment, and the longer the anneal, the more chances heat and noise get to kick the state up. So there's a best speed, and it depends on the problem.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the system jumps up and then comes back down?</p><p>It can, because heat can also knock it back into the lowest state. That's one reason annealers sometimes do better than a perfectly isolated version would, and also why separating quantum effects from thermal ones is hard.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>In the figure's two-level example, doubling the time spent at the crossing turns a 50% chance of staying in the lowest state into 75%.</p></aside>
+<figure data-drawing="fig-7" id="fig-7"><svg viewBox="0 0 680 300" role="img" aria-label="Two energy levels approach each other and then separate, with a small gap between them in the middle. A dot follows the lower level through the crossing. Sometimes it stays on the lower level and sometimes it jumps to the upper one. A slider sets how long the crossing takes, and the readout counts how often the dot stays low.">
+        <path id="a7-d1" class="s-line" fill="none" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <path id="a7-d2" class="s-line" fill="none" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <path id="a7-up" class="s-ink3" fill="none" stroke-width="2.5"/>
+        <path id="a7-lo" class="s-ink2" fill="none" stroke-width="2.5"/>
+        <text class="lb-xs" x="60" y="22" dominant-baseline="central">energy</text>
+        <text class="lb-xs" x="520" y="236" text-anchor="end" dominant-baseline="central">anneal progress</text>
+        <line class="s-violet" x1="290" y1="114" x2="290" y2="146" stroke-width="2"/>
+        <text class="lb-xs tc-violet" x="290" y="94" text-anchor="middle" dominant-baseline="central">gap</text>
+        <text class="lb-xs" x="532" y="46" dominant-baseline="central">wrong state</text>
+        <text class="lb-xs tc-green" x="534" y="214" dominant-baseline="central">lowest state</text>
+        <circle id="a7-dot" class="f-violet" r="7"/>
+        <text id="a7-r1" class="lb-s" x="550" y="90" dominant-baseline="central"></text>
+        <text id="a7-r2" class="lb" x="550" y="114" dominant-baseline="central"></text>
+        <text id="a7-r3" class="lb-s" x="60" y="262" dominant-baseline="central"></text>
+        <text id="a7-r4" class="lb" x="60" y="284" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="a7-v">Time spent crossing</label><input id="a7-v" max="4" min="0.25" step="0.05" type="range" value="1"/><output for="a7-v" id="a7-out">1.0×</output></div>
+<ol class="script" hidden><li>Two energy levels approach each other and then separate, with a small gap between them in the middle.</li><li>The dot rides the lower level from left to right.</li><li>At the gap in the middle it either stays low (green) or jumps to the upper level, which means a wrong answer.</li><li>Drag the slider to spend longer at the crossing and watch the chance of staying low rise. The chance follows the Landau–Zener formula.</li></ol>
+<figcaption><strong>What to watch.</strong> The dot rides the lower level from left to right. At the gap in the middle it either stays low (green) or jumps to the upper level, which means a wrong answer. Drag the slider to spend longer at the crossing and watch the chance of staying low rise. The chance follows the Landau–Zener formula.</figcaption></figure>

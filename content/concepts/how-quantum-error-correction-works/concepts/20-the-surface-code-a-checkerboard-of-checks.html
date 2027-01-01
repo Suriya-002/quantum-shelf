@@ -1,0 +1,39 @@
+---
+title: The surface code, a checkerboard of checks
+mark: 19
+stamp: Step 19 of 26
+group: Part 4 · Making it work on a real machine
+drawings: qec
+---
+
+<p class="core"><b class="label">Core idea</b>The surface code lays data qubits out on a square grid with check qubits in the gaps between them. Half the checks look for bit flips and half look for phase flips. Every check touches only its nearest neighbors, which makes the code easy to build on a flat chip.</p>
+<div class="prose">
+<p>Picture a checkerboard. Data qubits sit at the corners of the squares, and each square holds a check that compares the four data qubits at its corners. The squares alternate between the two kinds of check, like the black and white squares of the board.</p>
+<p>A bit flip on one data qubit changes the bit-flip checks on the squares that touch it, usually two of them. A phase flip changes the phase-flip checks instead. So each kind of mistake leaves its own kind of footprint.</p>
+<p>The protected value belongs to the whole patch. To change it without any check noticing, mistakes would have to form a chain running all the way across the patch, from one edge to the opposite edge. That's why the patch's width is its distance.</p>
+<aside class="derive"><b class="label">Work it out</b><p class="q">Counting the qubits in a surface code</p>
+<ol>
+<li>A patch of distance d is a square of d rows and d columns of data qubits, so there are d × d = d² data qubits.</li>
+<li>The checks sit in the gaps. Inside the square there are (d − 1) × (d − 1) little squares, one check each.</li>
+<li>Around the edges sit small checks that compare just two data qubits. There are 2 × (d − 1) of them in total.</li>
+<li>Add the checks up. (d − 1)² + 2(d − 1) = d² − 2d + 1 + 2d − 2 = d² − 1.</li>
+</ol>
+<p class="formula">total qubits = d² data + (d² − 1) checks = 2d² − 1</p>
+<ol start="5">
+<li>For d = 3 that's 9 + 8 = 17 qubits, and for d = 7 it's 49 + 48 = 97.</li>
+<li>So doubling the distance roughly quadruples the qubits, because d² grows that way.</li>
+</ol>
+</aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why is it called a surface code?</p><p>Because it lives on a surface. Alexei Kitaev's original 1997 version wrapped around a doughnut shape, and the flat version followed soon after. Only neighbors talk, which suits flat chips perfectly.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What happens at the edges of the patch?</p><p>The edges come in two kinds, one for each kind of check. A chain of bit flips that connects one pair of opposite edges changes the protected value, and so does a chain of phase flips connecting the other pair. That's also where the value can be changed on purpose.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>A distance-7 surface code needs 49 data qubits and 48 check qubits, 97 in all. Google ran one on its 105-qubit Willow chip in 2024.</p></aside>
+<figure data-drawing="fig-13" id="fig-13"><svg viewBox="0 0 680 300" role="img" aria-label="A surface code patch, data qubits on a square grid with checks in the squares between them, blue for bit-flip checks and orange for phase-flip checks. Random mistakes appear on data qubits, and the checks of the matching kind next to each mistake light up. Buttons choose the patch size.">
+        <g id="a13-g"></g>
+        <text id="a13-r1" class="lb-s" x="420" y="110" dominant-baseline="central"></text>
+        <text id="a13-r2" style="font-size:11.6px" class="lb" x="420" y="134" dominant-baseline="central"></text>
+        <text id="a13-r3" class="lb" x="420" y="158" dominant-baseline="central"></text>
+        <text id="a13-r4" class="lb-xs" x="420" y="186" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><span aria-label="Patch size" class="grp" role="group"><button aria-pressed="false" id="a13-k0" type="button">d = 3</button><button aria-pressed="true" id="a13-k1" type="button">d = 5</button><button aria-pressed="false" id="a13-k2" type="button">d = 7</button></span><label for="a13-v">Mistake rate</label><input id="a13-v" max="0.12" min="0.01" step="0.01" type="range" value="0.04"/><output for="a13-v" id="a13-out">4%</output></div>
+<ol class="script" hidden><li>Circles are data qubits, and the squares between them are checks, blue for bit flips and orange for phase flips.</li><li>Each round, a few random mistakes appear (marked on the qubits).</li><li>A check lights up when an odd number of the mistakes it can see sit at its corners, so a mistake usually lights a pair of checks.</li><li>Two mistakes side by side can hide from the check between them, which is why lit checks mark the ends of chains.</li></ol>
+<figcaption><strong>What to watch.</strong> Circles are data qubits, and the squares between them are checks, blue for bit flips and orange for phase flips. Each round, a few random mistakes appear (marked on the qubits). A check lights up when an odd number of the mistakes it can see sit at its corners, so a mistake usually lights a pair of checks. Two mistakes side by side can hide from the check between them, which is why lit checks mark the ends of chains.</figcaption></figure>

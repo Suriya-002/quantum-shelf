@@ -1,0 +1,37 @@
+---
+title: Start blurred, then sharpen
+mark: 5
+stamp: Step 5 of 16
+group: Quantum annealing, part 1 · The idea
+drawings: annealing
+---
+
+<p class="core"><b class="label">Core idea</b>Quantum annealing replaces heat with quantum fluctuations. The qubits' state can tunnel through a ridge without having the energy to climb it, which helps most when ridges are tall but thin.</p>
+<div class="prose">
+<p>At the start, every qubit sits in an equal superposition of 0 and 1, so the whole set of qubits is in a superposition of every possible answer. A strong effect called the transverse field holds it there. It's the quantum counterpart of high temperature, keeping every option open.</p>
+<p>As the anneal goes on, the transverse field fades while the problem's energy grows. The superposition gradually gathers on low-energy answers, the way a blurry photo sharpens as it comes into focus.</p>
+<p>Tadashi Kadowaki and Hidetoshi Nishimori proposed this transverse-field form in 1998, after earlier quantum versions of annealing in 1989 and 1994. In 2000, Edward Farhi and colleagues at MIT proposed a closely related idea, adiabatic quantum computing.</p>
+<p>Tunneling is what makes this different from heat. A quantum state can pass through a barrier it doesn't have the energy to climb, and its chance of doing so depends on the barrier's height and width together. Heat cares only about height. So tall, thin barriers favor quantum annealing, and low, wide ones favor heat.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">So is it checking every answer at once?</p><p>Not in the sense of testing each one. The state starts spread over all answers and gradually concentrates on low-energy ones. Reading it out gives just one answer per run, picked at random with low energies favored.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Where does the transverse field come from physically?</p><p>In D-Wave's flux qubits, it's the tunneling between the qubit's two current directions, set by a barrier the machine can raise or lower. The flux qubit guide explains how that barrier works.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the landscape has no barriers?</p><p>Then there's nothing for tunneling to help with. Simply rolling downhill finds the bottom, and a classical computer does that easily.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>In the figure's model, doubling a barrier's width at the same height cuts the tunneling rate about 150 times, while the rate of climbing over it with heat stays the same.</p></aside>
+<figure data-drawing="fig-5" id="fig-5"><svg viewBox="0 0 680 300" role="img" aria-label="Two valleys separated by a ridge. A ball can climb over the ridge using heat, or a quantum wave can tunnel through it. Sliders set the ridge's height and width, and two bars compare the rates of climbing and tunneling on a scale where each tick is ten times larger.">
+        <path id="a5-pot" class="s-ink2" fill="none" stroke-width="2.5" stroke-linejoin="round"/>
+        <path id="a5-ov" class="s-heat" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+        <path id="a5-tw" class="s-violet" fill="none" stroke-width="2"/>
+        <circle id="a5-ball" class="f-heat" r="7"/>
+        <text id="a5-lo" class="lb-xs tc-heat" text-anchor="middle" dominant-baseline="central">over the top, with heat</text>
+        <text id="a5-lt" class="lb-xs tc-violet" text-anchor="middle" dominant-baseline="central">through, by tunneling</text>
+        <text class="lb-xs" x="606" y="34" text-anchor="middle" dominant-baseline="central">rate, log scale</text>
+        <line class="s-ink3" x1="560" y1="230" x2="652" y2="230" stroke-width="1"/>
+        <rect id="a5-bh" class="f-heat" x="568" width="30" rx="3"/>
+        <rect id="a5-bt" class="f-violet" x="614" width="30" rx="3"/>
+        <text class="lb-xs" x="583" y="244" text-anchor="middle" dominant-baseline="central">heat</text>
+        <text class="lb-xs" x="629" y="244" text-anchor="middle" dominant-baseline="central">tunnel</text>
+        <text id="a5-r1" class="lb-s" x="40" y="262" dominant-baseline="central"></text>
+        <text id="a5-r2" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="a5-h">Height</label><input id="a5-h" max="10" min="2" step="0.1" type="range" value="6"/><label for="a5-w">Width</label><input id="a5-w" max="2" min="0.5" step="0.05" type="range" value="1"/></div>
+<ol class="script" hidden><li>Two valleys separated by a ridge. A ball can climb over the ridge using heat, or a quantum wave can tunnel through it.</li><li>The orange path climbs over the ridge, which needs heat, and the purple wave leaks through it, which is tunneling.</li><li>Make the ridge taller and both rates fall.</li><li>Make it wider and only tunneling falls.</li></ol>
+<figcaption><strong>What to watch.</strong> The orange path climbs over the ridge, which needs heat, and the purple wave leaks through it, which is tunneling. Make the ridge taller and both rates fall. Make it wider and only tunneling falls. The bars use simple formulas, with heat set by height alone and tunneling by width times the square root of height. The numbers are illustrative.</figcaption></figure>

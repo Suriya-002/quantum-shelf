@@ -1,0 +1,47 @@
+---
+title: The dilution fridge
+drawings: superconducting/kit superconducting/l2
+---
+
+<h2>Worked example 1 · Colder than outer space</h2>
+<p class="given"><span class="gk">Given</span> outer space far from any star at 2.7 K, and the fridge's bottom plate at 0.01 K. <span class="gk">Find</span> how many times colder the plate is, and whether outer space would be cold enough for a 5 GHz qubit.</p>
+<figure data-drawing="fig-L2-e1" id="fig-L2-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A log temperature scale with a room at 300 kelvin, outer space at 2.7 kelvin and the fridge's bottom plate at 0.01 kelvin. A bracket shows the plate is 270 times colder than space. Two heat kick bars compare kT in space with kT on the plate, 270 times shorter. Last, the kick ratio for a 5 gigahertz qubit in space is 0.91, far too noisy."><g id="L2e1-g"></g></svg><div class="live"><b id="L2e1-r1"></b> <span id="L2e1-r2"></span> </div>
+<ol class="script" hidden><li><b>Outer space at 2.7 K, and the bottom plate at 0.01 K.</b> How many times colder is the plate? Follow the working below, one line at a time.</li><li><b>Space far from stars is at 2.725 K, about 2.7 K.</b> It is filled with a faint glow left over from the Big Bang.</li><li><b>The bottom plate is at 0.01 K.</b> That is a hundredth of a kelvin, 10 mK.</li><li><b>2.7 ÷ 0.01 = 2.7 × 100 = 270.</b> Dividing by 0.01 is the same as multiplying by 100.</li><li><b>kT in space ÷ kT on the plate = 3.73 × 10⁻²³ ÷ 1.38 × 10⁻²⁵ = 270 ✔</b> Heat kicks shrink in step with the temperature, so the plate’s kicks are 270 times smaller.</li><li><b>In space, x = 0.048 × 5 ÷ 2.7 = 0.089 and the kick ratio is 0.91.</b> A qubit in deep space would be in 1 almost half the time. The fridge has to make a cold that nature doesn’t have.</li></ol>
+</figure>
+<ol class="work" id="L2-ex1-w">
+<li>Space far from any star is filled with a faint glow left over from the Big Bang, measured at 2.725 K (<a href="https://en.wikipedia.org/wiki/Cosmic_microwave_background" rel="noopener" target="_blank">Wikipedia, cosmic microwave background</a>). Round it to 2.7 K.</li>
+<li>The bottom plate is at 0.01 K.</li>
+<li>Ratio = 2.7 ÷ 0.01. Dividing by 0.01 is the same as multiplying by 100, so 2.7 × 100 = 270.</li>
+<li>Heat kicks shrink in step. kT in space is 1.381 × 10⁻²³ × 2.7 = 3.73 × 10⁻²³ J, on the plate it is 1.38 × 10⁻²⁵ J, and 3.73 × 10⁻²³ ÷ 1.38 × 10⁻²⁵ = 270 ✔</li>
+<li>In space a 5 GHz qubit has x = 0.048 × 5 ÷ 2.7 = 0.089, and its kick ratio is e<sup>−0.089</sup> = 0.91. Space is far too warm for it.</li>
+</ol>
+<p class="answer"><b>Answer</b> The bottom plate is 270 times colder than outer space. Even deep space is far too warm for a qubit, which is why the fridge has to make its own cold.</p>
+<h2>Worked example 2 · The square rule on a real fridge</h2>
+<p class="given"><span class="gk">Given</span> a Bluefors LD450 fridge, guaranteed to give more than 450 µW of cooling at 100 mK (<a href="https://bluefors.com/news/increased-cooling-power-specifications-for-bluefors-dilution-refrigerators/" rel="noopener" target="_blank">Bluefors</a>). <span class="gk">Find</span> the cooling power the square rule predicts at 20 mK, and compare it with the 14 µW that Bluefors guarantees there.</p>
+<figure data-drawing="fig-L2-e2" id="fig-L2-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A big square stands for the cooling at 100 millikelvin, 450 microwatts. Each side is shrunk to a fifth, for 20 millikelvin, which leaves one small square out of a 5 by 5 grid, a 25th, or 18 microwatts. Inside that small square a slightly smaller patch shows the 14 microwatts a real fridge guarantees, about 78 percent of the rule."><g id="L2e2-g"></g></svg><div class="live"><b id="L2e2-r1"></b> <span id="L2e2-r2"></span> </div>
+<ol class="script" hidden><li><b>450 µW at 100 mK. What is left at 20 mK?</b> The big square stands for the 450 µW. Follow the working below, one line at a time.</li><li><b>The temperature ratio is 20 ÷ 100 = 0.2, one fifth.</b> Shrink both sides of the square to a fifth, because P goes as T × T.</li><li><b>0.2² = 0.2 × 0.2 = 0.04, one twenty-fifth.</b> A square with sides a fifth as long is one cell of a 5 by 5 grid, a twenty-fifth of the area.</li><li><b>P(20 mK) = 450 µW × 0.04 = 18 µW.</b> That one gold cell is the cooling left at 20 mK, 450 ÷ 25 = 18 µW.</li><li><b>Bluefors guarantees more than 14 µW, and 14 ÷ 18 = 0.78.</b> The real fridge gives at least 78% of the rule, the green patch inside the gold cell.</li><li><b>Five times colder leaves a twenty-fifth.</b> So going from 100 mK to 20 mK costs about 96% of the cooling power.</li></ol>
+</figure>
+<ol class="work" id="L2-ex2-w">
+<li>The temperature ratio is T<sub>b</sub> ÷ T<sub>a</sub> = 20 ÷ 100 = 0.2, which is one fifth.</li>
+<li>Square it, 0.2² = 0.2 × 0.2 = 0.04, which is one twenty-fifth.</li>
+<li>By (9), P(20 mK) = 450 µW × 0.04 = 18 µW.</li>
+<li>Bluefors guarantees more than 14 µW at 20 mK, and 14 ÷ 18 = 0.78. The real fridge gives at least 78% of what the simple rule says, because at the bottom the incoming helium is never perfectly cooled.</li>
+<li>So five times colder leaves only a twenty-fifth of the cooling, and real fridges a little less again.</li>
+</ol>
+<p class="answer"><b>Answer</b> The rule predicts 18 µW at 20 mK, and the fridge is guaranteed more than 14 µW. Going from 100 mK to 20 mK costs about 96% of the cooling power.</p>
+<h2>Worked example 3 · How many wires can the fridge take?</h2>
+<p class="given"><span class="gk">Given</span> the ETH Zurich fridge of <a href="maths-2.html#step-6">step 6</a>. Its bottom plate removes 19 µW at 20 mK, and each stainless steel pulse line leaks 0.013 µW of heat into it. Its cold plate removes 200 µW, and each line leaks 0.4 µW into that (both measured by <a href="https://ar5iv.labs.arxiv.org/html/1806.07862" rel="noopener" target="_blank">Krinner and others, 2019</a>). <span class="gk">Find</span> how many lines each plate could take if the leaks were the only heat, and which plate runs out first.</p>
+<figure data-drawing="fig-L2-e3" id="fig-L2-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="Two budget bars, one for the bottom plate with 19 microwatts and one for the cold plate with 200 microwatts. Lines are added and each one fills a thin slice of each bar. The cold plate's bar is full at 500 lines, while the bottom plate's bar would last to about 1,460. Then a 50 qubit chip's 124 lines are shown using about 30 percent of each budget once the heat of the pulses is counted."><g id="L2e3-g"></g></svg><div class="live"><b id="L2e3-r1"></b> <span id="L2e3-r2"></span> </div>
+<ol class="script" hidden><li><b>Two plates, two heat budgets.</b> Every line spends a little of each budget. Follow the working below, one line at a time.</li><li><b>Bottom plate, 19 ÷ 0.013 = 1,462 lines.</b> Each line leaks 0.013 µW into the bottom plate, so 1,462 lines would fill its 19 µW.</li><li><b>Cold plate, 200 ÷ 0.4 = 500 lines.</b> Each line leaks 0.4 µW into the cold plate, so its 200 µW is full at 500 lines.</li><li><b>The cold plate runs out first, at about 500 lines.</b> At 500 lines the bottom plate has used only 500 × 0.013 = 6.5 µW, about a third of its budget.</li><li><b>A 50-qubit chip needs 124 lines.</b> Leaks (orange) are about half of it, because many lines leak less than a pulse line, and the heat of the pulses (gold) is the other half. Together they use about 30% of each plate, leaving room to spare.</li><li><b>124 ÷ 50 = 2.48, about 2.5 lines per qubit.</b> The team judged that this fridge could serve about 150 qubits with three times as many lines fitted in.</li></ol>
+</figure>
+<ol class="work" id="L2-ex3-w">
+<li>Bottom plate, 19 µW ÷ 0.013 µW per line = 1,462 lines before the leaks alone use it all.</li>
+<li>Cold plate, 200 µW ÷ 0.4 µW per line = 500 lines.</li>
+<li>500 is smaller than 1,462, so the cold plate runs out first, at about 500 lines. At that point the bottom plate has used only 500 × 0.013 = 6.5 µW, about a third of its budget.</li>
+<li>Pulses heat the attenuators too, and a fridge needs room to spare. The same team worked out that a 50-qubit chip needs 124 lines, which would use about 30% of the cooling at the cold plate and at the bottom plate once the heat of the pulses is counted. Many of those lines leak less than a stainless steel pulse line (the niobium-titanium reply lines leak 0.29 µW into the cold plate, for one), so the leaks make up about half of that 30% and the pulses the other half.</li>
+<li>124 ÷ 50 = 2.48, about 2.5 lines for every qubit. They judged that this fridge could serve about 150 qubits if three times as many lines were fitted in.</li>
+</ol>
+<p class="answer"><b>Answer</b> About 1,460 lines for the bottom plate and 500 for the cold plate, so the cold plate is the limit. With pulses counted and room to spare, a fridge like this serves a chip of about 50 to 150 qubits, which is why <a href="maths-14.html">Lesson 14</a> counts wires when the machine grows.</p>

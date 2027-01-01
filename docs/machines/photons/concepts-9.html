@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photons ignore each other, which makes gates hard · Photons · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../" data-lesson="Photons, Step 8: Photons ignore each other" data-path="machines/photons/concepts-9.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Photons</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Photons</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · How it works</li><li><a href="concepts-1.html"><i>0</i>The whole machine at a glance</a></li><li><a href="concepts-2.html"><i>1</i>What a photon is</a></li><li><a href="concepts-3.html"><i>2</i>Making one photon at a time</a></li><li><a href="concepts-4.html"><i>3</i>Wires for light</a></li><li><a href="concepts-5.html"><i>4</i>The qubit is one photon in two paths</a></li><li><a href="concepts-6.html"><i>5</i>A beam splitter sends one photon both ways</a></li><li><a href="concepts-7.html"><i>6</i>Turning the qubit with a tiny delay</a></li><li><a href="concepts-8.html"><i>7</i>Reading the answer with detectors that click</a></li><li><a href="concepts-9.html" aria-current="true"><i>8</i>Photons ignore each other, which makes gates hard</a></li><li><a href="concepts-10.html"><i>9</i>Entangling photons by measuring them</a></li><li><a href="concepts-11.html"><i>10</i>Lost photons and imperfect copies</a></li><li><a href="concepts-12.html"><i>11</i>One full run, start to finish</a></li><li class="heads">Part 2 · Going deeper</li><li><a href="concepts-13.html"><i>12</i>Computing by measuring a web of light</a></li><li><a href="concepts-14.html"><i>13</i>Multiplexing turns maybe into yes</a></li><li><a href="concepts-15.html"><i>14</i>Error correction built for missing photons</a></li><li><a href="concepts-16.html"><i>15</i>Boson sampling, a race photons already ran</a></li><li><a href="concepts-17.html"><i>16</i>Building it big, and why light can't wait</a></li><li><a href="concepts-18.html"><i>17</i>Four kinds of quantum computer compared</a></li><li><a href="concepts-19.html"><i>→</i>Where this leads</a></li><li><a href="concepts-20.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-21.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-22.html"><i></i>Sources for the numbers</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 8 of 17</span>
+<p class="kicker">Concepts</p>
+<h1>Photons ignore each other, which makes gates hard</h1>
+<p class="core"><b class="label">Core idea</b>Two-qubit gates need qubits to affect each other, and photons almost never do. Their one social habit is that identical photons meeting at a beam splitter always leave together, and photonic machines build everything on it.</p>
+<div class="prose">
+<p>Shine two flashlight beams across each other and they pass straight through. Photons carry no charge and don't push on each other, which is one reason they keep their quantum states so well. It also means a photonic machine has no built-in way to make two qubits interact, the problem neutral atoms solved by swelling into Rydberg atoms.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Two beams of light really just pass through each other?</p><p>Almost perfectly. Light can scatter off light, but it's so rare that it was only seen directly in 2017, in high-energy particle collisions at CERN. For a quantum computer, photons crossing paths do nothing to each other.</p></aside>
+<p>Photons do have one effect on each other, and it comes from interference. Send two identical photons into a beam splitter at the same moment, one from each side. You might expect them to go their separate ways half the time. They never do. The two ways they could split up cancel each other out exactly, so both photons always leave through the same output, at random which one. This is the Hong-Ou-Mandel effect, discovered in 1987.</p>
+<p>The effect only works if the photons can't be told apart, with the same color, shape, timing and polarization. Make them slightly different and they start splitting up again. That's why sources have to make near-identical photons, and why every path on the chip has to be length-matched.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Then how does a photonic machine entangle anything?</p><p>By combining that interference with measurement. When photons meet at beam splitters and some of them are then detected, the pattern of clicks can leave the remaining photons entangled. Step 9 shows the main way it's done, called fusion.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">How precisely do the photons need to arrive together?</p><p>Their wave packets have to overlap almost completely, so the paths they travel must match to a small fraction of one wave packet's length. Drag the slider in the animation to see how quickly the effect fades as one photon falls behind.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>PsiQuantum reports that two photons from separate sources split up only about 0.25% of the time, instead of the 50% you'd see with photons that could be told apart.</p></aside>
+<figure data-scene="drawing" data-drawing="fig-8" id="fig-8"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 316" role="img" aria-label="Left: two photons reach a beam splitter from opposite sides and go to two detectors. When they arrive together, they always leave together. Right: a chart of the chance they split up as one photon arrives later, dipping from 50% to almost zero when they overlap.">
+        <line class="wg" x1="40" y1="76" x2="190" y2="150"/>
+        <line class="wg" x1="40" y1="224" x2="190" y2="150"/>
+        <line class="wg" x1="190" y1="150" x2="320" y2="86"/>
+        <line class="wg" x1="190" y1="150" x2="320" y2="214"/>
+        <rect class="f-violet s-violet" x="176" y="136" width="28" height="28" rx="3" transform="rotate(45 190 150)" opacity="0.35" stroke-width="1"/>
+        <text class="lb" x="190" y="108" text-anchor="middle" dominant-baseline="central">beam splitter</text>
+        <text class="lb" x="40" y="58" dominant-baseline="central">photon A</text>
+        <text class="lb" x="40" y="244" dominant-baseline="central">photon B</text>
+        <rect class="f-sub" x="320" y="72" width="32" height="28" rx="5"/>
+        <rect id="p8-f0" class="f-gold" x="320" y="72" width="32" height="28" rx="5" opacity="0"/>
+        <rect class="f-sub" x="320" y="200" width="32" height="28" rx="5"/>
+        <rect id="p8-f1" class="f-gold" x="320" y="200" width="32" height="28" rx="5" opacity="0"/>
+        <text id="p8-n0" class="lb-s on-sub" x="336" y="86" text-anchor="middle" dominant-baseline="central"></text>
+        <text id="p8-n1" class="lb-s on-sub" x="336" y="214" text-anchor="middle" dominant-baseline="central"></text>
+        <g id="p8-ph"></g>
+        <text id="p8-c1" class="lb" x="40" y="280" dominant-baseline="central"></text>
+        <text id="p8-c2" class="lb-s" x="40" y="302" dominant-baseline="central"></text>
+        <text class="lb-s" x="390" y="24" dominant-baseline="central">Chance the two photons split up</text>
+        <line class="s-ink3" x1="400" y1="60" x2="400" y2="230" stroke-width="1"/>
+        <line class="s-ink3" x1="400" y1="230" x2="650" y2="230" stroke-width="1"/>
+        <line class="s-ink3" x1="400" y1="70" x2="650" y2="70" stroke-width="1" stroke-dasharray="3 3"/>
+        <text class="lb-xs" x="646" y="60" text-anchor="end" dominant-baseline="central">50% if they can be told apart</text>
+        <text class="lb-m" x="394" y="230" text-anchor="end" dominant-baseline="central">0%</text>
+        <path id="p8-curve" class="s-violet" fill="none" stroke-width="2"/>
+        <circle id="p8-mk" class="f-violet" r="5" cx="525" cy="229"/>
+        <text class="lb-m" x="400" y="246" text-anchor="middle" dominant-baseline="central">−3</text>
+        <text class="lb-m" x="525" y="246" text-anchor="middle" dominant-baseline="central">0</text>
+        <text class="lb-m" x="650" y="246" text-anchor="middle" dominant-baseline="central">+3</text>
+        <text class="lb-xs" x="525" y="264" text-anchor="middle" dominant-baseline="central">how much later photon B arrives, in photon lengths</text>
+        <text id="p8-read" class="lb" x="525" y="292" text-anchor="middle" dominant-baseline="central"></text>
+      </svg></div></div></div></div><div class="ctrl"><label for="p8-g">Arrival gap</label><input id="p8-g" max="3" min="-3" step="0.1" type="range" value="0"/><output for="p8-g" id="p8-out">0</output></div>
+<ol class="script" hidden><li>Left: two photons reach a beam splitter from opposite sides and go to two detectors.</li><li>When they arrive together, they always leave together, through one output or the other.</li><li>Drag the slider to make photon B arrive later. The chart shows the chance they split up, which is 50% when they can be told apart and almost zero when they overlap.</li><li>That dip is the Hong-Ou-Mandel effect.</li></ol>
+<figcaption><strong>What to watch.</strong> Two photons arrive at the beam splitter from opposite sides. When they arrive together, they always leave together, through one output or the other. Drag the slider to make photon B arrive later. The chart shows the chance they split up, which is 50% when they can be told apart and almost zero when they overlap. That dip is the Hong-Ou-Mandel effect.</figcaption></figure>
+<div class="pager"><a class="btn slab" href="concepts-8.html">Step 7: Reading the answer with detectors that click</a><a class="btn go slab" href="concepts-10.html">Step 9: Entangling photons by measuring them <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/photons.js?v=89dce40d"></script>
+</body>
+</html>

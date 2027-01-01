@@ -1,0 +1,37 @@
+---
+title: Two kinds of mistakes
+mark: 13
+stamp: Step 13 of 26
+group: Part 3 · Why qubits need something new
+drawings: qec
+---
+
+<p class="core"><b class="label">Core idea</b>A qubit can go wrong in two basic ways. A bit flip swaps its amounts of 0 and 1, just like a flipped bit. A phase flip changes the sign of the amount of 1, which has no everyday twin. Every possible mistake is a mix of these two.</p>
+<div class="prose">
+<p>In the arrow picture, a bit flip mirrors the arrow across the diagonal, so a and b swap places. A phase flip mirrors it across the 0 line, so b becomes −b.</p>
+<p>Phase flips are sneaky. Take the 50/50 arrow, with a and b both 0.707. After a phase flip, a is 0.707 and b is −0.707. Measured as 0 or 1, both arrows give 50/50, so the mistake is invisible. But the qubit is now in a different state, and the rest of the program will feel it.</p>
+<p>There's a second way to measure a qubit, along the two diagonal directions instead of along 0 and 1. The two diagonal arrows are called plus and minus. Seen that way, a phase flip turns plus into minus, exactly the way a bit flip turns 0 into 1. That's how codes catch phase flips, in step 16.</p>
+<p>A bit flip and a phase flip together make a third kind of mistake, but it's just the two at once. So a code that catches both kinds catches everything.</p>
+<aside class="derive"><b class="label">Work it out</b><p class="q">Why any small mistake is mostly nothing plus a little flip</p>
+<ol>
+<li>Any small mistake turns the arrow a little. Take an arrow pointing at 0, with amounts (1, 0), and turn it by a small angle.</li>
+<li>After a turn of about 6 degrees, the shadows become about 0.995 on the 0 line and 0.1 on the 1 line.</li>
+<li>Split the new arrow into two pieces, 0.995 of the old arrow plus 0.1 of an arrow pointing at 1.</li>
+</ol>
+<p class="formula">(0.995, 0.1) = 0.995 × (1, 0) + 0.1 × (0, 1)</p>
+<ol start="4">
+<li>An arrow pointing at 1 is exactly what a bit flip makes from 0. So the turned arrow is mostly "no mistake" plus a small amount of "bit flip."</li>
+<li>The same split works for any arrow and any small turn. The little piece is always the old arrow with a bit flip and a phase flip applied. Step 14 shows what checks do with it.</li>
+</ol>
+</aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why don't ordinary computers have phase flips?</p><p>An ordinary bit is always a plain 0 or a plain 1, never a mix. With no mix, there's no sign between parts to flip.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if a qubit escapes the 0-and-1 picture entirely?</p><p>Some circuits can jump to a third energy level, and atoms can fly out of their traps. These are called leakage and loss. They break the two-amount picture, so machines add extra steps that push qubits back or replace them. Part 5 comes back to this.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>A phase flip on a 50/50 qubit leaves the chances of 0 and 1 at exactly 50% each, so an ordinary measurement can't see it. A diagonal measurement goes from always "plus" to always "minus."</p></aside>
+<figure class="red" data-drawing="fig-7" id="fig-7"><svg viewBox="0 0 680 300" role="img" aria-label="The qubit arrow with buttons for a bit flip, which mirrors it across the diagonal, and a phase flip, which mirrors it across the 0 line. Two pairs of bars show the chances for an ordinary measurement, 0 or 1, and for a diagonal measurement, plus or minus.">
+        <g id="a7-g"></g>
+        <text id="a7-r1" class="lb-s" x="40" y="262" dominant-baseline="central"></text>
+        <text id="a7-r2" class="lb" x="40" y="284" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><button id="a7-x" type="button">Bit flip</button><button id="a7-z" type="button">Phase flip</button><button id="a7-r" type="button">Reset to 50/50</button></div>
+<ol class="script" hidden><li>The qubit arrow with buttons for a bit flip, which mirrors it across the diagonal, and a phase flip, which mirrors it across the 0 line.</li><li>The arrow mirrors smoothly across the gray guide line for that flip. On the 50/50 arrow, a phase flip leaves the 0-or-1 bars unchanged but swaps the plus-or-minus bars, which is why phase flips need their own checks.</li><li>Reset to 50/50</li><li>A bit flip on the 50/50 arrow changes nothing at all, because swapping two equal amounts leaves them equal.</li></ol>
+<figcaption><strong>What to watch.</strong> Press a flip, or the arrows to see them in turn. The arrow mirrors smoothly across the gray guide line for that flip. On the 50/50 arrow, a phase flip leaves the 0-or-1 bars unchanged but swaps the plus-or-minus bars, which is why phase flips need their own checks. A bit flip on the 50/50 arrow changes nothing at all, because swapping two equal amounts leaves them equal.</figcaption></figure>

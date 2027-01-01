@@ -1,0 +1,49 @@
+---
+title: Speed vs memory: ions and chips compared
+mark: 15
+stamp: Step 15 of 15
+group: Part 2 · Going deeper
+drawings: trapped-ions
+---
+
+<p class="core"><b class="label">Core idea</b>Superconducting qubits are about a thousand times faster, but trapped ions remember tens of thousands of times longer. Which matters more depends on the job.</p>
+<div class="prose">
+<p>Put the two side by side and they trade strengths. A superconducting gate takes tens of nanoseconds, and its qubits remember for around 100 microseconds. A trapped-ion gate takes around 100 microseconds, and its qubits remember for seconds or more.</p>
+<p>So a superconducting chip finishes a circuit far sooner and runs many more shots per second. A trapped-ion machine can run longer circuits before its memory runs out, and its gates are a little more accurate.</p>
+<p>Today, though, neither machine is limited by memory alone. Even at 99.9% accuracy per gate, a circuit of 1,000 gates in a row has only about a 37% chance of finishing with no errors at all, on either platform. That's why both are racing toward error correction.</p>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>With round numbers, 50-nanosecond gates and 100 microseconds of memory fit about 2,000 gates in a row. 100-microsecond gates and 10 seconds of memory fit about 100,000.</p></aside>
+<figure data-drawing="fig-15" id="fig-15"><svg viewBox="0 0 680 262" role="img" aria-label="Two timelines on a scale where each step is 100 times longer. Superconducting memory is about 100 microseconds; trapped-ion memory is about 10 seconds. A purple marker shows how long a circuit of the chosen length takes on each.">
+        <text class="lb-s" x="60" y="58" dominant-baseline="central">Superconducting: gates about 50 ns, memory about 100 µs</text>
+        <line class="s-line" x1="60" y1="96" x2="640" y2="96" stroke-width="2"/>
+        <rect id="t15-barS" class="f-ice-soft s-ice" x="60" y="86" width="232" height="20" rx="4" stroke-width="1"/>
+        <text class="lb" x="196" y="96" text-anchor="middle" dominant-baseline="central">memory</text>
+        <line class="s-ink" x1="100.5" y1="80" x2="100.5" y2="112" stroke-width="2"/>
+        <text class="lb-m" x="100.5" y="124" text-anchor="middle" dominant-baseline="central">gate</text>
+        <polygon id="t15-mS" class="f-violet" points="93,72 107,72 100,84"/>
+        <text class="lb-s" x="60" y="148" dominant-baseline="central">Trapped ions: gates about 100 µs, memory about 10 s</text>
+        <line class="s-line" x1="60" y1="186" x2="640" y2="186" stroke-width="2"/>
+        <rect id="t15-barI" class="f-ice-soft s-ice" x="60" y="176" width="522" height="20" rx="4" stroke-width="1"/>
+        <text class="lb" x="440" y="186" text-anchor="middle" dominant-baseline="central">memory</text>
+        <line class="s-ink" x1="292" y1="170" x2="292" y2="202" stroke-width="2"/>
+        <text class="lb-m" x="292" y="214" text-anchor="middle" dominant-baseline="central">gate</text>
+        <polygon id="t15-mI" class="f-violet" points="343,162 357,162 350,174"/>
+        <g id="t15-axis"></g>
+      </svg><div class="ctrl"><label for="t15-n">Circuit length</label><input id="t15-n" max="5" min="1" step="0.01" type="range" value="3"/><output for="t15-n" id="t15-out">1,000 gates</output></div><div class="live"><span id="t15-read"></span> </div>
+<ol class="script" hidden><li>The bars show how long each kind of qubit remembers, on a scale where each step to the right is 100 times longer. 100 gates in a row take 5.0 µs on a superconducting chip (fits in memory) and 10 ms on trapped ions (fits in memory).</li><li>The purple markers show how long a circuit of that many gates in a row takes. 2,000 gates in a row take 100 µs on a superconducting chip (fits in memory) and 200 ms on trapped ions (fits in memory).</li><li>A bar turns orange when the circuit outlasts the memory. 4,000 gates in a row take 200 µs on a superconducting chip (runs out of memory) and 400 ms on trapped ions (fits in memory).</li><li>100,000 gates in a row take 5.0 ms on a superconducting chip (runs out of memory) and 10 s on trapped ions (fits in memory).</li></ol>
+<figcaption><strong>What to watch.</strong> The bars show how long each kind of qubit remembers, on a scale where each step to the right is 100 times longer. The purple markers show how long a circuit of that many gates in a row takes. A bar turns orange when the circuit outlasts the memory. Drag the slider, or press the arrows.</figcaption></figure>
+<div class="cmp-wrap">
+<table class="cmp">
+<thead><tr><th scope="col"></th><th scope="col">Superconducting</th><th scope="col">Trapped ions</th></tr></thead>
+<tbody>
+<tr><th scope="row">What a qubit is</th><td>A circuit printed on a chip</td><td>A single charged atom</td></tr>
+<tr><th scope="row">Are the qubits identical?</th><td>No, each one needs calibrating</td><td>Yes, set by nature</td></tr>
+<tr><th scope="row">Kept cold by</th><td>A dilution fridge at 0.01 K</td><td>Lasers; the chamber sits at room temperature or about 4 to 15 K</td></tr>
+<tr><th scope="row">Two-qubit gate time</th><td>Tens of nanoseconds</td><td>Tens to hundreds of microseconds</td></tr>
+<tr><th scope="row">Memory</th><td>Around 100 µs</td><td>Seconds to minutes</td></tr>
+<tr><th scope="row">Best two-qubit accuracy</th><td>About 99.7% to 99.9%</td><td>99.92% on Helios; above 99.99% on IonQ prototypes</td></tr>
+<tr><th scope="row">Which qubits can interact</th><td>Neighbors only</td><td>Any pair</td></tr>
+<tr><th scope="row">Qubits per machine today</th><td>About 100 to 156</td><td>98 on Helios; IonQ plans 256</td></tr>
+</tbody>
+</table>
+</div>

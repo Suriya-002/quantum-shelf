@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ions line up into a crystal · Trapped ions · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../" data-lesson="Trapped ions, Step 5: Ions line up into a crystal" data-path="machines/trapped-ions/concepts-6.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Trapped ions</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Trapped ions</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · How it works</li><li><a href="concepts-1.html"><i>0</i>The whole machine at a glance</a></li><li><a href="concepts-2.html"><i>1</i>Making the ions</a></li><li><a href="concepts-3.html"><i>2</i>Holding an ion with a flipping saddle</a></li><li><a href="concepts-4.html"><i>3</i>The qubit: two levels inside one atom</a></li><li><a href="concepts-5.html"><i>4</i>Laser cooling: stopping atoms with light</a></li><li><a href="concepts-6.html" aria-current="true"><i>5</i>Ions line up into a crystal</a></li><li><a href="concepts-7.html"><i>6</i>Changing one qubit with a laser</a></li><li><a href="concepts-8.html"><i>7</i>Reading the answer: bright or dark</a></li><li><a href="concepts-9.html"><i>8</i>Two qubits talk through shared motion</a></li><li><a href="concepts-10.html"><i>9</i>Why ions remember so long</a></li><li><a href="concepts-11.html"><i>10</i>One full run, start to finish</a></li><li class="heads">Part 2 · Going deeper</li><li><a href="concepts-12.html"><i>11</i>Moving ions around the chip</a></li><li><a href="concepts-13.html"><i>12</i>Any qubit can talk to any other</a></li><li><a href="concepts-14.html"><i>13</i>Fewer lasers: control from the chip</a></li><li><a href="concepts-15.html"><i>14</i>Linking separate traps with light</a></li><li><a href="concepts-16.html"><i>15</i>Speed vs memory: ions and chips compared</a></li><li><a href="concepts-17.html"><i>→</i>Where this leads</a></li><li><a href="concepts-18.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-19.html"><i></i>Sources for the numbers</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 5 of 15</span>
+<p class="kicker">Concepts</p>
+<h1>Ions line up into a crystal</h1>
+<p class="core"><b class="label">Core idea</b>Once they're cold, the ions push each other apart and settle into a neat line, and because they all push on each other, they move together like beads joined by springs.</p>
+<div class="prose">
+<p>Every ion carries the same positive charge, so they repel each other. The trap pushes them toward the middle while their repulsion pushes them apart. When they're cold, the two forces balance and the ions freeze into a straight line with a few micrometers between neighbors. Physicists call this an ion crystal, even though it's just a row of atoms in empty space.</p>
+<p>You can see it. Each ion scatters millions of photons a second from the cooling laser, so a camera looking down through a lens shows a row of bright dots, one per qubit. This is one of the few kinds of quantum computer where you can photograph every qubit.</p>
+<p>Because the ions push on each other, none of them can move alone. Nudge one and the whole line moves. The line has a set of shared motions, called modes. In the simplest, every ion sways the same way together. In the next, the line breathes in and out, with the ions at the ends moving the most. These shared motions are the wiring that two-qubit gates use (step 8).</p>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>If the line sways a million times a second, it breathes exactly √3 times faster, about 1.73 million times a second, however many ions are in it. Neighboring ions sit about 5 micrometers apart, around a twentieth of the width of a hair.</p></aside>
+<figure data-scene="drawing" data-drawing="fig-5" id="fig-5"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 262" role="img" aria-label="A camera view of eight ions. They start scattered and settle into a straight line as they cool. Then the line sways together and breathes in and out, showing its shared motions.">
+        <text class="lb" x="40" y="20" dominant-baseline="central">What the camera sees: each ion glows as it scatters laser light</text>
+        <rect class="f-sub" x="40" y="36" width="600" height="160" rx="8"/>
+        <g id="t5-ions"></g>
+        <text id="t5-mode" class="lb-s" x="40" y="222" dominant-baseline="central"></text>
+        <text id="t5-freq" class="lb-m" x="40" y="246" dominant-baseline="central"></text>
+      </svg></div></div></div></div><div class="ctrl"><button id="t5-melt" type="button">Melt and re-cool</button><button id="t5-sway" type="button">Sway together</button><button id="t5-breathe" type="button">Breathe</button></div>
+<ol class="script" hidden><li>The ions start in a line, then the chain shows its two simplest shared motions: swaying together, then breathing in and out.</li><li>Swaying together</li><li>Breathing in and out</li><li>Hot ions jiggle around the trap</li><li>As they cool, they settle into a line</li></ol>
+<figcaption><strong>What to watch.</strong> The ions start in a line, then the chain shows its two simplest shared motions: swaying together, then breathing in and out. Then it melts and re-cools, and the scattered ions settle back into a line. Use the buttons to pick a motion yourself.</figcaption></figure>
+<div class="pager"><a class="btn slab" href="concepts-5.html">Step 4: Laser cooling</a><a class="btn go slab" href="concepts-7.html">Step 6: Changing one qubit with a laser <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/trapped-ions.js?v=c36f5c38"></script>
+</body>
+</html>

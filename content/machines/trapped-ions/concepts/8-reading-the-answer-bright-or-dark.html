@@ -1,0 +1,37 @@
+---
+title: Reading the answer: bright or dark
+mark: 7
+stamp: Step 7 of 15
+group: Part 1 · How it works
+drawings: trapped-ions
+---
+
+<p class="core"><b class="label">Core idea</b>A laser makes ions in 1 glow and leaves ions in 0 dark, so reading the qubits means counting photons.</p>
+<div class="prose">
+<p>Reading a trapped-ion qubit is very direct. A laser tuned to just the right color makes the ion scatter light only if it's in state 1. An ion in 1 absorbs and re-emits photons over and over, so it glows brightly. An ion in 0 doesn't respond to that color at all, so it stays dark.</p>
+<p>A lens collects some of the light and sends it to a camera or to detectors that count single photons. Each ion gets its own count: plenty of photons means 1, and almost none means 0.</p>
+<p>The lens only catches a small share of the light, so a bright ion might deliver about 20 photons during the measurement, while a dark ion gives zero, or one from stray light. The two cases are easy to tell apart, which makes this readout very accurate. As with any quantum measurement, an ion in a 50/50 superposition is forced to choose, so it comes out bright or dark at random.</p>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>A measurement takes a few hundred microseconds. On Quantinuum's Helios, preparing and then reading a qubit goes wrong only about 5 times in 10,000.</p></aside>
+<figure data-drawing="fig-7" id="fig-7"><svg viewBox="0 0 680 372" role="img" aria-label="Six ions under a readout laser. Ions in state 1 glow and send photons to the camera, and ions in 0 stay dark. Below, a chart of photon counts from many shots shows dark ions near zero and bright ions around twenty.">
+        <rect class="f-panel s-line" x="40" y="12" width="600" height="28" rx="6" stroke-width="1"/>
+        <text class="lb" x="52" y="26" dominant-baseline="central">camera</text>
+        <rect class="f-sub" x="40" y="54" width="600" height="96" rx="8"/>
+        <g id="t7-ions"></g>
+        <g id="t7-ph"></g>
+        <g id="t7-txt"></g>
+        <text class="lb tc-ice" x="60" y="212" dominant-baseline="central">dark ions (0)</text>
+        <text class="lb tc-gold" x="379" y="212" text-anchor="middle" dominant-baseline="central">bright ions (1)</text>
+        <text id="t7-n" class="lb" x="640" y="212" text-anchor="end" dominant-baseline="central"></text>
+        <g id="t7-bars"></g>
+        <line class="s-ink3" x1="60" y1="330" x2="620" y2="330" stroke-width="1"/>
+        <line class="s-ink2" x1="106.7" y1="226" x2="106.7" y2="330" stroke-width="1" stroke-dasharray="4 3"/>
+        <text class="lb" x="112" y="234" dominant-baseline="central">threshold</text>
+        <text class="lb-m" x="67.8" y="346" text-anchor="middle" dominant-baseline="central">0</text>
+        <text class="lb-m" x="223.4" y="346" text-anchor="middle" dominant-baseline="central">10</text>
+        <text class="lb-m" x="379" y="346" text-anchor="middle" dominant-baseline="central">20</text>
+        <text class="lb-m" x="534.6" y="346" text-anchor="middle" dominant-baseline="central">30</text>
+        <text class="lb" x="620" y="364" text-anchor="end" dominant-baseline="central">photons counted in one shot</text>
+      </svg><div class="live"><span id="t7-status"></span> </div>
+<ol class="script" hidden><li>Six ions under a readout laser.</li><li>The readout laser is on. Bright ions send photons to the camera.</li><li>Result of this shot: 001001. Bright means 1, dark means 0.</li><li>The chart collects counts from many shots: dark ions pile up near zero, bright ions spread out around 20, and a wide gap sits between them.</li></ol>
+<figcaption><strong>What to watch.</strong> Ions in 1 glow and send photons up to the camera, while ions in 0 stay dark. The number under each ion is its photon count for this shot, and the bit below it is the result. The chart collects counts from many shots: dark ions pile up near zero, bright ions spread out around 20, and a wide gap sits between them.</figcaption></figure>

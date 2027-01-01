@@ -1,0 +1,39 @@
+---
+title: What swapping two halves does
+mark: 11
+stamp: Step 11 of 17
+group: Part 2 · Building and using one
+drawings: topological
+---
+
+<p class="core"><b class="label">Core idea</b>Swapping two Majorana halves turns the qubit by exactly a quarter turn. The angle is fixed by the swap itself, so it needs no calibration, but quarter turns alone can reach only a few special states.</p>
+<div class="prose">
+<p>Number the four halves 1 to 4, with 1 and 2 on the same wire. Swapping halves 1 and 2 turns the qubit a quarter turn around the vertical axis of its sphere, the axis that runs from 0 to 1. Swapping halves 2 and 3, which sit on different wires, turns it a quarter turn around a sideways axis. Combining the two kinds of swap gives other turns.</p>
+<p>In other qubits, a turn's angle comes from a pulse's length and strength, which drift and need calibrating. Here the angle comes from the swap itself, a topological fact, so it's exact. A slightly wobbly swap path gives the same quarter turn, just as a wobbly rubber band still goes around the peg once.</p>
+<p>The catch is the size of the turns. Quarter turns can move the state only among six points on the sphere, the two poles and four points on the equator. Gates made this way belong to what's called the Clifford group. They include the Hadamard gate and, with two qubits, the CNOT, and they can't reach any point in between.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why does swapping halves from different wires do something different?</p><p>Halves 1 and 2 hold one wire's parity together, so swapping them only changes the phase between 0 and 1. Halves 2 and 3 belong to different pairs, so swapping them mixes which pairs hold the odd electrons. That's the non-Abelian part, and it's why the order of swaps matters.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is the quarter turn really exact?</p><p>Exact in the ideal limit. Leftover coupling between halves, or a stray electron arriving mid-swap, adds error. The theory promises errors that shrink exponentially with distance and cold, and they never reach zero.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What about swapping halves 1 and 3, or 1 and 4?</p><p>Those give quarter turns around other axes, and each can be built from swaps of neighbors. However you choose the pairs, every swap of halves stays inside the Clifford group.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>A single qubit has 24 Clifford gates, counting gates that differ only by an overall phase as the same. Swaps of Majorana halves can make every one of them and nothing else.</p></aside>
+<figure data-drawing="fig-11" id="fig-11"><svg viewBox="0 0 680 310" role="img" aria-label="Left: four halves sit on four spots in a row, and a chosen pair trades places. Right: the qubit's state on a sphere moves a quarter turn with each swap, and it only ever lands on six marked points.">
+        <g id="t11-spots"></g>
+        <path id="t11-tr" class="s-violet" fill="none" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.6"/>
+        <circle id="t11-h0" class="f-violet" r="10"/>
+        <circle id="t11-h1" class="f-violet" r="10"/>
+        <circle id="t11-h2" class="f-violet" r="10"/>
+        <circle id="t11-h3" class="f-violet" r="10"/>
+        <text class="lb-xs" x="175" y="224" text-anchor="middle" dominant-baseline="central">halves on spots 1 and 2 start on one wire,</text>
+        <text class="lb-xs" x="175" y="240" text-anchor="middle" dominant-baseline="central">and those on spots 3 and 4 on the other</text>
+        <circle class="f-panel s-ink3" cx="512" cy="146" r="96" stroke-width="1"/>
+        <ellipse class="s-line" cx="512" cy="146" rx="96" ry="30" fill="none" stroke-width="1"/>
+        <line class="s-line" x1="512" y1="50" x2="512" y2="242" stroke-width="1" stroke-dasharray="3 3"/>
+        <g id="t11-pts"></g>
+        <line id="t11-arr" class="s-violet" stroke-width="3" stroke-linecap="round"/>
+        <circle id="t11-tip" class="f-violet" r="5.5"/>
+        <circle class="f-violet" cx="512" cy="146" r="3"/>
+        <text id="t11-r1" class="lb-s" x="30" y="274" dominant-baseline="central"></text>
+        <text id="t11-r2" class="lb" x="30" y="296" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><button id="t11-s12" type="button">Swap 1 and 2</button><button id="t11-s23" type="button">Swap 2 and 3</button></div>
+<ol class="script" hidden><li>Press a swap button, or the arrows.</li><li>Swapping spots 2 and 3 turns it a quarter turn around a sideways axis.</li><li>Swapping spots 1 and 2 turns the state a quarter turn around the vertical axis.</li><li>Swapping spots 2 and 3 turns it a quarter turn around a sideways axis.</li><li>However you combine them, the state lands only on the six marked points.</li></ol>
+<figcaption><strong>What to watch.</strong> Press a swap button, or the arrows. The chosen halves trade places, and the state on the sphere moves a quarter turn. A swap of 1 and 2 turns it around the vertical axis, and a swap of 2 and 3 turns it around a sideways one. However you combine them, the state lands only on the six marked points.</figcaption></figure>

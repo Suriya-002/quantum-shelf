@@ -1,0 +1,26 @@
+---
+title: Changing qubits with microwaves and light
+mark: 6
+stamp: Step 6 of 17
+group: Part 1 · How it works
+drawings: neutral-atoms
+---
+
+<p class="core"><b class="label">Core idea</b>A microwave pulse turns every qubit at once. To change only some of them, the machine shines extra light on the atoms it wants to skip, or aims focused lasers at the ones it wants to change.</p>
+<div class="prose">
+<p>A single-qubit gate works as on the other platforms. Picture the qubit's state as an arrow, with straight up meaning 0 and straight down meaning 1. A pulse at the qubit's frequency turns the arrow, and the pulse's length sets how far. A π pulse flips 0 into 1, and a π/2 pulse turns it halfway, into a 50/50 superposition.</p>
+<p>For rubidium, that pulse can be a 6.8 GHz microwave, the same kind of signal a superconducting chip uses. A 6.8 GHz microwave has a wavelength of about 4 centimeters, though, so it can't be focused onto one atom a few micrometers wide. It bathes the whole array, and every atom turns together.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Can't you just aim the microwave at one atom?</p><p>No. A wave can't be squeezed into a spot much smaller than its own wavelength, and this one is about 4 centimeters long, nearly ten thousand times wider than the gap between atoms. Light has a wavelength under a micrometer and can be focused that tightly, which is why control of individual atoms uses lasers.</p></aside>
+<p>To pick out individual atoms, machines use focused laser beams. One way is to shine a beam on the atoms that should be skipped. The extra light shifts their levels slightly, so the microwave no longer matches their frequency and passes them by. The other way is to aim a pair of laser beams at just the atoms that should change, so together they act like a microwave delivered to one spot, the same trick the ion machines use.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Can a laser beam hit one atom without hitting its neighbors?</p><p>Mostly. A focused beam is a micrometer or two wide and the atoms sit several micrometers apart, so a neighbor only catches the faint edge of the beam. That faint edge still causes small errors, called crosstalk, and machines measure and correct for it.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Does every atom get exactly the same turn from a pulse that covers the whole array?</p><p>Not quite. The microwave or laser is slightly stronger in some parts of the array than others, so atoms near the edge may turn a little less than atoms in the middle. Machines map these differences and adjust the pulses, or use pulse shapes that tolerate small differences.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Single-qubit gates take from about a microsecond to tens of microseconds. In Caltech's 6,100-atom array they were about 99.98% accurate, or 1 error in 5,000.</p></aside>
+<figure data-drawing="fig-6" id="fig-6"><svg viewBox="0 0 680 316" role="img" aria-label="Six atoms in a row, each with an arrow showing its qubit state. A microwave pulse across the top turns every arrow at once. A green beam on an atom shifts its levels so the microwave skips it.">
+        <path id="n6-wave" class="s-ice" fill="none" stroke-width="2" opacity="0"/>
+        <text class="lb" x="40" y="14" dominant-baseline="central">microwave pulse: reaches every atom</text>
+        <g id="n6-static"></g>
+        <g id="n6-beams"></g>
+      </svg><div class="ctrl"><button id="n6-flip" type="button">Flip with a microwave pulse</button><button id="n6-half" type="button">Half turn on all</button><button id="n6-reset" type="button">Reset</button></div><div class="live"><span id="n6-status"></span> </div>
+<ol class="script" hidden><li>All six atoms start in 0. Chance of reading 1: atom 1 0%, atom 2 0%, atom 3 0%, atom 4 0%, atom 5 0%, atom 6 0%.</li><li>Green beams shine on atoms 2 and 5, shifting their levels. Chance of reading 1: atom 1 0%, atom 2 0%, atom 3 0%, atom 4 0%, atom 5 0%, atom 6 0%.</li><li>The microwave flips every atom except the ones under a green beam. Chance of reading 1: atom 1 100%, atom 2 0%, atom 3 100%, atom 4 100%, atom 5 0%, atom 6 100%.</li><li>The green beams switch off. Chance of reading 1: atom 1 100%, atom 2 0%, atom 3 100%, atom 4 100%, atom 5 0%, atom 6 100%.</li><li>A half-turn pulse turns every atom halfway, into 50/50 superpositions. Chance of reading 1: atom 1 50%, atom 2 50%, atom 3 50%, atom 4 50%, atom 5 50%, atom 6 50%.</li></ol>
+<figcaption><strong>What to watch.</strong> A microwave pulse (blue) reaches every atom and turns all their arrows together. Tap an atom to shine a green beam on it. That atom's levels shift, and the next pulse skips it. The arrows run a short demo.</figcaption></figure>

@@ -1,0 +1,33 @@
+---
+title: Any qubit can talk to any other
+mark: 12
+stamp: Step 12 of 15
+group: Part 2 · Going deeper
+drawings: trapped-ions
+---
+
+<p class="core"><b class="label">Core idea</b>On a superconducting chip, qubits only talk to their neighbors. In an ion trap, any two ions can be entangled directly, which saves a lot of extra gates.</p>
+<div class="prose">
+<p>On a superconducting chip, a gate between distant qubits first needs a chain of SWAP gates to bring their information next to each other (step 12 of the superconducting guide). In an ion chain, every ion shares the same motion, so a gate between the first and last ions works the same way as one between neighbors. Machines that move ions, like Helios, get the same effect by bringing any two ions together.</p>
+<p>Engineers call this all-to-all connectivity. It means fewer gates, so fewer chances for errors, and it makes room for error-correcting codes that need links between distant qubits.</p>
+<p>It has limits. In long chains, gates between far-apart ions get harder to tune, and moving ions takes time. But no extra SWAP gates are needed.</p>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>In the example below, a CNOT between opposite corners of a small superconducting grid needs 7 two-qubit gates: two SWAPs of 3 gates each, plus 1 for the CNOT itself. In the ion chain, the same CNOT takes a single two-qubit gate.</p></aside>
+<figure data-drawing="fig-12" id="fig-12"><svg viewBox="0 0 680 280" role="img" aria-label="Left: a grid of six superconducting qubits where qubit A's information hops along with two SWAPs before it can reach B, costing seven two-qubit gates. Right: a chain of six ions where A and B are entangled directly with one gate.">
+        <text class="lb-s" x="175" y="20" text-anchor="middle" dominant-baseline="central">Superconducting chip: neighbors only</text>
+        <text class="lb-s" x="510" y="20" text-anchor="middle" dominant-baseline="central">Ion chain: any pair</text>
+        <g id="t12-edges"></g>
+        <g id="t12-qs"></g>
+        <g id="t12-tb" transform="translate(265 190)"><circle r="12" class="f-t01"/><text class="lb-s on-metal" text-anchor="middle" dominant-baseline="central">B</text></g>
+        <g id="t12-ta" transform="translate(85 100)"><circle r="12" class="f-gold"/><text class="lb-s on-metal" text-anchor="middle" dominant-baseline="central">A</text></g>
+        <path id="t12-arc" class="s-heat" d="M390 156 Q510 60 630 156" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+        <line class="s-line" x1="390" y1="170" x2="630" y2="170" stroke-width="2"/>
+        <circle class="f-gold" cx="390" cy="170" r="12"/><text class="lb-s on-metal" x="390" y="170" text-anchor="middle" dominant-baseline="central">A</text>
+        <circle class="f-dot" cx="438" cy="170" r="9"/><circle class="f-dot" cx="486" cy="170" r="9"/><circle class="f-dot" cx="534" cy="170" r="9"/><circle class="f-dot" cx="582" cy="170" r="9"/>
+        <circle class="f-t01" cx="630" cy="170" r="12"/><text class="lb-s on-metal" x="630" y="170" text-anchor="middle" dominant-baseline="central">B</text>
+        <text class="lb" x="510" y="206" text-anchor="middle" dominant-baseline="central">all six ions share the same motion</text>
+        <text id="t12-cL" class="lb-s" x="40" y="258" dominant-baseline="central">Two-qubit gates used: 0</text>
+        <text id="t12-cR" class="lb-s" x="390" y="258" dominant-baseline="central">Two-qubit gates used: 0</text>
+      </svg><div class="live"><span id="t12-status"></span> </div>
+<ol class="script" hidden><li>Both machines need a CNOT between qubit A and qubit B.</li><li>Chip: SWAP gates walk A across the grid. Ions: the gate runs directly.</li><li>Chip: 7 two-qubit gates. Ion chain: 1.</li></ol>
+<figcaption><strong>What to watch.</strong> Both machines need a CNOT between A and B. On the chip, A's information hops across the grid with two SWAPs until it sits next to B, and the counter climbs to 7. In the ion chain, the gate runs directly through the shared motion, and the counter stops at 1.</figcaption></figure>

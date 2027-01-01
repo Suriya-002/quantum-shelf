@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What swapping two halves does · Topological · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../" data-lesson="Topological, Step 11: What swapping two halves does" data-path="machines/topological/concepts-12.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Topological</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Topological</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · The idea</li><li><a href="concepts-1.html"><i>0</i>The whole machine at a glance</a></li><li><a href="concepts-2.html"><i>1</i>Store a bit where noise can't reach it</a></li><li><a href="concepts-3.html"><i>2</i>What "topological" means</a></li><li><a href="concepts-4.html"><i>3</i>Anyons, particles that remember swaps</a></li><li><a href="concepts-5.html"><i>4</i>Half an electron at each end of a wire</a></li><li><a href="concepts-6.html"><i>5</i>The recipe for a Majorana wire</a></li><li><a href="concepts-7.html"><i>6</i>A chain of paired halves</a></li><li><a href="concepts-8.html"><i>7</i>Stray electrons, the weak spot</a></li><li class="heads">Part 2 · Building and using one</li><li><a href="concepts-9.html"><i>8</i>Four halves make one qubit</a></li><li><a href="concepts-10.html"><i>9</i>Reading the even-or-odd count</a></li><li><a href="concepts-11.html"><i>10</i>Two lifetimes, X and Z</a></li><li><a href="concepts-12.html" aria-current="true"><i>11</i>What swapping two halves does</a></li><li><a href="concepts-13.html"><i>12</i>Swapping by measuring</a></li><li><a href="concepts-14.html"><i>13</i>The gate swaps can't make</a></li><li><a href="concepts-15.html"><i>14</i>Why it's so hard to prove</a></li><li><a href="concepts-16.html"><i>15</i>Other routes to topological protection</a></li><li><a href="concepts-17.html"><i>16</i>Microsoft's plan to scale</a></li><li><a href="concepts-18.html"><i>17</i>Six kinds of quantum computer compared</a></li><li><a href="concepts-19.html"><i>→</i>Where this leads</a></li><li><a href="concepts-20.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-21.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-22.html"><i></i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="index.html#tools"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 11 of 17</span>
+<p class="kicker">Concepts</p>
+<h1>What swapping two halves does</h1>
+<p class="core"><b class="label">Core idea</b>Swapping two Majorana halves turns the qubit by exactly a quarter turn. The angle is fixed by the swap itself, so it needs no calibration, but quarter turns alone can reach only a few special states.</p>
+<div class="prose">
+<p>Number the four halves 1 to 4, with 1 and 2 on the same wire. Swapping halves 1 and 2 turns the qubit a quarter turn around the vertical axis of its sphere, the axis that runs from 0 to 1. Swapping halves 2 and 3, which sit on different wires, turns it a quarter turn around a sideways axis. Combining the two kinds of swap gives other turns.</p>
+<p>In other qubits, a turn's angle comes from a pulse's length and strength, which drift and need calibrating. Here the angle comes from the swap itself, a topological fact, so it's exact. A slightly wobbly swap path gives the same quarter turn, just as a wobbly rubber band still goes around the peg once.</p>
+<p>The catch is the size of the turns. Quarter turns can move the state only among six points on the sphere, the two poles and four points on the equator. Gates made this way belong to what's called the Clifford group. They include the Hadamard gate and, with two qubits, the CNOT, and they can't reach any point in between.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why does swapping halves from different wires do something different?</p><p>Halves 1 and 2 hold one wire's parity together, so swapping them only changes the phase between 0 and 1. Halves 2 and 3 belong to different pairs, so swapping them mixes which pairs hold the odd electrons. That's the non-Abelian part, and it's why the order of swaps matters.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is the quarter turn really exact?</p><p>Exact in the ideal limit. Leftover coupling between halves, or a stray electron arriving mid-swap, adds error. The theory promises errors that shrink exponentially with distance and cold, and they never reach zero.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What about swapping halves 1 and 3, or 1 and 4?</p><p>Those give quarter turns around other axes, and each can be built from swaps of neighbors. However you choose the pairs, every swap of halves stays inside the Clifford group.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>A single qubit has 24 Clifford gates, counting gates that differ only by an overall phase as the same. Swaps of Majorana halves can make every one of them and nothing else.</p></aside>
+<figure data-scene="drawing" data-drawing="fig-11" id="fig-11"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 310" role="img" aria-label="Left: four halves sit on four spots in a row, and a chosen pair trades places. Right: the qubit's state on a sphere moves a quarter turn with each swap, and it only ever lands on six marked points.">
+        <g id="t11-spots"></g>
+        <path id="t11-tr" class="s-violet" fill="none" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.6"/>
+        <circle id="t11-h0" class="f-violet" r="10"/>
+        <circle id="t11-h1" class="f-violet" r="10"/>
+        <circle id="t11-h2" class="f-violet" r="10"/>
+        <circle id="t11-h3" class="f-violet" r="10"/>
+        <text class="lb-xs" x="175" y="224" text-anchor="middle" dominant-baseline="central">halves on spots 1 and 2 start on one wire,</text>
+        <text class="lb-xs" x="175" y="240" text-anchor="middle" dominant-baseline="central">and those on spots 3 and 4 on the other</text>
+        <circle class="f-panel s-ink3" cx="512" cy="146" r="96" stroke-width="1"/>
+        <ellipse class="s-line" cx="512" cy="146" rx="96" ry="30" fill="none" stroke-width="1"/>
+        <line class="s-line" x1="512" y1="50" x2="512" y2="242" stroke-width="1" stroke-dasharray="3 3"/>
+        <g id="t11-pts"></g>
+        <line id="t11-arr" class="s-violet" stroke-width="3" stroke-linecap="round"/>
+        <circle id="t11-tip" class="f-violet" r="5.5"/>
+        <circle class="f-violet" cx="512" cy="146" r="3"/>
+        <text id="t11-r1" class="lb-s" x="30" y="274" dominant-baseline="central"></text>
+        <text id="t11-r2" class="lb" x="30" y="296" dominant-baseline="central"></text>
+      </svg></div></div></div></div><div class="ctrl"><button id="t11-s12" type="button">Swap 1 and 2</button><button id="t11-s23" type="button">Swap 2 and 3</button></div>
+<ol class="script" hidden><li>Press a swap button, or the arrows.</li><li>Swapping spots 2 and 3 turns it a quarter turn around a sideways axis.</li><li>Swapping spots 1 and 2 turns the state a quarter turn around the vertical axis.</li><li>Swapping spots 2 and 3 turns it a quarter turn around a sideways axis.</li><li>However you combine them, the state lands only on the six marked points.</li></ol>
+<figcaption><strong>What to watch.</strong> Press a swap button, or the arrows. The chosen halves trade places, and the state on the sphere moves a quarter turn. A swap of 1 and 2 turns it around the vertical axis, and a swap of 2 and 3 turns it around a sideways one. However you combine them, the state lands only on the six marked points.</figcaption></figure>
+<div class="pager"><a class="btn slab" href="concepts-11.html">Step 10: Two lifetimes</a><a class="btn go slab" href="concepts-13.html">Step 12: Swapping by measuring <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/topological.js?v=430b1cf9"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+---
+title: Boson sampling, a race photons already ran
+mark: 15
+stamp: Step 15 of 17
+group: Part 2 · Going deeper
+drawings: photons
+---
+
+<p class="core"><b class="label">Core idea</b>The first time photons beat supercomputers, they ran a task with no practical use. Boson sampling sends identical photons through a big maze of beam splitters and records where they come out, and predicting those patterns is believed to be extremely hard for ordinary computers.</p>
+<div class="prose">
+<p>In 2011, the computer scientists Scott Aaronson and Alex Arkhipov proposed a test for quantum hardware. Send identical photons into a large, random network of beam splitters and record where they come out. Each photon takes every path at once, and all those paths interfere, as two photons did in step 8, only with many photons and many outputs.</p>
+<p>The odds of each output pattern depend on a quantity called a permanent, and the best known ways of calculating permanents take exponentially longer as photons are added. The photonic machine calculates nothing. It just runs, and each run hands you one pattern drawn from those odds. Producing patterns with the right odds is the whole task, and for big enough versions, ordinary computers can't keep up.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">If it beats supercomputers, why isn't it useful?</p><p>The task is a test, not a problem anyone needed solved. Sampling patterns from a random maze has no known practical use, and the machine can't run other programs. Its value is evidence that carefully controlled quantum light can do something ordinary computers struggle with.</p></aside>
+<p>China's Jiuzhang machines first claimed this kind of advantage in 2020. Xanadu's Borealis followed in 2022, sending its light through loops of fiber instead of a fixed maze. In 2026, Jiuzhang 4.0 detected up to 3,050 photons in a single run.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">If no computer can predict the result, how does anyone know it worked?</p><p>Teams check smaller versions that ordinary computers can still simulate, then run statistical tests on the big ones. One test checks that the patterns match identical photons better than photons that could be told apart. The animation shows that difference on a small scale.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Couldn't a clever ordinary algorithm catch up?</p><p>It has happened. Several earlier claims were later matched by better methods on ordinary computers, which took advantage of lost photons and other imperfections. Each new machine raises the bar, and the debate goes on.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Do the record-setting machines use single photons?</p><p>No. Jiuzhang and Borealis use squeezed light, a kind of light whose photons appear in pairs, which is easier to produce in large numbers. Their task, called Gaussian boson sampling, is a close cousin of the original.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Jiuzhang 4.0 spread its photons across 8,176 outputs and took 25 microseconds per sample. Its team estimates that the fastest supercomputers would need more than 10<sup>42</sup> years for the same task.</p></aside>
+<figure data-drawing="fig-15" id="fig-15"><svg viewBox="0 0 680 376" role="img" aria-label="Three photons enter a maze of beam splitters with six outputs. Their light spreads through every path, and three clicks appear at the detectors. Each run's pattern is logged on the right. Bars at the bottom count how often each of the 56 possible patterns comes up, with ticks marking the odds worked out with permanents for identical photons and for photons that can be told apart.">
+        <text class="lb" x="40" y="22" dominant-baseline="central">3 photons in, a random maze, 6 outputs</text>
+        <g id="p15-maze"></g>
+        <g id="p15-wash"></g>
+        <g id="p15-ph"></g>
+        <g id="p15-det"></g>
+        <text class="lb-s" x="410" y="46" dominant-baseline="central">Last 6 runs</text>
+        <text class="lb-xs" x="410" y="64" dominant-baseline="central">photons at each output, top to bottom</text>
+        <g id="p15-log"></g>
+        <text id="p15-b1" class="lb-s" x="410" y="212" dominant-baseline="central"></text>
+        <text id="p15-b2" class="lb" x="410" y="232" dominant-baseline="central"></text>
+        <text class="lb" x="40" y="250" dominant-baseline="central">How often each pattern has come up</text>
+        <text id="p15-n" class="lb-m" x="640" y="250" text-anchor="end" dominant-baseline="central"></text>
+        <rect class="f-gold" x="40" y="263" width="10" height="10" rx="2"/><text class="lb-xs" x="56" y="268" dominant-baseline="central">runs so far</text>
+        <line class="s-violet" x1="150" y1="268" x2="164" y2="268" stroke-width="2.5"/><text class="lb-xs" x="170" y="268" dominant-baseline="central">odds for identical photons</text>
+        <line class="s-ink2" x1="330" y1="268" x2="344" y2="268" stroke-width="2.5" stroke-dasharray="3 2"/><text class="lb-xs" x="350" y="268" dominant-baseline="central">odds if they could be told apart</text>
+        <g id="p15-hist"></g>
+        <line class="s-ink3" x1="40" y1="346" x2="640" y2="346" stroke-width="1"/>
+        <text class="lb-xs" x="40" y="362" dominant-baseline="central">all 56 possible patterns, the likeliest for identical photons first</text>
+      </svg><div class="ctrl"><button aria-pressed="true" id="p15-id" type="button">Identical photons</button><button aria-pressed="false" id="p15-di" type="button">Photons that can be told apart</button></div>
+<ol class="script" hidden><li>Three photons enter a maze of beam splitters with six outputs.</li><li>Their light spreads through every path, and three clicks appear at the detectors.</li><li>Each run's pattern is logged on the right. Bars at the bottom count how often each of the 56 possible patterns comes up, with ticks marking the odds worked out with permanents for identical photons and for photons that can be told apart.</li><li>Switch to photons that can be told apart and the bars drift to the dashed ticks, because their paths no longer interfere.</li></ol>
+<figcaption><strong>What to watch.</strong> Three identical photons (gold) enter a maze of beam splitters (purple boxes), their light spreads through every path, and three clicks come out. Each run gives one pattern, logged on the right. The bars count how often each of the 56 possible patterns has come up, and the ticks show the odds worked out with permanents. Switch to photons that can be told apart and the bars drift to the dashed ticks, because their paths no longer interfere. The maze is one fixed random example.</figcaption></figure>

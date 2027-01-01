@@ -1,0 +1,36 @@
+---
+title: A barrier you can raise and lower
+mark: 8
+stamp: Step 8 of 15
+group: The flux qubit, part 2 · Thousands on one chip
+drawings: flux-qubit
+---
+
+<section class="partline" id="part-2">
+<p class="eyebrow">Part 2</p>
+<h2 id="h-p2">Thousands on one chip</h2>
+<p class="lede">One loop is physics. A D-Wave chip puts thousands of them together, along with the circuits that program and read them, inside a refrigerator far colder than deep space. These steps follow how that's done.</p>
+</section>
+<p class="core"><b class="label">Core idea</b>D-Wave's qubits replace the single junction with a small loop holding two junctions. The flux through that small loop sets how strong the pair acts together, and so how tall the hump is. Sweeping that flux is the anneal.</p>
+<div class="prose">
+<p>Two junctions side by side in a small loop act like one junction whose critical current depends on the small loop's flux. With no flux in it, the two currents add. With half a flux quantum, they cancel. In between, the combined critical current follows |cos(π Φ<sub>ccjj</sub> / Φ₀)|, where Φ<sub>ccjj</sub> is the small loop's flux.</p>
+<p>Since β depends on the critical current, tuning the small loop tunes β, and with it the hump and Δ. Every qubit's small loop is driven from shared annealing lines, so one signal raises all the humps together. That's s running from 0 to 1 in the annealing guide.</p>
+<p>D-Wave's design nests two such pairs inside each other, a compound of compound junctions, so tiny differences between junctions can be balanced after manufacturing. A second on-chip tuner adjusts each loop's inductance, so qubits that came out slightly different can be brought to matching values.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why don't these numbers match the annealing guide's A and B?</p><p>The figure uses a simplified model, one loop with one tunable junction, built from D-Wave's published values. The real qubit has more loops, and the path its small-loop flux takes during an anneal is calibrated, so it isn't a straight line from start to end. D-Wave measures A(s) and B(s) on each chip and publishes them, and those are the numbers to rely on.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Can one qubit anneal on a different schedule from the rest?</p><p>Partly. D-Wave lets users shift individual qubits' small-loop flux by a small amount, called an anneal offset, so those qubits freeze a little earlier or later than the others.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the two junctions in the small loop aren't identical?</p><p>Then their currents never fully cancel, and the hump can't be tuned over its full range. Balancing that mismatch is the job of the second pair of junctions.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>On one Advantage processor, the small-loop flux moves only from −0.621 to −0.717 flux quanta over a whole anneal. In the figure's model, that small change raises the hump from nothing to about 116 GHz and cuts Δ by about ten orders of magnitude.</p></aside>
+<figure data-drawing="fig-8" id="fig-8"><svg viewBox="0 0 680 300" role="img" aria-label="On the left, a circuit sketch of a qubit loop whose junction is replaced by a small loop with two junctions, threaded by flux from an annealing line. On the right, the qubit's energy against phase with its lowest levels. A slider moves the small loop's flux from minus 0.621 to minus 0.717 flux quanta, and the curve goes from one valley to two valleys separated by a tall hump.">
+        <rect class="f-panel s-line" x="16" y="12" width="262" height="228" rx="10" stroke-width="1"/>
+        <g id="a8-sch"></g>
+        <g id="a8-ax"></g>
+        <path id="a8-u" class="s-ink2" fill="none" stroke-width="2.5" stroke-linejoin="round"/>
+        <g id="a8-lv"></g>
+        <text class="lb-xs" x="324" y="26" dominant-baseline="central">energy (GHz) and lowest levels</text>
+        <text class="lb-xs" x="480" y="240" text-anchor="middle" dominant-baseline="central">phase, counted from the middle</text>
+        <text id="a8-r1" class="lb-s" x="30" y="264" dominant-baseline="central"></text>
+        <text id="a8-r2" class="lb" x="30" y="286" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="a8-v">Small-loop flux</label><input id="a8-v" max="48" min="0" step="1" type="range" value="24"/><output for="a8-v" id="a8-out">−0.669 Φ₀</output></div>
+<ol class="script" hidden><li>On the left, a circuit sketch of a qubit loop whose junction is replaced by a small loop with two junctions, threaded by flux from an annealing line.</li><li>The single valley splits and the hump climbs.</li><li>Meanwhile the two lowest levels (purple) squeeze together until they look like one line, which means Δ has become tiny. The orange line is the next level up.</li></ol>
+<figcaption><strong>What to watch.</strong> Drag the small-loop flux from the start of an anneal (left end) to the end (right end), or press the arrows. The single valley splits and the hump climbs. Meanwhile the two lowest levels (purple) squeeze together until they look like one line, which means Δ has become tiny. The orange line is the next level up. The shapes come from a simplified one-loop model built from D-Wave's published circuit values, and the vertical scale zooms to fit.</figcaption></figure>

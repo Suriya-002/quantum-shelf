@@ -1,0 +1,152 @@
+---
+title: Deriving P ≈ e<sup>−2κd</sup>
+lesson: Quantum tunneling
+drawings: superconducting/kit superconducting/l5
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip odd big"><span><i>P</i> ≈ e<sup>−2<i>κd</i></sup>,&nbsp;&nbsp;&nbsp; <i>κ</i> = <span class="fr"><span><span class="sq"><span>2<i>m</i>(<i>V</i> − <i>E</i>)</span></span></span><span><i>ħ</i></span></span></span></div>
+<p class="label">On the board</p>
+<p>We start from two rules of quantum physics, taken as given, and from the power rules of doc 1. Every step makes one small move.</p>
+<h2 class="heads">Part A · A ball and a wave</h2>
+<h2>Step 1 · A ball needs enough energy to get over</h2>
+<p>Think of the wall as a hill of energy. To stand on top of it, a particle needs an energy V, which we call the wall's height. Our particle has a smaller energy, E. A ball like that rolls up as far as its energy allows, then stops and rolls back. It never reaches the far side. We call the difference V − E the shortfall, meaning how much energy the particle is short of the top.</p>
+<div class="slip" id="r-1"><span>shortfall = <i>V</i> − <i>E</i>,&nbsp;&nbsp; and for a ball the chance of getting past is 0</span><b>(1)</b></div>
+<p>Energies this small are measured in electron-volts, eV. One electron-volt is 1.602 × 10⁻¹⁹ J, the energy one electron gains crossing a 1 volt battery.</p>
+<h2>Step 2 · A particle travels as a wave</h2>
+<p>An electron is different. It travels as a wave. We write the size of the wave at a spot as ψ, the Greek letter psi (say "sigh"). Where the wave is big, the electron is likely to be found, and where it is small, it is rarely found. The rule of quantum physics is that the chance goes with the size squared. Every experiment so far agrees with it, and we take it as given. Comparing two spots A and B, it reads</p>
+<div class="slip odd" id="r-2"><span><span class="fr"><span>chance of finding it at B</span><span>chance of finding it at A</span></span> = <span class="br">(</span><span class="fr"><span><i>ψ</i><sub>B</sub></span><span><i>ψ</i><sub>A</sub></span></span><span class="br">)</span><sup>2</sup></span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> If the wave at B is half its size at A, the electron turns up at B a quarter as often, because (½)² = ½ × ½ = ¼.</p>
+<figure data-drawing="fig-L5-s1" id="fig-L5-s1"><p class="fig-tag">Picture for steps 1 and 2</p>
+<svg viewBox="0 0 680 230" role="img" aria-label="An orange wall whose top is higher than the particle's energy line. In the ball view, a gold ball rolls to the wall and bounces back every time. In the wave view, a blue wave leaks into the wall and shrinks, and a smaller wave continues on the far side."><g id="L5s1-g"></g></svg><div class="ctrl"><span class="grp"><button aria-pressed="true" id="L5s1-b0" type="button">A ball</button><button aria-pressed="false" id="L5s1-b1" type="button">A wave</button></span></div><div class="live"><b id="L5s1-r1"></b> <span id="L5s1-r2"></span> </div>
+<ol class="script" hidden><li>An orange wall whose top is higher than the particle's energy line.</li><li><b>A ball with too little energy bounces back every time.</b> Its energy line is below the top of the wall, so its chance of getting past is exactly 0.</li><li><b>A wave leaks into the wall and shrinks as it goes.</b> A small piece is still left at the far side, and it keeps going. Its size, squared, gives the chance that the particle turns up there.</li></ol>
+</figure>
+<h2 class="heads">Part B · Inside the wall</h2>
+<h2>Step 3 · Inside, the wave keeps the same share every step</h2>
+<p>The wave equation of quantum physics (Step 6 names it) says what happens when a wave meets a wall too high to climb. Most of the wave bounces back. The part that goes in stops wiggling and fades, in a very regular way. Cut the wall into equal thin slices. Each slice keeps the same share of whatever size arrives at it. For an electron 1 eV short of the top, each 0.1 nm keeps about 0.6 of the size. Calling the share r, after n slices the size is</p>
+<div class="slip" id="r-3"><span><i>ψ</i> = <i>ψ</i><sub>0</sub> × <i>r</i><sup><i>n</i></sup></span><b>(3)</b></div>
+<p>Here ψ₀ (say "psi nought") is the size at the wall's front face, and r<sup>n</sup> means r multiplied by itself n times.</p>
+<p class="chk"><b>Check with numbers.</b> Start at size 1. The slices leave 0.6, then 0.6 × 0.6 = 0.36, then 0.216, then 0.13, then 0.078 after 0.5 nm. In one go, 0.6⁵ = 0.078 ✔</p>
+<figure data-drawing="fig-L5-s3" id="fig-L5-s3"><p class="fig-tag">Picture for step 3</p>
+<svg viewBox="0 0 680 260" role="img" aria-label="The inside of a wall cut into slices 0.1 nanometers thick. Bars show the size of the wave at each slice, 1, 0.6, 0.36, 0.216, 0.13 and 0.078, each one 0.6 times the one before. At the end a smooth curve passes through the tops of all the bars."><g id="L5s3-g"></g></svg><div class="live"><b id="L5s3-r1"></b> <span id="L5s3-r2"></span> </div>
+<ol class="script" hidden><li><b>The wave arrives at the wall’s front face with size 1.</b> We cut the wall into slices 0.1 nm thick and follow the size through them.</li><li><b>After the first 0.1 nm the size is 0.6.</b> This slice keeps 0.6 of the size that reached it. That is the share for an electron 1 eV short of the top.</li><li><b>The next slice keeps 0.6 again, 0.6 × 0.6 = 0.36.</b> Each slice keeps the same share of whatever reaches it, so the bars shrink by the same factor at every step.</li><li><b>Another slice, 0.36 × 0.6 = 0.216 after 0.3 nm.</b> Taking away the same share each time makes the drops smaller and smaller, and the size never quite reaches 0.</li><li><b>Two more slices leave 0.13, then 0.078.</b> After 5 slices the size is 0.6⁵ = 0.078. That is rule (3), ψ = ψ₀ × rⁿ.</li><li><b>One smooth curve passes through every bar top.</b> Keeping the same share for every equal step gives the shape of e to a minus power, as Step 4 shows.</li></ol>
+</figure>
+<h2>Step 4 · The same share every step is a power of e</h2>
+<p>Doc 1, Toolkit A5 (the number e), showed that losing the same share again and again gives e to a minus power. Here is the same idea in two small moves. First, any share r between 0 and 1 can be written as e to a minus power, because e<sup>−y</sup> slides smoothly from 1 down toward 0 as y grows. For r = 0.6 the power is ln(1 ÷ 0.6) = 0.51, using ln from <a href="maths-3.html">Lesson 3</a>, which undoes e to a power. As a check, e<sup>−0.51</sup> = 0.600. So we write the share kept by a slice of thickness s as</p>
+<div class="slip odd"><span><i>r</i> = e<sup>−<i>κs</i></sup></span></div>
+<p>The new letter κ, the Greek letter kappa, is the fade rate. A big κ means the wave fades fast. Its unit is "per nanometer", so that κ × s is a plain number.</p>
+<p>Second, at a depth x into the wall there are n = x ÷ s slices. Put r = e<sup>−κs</sup> and n = x ÷ s into (3). Then use the power-of-a-power rule (a<sup>m</sup>)<sup>n</sup> = a<sup>m × n</sup> from doc 1, Toolkit A2 (powers).</p>
+<div class="slip"><span><i>ψ</i> = <i>ψ</i><sub>0</sub> × <span class="br">(</span>e<sup>−<i>κs</i></sup><span class="br">)</span><sup><i>x</i>/<i>s</i></sup> = <i>ψ</i><sub>0</sub> × e<sup>−<i>κs</i> × <i>x</i>/<i>s</i></sup></span></div>
+<p>The slice thickness s is on top and on the bottom, so it cancels. The answer doesn't care how thin we cut the slices.</p>
+<div class="slip odd big" id="r-4"><span><i>ψ</i> = <i>ψ</i><sub>0</sub> e<sup>−<i>κx</i></sup></span><b>(4)</b></div>
+<p class="chk"><b>Check with numbers.</b> Slices of s = 0.1 nm with κs = 0.51 give κ = 0.51 ÷ 0.1 = 5.1 per nm. At x = 0.5 nm, (4) gives e<sup>−5.1 × 0.5</sup> = e<sup>−2.55</sup> = 0.078, the same as 0.6⁵ = 0.078 from Step 3 ✔</p>
+<h2>Step 5 · The chance is the size squared, so a 2 appears</h2>
+<p>At the far side of a wall of thickness d, the depth is x = d, so by (4) the size there is ψ₀e<sup>−κd</sup>. By (2), the chance of turning up there, compared with arriving at the front, is the size ratio squared. Call it P, the chance of getting through.</p>
+<div class="slip"><span><i>P</i> = <span class="br">(</span><span class="fr"><span><i>ψ</i><sub>0</sub> e<sup>−<i>κd</i></sup></span><span><i>ψ</i><sub>0</sub></span></span><span class="br">)</span><sup>2</sup> = <span class="br">(</span>e<sup>−<i>κd</i></sup><span class="br">)</span><sup>2</sup> = e<sup>−<i>κd</i> × 2</sup></span></div>
+<p>The ψ₀ on top and bottom cancels, and the power-of-a-power rule turns the square into a 2 in the power.</p>
+<div class="slip odd big" id="r-5"><span><i>P</i> ≈ e<sup>−2<i>κd</i></sup></span><b>(5)</b></div>
+<p>The sign ≈ means "about". A full calculation puts a number in front that is never bigger than 4 (the doubt at the end of this lesson explains it). Next to the e part, which changes by thousands of times for each nanometer, that number hardly matters.</p>
+<p class="chk"><b>Check with numbers.</b> Halve the size and the chance falls to a quarter. Shrink the size to 0.1 and the chance falls to 0.1 × 0.1 = 0.01 ✔</p>
+<figure data-drawing="fig-L5-s5" id="fig-L5-s5"><p class="fig-tag">Picture for step 5</p>
+<svg viewBox="0 0 680 250" role="img" aria-label="On the left a wave of size 1, then one half, then 0.1. On the right a square whose side is the size and whose area is the chance. A side of one half gives a quarter of the big square, and a side of 0.1 gives one hundredth. Then the rule chance equals size squared turns e to the minus kappa d into e to the minus 2 kappa d."><g id="L5s5-g"></g></svg><div class="live"><b id="L5s5-r1"></b> <span id="L5s5-r2"></span> </div>
+<ol class="script" hidden><li><b>A wave of size 1 gives a chance of 1 × 1 = 1.</b> Think of the chance as a square whose side is the size. A side of 1 gives an area of 1.</li><li><b>Halve the size and the chance falls to ½ × ½ = ¼.</b> A square with half the side fits 4 times into the big one, so its area is a quarter.</li><li><b>Size 0.1 gives a chance of 0.1 × 0.1 = 0.01.</b> A hundred small squares fill the big one. A wave ten times smaller is found a hundred times less often.</li><li><b>Squaring the far-side size gives rule (5).</b> The size at the far side is ψ₀ times e to the power −κd. Squaring it doubles the power, so the chance is e to the power −2κd. That is where the 2 comes from.</li></ol>
+</figure>
+<h2 class="heads">Part C · How fast the wave fades</h2>
+<h2>Step 6 · The fade rate comes from the wave equation</h2>
+<p>The fade rate is set by the particle's mass and its shortfall. The rule comes from Schrödinger's wave equation, the master equation of quantum physics, published in 1926. Deriving it needs maths beyond this course, so we take it as given and explain every symbol.</p>
+<div class="slip big" id="r-6"><span><i>κ</i> = <span class="fr"><span><span class="sq"><span>2<i>m</i>(<i>V</i> − <i>E</i>)</span></span></span><span><i>ħ</i></span></span></span><b>(6)</b></div>
+<ul>
+<li>m is the mass of the particle. An electron has m = 9.109 × 10⁻³¹ kg.</li>
+<li>V − E is the shortfall from (1), in joules. For 1 eV that is 1.602 × 10⁻¹⁹ J.</li>
+<li>ħ, said "h-bar", is Planck's constant h from doc 1, Lesson 13 (energy steps hf), divided by 2π. So ħ = 6.626 × 10⁻³⁴ ÷ 6.283 = 1.0546 × 10⁻³⁴ J·s.</li>
+</ul>
+<p>Where it comes from, in one line. Outside the wall, the same equation says the wave wiggles, and how tightly it wiggles is set by √(2mE) ÷ ħ. Inside the wall, the particle's movement energy E − V is below zero. With less than no movement energy the wave can't wiggle, so it fades instead, at the rate √(2m(V − E)) ÷ ħ. The same ingredients set the wiggle outside and the fade inside.</p>
+<h2>Step 7 · Check that the rule makes sense</h2>
+<ul>
+<li>A bigger shortfall gives a bigger κ, so the wave fades faster. A wall far above the particle's energy is harder to leak through.</li>
+<li>A heavier particle gives a bigger κ too. That's why heavy things hardly ever tunnel (practice sum 4).</li>
+<li>Units. A joule is kg·m²/s², because movement energy is ½ × mass × speed², and speed is in m/s. So kg × J = kg × kg·m²/s² = kg²·m²/s², and its square root is kg·m/s. Dividing by ħ in J·s, which is kg·m²/s, leaves 1/m. A fade rate "per meter" is just what κ should be ✔</li>
+</ul>
+<h2>Step 8 · Work out κ for an electron 1 eV short</h2>
+<p>Now every number. The square root of a power of ten is easy when the power is even, √(10⁻⁵⁰) = 10⁻²⁵, because 10⁻²⁵ × 10⁻²⁵ = 10⁻⁵⁰. So we first rewrite the power as an even one.</p>
+<div class="slip odd"><span>2<i>m</i>(<i>V</i> − <i>E</i>) = 2 × 9.109 × 10⁻³¹ × 1.602 × 10⁻¹⁹ = 2.919 × 10⁻⁴⁹</span></div>
+<div class="slip"><span><span class="sq"><span>2.919 × 10⁻⁴⁹</span></span> = <span class="sq"><span>29.19 × 10⁻⁵⁰</span></span> = 5.403 × 10⁻²⁵</span></div>
+<div class="slip odd"><span><i>κ</i> = 5.403 × 10⁻²⁵ ÷ (1.0546 × 10⁻³⁴)</span></div>
+<p>Divide the numbers and the powers of ten separately. Dividing powers of ten takes the powers away, 10<sup>m</sup> ÷ 10<sup>n</sup> = 10<sup>m − n</sup> (doc 1, Toolkit A1).</p>
+<div class="slip"><span>5.403 ÷ 1.0546 = 5.123,&nbsp;&nbsp; and &nbsp;&nbsp;10⁻²⁵ ÷ 10⁻³⁴ = 10<sup>−25 + 34</sup> = 10⁹</span></div>
+<div class="slip odd"><span><i>κ</i> = 5.123 × 10⁹ per m</span></div>
+<p>One nanometer is 10⁻⁹ m, so 10⁹ per meter is 1 per nanometer.</p>
+<div class="slip big" id="r-7"><span><i>κ</i> = 5.12 per nm,&nbsp;&nbsp; 2<i>κ</i> = 10.246 per nm</span><b>(7)</b></div>
+<p class="chk"><b>Check with numbers.</b> √29.19 = 5.403 because 5.403 × 5.403 = 29.19. And each 0.1 nm keeps e<sup>−5.123 × 0.1</sup> = e<sup>−0.512</sup> = 0.599 of the size, the 0.6 we used in Step 3 ✔</p>
+<p>Is 1 eV a fair example? Measurements on the thin aluminum oxide used in junctions give heights of about 2.5 eV ÷ (thickness in nm)², which is about 1.1 eV for a 1.5 nm layer (<a href="https://arxiv.org/abs/cond-mat/0105511" rel="noopener" target="_blank">Gloos, Koppinen and Pekola, 2001</a>). So 1 eV is the right size.</p>
+<h2>Step 9 · The chance for three walls</h2>
+<p>Put 2κ = 10.246 per nm from (7) into (5), for walls 0.5 nm, 1 nm and 2 nm thick.</p>
+<div class="table-box"><table>
+<thead><tr><th scope="col">Wall thickness d</th><th scope="col">2κd</th><th scope="col">Chance e<sup>−2κd</sup></th><th scope="col">About 1 in</th></tr></thead>
+<tbody>
+<tr><th scope="row">0.5 nm</th><td class="mth">10.246 × 0.5 = 5.123</td><td class="mth">0.00596</td><td class="mth">168</td></tr>
+<tr><th scope="row">1 nm</th><td class="mth">10.246 × 1 = 10.246</td><td class="mth">3.55 × 10⁻⁵</td><td class="mth">28,200</td></tr>
+<tr><th scope="row">2 nm</th><td class="mth">10.246 × 2 = 20.49</td><td class="mth">1.26 × 10⁻⁹</td><td class="mth">794 million</td></tr>
+</tbody>
+</table></div>
+<p>In round numbers that is 1 in 170, 1 in 28,000 and 1 in 800 million. Doubling the wall from 1 nm to 2 nm squares the chance.</p>
+<p class="chk"><b>Check with numbers.</b> (3.55 × 10⁻⁵)² = 12.6 × 10⁻¹⁰ = 1.26 × 10⁻⁹, the 2 nm chance ✔</p>
+<figure data-drawing="fig-L5-s9" id="fig-L5-s9"><p class="fig-tag">Picture for step 9</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="Three walls one above the other, 0.5, 1 and 2 nanometers thick, drawn to scale. In each, the wave fades inside the wall and leaves a smaller wave on the far side, drawn bigger by 10, 100 and 10,000 times. The chances are 1 in 168, 1 in 28,200 and 1 in 794 million."><g id="L5s9-g"></g></svg><div class="live"><b id="L5s9-r1"></b> <span id="L5s9-r2"></span> </div>
+<ol class="script" hidden><li><b>A 0.5 nm wall · 2κd = 5.123, and the chance is e⁻⁵·¹²³ = 0.00596, about 1 in 168.</b> The leftover wave is 0.0772 of the size that arrived, drawn 10 times bigger.</li><li><b>A 1 nm wall · 2κd = 10.246, and the chance is e⁻¹⁰·²⁴⁶ = 3.55 × 10⁻⁵, about 1 in 28,200.</b> The leftover wave is 0.00596 of the size that arrived, drawn 100 times bigger.</li><li><b>A 2 nm wall · 2κd = 20.49, and the chance is e⁻²⁰·⁴⁹ = 1.26 × 10⁻⁹, about 1 in 794 million.</b> The leftover wave is 3.55 × 10⁻⁵ of the size that arrived, drawn 10,000 times bigger.</li><li><b>Thicker walls let through far fewer.</b> Adding 0.5 nm divides the chance by 168, and adding 1 nm divides it by 28,200. In round numbers the walls let through 1 in 170, 1 in 28,000 and 1 in 800 million.</li></ol>
+</figure>
+<h2>Step 10 · Each extra nanometer divides the chance by 28,000</h2>
+<p>Add 1 nm to any wall. The rule e<sup>a + b</sup> = e<sup>a</sup> × e<sup>b</sup> from doc 1, Toolkit A5 (the number e), splits the power in two.</p>
+<div class="slip odd"><span>e<sup>−2<i>κ</i>(<i>d</i> + 1 nm)</sup> = e<sup>−2<i>κd</i></sup> × e<sup>−2<i>κ</i> × 1 nm</sup> = e<sup>−2<i>κd</i></sup> × e<sup>−10.246</sup></span></div>
+<p>From the table, e<sup>−10.246</sup> = 1 ÷ e<sup>10.246</sup> = 1 ÷ 28,200, and multiplying by 1 ÷ 28,200 is the same as dividing by 28,200.</p>
+<div class="slip" id="r-8"><span>e<sup>−2<i>κ</i>(<i>d</i> + 1 nm)</sup> = e<sup>−2<i>κd</i></sup> ÷ 28,200</span><b>(8)</b></div>
+<p>So every extra nanometer divides the chance by about 28,000, however thick the wall already is. That's why the oxide in a junction is only 1 to 2 nm thick. Much thicker, and almost nothing gets through.</p>
+<p class="chk"><b>Check with numbers.</b> 3.55 × 10⁻⁵ ÷ 28,200 = 1.26 × 10⁻⁹, the 2 nm chance from the table ✔</p>
+<h2 class="heads">Part D · From a tiny chance to a real current</h2>
+<h2>Step 11 · Many tries make a current</h2>
+<p>A chance of 1 in 28,000 sounds hopeless. But in a metal a huge number of electrons hit the wall every second, and each one gets its own try. Current is the charge that passes each second (<a href="maths-4.html">Lesson 4</a>). Each electron carries a charge of 1.602 × 10⁻¹⁹ C, where C stands for coulombs, the unit of charge.</p>
+<div class="slip odd" id="r-9"><span>electrons through each second = (electrons arriving each second) × <i>P</i></span><b>(9)</b></div>
+<div class="slip" id="r-10"><span><i>I</i> = (electrons through each second) × 1.602 × 10⁻¹⁹ C</span><b>(10)</b></div>
+<p>Worked example 3 puts numbers in. Tunneling also lets engineers check a junction before its chip is ever cooled. The same tunneling sets the junction's resistance at room temperature and the qubit's frequency once it is cold. So engineers measure the resistance and predict the frequency from a fit to earlier chips. In one IBM study the frequency predicted this way was typically within about 15 MHz of the measured one (<a href="https://arxiv.org/abs/2009.00781" rel="noopener" target="_blank">Hertzberg and colleagues, 2021</a>).</p>
+<h2>Step 12 · In a junction, the pairs' shared wave leaks through</h2>
+<p>In a Josephson junction (<a href="maths-7.html">Lesson 7</a>), the wall is a layer of aluminum oxide between two aluminum films. Its thickness has been measured directly, from about 1 nm to 2 nm (<a href="https://arxiv.org/abs/1407.0173" rel="noopener" target="_blank">Zeng and colleagues, 2015</a>). When the aluminum is superconducting, its electrons are paired into Cooper pairs that move as one shared wave (<a href="maths-4.html">Lesson 4</a>). That shared wave leaks through the oxide just as this lesson describes. This is the Josephson effect, and Lesson 7 builds the qubit's key part from it.</p>
+<figure data-drawing="fig-L5-s12" id="fig-L5-s12"><p class="fig-tag">Picture for step 12</p>
+<svg viewBox="0 0 680 230" role="img" aria-label="A side view of a junction. Aluminum on the left, a thin orange layer of aluminum oxide 1 to 2 nanometers thick in the middle, and aluminum on the right. Cooper pairs drift through both aluminum films. One shared blue wave runs across the whole junction and dips inside the oxide."><g id="L5s12-g"></g></svg><div class="live"><b id="L5s12-r1">The Cooper pairs on both sides share one wave.</b> <span id="L5s12-r2">It dips inside the thin oxide and carries on at the far side, so pairs cross the insulator without ever climbing it.</span> </div>
+<ol class="script" hidden><li>A side view of a junction. Aluminum on the left, a thin orange layer of aluminum oxide 1 to 2 nanometers thick in the middle, and aluminum on the right.</li><li>Cooper pairs drift through both aluminum films.</li><li><b>The Cooper pairs on both sides share one wave.</b> It dips inside the thin oxide and carries on at the far side, so pairs cross the insulator without ever climbing it.</li></ol>
+</figure>
+<h2>Step 13 · What is still open</h2>
+<p>Quantum physics predicts every tunneling measurement so far. Two narrower questions are still argued about.</p>
+<ul>
+<li>What the particle does inside the wall. The theory gives the wave and the chances, and no path. Some ways of reading quantum physics say there is no path to describe. Others say a real particle rides along with the wave. All of them predict the same measurements, so experiments can't tell them apart.</li>
+<li>How long the crossing takes. Experiments give very different answers, partly because "time spent inside the wall" can be defined in more than one way. In 2020 Aephraim Steinberg's team at the University of Toronto timed rubidium atoms inside a barrier made of laser light 1.3 µm thick, and found about 0.61 ms (<a href="https://www.utoronto.ca/news/u-t-physicists-measure-duration-quantum-tunneling-first-time" rel="noopener" target="_blank">University of Toronto</a>, <a href="https://ideas.repec.org/a/nat/nature/v583y2020i7817d10.1038_s41586-020-2490-7.html" rel="noopener" target="_blank">Ramos and colleagues, Nature 2020</a>). In 2019 a team led by Griffith University watched electrons tunnel out of hydrogen atoms and found no delay they could measure, with an upper limit of 1.8 attoseconds, which is 1.8 × 10⁻¹⁸ s (<a href="https://www.sci.news/physics/quantum-tunneling-07016.html" rel="noopener" target="_blank">Sci.News</a>, <a href="https://www.nature.com/articles/s41586-019-1028-3" rel="noopener" target="_blank">Sainadh and colleagues, Nature 2019</a>).</li>
+</ul>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip big"><span><i>P</i> ≈ e<sup>−2<i>κd</i></sup>,&nbsp;&nbsp;&nbsp; <i>κ</i> = <span class="fr"><span><span class="sq"><span>2<i>m</i>(<i>V</i> − <i>E</i>)</span></span></span><span><i>ħ</i></span></span></span></div>
+<p>A particle travels as a wave, and the chance of finding it goes with the wave's size squared. Inside a wall too high to climb the wave shrinks by the same factor for every equal step. For an electron 1 eV short of the top, κ = 5.12 per nm, so a 0.5 nm wall lets through about 1 in 170, 1 nm about 1 in 28,000 and 2 nm about 1 in 800 million. Each extra nanometer divides the chance by about 28,000. In a Josephson junction the Cooper pairs' shared wave leaks through a 1 to 2 nm oxide in this way.</p>
+<p class="label">Rules to cite</p>
+<ul>
+<li>(2) Size-squared rule · chance at B ÷ chance at A = (ψ<sub>B</sub> ÷ ψ<sub>A</sub>)²</li>
+<li>(4) Fading-wave rule · <span class="m"><i>ψ</i> = <i>ψ</i><sub>0</sub> e<sup>−<i>κx</i></sup></span></li>
+<li>(5) Tunneling chance · <span class="m"><i>P</i> ≈ e<sup>−2<i>κd</i></sup></span></li>
+<li>(6) Fade rate · <span class="m"><i>κ</i> = √(2<i>m</i>(<i>V</i> − <i>E</i>)) ÷ <i>ħ</i></span></li>
+<li>(7) Electron 1 eV short · <span class="m"><i>κ</i> = 5.12</span> per nm, <span class="m">2<i>κ</i> = 10.246</span> per nm</li>
+<li>(8) Extra-nanometer rule · each extra 1 nm divides P by about 28,000 (electron, 1 eV short)</li>
+<li>(9) and (10) Tunneling current · through each second = arriving each second × P, and I = through each second × 1.602 × 10⁻¹⁹ C</li>
+</ul>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>P</i></td><td>chance that the particle gets through the wall</td><td>none</td></tr>
+<tr><td><i>ψ</i>, <i>ψ</i><sub>0</sub></td><td>size of the wave at a spot, and at the wall's front face</td><td>none here (we only use ratios)</td></tr>
+<tr><td><i>κ</i></td><td>fade rate, how fast the wave shrinks inside the wall</td><td>per nm or per m</td></tr>
+<tr><td><i>d</i>, <i>x</i></td><td>thickness of the wall, and depth into it</td><td>nm or m</td></tr>
+<tr><td><i>m</i></td><td>mass of the particle, 9.109 × 10⁻³¹ for an electron</td><td>kg</td></tr>
+<tr><td><i>E</i>, <i>V</i></td><td>energy of the particle, and the energy needed to stand on the wall</td><td>J or eV</td></tr>
+<tr><td><i>V</i> − <i>E</i></td><td>shortfall, how far the particle is short of the top</td><td>J or eV</td></tr>
+<tr><td><i>ħ</i></td><td>h-bar, h ÷ 2π = 1.0546 × 10⁻³⁴</td><td>J·s</td></tr>
+<tr><td>e</td><td>the number 2.718 from doc 1, Toolkit A5</td><td>none</td></tr>
+</tbody>
+</table></div>
+</aside>

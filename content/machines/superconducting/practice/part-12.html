@@ -1,0 +1,131 @@
+---
+title: Two qubits working together
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Two neighbors tuned together have a link g = 8 MHz. How long does a full swap take?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>t = 1 ÷ 4g = 1 ÷ (4 × 8 × 10⁶) = 1 ÷ (3.2 × 10⁷) s.</li><li>That is 3.125 × 10⁻⁸ s = 31.25 ns.</li></ol><p><span class="gk">Answer</span> About 31 ns.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>A CZ is made with a link g = 12.5 MHz. How long does it take?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>2√2 g = 2 × 1.4142 × 12.5 = 35.36 MHz.</li><li>t = 1 ÷ (35.36 × 10⁶) s = 2.83 × 10⁻⁸ s = 28.3 ns.</li></ol><p><span class="gk">Answer</span> 28.3 ns.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Google's Willow runs its CZ gates in 42 ns. What link g does rule (11) say that needs?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Start from t = 1 ÷ (2√2 g). Multiply both sides by g and divide both sides by t, so g = 1 ÷ (2√2 t).</li><li>2√2 × 42 ns = 2.828 × 42 = 118.8 ns.</li><li>g = 1 ÷ (118.8 × 10⁻⁹ s) = 8.42 × 10⁶ per second.</li></ol><p><span class="gk">Answer</span> About 8.4 MHz. Real gates shape the pulse and turn the link on and off gradually, so this is only a rough guide.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>By mistake the CZ pulse with g = 10 MHz is left on for 70.7 ns. What happens to |11⟩? What if it is stopped at 17.7 ns instead?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>One full turn takes 35.4 ns, so 70.7 ns is two full turns, θ = 4π.</li><li>The |11⟩ part is cos(4π ÷ 2) = cos 2π = +1, and the |20⟩ part is sin 2π = 0. So |11⟩ comes back as +|11⟩, with no minus sign.</li><li>At 17.7 ns, θ = π, so the |11⟩ part is cos(π ÷ 2) = 0 and the pair is stuck in |20⟩.</li></ol><p><span class="gk">Answer</span> At 70.7 ns the gate does nothing at all. At 17.7 ns qubit A is left on rung 2, outside 0 and 1, which is a bad error called leakage.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Qubit A is at 5.30 GHz and B at 5.05 GHz, with α = −250 MHz and g = 7 MHz. Check that |11⟩ and |20⟩ are level. How long does the CZ take? How many times bigger than g is the gap between |10⟩ and |01⟩?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>|11⟩ = 5.30 + 5.05 = 10.35 GHz, and |20⟩ = 2 × 5.30 − 0.25 = 10.60 − 0.25 = 10.35 GHz. They are level ✔ This is rule (7), 5.30 = 5.05 + 0.25.</li><li>2√2 g = 2.828 × 7 = 19.80 MHz, so t = 1 ÷ (19.80 × 10⁶) s = 50.5 ns.</li><li>|10⟩ = 5.30 and |01⟩ = 5.05 GHz are 250 MHz apart, and 250 ÷ 7 = 35.7.</li></ol><p><span class="gk">Answer</span> Level at 10.35 GHz, a 50.5 ns CZ, and a gap 35.7 times g, so |10⟩ and |01⟩ barely trade.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>After one full turn the arrow points straight back at |11⟩. Why does the pair come back as −|11⟩ and not +|11⟩?
+        </p>
+<details><summary class="tag">Show solution</summary><p>The amount of |11⟩ is cos(θ ÷ 2), which uses half the arrow's angle. When the arrow turns once round, θ = 2π, the wave itself has turned only half way, to π, and cos π = −1. The arrow shows only the chances, which are the squares, (−1)² = 1, so it can't show the sign. The wave needs a second full turn of the arrow to get back to +1.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>Tuned together with link g, a 1 moves from A to B in 1 ÷ 4g and makes a round trip every 1 ÷ 2g. The chance B holds it is sin²(2πgt).</li>
+<li>A CZ puts a minus sign on |11⟩ only. Tune A |α| above B so |11⟩ matches |20⟩, then let them trade with link √2 g for one full turn, 1 ÷ (2√2 g).</li>
+<li>One full turn of the arrow is half a turn of the wave, so the amplitude ends at cos π = −1.</li>
+<li>H on both qubits, a CZ, then H on B turns |00⟩ into the Bell pair (|00⟩ + |11⟩) ÷ √2.</li>
+<li>Only neighbors talk. A SWAP costs 3 two-qubit gates, and n gates with error p fail with chance about n × p.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Using 1 ÷ 2g for a full swap. That is the round trip. The swap is half of it, 1 ÷ 4g.</li>
+<li>Dropping the √2 in the CZ time. The trip to |20⟩ uses the stronger link √2 g.</li>
+<li>Thinking a minus sign changes a chance. (−1)² = 1, so it only shows when the parts of a mix are combined by a later gate.</li>
+</ul>
+</aside>
+<h2 id="chapter-4-test">Chapter 4 test · Test yourself on using the qubit</h2>
+<p>These eight sums mix Lessons 10 to 12. Try each one on paper first, then open the solution. Turning rates and link strengths are written in MHz, the way <a href="maths-11.html">Lesson 11</a> writes g.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A pulse turns a qubit’s arrow at Ω/2π&nbsp;=&nbsp;20&nbsp;MHz, which means 20 million full turns each second. The qubit starts at 0. What is the chance of reading 1 if the pulse lasts 25&nbsp;ns, 50&nbsp;ns or 75&nbsp;ns? What does the 50&nbsp;ns pulse do?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>One full turn takes 1 ÷ 20&nbsp;MHz = 1 ÷ (20 × 10⁶ per second) = 5 × 10⁻⁸&nbsp;s = 50&nbsp;ns. So in 25&nbsp;ns, 50&nbsp;ns and 75&nbsp;ns the arrow turns half a turn, one turn and one and a half turns, which are 180°, 360° and 540°.</li>
+<li>The Rabi rule of <a href="maths-10.html">Lesson 10</a> is P₁ = sin²(Ωt/2), with Ωt the angle turned. For 25&nbsp;ns, P₁ = sin²(90°) = 1² = 1. This is the π pulse, and its time matches the π-pulse time rule, 1 ÷ (2 × 20&nbsp;MHz) = 25&nbsp;ns ✔</li>
+<li>For 50&nbsp;ns, P₁ = sin²(180°) = 0² = 0.</li>
+<li>For 75&nbsp;ns, P₁ = sin²(270°) = (−1)² = 1.</li>
+</ol><p><span class="gk">Answer</span> 1, then 0, then 1. The 50&nbsp;ns pulse turns the arrow all the way round, so the qubit ends back at 0. A pulse that runs too long undoes its own flip, which is why the length must be exact.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>A qubit at 4.8&nbsp;GHz is linked with g&nbsp;=&nbsp;80&nbsp;MHz to a resonator at 6.4&nbsp;GHz. Find the gap Δ and the push χ. Where does the resonator ring when the qubit is 0, and when it is 1?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>The gap is Δ = f<sub>r</sub> − f<sub>q</sub> = 6.4&nbsp;GHz − 4.8&nbsp;GHz = 1.6&nbsp;GHz, which is 1,600&nbsp;MHz.</li>
+<li>g ÷ Δ = 80&nbsp;MHz ÷ 1,600&nbsp;MHz = 0.05, so the link is weak and the dispersive shift of <a href="maths-11.html">Lesson 11</a> may be used.</li>
+<li>χ = g² ÷ Δ = (80&nbsp;MHz)² ÷ 1,600&nbsp;MHz = 6,400&nbsp;MHz² ÷ 1,600&nbsp;MHz = 4&nbsp;MHz.</li>
+<li>The readout shift rule of <a href="maths-11.html">Lesson 11</a> gives f<sub>r</sub>(0) = 6.4&nbsp;GHz + 4&nbsp;MHz = 6.404&nbsp;GHz and f<sub>r</sub>(1) = 6.4&nbsp;GHz − 4&nbsp;MHz = 6.396&nbsp;GHz.</li>
+<li>The two are 2χ = 8&nbsp;MHz apart, and the probe goes halfway between them, at 6.400&nbsp;GHz.</li>
+</ol><p><span class="gk">Answer</span> Δ = 1.6&nbsp;GHz and χ = 4&nbsp;MHz. The resonator rings at 6.404&nbsp;GHz when the qubit is 0 and at 6.396&nbsp;GHz when it is 1, 8&nbsp;MHz apart.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A pulse with Ω/2π&nbsp;=&nbsp;10&nbsp;MHz is switched off after 30&nbsp;ns. What is the chance of reading 1? Work it out once with the arrow’s height and once with the Rabi rule. How much longer would a full flip take?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>In 30&nbsp;ns the arrow makes 10 × 10⁶ per second × 30 × 10⁻⁹&nbsp;s = 0.3 of a full turn, which is 0.3 × 360° = 108°.</li>
+<li>The arrow’s height is z = cos&nbsp;108° = −0.309, a little below the middle of the ball (the arrow height rule of <a href="maths-10.html">Lesson 10</a>).</li>
+<li>The height-to-chance rule gives P₁ = (1 − z) ÷ 2 = (1 + 0.309) ÷ 2 = 1.309 ÷ 2 = 0.6545.</li>
+<li>The Rabi rule gives P₁ = sin²(108° ÷ 2) = sin²(54°) = 0.809² = 0.6545 ✔ The two ways agree because 1 − cos θ = 2 sin²(θ ÷ 2), the half-angle rule of <a href="maths-10.html">Lesson 10</a>.</li>
+<li>A full flip is half a turn, which by the π-pulse time rule takes 1 ÷ (2 × 10&nbsp;MHz) = 50&nbsp;ns. So the pulse needs 50&nbsp;ns − 30&nbsp;ns = 20&nbsp;ns more.</li>
+</ol><p><span class="gk">Answer</span> About 0.65, so about 65% of the shots read 1. A full flip would need 20&nbsp;ns more, 50&nbsp;ns in all.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Transmon A has E<sub>C</sub>/h&nbsp;=&nbsp;300&nbsp;MHz. Transmon B has bigger pads, so E<sub>C</sub>/h&nbsp;=&nbsp;150&nbsp;MHz. Both get the same 15&nbsp;ns π pulse. Compare each pulse’s frequency spread with the qubit’s |α|. How long must B’s π pulse be to have the same margin as A’s, and what drive strengths Ω/2π do the two pulses need?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>The anharmonicity rule of <a href="maths-8.html">Lesson 8</a> gives α ≈ −E<sub>C</sub>/h. So α = −300&nbsp;MHz for A and −150&nbsp;MHz for B.</li>
+<li>The spread rule of <a href="maths-10.html">Lesson 10</a> says a 15&nbsp;ns pulse spreads over about 1 ÷ τ = 1 ÷ (15 × 10⁻⁹&nbsp;s) = 6.67 × 10⁷&nbsp;Hz = 66.7&nbsp;MHz.</li>
+<li>For A that is 66.7&nbsp;MHz ÷ 300&nbsp;MHz = 0.22 of |α|, under a quarter, so the speed limit of <a href="maths-10.html">Lesson 10</a>, 1 ÷ τ much smaller than |α|, is kept.</li>
+<li>For B it is 66.7&nbsp;MHz ÷ 150&nbsp;MHz = 0.44 of |α|, almost half. Part of the pulse reaches the 1-to-2 step, so B would leak into level 2.</li>
+<li>B’s |α| is half of A’s, so its spread must be half as big for the same margin, 33.3&nbsp;MHz. The spread is 1 ÷ τ, so the pulse must be twice as long, τ = 1 ÷ 33.3&nbsp;MHz = 30&nbsp;ns.</li>
+<li>The π-pulse time rule, t<sub>π</sub> = 1 ÷ (2 × Ω/2π), turns around to Ω/2π = 1 ÷ (2t<sub>π</sub>). For A, Ω/2π = 1 ÷ (2 × 15&nbsp;ns) = 1 ÷ 30&nbsp;ns = 33.3&nbsp;MHz. For B, Ω/2π = 1 ÷ (2 × 30&nbsp;ns) = 1 ÷ 60&nbsp;ns = 16.7&nbsp;MHz.</li>
+</ol><p><span class="gk">Answer</span> The 15&nbsp;ns pulse spreads over 66.7&nbsp;MHz, 0.22 of A’s |α| and 0.44 of B’s. B needs a 30&nbsp;ns π pulse driven at 16.7&nbsp;MHz, while A’s 15&nbsp;ns pulse needs 33.3&nbsp;MHz. Bigger pads make a calmer qubit (<a href="maths-8.html">Lesson 8</a>), and the price is slower gates.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A qubit is linked with g&nbsp;=&nbsp;120&nbsp;MHz to a resonator Δ&nbsp;=&nbsp;1.8&nbsp;GHz above it. Find χ and the gap between the two resonator frequencies, and check χ with the exact rule. What is the shortest time you must listen? The real readout lasts 400&nbsp;ns on a qubit with T₁&nbsp;=&nbsp;120&nbsp;µs. What share of the 1s drop to 0 during it?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>g ÷ Δ = 120&nbsp;MHz ÷ 1,800&nbsp;MHz = 0.067, a weak link. So χ = g² ÷ Δ = (120&nbsp;MHz)² ÷ 1,800&nbsp;MHz = 14,400&nbsp;MHz² ÷ 1,800&nbsp;MHz = 8&nbsp;MHz.</li>
+<li>By the readout shift rule of <a href="maths-11.html">Lesson 11</a>, the two resonator frequencies are 2χ = 16&nbsp;MHz apart.</li>
+<li>Check with the linked-levels rule of <a href="maths-11.html">Lesson 11</a>. √(Δ² + 4g²) = √(1,800² + 4 × 120²)&nbsp;MHz = √(3,240,000 + 57,600)&nbsp;MHz = √3,297,600&nbsp;MHz = 1,815.93&nbsp;MHz. The extra gap is 1,815.93&nbsp;MHz − 1,800&nbsp;MHz = 15.93&nbsp;MHz, so each level moves 7.96&nbsp;MHz, very close to χ = 8&nbsp;MHz ✔</li>
+<li>The listening-time rule of <a href="maths-11.html">Lesson 11</a> says you must listen for at least about 1 ÷ 2χ = 1 ÷ 16&nbsp;MHz = 1 ÷ (16 × 10⁶ per second) = 6.25 × 10⁻⁸&nbsp;s = 62.5&nbsp;ns.</li>
+<li>The real readout, 400&nbsp;ns, is 400 ÷ 62.5 = 6.4 times longer than that, so it listens long enough.</li>
+<li>The readout-drop rule of <a href="maths-11.html">Lesson 11</a> uses t ÷ T₁ = 400&nbsp;ns ÷ 120,000&nbsp;ns = 0.00333. So P(drop) = 1 − e<sup>−0.00333</sup> = 0.00333, which is 0.33%.</li>
+</ol><p><span class="gk">Answer</span> χ = 8&nbsp;MHz, so the two resonator frequencies are 16&nbsp;MHz apart, and the exact rule agrees to within 0.5%. You must listen for at least 62.5&nbsp;ns. During the 400&nbsp;ns readout about 0.33% of the 1s drop to 0, about one in 300.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Qubits A and B sit in the same row of a square grid, with four qubits between them. A program needs one CZ between A and B. Only neighbors can do a two-qubit gate, and each SWAP costs 3 two-qubit gates. If every two-qubit gate fails 0.2% of the time, what is the chance the whole job fails? Compare it with A and B as neighbors.
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>With four qubits in between, A must hop 4 times to land next to B. Each hop is one SWAP with a neighbor, so that is 4 SWAPs (<a href="maths-12.html">Lesson 12</a>). Moving A and B toward each other, 2 hops each, still takes 4 SWAPs.</li>
+<li>4 SWAPs × 3 = 12 two-qubit gates. With the CZ itself, that makes 13 two-qubit gates.</li>
+<li>Each gate works with chance 1 − 0.002 = 0.998. All 13 must work, so multiply the chances, 0.998¹³ = 0.9743 (on a calculator).</li>
+<li>The job fails with chance 1 − 0.9743 = 0.0257, which is about 2.6%. The quick form of the error pile-up rule of <a href="maths-12.html">Lesson 12</a> gives nearly the same, 13 × 0.2% = 2.6%.</li>
+<li>As neighbors, A and B need only the CZ, which fails 0.2% of the time. Moving A makes the job fail 2.57% ÷ 0.2% = 12.8, about 13 times as often.</li>
+</ol><p><span class="gk">Answer</span> About 2.6%, against 0.2% for neighbors. That is why the software that fits a program onto the chip tries hard to put qubits that work together side by side.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Two qubits are linked with g&nbsp;=&nbsp;15&nbsp;MHz. (a) How long do a full swap and a CZ take? Why is the CZ √2 times longer, even though its link is √2 times stronger? (b) The CZ pulse runs 10% too long. What share of the |11⟩ part is left stuck in |20⟩? (c) How close to the right length must the pulse be to leave less than 0.1% in |20⟩?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>The swap time rule of <a href="maths-12.html">Lesson 12</a> gives t = 1 ÷ (4g) = 1 ÷ (4 × 15&nbsp;MHz) = 1 ÷ 60&nbsp;MHz = 16.7&nbsp;ns.</li>
+<li>The CZ time rule of <a href="maths-12.html">Lesson 12</a> gives t = 1 ÷ (2√2&nbsp;g) = 1 ÷ (2 × 1.4142 × 15&nbsp;MHz) = 1 ÷ 42.43&nbsp;MHz = 23.6&nbsp;ns.</li>
+<li>A swap is half a trip, |10⟩ all the way over to |01⟩. A CZ is a full trip, |11⟩ over to |20⟩ and back again, and the √2 link rule of <a href="maths-12.html">Lesson 12</a> makes that trip √2 times faster. The CZ goes twice as far at √2 times the speed, so it takes 2 ÷ √2 = √2 times as long. Check, 23.6&nbsp;ns ÷ 16.7&nbsp;ns = 1.41 ✔</li>
+<li>During the trip of <a href="maths-12.html">Lesson 12</a>, after time t a share cos²(Ωt/2) of the |11⟩ part is in |11⟩ and a share sin²(Ωt/2) is in |20⟩. The right length makes one full turn of the arrow, Ωt = 360°, so Ωt/2 = 180° and all of it is back, carrying the minus sign of the full-trip sign rule. A pulse 10% too long makes Ωt/2 = 1.1 × 180° = 198°.</li>
+<li>The share left in |20⟩ is sin²(198°) = (−0.309)² = 0.0955, about 9.5%. The rest, cos²(198°) = (−0.951)² = 0.905, is back in |11⟩. Check, 0.0955 + 0.905 = 1 ✔</li>
+<li>Call the overshoot δ, so Ωt/2 = 180° + δ. Then sin²(180° + δ) = sin²δ, and we need sin²δ &lt; 0.001. That means sin&nbsp;δ &lt; √0.001 = 0.0316, so δ &lt; 1.81°.</li>
+<li>1.81° out of 180° is 1.0%. So the pulse must be within 1.0% of 23.6&nbsp;ns, which is 0.24&nbsp;ns.</li>
+</ol><p><span class="gk">Answer</span> (a) The swap takes 16.7&nbsp;ns and the CZ 23.6&nbsp;ns. (b) A 10% overshoot leaves about 9.5% of the |11⟩ part in |20⟩, outside the qubit’s 0 and 1. This kind of error is called leakage. (c) The pulse must be right to within about 1%, here about 0.24&nbsp;ns.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Why not read a qubit by sending a tone straight at its own frequency and listening to what comes back? And why not put the resonator very far from the qubit, say 10&nbsp;GHz away?
+      </p>
+<details><summary class="tag">Show solution</summary><p>A tone at the qubit’s own frequency is a drive pulse. It turns the arrow, as in <a href="maths-10.html">Lesson 10</a>, so listening that way would change the very answer you are trying to read. In <a href="maths-11.html">Lesson 11</a> the resonator sits 1 to 2&nbsp;GHz away, so the probe at the resonator’s frequency is far from the qubit’s and leaves the arrow alone. The qubit only nudges the resonator up or down by χ, and the nudge carries the answer.</p>
+<p>Very far away is worse, though. χ = g² ÷ Δ shrinks as Δ grows, so the two resonator frequencies crowd together and you must listen longer, and more 1s drop to 0 while you listen. With the g = 80&nbsp;MHz of sum 2, moving the resonator from 1.6&nbsp;GHz to 10&nbsp;GHz away shrinks χ from 4&nbsp;MHz to 0.64&nbsp;MHz, and the shortest listening time 1 ÷ 2χ grows from 125&nbsp;ns to 781&nbsp;ns.</p>
+<p><span class="gk">Answer</span> A tone at the qubit’s frequency would turn the qubit while you read it. A resonator 1 to 2&nbsp;GHz away gives a push big enough to read quickly while keeping the probe far from the qubit’s frequency.</p>
+</details></li>
+</ol>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum tunneling · Superconducting · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../" data-lesson="Superconducting, Lesson 5: Quantum tunneling" data-path="machines/superconducting/concepts-6.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Superconducting</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Superconducting</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Chapter 1 · Cold and quiet</li><li><a href="concepts-1.html"><i>1</i>Why the chip must be so cold</a></li><li><a href="concepts-2.html"><i>2</i>The dilution fridge</a></li><li><a href="concepts-3.html"><i>3</i>The wires, and how the pulses get cold</a></li><li><a href="concepts-4.html"><i></i>How people learned to make things this cold</a></li><li class="heads">Chapter 2 · Superconductivity and tunneling</li><li><a href="concepts-5.html"><i>4</i>Superconductivity, electricity with zero resistance</a></li><li><a href="concepts-6.html" aria-current="true"><i>5</i>Quantum tunneling</a></li><li><a href="concepts-7.html"><i></i>Zero resistance, and walls that leak</a></li><li class="heads">Chapter 3 · The qubit circuit</li><li><a href="concepts-8.html"><i>6</i>The circuit is an electrical pendulum</a></li><li><a href="concepts-9.html"><i>7</i>The Josephson junction</a></li><li><a href="concepts-10.html"><i>8</i>The transmon qubit</a></li><li><a href="concepts-11.html"><i>9</i>What the chip looks like</a></li><li><a href="concepts-12.html"><i></i>A circuit that behaves like an atom</a></li><li class="heads">Chapter 4 · Using the qubit</li><li><a href="concepts-13.html"><i>10</i>Flipping the qubit with microwave pulses</a></li><li><a href="concepts-14.html"><i>11</i>Reading the answer</a></li><li><a href="concepts-15.html"><i>12</i>Two qubits working together</a></li><li><a href="concepts-16.html"><i></i>A qubit learns to talk to a resonator</a></li><li class="heads">Chapter 5 · Errors, and growing the machine</li><li><a href="concepts-17.html"><i>13</i>Why qubits forget</a></li><li><a href="concepts-18.html"><i>14</i>Catching errors, and growing the machine</a></li><li><a href="concepts-19.html"><i></i>Learning to catch errors</a></li><li class="heads">After the course</li><li><a href="concepts-20.html"><i></i>One full run, start to finish</a></li><li class="heads">Reference</li><li><a href="concepts-21.html"><i></i>The numbers used in this course</a></li><li><a href="concepts-22.html"><i></i>How the story unfolded</a></li><li><a href="concepts-23.html"><i></i>Words used in this course</a></li><li><a href="concepts-24.html"><i></i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson 5</span>
+<p class="kicker">Concepts</p>
+<h1>Quantum tunneling</h1>
+<p class="lede">Every qubit in this course has a Josephson junction at its heart (<a href="concepts-9.html">Lesson 7</a>). A junction is two pieces of superconductor with a wall of insulator between them, only 1 to 2 nm thick. Electricity crosses that wall only by tunneling. This lesson shows how a wave leaks through a wall it could never climb, and why the wall has to be so thin.</p>
+<p class="label">The idea in plain words</p>
+<p>Throw a tennis ball at a brick wall and it bounces back, every single time. It doesn't have the energy to get over the wall, so it never reaches the other side.</p>
+<p>Something as small as an electron follows a different rule. An electron travels as a wave, and a wave doesn't stop dead at a wall. It leaks in a little way and fades as it goes, the way music from a party fades through your bedroom wall. If the wall is thin, a small piece of the wave is still left at the far side, and there the electron can turn up. We call this tunneling.</p>
+<p>The chance of getting through is small, and it falls very fast as the wall gets thicker. In the picture below, slide the wall's thickness and watch the chance drop. Then make the wall taller, so the electron is further short of the top, and watch it drop again.</p>
+<figure data-scene="drawing" data-drawing="fig-L5-m" id="fig-L5-m"><p class="fig-tag">Animation · the main idea</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 300" role="img" aria-label="An electron wave arrives from the left at an orange wall. Inside the wall its size shrinks quickly, and a small leftover wave continues on the far side, drawn bigger so it can be seen. Below, a small energy picture shows how far the electron is short of the top of the wall, and a scale shows the chance of getting through, written as 1 in some number. Sliders set the wall thickness from 0.2 to 2.5 nanometers and the shortfall from 0.1 to 3 electron-volts."><g id="L5m-g"></g></svg></div></div></div></div><div class="ctrl">
+<label for="L5m-d">Wall thickness</label>
+<input id="L5m-d" max="2.5" min="0.2" step="0.1" type="range" value="1"/>
+<output for="L5m-d" id="L5m-do">1.0 nm</output>
+<label for="L5m-s">Short of the top by</label>
+<input id="L5m-s" max="3" min="0.1" step="0.1" type="range" value="1"/>
+<output for="L5m-s" id="L5m-so">1.0 eV</output>
+</div><div class="live"><b id="L5m-r1"></b> <span id="L5m-r2"></span> </div>
+<ol class="script" hidden><li>An electron wave arrives from the left at an orange wall.</li><li>Inside the orange wall, the dashed line shows its size shrinking by the same factor for every equal step.</li><li>The piece left at the far side keeps going, drawn bigger so you can see it. <b>A 1.0 nm wall, and an electron 1.0 eV short of the top. κ = 5.12 per nm, so 2κd = 10.25.</b> The chance of getting through is e⁻¹⁰·²⁵ = 3.55 × 10⁻⁵, about 1 in 28,200. The leftover wave is 0.00596 of the size that arrived, drawn 100 times bigger on the right.</li><li><b>A 2.0 nm wall, and an electron 1.0 eV short of the top. κ = 5.12 per nm, so 2κd = 20.49.</b> The chance of getting through is e⁻²⁰·⁴⁹ = 1.26 × 10⁻⁹, about 1 in 794 million. The leftover wave is 3.55 × 10⁻⁵ of the size that arrived, drawn 10,000 times bigger on the right.</li><li><b>A 0.5 nm wall, and an electron 1.0 eV short of the top. κ = 5.12 per nm, so 2κd = 5.12.</b> The chance of getting through is e⁻⁵·¹² = 0.00596, about 1 in 168. The leftover wave is 0.0772 of the size that arrived, drawn 10 times bigger on the right.</li></ol>
+<figcaption><strong>What to watch.</strong> The blue wave arrives from the left. Inside the orange wall, the dashed line shows its size shrinking by the same factor for every equal step. The piece left at the far side keeps going, drawn bigger so you can see it. On the chance scale at the bottom right, each mark is 100,000 times smaller than the one before.</figcaption></figure>
+<aside class="query yourq" id="yq7"><p class="label">Your question</p>
+<p class="q">How does quantum tunneling happen? We don't know, right?</p>
+<p>We do know how it happens, well enough to predict its chances exactly and to build chips around it. <a href="maths-5.html#step-2">Steps 2 to 5 on the board</a> are the answer, and the main animation shows it. A particle travels as a wave. At a wall too high to climb, the wave leaks in and shrinks by the same factor for every equal step. If the wall is thin, a small piece of the wave is left at the far side and keeps going, and that piece squared is the chance that the particle turns up there. The chance is about e<sup>−2κd</sup>, and for an electron 1 eV short of the top κ = 5.12 per nm (<a href="maths-5.html#step-5">Steps 5</a> and 8).</p>
+<p>For an electron 1 eV short of the top, a 0.5 nm wall lets about 1 in 170 through. A 1 nm wall lets about 1 in 28,000 through, and a 2 nm wall about 1 in 800 million (<a href="maths-5.html#step-9">Step 9</a>). Each extra nanometer makes it about 28,000 times less likely, which is why the oxide in a junction is only 1 to 2 nm thick. A small chance is still enough, because so many particles hit the wall every second. In a junction, what leaks through is the shared wave of all the Cooper pairs (<a href="maths-5.html#step-12">Step 12</a>). The theory is so reliable that engineers measure a junction's resistance at room temperature and use it to predict the qubit's frequency before the chip is ever cooled (<a href="maths-5.html#step-11">Step 11</a>).</p>
+<p>Two narrower questions are still open. The first is what the particle does inside the wall. The theory gives the wave and the chances, and no path. Some ways of reading quantum physics say there is no path to describe, and others say a real particle rides along with the wave. They all predict the same measurements, so experiments can't tell them apart.</p>
+<p>The second is how long the crossing takes. Experiments disagree, partly because time spent inside the wall can be defined in more than one way. In 2020 a Toronto team timed rubidium atoms inside a barrier of laser light at about 0.61 ms. In 2019 a Griffith University team found electrons leaving hydrogen atoms with no delay it could measure, under 1.8 attoseconds (<a href="maths-5.html#step-13">Step 13</a>). The animation below walks through the whole answer.</p>
+<figure data-scene="drawing" data-drawing="fig-L5-q1" id="fig-L5-q1"><p class="fig-tag">Animation · your question, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 260" role="img" aria-label="A wave leaks into a wall and shrinks, and a small piece continues on the far side. A chance scale marks 0.5, 1 and 2 nanometer walls at 1 in 168, 1 in 28,200 and 1 in 794 million. Then question marks over possible paths inside the wall show that the theory gives no path. Last, a time scale marks the two experiments, 0.61 milliseconds in Toronto in 2020 and under 1.8 attoseconds at Griffith in 2019."><g id="L5q1-g"></g></svg></div></div></div></div><div class="live"><b id="L5q1-r1"></b> <span id="L5q1-r2"></span> </div>
+<ol class="script" hidden><li><b>A particle arrives at the wall as a wave.</b> The wave’s size at each spot, squared, gives the chance of finding the particle there.</li><li><b>The wave leaks into the wall and shrinks as it goes.</b> It shrinks by the same factor for every equal step, as Steps 3 and 4 show.</li><li><b>A small piece is left at the far side, and it keeps going.</b> Its size squared is the chance that the particle turns up there. Here it is drawn 100 times bigger so you can see it.</li><li><b>Thicker walls leave much less.</b> For an electron 1 eV short, 0.5 nm lets through about 1 in 170, 1 nm about 1 in 28,000 and 2 nm about 1 in 800 million.</li><li><b>Still open · what does the particle do inside the wall?</b> The theory gives the wave and the chances, and no path. Some readings say there is no path to describe, others that a real particle rides along with the wave. All of them predict the same measurements.</li><li><b>Still open · how long does the crossing take?</b> Toronto (2020) timed rubidium atoms inside a laser barrier at about 0.61 ms. Griffith (2019) found electrons leaving hydrogen atoms with no delay it could measure, under 1.8 attoseconds. They timed very different particles crossing very different walls.</li></ol>
+</figure>
+</aside>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Why does the page keep saying "about" e<sup>−2κd</sup>?</p>
+<p>For a wall with a flat top, the full calculation gives P = 16 × (E ÷ V) × (1 − E ÷ V) × e<sup>−2κd</sup> once the wall is more than a few tenths of a nanometer thick. The number in front, 16 × (E ÷ V) × (1 − E ÷ V), is biggest when E is half of V, and then it is 16 × ½ × ½ = 4. For example, an electron with E = 3 eV at a wall of V = 4 eV has 16 × 0.75 × 0.25 = 3 in front, so its 1 nm chance is 3 × 3.55 × 10⁻⁵ = 1.06 × 10⁻⁴. Real walls aren't perfectly flat either. The e part changes by 28,000 times for each nanometer, so for questions like "how thick can the wall be?" the number in front hardly matters.</p>
+</aside>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Does the electron lose energy while it tunnels?</p>
+<p>No. The ones that get through come out with the same energy they went in with. Tunneling changes only the chance of reaching the far side. The heat comes afterwards. When a voltage pushes electrons across, each one arrives with extra energy and hands it to the metal on the far side, so an ordinary junction still warms by P = I²R (<a href="concepts-5.html">Lesson 4</a>). The Cooper-pair current of <a href="concepts-9.html">Lesson 7</a> needs no voltage, so it makes no heat.</p>
+</aside>
+<div class="pager"><a class="btn slab" href="concepts-5.html">Lesson 4: Superconductivity</a><a class="btn go slab" href="concepts-7.html">Zero resistance <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/scenes/drawing.js?v=9ba9d16d"></script>
+<script src="../../theme/drawings/superconducting/kit.js?v=29bbe8ec"></script>
+<script src="../../theme/drawings/superconducting/l5.js?v=8a7bfbec"></script>
+</body>
+</html>

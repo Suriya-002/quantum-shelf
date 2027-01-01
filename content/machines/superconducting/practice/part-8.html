@@ -1,0 +1,48 @@
+---
+title: The transmon qubit
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A transmon has E<sub>J</sub>/h = 20 GHz and E<sub>C</sub>/h = 0.2 GHz. Find f<sub>01</sub>, α and E<sub>J</sub>/E<sub>C</sub>.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>8 × 20 × 0.2 = 32, and √32 = 5.657 GHz.</li><li>f<sub>01</sub> = 5.657 − 0.2 = 5.457 GHz.</li><li>α ≈ −E<sub>C</sub>/h = −200 MHz, and E<sub>J</sub>/E<sub>C</sub> = 20 ÷ 0.2 = 100.</li></ol><p><span class="gk">Answer</span> f<sub>01</sub> ≈ 5.46 GHz, α ≈ −200 MHz and E<sub>J</sub>/E<sub>C</sub> = 100.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>Two pads have C = 100 fF. Find E<sub>C</sub>/h.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>E<sub>C</sub> = e² ÷ 2C = 2.567 × 10⁻³⁸ ÷ (2 × 100 × 10⁻¹⁵) = 2.567 × 10⁻³⁸ ÷ (2 × 10⁻¹³) = 1.283 × 10⁻²⁵ J.</li><li>÷ h gives 1.283 × 10⁻²⁵ ÷ (6.626 × 10⁻³⁴) = 1.94 × 10⁸ Hz.</li></ol><p><span class="gk">Answer</span> E<sub>C</sub>/h = 194 MHz. Bigger pads than example 2, so a smaller E<sub>C</sub>.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>You want f<sub>01</sub> = 5.0 GHz with pads giving E<sub>C</sub>/h = 0.3 GHz. What E<sub>J</sub>/h do you need, and what is E<sub>J</sub>/E<sub>C</sub>?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>By (16), √(8 × E<sub>J</sub>/h × 0.3) − 0.3 = 5.0, so the root must be 5.3.</li><li>Square both sides, 8 × 0.3 × E<sub>J</sub>/h = 5.3² = 28.09.</li><li>Divide both sides by 8 × 0.3 = 2.4, E<sub>J</sub>/h = 28.09 ÷ 2.4 = 11.70 GHz.</li><li>E<sub>J</sub>/E<sub>C</sub> = 11.70 ÷ 0.3 = 39.</li></ol><p><span class="gk">Answer</span> E<sub>J</sub>/h ≈ 11.7 GHz, giving E<sub>J</sub>/E<sub>C</sub> ≈ 39. That is a little below 50, so a careful designer might pick slightly bigger pads.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A transmon has E<sub>J</sub>/h = 20 GHz and E<sub>C</sub>/h = 0.2 GHz. Its junction comes out 2% smaller in area than planned. Estimate the change in f<sub>01</sub> with the size rule, then check it with (16).
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>f<sub>p</sub> = √(8 × 20 × 0.2) = √32 = 5.657 GHz.</li><li>Rule (21) with ΔE<sub>J</sub>/E<sub>J</sub> = −0.02 gives Δf<sub>01</sub> ≈ ½ × (−0.02) × 5.657 = −0.0566 GHz.</li><li>With (16), E<sub>J</sub>/h = 19.6 GHz gives f<sub>01</sub> = √(8 × 19.6 × 0.2) − 0.2 = √31.36 − 0.2 = 5.600 − 0.2 = 5.400 GHz. Before, it was 5.657 − 0.2 = 5.457 GHz, so the change is −0.057 GHz.</li></ol><p><span class="gk">Answer</span> f<sub>01</sub> drops by about 57 MHz, and the rule and the exact sum agree.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Take a junction with E<sub>J</sub>/h = 15 GHz whose own capacitance is 3 fF (an example value). Find E<sub>C</sub>/h and E<sub>J</sub>/E<sub>C</sub> for the junction alone. Then find the total capacitance needed for E<sub>J</sub>/E<sub>C</sub> = 50, and how much of it the pads must add.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>E<sub>C</sub> = e² ÷ 2C = 2.567 × 10⁻³⁸ ÷ (6 × 10⁻¹⁵) = 4.278 × 10⁻²⁴ J, and ÷ h gives 6.46 GHz.</li><li>E<sub>J</sub>/E<sub>C</sub> = 15 ÷ 6.46 = 2.3, far below 50, so stray charges would shake it badly (<a href="maths-8.html#step-17">step 17</a>).</li><li>For E<sub>J</sub>/E<sub>C</sub> = 50 we need E<sub>C</sub>/h = 15 ÷ 50 = 0.3 GHz.</li><li>By (5), C = e² ÷ 2E<sub>C</sub> = 2.567 × 10⁻³⁸ ÷ (2 × 6.626 × 10⁻³⁴ × 0.3 × 10⁹) = 2.567 × 10⁻³⁸ ÷ (3.976 × 10⁻²⁵) = 6.46 × 10⁻¹⁴ F = 64.6 fF.</li><li>The pads must add 64.6 − 3 = 61.6 fF.</li></ol><p><span class="gk">Answer</span> Alone, E<sub>C</sub>/h ≈ 6.5 GHz and E<sub>J</sub>/E<sub>C</sub> ≈ 2.3. A total of 64.6 fF reaches E<sub>J</sub>/E<sub>C</sub> = 50, and the pads supply about 62 fF of it. That is why a transmon needs its big pads.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>If big pads make the qubit so calm, why not make them even bigger, so E<sub>C</sub> is tiny?
+        </p>
+<details><summary class="tag">Show solution</summary><p>By (18), α ≈ −E<sub>C</sub>/h, so tiny E<sub>C</sub> means a tiny anharmonicity. The ladder would be nearly even again, and a pulse tuned to 0 → 1 would also start lifting 1 → 2. To avoid that, every pulse would have to be slow and gentle (<a href="maths-10.html">Lesson 10</a>), and slow pulses leave more time for the qubit to forget (<a href="maths-13.html">Lesson 13</a>). Huge pads also take up room on the chip. So designers stop at E<sub>J</sub>/E<sub>C</sub> of about 50 to 100, where the stray-charge wander is already tiny and α is still a few hundred MHz.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>A transmon is one junction with one capacitor across it, and the two pads are that capacitor's two plates.</li>
+<li>E<sub>C</sub> = e²/2C. E<sub>C</sub>/h = 0.25 GHz needs C = 77.5 fF.</li>
+<li>hf<sub>01</sub> ≈ √(8E<sub>J</sub>E<sub>C</sub>) − E<sub>C</sub>, and each higher step is about E<sub>C</sub> smaller, so α ≈ −E<sub>C</sub>/h.</li>
+<li>E<sub>J</sub>/E<sub>C</sub> of 50 or more makes the stray-charge wander tiny while α stays a few hundred MHz.</li>
+<li>f<sub>01</sub> grows like √E<sub>J</sub>, so 1% more junction area raises f<sub>01</sub> by about ½%, roughly 25 MHz.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Counting the pads as two capacitors. They are the two plates of one.</li>
+<li>Forgetting to take away E<sub>C</sub>. √(8E<sub>J</sub>E<sub>C</sub>) on its own is the plasma frequency, a little above f<sub>01</sub>.</li>
+<li>Mixing joules and GHz under the root. Put E<sub>J</sub>/h and E<sub>C</sub>/h in GHz into (12) and the answer comes out in GHz.</li>
+</ul>
+</aside>

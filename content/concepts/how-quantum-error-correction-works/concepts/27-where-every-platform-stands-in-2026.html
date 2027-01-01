@@ -1,0 +1,40 @@
+---
+title: Where every platform stands in 2026
+mark: 26
+stamp: Step 26 of 26
+group: Part 5 · Different qubits, different codes
+drawings: qec
+---
+
+<p class="core"><b class="label">Core idea</b>Between 2023 and 2026, error correction went from small tests that barely helped to clear wins on several kinds of hardware. Bigger codes now beat smaller ones, and protected operations beat unprotected ones. Nobody has yet run a long, useful program on error-corrected qubits.</p>
+<div class="prose">
+<p>A good way to follow the field is as a ladder. The first rung is detecting mistakes at all. Next comes beating break-even, where a protected qubit outlasts its best unprotected part. After that, a bigger code beating a smaller one shows the machine is below threshold. Higher rungs are protected operations that beat unprotected ones, then making magic states at the logical level, and finally a long, useful program.</p>
+<p>The table below gives each platform's main codes and its strongest published results as of October 2026. Most of these come from the companies or labs themselves, and several are preprints that haven't yet been checked by other scientists.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Who's winning?</p><p>Different machines lead on different rungs, and their numbers aren't directly comparable, because each uses its own code and its own way of counting failures. Google has the clearest proof that bigger codes keep getting better, while trapped ions have the cleanest protected operations. Other platforms lead in other ways, such as how many atoms a neutral-atom machine can move and reuse.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if a result only detects mistakes instead of fixing them?</p><p>Then runs with a detected mistake are thrown away and rerun. That's useful for testing, but a long program would throw away almost every run, so detection alone can't scale. Some headline counts of logical qubits are error-detected rather than error-corrected, and it's worth checking which.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>In September 2026, Quantinuum reported protected two-qubit operations failing about 2.8 times in 10,000, about 4 times better than the same operations without protection on its Helios machine.</p></aside>
+<figure class="gray" data-drawing="fig-20" id="fig-20"><svg viewBox="0 0 680 300" role="img" aria-label="A ladder of six rungs, from detecting mistakes at the bottom to running a long useful program at the top. Rungs light up in turn with teams that reached them and the year. The top rung stays gray, because nobody has reached it yet.">
+        <g id="a20-g"></g>
+        <text id="a20-r1" class="lb-s" x="380" y="120" dominant-baseline="central"></text>
+        <text id="a20-r2" class="lb" x="380" y="146" dominant-baseline="central"></text>
+        <text id="a20-r3" class="lb" x="380" y="170" dominant-baseline="central"></text>
+        <text id="a20-r4" class="lb-xs" x="380" y="196" dominant-baseline="central"></text>
+      </svg>
+<ol class="script" hidden><li>A ladder of six rungs, from detecting mistakes at the bottom to running a long useful program at the top.</li><li>Rung 2, beat break-even</li><li>Rung 3, bigger code, fewer failures</li><li>Rung 4, protected operations win</li><li>Rung 5, logical magic states</li><li>The top rung, a long and useful program on error-corrected qubits, stays gray because no machine has reached it as of October 2026.</li></ol>
+<figcaption><strong>What to watch.</strong> A marker climbs the ladder one rung at a time, and the readout names teams that reached that rung and when. The rungs get harder as you go up. The top rung, a long and useful program on error-corrected qubits, stays gray because no machine has reached it as of October 2026.</figcaption></figure>
+<div class="cmp-wrap">
+<table class="cmp cmp5q">
+<thead><tr><th scope="col">Platform</th><th scope="col">Main codes</th><th scope="col">Strongest results so far</th><th scope="col">When</th><th scope="col">What's next</th></tr></thead>
+<tbody>
+<tr><th scope="row">Superconducting, Google</th><td>Surface code, color code</td><td>Failures fell 2.14 times per step up in distance, and a distance-7 code outlived its best qubit 2.4 times. Magic states made at 99.99% accuracy by cultivation.</td><td>Dec 2024, Oct 2026</td><td>Bigger patches and operations between them</td></tr>
+<tr><th scope="row">Superconducting, IBM</th><td>qLDPC codes such as the gross code</td><td>Long-range couplers on its Loon chip and decoder designs fast enough for real time</td><td>2025</td><td>A first error-corrected module planned for 2026, and Starling with 200 logical qubits in 2029</td></tr>
+<tr><th scope="row">Trapped ions, Quantinuum</th><td>Iceberg, Helix and other codes that use any-to-any links</td><td>48 error-corrected logical qubits on a 98-qubit machine, and protected operations about 4 times better than unprotected ones</td><td>Nov 2025 and Sep 2026, with preprints</td><td>Larger codes with rarer failures, toward a fault-tolerant machine planned for 2029</td></tr>
+<tr><th scope="row">Neutral atoms, Harvard and QuEra</th><td>Surface and color codes on movable atoms</td><td>Every key piece of a fault-tolerant design, shown with up to 448 atoms, and magic states distilled from logical qubits</td><td>Jul and Nov 2025</td><td>Machines that run for hours while replacing lost atoms</td></tr>
+<tr><th scope="row">Cat qubits, AWS and Alice &amp; Bob</th><td>Repetition code against phase flips</td><td>A five-cat line where distance 5 slightly beat distance 3</td><td>Feb 2025</td><td>Longer lines of cats and operations on them</td></tr>
+<tr><th scope="row">Oscillators, Yale</th><td>GKP code in one microwave box</td><td>A logical qubit that outlived its best part 2.27 times</td><td>2023</td><td>Several such qubits working together</td></tr>
+<tr><th scope="row">Photonic, PsiQuantum and Xanadu</th><td>Fusion-based codes, GKP states</td><td>Building blocks such as on-chip sources and detectors, with no large logical qubit yet</td><td>Ongoing</td><td>Factory-built machines with error correction from the start</td></tr>
+<tr><th scope="row">Topological, Microsoft</th><td>Protection from the physics, plus small codes on top</td><td>Majorana 1 in 2025 and Majorana 2 in June 2026, and whether they work as topological qubits is still disputed</td><td>2025, Jun 2026</td><td>Proof that the qubits behave as hoped</td></tr>
+</tbody>
+</table>
+</div>

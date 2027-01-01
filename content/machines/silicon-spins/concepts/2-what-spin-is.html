@@ -1,0 +1,41 @@
+---
+title: What spin is
+mark: 1
+stamp: Step 1 of 17
+group: Part 1 · How it works
+drawings: silicon-spins
+---
+
+<p class="core"><b class="label">Core idea</b>Every electron behaves like a tiny bar magnet. This built-in magnetism is called spin, and whenever it's measured along a magnetic field, it comes out pointing either with the field or against it.</p>
+<div class="prose">
+<p>An electron carries a fixed amount of electric charge. It also carries a fixed amount of magnetism, as if a tiny bar magnet were built into it. Physicists call that magnetism spin. Wherever the electron goes, its spin goes with it.</p>
+<p>Spin has a strange property. Measure it along any direction you choose, and it comes out in only one of two ways, pointing along that direction or against it. Nothing in between ever turns up. That built-in either-or is what makes spin a natural qubit.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is the electron actually spinning?</p><p>No. In 1925 two young Dutch physicists, George Uhlenbeck and Samuel Goudsmit, pictured the electron as a spinning ball of charge, and the name stuck. A ball that small would have to spin faster than light allows. Spin is a built-in property, like charge. It carries magnetism and behaves like rotation in some ways, yet nothing is turning.</p></aside>
+<p>Put an electron in a magnetic field, and its spin starts to wobble around the field's direction, like a spinning top wobbling around the vertical. The stronger the field, the faster the wobble. That wobble rate is the spin's natural frequency, and microwaves have to match it to flip the spin (step 5).</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Has anyone ever seen spin directly?</p><p>In 1922 Otto Stern and Walther Gerlach sent silver atoms through an uneven magnetic field and watched the beam split cleanly in two instead of spreading out. It was later understood as the outer electron's spin coming out either up or down. It was the first measurement of something like a qubit.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Is this the same spin as in an MRI scan?</p><p>It's the same physics with a different particle. MRI flips the spins of hydrogen nuclei in your body with radio waves. A nucleus is far less magnetic than an electron, so in a 1.5-tesla scanner it wobbles about 64 million times a second, while an electron in the same field would wobble about 42 billion times a second.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>An electron's spin wobbles about 28 billion times a second for every tesla of magnetic field. In a 0.5-tesla magnet that's 14 gigahertz, a microwave frequency.</p></aside>
+<figure data-drawing="fig-1" id="fig-1"><svg viewBox="0 0 680 334" role="img" aria-label="Left: an electron with a purple arrow for its spin, wobbling around vertical magnetic field lines. Right: two energy levels, spin against the field and spin along it, that move apart as the field grows, with the wobble frequency between them.">
+        <defs><marker id="q1-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arw-head" d="M2 1L8 5L2 9" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+        <g id="q1-field"></g>
+        <text class="lb-xs" x="150" y="262" text-anchor="middle" dominant-baseline="central">magnetic field, pointing up</text>
+        <ellipse class="s-ink3" cx="150" cy="99" rx="22" ry="7" fill="none" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle class="f-ice" cx="150" cy="145" r="24" opacity="0.9"/>
+        <line id="q1-a" class="s-violet" x1="150" y1="145" x2="150" y2="96" stroke-width="3" stroke-linecap="round"/>
+        <circle id="q1-t" class="f-violet" cx="150" cy="96" r="4.5"/>
+        <text class="lb-xs" x="150" y="190" text-anchor="middle" dominant-baseline="central">the electron's spin</text>
+        <text class="lb-s" x="330" y="32" dominant-baseline="central">Energy of the two spin directions</text>
+        <line class="s-line" x1="340" y1="150" x2="470" y2="150" stroke-width="1" stroke-dasharray="2 4"/>
+        <line id="q1-up" class="s-heat" x1="340" y1="150" x2="470" y2="150" stroke-width="3"/>
+        <line id="q1-dn" class="s-ice" x1="340" y1="150" x2="470" y2="150" stroke-width="3"/>
+        <text id="q1-lu" class="lb-xs" x="478" y="150" dominant-baseline="central">spin up is 1, higher energy</text>
+        <text id="q1-ld" class="lb-xs" x="478" y="150" dominant-baseline="central">spin down is 0, lower energy</text>
+        <line id="q1-gap" class="s-ink3" x1="405" y1="150" x2="405" y2="150" stroke-width="1.4" marker-start="url(#q1-ar)" marker-end="url(#q1-ar)"/>
+        <text id="q1-f" class="lb-m" x="412" y="150" dominant-baseline="central"></text>
+        <text id="q1-r1" class="lb-s" x="40" y="286" dominant-baseline="central"></text>
+        <text id="q1-r2" class="lb" x="40" y="306" dominant-baseline="central"></text>
+        <text id="q1-r3" class="lb" x="40" y="326" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="q1-b">Magnetic field</label><input id="q1-b" max="1.5" min="0" step="0.01" type="range" value="0.5"/><output for="q1-b" id="q1-out">0.50 T</output></div>
+<ol class="script" hidden><li>Left: an electron with a purple arrow for its spin, wobbling around vertical magnetic field lines.</li><li>The electron's spin (purple arrow) wobbles around the magnetic field.</li><li>Drag the slider to change the field. A stronger field makes the wobble faster and pushes the two energy levels further apart.</li></ol>
+<figcaption><strong>What to watch.</strong> The electron's spin (purple arrow) wobbles around the magnetic field. Drag the slider to change the field. A stronger field makes the wobble faster and pushes the two energy levels further apart. The wobble is drawn billions of times slower than the real thing.</figcaption></figure>

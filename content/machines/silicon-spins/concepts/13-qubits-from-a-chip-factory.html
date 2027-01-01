@@ -1,0 +1,40 @@
+---
+title: Qubits from a chip factory
+mark: 12
+stamp: Step 12 of 17
+group: Part 2 · Going deeper
+drawings: silicon-spins
+---
+
+<div class="partline" id="part-2">
+<p class="eyebrow">Part 2 · Going deeper</p>
+<h2>How engineers turn single electrons into a computer</h2>
+<p class="lede">Part 1 showed how one electron becomes a qubit. Part 2 covers what it takes to build many, from factory-made chips to the wiring every qubit needs, and it ends with all five kinds of quantum computer side by side.</p>
+</div>
+<p class="core"><b class="label">Core idea</b>Silicon's biggest promise is manufacturing. Spin qubits can be made on the same 300-millimeter wafers and tools as ordinary chips, and in 2025 qubits made this way passed 99% accuracy on two-qubit gates.</p>
+<div class="prose">
+<p>For years the best spin qubits came from university clean rooms, built one at a time. Now they come off industrial lines. Intel makes its 12-qubit Tunnel Falls chips on 300-millimeter wafers at its research factory in Oregon and has shared them with university labs. In 2025, Diraq and the Belgian research center imec reported two-qubit gates above 99% and readout above 99.9% on devices made on imec's 300-millimeter line. In 2026 they showed an eight-qubit array made the same way.</p>
+<p>Factory production solves one problem and exposes another. A factory can make billions of matching transistors because a transistor only has to switch on and off. A qubit is far pickier. Tiny differences in a gate's shape, or a defect nearby, shift each dot's properties, from its voltages to its frequency, so every qubit needs its own tuning.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Factories make billions of transistors. Why only a dozen qubits?</p><p>Because each qubit has to be tuned and wired one by one, and the chips need materials no ordinary factory uses, like purified silicon-28. Making the qubits is the easier part. Getting every one of them to behave is the hard part.</p></aside>
+<p>Testing is a bottleneck too. Cooling one chip and measuring it can take days. Intel built a cryoprober that cools a whole 300-millimeter wafer to 1.7 K and checks devices across it in one go. In the same 2024 study, its team reported single-qubit gates at 99.9% on qubits made entirely with standard chip-factory processes.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">If Intel's chip has 12 dots, is that 12 qubits?</p><p>It can be, if all 12 work and each holds one electron. In practice some dots end up as sensors or helpers, and a usable machine counts only the qubits it can control well. Error-corrected logical qubits will need many of them each, as on every platform.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Do chips from the middle and the edge of a wafer differ?</p><p>Usually, yes. Layers and patterns come out slightly thicker or thinner across a wafer, so devices near the edge often behave differently from those in the middle. Measuring whole wafers is how factories learn where the variation comes from and remove it.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Diraq and imec reported two-qubit gates above 99% and readout above 99.9% on qubits made on 300-millimeter wafers (Nature, 2025).</p></aside>
+<figure data-drawing="fig-12" id="fig-12"><svg viewBox="0 0 680 352" role="img" aria-label="A wafer covered in test devices, each colored by how far its loading voltage sits from the target. A ring sweeps across as a cryoprober would, and a histogram on the right fills up, with a band showing which devices are usable.">
+        <circle class="f-panel s-ink3" cx="160" cy="160" r="138" stroke-width="1.2"/>
+        <rect class="f-surface" x="146" y="292" width="28" height="8"/>
+        <g id="q12-dies"></g>
+        <rect id="q12-scan" class="s-violet" width="16" height="16" fill="none" stroke-width="2.4"/>
+        <text class="lb-s" x="340" y="30" dominant-baseline="central">Loading voltage, compared with the target</text>
+        <rect id="q12-band" class="f-green" y="50" height="170" opacity="0.1"/>
+        <g id="q12-hist"></g>
+        <line class="s-ink3" x1="340" y1="220" x2="640" y2="220" stroke-width="1"/>
+        <text class="lb-m" x="340" y="236" dominant-baseline="central">−100 mV</text>
+        <text class="lb-m" x="490" y="236" text-anchor="middle" dominant-baseline="central">0</text>
+        <text class="lb-m" x="640" y="236" text-anchor="end" dominant-baseline="central">+100 mV</text>
+        <text id="q12-r1" class="lb-s" x="40" y="322" dominant-baseline="central"></text>
+        <text id="q12-r2" class="lb" x="40" y="344" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="q12-u">Process spread</label><input id="q12-u" max="60" min="5" step="1" type="range" value="25"/><output for="q12-u" id="q12-out">25 mV</output></div>
+<ol class="script" hidden><li>A wafer covered in test devices, each colored by how far its loading voltage sits from the target.</li><li>A ring sweeps across as a cryoprober would, and the histogram fills up.</li><li>Drag the slider to make the process more or less uniform and watch the share of usable devices change.</li></ol>
+<figcaption><strong>What to watch.</strong> Each square on the wafer is one test device, colored green when its loading voltage sits within 25 millivolts of the target and orange when it doesn't. A ring sweeps across as a cryoprober would, and the histogram fills up. Drag the slider to make the process more or less uniform and watch the share of usable devices change. Devices near the edge drift more, as they often do in real wafers. The numbers are illustrative.</figcaption></figure>

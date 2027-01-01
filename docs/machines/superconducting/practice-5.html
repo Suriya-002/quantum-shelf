@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice, part 5 · Superconducting · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/machines.css?v=a4e4c6e8">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Machines</a><span aria-hidden="true">›</span><a href="index.html">Superconducting</a><span aria-hidden="true">›</span><span>Practice</span></nav><p class="title">Superconducting</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Practice, part 5</p><ol><li><a href="#practice-sums"><i></i>Practice sums</a></li><li><a href="#chapter-2-test"><i></i>Chapter 2 test · Test yourself on superconductivity and tunneling</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html" aria-current="page"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 5 of 14</span>
+<p class="kicker">Practice</p>
+<h1>Quantum tunneling</h1>
+<h2 id="practice-sums">Practice sums</h2>
+<p>Try each one on paper first, then open the solution. Use 2κ = 10.246 per nm for an electron 1 eV short.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>An electron is 1 eV short of the top of a wall 1.5 nm thick. Find its chance of getting through.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>2κd = 10.246 × 1.5 = 15.37.</li><li>P = e<sup>−15.37</sup> = 2.11 × 10⁻⁷.</li><li>1 ÷ (2.11 × 10⁻⁷) = 4.7 × 10⁶.</li></ol><p><span class="gk">Answer</span> P = 2.11 × 10⁻⁷, about 1 in 4.7 million. It sits between the 1 nm and 2 nm rows of the table, as it should.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>At the far side of a wall, the wave is 0.01 of the size that arrived. What is the chance of getting through?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>By (2), the chance is the size ratio squared.</li><li>0.01² = 0.01 × 0.01 = 0.0001.</li></ol><p><span class="gk">Answer</span> 0.0001, which is 1 in 10,000. A wave a hundred times smaller means a chance ten thousand times smaller.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>An electron is 4 eV short of the top, four times the shortfall used on <a href="maths-5.html">the board</a>. Find κ, and the chance of getting through a 1 nm wall.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>In (6) the shortfall sits under a square root. Four times the shortfall gives √4 = 2 times the fade rate.</li><li>κ = 2 × 5.123 = 10.246 per nm, so 2κd = 2 × 10.246 × 1 = 20.49.</li><li>P = e<sup>−20.49</sup> = 1.26 × 10⁻⁹.</li></ol><p><span class="gk">Answer</span> κ = 10.25 per nm and P = 1.26 × 10⁻⁹, about 1 in 800 million. That is the same as a 2 nm wall at 1 eV short. Four times the shortfall only doubles κ.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A proton is 1,836 times heavier than an electron. It is 1 eV short of the top of a 1 nm wall. Find κ and its chance of getting through.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>In (6) the mass also sits under the square root, so κ grows by √1,836 = 42.85.</li><li>κ = 5.123 × 42.85 = 219.5 per nm, and 2κd = 2 × 219.5 × 1 = 439.</li><li>P = e<sup>−439</sup>. To turn it into a power of ten, use e = 10<sup>0.4343</sup> (check 10<sup>0.4343</sup> = 2.718). So e<sup>−439</sup> = 10<sup>−0.4343 × 439</sup> = 10<sup>−190.66</sup>.</li><li>10<sup>−190.66</sup> = 10<sup>0.34</sup> × 10<sup>−191</sup> = 2.2 × 10<sup>−191</sup>.</li></ol><p><span class="gk">Answer</span> κ = 219.5 per nm and P = 2.2 × 10<sup>−191</sup>. A proton almost never tunnels through 1 nm. Electrons do it easily because they are so light.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>A junction's oxide is meant to be 1.00 nm thick, but it comes out 1.05 nm. The electrons are 1 eV short of the top. By what factor does the chance of getting through change? What happens to the current, and to the junction's resistance?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>The extra thickness is 0.05 nm. By the same splitting as <a href="maths-5.html#step-10">Step 10</a>, the chance is multiplied by e<sup>−2κ × 0.05 nm</sup>.</li><li>2κ × 0.05 = 10.246 × 0.05 = 0.512, and e<sup>−0.512</sup> = 0.599.</li><li>The current is in step with the chance by (9) and (10), so it falls to 0.599 of its old value, about 40% less.</li><li>Resistance is voltage ÷ current (<a href="maths-4.html">Lesson 4</a>). For the same voltage, the resistance grows by 1 ÷ 0.599 = 1.67 times.</li></ol><p><span class="gk">Answer</span> The chance and the current drop to 0.6 of their old values, and the resistance goes up 1.67 times. Half a tenth of a nanometer, less than the width of one atom, makes that much difference. This is why every junction comes out a little different (<a href="maths-8.html">Lesson 8</a>).</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>If electrons can tunnel, why can't you walk through a wall? Try a 0.1 kg ball that is 1 J short of the top of a wall 1 cm thick.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>κ = √(2 × 0.1 × 1) ÷ (1.0546 × 10⁻³⁴) = 0.447 ÷ (1.0546 × 10⁻³⁴) = 4.24 × 10³³ per m.</li><li>2κd = 2 × 4.24 × 10³³ × 0.01 = 8.5 × 10³¹.</li><li>P = e<sup>−8.5 × 10³¹</sup>. Even e<sup>−100</sup> is about 4 × 10⁻⁴⁴, and this power is far, far bigger.</li></ol><p><span class="gk">Answer</span> The chance is so small that it would never happen in the whole life of the universe. A ball is about 10²⁹ times heavier than an electron, and a real wall is ten million times thicker than a junction's oxide. Both sit in the power of e.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>A particle travels as a wave, and the chance of finding it goes with the size of the wave squared.</li>
+<li>Inside a wall too high to climb, the wave shrinks by the same factor for every equal step, ψ = ψ₀e<sup>−κx</sup>.</li>
+<li>The chance of getting through a wall of thickness d is about e<sup>−2κd</sup>, with κ = √(2m(V − E)) ÷ ħ.</li>
+<li>For an electron 1 eV short, κ = 5.12 per nm, and each extra nanometer divides the chance by about 28,000.</li>
+<li>A tiny chance still gives a real current, because so many electrons try every second.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Forgetting the 2. The chance is the size squared, so it is e<sup>−2κd</sup>. Writing e<sup>−κd</sup> gives the size.</li>
+<li>Mixing units. With κ per nm, put d in nm. With κ per m, put d in m.</li>
+<li>Thinking four times the shortfall makes κ four times bigger. It sits under a square root, so κ only doubles.</li>
+</ul>
+</aside>
+<h2 id="chapter-2-test">Chapter 2 test · Test yourself on superconductivity and tunneling</h2>
+<p>These eight sums mix Lessons 4 and 5, with a little help from Lesson 1. Try each one on paper first, then open the solution. Take the electron's charge e = 1.602 × 10⁻¹⁹ C (a different e from the number 2.718 in <span class="m">e<sup>−2<i>κd</i></sup></span>). For an electron 1 eV short of the top of a wall, κ = 5.12 per nm and 2κ = 10.25 per nm (Lesson 5). Here ln is the natural logarithm of Lesson 3.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A niobium ring, colder than its critical temperature, carries a steady current of 0.8 µA. (a) How many Cooper pairs pass one point of the ring each second? (b) How much heat does the ring give out each second? (c) Warmed above its critical temperature, the ring has a resistance of 0.05 Ω. How much heat would 0.8 µA give out each second then?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>(a) The pair charge of <a href="maths-4.html">Lesson 4</a> is 2e = 2 × 1.602 × 10⁻¹⁹ C = 3.204 × 10⁻¹⁹ C. A current is the charge that passes each second.</li>
+<li>So pairs each second = 0.8 × 10⁻⁶ A ÷ (3.204 × 10⁻¹⁹ C) = 2.5 × 10¹². That is 5.0 × 10¹² electrons each second, moving two by two.</li>
+<li>(b) The heat-in-a-wire rule of Lesson 4 is <span class="m"><i>P</i> = <i>I</i>²<i>R</i></span>. Below the critical temperature R = 0, so P = (0.8 × 10⁻⁶ A)² × 0 Ω = 0 W, which is the zero-resistance, zero-loss rule.</li>
+<li>(c) With R = 0.05 Ω, P = (0.8 × 10⁻⁶)² × 0.05 = 6.4 × 10⁻¹³ × 0.05 = 3.2 × 10⁻¹⁴ W.</li>
+</ol><p><span class="gk">Answer</span> (a) 2.5 × 10¹² pairs each second. (b) Exactly 0 W. (c) 3.2 × 10⁻¹⁴ W. That looks tiny, yet with no battery to top it up, the warm ring's current would soon fade away.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>On an aluminum chip at 15 mK there are three energies to compare. One is the energy that breaks a Cooper pair, <span class="m">2<i>Δ</i> ≈ 3.53 <i>kT</i><sub>c</sub></span> with T<sub>c</sub> = 1.2 K. Another is one photon of a 6 GHz qubit, hf. The third is a heat kick, kT. Find each in µeV and put them in order. Take k = 8.617 × 10⁻⁵ eV/K and h = 4.136 × 10⁻¹⁵ eV·s.
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>The BCS gap rule of <a href="maths-4.html">Lesson 4</a> gives 2Δ = 3.53 × 8.617 × 10⁻⁵ eV/K × 1.2 K = 3.65 × 10⁻⁴ eV = 365 µeV.</li>
+<li>The photon, hf = 4.136 × 10⁻¹⁵ eV·s × 6 × 10⁹ Hz = 2.48 × 10⁻⁵ eV = 24.8 µeV.</li>
+<li>The heat kick, kT = 8.617 × 10⁻⁵ eV/K × 0.015 K = 1.29 × 10⁻⁶ eV = 1.29 µeV.</li>
+<li>Compare them, 365 ÷ 24.8 = 14.7 and 24.8 ÷ 1.29 = 19.2.</li>
+</ol><p><span class="gk">Answer</span> The heat kick is smallest at 1.29 µeV, then the photon at 24.8 µeV, then the gap at 365 µeV. The photon is 19 times a heat kick, so heat rarely flips the qubit (<a href="maths-1.html">Lesson 1</a>). The gap is 15 times the photon, so the qubit's own energy can't break a pair and leak away into the metal (Lesson 4).</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A wall lets through 1 electron in 2,500. (a) What share of the wave's size is left at the far side? (b) What would the chance be for a wall twice as thick? (c) And for a wall half as thick? (d) If the electrons are 1 eV short of the top, how thick is the first wall?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>(a) The size-squared rule of <a href="maths-5.html">Lesson 5</a> says the chance goes with the size squared. So size² = 1 ÷ 2,500 = 0.0004, and the size is √0.0004 = 0.02 of what arrived.</li>
+<li>(b) Inside a wall the wave shrinks by the same factor for every equal step. A wall twice as thick is two of the first walls in a row, so the size left is 0.02 × 0.02 = 0.0004, and the chance is 0.0004² = 1.6 × 10⁻⁷, about 1 in 6 million.</li>
+<li>(c) The first wall is two equal halves, and each half shrinks the size by the same factor s. So s × s = 0.02, which gives s = √0.02 = 0.141. The chance is then 0.141² = 0.02, which is 1 in 50.</li>
+<li>(d) The fading-wave rule of Lesson 5 says the size at the far side is <span class="m">e<sup>−<i>κd</i></sup></span>. So <span class="m">e<sup>−<i>κd</i></sup></span> = 0.02, which means <span class="m">e<sup><i>κd</i></sup></span> = 50 and κd = ln 50 = 3.91. With κ = 5.12 per nm, d = 3.91 ÷ 5.12 per nm = 0.76 nm.</li>
+<li>Check with the tunneling chance, 2κd = 2 × 3.91 = 7.82, and <span class="m">e<sup>−7.82</sup></span> = 0.0004&nbsp;✔</li>
+</ol><p><span class="gk">Answer</span> (a) 0.02 of the size. (b) About 1 in 6 million. (c) 1 in 50. (d) About 0.76 nm. Doubling the wall squares the chance, and halving it takes the square root of the chance.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>An electron is 1 eV short of the top of a wall. (a) How far into the wall does its wave go before its size halves? (b) How far before the chance of finding it halves? (c) How many halvings of the chance fit into 1 nm, and what chance of getting through 1 nm does that give?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>(a) The fading-wave rule of <a href="maths-5.html">Lesson 5</a> says the size falls as <span class="m">e<sup>−<i>κx</i></sup></span>. It has halved where <span class="m">e<sup>−<i>κx</i></sup></span> = ½, so <span class="m">e<sup><i>κx</i></sup></span> = 2 and κx = ln 2 = 0.693. Then x = 0.693 ÷ 5.12 per nm = 0.135 nm.</li>
+<li>(b) The chance goes with the size squared, so it falls as <span class="m">e<sup>−2<i>κx</i></sup></span>. It has halved where 2κx = 0.693, so x = 0.693 ÷ 10.25 per nm = 0.0676 nm, half the distance in (a).</li>
+<li>(c) 1 nm holds 1 ÷ 0.0676 = 14.8 of these halving steps.</li>
+<li>Since <span class="m">e<sup>0.693</sup></span> = 2, a half is <span class="m">e<sup>−0.693</sup></span>. Halving 14.8 times means multiplying by <span class="m">e<sup>−0.693</sup></span> again and again, 14.8 times in all. Powers add when you multiply, so the chance is <span class="m">e<sup>−0.693 × 14.8</sup></span> = <span class="m">e<sup>−10.25</sup></span>.</li>
+<li><span class="m">e<sup>−10.25</sup></span> = 3.5 × 10⁻⁵, about 1 in 28,000 ✔, the same as the 1 nm wall of Lesson 5.</li>
+</ol><p><span class="gk">Answer</span> (a) 0.135 nm. (b) 0.068 nm. (c) 14.8 halvings, which give 1 in 28,000. Every 0.07 nm of oxide, less than the width of one atom, halves the chance of getting through.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A test sandwich has an oxide 1.2 nm thick, and the electrons are 1 eV short of the top. A current of 2.0 nA flows through it. How many electrons must be hitting the wall each second?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>The tunneling chance rule of <a href="maths-5.html">Lesson 5</a>, with 2κd = 10.25 per nm × 1.2 nm = 12.3, gives a chance of <span class="m">e<sup>−12.3</sup></span> = 4.6 × 10⁻⁶.</li>
+<li>A current of 2.0 nA is 2.0 × 10⁻⁹ C each second. Each electron carries 1.602 × 10⁻¹⁹ C, so 2.0 × 10⁻⁹ ÷ (1.602 × 10⁻¹⁹) = 1.25 × 10¹⁰ electrons get through each second.</li>
+<li>The tunneling current rule says electrons through = electrons arriving × chance. Turn it around, electrons arriving = 1.25 × 10¹⁰ ÷ (4.6 × 10⁻⁶) = 2.7 × 10¹⁵ each second.</li>
+</ol><p><span class="gk">Answer</span> About 2.7 × 10¹⁵ electrons each second. Only about 1 in 220,000 of them gets through, and that is still enough for a 2 nA current.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Why must the qubit itself be superconducting? Picture a 5 GHz qubit whose current, about 20 nA, has to pass through a copper path with a resistance of 0.1 Ω. Treat the current as steady. How long would the copper take to turn the energy of one 5 GHz photon into heat?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>The heat-in-a-wire rule of <a href="maths-4.html">Lesson 4</a>, P = I²R = (20 × 10⁻⁹ A)² × 0.1 Ω = 4 × 10⁻¹⁶ × 0.1 = 4 × 10⁻¹⁷ W.</li>
+<li>One 5 GHz photon carries hf = 3.31 × 10⁻²⁴ J (<a href="maths-1.html">Lesson 1</a>).</li>
+<li>Power is energy per second, so the time is energy ÷ power = 3.31 × 10⁻²⁴ J ÷ (4 × 10⁻¹⁷ W) = 8.3 × 10⁻⁸ s, which is 83 ns.</li>
+<li>Aluminum well below its 1.2 K critical temperature has R = 0, so P = 0, and almost none of the qubit's energy turns into heat this way. For a qubit's microwave currents, well below means about 0.15 K or colder (sum 4 of the <a href="practice-3.html#chapter-1-test">Chapter 1 test</a>).</li>
+</ol><p><span class="gk">Answer</span> About 83 ns. A qubit has to keep its energy for around a thousand times longer than that while it computes (Lesson 13), so even 0.1 Ω of ordinary metal would ruin it. This is job 1 of the cold, from <a href="concepts-1.html#yq2">your question</a> in Lesson 1.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>A real oxide is never perfectly even. Picture a junction where half the area has oxide 1.0 nm thick and the other half 1.2 nm thick, with electrons 1 eV short of the top. (a) What share of the current flows through the thin half? (b) Compare its current with an even junction that is 1.1 nm thick everywhere, the same average thickness. (c) What even thickness would carry the same current as the uneven junction?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>Each half gets the same number of electrons arriving each second, so by the tunneling current rule of <a href="maths-5.html">Lesson 5</a> each half's current is in step with its chance.</li>
+<li>The thick half's wall is 0.2 nm thicker. By the tunneling chance rule, those extra 0.2 nm multiply its chance by <span class="m">e<sup>−2.05</sup></span> = 0.129 compared with the thin half, since 10.25 per nm × 0.2 nm = 2.05.</li>
+<li>(a) For every 1 part of current through the thin half, 0.129 parts go through the thick half. The thin half's share is 1 ÷ (1 + 0.129) = 1 ÷ 1.129 = 0.886, which is 89%.</li>
+<li>(b) Call the thin half's chance P. The uneven junction's average chance is ½ × (P + 0.129 P) = 0.564 P.</li>
+<li>The even 1.1 nm junction is 0.1 nm thicker than the thin half everywhere. 10.25 per nm × 0.1 nm = 1.025, so its chance is <span class="m">e<sup>−1.025</sup></span> × P = 0.359 P.</li>
+<li>0.564 ÷ 0.359 = 1.57, so the uneven junction carries about 1.6 times as much current.</li>
+<li>(c) We want an even oxide whose chance is 0.564 P. Say it is t nm thicker than 1.0 nm. Then <span class="m">e<sup>−10.25 <i>t</i></sup></span> = 0.564, so 10.25 t = ln(1 ÷ 0.564) = 0.573 and t = 0.573 ÷ 10.25 = 0.056. The thickness is 1.0 nm + 0.056 nm = 1.06 nm.</li>
+</ol><p><span class="gk">Answer</span> (a) 89%. (b) About 1.6 times as much. (c) About 1.06 nm, thinner than the 1.1 nm average. The current crowds through the thinnest spots, so the thin parts count for more than their share of the area, and tiny bumps in the oxide change the current.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>A current can circle a superconducting ring for years with no battery (Lesson 4). Is that a machine that makes energy out of nothing? Could the ring keep a small lamp lit forever?
+      </p>
+<details><summary class="tag">Show solution</summary><p>No energy is being made. Someone had to put energy in to start the current, and it stays stored in the moving charge and its magnetic field. The ring keeps it only because nothing takes it away, since P = I²R = 0 when R = 0 (<a href="maths-4.html">Lesson 4</a>).</p>
+<p>A lamp is a resistance, the one thing the ring lacks. Join one in and P = I²R is no longer 0, so the lamp turns the stored energy into light and heat, and the current dies down. A wheel spinning with no friction does the same. It can spin for ages, and it slows down as soon as you make it drive something.</p>
+<p><span class="gk">Answer</span> No. The ring is a perfect store of energy, and a lamp would empty it the way it empties a battery.</p>
+</details></li>
+</ol>
+<div class="pager"><a class="btn slab" href="examples-5.html">Worked examples</a><a class="btn go slab" href="maths-6.html">The maths, part 6 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 5</p><ul><li><a href="maths-5.html#r-1"><span>shortfall = <i>V</i> − <i>E</i>,&nbsp;&nbsp; and for a ball the chance of getting past is 0</span><i>(1)</i></a></li><li><a href="maths-5.html#r-2"><span><span class="fr"><span>chance of finding it at B</span><span>chance of finding it at A</span></span> = <span class="br">(</span><span class="fr"><span><i>ψ</i><sub>B</sub></span><span><i>ψ</i><sub>A</sub></span></span><span class="br">)</span><sup>2</sup></span><i>(2)</i></a></li><li><a href="maths-5.html#r-3"><span><i>ψ</i> = <i>ψ</i><sub>0</sub> × <i>r</i><sup><i>n</i></sup></span><i>(3)</i></a></li><li><a href="maths-5.html#r-4"><span><i>ψ</i> = <i>ψ</i><sub>0</sub> e<sup>−<i>κx</i></sup></span><i>(4)</i></a></li><li><a href="maths-5.html#r-5"><span><i>P</i> ≈ e<sup>−2<i>κd</i></sup></span><i>(5)</i></a></li><li><a href="maths-5.html#r-6"><span><i>κ</i> = <span class="fr"><span><span class="sq"><span>2<i>m</i>(<i>V</i> − <i>E</i>)</span></span></span><span><i>ħ</i></span></span></span><i>(6)</i></a></li><li><a href="maths-5.html#r-7"><span><i>κ</i> = 5.12 per nm,&nbsp;&nbsp; 2<i>κ</i> = 10.246 per nm</span><i>(7)</i></a></li><li><a href="maths-5.html#r-8"><span>e<sup>−2<i>κ</i>(<i>d</i> + 1 nm)</sup> = e<sup>−2<i>κd</i></sup> ÷ 28,200</span><i>(8)</i></a></li><li><a href="maths-5.html#r-9"><span>electrons through each second = (electrons arriving each second) × <i>P</i></span><i>(9)</i></a></li><li><a href="maths-5.html#r-10"><span><i>I</i> = (electrons through each second) × 1.602 × 10⁻¹⁹ C</span><i>(10)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=bb04fbe3"></script>
+</body>
+</html>

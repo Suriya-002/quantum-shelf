@@ -1,0 +1,28 @@
+---
+title: Fitting a problem onto the chip
+mark: 10
+stamp: Step 10 of 16
+group: Quantum annealing, part 2 · Running it on a real machine
+drawings: annealing
+---
+
+<p class="core"><b class="label">Core idea</b>Each qubit connects to only a handful of neighbors, so most problems don't fit directly. Several qubits get chained together with strong couplings to act as one variable, which is called minor embedding.</p>
+<div class="prose">
+<p>On D-Wave's Advantage, each qubit couples to up to 15 others, and on Advantage2 to up to 20. A problem where one variable interacts with 50 others can't be placed directly. Instead, the variable becomes a chain of qubits, linked by strong couplings that make them all point the same way, and the chain as a whole reaches enough neighbors.</p>
+<p>Embedding costs qubits, sometimes many per variable, so a problem where every variable touches every other uses only a small fraction of the chip.</p>
+<p>Chains can break, when their qubits disagree at the end of a run. Software then repairs them, for example by majority vote. Chain strength is a balancing act. Too weak and chains break. Too strong and the problem's own couplings shrink in comparison, since everything has to fit the same limited range.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Who works out the embedding?</p><p>Software, usually D-Wave's open-source Ocean tools, using heuristics. Finding the best possible embedding is itself a hard problem, so it's done approximately.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if a qubit on the chip doesn't work?</p><p>Every chip has some inactive qubits, a few percent on an Advantage chip, and embeddings route around them. That's also why two chips of the same model can't always run the identical embedding.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>In an example from D-Wave's documentation, a five-variable problem where every variable touches every other needs six qubits on an Advantage chip. With the chain coupling set too weak, only about 10% of runs found a best answer, against over 90% at the default strength.</p></aside>
+<figure class="red" data-drawing="fig-10" id="fig-10"><svg viewBox="0 0 680 320" role="img" aria-label="On the left, a problem with four variables, each linked to all the others. On the right, a grid of nine qubits where each touches only its neighbors. The four variables become chains of one to three qubits, colored by variable, so every pair of variables meets somewhere. A slider sets chain strength, and weak chains sometimes break.">
+        <text class="lb-s" x="40" y="26" dominant-baseline="central">The problem</text>
+        <text class="lb-xs" x="40" y="44" dominant-baseline="central">four variables, all linked</text>
+        <text class="lb-s" x="360" y="26" dominant-baseline="central">On the chip</text>
+        <text class="lb-xs" x="360" y="44" dominant-baseline="central">nine qubits that only touch their neighbors</text>
+        <g id="a10-g"></g>
+        <text id="a10-r1" class="lb-s" x="40" y="286" dominant-baseline="central"></text>
+        <text id="a10-r2" class="lb" x="40" y="308" dominant-baseline="central"></text>
+      </svg><div class="ctrl"><label for="a10-v">Chain strength</label><input id="a10-v" max="3" min="0.2" step="0.05" type="range" value="1.6"/><output for="a10-v" id="a10-out">1.6</output></div>
+<ol class="script" hidden><li>Each color is one variable. Thick lines are chain couplings inside a variable, and thin ones carry the problem's couplings between variables. Every pair of colors touches somewhere, so the four-way problem fits.</li><li>In each simulated run, weak chains sometimes break (red ring), meaning one qubit disagrees with the rest of its chain.</li><li>Drag the slider to see the trade-off.</li></ol>
+<figcaption><strong>What to watch.</strong> Each color is one variable. Thick lines are chain couplings inside a variable, and thin ones carry the problem's couplings between variables. Every pair of colors touches somewhere, so the four-way problem fits. In each simulated run, weak chains sometimes break (red ring), meaning one qubit disagrees with the rest of its chain. Drag the slider to see the trade-off. Break rates are illustrative.</figcaption></figure>
