@@ -1,0 +1,64 @@
+---
+title: The chance for any direction, and the jump
+lesson: What a reading does on the sphere
+drawings: bloch
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip odd big"><span><i>P</i>(+ along <b>n</b>) = <span class="fr"><span>1 + <b>r</b> · <b>n</b></span><span>2</span></span> = cos<sup>2</sup><span class="br">(</span><span class="fr"><span><i>γ</i></span><span>2</span></span><span class="br">)</span></span></div>
+<div class="slip"><span>after the reading, the arrow points to +<b>n</b> or to −<b>n</b></span></div>
+<p class="label">On the board</p>
+<p>We turn the direction of the reading onto the Z axis, which keeps all angles, and use the plain reading. Every step makes one small move.</p>
+<h2>Step 1 · Two results, two opposite points</h2>
+<p>A reading along n has the results +1 and −1. Their states are the points +n and −n, which are opposite, so by the poles topic their overlap is 0 and they can be told apart perfectly.</p>
+<div class="slip" id="r-1"><span>+1 → the state at +<b>n</b>,&nbsp;&nbsp; −1 → the state at −<b>n</b></span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> For n = Z the results are |0⟩ and |1⟩. For n = X they are |+⟩ and |−⟩, whose overlap is 0.5 − 0.5 = 0 ✔</p>
+<h2>Step 2 · Turn the direction onto Z</h2>
+<p>Some turn carries n onto the Z axis. Apply that same turn to the arrow. Turns keep every angle, so the angle between the turned arrow and Z is still γ. So the turned arrow has θ′ = γ.</p>
+<div class="slip odd" id="r-2"><span>after the turn: &nbsp;<b>n</b> → Z,&nbsp;&nbsp; <i>θ</i>′ = <i>γ</i></span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> Arrow (0, 0, 1) and n = (0.7071, 0, 0.7071) are 45° apart. A turn of −45° about Y carries n to Z and the arrow to (−0.7071, 0, 0.7071), which is 45° from Z ✔</p>
+<figure data-drawing="fig-t10s2" id="fig-t10s2"><p class="fig-tag">Picture for steps 2 and 3</p>
+<svg aria-label="The arrow and the blue direction of the reading are 45 degrees apart. Both are turned together until the direction points up along Z. The arrow is still 45 degrees from it, so a plain reading gives 0 with chance cos squared of 22.5 degrees, 0.854." role="img" viewbox="0 0 680 280"><g id="t10s2-g"></g></svg><div class="live"><b id="t10s2-r1"></b> <span id="t10s2-r2"></span> </div>
+<ol class="script" hidden><li><b id="t10s2-r1" data-words="The arrow at |0⟩ and a reading along the direction halfway between Z and X.">The arrow at |0⟩ and a reading along the direction halfway between Z and X.</b> <span id="t10s2-r2" data-words="The angle between them is γ = 45°.">The angle between them is γ = 45°.</span></li><li><b id="t10s2-r1" data-words="Turn the arrow and the direction together, so the direction points up.">Turn the arrow and the direction together, so the direction points up.</b> <span id="t10s2-r2" data-words="A turn keeps the angle between them, still 45°.">A turn keeps the angle between them, still 45°.</span></li><li><b id="t10s2-r1" data-words="Now read along Z: the arrow is θ′ = 45° from the top.">Now read along Z: the arrow is θ′ = 45° from the top.</b> <span id="t10s2-r2" data-words="A plain reading gives 0 with chance cos²(45° ÷ 2) = cos² 22.5° = 0.854.">A plain reading gives 0 with chance cos²(45° ÷ 2) = cos² 22.5° = 0.854.</span></li><li><b id="t10s2-r1" data-words="So the chance of +1 along n is 0.854.">So the chance of +1 along n is 0.854.</b> <span id="t10s2-r2" data-words="And (1 + r · n) ÷ 2 = (1 + 0.7071) ÷ 2 = 0.854 gives the same.">And (1 + r · n) ÷ 2 = (1 + 0.7071) ÷ 2 = 0.854 gives the same.</span></li></ol>
+</figure>
+<h2>Step 3 · Read along Z</h2>
+<p>By rule (2) of the poles topic, a plain reading of a state at θ′ gives 0 with chance cos²(θ′/2). A 0 after the turn means +1 along n before it.</p>
+<div class="slip" id="r-3"><span><i>P</i>(+ along <b>n</b>) = cos<sup>2</sup><span class="br">(</span><span class="fr"><span><i>γ</i></span><span>2</span></span><span class="br">)</span></span><b>(3)</b></div>
+<p class="chk"><b>Check with numbers.</b> γ = 45°: cos² 22.5° = 0.9239² = 0.854. γ = 0: cos² 0 = 1. γ = 180°: cos² 90° = 0 ✔</p>
+<h2>Step 4 · The same chance from the dot product</h2>
+<p>The double-angle rule cos γ = cos²(γ/2) − sin²(γ/2), with sin² = 1 − cos², gives cos γ = 2 cos²(γ/2) − 1, so cos²(γ/2) = (1 + cos γ) ÷ 2. For arrows of length 1, cos γ = r · n.</p>
+<div class="slip odd" id="r-4"><span><i>P</i>(+ along <b>n</b>) = <span class="fr"><span>1 + cos <i>γ</i></span><span>2</span></span> = <span class="fr"><span>1 + <b>r</b> · <b>n</b></span><span>2</span></span></span><b>(4)</b></div>
+<p class="chk"><b>Check with numbers.</b> For n = X, r · n = x, so P = (1 + x) ÷ 2, as in the axes topic ✔ For r = (0, 0, 1) and n = (0.7071, 0, 0.7071): (1 + 0.7071) ÷ 2 = 0.854, as in step 3 ✔</p>
+<h2>Step 5 · The jump</h2>
+<p>Quantum physics adds one more rule, taken as given here: right after a reading, the qubit's state is the state of the result. On the sphere, the arrow jumps to +n after +1 and to −n after −1.</p>
+<div class="slip" id="r-5"><span>after +1: <b>r</b> → +<b>n</b>,&nbsp;&nbsp; after −1: <b>r</b> → −<b>n</b></span><b>(5)</b></div>
+<p class="chk"><b>Check with numbers.</b> |+⟩ read along Z: half the time the result is 0 and the arrow jumps to (0, 0, 1), and half the time it is 1 and the arrow jumps to (0, 0, −1) ✔</p>
+<h2>Step 6 · Reading again along the same direction</h2>
+<p>After the jump the arrow points along +n or −n, so γ is 0 or 180°, and by (3) the next reading along n repeats the result with chance 1.</p>
+<div class="slip odd" id="r-6"><span>after +1: <i>P</i>(+1 again) = cos<sup>2</sup> 0 = 1</span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> A plain reading that gave 0 leaves |0⟩, and |0⟩ gives 0 every time after that ✔</p>
+<h2>Step 7 · A reading erases what it did not ask about</h2>
+<p>After a reading along Z, the arrow sits at a pole, at right angles to X and to Y. So a reading along X or Y afterwards is 50/50, whatever the state was before.</p>
+<div class="slip" id="r-7"><span>after a Z reading: &nbsp;<i>P</i>(+ along X) = <i>P</i>(+ along Y) = <span class="fr"><span>1 + 0</span><span>2</span></span> = 0.5</span><b>(7)</b></div>
+<p class="chk"><b>Check with numbers.</b> |+⟩ reads +1 along X every time. Read it along Z first: it becomes |0⟩ or |1⟩, and then along X it gives +1 only half the time ✔</p>
+<h2>Step 8 · The overlap and the angle between two points</h2>
+<p>The chance of getting χ from ψ is |overlap|² (poles topic, step 7), and by (3) it is cos²(γ/2), where γ is the angle between the two points. So the size of the overlap is cos(γ/2): the angle between two points of the sphere is twice the angle between their two states.</p>
+<div class="slip odd" id="r-8"><span>|overlap of <i>χ</i> and <i>ψ</i>|<sup>2</sup> = cos<sup>2</sup><span class="br">(</span><span class="fr"><span><i>γ</i></span><span>2</span></span><span class="br">)</span></span><b>(8)</b></div>
+<p class="chk"><b>Check with numbers.</b> |0⟩ and |+⟩: the points are 90° apart, so cos² 45° = 0.5, and the overlap is 1 × 0.7071 = 0.7071, whose square is 0.5 ✔</p>
+<h2>Step 9 · Counting results</h2>
+<p>In N readings, about N × P results are +1. The share of +1 results wanders around P by a typical amount of √(P(1 − P) ÷ N), which shrinks as N grows.</p>
+<div class="slip" id="r-9"><span>share of +1 ≈ <i>P</i>, give or take <span class="sq"><span><i>P</i>(1 − <i>P</i>) ÷ <i>N</i></span></span></span><b>(9)</b></div>
+<p class="chk"><b>Check with numbers.</b> P = 0.75 and N = 1,000: √(0.75 × 0.25 ÷ 1,000) = √0.0001875 = 0.0137, so the share is typically between about 0.736 and 0.764 ✔</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result"><p class="label">Result</p>
+<div class="slip odd big"><span><i>P</i>(+ along <b>n</b>) = cos²(<i>γ</i>/2) = (1 + <b>r</b> · <b>n</b>) ÷ 2,&nbsp;&nbsp; then <b>r</b> → ±<b>n</b></span></div>
+<p>A reading along a direction gives +1 with chance cos²(γ/2), where γ is the angle between the arrow and that direction, and then the arrow jumps to the end of the result. Readings along the same direction repeat. Readings along a direction at right angles are 50/50 afterwards.</p>
+<p class="label">Rules to cite</p>
+<ul>
+<li>(3) and (4) Chance for any direction · <span class="m">cos²(<i>γ</i>/2) = (1 + <b>r</b> · <b>n</b>) ÷ 2</span></li>
+<li>(5) The jump · <span class="m">the arrow moves to +<b>n</b> or −<b>n</b></span></li>
+<li>(6) and (7) Repeating and erasing · <span class="m">same direction repeats, right angles give 50/50</span></li>
+<li>(8) Overlap · <span class="m">|overlap| = cos(<i>γ</i>/2)</span></li>
+<li>(9) Counting · <span class="m">give or take √(<i>P</i>(1 − <i>P</i>) ÷ <i>N</i>)</span></li>
+</ul>
+</aside>

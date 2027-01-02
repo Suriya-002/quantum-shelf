@@ -1,0 +1,42 @@
+---
+title: Measurement and the Born rule
+mark: 12
+stamp: Step 12 of 49
+group: Part 3 · One qubit
+room: qc101/fig-12
+---
+
+<p class="core"><b class="label">Core idea</b>Measuring a qubit gives 0 or 1 at random, with chances |a|² and |b|². This is the Born rule. Afterwards the qubit is left in the state that was found, so the superposition is gone, and measuring again gives the same answer.</p>
+<div class="prose">
+<p>In 1926 Max Born proposed the rule that links amplitudes to experiments: the chance of an outcome is the squared size of its amplitude. For a|0⟩ + b|1⟩, the chance of 0 is |a|² and the chance of 1 is |b|². Nothing in the state tells you which outcome a particular run will give; only the chances are fixed.</p>
+<p>Measuring also changes the qubit. If you read 1, the qubit is now |1⟩, and its old amplitudes are gone. This is called <strong>collapse</strong>. Measure it again straight away and you get 1 again, every time. In the 3D picture, the arrow snaps to the north or south pole and stays there.</p>
+<p>One consequence: you can't find a and b from a single qubit. One measurement gives one bit and destroys the rest. To learn the amplitudes you have to prepare the same state many times and measure each copy, in more than one way (<a href="concepts-9.html">step 15</a>). Rebuilding a whole state like that is called <strong>tomography</strong>.</p>
+<p>On real machines, measuring means coupling the qubit to something bigger that records the result. A superconducting qubit shifts the frequency of a small microwave resonator next to it, and the electronics detect the shift. A trapped ion either glows under a laser or stays dark, depending on its state.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">What decides which outcome you get?</p><p>As far as anyone can tell, nothing you could know in advance. Bell tests (<a href="concepts-22.html">step 28</a>) rule out the simplest kind of hidden instructions carried by the qubit, and quantum randomness is used in practice to make random numbers.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does a person have to look for the collapse to happen?</p><p>No. A measurement is any interaction that leaves a lasting record in something big, such as a detector or an electronic signal. Nobody has to read the record.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if you measure only one qubit of several?</p><p>Then only that qubit gives a result, but if it was entangled with others, their state changes to match what was found. Steps <a href="concepts-18.html">24</a> and <a href="concepts-21.html">27</a> show this.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>For 0.6|0⟩ + 0.8|1⟩ the chances are 0.36 and 0.64. Readout itself isn't perfect: on today's superconducting machines roughly 1 to 2 readouts in 100 come out wrong.</p></aside>
+<figure data-drawing="fig-12" data-scene="room" id="fig-12"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="fig-row">
+<div class="view" data-label="A Bloch sphere for the qubit 0.6|0⟩ + 0.8|1⟩. Measuring snaps the arrow to the north or south pole, where it stays." id="f12-b"></div>
+<div class="view" data-label="A 3D histogram counting first measurements." id="f12-h"></div>
+</div></div></div></div></div><div class="ctrl">
+
+<button data-act="prep" type="button">Prepare 0.6|0⟩ + 0.8|1⟩</button><button data-act="meas" type="button">Measure</button><button data-act="again" type="button">Measure again</button><button data-act="many" type="button">Prepare and measure 50 times</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>Prepare 0.6|0⟩ + 0.8|1⟩: a 36% chance of 0 and 64% of 1.</li><li>Measure. Measured 1. The qubit is now |1⟩.</li><li>Measure again… Again 1: the answer repeats. The superposition is gone.</li><li>Only a fresh preparation brings the tilted arrow back.</li><li>Measure the fresh copy. This copy gave 0.</li><li>Now 40 fresh copies, measured once each. After 42 fresh copies: 14 zeros and 28 ones, close to 36% and 64%.</li><li>Worked example: prepare 0.6|0⟩ + 0.8|1⟩. Chance of 0 = 0.6² = 0.36, chance of 1 = 0.8² = 0.64.</li><li>Measure it. The first reading is 1, so the qubit is now |1⟩.</li><li>Measure again: the chance of the same answer is 100%. The second reading is 1 again.</li><li>Over 100 fresh copies, expect about 36 zeros. This time: 37 zeros and 63 ones out of 100.</li></ol><p class="drag-hint">Drag either panel to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> A measurement makes the arrow jump to the north pole (read 0) or the south pole (read 1), with a flash. Measuring again leaves it where it is: the answer repeats. Only a fresh preparation brings back the tilted arrow. The histogram counts first measurements of fresh copies, and settles near 36% and 64%.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Prepare 0.6|0⟩ + 0.8|1⟩ and measure it, then measure it again.</p>
+<ol>
+<li>Born rule: <span class="eq">chance of 0 = 0.6² = 0.36 &nbsp; chance of 1 = 0.8² = 0.64</span></li>
+<li>Say the first reading is 1. The qubit is now |1⟩, so the second reading is 1 with chance 1² = 100%.</li>
+<li>Over 100 fresh copies, expect about 36 zeros and 64 ones.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>A qubit is 0.8|0⟩ − 0.6|1⟩. What are the chances?</p><details><summary class="tag">Show answer</summary><p>0.64 for 0 and 0.36 for 1. The minus sign disappears when you square.</p></details></li>
+<li><p>You measure a qubit and get 0. What do you get if you measure it again at once?</p><details><summary class="tag">Show answer</summary><p>0, every time. The first measurement left it in |0⟩.</p></details></li>
+</ol>
+</div>

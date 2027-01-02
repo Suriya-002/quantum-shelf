@@ -1,0 +1,44 @@
+---
+title: What did the experiments measure?
+drawings: blackbody/kit blackbody/l2
+---
+
+<h2>Worked example 1 · Where does the peak go?</h2>
+<p class="given"><span class="gk">Given</span> a blackbody at 1,000 K whose glow, per slice of wavelength, peaks at 2.9 µm (micrometers). <span class="gk">Find</span> where the peak is when the blackbody is heated to 2,000 K.</p>
+<figure data-drawing="fig-L2-e1" id="fig-L2-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 250" role="img" aria-label="The per-wavelength curve of a blackbody at 1,000 kelvin peaks at 2.9 micrometers. The curve at 2,000 kelvin peaks at 1.45 micrometers, half the wavelength. Both curves are scaled to the same height to compare their peaks."><g id="L2e1-g"></g></svg><div class="live"><b id="L2e1-r1"></b> <span id="L2e1-r2"></span> </div>
+<ol class="script" hidden><li><b>At 1,000 K the glow peaks at 2.9 µm.</b> Where is the peak at 2,000 K? Follow the working below.</li><li><b>Wien’s law says peak wavelength × T stays the same.</b> Heat it up, and the peak wavelength must shrink to keep the product fixed.</li><li><b>At 1,000 K the product is 2.9 µm × 1,000 K = 2,900 µm·K.</b> This number stays the same at every temperature.</li><li><b>At 2,000 K the peak is 2,900 ÷ 2,000 = 1.45 µm.</b> Doubling the temperature halved the peak wavelength.</li><li><b>Check, 1.45 µm × 2,000 K = 2,900 µm·K ✔</b> The new peak is still infrared, but closer to visible light.</li></ol>
+</figure>
+<ol class="work" id="L2-ex1-w">
+<li>Wien's law (5) says λ<sub>peak</sub> × T stays the same at every temperature.</li>
+<li>At 1,000 K, λ<sub>peak</sub> × T = 2.9 µm × 1,000 K = 2,900 µm·K.</li>
+<li>At 2,000 K the product is still 2,900 µm·K, so λ<sub>peak</sub> = 2,900 ÷ 2,000 = 1.45 µm.</li>
+<li>Check, 1.45 µm × 2,000 K = 2,900 µm·K ✔ Doubling the temperature halved the peak wavelength.</li>
+</ol>
+<p class="answer"><b>Answer</b> 1.45 µm. That is still infrared (visible light ends at about 0.7 µm), but the peak has moved toward the visible.</p>
+<h2>Worked example 2 · A stove ring and a room</h2>
+<p class="given"><span class="gk">Given</span> a stove ring at 600 K and the walls of a room at 300 K, both treated as blackbodies, with σ = 5.67 × 10<sup>−8</sup> W/(m²·K<sup>4</sup>). <span class="gk">Find</span> how many times more strongly the stove ring glows, and the glow of each per square meter.</p>
+<figure data-drawing="fig-L2-e2" id="fig-L2-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 250" role="img" aria-label="A room wall at 300 kelvin and a stove ring at 600 kelvin. Doubling the temperature doubles four times, 1, 2, 4, 8, 16. The bars show 459 watts per square meter for the wall and 7,348 for the stove, which is 16 blocks of 459.27."><g id="L2e2-g"></g></svg><div class="live"><b id="L2e2-r1"></b> <span id="L2e2-r2"></span> </div>
+<ol class="script" hidden><li><b>A room wall at 300 K and a stove ring at 600 K.</b> The stove is twice as hot. How much more does it glow?</li><li><b>Stefan’s law, glow per square meter = σ × T⁴.</b> Both are treated as blackbodies, so the same σ = 5.67 × 10⁻⁸ works for both.</li><li><b>The ratio is (600 ÷ 300)⁴ = 2⁴ = 16.</b> Doubling four times gives 1, 2, 4, 8, 16. Each wiggle is the room’s whole glow.</li><li><b>Room 459 W/m², stove 7,348 W/m².</b> σ × 300⁴ = 5.67 × 10⁻⁸ × 8.1 × 10⁹ and σ × 600⁴ = 5.67 × 10⁻⁸ × 1.296 × 10¹¹.</li><li><b>Check, 7,348 ÷ 459 = 16.0 ✔</b> Sixteen blocks of 459.27 W stack up to the stove’s 7,348 W.</li></ol>
+</figure>
+<ol class="work" id="L2-ex2-w">
+<li>Stefan's law (6) says the glow per square meter is σ × T<sup>4</sup>.</li>
+<li>The ratio is (600 ÷ 300)<sup>4</sup> = 2<sup>4</sup> = 2 × 2 × 2 × 2 = 16.</li>
+<li>Room, σ × 300<sup>4</sup> = 5.67 × 10<sup>−8</sup> × 8.1 × 10<sup>9</sup> = 459 W/m². Stove, σ × 600<sup>4</sup> = 5.67 × 10<sup>−8</sup> × 1.296 × 10<sup>11</sup> = 7,348 W/m².</li>
+<li>Check, 7,348 ÷ 459 = 16.0 ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> The stove ring glows 16 times as strongly, about 7,350 W per square meter against 459. Almost all of it is infrared, which you feel as heat on your face.</p>
+<h2>Worked example 3 · Taking the Sun's temperature</h2>
+<p class="given"><span class="gk">Given</span> the Sun's glow, per slice of wavelength, peaks near 502 nm, and b = 2.898 × 10<sup>−3</sup> m·K. <span class="gk">Find</span> the temperature of the Sun's surface.</p>
+<figure data-drawing="fig-L2-e3" id="fig-L2-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 250" role="img" aria-label="The per-wavelength glow curve of the Sun, peaking at 502 nanometers in the blue-green part of the rainbow. A thermometer fills up to 5,773 kelvin, next to the measured 5,772 kelvin."><g id="L2e3-g"></g></svg><div class="live"><b id="L2e3-r1"></b> <span id="L2e3-r2"></span> </div>
+<ol class="script" hidden><li><b>The Sun’s glow peaks near 502 nm.</b> Use Wien’s law backwards to find the temperature.</li><li><b>Turn Wien’s law around, T = b ÷ peak wavelength.</b> b = 2.898 × 10⁻³ m·K, so we only need the peak wavelength in meters.</li><li><b>Change 502 nm into meters, 5.02 × 10⁻⁷ m.</b> 1 nm is 10⁻⁹ m, so 502 nm = 502 × 10⁻⁹ m.</li><li><b>T = 2.898 × 10⁻³ ÷ (5.02 × 10⁻⁷) = 5,773 K.</b> The thermometer fills to the Sun’s surface temperature.</li><li><b>Compare, 5,772 K from the Sun’s power and size.</b> The two numbers agree, so the peak really works as a thermometer.</li></ol>
+</figure>
+<ol class="work" id="L2-ex3-w">
+<li>Turn (5) around, so T = b ÷ λ<sub>peak</sub>.</li>
+<li>Change 502 nm into meters, 502 nm = 502 × 10<sup>−9</sup> m = 5.02 × 10<sup>−7</sup> m.</li>
+<li>T = 2.898 × 10<sup>−3</sup> ÷ (5.02 × 10<sup>−7</sup>) = 0.5773 × 10<sup>4</sup> = 5,773 K.</li>
+<li>Compare with the Sun's surface temperature found another way, from its total power and its size, 5,772 K (<a href="maths-19.html">Lesson 19</a> does that sum).</li>
+</ol>
+<p class="answer"><b>Answer</b> About 5,770 K. Measuring where the glow peaks is like reading a thermometer from 150 million kilometers away.</p>

@@ -1,0 +1,63 @@
+---
+title: The three coordinates of a state
+lesson: From two angles to a point on a sphere
+drawings: bloch
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip big"><span>(<i>x</i>, <i>y</i>, <i>z</i>) = (sin <i>θ</i> cos <i>φ</i>,&nbsp; sin <i>θ</i> sin <i>φ</i>,&nbsp; cos <i>θ</i>)</span></div>
+<div class="slip odd"><span><i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> + <i>z</i><sup>2</sup> = 1</span></div>
+<p class="label">On the board</p>
+<p>We start from three axes at right angles and two right triangles. Every step makes one small move.</p>
+<h2>Step 1 · Distance from the center</h2>
+<p>A point (x, y, z) sits x along X, y along Y and z up. Its shadow on the floor is at distance √(x² + y²) from the center, by Pythagoras. The point itself is z above its shadow, so a second right triangle gives its distance from the center.</p>
+<div class="slip" id="r-1"><span>distance = <span class="sq"><span>(<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup>) + <i>z</i><sup>2</sup></span></span> = <span class="sq"><span><i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> + <i>z</i><sup>2</sup></span></span></span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> (0.6, 0, 0.8) is √(0.36 + 0 + 0.64) = √1 = 1 from the center ✔</p>
+<h2>Step 2 · Tip the arrow by θ</h2>
+<p>The arrow has length 1 and is tipped by θ from the Z axis. It is the long side of a right triangle whose upright side is the height and whose flat side is the reach out from the Z axis. The side next to θ is the height and the side across from θ is the reach.</p>
+<div class="slip odd" id="r-2"><span>height = cos <i>θ</i>,&nbsp;&nbsp; reach = sin <i>θ</i></span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> θ = 60°: height cos 60° = 0.5 and reach sin 60° = 0.866. θ = 90°: height 0 and reach 1, on the equator ✔</p>
+<h2>Step 3 · Turning by φ keeps a ring</h2>
+<p>Turning the arrow around the Z axis changes neither its height nor its reach, so the tip moves around a ring at height cos θ with radius sin θ. All the states with the same θ, and every φ, lie on this ring.</p>
+<div class="slip" id="r-3"><span>ring: height cos <i>θ</i>,&nbsp; radius sin <i>θ</i></span><b>(3)</b></div>
+<p class="chk"><b>Check with numbers.</b> θ = 60°: a ring at height 0.5 with radius 0.866. θ = 0°: a ring of radius 0, a single point at the top ✔</p>
+<h2>Step 4 · Where on the ring</h2>
+<p>Look down from the top. The tip's shadow is at distance sin θ from the center, at angle φ from the X axis toward the Y axis. A third right triangle, in the floor, splits that distance into its X part and its Y part.</p>
+<div class="slip odd" id="r-4"><span><i>x</i> = sin <i>θ</i> cos <i>φ</i>,&nbsp;&nbsp; <i>y</i> = sin <i>θ</i> sin <i>φ</i></span><b>(4)</b></div>
+<p class="chk"><b>Check with numbers.</b> θ = 60°, φ = 90°: x = 0.866 × 0 = 0 and y = 0.866 × 1 = 0.866. The shadow points along Y ✔</p>
+<h2>Step 5 · The three coordinates</h2>
+<p>Put (2) and (4) together.</p>
+<div class="slip big" id="r-5"><span>(<i>x</i>, <i>y</i>, <i>z</i>) = (sin <i>θ</i> cos <i>φ</i>,&nbsp; sin <i>θ</i> sin <i>φ</i>,&nbsp; cos <i>θ</i>)</span><b>(5)</b></div>
+<p class="chk"><b>Check with numbers.</b> θ = 90°, φ = 0°: (1 × 1, 1 × 0, 0) = (1, 0, 0), the end of the X axis. θ = 180°: (0, 0, −1), the bottom ✔</p>
+<h2>Step 6 · Every state is on the surface</h2>
+<p>Square each coordinate and add, then use cos² + sin² = 1 twice.</p>
+<div class="slip odd"><span><i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> + <i>z</i><sup>2</sup> = sin<sup>2</sup><i>θ</i> cos<sup>2</sup><i>φ</i> + sin<sup>2</sup><i>θ</i> sin<sup>2</sup><i>φ</i> + cos<sup>2</sup><i>θ</i></span></div>
+<div class="slip"><span>= sin<sup>2</sup><i>θ</i> (cos<sup>2</sup><i>φ</i> + sin<sup>2</sup><i>φ</i>) + cos<sup>2</sup><i>θ</i> = sin<sup>2</sup><i>θ</i> + cos<sup>2</sup><i>θ</i></span></div>
+<div class="slip odd" id="r-6"><span><i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> + <i>z</i><sup>2</sup> = 1</span><b>(6)</b></div>
+<p>By (1), every state's point is at distance 1 from the center, on the surface of the ball of radius 1.</p>
+<p class="chk"><b>Check with numbers.</b> θ = 60°, φ = 45°: x = y = 0.866 × 0.7071 = 0.6124 and z = 0.5, so 0.375 + 0.375 + 0.25 = 1 ✔</p>
+<h2>Step 7 · The six named states</h2>
+<p>The last topics gave each named state its angles: |0⟩ has θ = 0, |1⟩ has θ = 180°, and the four even states have θ = 90° with φ = 0°, 180°, 90° and 270°. Put them into (5).</p>
+<div class="slip" id="r-7"><span>|0⟩, |1⟩ = (0, 0, ±1);&nbsp;&nbsp; |+⟩, |−⟩ = (±1, 0, 0);&nbsp;&nbsp; |+<i>i</i>⟩, |−<i>i</i>⟩ = (0, ±1, 0)</span><b>(7)</b></div>
+<p class="chk"><b>Check with numbers.</b> |−<i>i</i>⟩: θ = 90°, φ = 270°: (1 × cos 270°, 1 × sin 270°, cos 90°) = (0, −1, 0) ✔</p>
+<h2>Step 8 · One state, one point, and back again</h2>
+<p>Going the other way, a point on the sphere gives θ = arccos z, and φ is the angle of its shadow (x, y) from the X axis. At the top and bottom the shadow is the center itself, and the state is |0⟩ or |1⟩ for every φ. So each state has exactly one point, and each point of the sphere is exactly one state. The animation below shows the same thing as a sheet of all (θ, φ) pairs, rolled into a tube and closed at both ends.</p>
+<div class="slip odd" id="r-8"><span><i>θ</i> = arccos <i>z</i>,&nbsp;&nbsp; <i>φ</i> = angle of (<i>x</i>, <i>y</i>)</span><b>(8)</b></div>
+<p class="chk"><b>Check with numbers.</b> The point (0.6, 0, 0.8) gives θ = arccos 0.8 = 36.87° and φ = 0°, so the state is cos 18.43°|0⟩ + sin 18.43°|1⟩ = 0.9487|0⟩ + 0.3162|1⟩ ✔</p>
+<figure data-drawing="fig-t5s8" id="fig-t5s8"><p class="fig-tag">Picture for step 8</p>
+<svg aria-label="A flat sheet holds every pair of angles, phi across from 0 to 360 degrees and theta down from 0 to 180 degrees. Its left and right edges are the same states, so the sheet is rolled into a tube. Its top edge is all the state 0 and its bottom edge all the state 1, so the tube's ends close to single points, and the tube becomes a sphere." role="img" viewbox="0 0 680 290"><g id="t5s8-g"></g></svg><div class="live"><b id="t5s8-r1"></b> <span id="t5s8-r2"></span> </div>
+<ol class="script" hidden><li><b id="t5s8-r1" data-words="Every pair of angles (θ, φ) on one flat sheet.">Every pair of angles (θ, φ) on one flat sheet.</b> <span id="t5s8-r2" data-words="φ runs across from 0° to 360°, and θ runs down from 0° at the top to 180° at the bottom. The violet dot is θ = 60°, φ = 45°.">φ runs across from 0° to 360°, and θ runs down from 0° at the top to 180° at the bottom. The violet dot is θ = 60°, φ = 45°.</span></li><li><b id="t5s8-r1" data-words="φ = 0° and φ = 360° are the same states: join those two edges.">φ = 0° and φ = 360° are the same states: join those two edges.</b> <span id="t5s8-r2" data-words="The orange edges meet, and the sheet rolls into a tube.">The orange edges meet, and the sheet rolls into a tube.</span></li><li><b id="t5s8-r1" data-words="Every point of the top edge is |0⟩ and every point of the bottom edge is |1⟩: close each end to a point.">Every point of the top edge is |0⟩ and every point of the bottom edge is |1⟩: close each end to a point.</b> <span id="t5s8-r2" data-words="The blue rings shrink to the top and bottom points, and each ring takes the radius sin θ.">The blue rings shrink to the top and bottom points, and each ring takes the radius sin θ.</span> <b id="t5s8-r1" data-words="The result is the sphere, with one point for each state.">The result is the sphere, with one point for each state.</b> <span id="t5s8-r2" data-words="The grey rings are the rings of equal θ, and the grey lines from top to bottom are the lines of equal φ.">The grey rings are the rings of equal θ, and the grey lines from top to bottom are the lines of equal φ.</span></li></ol>
+</figure>
+<p class="hence">Hence derived ✔</p>
+<aside class="result"><p class="label">Result</p>
+<div class="slip big"><span>(<i>x</i>, <i>y</i>, <i>z</i>) = (sin <i>θ</i> cos <i>φ</i>, sin <i>θ</i> sin <i>φ</i>, cos <i>θ</i>),&nbsp;&nbsp; <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> + <i>z</i><sup>2</sup> = 1</span></div>
+<p>θ tips an arrow of length 1 down from the top and φ turns it around the vertical axis. Its tip is the state's point, and every such point lies on the surface of the ball of radius 1. The states with the same θ form the ring at height cos θ with radius sin θ.</p>
+<p class="label">Rules to cite</p>
+<ul>
+<li>(2) and (3) Height and ring · <span class="m">height cos <i>θ</i>, radius sin <i>θ</i></span></li>
+<li>(5) Coordinates · <span class="m">(sin <i>θ</i> cos <i>φ</i>, sin <i>θ</i> sin <i>φ</i>, cos <i>θ</i>)</span></li>
+<li>(6) On the surface · <span class="m"><i>x</i>² + <i>y</i>² + <i>z</i>² = 1</span></li>
+<li>(7) Named states · <span class="m">|0⟩, |1⟩ on Z; |+⟩, |−⟩ on X; |+<i>i</i>⟩, |−<i>i</i>⟩ on Y</span></li>
+<li>(8) Back to angles · <span class="m"><i>θ</i> = arccos <i>z</i>, <i>φ</i> = angle of (<i>x</i>, <i>y</i>)</span></li>
+</ul>
+</aside>

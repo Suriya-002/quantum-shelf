@@ -1,0 +1,300 @@
+---
+title: Euler's sum, 1 + 1/16 + 1/81 + … = π⁴/90
+mark: A10
+stamp: Toolkit A10
+drawings: blackbody/kit blackbody/a10
+---
+
+<p class="lede">Only Lesson 17 needs this number. There, the total glow of a hot object comes out as 6 × (1 + 1/16 + 1/81 + …), and this lesson shows that the endless sum equals π⁴/90. You can skip the lesson and trust the number check at its end. If you follow it, you'll see one of the most famous tricks in mathematics, found by Leonhard Euler in 1735.</p>
+<p class="label">The idea in plain words</p>
+<p>The numbers 1, 1/16, 1/81, 1/256, … are 1 divided by the fourth powers 1⁴, 2⁴, 3⁴, 4⁴. They shrink fast, so their endless sum settles on a number a little above 1.08. The surprise is that this number is π⁴/90. Why should π, the number that belongs to circles, turn up in a sum of fractions?</p>
+<p>The trick is to write the sine wave in two different ways. One way is an endless sum of powers of x. The other is an endless product built from the places where the sine wave crosses zero, and those places are whole numbers of π. Both describe the same curve, so their matching pieces must be equal. Matching them gives 1 + 1/4 + 1/9 + … = π²/6 first, and then π⁴/90.</p>
+<figure data-drawing="fig-A10-m" id="fig-A10-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 250" role="img" aria-label="Two bars built from pieces. The top bar adds 1, a quarter, a ninth and so on, creeping toward pi squared over 6. The bottom bar adds 1, a sixteenth, an eighty-first and so on, and quickly reaches pi to the fourth over 90."><g id="A10m-g"></g></svg><div class="ctrl">
+<label for="A10m-n">Terms added</label>
+<input id="A10m-n" max="60" min="1" step="1" type="range" value="4"/>
+<output for="A10m-n" id="A10m-no">4 terms</output>
+</div><div class="live"><b id="A10m-r1"></b> <span id="A10m-r2"></span> </div>
+<ol class="script" hidden><li>Two bars built from pieces. <b>4 terms add up to 1.4236 (top) and 1.0788 (bottom).</b> Still to go, 0.2213 on top and 0.0036 below. The fourth powers settle much faster.</li><li><b>5 terms add up to 1.4636 (top) and 1.0804 (bottom).</b> Still to go, 0.1813 on top and 0.0020 below. The fourth powers settle much faster.</li><li><b>6 terms add up to 1.4914 (top) and 1.0811 (bottom).</b> Still to go, 0.1535 on top and 0.0012 below. The fourth powers settle much faster.</li><li><b>8 terms add up to 1.5274 (top) and 1.0818 (bottom).</b> Still to go, 0.1175 on top and 0.0005 below. The fourth powers settle much faster.</li><li><b>10 terms add up to 1.5498 (top) and 1.0820 (bottom).</b> Still to go, 0.0952 on top and 0.0003 below. The fourth powers settle much faster.</li><li><b>15 terms add up to 1.5804 (top) and 1.0822 (bottom).</b> Still to go, 0.0645 on top and 8.9 × 10⁻⁵ below. The fourth powers settle much faster.</li><li><b>20 terms add up to 1.5962 (top) and 1.0823 (bottom).</b> Still to go, 0.0488 on top and 3.9 × 10⁻⁵ below. The fourth powers settle much faster.</li><li><b>30 terms add up to 1.6122 (top) and 1.0823 (bottom).</b> Still to go, 0.0328 on top and 1.2 × 10⁻⁵ below. The fourth powers settle much faster.</li></ol>
+<figcaption><strong>What to watch.</strong> Each piece of a bar is one term of a sum. The top bar uses 1 over the squares and creeps toward π²/6 = 1.6449 very slowly. The bottom bar uses 1 over the fourth powers, and its pieces shrink so fast that it reaches π⁴/90 = 1.0823 within a few terms.</figcaption></figure>
+<p class="label">You need first</p>
+<ul>
+<li><a href="toolkit-3.html">Toolkit A3</a> · sine, cosine, and angles measured in radians</li>
+<li><a href="toolkit-8.html">Toolkit A8</a> · slopes by nudging, and the slope of xⁿ</li>
+<li><a href="toolkit-6.html">Toolkit A6</a> · endless sums that add up to a fixed number</li>
+</ul>
+<p>Only Lesson 17 uses this lesson.</p>
+<h2 class="heads">Deriving 1 + 1/16 + 1/81 + … = π⁴/90</h2>
+<p class="label">By the end you can show</p>
+<div class="slip odd big"><span>1 + <span class="fr"><span>1</span><span>2⁴</span></span> + <span class="fr"><span>1</span><span>3⁴</span></span> + <span class="fr"><span>1</span><span>4⁴</span></span> + … = <span class="fr"><span><i>π</i>⁴</span><span>90</span></span> = 1.0823…</span></div>
+<p class="label">On the board</p>
+<p>We start from the turning wheel of Toolkit A3 and the slopes of Toolkit A8. There are four parts. Find the slopes of the sine, write the sine as a sum of powers, write it as a product, then match the two.</p>
+<h2 class="heads">Part A · The slopes of sine and cosine</h2>
+<h2>Step 1 · A point going round a wheel</h2>
+<p>Take a wheel of radius 1 and turn it by an angle x, measured in radians (Toolkit A3). The point on the rim is then at height sin x, and its sideways position is cos x.</p>
+<h2>Step 2 · How far the point moves</h2>
+<p>In radians, an angle is the distance traveled along the rim of a wheel of radius 1. So when the angle grows by a small amount δ, the point moves a distance δ along the rim.</p>
+<div class="slip" id="r-1"><span>distance moved along the rim = change in angle = <i>δ</i></span><b>(1)</b></div>
+<h2>Step 3 · Which way the point moves</h2>
+<p>A point going round a wheel always moves at right angles to its spoke. The spoke's sideways and up parts are cos x and sin x. Turning a direction by a right angle swaps its two parts and flips the sign of one. For example, (1, 0), pointing right, turns into (0, 1), pointing up, and (0, 1) turns into (−1, 0), pointing left. So the motion's sideways part is −sin x and its up part is cos x. In a small move of length δ, the height grows by cos x × δ and the sideways position grows by −sin x × δ. Slope = rise ÷ run, with run δ.</p>
+<div class="slip odd" id="r-2"><span>slope of sin <i>x</i> = cos <i>x</i>,&nbsp;&nbsp;&nbsp; slope of cos <i>x</i> = −sin <i>x</i></span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> Nudge x = 0.5 by 0.001. Then (sin 0.501 − sin 0.5) ÷ 0.001 = 0.8773, and cos 0.5 = 0.8776 ✔</p>
+<figure data-drawing="fig-A10-s3" id="fig-A10-s3"><p class="fig-tag">Picture for steps 1 to 3</p>
+<svg viewBox="0 0 680 280" role="img" aria-label="Left, a point goes round a wheel of radius 1. Its motion arrow is at right angles to the spoke, with an up part of cos x and a sideways part of minus sin x. Right, the graph of sin x is traced, with a short line showing its slope, cos x."><g id="A10s3-g"></g></svg><div class="live"><b id="A10s3-r1"></b> <span id="A10s3-r2"></span> </div>
+<ol class="script" hidden><li>Left, a point goes round a wheel of radius 1. <b>Angle x = 0.80. Height sin x = 0.717.</b> The point moves at right angles to its spoke, so its height grows at the rate cos x = 0.697.</li><li>Its motion arrow is at right angles to the spoke, with an up part of cos x and a sideways part of minus sin x. <b>Angle x = 1.58. Height sin x = 1.000.</b> The point moves at right angles to its spoke, so its height grows at the rate cos x = −0.006.</li><li>Right, the graph of sin x is traced, with a short line showing its slope, cos x. <b>Angle x = 3.15. Height sin x = −0.010.</b> The point moves at right angles to its spoke, so its height grows at the rate cos x = −1.000.</li><li><b>Angle x = 4.71. Height sin x = −1.000.</b> The point moves at right angles to its spoke, so its height grows at the rate cos x = −0.006.</li><li><b>Angle x = 6.28. Height sin x = −0.002.</b> The point moves at right angles to its spoke, so its height grows at the rate cos x = 1.000.</li></ol>
+</figure>
+<h2 class="heads">Part B · The sine as a sum of powers</h2>
+<h2>Step 4 · Slopes of slopes at x = 0</h2>
+<p>Start at x = 0 and take the slope again and again with (2). The value is sin 0 = 0. Its slope is cos 0 = 1. The slope of that is −sin 0 = 0. The next one is −cos 0 = −1. The next is sin 0 = 0, and the pattern starts over.</p>
+<div class="slip" id="r-3"><span>0, 1, 0, −1, 0, 1, 0, −1, …</span><b>(3)</b></div>
+<h2>Step 5 · Copy the slopes with powers of x</h2>
+<p>Try to build the sine from powers of x, p(x) = c₀ + c₁x + c₂x² + c₃x³ + …, and choose the numbers c₀, c₁, c₂, … so that p has the same value and the same slopes as sin x at x = 0. Toolkit A8 says the slope of xᵏ is k xᵏ⁻¹. Take the slope k times and xᵏ becomes k × (k − 1) × … × 1 = k!, a plain number. At x = 0 every other power gives 0, because the lower powers are already used up and the higher powers still have an x in them. So the k-th slope of p at 0 is k! × cₖ, and it must equal the k-th slope of sin. We won't prove that copying every slope at 0 rebuilds the whole curve. Here we check it with numbers, in Step 6 and in Worked example 1, and for the sine it always works.</p>
+<div class="slip odd" id="r-4"><span><i>c</i><sub><i>k</i></sub> = <span class="fr"><span>(the <i>k</i>-th slope of sin <i>x</i> at 0)</span><span><i>k</i>!</span></span></span><b>(4)</b></div>
+<h2>Step 6 · The sine as a sum</h2>
+<p>Put the pattern (3) into (4). Every even c is 0. The odd ones are 1/1!, −1/3!, 1/5!, −1/7!, and so on.</p>
+<div class="slip" id="r-5"><span>sin <i>x</i> = <i>x</i> − <span class="fr"><span><i>x</i>³</span><span>3!</span></span> + <span class="fr"><span><i>x</i>⁵</span><span>5!</span></span> − <span class="fr"><span><i>x</i>⁷</span><span>7!</span></span> + … = <i>x</i> − <span class="fr"><span><i>x</i>³</span><span>6</span></span> + <span class="fr"><span><i>x</i>⁵</span><span>120</span></span> − <span class="fr"><span><i>x</i>⁷</span><span>5,040</span></span> + …</span><b>(5)</b></div>
+<p class="chk"><b>Check with numbers.</b> For x = 1, 1 − 0.166667 + 0.008333 − 0.000198 = 0.841468, and a calculator gives sin 1 = 0.841471 ✔ The factorials grow so fast that a few terms are enough.</p>
+<figure data-drawing="fig-A10-s6" id="fig-A10-s6"><p class="fig-tag">Picture for step 6</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="The sine wave with a sum of powers drawn over it. With more terms, the sum of powers hugs the sine wave over a wider and wider stretch."><g id="A10s6-g"></g></svg><div class="ctrl"><label for="A10s6-n">Terms</label><input id="A10s6-n" max="6" min="1" step="1" type="range" value="3"/><output for="A10s6-n" id="A10s6-no">3 terms</output></div><div class="live"><b id="A10s6-r1"></b> <span id="A10s6-r2"></span> </div>
+<ol class="script" hidden><li>The sine wave with a sum of powers drawn over it. <b>1 term, x.</b> At x = 1 this gives 1.000000, against sin 1 = 0.841471. Each new term hugs the sine further out.</li><li><b>2 terms, x − x³/6.</b> At x = 1 this gives 0.833333, against sin 1 = 0.841471. Each new term hugs the sine further out.</li><li>With more terms, the sum of powers hugs the sine wave over a wider and wider stretch. <b>3 terms, x − x³/6 + x⁵/120.</b> At x = 1 this gives 0.841667, against sin 1 = 0.841471. Each new term hugs the sine further out.</li><li><b>4 terms, x − x³/6 + x⁵/120 − x⁷/5,040.</b> At x = 1 this gives 0.841468, against sin 1 = 0.841471. Each new term hugs the sine further out.</li><li><b>5 terms, x − x³/6 + … + x⁹/362,880.</b> At x = 1 this gives 0.841471, against sin 1 = 0.841471. Each new term hugs the sine further out.</li><li><b>6 terms, x − x³/6 + … − x¹¹/39,916,800.</b> At x = 1 this gives 0.841471, against sin 1 = 0.841471. Each new term hugs the sine further out.</li></ol>
+</figure>
+<h2 class="heads">Part C · The sine as a product</h2>
+<h2>Step 7 · Where the sine is zero</h2>
+<p>The point on the wheel is at height 0 after half a turn, a full turn, one and a half turns, and so on, in either direction. Half a turn is π radians.</p>
+<div class="slip odd" id="r-6"><span>sin <i>x</i> = 0&nbsp; at&nbsp; <i>x</i> = 0, ±<i>π</i>, ±2<i>π</i>, ±3<i>π</i>, …</span><b>(6)</b></div>
+<h2>Step 8 · Divide by x</h2>
+<p>Divide every term of (5) by x. The new curve equals 1 at x = 0, and it still crosses zero at ±π, ±2π, ±3π, …</p>
+<div class="slip" id="r-7"><span><span class="fr"><span>sin <i>x</i></span><span><i>x</i></span></span> = 1 − <span class="fr"><span><i>x</i>²</span><span>6</span></span> + <span class="fr"><span><i>x</i>⁴</span><span>120</span></span> − …</span><b>(7)</b></div>
+<h2>Step 9 · Build a curve from its zeros</h2>
+<p>Here is a curve that equals 1 at x = 0 and is zero at x = a and at x = −a. Multiply each part of the first bracket by each part of the second, and the two middle parts cancel.</p>
+<div class="slip odd"><span><span class="br">(</span>1 − <span class="fr"><span><i>x</i></span><span><i>a</i></span></span><span class="br">)</span><span class="br">(</span>1 + <span class="fr"><span><i>x</i></span><span><i>a</i></span></span><span class="br">)</span> = 1 + <span class="fr"><span><i>x</i></span><span><i>a</i></span></span> − <span class="fr"><span><i>x</i></span><span><i>a</i></span></span> − <span class="fr"><span><i>x</i>²</span><span><i>a</i>²</span></span> = 1 − <span class="fr"><span><i>x</i>²</span><span><i>a</i>²</span></span></span></div>
+<p>Put x = a in and you get 1 − 1 = 0. For two pairs of zeros, multiply two such factors, (1 − x²/a²)(1 − x²/b²). It is still 1 at x = 0, and now it is zero at ±a and at ±b. Each factor adds one pair of zeros.</p>
+<h2>Step 10 · Euler's guess</h2>
+<p>In 1735 Leonhard Euler guessed that sin x ÷ x is the endless product of such factors, one for each pair of zeros in (6).</p>
+<div class="slip" id="r-8"><span><span class="fr"><span>sin <i>x</i></span><span><i>x</i></span></span> = <span class="br">(</span>1 − <span class="fr"><span><i>x</i>²</span><span><i>π</i>²</span></span><span class="br">)</span><span class="br">(</span>1 − <span class="fr"><span><i>x</i>²</span><span>(2<i>π</i>)²</span></span><span class="br">)</span><span class="br">(</span>1 − <span class="fr"><span><i>x</i>²</span><span>(3<i>π</i>)²</span></span><span class="br">)</span> …</span><b>(8)</b></div>
+<p>Euler couldn't prove it at the time. Karl Weierstrass proved it in 1876, about 140 years later. You can test it yourself, though. With 1,000 factors, at x = 1 the product gives 0.84156, while sin 1 ÷ 1 = 0.84147, and more factors bring it closer still.</p>
+<figure data-drawing="fig-A10-s10" id="fig-A10-s10"><p class="fig-tag">Picture for step 10</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="The curve sin x divided by x, with its zeros at plus and minus pi, 2 pi and 3 pi marked. The product of more and more factors is drawn over it and hugs it more and more closely."><g id="A10s10-g"></g></svg><div class="ctrl"><label for="A10s10-n">Factors</label><input id="A10s10-n" max="7" min="0" step="1" type="range" value="2"/><output for="A10s10-n" id="A10s10-no">3 factors</output></div><div class="live"><b id="A10s10-r1"></b> <span id="A10s10-r2"></span> </div>
+<ol class="script" hidden><li>The curve sin x divided by x, with its zeros at plus and minus pi, 2 pi and 3 pi marked. <b>1 factor.</b> At x = 1 the product gives 0.89868, against sin 1 = 0.84147.</li><li>The product of more and more factors is drawn over it and hugs it more and more closely. <b>2 factors.</b> At x = 1 the product gives 0.87592, against sin 1 = 0.84147.</li><li><b>3 factors.</b> At x = 1 the product gives 0.86605, against sin 1 = 0.84147.</li><li><b>5 factors.</b> At x = 1 the product gives 0.85708, against sin 1 = 0.84147.</li><li><b>30 factors.</b> At x = 1 the product gives 0.84427, against sin 1 = 0.84147.</li><li><b>1,000 factors.</b> At x = 1 the product gives 0.84156, against sin 1 = 0.84147.</li></ol>
+</figure>
+<h2 class="heads">Part D · Match the two forms</h2>
+<h2>Step 11 · The x² pieces of the product</h2>
+<p>Multiply out (8). From each factor you take either its 1 or its −x² piece. Taking the x² piece from just one factor, and 1 from all the others, gives the x² part. This is the same kind of picking as the handshake count in Toolkit A5, where each term of the answer comes from choosing which brackets give a piece other than 1.</p>
+<div class="slip odd" id="r-9"><span>−<span class="fr"><span><i>x</i>²</span><span><i>π</i>²</span></span> − <span class="fr"><span><i>x</i>²</span><span>4<i>π</i>²</span></span> − <span class="fr"><span><i>x</i>²</span><span>9<i>π</i>²</span></span> − … = −<span class="fr"><span><i>x</i>²</span><span><i>π</i>²</span></span> × <span class="br">(</span>1 + <span class="fr"><span>1</span><span>4</span></span> + <span class="fr"><span>1</span><span>9</span></span> + …<span class="br">)</span></span><b>(9)</b></div>
+<h2>Step 12 · Match the x² pieces</h2>
+<p>The product (8) and the sum (7) are the same curve, so their x² pieces must be equal. In (7) the x² piece is −x²/6. Set it equal to (9), then multiply both sides by −π² and divide by x².</p>
+<div class="slip" id="r-10"><span>1 + <span class="fr"><span>1</span><span>4</span></span> + <span class="fr"><span>1</span><span>9</span></span> + <span class="fr"><span>1</span><span>16</span></span> + … = <span class="fr"><span><i>π</i>²</span><span>6</span></span></span><b>(10)</b></div>
+<p class="chk"><b>Check with numbers.</b> π²/6 = 9.8696 ÷ 6 = 1.6449. The first 1,000 terms add up to 1.6439, closing in ✔</p>
+<h2>Step 13 · The x⁴ pieces of the product</h2>
+<p>To get x⁴, take the −x² pieces from two different factors, number j and number k with j smaller than k, and 1 from all the rest. That gives (−x²/(j²π²)) × (−x²/(k²π²)) = x⁴/(j²k²π⁴), once for every pair. In (7) the x⁴ piece is +x⁴/120. Match them and multiply both sides by π⁴/x⁴.</p>
+<div class="slip odd" id="r-11"><span>(the sum over all pairs <i>j</i> &lt; <i>k</i> of <span class="fr"><span>1</span><span><i>j</i>²<i>k</i>²</span></span>) = <span class="fr"><span><i>π</i>⁴</span><span>120</span></span></span><b>(11)</b></div>
+<h2>Step 14 · Square the sum of 1/k²</h2>
+<p>Multiply (1 + 1/4 + 1/9 + …) by itself in a multiplication grid, with the same numbers along the top and down the side. The boxes on the diagonal hold 1 × 1, ¼ × ¼, 1/9 × 1/9, …, which are 1/k⁴. Every other box pairs two different numbers j and k, and each pair shows up twice, once above the diagonal and once below.</p>
+<div class="slip" id="r-12"><span><span class="br">(</span>1 + <span class="fr"><span>1</span><span>4</span></span> + <span class="fr"><span>1</span><span>9</span></span> + …<span class="br">)</span>² = <span class="br">(</span>1 + <span class="fr"><span>1</span><span>16</span></span> + <span class="fr"><span>1</span><span>81</span></span> + …<span class="br">)</span> + 2 × (sum over pairs)</span><b>(12)</b></div>
+<figure data-drawing="fig-A10-s14" id="fig-A10-s14"><p class="fig-tag">Picture for step 14</p>
+<svg viewBox="0 0 680 290" role="img" aria-label="A multiplication grid with 1, a quarter, a ninth and a sixteenth along the top and down the side. The diagonal boxes hold 1 over the fourth powers. Every other pair of numbers appears in two boxes, one on each side of the diagonal."><g id="A10s14-g"></g></svg><div class="live"><b id="A10s14-r1"></b> <span id="A10s14-r2"></span> </div>
+<ol class="script" hidden><li><b>Multiply (1 + 1/4 + 1/9 + 1/16 + …) by itself in a grid.</b> Each box holds the number on top times the number at the side.</li><li><b>The diagonal boxes are 1/k⁴.</b> They add up to 1 + 1/16 + 1/81 + …, the sum we want.</li><li><b>Every other box pairs two different numbers.</b> Each pair shows up twice, once above the diagonal and once below.</li><li><b>So the square = (1 + 1/16 + 1/81 + …) + 2 × (sum over pairs).</b> That is equation (12).</li></ol>
+</figure>
+<h2>Step 15 · Put in what we know</h2>
+<p>Put (10) into the left side of (12) and (11) into its right side. (π²/6)² = π⁴/36, and 2 × π⁴/120 = π⁴/60.</p>
+<div class="slip odd" id="r-13"><span><span class="fr"><span><i>π</i>⁴</span><span>36</span></span> = <span class="br">(</span>1 + <span class="fr"><span>1</span><span>16</span></span> + <span class="fr"><span>1</span><span>81</span></span> + …<span class="br">)</span> + <span class="fr"><span><i>π</i>⁴</span><span>60</span></span></span><b>(13)</b></div>
+<h2>Step 16 · Solve</h2>
+<p>Subtract π⁴/60 from both sides. To subtract fractions, give them the same bottom. 180 works, since π⁴/36 = 5π⁴/180 and π⁴/60 = 3π⁴/180.</p>
+<div class="slip big" id="r-14"><span>1 + <span class="fr"><span>1</span><span>16</span></span> + <span class="fr"><span>1</span><span>81</span></span> + … = <span class="fr"><span>5<i>π</i>⁴</span><span>180</span></span> − <span class="fr"><span>3<i>π</i>⁴</span><span>180</span></span> = <span class="fr"><span>2<i>π</i>⁴</span><span>180</span></span> = <span class="fr"><span><i>π</i>⁴</span><span>90</span></span></span><b>(14)</b></div>
+<p class="chk"><b>Check with numbers.</b> π⁴ = 97.409, so π⁴/90 = 1.08232. The first 10 terms add up to 1.08204, and the first 100 terms to 1.08232 ✔</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip big"><span>1 + <span class="fr"><span>1</span><span>16</span></span> + <span class="fr"><span>1</span><span>81</span></span> + … = <span class="fr"><span><i>π</i>⁴</span><span>90</span></span> = 1.0823,&nbsp;&nbsp; 1 + <span class="fr"><span>1</span><span>4</span></span> + <span class="fr"><span>1</span><span>9</span></span> + … = <span class="fr"><span><i>π</i>²</span><span>6</span></span> = 1.6449</span></div>
+<div class="slip odd"><span>sin <i>x</i> = <i>x</i> − <span class="fr"><span><i>x</i>³</span><span>6</span></span> + <span class="fr"><span><i>x</i>⁵</span><span>120</span></span> − …,&nbsp;&nbsp; <span class="fr"><span>sin <i>x</i></span><span><i>x</i></span></span> = <span class="br">(</span>1 − <span class="fr"><span><i>x</i>²</span><span><i>π</i>²</span></span><span class="br">)</span><span class="br">(</span>1 − <span class="fr"><span><i>x</i>²</span><span>4<i>π</i>²</span></span><span class="br">)</span> …</span></div>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>x</i></td><td>an angle, measured in radians</td><td>none</td></tr>
+<tr><td><i>π</i></td><td>3.14159…, half a turn in radians</td><td>none</td></tr>
+<tr><td><i>k</i>!</td><td>k × (k − 1) × … × 1</td><td>none</td></tr>
+<tr><td><i>j</i>, <i>k</i></td><td>counting numbers 1, 2, 3, …</td><td>none</td></tr>
+<tr><td><i>c</i><sub><i>k</i></sub></td><td>the number in front of xᵏ in the sum of powers</td><td>none</td></tr>
+</tbody>
+</table></div>
+</aside>
+<h2 class="heads">Worked examples</h2>
+<h2>Worked example 1 · sin 0.5 from three terms</h2>
+<p class="given"><span class="gk">Given</span> the series (5) and the angle x = 0.5 radians (about 28.6°). <span class="gk">Find</span> sin 0.5 using the first three terms.</p>
+<figure data-drawing="fig-A10-e1" id="fig-A10-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="Left, a wheel turned by 0.5 radians shows the height sin 0.5. Right, a ruler shows the first term 0.5, then 0.479167 after the second term, then a zoomed ruler shows 0.479427 after the third term, landing on the true value 0.479426."><g id="A10e1-g"></g></svg><div class="live"><b id="A10e1-r1"></b> <span id="A10e1-r2"></span> </div>
+<ol class="script" hidden><li><b>Find sin 0.5 with the first three terms of the series.</b> The angle is 0.5 radians, about 28.6°.</li><li><b>First term, x = 0.5.</b> That is a little too big.</li><li><b>Second term, x³/6 = 0.125 ÷ 6 = 0.020833.</b> 0.5 − 0.020833 = 0.479167, now a little too small.</li><li><b>Third term, x⁵/120 = 0.03125 ÷ 120 = 0.000260.</b> 0.479167 + 0.000260 = 0.479427. <b>A calculator gives sin 0.5 = 0.479426.</b> Three terms are off by only about 0.000001.</li></ol>
+</figure>
+<ol class="work" id="A10-ex1-w">
+<li>The first term is x = 0.5.</li>
+<li>The second term is x³/6 = 0.125 ÷ 6 = 0.020833, so 0.5 − 0.020833 = 0.479167.</li>
+<li>The third term is x⁵/120 = 0.03125 ÷ 120 = 0.000260, so 0.479167 + 0.000260 = 0.479427.</li>
+<li>A calculator gives sin 0.5 = 0.479426, so three terms are off by only about 0.000001.</li>
+</ol>
+<p class="answer"><b>Answer</b> sin 0.5 = 0.4794. Three terms are already right to six decimal places, give or take one in the last place.</p>
+<h2>Worked example 2 · Four terms of each sum</h2>
+<p class="given"><span class="gk">Given</span> the sums 1 + 1/4 + 1/9 + … and 1 + 1/16 + 1/81 + …. <span class="gk">Find</span> the first four terms of each, and compare with π²/6 and π⁴/90.</p>
+<figure data-drawing="fig-A10-e2" id="fig-A10-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 250" role="img" aria-label="Two bars of four pieces each. The top bar reaches 1.4236 and still has a gap of 0.2213 to pi squared over 6. The bottom bar reaches 1.0788 with a gap of only 0.0036 to pi to the fourth over 90."><g id="A10e2-g"></g></svg><div class="live"><b id="A10e2-r1"></b> <span id="A10e2-r2"></span> </div>
+<ol class="script" hidden><li><b>Add the first 4 terms of each sum and compare with its target.</b> Top, 1 over the squares. Bottom, 1 over the fourth powers.</li><li><b>1 + 1/4 + 1/9 + 1/16 = 1.4236.</b> The pieces shrink, but slowly.</li><li><b>π²/6 = 1.6449, so the gap is 0.2213.</b> That is about 13% of the whole, a big gap after 4 terms.</li><li><b>1 + 1/16 + 1/81 + 1/256 = 1.0788.</b> After the first piece, the rest are tiny.</li><li><b>π⁴/90 = 1.0823, so the gap is only 0.0036.</b> That is about 0.3% of the whole.</li><li><b>The 5th terms are 1/25 = 0.04 and 1/625 = 0.0016.</b> Fourth powers shrink much faster, so that sum settles in a few terms.</li></ol>
+</figure>
+<ol class="work" id="A10-ex2-w">
+<li>1 + 1/4 + 1/9 + 1/16 = 1 + 0.25 + 0.11111 + 0.0625 = 1.4236.</li>
+<li>π²/6 = 9.8696 ÷ 6 = 1.6449, so the gap is 1.6449 − 1.4236 = 0.2213, about 13% of the whole.</li>
+<li>1 + 1/16 + 1/81 + 1/256 = 1 + 0.0625 + 0.012346 + 0.003906 = 1.078752.</li>
+<li>π⁴/90 = 97.409 ÷ 90 = 1.082323, so the gap is 1.082323 − 1.078752 = 0.003571, about 0.3% of the whole.</li>
+<li>The fourth powers shrink much faster. The 5th term is 1/25 = 0.04 in the first sum, but 1/625 = 0.0016 in the second.</li>
+</ol>
+<p class="answer"><b>Answer</b> Four terms give 1.4236 against 1.6449 (13% short) and 1.0788 against 1.0823 (only 0.3% short). The sum Lesson 17 needs settles very quickly.</p>
+<h2>Worked example 3 · The number Lesson 17 needs</h2>
+<p class="given"><span class="gk">Given</span> 1 + 1/16 + 1/81 + … = π⁴/90. <span class="gk">Find</span> 6 × (1 + 1/16 + 1/81 + …), as a fraction of π⁴ and as a decimal.</p>
+<figure data-drawing="fig-A10-e3" id="fig-A10-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="Pi is raised to the fourth power, 97.409, divided by 90 to give a bar of length 1.0823, and six such bars are laid end to end to reach 6.4939, which equals pi to the fourth over 15. Then the curve x cubed over e to the x minus 1 is shown with the same area."><g id="A10e3-g"></g></svg><div class="live"><b id="A10e3-r1"></b> <span id="A10e3-r2"></span> </div>
+<ol class="script" hidden><li><b>One bar is 1 + 1/16 + 1/81 + … = π⁴/90.</b> Find six of them, as a fraction of π⁴ and as a decimal.</li><li><b>π⁴ = 9.8696 × 9.8696 = 97.409.</b> π squared is 9.8696, and squaring that gives π⁴.</li><li><b>π⁴/90 = 97.409 ÷ 90 = 1.08232.</b> That is the length of one bar.</li><li><b>6 × π⁴/90 = π⁴/15.</b> Divide top and bottom by 6. Since 90 ÷ 6 = 15, six bars make π⁴/15.</li><li><b>π⁴/15 = 97.409 ÷ 15 = 6.4939.</b> Six bars laid end to end reach 6.4939.</li><li><b>The same number is the area under x³ ÷ (eˣ − 1).</b> Lesson 17 shows why. 4,000 thin strips give 6.4939 too ✔</li></ol>
+</figure>
+<ol class="work" id="A10-ex3-w">
+<li>π⁴ = 3.14159 × 3.14159 × 3.14159 × 3.14159 = 9.8696 × 9.8696 = 97.409.</li>
+<li>π⁴/90 = 97.409 ÷ 90 = 1.08232.</li>
+<li>6 × π⁴/90 = 6π⁴/90. Divide top and bottom by 6, and since 90 ÷ 6 = 15, it is π⁴/15.</li>
+<li>π⁴/15 = 97.409 ÷ 15 = 6.4939.</li>
+<li>Lesson 17 shows this is the area under x³/(eˣ − 1) from 0 to ∞, and a sum of 4,000 thin strips of that area gives 6.4939 too ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> 6 × (1 + 1/16 + 1/81 + …) = π⁴/15 = 6.4939.</p>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Was Euler's product just a lucky guess?</p>
+<p>For a sum of a few powers of x, building it from its zeros is exactly right, and Euler bet that sin x ÷ x behaves like such a sum that goes on forever. It was a bold guess. He checked it with numbers and with other sums he already knew, and it kept working. The proof that it is always right came much later, but every number check you try agrees with it.</p>
+</aside>
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Use the first two terms of (5) to estimate sin 0.2.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>The first term is x = 0.2.</li><li>The second term is x³/6 = 0.008 ÷ 6 = 0.001333.</li><li>0.2 − 0.001333 = 0.198667. A calculator gives sin 0.2 = 0.198669.</li></ol><p><span class="gk">Answer</span> About 0.19867.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>Add the first three terms of 1 + 1/16 + 1/81 + …. How far is the total from π⁴/90?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>1 + 0.0625 + 0.012346 = 1.074846.</li><li>π⁴/90 = 1.082323, so the gap is 1.082323 − 1.074846 = 0.0075.</li></ol><p><span class="gk">Answer</span> 1.0748, which is 0.0075 short of π⁴/90.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Use (10) to find 1/4 + 1/16 + 1/36 + 1/64 + …, the sum of 1 over the even squares.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Each even number is 2k, and 1/(2k)² = 1/(4k²) = ¼ × 1/k².</li><li>So the even sum is ¼ × (1 + 1/4 + 1/9 + …) = ¼ × π²/6 = π²/24.</li><li>π²/24 = 9.8696 ÷ 24 = 0.4112.</li></ol><p><span class="gk">Answer</span> π²/24, about 0.4112.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Use (14) to find the sum of 1 over the even fourth powers, 1/2⁴ + 1/4⁴ + 1/6⁴ + …, and then the odd ones, 1 + 1/3⁴ + 1/5⁴ + ….
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>1/(2k)⁴ = 1/(16k⁴), so the even sum is 1/16 × π⁴/90 = π⁴/1,440 = 0.06765.</li><li>Odd + even = everything, so the odd sum is π⁴/90 − π⁴/1,440.</li><li>Over the bottom 1,440 that is 16π⁴/1,440 − π⁴/1,440 = 15π⁴/1,440 = π⁴/96 = 1.01468.</li></ol><p><span class="gk">Answer</span> Even, π⁴/1,440 = 0.06765. Odd, π⁴/96 = 1.01468.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Use the slope rules (2) and the copying method of Step 5 to find the first three terms of a sum of powers for cos x. Check it at x = 0.5.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>At x = 0, cos 0 = 1. Its slope is −sin 0 = 0. The next is −cos 0 = −1, then sin 0 = 0, then cos 0 = 1.</li><li>By (4), c₀ = 1/0! = 1 (0! = 1, Toolkit A9), c₂ = −1/2! = −½, c₄ = 1/4! = 1/24, and the odd ones are 0.</li><li>So cos x = 1 − x²/2 + x⁴/24 − …</li><li>At x = 0.5, 1 − 0.125 + 0.0026 = 0.8776, and a calculator gives cos 0.5 = 0.8776 ✔</li></ol><p><span class="gk">Answer</span> cos x = 1 − x²/2 + x⁴/24 − …</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Euler's product (8) equals 1 at x = 0. Why must sin x ÷ x also be 1 there, even though 0 ÷ 0 has no meaning?
+        </p>
+<details><summary class="tag">Show solution</summary><p>Look at (7). Dividing the series by x term by term gives 1 − x²/6 + x⁴/120 − …, which is exactly 1 at x = 0. In plain words, for a tiny angle the height sin x is almost exactly the arc length x, so their ratio is almost exactly 1, and it gets closer to 1 the smaller x is.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>With x in radians, the slope of sin x is cos x and the slope of cos x is −sin x.</li>
+<li>Copying all the slopes at 0 gives sin x = x − x³/6 + x⁵/120 − …</li>
+<li>Building the curve from its zeros gives sin x ÷ x = (1 − x²/π²)(1 − x²/4π²)(1 − x²/9π²)…</li>
+<li>Matching the x² pieces gives 1 + 1/4 + 1/9 + … = π²/6, and matching the x⁴ pieces then gives 1 + 1/16 + 1/81 + … = π⁴/90.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Using degrees. The series only works with x in radians. sin 30° = 0.5, but 30 − 30³/6 is nonsense.</li>
+<li>Forgetting that each pair j, k appears twice in the squared sum, once above the diagonal and once below.</li>
+<li>Writing (2π)² as 2π². It is 2² × π² = 4π².</li>
+</ul>
+</aside>
+<h2 id="chapter-0-test">Chapter 0 test · Test yourself on the math toolkit</h2>
+<p>These ten sums mix ideas from Toolkit A1 to A10, so a single sum may need two lessons. Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Work out k × T for k = 1.381 × 10⁻²³ J/K and T = 300 K. Then find how many times bigger 9.94 × 10⁻¹⁹ J is than your answer.
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>Multiply the front numbers and keep the power, 1.381 × 300 = 414.3, so kT = 414.3 × 10⁻²³ J (<a href="toolkit-1.html">Toolkit A1</a>).</li>
+<li>Fix the front so it sits between 1 and 10. 414.3 = 4.143 × 10², so kT = 4.143 × 10² × 10⁻²³ = 4.143 × 10⁻²¹ J, adding the powers by rule (2) of Toolkit A1.</li>
+<li>Divide by rule (8), (9.94 × 10⁻¹⁹) ÷ (4.14 × 10⁻²¹) = (9.94 ÷ 4.14) × 10<sup>−19 + 21</sup> = 2.40 × 10² = 240.</li>
+</ol><p><span class="gk">Answer</span> kT = 4.14 × 10⁻²¹ J, and 9.94 × 10⁻¹⁹ J is about 240 times bigger. <a href="concepts-17.html">Lesson 13</a> shows the energy step of a wave is hf, which at 1.5 × 10¹⁵ Hz is 9.94 × 10⁻¹⁹ J. So at room temperature that step is far too tall for the heat to climb.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>A sheet of glass lets through 90% of the light that falls on it. Light passes through a stack of sheets, one after another. After how many sheets is less than half of the light left?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>Each sheet multiplies the light by 0.9, so after N sheets the light left is 0.9 × 0.9 × … = 0.9<sup>N</sup> (<a href="toolkit-2.html">Toolkit A2</a>, rule (1)).</li>
+<li>Try values. 0.9² = 0.81, then 0.9⁴ = 0.81 × 0.81 = 0.6561, then 0.9⁶ = 0.6561 × 0.81 = 0.531, still more than half.</li>
+<li>One more sheet gives 0.9⁷ = 0.531 × 0.9 = 0.478, which is less than 0.5.</li>
+</ol><p><span class="gk">Answer</span> 7 sheets. After 6 sheets 53% still gets through, and after 7 only 48%.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>Find the area under y = 3x² from x = 0 to x = 2, using the slope-area rule.
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>We need an F whose slope is 3x². The slope of x³ is 3x² (<a href="toolkit-8.html">Toolkit A8</a>, rule (5)), so F = x³ works.</li>
+<li>By the slope-area rule (<a href="toolkit-9.html">Toolkit A9</a>, rule (4)), the area = F(2) − F(0) = 2³ − 0³ = 8.</li>
+<li>Check it roughly. The curve climbs from 0 to 12 over a width of 2, so the area must be less than the box 2 × 12 = 24. It comes out as one third of that box, just like the area under x² in Toolkit A9's first example.</li>
+</ol><p><span class="gk">Answer</span> 8.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A ball just touches all 8 corners of a cube that sits inside it. The cube is 1 m on each side. Find the ball's radius and its volume. How many times the cube's volume is that?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>The ball's center is the cube's center, and every corner is half a long diagonal away from it.</li>
+<li>The long diagonal of a box obeys d² = x² + y² + z² (<a href="toolkit-3.html">Toolkit A3</a>, rule (6)). For the cube, d² = 1 + 1 + 1 = 3, so d = √3 = 1.732 m.</li>
+<li>The radius is half of that, r = 0.866 m.</li>
+<li>The volume is V = (4/3)πr³ (<a href="toolkit-4.html">Toolkit A4</a>, rule (8)). r³ = 0.866 × 0.866 × 0.866 = 0.6495, so V = 4.189 × 0.6495 = 2.72 m³.</li>
+<li>The cube holds 1 × 1 × 1 = 1 m³.</li>
+</ol><p><span class="gk">Answer</span> r = 0.866 m and V = 2.72 m³, about 2.72 times the cube's volume.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Slice a ball of radius 5 cm with two flat, parallel cuts 1 cm apart. Find the area of the curved band of skin between the cuts. Does it matter where you make the cuts? What share of the whole skin is the band?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>Archimedes' hat-box rule says a band of the ball has the same area as the matching band of the can around it, 2πr × (height of the band) (<a href="toolkit-4.html">Toolkit A4</a>, rule (11)).</li>
+<li>So the band = 2π × 5 × 1 = 31.4 cm².</li>
+<li>The rule has no position in it, so the answer is the same anywhere. Near a pole the band is a smaller circle, but it is more tilted and so wider, and the two effects cancel exactly.</li>
+<li>The whole skin is 4πr² = 4π × 25 = 314 cm², so the band is 31.4 ÷ 314 = 1/10 of it. That is the same as its share of the ball's height, 1 cm out of 10 cm.</li>
+</ol><p><span class="gk">Answer</span> 31.4 cm² wherever the cuts are, which is 1/10 of the whole skin.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Let r = e⁻². Use e² = 7.389 to find r, then find S = 1 + r + r² + … and Q = r + 2r² + 3r³ + …, and finally Q ÷ S.
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>r = 1 ÷ e² = 1 ÷ 7.389 = 0.1353 (<a href="toolkit-5.html">Toolkit A5</a>, rule (9)).</li>
+<li>S = 1 ÷ (1 − r) = 1 ÷ 0.8647 = 1.1565 (<a href="toolkit-6.html">Toolkit A6</a>, rule (5)).</li>
+<li>Q = r ÷ (1 − r)² = 0.1353 ÷ 0.8647² = 0.1353 ÷ 0.7477 = 0.1810 (Toolkit A6, rule (10)).</li>
+<li>Q ÷ S = 0.1810 ÷ 1.1565 = 0.1565. It also equals r ÷ (1 − r) = 0.1353 ÷ 0.8647 = 0.1565, which is a good check.</li>
+</ol><p><span class="gk">Answer</span> S = 1.1565, Q = 0.1810 and Q ÷ S = 0.1565. In <a href="concepts-12.html">Lesson 10</a> this ratio is ⟨E⟩ ÷ s, so a wave whose energy step is s = 2kT holds on average 2 × 0.1565 = 0.313 kT.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Find where the curve y = x³ − 3x has slope 0. Which of those points is the top of a hill, and which is the bottom of a valley?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>By the slope rules of <a href="toolkit-8.html">Toolkit A8</a> (rules (5) and (7)), the slope of x³ is 3x² and the slope of 3x is 3, so y′ = 3x² − 3.</li>
+<li>Set the slope to 0 (rule (13)). 3x² = 3, so x² = 1, so x = 1 or x = −1.</li>
+<li>The heights there are y(−1) = −1 + 3 = 2 and y(1) = 1 − 3 = −2.</li>
+<li>Nudge to tell them apart. y(−1.1) = 1.969 and y(−0.9) = 1.971 are both lower than 2, so x = −1 is a hilltop. y(0.9) = −1.971 and y(1.1) = −1.969 are both higher than −2, so x = 1 is a valley bottom.</li>
+</ol><p><span class="gk">Answer</span> The slope is 0 at x = −1, a hilltop of height 2, and at x = 1, a valley bottom of height −2.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Find the area under y = x² e<sup>−3x</sup> from 0 all the way out to ∞.
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li><a href="toolkit-9.html">Toolkit A9</a>, rule (12), gives the area under x<sup>n</sup>e<sup>−kx</sup> from 0 to ∞ as n! ÷ k<sup>n+1</sup>.</li>
+<li>Here n = 2 and k = 3, so the area = 2! ÷ 3³ = 2 ÷ 27.</li>
+<li>As a decimal, 2 ÷ 27 = 0.0741. A strip sum with very thin strips gives the same number.</li>
+</ol><p><span class="gk">Answer</span> 2/27, about 0.0741.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>A small thing can have energy 0, 1, 2 or 3 J, with chances proportional to 8, 4, 2 and 1. Find the four chances and the average energy. Then let the list go on forever, with energies 0, 1, 2, 3, 4, … J and each weight half the one before (8, 4, 2, 1, ½, …). Find the new average.
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>The weights add to 8 + 4 + 2 + 1 = 15, so C = 1/15 (<a href="toolkit-7.html">Toolkit A7</a>, rule (10)), and the chances are 8/15, 4/15, 2/15 and 1/15.</li>
+<li>The weighted average (rule (6)) is 0 × 8/15 + 1 × 4/15 + 2 × 2/15 + 3 × 1/15 = (0 + 4 + 4 + 3) ÷ 15 = 11/15 = 0.733 J.</li>
+<li>For the endless list, the weight of energy n J is 8 × (½)<sup>n</sup>. The weights add to 8 × (1 + ½ + ¼ + …) = 8 × 2 = 16, using <a href="toolkit-6.html">Toolkit A6</a> with r = ½. So now C = 1/16.</li>
+<li>The average is (0 × 8 + 1 × 4 + 2 × 2 + 3 × 1 + 4 × ½ + …) ÷ 16 = 8 × (½ + 2 × ¼ + 3 × ⅛ + …) ÷ 16.</li>
+<li>The bracket is Q with r = ½, which is ½ ÷ (½)² = 2 (Toolkit A6, rule (10)). So the average = 8 × 2 ÷ 16 = 1 J.</li>
+</ol><p><span class="gk">Answer</span> The chances are 8/15, 4/15, 2/15 and 1/15, and the average is 11/15 J, about 0.733 J. With the endless list the average becomes exactly 1 J. <a href="concepts-12.html">Lesson 10</a> uses this same pair of endless sums.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Without working out either sum, explain why 1 + 1/4 + 1/9 + 1/16 + … must be bigger than 1 + 1/16 + 1/81 + 1/256 + …. Then check with π²/6 and π⁴/90.
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>Compare the sums term by term. Both start with 1. After that, 1/4 is bigger than 1/16, 1/9 is bigger than 1/81, and so on, because k² is smaller than k⁴ for every k above 1.</li>
+<li>Every term of the first sum is at least as big as the matching term of the second, and most are bigger, so the first total must be bigger.</li>
+<li><a href="toolkit-10.html">Toolkit A10</a> gives π²/6 = 1.6449 and π⁴/90 = 1.0823. The first is indeed bigger, by 0.5626.</li>
+</ol><p><span class="gk">Answer</span> Term by term the first sum is never smaller, so its total is bigger, 1.6449 against 1.0823. The fourth powers shrink so fast that their sum settles after only a few terms.</p>
+</details></li>
+</ol>

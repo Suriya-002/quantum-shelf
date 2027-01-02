@@ -1,0 +1,46 @@
+---
+title: Superdense coding
+mark: 38
+stamp: Step 38 of 49
+group: Part 8 · First protocols
+room: qc101/fig-38
+---
+
+<div class="partline" id="part-8">
+<p class="eyebrow">Part 8 · First protocols</p>
+<h2>Three things you can only do with qubits</h2>
+<p class="lede">These three protocols use only a handful of qubits, and each one does something ordinary bits can't: send two bits with one qubit, move a qubit's state without sending the qubit, and share a secret key whose eavesdroppers give themselves away.</p>
+</div>
+<p class="core"><b class="label">Core idea</b>If Alice and Bob already share a Bell pair, Alice can send Bob two ordinary bits by sending him only one qubit. She applies one of four gates to her half of the pair and sends it; Bob's Bell measurement then reads out both bits.</p>
+<div class="prose">
+<p>Earlier, Alice and Bob made a Bell pair, (|00⟩ + |11⟩) ÷ √2, and each took one qubit: Alice has q0 and Bob has q1. Now Alice wants to send two bits, b1 b0.</p>
+<p>She works only on her own qubit. If b1 is 1 she applies X, and then if b0 is 1 she applies Z. Those four choices (nothing, X, Z, or X then Z) turn the shared pair into the four different Bell states of <a href="concepts-21.html">step 27</a>. She then sends her qubit to Bob.</p>
+<p>Bob now holds both qubits. He runs the Bell circuit backwards: a CNOT from q0 to q1, then an H on q0, then measures both. Each Bell state turns into a different plain bit string, and in Qiskit's order, q1 q0, it's exactly b1 b0. One qubit travelled, and two bits arrived. Charles Bennett and Stephen Wiesner described this in 1992.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Doesn't this break the rule that a qubit carries at most one bit?</p><p>No. Holevo's limit allows two bits per qubit when the receiver already shares entanglement with the sender (<a href="concepts-5.html">step 11</a>). Counting the qubit that went into the Bell pair earlier, two qubits were delivered in total for two bits.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">What if someone intercepts the qubit Alice sends?</p><p>On its own, that qubit is half of an entangled pair, so it reads 0 or 1 at random whichever message was encoded. Without Bob's half, the interceptor learns nothing.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the shared pair was noisy?</p><p>Then Bob sometimes decodes the wrong pair of bits. Real protocols first check the quality of their shared pairs and use error correction.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Four messages, four gates: 00 → nothing, 10 → X, 01 → Z, 11 → X then Z. One qubit sent, two bits received.</p></aside>
+<figure data-drawing="fig-38" data-scene="room" id="fig-38"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="view" data-label="The superdense coding circuit: make a Bell pair, Alice encodes on q0, Bob decodes with CNOT and H, then measures." id="f38-c"></div><div class="fig-row two and-bars">
+<div class="view" data-label="Bloch sphere for q0, Alice's qubit." id="f38-q0"></div>
+<div class="view" data-label="Bloch sphere for q1, Bob's qubit." id="f38-q1"></div>
+<div class="view alone" data-label="3D amplitude bars for 00, 01, 10 and 11." id="f38-bars"></div></div></div></div></div></div><div class="ctrl">
+
+<span class="ro-k">Send:</span><button data-msg="00" type="button">00</button><button data-msg="01" type="button">01</button><button data-msg="10" type="button">10</button><button data-msg="11" type="button">11</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>The superdense coding circuit: make a Bell pair, Alice encodes on q0, Bob decodes with CNOT and H, then measures.</li><li>Make the shared pair: H on q0…</li><li>…then CNOT. Alice keeps q0, Bob keeps q1.</li><li>Message 00. Alice works on her qubit only.</li><li>b1 = 0 and b0 = 0: Alice does nothing.</li><li>Alice sends her qubit to Bob.</li><li>Bob: CNOT from q0 to q1…</li><li>…then H on q0. The arrows return to the poles.</li><li>Bob measures…</li><li>Bob reads q1 q0 = 00, the message Alice sent.</li><li>Make the shared pair: H on q0…</li><li>…then CNOT. Alice keeps q0, Bob keeps q1.</li><li>Message 10. Alice works on her qubit only.</li><li>b1 = 1: Alice applies X. The pair changes Bell state; the arrows stay at zero length.</li><li>Alice sends her qubit to Bob.</li><li>Bob: CNOT from q0 to q1…</li><li>…then H on q0. The arrows return to the poles.</li><li>Bob measures…</li><li>Bob reads q1 q0 = 10, the message Alice sent.</li><li>Make the shared pair: H on q0…</li><li>…then CNOT. Alice keeps q0, Bob keeps q1.</li><li>Message 01. Alice works on her qubit only.</li><li>b0 = 1: Alice applies Z.</li><li>Alice sends her qubit to Bob.</li><li>Bob: CNOT from q0 to q1…</li><li>…then H on q0. The arrows return to the poles.</li><li>Bob measures…</li><li>Bob reads q1 q0 = 01, the message Alice sent.</li><li>Make the shared pair: H on q0…</li><li>…then CNOT. Alice keeps q0, Bob keeps q1.</li><li>Message 11. Alice works on her qubit only.</li><li>b1 = 1: Alice applies X. The pair changes Bell state; the arrows stay at zero length.</li><li>b0 = 1: Alice applies Z.</li><li>Alice sends her qubit to Bob.</li><li>Bob: CNOT from q0 to q1…</li><li>…then H on q0. The arrows return to the poles.</li><li>Bob measures…</li><li>Bob reads q1 q0 = 11, the message Alice sent.</li><li>Worked example: Alice sends 10.</li><li>Make the shared pair: H on q0…</li><li>…then CNOT. Alice keeps q0, Bob keeps q1.</li><li>Message 10. Alice works on her qubit only.</li><li>b1 = 1: Alice applies X. The pair changes Bell state; the arrows stay at zero length.</li><li>Alice sends her qubit to Bob.</li><li>Bob: CNOT from q0 to q1…</li><li>…then H on q0. The arrows return to the poles.</li><li>Bob measures…</li><li>Bob reads q1 q0 = 10, the message Alice sent.</li></ol><p class="drag-hint">Drag any panel to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> First the pair is made and both arrows shrink to nothing. Alice's gates change only which Bell state the pair is in: the arrows stay at zero length, but the bars move. Bob's CNOT and H turn the pair back into a plain bit string, the arrows reappear at the poles, and the measurement reads the message.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Alice sends 10.</p>
+<ol>
+<li>b1 = 1, so she applies X to q0: <span class="eq">(|00⟩ + |11⟩) ÷ √2 → (|01⟩ + |10⟩) ÷ √2</span> b0 = 0, so no Z.</li>
+<li>Bob's CNOT from q0 to q1 flips q1 where q0 is 1: <span class="eq">(|11⟩ + |10⟩) ÷ √2</span> q1 is now 1 for sure and q0 is |+⟩.</li>
+<li>Bob's H on q0 turns |+⟩ into |0⟩: <span class="eq">|10⟩</span> He reads q1 q0 = 10, Alice's message.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>Which gate does Alice apply to send 01?</p><details><summary class="tag">Show answer</summary><p>Z only. It turns the pair into (|00⟩ − |11⟩) ÷ √2, and Bob decodes 01.</p></details></li>
+<li><p>How many qubits had to reach Bob in total, counting the Bell pair?</p><details><summary class="tag">Show answer</summary><p>Two: his half of the pair, delivered earlier, and Alice's qubit. Two qubits for two bits.</p></details></li>
+</ol>
+</div>

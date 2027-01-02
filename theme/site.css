@@ -452,6 +452,7 @@ a.card:hover { color: var(--ink); filter: brightness(1.03); }
 .toc { list-style: none; margin: 0 0 8px; padding: 0; }
 .toc li { display: flex; align-items: baseline; gap: 12px; margin: 0; padding: 7px 0; border-bottom: 1px dashed rgba(90, 60, 20, .3); }
 .toc li:last-child { border-bottom: 0; }
+.toc + .label { margin-top: 36px; }
 .toc i { flex: none; min-width: 1.6em; color: var(--red-dark); font: 700 .95em/1 var(--stencil); }
 .toc a { font-weight: 700; }
 .toc .todo { color: var(--brown); }

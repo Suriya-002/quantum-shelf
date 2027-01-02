@@ -1,0 +1,28 @@
+---
+title: Planck's law
+mark: 15
+stamp: Lesson 15
+group: Blackbody radiation, chapter 5 · Planck's quantum
+drawings: blackbody/kit blackbody/l15
+---
+
+<p class="lede">This is the formula the whole doc has been building toward. It gives the energy at every frequency inside a hot box, at any temperature. It cures the ultraviolet catastrophe of Lesson 12 and explains the measured curves of Lesson 2. Chapter 6 squeezes its predictions out of it.</p>
+<p class="label">The idea in plain words</p>
+<p>Lesson 7 split the energy inside a hot box into slices of frequency. The energy in each slice is (number of waves in the slice) × (average energy of one wave). We now know both. Lesson 6 counted the waves, and the count grows like f². Lesson 14 found the average energy of a wave, which is about kT at low frequency and dies away to almost nothing at high frequency.</p>
+<p>Multiply a count that keeps rising by an average that dies away, and you get a hump. Low frequencies have few waves. High frequencies have plenty of waves, but they are frozen out. The energy piles up in between. That hump is the glow of every hot thing, and its formula is Planck's law.</p>
+<p>Drag the temperature in the picture below, and switch on the two older formulas to see where each one goes wrong.</p>
+<figure data-drawing="fig-L15-m" id="fig-L15-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 285" role="img" aria-label="Planck's law plotted against frequency from 0 to 1,000 terahertz, with a temperature slider from 1,000 to 6,000 kelvin and the visible band marked. Buttons add the Rayleigh–Jeans formula, which rises without limit, and Wien's formula, which falls short at low frequency.">
+        <g id="L15m-g"></g>
+      </svg><div class="ctrl">
+<label for="L15m-T">Temperature</label>
+<input id="L15m-T" max="6000" min="1000" step="2" type="range" value="5772"/>
+<output for="L15m-T" id="L15m-To">5,772 K</output>
+<span class="grp"><button aria-pressed="true" id="L15m-rj" type="button">Rayleigh–Jeans</button><button aria-pressed="false" id="L15m-wn" type="button">Wien</button></span>
+</div><div class="live"><b id="L15m-r1"></b> <span id="L15m-r2"></span> </div>
+<ol class="script" hidden><li>Planck's law plotted against frequency from 0 to 1,000 terahertz, with a temperature slider from 1,000 to 6,000 kelvin and the visible band marked. <b>At 5,772 K the curve peaks at 339 THz, in the infrared.</b> Rayleigh–Jeans (orange dashes) matches only at the far left, then shoots off the top. That is the ultraviolet catastrophe.</li><li>The vertical scale changes with temperature, because the curve grows like T³. Watch the label on the left. <b>At 3,000 K the curve peaks at 176 THz, in the infrared.</b> Rayleigh–Jeans (orange dashes) matches only at the far left, then shoots off the top. That is the ultraviolet catastrophe.</li><li>The peak slides to higher frequency as the box gets hotter. <b>At 1,500 K the curve peaks at 88 THz, in the infrared.</b> Rayleigh–Jeans (orange dashes) matches only at the far left, then shoots off the top. That is the ultraviolet catastrophe.</li><li>Wien's formula hugs it on the right. <b>At 1,500 K the curve peaks at 88 THz, in the infrared.</b> Each simple formula fits only one end. Planck’s law (blue) fits the whole curve.</li><li><b>At 5,772 K the curve peaks at 339 THz, in the infrared.</b> Each simple formula fits only one end. Planck’s law (blue) fits the whole curve.</li></ol>
+<figcaption><strong>What to watch.</strong> The vertical scale changes with temperature, because the curve grows like T³. Watch the label on the left. The peak slides to higher frequency as the box gets hotter. Rayleigh–Jeans hugs the curve only at the far left. Wien's formula hugs it on the right.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Why is there an f³ on top when Lesson 6 only had f²?</p>
+<p>Two powers of f come from counting the waves, because more waves fit in a box at higher frequency (Lesson 6). The third comes from the rung height hf in Planck's average. Each wave's energy comes in lumps of hf, so a higher-frequency wave carries bigger lumps.</p>
+</aside>

@@ -1,0 +1,41 @@
+---
+title: The Bloch sphere
+mark: 14
+stamp: Step 14 of 49
+group: Part 3 · One qubit
+room: qc101/fig-14
+---
+
+<p class="core"><b class="label">Core idea</b>Every state of one qubit is a point on a sphere. The angle down from the north pole, θ, sets the chances of 0 and 1. The angle around the equator, φ, is the relative phase. Points on opposite sides of the sphere are states that a measurement can tell apart perfectly.</p>
+<div class="prose">
+<p>Any one-qubit state can be written with two angles: <span class="eq">cos(θ ÷ 2)|0⟩ + e<sup>iφ</sup> sin(θ ÷ 2)|1⟩</span> θ runs from 0° at the north pole to 180° at the south pole. φ runs from 0° to 360° around the Z axis, starting at the +X axis. Those two angles are exactly the latitude and longitude of a point on a globe, so every state has its own place on the sphere. This globe is called the <strong>Bloch sphere</strong>, after the physicist Felix Bloch.</p>
+<p>Six points are worth knowing by heart: <span class="ket">|0⟩</span> at the top, <span class="ket">|1⟩</span> at the bottom, <span class="ket">|+⟩</span> and <span class="ket">|−⟩</span> on the X axis, and <span class="ket">|+i⟩</span> and <span class="ket">|−i⟩</span> on the Y axis. The arrow's height tells you the chance of reading 0: if the height is z, the chance of 0 is (1 + z) ÷ 2. At the top z = 1 and the chance is 100%; on the equator z = 0 and it's 50%.</p>
+<p>Opposite points, like |0⟩ and |1⟩ or |+⟩ and |−⟩, have zero overlap, so a measurement can tell them apart perfectly. Every gate on one qubit is a rotation of this sphere (Part 4), and noise shows up as the arrow shrinking inside it (<a href="concepts-40.html">step 46</a>).</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why the θ ÷ 2 in the formula?</p><p>Because the sphere doubles angles. |0⟩ and |1⟩ are at right angles as columns (<a href="toolkit-2.html">step 5</a>), but on the sphere they're drawn 180° apart, at opposite poles. Halving θ in the formula undoes that doubling.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is the sphere a real place?</p><p>It's a map of states, not of space. For an electron's spin, though, the axes do match real directions: spin "up along X" is the |+⟩ point.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Can the sphere show two qubits?</p><p>Not completely. If two qubits are entangled, neither has a point of its own on the surface. Each qubit's arrow shrinks inside its sphere, and for maximally entangled qubits it shrinks to nothing (<a href="concepts-18.html">step 24</a>).</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>At θ = 60° the height is cos 60° = 0.5, so the chance of 0 is (1 + 0.5) ÷ 2 = 75%. At θ = 120°, the height is −0.5 and the chance of 0 is 25%.</p></aside>
+<figure data-drawing="fig-14" data-scene="room" id="fig-14"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="fig-row">
+<div class="view" data-label="A Bloch sphere with labelled X, Y and Z axes, a gold state arrow, a red arc for the angle theta down from the north pole and a green arc for the angle phi around the equator." id="f14-s"></div>
+<div class="readout" id="f14-ro"></div>
+</div></div></div></div></div><div class="ctrl">
+
+<label for="f14-th">θ</label><input id="f14-th" max="180" min="0" type="range" value="60"/><label for="f14-ph">φ</label><input id="f14-ph" max="359" min="0" type="range" value="45"/>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>A Bloch sphere with labelled X, Y and Z axes, a gold state arrow, a red arc for the angle theta down from the north pole and a green arc for the angle phi around the equator.</li><li>|0⟩ at the top: θ = 0°.</li><li>|1⟩ at the bottom: θ = 180°.</li><li>|+⟩: θ = 90°, φ = 0°.</li><li>|+i⟩: θ = 90°, φ = 90°.</li><li>|−⟩: θ = 90°, φ = 180°.</li><li>|−i⟩: θ = 90°, φ = 270°.</li><li>Now fix θ = 60° (a 75% chance of 0) and sweep φ all the way round.</li><li>Worked example: θ = 90°, φ = 90°.</li><li>Half of θ is 45°, and cos 45° = sin 45° ≈ 0.707.</li><li>e to the i·90° is i, so the state is 0.707|0⟩ + 0.707i|1⟩ = |+i⟩.</li><li>It sits on the +Y axis. Each outcome has a 0.707² = 50% chance.</li></ol><p class="drag-hint">Drag the sphere to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> The red arc is θ, measured down from the north pole; the green arc on the floor of the sphere is φ, measured around from the X axis. The animation visits the six landmark states and then sweeps φ at a fixed θ. Use the sliders to put the arrow anywhere; the panel shows the amplitudes, the chances and both angles.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Find the state at θ = 90°, φ = 90°.</p>
+<ol>
+<li>Half of θ is 45°, and cos 45° = sin 45° ≈ 0.707.</li>
+<li>e<sup>iφ</sup> at 90° is i (<a href="toolkit-1.html">step 4</a>). So the state is <span class="eq">0.707|0⟩ + 0.707i|1⟩ = |+i⟩</span></li>
+<li>It sits on the equator, on the +Y axis. The chances are 0.707² = 50% each.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>Which state is at θ = 90°, φ = 180°?</p><details><summary class="tag">Show answer</summary><p>0.707|0⟩ + e<sup>i·180°</sup> 0.707|1⟩ = 0.707|0⟩ − 0.707|1⟩ = |−⟩, on the −X axis.</p></details></li>
+<li><p>An arrow has height 0.6. What's the chance of reading 0?</p><details><summary class="tag">Show answer</summary><p>(1 + 0.6) ÷ 2 = 0.8, so 80%.</p></details></li>
+</ol>
+</div>

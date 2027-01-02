@@ -1,0 +1,43 @@
+---
+title: The whole machine at a glance
+mark: 0
+stamp: Before we start
+group: Part 1 · The big picture
+room: qc101/fig-0
+---
+
+<div class="partline" id="part-1">
+<p class="eyebrow">Part 1 · The big picture</p>
+<h2>What a quantum computer is, and what it's for</h2>
+<p class="lede">Before any maths, here's the whole machine from the outside: what goes in, what comes out, which problems it's good at, which claims about it are wrong, and how the field got here.</p>
+</div>
+<p class="core"><b class="label">Core idea</b>A quantum computer is an ordinary computer connected to a chip of qubits. You write a program, it's turned into precise pulses, the pulses turn the qubits, and at the end every qubit is read as a plain 0 or 1. You run the same program many times and look at how often each answer comes up.</p>
+<div class="prose">
+<p>You never touch the qubits yourself. You write a short program called a <strong>circuit</strong> on an ordinary computer, usually in Python with a library such as Qiskit. A circuit is a list of steps, called <strong>gates</strong>, each one acting on one or two qubits, followed by a <strong>measurement</strong> that reads each qubit out.</p>
+<p>A program called a compiler, or <strong>transpiler</strong>, rewrites your circuit into the few gates this particular chip can do and fits it to which qubits are wired to which. Then control electronics turn every gate into a carefully timed pulse: microwaves for superconducting chips, laser light for trapped ions and neutral atoms.</p>
+<p>The pulses reach the qubits, which sit somewhere very quiet: inside a fridge colder than outer space, or in a vacuum chamber, depending on the kind of machine. At the end, a readout step turns each qubit into one bit, 0 or 1. That whole pass is one <strong>shot</strong>. The machine repeats it hundreds or thousands of times, and what you get back is a count of how often each pattern of bits appeared.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Will a quantum computer replace my laptop?</p><p>No. It works more like a graphics card: a special helper for a few kinds of problems. The ordinary computer still does everything else, including preparing the circuit and making sense of the results.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why run the same program thousands of times?</p><p>Because each run ends in a random result. A qubit can be set up so it reads 0 half the time and 1 half the time, and a single run only shows you one of them. The pattern, which is the real answer, only appears across many runs (<a href="toolkit-7.html">step 10</a>).</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if something disturbs a qubit in the middle of a run?</p><p>Then that run can give a wrong answer. Heat, stray signals and imperfect pulses all disturb qubits, and this noise is the main limit on today's machines (<a href="concepts-40.html">step 46</a>). It's also why results always contain a few answers that shouldn't be there.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>IBM's Heron processors have 133 or 156 qubits. One shot on a superconducting chip, from first pulse to readout, usually takes well under a millisecond, so even thousands of shots finish in seconds of machine time.</p></aside>
+<figure data-drawing="fig-0" data-scene="room" id="fig-0"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="view" data-label="A 3D model of the whole pipeline: a laptop, a compiler, control electronics, a cold fridge holding the qubit chip, and a 3D histogram of results. A gold packet travels along the cables and readout results travel back." id="f0-s"></div></div></div></div></div><div class="ctrl">
+
+<button data-act="one" type="button">Run one shot</button><button data-act="many" type="button">Run 40 shots</button><button data-act="clear" type="button">Clear the counts</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>A 3D model of the whole pipeline: a laptop, a compiler, control electronics, a cold fridge holding the qubit chip, and a 3D histogram of results.</li><li>You write a circuit on an ordinary computer.</li><li>The compiler rewrites it into the few gates this chip can do.</li><li>Control electronics turn each gate into a timed pulse of microwaves or light.</li><li>The pulses travel down into the fridge and turn the qubits on the chip.</li><li>Each qubit is read as a 0 or a 1, and the result is counted. That was one shot.</li><li>Now repeat many times. The pattern of counts is the answer.</li><li>After 25 shots, 00 and 11 each show up about half the time. The few 01s and 10s are noise.</li><li>Clearing the counts to start again.</li><li>Worked example: a two-qubit circuit run 1,000 times.</li><li>The counts build up shot by shot…</li><li>00 came up 503 times: 503 ÷ 1,000 = 50.3%.</li><li>11 came up 497 times: 497 ÷ 1,000 = 49.7%. 01 and 10 never appeared.</li></ol><p class="drag-hint">Drag the scene to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> The gold packet is your circuit. It passes through the compiler and the control electronics, then travels down into the cold fridge, where the three qubits on the chip turn. Each readout flies back as a blue packet and adds one count to the histogram on the right. After many shots the bars show the answer: here a circuit that gives 00 or 11 about half the time each, plus a few wrong answers caused by noise.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>You run a two-qubit circuit 1,000 times. The counts come back as 00: 503 and 11: 497.</p>
+<ol>
+<li>The estimated chance of 00 is the count divided by the number of shots: <span class="eq">503 ÷ 1,000 = 0.503, or 50.3%</span></li>
+<li>The same for 11: <span class="eq">497 ÷ 1,000 = 49.7%</span></li>
+<li>01 and 10 never appeared, so their estimated chance is 0%. The circuit gives two equally likely answers, and the small gap between 50.3% and 49.7% is ordinary luck from a finite number of runs.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>You run 4,000 shots and see the answer 1 come up 1,000 times. What's the estimated chance of 1?</p><details><summary class="tag">Show answer</summary><p>1,000 ÷ 4,000 = 0.25, so about 25%.</p></details></li>
+<li><p>Which part of the machine turns a gate into a pulse of microwaves or light?</p><details><summary class="tag">Show answer</summary><p>The control electronics. The transpiler rewrites the circuit first, and the control electronics then turn each gate into a timed pulse.</p></details></li>
+</ol>
+</div>

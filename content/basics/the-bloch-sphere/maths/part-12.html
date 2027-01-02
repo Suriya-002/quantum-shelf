@@ -1,0 +1,76 @@
+---
+title: Counting and splitting two-qubit states
+lesson: What the sphere cannot show: two qubits
+drawings: bloch
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip odd big"><span>two qubits: 2 × 4 − 2 = 6 numbers,&nbsp;&nbsp; two spheres: 2 + 2 = 4</span></div>
+<div class="slip"><span>|<b>r</b><sub>1</sub>| = |<b>r</b><sub>2</sub>| = √(1 − 4|<i>ad</i> − <i>bc</i>|<sup>2</sup>)</span></div>
+<p class="label">On the board</p>
+<p>We write a two-qubit state, count its numbers, test whether it splits into two one-qubit states, and find each qubit's own point. Every step makes one small move.</p>
+<h2>Step 1 · Four results, four numbers</h2>
+<p>Read both qubits along Z and there are four possible results. A two-qubit state gives each result a complex number, and the chance of a result is its size squared, as in the first topic.</p>
+<div class="slip" id="r-1"><span>|<i>ψ</i>⟩ = <i>a</i>|00⟩ + <i>b</i>|01⟩ + <i>c</i>|10⟩ + <i>d</i>|11⟩,&nbsp;&nbsp; |<i>a</i>|<sup>2</sup> + |<i>b</i>|<sup>2</sup> + |<i>c</i>|<sup>2</sup> + |<i>d</i>|<sup>2</sup> = 1</span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> (|00⟩ + |11⟩) ÷ √2 has a = d = 0.7071 and b = c = 0: 0.5 + 0 + 0 + 0.5 = 1 ✔</p>
+<h2>Step 2 · Counting the numbers</h2>
+<p>Four complex numbers are eight real numbers, a size and an angle each. Total chance 1 fixes one of them. The global phase, an angle shared by all four, never shows in any reading, so it removes one more.</p>
+<div class="slip odd" id="r-2"><span>8 − 1 − 1 = 6 numbers for two qubits,&nbsp;&nbsp; 2 + 2 = 4 for two spheres</span><b>(2)</b></div>
+<p>The same count for n qubits: 2<sup>n</sup> results, so 2 × 2<sup>n</sup> − 2 numbers, while n spheres hold 2n.</p>
+<p class="chk"><b>Check with numbers.</b> One qubit: 2 × 2 − 2 = 2, one sphere ✔. Three qubits: 2 × 8 − 2 = 14 against 6. Ten qubits: 2 × 1,024 − 2 = 2,046 against 20.</p>
+<h2>Step 3 · States that two spheres can draw</h2>
+<p>If qubit 1 is in α|0⟩ + β|1⟩ and qubit 2 is in γ|0⟩ + δ|1⟩, multiply out the two brackets. Each result's number is the product of the two qubits' numbers for it.</p>
+<div class="slip" id="r-3"><span>(<i>α</i>|0⟩ + <i>β</i>|1⟩)(<i>γ</i>|0⟩ + <i>δ</i>|1⟩) = <i>αγ</i>|00⟩ + <i>αδ</i>|01⟩ + <i>βγ</i>|10⟩ + <i>βδ</i>|11⟩</span><b>(3)</b></div>
+<p>A state of this form is called a product state. Its four numbers come from two numbers per qubit, so two spheres draw it completely.</p>
+<p class="chk"><b>Check with numbers.</b> |+⟩|0⟩: α = β = 0.7071, γ = 1, δ = 0, so a = 0.7071, b = 0, c = 0.7071, d = 0. The chances 0.5, 0, 0.5, 0 add to 1 ✔</p>
+<h2>Step 4 · The test for a product state</h2>
+<p>In (3), a × d = αγ × βδ and b × c = αδ × βγ, the same four factors. So every product state has ad = bc. The other way round also holds. If ad = bc and a is not 0, then (a|0⟩ + c|1⟩)(|0⟩ + (b ÷ a)|1⟩) = a|00⟩ + b|01⟩ + c|10⟩ + (cb ÷ a)|11⟩, and cb ÷ a = d. Each bracket can be rescaled to total chance 1. If a = 0, then bc = 0, and the state is |1⟩(c|0⟩ + d|1⟩) or (b|0⟩ + d|1⟩)|1⟩, a product again.</p>
+<div class="slip odd" id="r-4"><span>product state &nbsp;⟺&nbsp; <i>ad</i> − <i>bc</i> = 0</span><b>(4)</b></div>
+<p>A state with ad ≠ bc does not split into two one-qubit states. It is called entangled.</p>
+<p class="chk"><b>Check with numbers.</b> |+⟩|0⟩: ad = 0.7071 × 0 = 0 and bc = 0 × 0.7071 = 0, a product ✔. (|00⟩ + |11⟩) ÷ √2: ad = 0.5 and bc = 0, entangled ✔</p>
+<h2>Step 5 · Each qubit's own point</h2>
+<p>Group the terms of (1) by qubit 2: |ψ⟩ = (a|0⟩ + c|1⟩)|0⟩ + (b|0⟩ + d|1⟩)|1⟩. Reading qubit 2 cannot change the chances for qubit 1, or a reading in one place would send a signal to another place instantly. So work out qubit 1's chances for the case where qubit 2 is read. It gives 0 with chance |a|² + |c|², leaving qubit 1 in a|0⟩ + c|1⟩ rescaled, and 1 with chance |b|² + |d|², leaving b|0⟩ + d|1⟩ rescaled. So qubit 1 is a mix, and its point is the weighted average of the two points. In x = 2Re(α*β), each part's chance cancels its rescaling, and the same happens for y and z:</p>
+<div class="slip" id="r-5"><span><i>x</i><sub>1</sub> = 2Re(<i>a</i>*<i>c</i> + <i>b</i>*<i>d</i>),&nbsp; <i>y</i><sub>1</sub> = 2Im(<i>a</i>*<i>c</i> + <i>b</i>*<i>d</i>),&nbsp; <i>z</i><sub>1</sub> = |<i>a</i>|<sup>2</sup> + |<i>b</i>|<sup>2</sup> − |<i>c</i>|<sup>2</sup> − |<i>d</i>|<sup>2</sup></span><b>(5)</b></div>
+<p>Grouping by qubit 1 instead gives qubit 2's point: x₂ = 2Re(a*b + c*d), y₂ = 2Im(a*b + c*d), z₂ = |a|² + |c|² − |b|² − |d|².</p>
+<p class="chk"><b>Check with numbers.</b> |+⟩|0⟩, with a = c = 0.7071: x₁ = 2 × 0.5 = 1 and z₁ = 0.5 − 0.5 = 0, so qubit 1 is at (1, 0, 0), |+⟩ ✔. (|00⟩ + |11⟩) ÷ √2: a*c + b*d = 0 and z₁ = 0.5 − 0.5 = 0, the center, as in the topic on the inside ✔</p>
+<h2>Step 6 · CNOT shrinks both arrows</h2>
+<p>CNOT flips qubit 2 when qubit 1 is 1. It swaps the numbers of 10 and 11 and leaves 00 and 01 alone. In matrix form it acts on the column [a, b, c, d]<sup>T</sup>:</p>
+<div class="slip odd"><span>CNOT = <span class="br">[</span>1, 0, 0, 0; 0, 1, 0, 0; 0, 0, 0, 1; 0, 0, 1, 0<span class="br">]</span>,&nbsp;&nbsp; CNOT [<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>]<sup>T</sup> = [<i>a</i>, <i>b</i>, <i>d</i>, <i>c</i>]<sup>T</sup></span></div>
+<p>Start with qubit 1 in cos t|0⟩ + sin t|1⟩, at θ = 2t, and qubit 2 in |0⟩. The pair is cos t|00⟩ + sin t|10⟩, and the CNOT makes it cos t|00⟩ + sin t|11⟩. Now a = cos t, d = sin t and b = c = 0. In (5), a*c + b*d = 0, so x and y are 0 for both qubits, and z₁ = z₂ = cos²t − sin²t = cos 2t.</p>
+<div class="slip" id="r-6"><span>after the CNOT: &nbsp;<b>r</b><sub>1</sub> = <b>r</b><sub>2</sub> = (0, 0, cos 2<i>t</i>),&nbsp; length |cos 2<i>t</i>|</span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> t = 30°: before, qubit 1 is at (sin 60°, 0, cos 60°) = (0.866, 0, 0.5), length 1. After, both are at (0, 0, 0.5), length 0.5 ✔. t = 45°: both at the center ✔</p>
+<h2>Step 7 · A CNOT is not a turn of either sphere</h2>
+<p>By the gates topic, a gate on one qubit turns its sphere, and a turn keeps every arrow's length. Gates on the two qubits separately keep both lengths as well. By (6), the CNOT changes qubit 1's length from 1 to |cos 2t|. So no turn of sphere 1, of sphere 2, or of both does what the CNOT does.</p>
+<div class="slip odd" id="r-7"><span>|<b>r</b><sub>1</sub>|: 1 before, |cos 2<i>t</i>| after,&nbsp; less than 1 for 0° &lt; <i>t</i> &lt; 90°</span><b>(7)</b></div>
+<p class="chk"><b>Check with numbers.</b> t = 45°: length 1 becomes length 0 ✔</p>
+<h2>Step 8 · What the two arrows leave out</h2>
+<p>Read both qubits along Z and multiply the two ±1 results. The average of that product is written ⟨Z₁Z₂⟩. The results 00 and 11 give +1, and 01 and 10 give −1.</p>
+<div class="slip" id="r-8"><span>⟨Z<sub>1</sub>Z<sub>2</sub>⟩ = |<i>a</i>|<sup>2</sup> − |<i>b</i>|<sup>2</sup> − |<i>c</i>|<sup>2</sup> + |<i>d</i>|<sup>2</sup></span><b>(8)</b></div>
+<p>For a product state, put in the numbers from (3): |αγ|² − |αδ|² − |βγ|² + |βδ|² = (|α|² − |β|²)(|γ|² − |δ|²) = z₁z₂, which the two arrows show. After the CNOT, ⟨Z₁Z₂⟩ = cos²t + sin²t = 1, so the results always agree, while z₁z₂ = cos² 2t.</p>
+<p class="chk"><b>Check with numbers.</b> t = 45°: both arrows at the center, the same drawing as two unrelated qubits that are each half |0⟩ and half |1⟩. Those give each of the four results with chance 0.25, so ⟨Z₁Z₂⟩ = 0.25 − 0.25 − 0.25 + 0.25 = 0, while the CNOT pair gives 1. Same drawing, different qubits ✔</p>
+<figure data-drawing="fig-t12s8" id="fig-t12s8"><p class="fig-tag">Picture for step 8</p>
+<svg aria-label="Two pairs of qubits. In pair A, made by a CNOT on plus and 0, both arrows are at the center. In pair B, two unrelated qubits are each half 0 and half 1, and both arrows are also at the center. Repeated readings of both qubits give only 00 and 11 for pair A, and all four results for pair B." role="img" viewbox="0 0 680 300"><g id="t12s8-g"></g></svg><div class="live"><b id="t12s8-r1"></b> <span id="t12s8-r2"></span> </div>
+<ol class="script" hidden><li>Two pairs of qubits. In pair A, made by a CNOT on plus and 0, both arrows are at the center. In pair B, two unrelated qubits are each half 0 and half 1, and both arrows are also at the center. <b id="t12s8-r1" data-words="All four arrows are at the center: the two drawings are the same.">All four arrows are at the center: the two drawings are the same.</b> <span id="t12s8-r2" data-words="No readings yet.">No readings yet.</span></li><li><b id="t12s8-r1" data-words="All four arrows are at the center: the two drawings are the same.">All four arrows are at the center: the two drawings are the same.</b> <span id="t12s8-r2" data-words="1 reading. Pair A: 00 1, 01 0, 10 0, 11 0. Pair B: 00 1, 01 0, 10 0, 11 0.">1 reading. Pair A: 00 1, 01 0, 10 0, 11 0. Pair B: 00 1, 01 0, 10 0, 11 0.</span></li><li><b id="t12s8-r1" data-words="All four arrows are at the center: the two drawings are the same.">All four arrows are at the center: the two drawings are the same.</b> <span id="t12s8-r2" data-words="10 readings. Pair A: 00 4, 01 0, 10 0, 11 6. Pair B: 00 3, 01 0, 10 4, 11 3.">10 readings. Pair A: 00 4, 01 0, 10 0, 11 6. Pair B: 00 3, 01 0, 10 4, 11 3.</span></li><li><b id="t12s8-r1" data-words="All four arrows are at the center: the two drawings are the same.">All four arrows are at the center: the two drawings are the same.</b> <span id="t12s8-r2" data-words="62 readings. Pair A: 00 36, 01 0, 10 0, 11 26. Pair B: 00 19, 01 17, 10 13, 11 13.">62 readings. Pair A: 00 36, 01 0, 10 0, 11 26. Pair B: 00 19, 01 17, 10 13, 11 13.</span></li><li><b id="t12s8-r1" data-words="All four arrows are at the center: the two drawings are the same.">All four arrows are at the center: the two drawings are the same.</b> <span id="t12s8-r2" data-words="155 readings. Pair A: 00 87, 01 0, 10 0, 11 68. Pair B: 00 43, 01 44, 10 36, 11 32.">155 readings. Pair A: 00 87, 01 0, 10 0, 11 68. Pair B: 00 43, 01 44, 10 36, 11 32.</span></li></ol>
+</figure>
+<h2>Step 9 · Both arrows have the same length</h2>
+<p>Write P = |a|² + |b|², the chance that qubit 1 reads 0, and Q = |c|² + |d|² = 1 − P. Then z₁ = P − Q, and z₁² = (P + Q)² − 4PQ = 1 − 4PQ. With x₁² + y₁² = 4|a*c + b*d|² from (5):</p>
+<div class="slip odd"><span>|<b>r</b><sub>1</sub>|<sup>2</sup> = 1 − 4<span class="br">(</span><i>PQ</i> − |<i>a</i>*<i>c</i> + <i>b</i>*<i>d</i>|<sup>2</sup><span class="br">)</span></span></div>
+<p>Multiplying out both sides shows (|a|² + |b|²)(|c|² + |d|²) = |a*c + b*d|² + |ad − bc|², so the bracket is |ad − bc|². Grouping by qubit 1 gives the same bracket for qubit 2, with b and c swapped.</p>
+<div class="slip" id="r-9"><span>|<b>r</b><sub>1</sub>| = |<b>r</b><sub>2</sub>| = √(1 − 4|<i>ad</i> − <i>bc</i>|<sup>2</sup>)</span><b>(9)</b></div>
+<p>The number 2|ad − bc| is called the concurrence of the pair. It is 0 for a product state and 1 for (|00⟩ + |11⟩) ÷ √2, so the arrows' length is √(1 − concurrence²).</p>
+<p class="chk"><b>Check with numbers.</b> After the CNOT, ad − bc = cos t sin t, so 1 − 4cos²t sin²t = 1 − sin² 2t = cos² 2t, and the length is |cos 2t|, as in (6) ✔. A product state has ad − bc = 0 and length 1 ✔</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result"><p class="label">Result</p>
+<div class="slip odd big"><span>product ⟺ <i>ad</i> = <i>bc</i>,&nbsp;&nbsp; |<b>r</b>₁| = |<b>r</b>₂| = √(1 − 4|<i>ad</i> − <i>bc</i>|²)</span></div>
+<p>Two qubits need six numbers and two arrows show four. Product states fit the two-sphere drawing exactly. Entangled states put both arrows inside their spheres, with equal lengths, and the drawing misses how the two qubits' results are related. A CNOT can create that relation, which no turn of a sphere can.</p>
+<p class="label">Rules to cite</p>
+<ul>
+<li>(2) Count · <span class="m">2 × 4 − 2 = 6 numbers for two qubits</span></li>
+<li>(3) Product state · <span class="m"><i>αγ</i>|00⟩ + <i>αδ</i>|01⟩ + <i>βγ</i>|10⟩ + <i>βδ</i>|11⟩</span></li>
+<li>(4) Product test · <span class="m"><i>ad</i> − <i>bc</i> = 0</span></li>
+<li>(5) Each qubit's point · <span class="m"><i>x</i>₁ + <i>iy</i>₁ = 2(<i>a</i>*<i>c</i> + <i>b</i>*<i>d</i>), <i>z</i>₁ = |<i>a</i>|² + |<i>b</i>|² − |<i>c</i>|² − |<i>d</i>|²</span></li>
+<li>(6) After the CNOT · <span class="m"><b>r</b>₁ = <b>r</b>₂ = (0, 0, cos 2<i>t</i>)</span></li>
+<li>(8) Related results · <span class="m">⟨Z₁Z₂⟩ = |<i>a</i>|² − |<i>b</i>|² − |<i>c</i>|² + |<i>d</i>|²</span></li>
+<li>(9) Length · <span class="m">√(1 − 4|<i>ad</i> − <i>bc</i>|²), the same for both qubits</span></li>
+</ul>
+</aside>

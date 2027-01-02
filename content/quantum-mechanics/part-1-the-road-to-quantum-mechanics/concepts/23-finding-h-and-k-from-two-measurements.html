@@ -1,0 +1,26 @@
+---
+title: Finding h and k from two measurements
+mark: 18
+stamp: Lesson 18
+group: Blackbody radiation, chapter 6 · What Planck's law predicts
+drawings: blackbody/kit blackbody/l18
+---
+
+<p class="lede">Planck's law uses two constants that nobody had measured in 1900, h and k. But by 1900 two numbers about the glow of a hot oven had been measured. One is where its peak sits (b, Lesson 16), and the other is how much it glows in total (a, Lesson 17). This lesson turns those two numbers into h and k, exactly as Planck did in December 1900.</p>
+<p class="label">The idea in plain words</p>
+<p>I'm thinking of two numbers. Clue 1 says the first is 3 times the second. That alone doesn't give them away, because 3 and 1 work, and so do 6 and 2, and 30 and 10. Clue 2 says the two add up to 20. Now only 15 and 5 work. Two secret numbers need two clues.</p>
+<p>Planck's h and k are two secret numbers. The peak of an oven's glow is clue 1, and it fixes the ratio h ÷ k. The total glow is clue 2, and it fixes a different mix of the two. Each clue on its own allows a whole line of possible answers. The answer is the one point where the two lines cross.</p>
+<figure data-drawing="fig-L18-m" id="fig-L18-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 300" role="img" aria-label="A map of possible values of h across and k up. A straight blue line shows every pair that gives the measured peak. A gold curve shows every pair that gives the measured total glow. They cross at one point, which gives h and k. Sliders change the two measurements, and buttons load today's values and Planck's values from 1900.">
+        <g id="L18m-g"></g>
+      </svg><div class="ctrl">
+<span class="grp"><button aria-pressed="true" id="L18m-b0" type="button">Today's values</button><button aria-pressed="false" id="L18m-b1" type="button">Planck's 1900 values</button></span>
+<span class="opt"><label for="L18m-b">Peak clue b</label><input id="L18m-b" max="3" min="2.8" step="0.0002" type="range" value="2.8978"/><output for="L18m-b" id="L18m-bo">2.8978 × 10⁻³ m·K</output></span>
+<span class="opt"><label for="L18m-a">Glow clue a</label><input id="L18m-a" max="8" min="6.8" step="0.001" type="range" value="7.566"/><output for="L18m-a" id="L18m-ao">7.566 × 10⁻¹⁶</output></span>
+</div><div class="live"><b id="L18m-r1"></b> <span id="L18m-r2"></span> </div>
+<ol class="script" hidden><li>A map of possible values of h across and k up. A straight blue line shows every pair that gives the measured peak. A gold curve shows every pair that gives the measured total glow. They cross at one point, which gives h and k. <b>The clues cross at h = 6.63 × 10⁻³⁴ J·s and k = 1.381 × 10⁻²³ J/K.</b> These are today’s measured values of b and a, and they give back today’s h and k.</li><li><b>The clues cross at h = 6.55 × 10⁻³⁴ J·s and k = 1.346 × 10⁻²³ J/K.</b> These are the numbers Planck had in 1900. They give his h = 6.55 × 10⁻³⁴ J·s and k = 1.346 × 10⁻²³ J/K.</li><li>Only the crossing fits both. <b>The clues cross at h = 6.63 × 10⁻³⁴ J·s and k = 1.381 × 10⁻²³ J/K.</b> These are today’s measured values of b and a, and they give back today’s h and k.</li><li>Drag either measurement and watch the crossing move. <b>The clues cross at h = 7.12 × 10⁻³⁴ J·s and k = 1.457 × 10⁻²³ J/K.</b> The peak clue fixes h ÷ k = 4.89 × 10⁻¹¹ K·s, and the glow clue fixes the gold curve.</li></ol>
+<figcaption><strong>What to watch.</strong> Every point on the map is a possible pair of values for h and k. The blue line holds every pair that gives the measured peak, and the gold curve holds every pair that gives the measured total glow. Only the crossing fits both. Drag either measurement and watch the crossing move.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Is this still how h and k are found?</p>
+<p>No. Since 2019 the international system of units fixes h = 6.62607015 × 10⁻³⁴ J·s and k = 1.380649 × 10⁻²³ J/K exactly, and uses them to define the kilogram and the kelvin. Now it runs the other way round, and b and a are worked out from h and k.</p>
+</aside>

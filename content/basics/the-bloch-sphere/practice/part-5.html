@@ -1,0 +1,32 @@
+---
+title: From two angles to a point on a sphere
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Find the point for θ = 90° and φ = 180°.</p>
+<details><summary class="tag">Show solution</summary><ol><li>z = cos 90° = 0 and the reach is sin 90° = 1.</li><li>x = 1 × cos 180° = −1 and y = 1 × sin 180° = 0.</li></ol><p><span class="gk">Answer</span> (−1, 0, 0), the state |−⟩.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Find the point for θ = 30° and φ = 45°.</p>
+<details><summary class="tag">Show solution</summary><ol><li>z = cos 30° = 0.866 and the reach is sin 30° = 0.5.</li><li>x = 0.5 × 0.7071 = 0.3536 and y = 0.3536.</li><li>Check: 0.125 + 0.125 + 0.75 = 1 ✔</li></ol><p><span class="gk">Answer</span> (0.3536, 0.3536, 0.866).</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Which state has the point (0, 0.6, −0.8)?</p>
+<details><summary class="tag">Show solution</summary><ol><li>By (8), θ = arccos(−0.8) = 143.13°.</li><li>The shadow (0, 0.6) points along Y, so φ = 90°.</li><li>θ/2 = 71.57°: cos 71.57° = 0.3162 and sin 71.57° = 0.9487.</li></ol><p><span class="gk">Answer</span> 0.3162|0⟩ + 0.9487i|1⟩.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Can two different states share one point of the sphere?</p>
+<details><summary class="tag">Show solution</summary><p>No. A point gives θ from its height and φ from its shadow, and the standard form turns those two angles into exactly one state. The only freedom left is a global phase, which does not make a different state. At the top and bottom, every φ gives the same state, so there is still only one state there.</p>
+</details></li>
+</ol>
+<aside class="remember"><p class="label">Remember</p>
+<ul>
+<li>θ is the angle down from the top and φ is the angle around the Z axis, from X toward Y.</li>
+<li>The point is (sin θ cos φ, sin θ sin φ, cos θ), and x² + y² + z² = 1 for every state.</li>
+<li>States with the same θ form a ring at height cos θ with radius sin θ.</li>
+<li>|0⟩ and |1⟩ are the top and bottom, |+⟩ and |−⟩ the ends of X, and |+i⟩ and |−i⟩ the ends of Y.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Using θ/2 for the point. The state uses θ/2, but the point on the sphere uses θ itself.</li>
+<li>Measuring φ from the Z axis. φ is measured in the floor, from X toward Y.</li>
+</ul></aside>

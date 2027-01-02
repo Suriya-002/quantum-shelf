@@ -1,0 +1,55 @@
+---
+title: Measuring in other bases
+mark: 15
+stamp: Step 15 of 49
+group: Part 3 · One qubit
+room: qc101/fig-15
+---
+
+<p class="core"><b class="label">Core idea</b>The usual readout asks one question: 0 or 1? That's the Z basis. To ask a different question, such as + or −, turn the qubit first so that the question lines up with the Z axis, then read as usual. A Hadamard before the readout does this for the X basis.</p>
+<div class="prose">
+<p>A <strong>basis</strong> is a pair of opposite points on the sphere, two answers a measurement can give. The usual one is the Z basis, |0⟩ and |1⟩. The X basis is |+⟩ and |−⟩, and the Y basis is |+i⟩ and |−i⟩. Hardware almost always reads only in the Z basis.</p>
+<p>To measure in the X basis, apply a Hadamard and then read. The Hadamard turns |+⟩ into |0⟩ and |−⟩ into |1⟩, so reading 0 means the qubit was + and reading 1 means it was −. For the Y basis, apply S† (<a href="concepts-13.html">step 19</a>) and then H before reading.</p>
+<p>Different questions give different randomness. |+⟩ read in the Z basis is a coin flip, but read in the X basis it gives + every time. |0⟩ is the other way round. No state gives a certain answer to both questions at once. That's a form of the uncertainty principle: being sure about Z means being completely unsure about X.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why can't the hardware measure X directly?</p><p>Readout is built to tell the qubit's two energy levels apart, which is the Z question. Every other question is a rotation away, so the machine rotates first and reads Z.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">After an X-basis measurement, is the qubit |+⟩ or |0⟩?</p><p>Physically it's left as |0⟩ or |1⟩, because that's what was read. If you need it as |+⟩ or |−⟩, apply another Hadamard after the readout.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Can you measure along a tilted axis, between Z and X?</p><p>Yes. Rotate by the right angle first, for example with RY (<a href="concepts-14.html">step 20</a>), so the tilted axis lines up with Z. Bell tests use tilted axes like this (<a href="concepts-22.html">step 28</a>).</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>|0⟩ read in the X basis gives + half the time and − half the time, because its overlap with |+⟩ is 0.707 and 0.707² = 0.5.</p></aside>
+<figure data-drawing="fig-15" data-scene="room" id="fig-15"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="fig-row">
+<div class="view" data-label="A Bloch sphere. To measure in the X basis, the arrow first turns by a Hadamard, then snaps to a pole." id="f15-b"></div>
+<div>
+<div class="view" data-label="3D histogram of Z-basis results." id="f15-hz"></div>
+<div class="view" data-label="3D histogram of X-basis results." id="f15-hx"></div>
+</div>
+</div></div></div></div></div><div class="ctrl">
+
+<button data-act="s0" type="button">Start at |0⟩</button><button data-act="sp" type="button">Start at |+⟩</button>
+<button data-act="mz" type="button">Measure in Z</button><button data-act="mx" type="button">Measure in X</button><button data-act="clear" type="button">Clear</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>Start from |+⟩.</li><li>|+⟩ measured in Z gave 1.</li><li>|+⟩ measured in Z gave 0.</li><li>|+⟩ measured in Z gave 1.</li><li>|+⟩ measured in X: H, then read 0, which means +.</li><li>|+⟩ measured in X: H, then read 0, which means +.</li><li>|+⟩ measured in X: H, then read 0, which means +.</li><li>|+⟩ is random in Z but always + in X. Now start from |0⟩.</li><li>|0⟩ measured in Z gave 0.</li><li>|0⟩ measured in Z gave 0.</li><li>|0⟩ measured in Z gave 0.</li><li>|0⟩ measured in X: H, then read 1, which means −.</li><li>|0⟩ measured in X: H, then read 0, which means +.</li><li>|0⟩ measured in X: H, then read 0, which means +.</li><li>|0⟩ is the reverse: always 0 in Z, random in X.</li><li>Worked example: measure |0⟩ in the X basis.</li><li>Apply H: H|0⟩ = 0.707|0⟩ + 0.707|1⟩ = |+⟩.</li><li>Read in Z: 0 or 1 at 50% each. This time it read 1, which means −.</li><li>Translate back: 0 means + and 1 means −, each 50% of the time.</li></ol><p class="drag-hint">Drag any panel to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> A Z-basis measurement snaps the arrow straight to a pole. An X-basis measurement first turns the arrow with a Hadamard, about the purple axis halfway between X and Z, and then snaps it. Starting from |+⟩, the Z counts come out mixed while the X counts are all +. Starting from |0⟩ it's the reverse.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Measure |0⟩ in the X basis.</p>
+<ol>
+<li>Apply H: <span class="eq">H|0⟩ = 0.707|0⟩ + 0.707|1⟩ = |+⟩</span></li>
+<li>Read in Z: 0 with chance 0.707² = 50%, 1 with chance 50%.</li>
+<li>Translate back: 0 means +, 1 means −. So |0⟩ gives + or − at 50% each.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>What does |−⟩ give when measured in the X basis?</p><details><summary class="tag">Show answer</summary><p>− every time. H turns |−⟩ into |1⟩, which always reads 1, meaning −.</p></details></li>
+<li><p>What does |1⟩ give when measured in the X basis?</p><details><summary class="tag">Show answer</summary><p>+ or − at 50% each. H turns |1⟩ into |−⟩ = 0.707|0⟩ − 0.707|1⟩, and both amplitudes square to 0.5.</p></details></li>
+</ol>
+</div>
+<div class="recap">
+<p class="label">Let me get this straight</p>
+<ol>
+<li>A qubit is a two-level quantum system: |0⟩, |1⟩ or a superposition a|0⟩ + b|1⟩.</li>
+<li>Born rule: reading gives 0 with chance |a|² and 1 with chance |b|². The state collapses to what was read.</li>
+<li>A global phase changes nothing. A relative phase turns the arrow around the Z axis and matters later.</li>
+<li>Every one-qubit state is a point on the Bloch sphere: θ sets the chances, φ is the relative phase.</li>
+<li>Hardware reads in the Z basis. To ask another question, rotate first: H before readout measures X.</li>
+</ol>
+</div>

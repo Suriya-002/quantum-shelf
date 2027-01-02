@@ -1,0 +1,47 @@
+---
+title: Why classical physics gives every wave kT
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A box of light is at 600 K. What average energy does classical physics give each wave in it?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>By (8), every wave gets ⟨E⟩ = kT.</li><li>kT = 1.381 × 10⁻²³ × 600 = 8.29 × 10⁻²¹ J.</li></ol><p><span class="gk">Answer</span> 8.29 × 10⁻²¹ J for every wave, twice the share at 300 K.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>A spring with K = 50 N/m is stretched by 0.2 m. How much energy does it store?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>By (1), stretch energy = ½Kx².</li><li>½ × 50 × 0.2² = ½ × 50 × 0.04 = 1.0 J.</li></ol><p><span class="gk">Answer</span> 1.0 J.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A 2 kg mass on a spring with K = 200 N/m has energy E = 4 J. Find the half-widths a and b of its oval, and the oval's area.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>By (4), a = √(2E ÷ K) = √(8 ÷ 200) = √0.04 = 0.2 m.</li><li>b = √(2E ÷ m) = √(8 ÷ 2) = √4 = 2 m/s.</li><li>Area = π × a × b = π × 0.2 × 2 = 1.26.</li><li>Check with (5), 2πE ÷ √(Km) = 2π × 4 ÷ √400 = 8π ÷ 20 = 1.26 ✔</li></ol><p><span class="gk">Answer</span> a = 0.2 m, b = 2 m/s, and the area is 1.26 (in m × m/s).</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Same spring. By how much does the oval's area grow when its energy goes from 4 J to 5 J? And from 10 J to 11 J?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>By (5), area = 2πE ÷ √(Km) = 2πE ÷ 20 = 0.314 × E.</li><li>From 4 J to 5 J the area goes from 1.257 to 1.571, a growth of 0.314.</li><li>From 10 J to 11 J it goes from 3.142 to 3.456, a growth of 0.314 again.</li></ol><p><span class="gk">Answer</span> 0.314 both times. Each extra joule adds the same area, which is why every energy slice holds the same number of states.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>How small must the rungs be, as a fraction of kT, for Lesson 10's average to come within 1% of kT? Use e<sup>y</sup> ≈ 1 + y + y²/2 (Toolkit A5), and the fact that 1 ÷ (1 + z) ≈ 1 − z when z is tiny.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Write y = s ÷ kT, so ⟨E⟩ ÷ kT = y ÷ (e<sup>y</sup> − 1).</li><li>With e<sup>y</sup> ≈ 1 + y + y²/2, the bottom is y + y²/2, so y ÷ (y + y²/2) = 1 ÷ (1 + y/2).</li><li>1 ÷ (1 + z) ≈ 1 − z for tiny z, because (1 − z)(1 + z) = 1 − z², which is almost 1. With z = y/2, ⟨E⟩ ÷ kT ≈ 1 − y/2.</li><li>Within 1% means 1 − y/2 is at least 0.99, so y/2 is at most 0.01, and y is at most 0.02.</li><li>Check exactly, 0.02 ÷ (e<sup>0.02</sup> − 1) = 0.02 ÷ 0.020201 = 0.990 ✔</li></ol><p><span class="gk">Answer</span> s must be at most about kT ÷ 50.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>A friend says, "A fast wave wiggles more often, so it should hold more heat energy than a slow wave." What does classical physics say, and why?
+        </p>
+<details><summary class="tag">Show solution</summary><p>Classical physics says both get exactly kT. A fast wave is like a stiffer spring, so its oval has a different shape, but its area still grows evenly with energy. So every energy slice holds the same number of states, Lesson 10 with tiny rungs gives kT, and the frequency never appears in the answer.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>A light wave shares energy like a mass on a spring, E = ½Kx² + ½mv².</li>
+<li>The states with energy E form an oval of area 2πE ÷ √(Km), which grows evenly with E.</li>
+<li>So classical energy is a ladder with tiny equal rungs, and Lesson 10 gives ⟨E⟩ = kT.</li>
+<li>The frequency never enters, so every wave gets kT, half in each part.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Thinking a faster wave gets more energy in classical physics. Every wave gets the same kT.</li>
+<li>Forgetting the ½ in ½Kx². The pull grows from 0, so on average it is only half its final size.</li>
+<li>Using the wrong units. In "average of x² = kT ÷ K", kT must be in joules and K in N/m.</li>
+</ul>
+</aside>

@@ -1,0 +1,25 @@
+---
+title: What did the experiments measure?
+mark: 2
+stamp: Lesson 2
+group: Blackbody radiation, chapter 1 · Why do hot things glow?
+drawings: blackbody/kit blackbody/l2
+---
+
+<p class="lede">These are the facts any theory of the glow has to explain. The peak of the glow slides to higher frequency as the temperature rises, the total glow grows as T<sup>4</sup>, and every curve has the same shape. The laws of heat could explain the stretching, but not the shape itself. Planck's law, in Lesson 15, gives the shape too.</p>
+<p class="label">The idea in plain words</p>
+<p>Lesson 1 showed that the glow from a hole in a hot box depends only on the temperature. So the next question is simple to ask. How much of that glow comes out in each color?</p>
+<p>To find out, you spread the glow into its colors, like sunlight through a prism, and measure how much energy lands in each narrow slice of color. Plot those amounts and you get a curve called the spectrum. Physicists in the 1890s measured it carefully at many temperatures, and the curves turned out to follow three simple patterns. Slide the temperature below and look for them.</p>
+<figure data-drawing="fig-L2-m" id="fig-L2-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 280" role="img" aria-label="The measured glow of a blackbody, as a curve of energy per slice against frequency or against wavelength, for temperatures from 1,000 to 1,800 kelvin. As the temperature rises the curve grows taller and its peak slides to higher frequency, or to shorter wavelength.">
+        <g id="L2m-g"></g>
+      </svg><div class="ctrl">
+<span class="grp"><button aria-pressed="true" id="L2m-b0" type="button">Per slice of frequency</button><button aria-pressed="false" id="L2m-b1" type="button">Per slice of wavelength</button></span>
+<span class="opt"><label for="L2m-t">Temperature</label><input id="L2m-t" max="1800" min="1000" step="10" type="range" value="1400"/><output for="L2m-t" id="L2m-to">1,400 K</output></span>
+</div><div class="live"><b id="L2m-r1"></b> <span id="L2m-r2"></span> </div>
+<ol class="script" hidden><li>The measured glow of a blackbody, as a curve of energy per slice against frequency or against wavelength, for temperatures from 1,000 to 1,800 kelvin. <b>1,000 K · peak at 58.8 THz · total glow 5.67 × 10⁴ W per m²</b> Peak frequency ÷ T = 58.8 GHz per kelvin, the same at every temperature.</li><li>As the temperature rises, the bold curve grows taller and its peak moves right in the frequency view, or left in the wavelength view. <b>1,400 K · peak at 82.3 THz · total glow 2.18 × 10⁵ W per m²</b> Peak frequency ÷ T = 58.8 GHz per kelvin, the same at every temperature.</li><li>The readout shows that the peak keeps step with the temperature. <b>1,800 K · peak at 105.8 THz · total glow 5.95 × 10⁵ W per m²</b> Peak frequency ÷ T = 58.8 GHz per kelvin, the same at every temperature.</li><li><b>1,800 K · peak at 1.61 µm · total glow 5.95 × 10⁵ W per m²</b> Peak wavelength × T = 1.610 µm × 1,800 K ≈ 2,898 µm·K = 2.898 mm·K, the same at every temperature.</li><li><b>1,000 K · peak at 2.90 µm · total glow 5.67 × 10⁴ W per m²</b> Peak wavelength × T = 2.898 µm × 1,000 K ≈ 2,898 µm·K = 2.898 mm·K, the same at every temperature.</li></ol>
+<figcaption><strong>What to watch.</strong> The faint curves are 1,000 K, 1,400 K and 1,800 K. As the temperature rises, the bold curve grows taller and its peak moves right in the frequency view, or left in the wavelength view. The readout shows that the peak keeps step with the temperature. The curves are drawn from the formula that fits these measurements, which Lesson 15 derives.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">If the peak frequency is 58.8 THz at 1,000 K, isn't the peak wavelength just c ÷ 58.8 THz?</p>
+<p>No, and this catches almost everyone. c ÷ 58.8 THz = 5.1 µm, but the per-wavelength curve at 1,000 K peaks at 2.9 µm. The two curves slice the same glow differently. Equal slices of frequency are not equal slices of wavelength, so their tallest points land on different light. Both peaks still move in step with temperature. Lesson 16 works it out.</p>
+</aside>

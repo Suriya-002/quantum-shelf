@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measuring in other bases · Quantum Computing 101 · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+<link rel="stylesheet" href="../../theme/room.css?v=02fbff07">
+</head>
+<body data-root="../../" data-lesson="Quantum Computing 101, Step 15: Measuring in other bases" data-path="basics/quantum-computing-101/concepts-9.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Basics</a><span aria-hidden="true">›</span><a href="index.html">Quantum Computing 101</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Quantum Computing 101</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · The big picture</li><li><a href="concepts-1.html"><i>0</i>The whole machine at a glance</a></li><li><a href="concepts-2.html"><i>1</i>Bits, and problems too big for them</a></li><li><a href="concepts-3.html"><i>2</i>Where quantum computers help, and the myths</a></li><li><a href="concepts-4.html"><i>3</i>A short history</a></li><li class="heads">Part 2 · <a href="tools.html">The maths you need, gently</a></li><li class="heads">Part 3 · One qubit</li><li><a href="concepts-5.html"><i>11</i>What a qubit is</a></li><li><a href="concepts-6.html"><i>12</i>Measurement and the Born rule</a></li><li><a href="concepts-7.html"><i>13</i>Global phase and relative phase</a></li><li><a href="concepts-8.html"><i>14</i>The Bloch sphere</a></li><li><a href="concepts-9.html" aria-current="true"><i>15</i>Measuring in other bases</a></li><li class="heads">Part 4 · Gates on one qubit</li><li><a href="concepts-10.html"><i>16</i>What a gate is</a></li><li><a href="concepts-11.html"><i>17</i>The Pauli gates X, Y and Z</a></li><li><a href="concepts-12.html"><i>18</i>The Hadamard gate</a></li><li><a href="concepts-13.html"><i>19</i>The S and T gates</a></li><li><a href="concepts-14.html"><i>20</i>Rotations by any angle: RX, RY, RZ and U</a></li><li><a href="concepts-15.html"><i>21</i>Chaining gates</a></li><li class="heads">Part 5 · Many qubits</li><li><a href="concepts-16.html"><i>22</i>n qubits need 2ⁿ numbers</a></li><li><a href="concepts-17.html"><i>23</i>Writing multi-qubit states, and qubit order</a></li><li><a href="concepts-18.html"><i>24</i>Product states and entangled states</a></li><li><a href="concepts-19.html"><i>25</i>Two-qubit gates: CNOT, CZ, SWAP and controlled-U</a></li><li><a href="concepts-20.html"><i>26</i>Three-qubit gates: Toffoli, Fredkin and a reversible AND</a></li><li><a href="concepts-21.html"><i>27</i>The Bell states</a></li><li><a href="concepts-22.html"><i>28</i>What entanglement can and can't do</a></li><li class="heads">Part 6 · The rules that make it work</li><li><a href="concepts-23.html"><i>29</i>Interference</a></li><li><a href="concepts-24.html"><i>30</i>Phase kickback</a></li><li><a href="concepts-25.html"><i>31</i>No-cloning</a></li><li><a href="concepts-26.html"><i>32</i>Why superposition alone isn't a speedup</a></li><li><a href="concepts-27.html"><i>33</i>Reversibility, ancillas and uncomputing</a></li><li class="heads">Part 7 · Circuits</li><li><a href="concepts-28.html"><i>34</i>Reading a circuit diagram</a></li><li><a href="concepts-29.html"><i>35</i>Universal gate sets</a></li><li><a href="concepts-30.html"><i>36</i>Width, depth, native gates and transpiling</a></li><li><a href="concepts-31.html"><i>37</i>Mid-circuit measurement, reset and feed-forward</a></li><li class="heads">Part 8 · First protocols</li><li><a href="concepts-32.html"><i>38</i>Superdense coding</a></li><li><a href="concepts-33.html"><i>39</i>Teleportation</a></li><li><a href="concepts-34.html"><i>40</i>BB84 quantum key distribution</a></li><li class="heads">Part 9 · First algorithms</li><li><a href="concepts-35.html"><i>41</i>Oracles</a></li><li><a href="concepts-36.html"><i>42</i>Deutsch's algorithm</a></li><li><a href="concepts-37.html"><i>43</i>The Deutsch–Jozsa algorithm</a></li><li><a href="concepts-38.html"><i>44</i>The Bernstein–Vazirani algorithm</a></li><li class="heads">Part 10 · Real machines</li><li><a href="concepts-39.html"><i>45</i>The kinds of hardware</a></li><li><a href="concepts-40.html"><i>46</i>Noise: T1, T2 and gate errors</a></li><li><a href="concepts-41.html"><i>47</i>NISQ and fault tolerance</a></li><li><a href="concepts-42.html"><i>48</i>The Qiskit workflow: Sampler and Estimator</a></li><li><a href="concepts-43.html"><i>49</i>Reading results</a></li><li class="heads">After the steps</li><li><a href="concepts-44.html"><i>→</i>Where this leads</a></li><li><a href="concepts-45.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-46.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-47.html"><i>↗</i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 15 of 49</span>
+<p class="kicker">Concepts</p>
+<h1>Measuring in other bases</h1>
+<p class="core"><b class="label">Core idea</b>The usual readout asks one question: 0 or 1? That's the Z basis. To ask a different question, such as + or −, turn the qubit first so that the question lines up with the Z axis, then read as usual. A Hadamard before the readout does this for the X basis.</p>
+<div class="prose">
+<p>A <strong>basis</strong> is a pair of opposite points on the sphere, two answers a measurement can give. The usual one is the Z basis, |0⟩ and |1⟩. The X basis is |+⟩ and |−⟩, and the Y basis is |+i⟩ and |−i⟩. Hardware almost always reads only in the Z basis.</p>
+<p>To measure in the X basis, apply a Hadamard and then read. The Hadamard turns |+⟩ into |0⟩ and |−⟩ into |1⟩, so reading 0 means the qubit was + and reading 1 means it was −. For the Y basis, apply S† (<a href="concepts-13.html">step 19</a>) and then H before reading.</p>
+<p>Different questions give different randomness. |+⟩ read in the Z basis is a coin flip, but read in the X basis it gives + every time. |0⟩ is the other way round. No state gives a certain answer to both questions at once. That's a form of the uncertainty principle: being sure about Z means being completely unsure about X.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why can't the hardware measure X directly?</p><p>Readout is built to tell the qubit's two energy levels apart, which is the Z question. Every other question is a rotation away, so the machine rotates first and reads Z.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">After an X-basis measurement, is the qubit |+⟩ or |0⟩?</p><p>Physically it's left as |0⟩ or |1⟩, because that's what was read. If you need it as |+⟩ or |−⟩, apply another Hadamard after the readout.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Can you measure along a tilted axis, between Z and X?</p><p>Yes. Rotate by the right angle first, for example with RY (<a href="concepts-14.html">step 20</a>), so the tilted axis lines up with Z. Bell tests use tilted axes like this (<a href="concepts-22.html">step 28</a>).</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>|0⟩ read in the X basis gives + half the time and − half the time, because its overlap with |+⟩ is 0.707 and 0.707² = 0.5.</p></aside>
+<figure data-drawing="fig-15" data-scene="room" id="fig-15"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="fig-row">
+<div class="view" data-label="A Bloch sphere. To measure in the X basis, the arrow first turns by a Hadamard, then snaps to a pole." id="f15-b"></div>
+<div>
+<div class="view" data-label="3D histogram of Z-basis results." id="f15-hz"></div>
+<div class="view" data-label="3D histogram of X-basis results." id="f15-hx"></div>
+</div>
+</div></div></div></div></div><div class="ctrl">
+
+<button data-act="s0" type="button">Start at |0⟩</button><button data-act="sp" type="button">Start at |+⟩</button>
+<button data-act="mz" type="button">Measure in Z</button><button data-act="mx" type="button">Measure in X</button><button data-act="clear" type="button">Clear</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>Start from |+⟩.</li><li>|+⟩ measured in Z gave 1.</li><li>|+⟩ measured in Z gave 0.</li><li>|+⟩ measured in Z gave 1.</li><li>|+⟩ measured in X: H, then read 0, which means +.</li><li>|+⟩ measured in X: H, then read 0, which means +.</li><li>|+⟩ measured in X: H, then read 0, which means +.</li><li>|+⟩ is random in Z but always + in X. Now start from |0⟩.</li><li>|0⟩ measured in Z gave 0.</li><li>|0⟩ measured in Z gave 0.</li><li>|0⟩ measured in Z gave 0.</li><li>|0⟩ measured in X: H, then read 1, which means −.</li><li>|0⟩ measured in X: H, then read 0, which means +.</li><li>|0⟩ measured in X: H, then read 0, which means +.</li><li>|0⟩ is the reverse: always 0 in Z, random in X.</li><li>Worked example: measure |0⟩ in the X basis.</li><li>Apply H: H|0⟩ = 0.707|0⟩ + 0.707|1⟩ = |+⟩.</li><li>Read in Z: 0 or 1 at 50% each. This time it read 1, which means −.</li><li>Translate back: 0 means + and 1 means −, each 50% of the time.</li></ol><p class="drag-hint">Drag any panel to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> A Z-basis measurement snaps the arrow straight to a pole. An X-basis measurement first turns the arrow with a Hadamard, about the purple axis halfway between X and Z, and then snaps it. Starting from |+⟩, the Z counts come out mixed while the X counts are all +. Starting from |0⟩ it's the reverse.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Measure |0⟩ in the X basis.</p>
+<ol>
+<li>Apply H: <span class="eq">H|0⟩ = 0.707|0⟩ + 0.707|1⟩ = |+⟩</span></li>
+<li>Read in Z: 0 with chance 0.707² = 50%, 1 with chance 50%.</li>
+<li>Translate back: 0 means +, 1 means −. So |0⟩ gives + or − at 50% each.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>What does |−⟩ give when measured in the X basis?</p><details><summary class="tag">Show answer</summary><p>− every time. H turns |−⟩ into |1⟩, which always reads 1, meaning −.</p></details></li>
+<li><p>What does |1⟩ give when measured in the X basis?</p><details><summary class="tag">Show answer</summary><p>+ or − at 50% each. H turns |1⟩ into |−⟩ = 0.707|0⟩ − 0.707|1⟩, and both amplitudes square to 0.5.</p></details></li>
+</ol>
+</div>
+<div class="recap">
+<p class="label">Let me get this straight</p>
+<ol>
+<li>A qubit is a two-level quantum system: |0⟩, |1⟩ or a superposition a|0⟩ + b|1⟩.</li>
+<li>Born rule: reading gives 0 with chance |a|² and 1 with chance |b|². The state collapses to what was read.</li>
+<li>A global phase changes nothing. A relative phase turns the arrow around the Z axis and matters later.</li>
+<li>Every one-qubit state is a point on the Bloch sphere: θ sets the chances, φ is the relative phase.</li>
+<li>Hardware reads in the Z basis. To ask another question, rotate first: H before readout measures X.</li>
+</ol>
+</div>
+<div class="pager"><a class="btn slab" href="concepts-8.html">Step 14: The Bloch sphere</a><a class="btn go slab" href="concepts-10.html">Step 16: What a gate is <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+<script src="../../theme/scenes/room.js?v=e849ef6f"></script>
+<script src="../../theme/drawings/qc101/kit.js?v=f339a227"></script>
+<script src="../../theme/drawings/qc101/fig-15.js?v=5e6396f8"></script>
+</body>
+</html>

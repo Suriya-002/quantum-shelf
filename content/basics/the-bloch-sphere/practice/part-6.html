@@ -1,0 +1,32 @@
+---
+title: What the north pole, the south pole and the height mean
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A point has height z = −0.5. Find P(0) and P(1).</p>
+<details><summary class="tag">Show solution</summary><ol><li>P(0) = (1 − 0.5) ÷ 2 = 0.25.</li><li>P(1) = (1 + 0.5) ÷ 2 = 0.75.</li></ol><p><span class="gk">Answer</span> 25% and 75%.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A state reads 0 with chance 0.9. Find its height and its θ.</p>
+<details><summary class="tag">Show solution</summary><ol><li>By (5), 0.9 = (1 + z) ÷ 2, so 1 + z = 1.8 and z = 0.8.</li><li>z = cos θ, so θ = arccos 0.8 = 36.87°.</li></ol><p><span class="gk">Answer</span> z = 0.8 and θ = 36.87°.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Show that 0.6|0⟩ + 0.8|1⟩ and 0.8|0⟩ − 0.6|1⟩ are at opposite points.</p>
+<details><summary class="tag">Show solution</summary><ol><li>Overlap by (7): 0.8 × 0.6 + (−0.6) × 0.8 = 0.48 − 0.48 = 0.</li><li>The first point is (0.96, 0, −0.28). The second has θ = 2 arccos 0.8 = 73.74° and φ = 180°, so its point is (−sin 73.74°, 0, cos 73.74°) = (−0.96, 0, 0.28).</li><li>(−0.96, 0, 0.28) = −(0.96, 0, −0.28) ✔</li></ol><p><span class="gk">Answer</span> Their overlap is 0 and their points are opposite.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Can two states that are not at opposite points be told apart perfectly?</p>
+<details><summary class="tag">Show solution</summary><p>No. Their overlap is not 0, so whichever of the two a measurement looks for, the other one passes that test with a chance |overlap|² that is more than 0. The measurement topic shows this chance is cos²(γ/2), where γ is the angle between their two points, and it is 0 only when γ = 180°.</p>
+</details></li>
+</ol>
+<aside class="remember"><p class="label">Remember</p>
+<ul>
+<li>North pole: |0⟩, a sure 0. South pole: |1⟩, a sure 1.</li>
+<li>The height is z = P(0) − P(1), so P(0) = (1 + z) ÷ 2 and P(1) = (1 − z) ÷ 2.</li>
+<li>The vertical axis is the number line. Every point on one ring has the same height and the same chances.</li>
+<li>Opposite points are states with overlap 0, which can be told apart perfectly.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Reading the chance of 0 as z itself. At z = 0 the chance is 0.5, not 0.</li>
+<li>Expecting states at right angles on the sphere to be perfectly distinguishable. Only opposite points are.</li>
+</ul></aside>

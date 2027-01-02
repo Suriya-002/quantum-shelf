@@ -1,0 +1,32 @@
+---
+title: What the sphere cannot show: two qubits
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>How many real numbers does a state of three qubits need, and how many do three spheres hold?</p>
+<details><summary class="tag">Show solution</summary><ol><li>2³ = 8 results, so 8 complex numbers, which are 16 real numbers.</li><li>By the count of (2): 16 − 1 − 1 = 14.</li><li>Three spheres hold 3 × 2 = 6.</li></ol><p><span class="gk">Answer</span> 14 against 6.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Is 0.5|00⟩ + 0.5|01⟩ − 0.5|10⟩ − 0.5|11⟩ a product state? If it is, name each qubit's state.</p>
+<details><summary class="tag">Show solution</summary><ol><li>a = b = 0.5 and c = d = −0.5, so ad = −0.25 and bc = −0.25. They are equal, so by (4) it is a product.</li><li>Split: (a|0⟩ + c|1⟩)(|0⟩ + (b ÷ a)|1⟩) = (0.5|0⟩ − 0.5|1⟩)(|0⟩ + |1⟩).</li><li>Rescaled: 0.7071|0⟩ − 0.7071|1⟩ = |−⟩ and 0.7071|0⟩ + 0.7071|1⟩ = |+⟩.</li></ol><p><span class="gk">Answer</span> |−⟩|+⟩: qubit 1 at (−1, 0, 0) and qubit 2 at (1, 0, 0).</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>A CNOT acts on (cos 60°|0⟩ + sin 60°|1⟩)|0⟩. Find both points before and after, and ⟨Z₁Z₂⟩ after.</p>
+<details><summary class="tag">Show solution</summary><ol><li>Before: qubit 1 is at θ = 120°, so (sin 120°, 0, cos 120°) = (0.866, 0, −0.5). Qubit 2 is at (0, 0, 1).</li><li>After, by (6): both at (0, 0, cos 120°) = (0, 0, −0.5), length 0.5.</li><li>By (8): ⟨Z₁Z₂⟩ = cos² 60° + sin² 60° = 0.25 + 0.75 = 1.</li></ol><p><span class="gk">Answer</span> Before: (0.866, 0, −0.5) and (0, 0, 1). After: both (0, 0, −0.5). ⟨Z₁Z₂⟩ = 1.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>In a two-qubit state, qubit 1's arrow has length 1. Show that the pair is a product state and that qubit 2's arrow also has length 1.</p>
+<details><summary class="tag">Show solution</summary><p>By (9), 1 = √(1 − 4|ad − bc|²), so |ad − bc|² = 0 and ad = bc. By (4) the pair is a product state. By (9) again, qubit 2's length equals qubit 1's, which is 1.</p>
+</details></li>
+</ol>
+<aside class="remember"><p class="label">Remember</p>
+<ul>
+<li>Two qubits need six numbers and two spheres hold four. For n qubits: 2 × 2ⁿ − 2 numbers against 2n.</li>
+<li>Product states, with ad = bc, give each qubit its own full arrow.</li>
+<li>Entangled states, with ad ≠ bc, put both arrows inside, with the same length √(1 − 4|ad − bc|²).</li>
+<li>The two arrows leave out how the results are related, such as ⟨Z₁Z₂⟩. A CNOT can shrink both arrows, and a turn never can.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Reading two arrows at the center as "nothing there". The pair can still give perfectly related results.</li>
+<li>Drawing the CNOT as a turn of qubit 2's sphere. That works only when qubit 1 is |0⟩ (no turn) or |1⟩ (X).</li>
+</ul></aside>

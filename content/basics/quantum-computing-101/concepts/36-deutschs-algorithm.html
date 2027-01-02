@@ -1,0 +1,41 @@
+---
+title: Deutsch's algorithm
+mark: 42
+stamp: Step 42 of 49
+group: Part 9 · First algorithms
+room: qc101/fig-42
+---
+
+<p class="core"><b class="label">Core idea</b>A black box takes one bit and returns one bit. Is it constant, with f(0) = f(1), or balanced, with f(0) ≠ f(1)? An ordinary computer has to call it twice. Deutsch's algorithm calls it once.</p>
+<div class="prose">
+<p>There are only four functions from one bit to one bit: always 0, always 1, f(x) = x and f(x) = NOT x. The first two are <strong>constant</strong>; the last two are <strong>balanced</strong>. Classically, you can't tell which kind you have without checking both f(0) and f(1): two queries.</p>
+<p>The quantum circuit uses two qubits. q0, the input, starts at |0⟩ and q1, the output, starts at |1⟩. A Hadamard on each makes q0 = |+⟩ and q1 = |−⟩. Then the oracle is called once. Because q1 is |−⟩, phase kickback puts a sign (−1)<sup>f(x)</sup> on each part of q0. If f is constant, both parts get the same sign and q0 stays |+⟩. If f is balanced, they get opposite signs and q0 becomes |−⟩. A final Hadamard on q0 turns that into 0 for constant and 1 for balanced.</p>
+<p>The result is a property of f as a whole, f(0) XOR f(1), found without learning either value. David Deutsch described the idea in 1985, and the version shown here, which always works, was published in 1998 by Cleve, Ekert, Macchiavello and Mosca.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">One query instead of two: is that worth a famous name?</p><p>On its own, it's a tiny saving. Its importance is that it was the first example of a quantum computer doing provably better than any ordinary one at something, and the same trick scales up in the next two steps.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Do we find out f(0)?</p><p>No. The algorithm tells you only whether f(0) and f(1) are equal. That's the whole point: it answers a question about the pair without answering it about either one.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">For f = always 1, the oracle multiplies everything by −1. Does that break it?</p><p>No. A sign on the whole state is a global phase, so q0 is still |+⟩ and reads 0: constant.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Classical: 2 queries. Quantum: 1 query and 4 one-qubit gates, plus whatever the oracle is made of: nothing for f = 0, an X for f = 1, a CNOT for f = x, and a CNOT plus an X for f = NOT x.</p></aside>
+<figure data-drawing="fig-42" data-scene="room" id="fig-42"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="view" data-label="Deutsch's circuit: X on q1, Hadamards on both, the oracle, a Hadamard on q0, then measure q0." id="f42-c"></div><div class="fig-row two">
+<div class="view" data-label="Bloch sphere for q0, the input." id="f42-q0"></div>
+<div class="view" data-label="Bloch sphere for q1, the output." id="f42-q1"></div>
+</div></div></div></div></div><div class="ctrl">
+
+<span class="ro-k">f:</span><button data-f="c0" type="button">always 0</button><button data-f="c1" type="button">always 1</button><button data-f="id" type="button">f(x) = x</button><button data-f="not" type="button">f(x) = NOT x</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>Deutsch's circuit: X on q1, Hadamards on both, the oracle, a Hadamard on q0, then measure q0.</li><li>Testing f = always 0 (constant). First q1 is set to 1, then a Hadamard on each: q0 = |+⟩, q1 = |−⟩.</li><li>One call to the oracle. Watch q0.</li><li>q0 is still |+⟩: a constant function puts the same sign on both parts.</li><li>q0 reads 0: constant, found with a single query.</li><li>Testing f(x) = x (balanced). First q1 is set to 1, then a Hadamard on each: q0 = |+⟩, q1 = |−⟩.</li><li>One call to the oracle. Watch q0.</li><li>Kickback turned q0 into |−⟩. q1 did not move.</li><li>q0 reads 1: balanced, found with a single query.</li><li>Testing f = always 1 (constant). First q1 is set to 1, then a Hadamard on each: q0 = |+⟩, q1 = |−⟩.</li><li>One call to the oracle. Watch q0.</li><li>q0 is still |+⟩: a constant function puts the same sign on both parts.</li><li>q0 reads 0: constant, found with a single query.</li><li>Testing f(x) = NOT x (balanced). First q1 is set to 1, then a Hadamard on each: q0 = |+⟩, q1 = |−⟩.</li><li>One call to the oracle. Watch q0.</li><li>Kickback turned q0 into |−⟩. q1 did not move.</li><li>q0 reads 1: balanced, found with a single query.</li><li>Worked example: f(x) = x, which is balanced.</li><li>Testing f(x) = x (balanced). First q1 is set to 1, then a Hadamard on each: q0 = |+⟩, q1 = |−⟩.</li><li>One call to the oracle. Watch q0.</li><li>Kickback turned q0 into |−⟩. q1 did not move.</li><li>q0 reads 1: balanced, found with a single query.</li></ol><p class="drag-hint">Drag either sphere to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> Before the oracle, q0 points at |+⟩ and q1 at |−⟩. At the oracle, watch q0: for a constant f it stays put, for a balanced f it swings to |−⟩ while q1 doesn't move. The last Hadamard sends q0 to the north pole (constant) or the south pole (balanced).</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Run it for f(x) = x, which is balanced.</p>
+<ol>
+<li>After the Hadamards: q0 = |+⟩ = 0.707(|0⟩ + |1⟩) and q1 = |−⟩.</li>
+<li>The oracle for f(x) = x is a CNOT from q0 to q1. With q1 at |−⟩, it kicks back a sign onto q0's |1⟩ part: <span class="eq">0.707(|0⟩ + |1⟩) → 0.707(|0⟩ − |1⟩) = |−⟩</span></li>
+<li>H on q0: |−⟩ → |1⟩. The measurement reads 1: balanced, with one query.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>What does the measurement read for f(x) = NOT x?</p><details><summary class="tag">Show answer</summary><p>1: NOT x is balanced. (Its oracle also adds a global minus sign, which changes nothing.)</p></details></li>
+<li><p>What does it read for f = always 0?</p><details><summary class="tag">Show answer</summary><p>0: constant. The oracle does nothing, so q0 stays |+⟩ and the last H returns it to |0⟩.</p></details></li>
+</ol>
+</div>

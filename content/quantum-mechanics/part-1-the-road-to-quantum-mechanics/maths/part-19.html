@@ -1,0 +1,80 @@
+---
+title: Deriving the glow of real things
+lesson: Real blackbodies, from the Sun to the sky's leftover glow
+drawings: blackbody/kit blackbody/l19
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip big"><span><i>P</i> = <i>ε</i> × <i>σ</i><i>T</i>⁴</span></div>
+<div class="slip odd big"><span><i>T</i> = <span class="br">(</span><span class="fr"><span><i>L</i></span><span>4π<i>R</i>² × <i>σ</i></span></span><span class="br">)</span><sup>1/4</sup></span></div>
+<p class="label">On the board</p>
+<p>We start from σT⁴ (Lesson 17), Kirchhoff's rule (Lesson 1) and Wien's law (Lesson 16). Every step makes one small move.</p>
+<h2 class="heads">Part A · Real surfaces glow less</h2>
+<h2>Step 1 · A blackbody's glow</h2>
+<p>Lesson 17 showed that each square meter of a blackbody at temperature T gives out this much power, counting all colors together.</p>
+<div class="slip" id="r-1"><span>glow per m² = <i>σ</i><i>T</i>⁴</span><b>(1)</b></div>
+<p>Here σ = 5.670 × 10⁻⁸ W/(m²·K⁴) is the Stefan–Boltzmann constant.</p>
+<h2>Step 2 · Real surfaces give out the fraction they take in</h2>
+<p>A real surface absorbs only part of the light that falls on it, a fraction between 0 and 1 (Lesson 1 called it a). Kirchhoff's rule from Lesson 1 says it also gives out that same fraction of a blackbody's glow. We call this fraction the emissivity and write it ε, the Greek letter epsilon, a curly e.</p>
+<div class="slip odd" id="r-2"><span><i>ε</i> = the fraction it absorbs</span><b>(2)</b></div>
+<p>Lesson 1 called this fraction a.</p>
+<h2>Step 3 · Put (1) and (2) together</h2>
+<p>The surface gives out the fraction ε of the blackbody glow in (1). So each square meter gives out</p>
+<div class="slip" id="r-3"><span><i>P</i> = <i>ε</i> × <i>σ</i><i>T</i>⁴</span><b>(3)</b></div>
+<p>The glow curve keeps its shape and its peak. It is just ε times as tall at every wavelength. Try the surfaces in the picture.</p>
+<figure data-drawing="fig-L19-s3" id="fig-L19-s3"><p class="fig-tag">Picture for step 3</p>
+<svg viewBox="0 0 680 260" role="img" aria-label="The glow curve of a blackbody at 310 kelvin, dashed, and the same curve scaled down by the emissivity of a chosen surface, filled in. Buttons choose polished silver, aluminium foil, paint, human skin or a blackbody."><g id="L19s3-g"></g></svg><div class="ctrl"><span class="grp"><button aria-pressed="false" id="L19s3-b0" type="button">Silver 0.02</button><button aria-pressed="false" id="L19s3-b1" type="button">Foil 0.03</button><button aria-pressed="false" id="L19s3-b2" type="button">Paint 0.9</button><button aria-pressed="true" id="L19s3-b3" type="button">Skin 0.98</button><button aria-pressed="false" id="L19s3-b4" type="button">Blackbody 1</button></span><span class="opt"><label for="L19s3-e">Emissivity ε</label><input id="L19s3-e" max="1" min="0" step="0.01" type="range" value="0.98"/><output for="L19s3-e" id="L19s3-eo">0.98</output></span></div><div class="live"><b id="L19s3-r1"></b> <span id="L19s3-r2"></span> </div>
+<ol class="script" hidden><li>The glow curve of a blackbody at 310 kelvin, dashed, and the same curve scaled down by the emissivity of a chosen surface, filled in. <b>ε = 0.98, human skin. Glow = 0.98 × 523.6 = 513 W/m².</b> The curve keeps its shape and its peak at 9.35 µm. It is just 0.98 times as tall everywhere.</li><li><b>ε = 1.00, a blackbody. Glow = 1.00 × 523.6 = 524 W/m².</b> The curve keeps its shape and its peak at 9.35 µm. It is just 1.00 times as tall everywhere.</li><li><b>ε = 0.02, polished silver. Glow = 0.02 × 523.6 = 10.5 W/m².</b> The curve keeps its shape and its peak at 9.35 µm. It is just 0.02 times as tall everywhere.</li><li><b>ε = 0.03, aluminium foil. Glow = 0.03 × 523.6 = 15.7 W/m².</b> The curve keeps its shape and its peak at 9.35 µm. It is just 0.03 times as tall everywhere.</li><li><b>ε = 0.90, paint. Glow = 0.90 × 523.6 = 471 W/m².</b> The curve keeps its shape and its peak at 9.35 µm. It is just 0.90 times as tall everywhere.</li></ol>
+<figcaption><strong>Note.</strong> A real surface's ε can change with wavelength, sometimes a lot. Here each surface gets one value, averaged over the wavelengths where it glows.</figcaption></figure>
+<h2>Step 4 · Check the two ends</h2>
+<ul>
+<li>ε = 1 gives P = σT⁴, a perfect blackbody, which absorbs everything.</li>
+<li>ε = 0 gives P = 0, a perfect mirror, which absorbs nothing and so glows not at all.</li>
+<li>Polished silver has ε about 0.02 and human skin about 0.98, so at the same temperature skin glows about 49 times as much.</li>
+</ul>
+<h2 class="heads">Part B · Reading a star's temperature</h2>
+<h2>Step 5 · Clue 1, the color</h2>
+<p>Wien's law from Lesson 16 says λ<sub>peak</sub> × T = b. Divide both sides by λ<sub>peak</sub>.</p>
+<div class="slip odd" id="r-4"><span><i>T</i> = <span class="fr"><span><i>b</i></span><span><i>λ</i><sub>peak</sub></span></span></span><b>(4)</b></div>
+<p class="chk"><b>Check with numbers.</b> If a star's glow peaks at 500 nm, T = 2.898 × 10⁻³ ÷ (5.00 × 10⁻⁷) = 5,796 K, about 5,800 K.</p>
+<h2>Step 6 · Clue 2, the power and the size</h2>
+<p>Each square meter of a star's surface gives out σT⁴. The surface of a ball of radius R is 4πR² square meters (<a href="toolkit-4.html">Toolkit A4</a>). So the star's total power, called its luminosity L, is the number of square meters times the glow of each one.</p>
+<div class="slip" id="r-5"><span><i>L</i> = 4π<i>R</i>² × <i>σ</i><i>T</i>⁴</span><b>(5)</b></div>
+<figure data-drawing="fig-L19-s6" id="fig-L19-s6"><p class="fig-tag">Picture for steps 6 and 7</p>
+<svg viewBox="0 0 680 260" role="img" aria-label="A star drawn as a ball. One square meter of its surface sends out sigma T to the fourth. The whole surface has 4 pi R squared square meters, so the total power is 4 pi R squared times sigma T to the fourth, which can be turned around to find T to the fourth."><g id="L19s6-g"></g></svg><div class="live"><b id="L19s6-r1"></b> <span id="L19s6-r2"></span> </div>
+<ol class="script" hidden><li><b>One square meter of the star’s surface gives out σT⁴.</b> Every square meter at the same temperature gives out the same amount.</li><li><b>The whole surface is 4πR² square meters.</b> R is the star’s radius. The surface of a ball is 4πR² (Toolkit A4).</li><li><b>Total power L = 4πR² × σT⁴.</b> Add up the glow of every square meter. The total is the star’s luminosity.</li><li><b>Turn it around, T⁴ = L ÷ (4πR² × σ).</b> Measure L and R, and the temperature follows. Step 8 undoes the fourth power.</li></ol>
+</figure>
+<h2>Step 7 · Get T⁴ by itself</h2>
+<p>Divide both sides of (5) by 4πR² × σ.</p>
+<div class="slip odd" id="r-6"><span><i>T</i>⁴ = <span class="fr"><span><i>L</i></span><span>4π<i>R</i>² × <i>σ</i></span></span></span><b>(6)</b></div>
+<h2>Step 8 · Undo the fourth power</h2>
+<p>T⁴ means T × T × T × T. The number that undoes this is the fourth root, written with the power 1/4. A fourth power is the square of a square, so the fourth root is a square root taken twice.</p>
+<div class="slip" id="r-7"><span><i>T</i> = <span class="br">(</span><span class="fr"><span><i>L</i></span><span>4π<i>R</i>² × <i>σ</i></span></span><span class="br">)</span><sup>1/4</sup></span><b>(7)</b></div>
+<div class="slip odd"><span>= <span class="sq"><span><span class="sq"><span><span class="fr"><span><i>L</i></span><span>4π<i>R</i>²<i>σ</i></span></span></span></span></span></span></span></div>
+<p class="chk"><b>Check with numbers.</b> 2⁴ = 16. The square root of 16 is 4, and the square root of 4 is 2. So the fourth root of 16 is 2.</p>
+<h2 class="heads">Part C · The best blackbody of all</h2>
+<h2>Step 9 · Check against the sky</h2>
+<p>In every direction, the sky glows faintly with microwaves. This glow is light left over from the time when the young universe was hot. Around 1990 the FIRAS instrument on the COBE satellite measured its spectrum from 60 to 630 GHz. It matches Planck's law so closely that the typical (rms, a kind of average) difference is under 50 parts per million of the curve's peak. Later analysis put its temperature at T = 2.72548 K. By (4), its peak sits at 2.898 × 10⁻³ ÷ 2.72548 = 1.06 × 10⁻³ m, about 1 mm.</p>
+<figure data-drawing="fig-L19-s9" id="fig-L19-s9"><p class="fig-tag">Picture for step 9</p>
+<svg viewBox="0 0 680 260" role="img" aria-label="The glow of the microwave sky against frequency. A gold curve is Planck's law at 2.72548 kelvin, where the FIRAS measurements lie. A blue trial curve for a temperature set by a slider misses the gold curve unless the temperature is very close to 2.725 kelvin."><g id="L19s9-g"></g></svg><div class="ctrl"><label for="L19s9-t">Trial temperature</label><input id="L19s9-t" max="3" min="2.5" step="0.005" type="range" value="2.8"/><output for="L19s9-t" id="L19s9-to">2.800 K</output></div><div class="live"><b id="L19s9-r1"></b> <span id="L19s9-r2"></span> </div>
+<ol class="script" hidden><li>The glow of the microwave sky against frequency. <b>A trial curve at 2.800 K misses the measured curve by up to 9.6% of its peak.</b> The typical (rms) gap between FIRAS’s measurements and the gold curve is under 50 parts per million of its peak, far closer than the line is thick.</li><li><b>A trial curve at 2.600 K misses the measured curve by up to 15.1% of its peak.</b> The typical (rms) gap between FIRAS’s measurements and the gold curve is under 50 parts per million of its peak, far closer than the line is thick.</li><li><b>A trial curve at 2.950 K misses the measured curve by up to 30.7% of its peak.</b> The typical (rms) gap between FIRAS’s measurements and the gold curve is under 50 parts per million of its peak, far closer than the line is thick.</li><li><b>A trial curve at 2.700 K misses the measured curve by up to 3.2% of its peak.</b> The typical (rms) gap between FIRAS’s measurements and the gold curve is under 50 parts per million of its peak, far closer than the line is thick.</li><li><b>A trial curve at 2.725 K lies on the measured curve, within 0.06% of its peak.</b> The typical (rms) gap between FIRAS’s measurements and the gold curve is under 50 parts per million of its peak, far closer than the line is thick.</li></ol>
+</figure>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip big"><span><i>P</i> = <i>ε</i> <i>σ</i><i>T</i>⁴</span></div>
+<div class="slip odd big"><span><i>T</i> = <span class="fr"><span><i>b</i></span><span><i>λ</i><sub>peak</sub></span></span>,&nbsp;&nbsp; <i>T</i> = <span class="br">(</span><span class="fr"><span><i>L</i></span><span>4π<i>R</i>²<i>σ</i></span></span><span class="br">)</span><sup>1/4</sup></span></div>
+<p>The microwave sky, at 2.72548 K, is the most perfect blackbody ever measured.</p>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>P</i></td><td>glow given out by each square meter of surface</td><td>W/m²</td></tr>
+<tr><td><i>ε</i></td><td>emissivity, the fraction of a blackbody's glow a surface gives out</td><td>none</td></tr>
+<tr><td><i>σ</i></td><td>Stefan–Boltzmann constant, 5.670 × 10⁻⁸</td><td>W/(m²·K⁴)</td></tr>
+<tr><td><i>T</i></td><td>temperature</td><td>K</td></tr>
+<tr><td><i>L</i></td><td>luminosity, a star's total power</td><td>W</td></tr>
+<tr><td><i>R</i></td><td>radius of the star</td><td>m</td></tr>
+<tr><td><i>b</i></td><td>Wien's constant, 2.898 × 10⁻³</td><td>m·K</td></tr>
+</tbody>
+</table></div>
+</aside>

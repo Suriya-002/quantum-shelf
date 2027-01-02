@@ -1,0 +1,47 @@
+---
+title: Frustration, and why the lowest energy is hard to find
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>How many arrangements do 5 spins have? Find it by doubling.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>1 spin has 2. Each new spin doubles the list.</li><li>2 spins 4, 3 spins 8, 4 spins 16, 5 spins 32.</li><li>Check with (8), 2⁵ = 2 × 2 × 2 × 2 × 2 = 32 ✔</li></ol><p><span class="gk">Answer</span> 32 arrangements.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>In the antiferromagnetic triangle, E(↑↓↓) = −1. Without adding anything up, find E(↓↑↑) and say why.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>↓↑↑ is ↑↓↓ with every spin flipped.</li><li>There are no fields, so by (3) flipping every spin leaves the energy the same.</li></ol><p><span class="gk">Answer</span> E(↓↑↑) = −1, because every pair product stays the same when all the spins flip.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Five spins sit on a loop, 1–2–3–4–5–1, with every J = −1 and no fields. Is the loop frustrated? What is the lowest energy it can have?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Walk round. Five happy bonds would mean 5 flips, and (−1)⁵ = −1, so you would come back pointing the wrong way. At least one bond must be unhappy, so the loop is frustrated.</li><li>Each pair adds +sᵢsⱼ. With exactly one unhappy bond, E = 4 × (−1) + 1 = −3.</li><li>↑↓↑↓↑ does it. Bonds 1–2, 2–3, 3–4 and 4–5 disagree, and bond 5–1 has (+1)(+1) = +1, so E = −1 − 1 − 1 − 1 + 1 = −3.</li></ol><p><span class="gk">Answer</span> Yes, it is frustrated, because 5 is odd. The lowest energy is −3.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A triangle has J₁₂ = J₂₃ = 1 (likes to agree) and J₁₃ = −1 (likes to disagree), with no fields. Is it frustrated? Find its lowest energy.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Walk round. A happy agree bond keeps the direction and a happy disagree bond flips it. Going 1 to 2 to 3 keeps it, and 3 back to 1 flips it once. One flip is odd, so you come back pointing the wrong way, and the triangle is frustrated.</li><li>E = −(1)s₁s₂ − (1)s₂s₃ − (−1)s₁s₃ = −s₁s₂ − s₂s₃ + s₁s₃.</li><li>With one bond broken, E = −1 − 1 + 1 = −1. For example ↑↑↑ gives −1 − 1 + 1 = −1.</li></ol><p><span class="gk">Answer</span> Yes, it is frustrated, and the lowest energy is −1. It has one disagree bond, an odd number, so the loop can't make all three happy.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>At 10⁹ arrangements a second, what is the largest number of spins whose arrangements you can check completely in one hour?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>One hour is 60 × 60 = 3,600 seconds, so you can check 3,600 × 10⁹ = 3.6 × 10¹² arrangements.</li><li>Start from 2⁴⁰ = 1.10 × 10¹². Double it, 2⁴¹ = 2.20 × 10¹², which still fits.</li><li>Double again, 2⁴² = 4.40 × 10¹², which is more than 3.6 × 10¹².</li></ol><p><span class="gk">Answer</span> 41 spins. One more spin would double the time to about 73 minutes.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Add a field h₁ = 0.5 to the antiferromagnetic triangle. Do its ground states still come in flip-all pairs? How many ground states are there now?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Now E = s₁s₂ + s₁s₃ + s₂s₃ − 0.5s₁.</li><li>The 6 arrangements that had −1 split. The 3 with spin 1 up (↑↑↓, ↑↓↑, ↑↓↓) get −1 − 0.5 = −1.5. The 3 with spin 1 down get −1 + 0.5 = −0.5.</li><li>The flip-all partner of ↑↑↓ is ↓↓↑, which now has −0.5, a different energy.</li></ol><p><span class="gk">Answer</span> No. The field breaks the flip-all pairs, and there are now 3 ground states, ↑↑↓, ↑↓↑ and ↑↓↓, each at −1.5.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>The ground state is the arrangement with the lowest energy, and several arrangements can tie for it.</li>
+<li>With every h = 0, flipping all spins leaves E unchanged, since (−sᵢ)(−sⱼ) = sᵢsⱼ. So ground states come in pairs.</li>
+<li>A loop with an odd number of disagree bonds can never make every bond happy. The antiferromagnetic triangle's best is −1, shared by 6 states, and its worst is +3.</li>
+<li>N spins have 2ᴺ arrangements, because each new spin doubles the list. Finding the ground state is NP-hard in general (Barahona, 1982).</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Expecting the ground state to make every bond happy. In a frustrated loop that is impossible.</li>
+<li>Using the flip-all symmetry when there are fields. A field part −hᵢsᵢ changes sign when sᵢ does.</li>
+<li>Writing 2 × N for the number of arrangements. Each spin doubles the list, so it is 2ᴺ.</li>
+</ul>
+</aside>

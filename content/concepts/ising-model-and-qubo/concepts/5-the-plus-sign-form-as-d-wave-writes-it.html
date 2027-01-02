@@ -1,0 +1,26 @@
+---
+title: The plus-sign form, as D-Wave writes it
+mark: I5
+stamp: Lesson I5
+group: Chapter 1 · The Ising model
+drawings: ising/kit ising/i5
+---
+
+<p class="lede">D-Wave's software and most optimization papers write the Ising energy with plus signs. Physics books, and Lessons I1 to I4, write it with minus signs. This lesson shows that the two are one model with every J and h flipped. In the plus-sign form a negative J′ means "likes to agree" and a negative h′ means "likes up", and after this lesson a negative number can't fool you again.</p>
+<p class="label">The idea in plain words</p>
+<p>Two bank statements can show the same withdrawal in two ways. One has a column headed "Money taken out" and writes 500 in it. The other has one column headed "Change" and writes −500. Both say your money went down by 500. The minus sign just moved from the heading into the number.</p>
+<p>The Ising energy comes in the same two styles. The physics style keeps a minus sign in front of each sum, so a pair that likes to agree gets a positive J. The plus-sign style, which D-Wave uses, has nothing in front of its sums, so the minus sign has to live inside the number. There a pair that likes to agree gets a negative number. We write the plus-sign numbers with a small mark, J′ and h′ (say "J prime" and "h prime"), so the two styles can never be mixed up.</p>
+<p>So a negative number means opposite things in the two styles, and that is the whole puzzle. In the picture below, move the sliders of the minus-sign form. The plus-sign numbers flip the other way, and every energy in the table stays exactly the same.</p>
+<figure data-drawing="fig-I5-m" id="fig-I5-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 300" role="img" aria-label="Two control panels side by side for a pair of spins. The left panel is the minus-sign form with J, h1 and h2. The right panel is the plus-sign form, whose J prime, h1 prime and h2 prime always have the opposite sign while their colors, which show what each number means, stay the same. A table below lists all four states and shows that both forms give the same energy for each one."><g id="I5m-g"></g></svg><div class="ctrl">
+<span class="opt"><label for="I5m-J">J₁₂</label><input id="I5m-J" max="3" min="-3" step="0.5" type="range" value="1"/><output for="I5m-J" id="I5m-Jo">1</output></span>
+<span class="opt"><label for="I5m-h1">h₁</label><input id="I5m-h1" max="2" min="-2" step="0.25" type="range" value="0.5"/><output for="I5m-h1" id="I5m-h1o">0.5</output></span>
+<span class="opt"><label for="I5m-h2">h₂</label><input id="I5m-h2" max="2" min="-2" step="0.25" type="range" value="0"/><output for="I5m-h2" id="I5m-h2o">0</output></span>
+<span class="grp"><button id="I5m-s1" type="button">Flip spin 1</button><button id="I5m-s2" type="button">Flip spin 2</button></span>
+</div><div class="live"><b id="I5m-r1"></b> <span id="I5m-r2"></span> </div>
+<ol class="script" hidden><li>Two control panels side by side for a pair of spins. <b>State ↑↑. Minus-sign form, E = −(1)(+1)(+1) − (0.5)(+1) − (0)(+1) = −1.5</b> Plus-sign form, E′ = (−0.5)(+1) + (0)(+1) + (−1)(+1)(+1) = −1.5, the same ✔ The lowest state is ↑↑ in both forms.</li><li>Each bar on the right points the opposite way from the bar beside it on the left, yet the two have the same color, because the color shows what the number means. <b>State ↑↑. Minus-sign form, E = −(−2)(+1)(+1) − (0.5)(+1) − (0)(+1) = 1.5</b> Plus-sign form, E′ = (−0.5)(+1) + (0)(+1) + (2)(+1)(+1) = 1.5, the same ✔ The lowest state is ↑↓ in both forms.</li><li><b>State ↑↑. Minus-sign form, E = −(−2)(+1)(+1) − (−1)(+1) − (0)(+1) = 3</b> Plus-sign form, E′ = (1)(+1) + (0)(+1) + (2)(+1)(+1) = 3, the same ✔ The lowest state is ↓↑ in both forms.</li><li><b>State ↑↑. Minus-sign form, E = −(−2)(+1)(+1) − (−1)(+1) − (1)(+1) = 2</b> Plus-sign form, E′ = (1)(+1) + (−1)(+1) + (2)(+1)(+1) = 2, the same ✔ The lowest state is ↓↑ in both forms.</li><li><b>State ↑↓. Minus-sign form, E = −(−2)(+1)(−1) − (−1)(+1) − (1)(−1) = 0</b> Plus-sign form, E′ = (1)(+1) + (−1)(−1) + (2)(+1)(−1) = 0, the same ✔ The lowest state is ↓↑ in both forms.</li></ol>
+<figcaption><strong>What to watch.</strong> Each bar on the right points the opposite way from the bar beside it on the left, yet the two have the same color, because the color shows what the number means. Green likes to agree, orange likes to disagree, blue likes up and violet likes down. Every column of the table gives the same energy in both forms. Flip the spins to see the sum for any state in the line below the picture.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Does the plus-sign form change which state is best?</p>
+<p>No. <a href="maths-5.html#step-8">Step 8</a> showed that E′(s) = E(s) for every state, so the lowest state is the same state in both forms. The danger is typing physics-book numbers into a plus-sign program without flipping them. Then the program works with −E in place of E, and its "best" state is the one with the highest energy, the worst answer of all.</p>
+</aside>

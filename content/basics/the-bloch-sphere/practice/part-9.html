@@ -1,0 +1,32 @@
+---
+title: Every gate on one qubit is a turn of the sphere
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Apply Z to |+i⟩. Where does the point go?</p>
+<details><summary class="tag">Show solution</summary><ol><li>Z multiplies the number for 1 by −1: 0.7071i becomes −0.7071i, so the state is |−i⟩.</li><li>φ goes from 90° to 270°: a half turn about Z, from (0, 1, 0) to (0, −1, 0).</li></ol><p><span class="gk">Answer</span> |−i⟩, at (0, −1, 0).</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Show that T applied twice is S.</p>
+<details><summary class="tag">Show solution</summary><ol><li>T × T = [1, 0; 0, e<sup>i45°</sup>] × [1, 0; 0, e<sup>i45°</sup>] = [1, 0; 0, e<sup>i45°</sup>e<sup>i45°</sup>].</li><li>By rule (8) of the first topic, e<sup>i45°</sup>e<sup>i45°</sup> = e<sup>i90°</sup> = i.</li></ol><p><span class="gk">Answer</span> T² = [1, 0; 0, i] = S: two eighth turns make a quarter turn.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Find Rx(180°)|0⟩ and compare it with X|0⟩.</p>
+<details><summary class="tag">Show solution</summary><ol><li>By (8), Rx(180°) = [cos 90°, −i sin 90°; −i sin 90°, cos 90°] = [0, −i; −i, 0].</li><li>Times [1, 0]<sup>T</sup>: [0, −i]<sup>T</sup> = −i|1⟩.</li><li>X|0⟩ = |1⟩, and −i|1⟩ differs only by a global phase.</li></ol><p><span class="gk">Answer</span> −i|1⟩, the same state as |1⟩, at the south pole.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Which turn takes |+⟩ to |0⟩ along the shortest path, and is it H?</p>
+<details><summary class="tag">Show solution</summary><p>The shortest path from (1, 0, 0) to (0, 0, 1) is a quarter turn about Y the other way, Ry(−90°): [cos(−45°), −sin(−45°); sin(−45°), cos(−45°)] × [0.7071, 0.7071]<sup>T</sup> = [1, 0]<sup>T</sup>. H also takes |+⟩ to |0⟩, but by a half turn about a different axis, along a longer path. Both end at the same point.</p>
+</details></li>
+</ol>
+<aside class="remember"><p class="label">Remember</p>
+<ul>
+<li>A gate is a unitary 2 × 2 matrix, and on the sphere it is a turn about an axis by an angle.</li>
+<li>Z, S, T and Rz turn about Z and add to φ: 180°, 90°, 45°, or any angle.</li>
+<li>X and Y are half turns about X and Y. H is a half turn about the axis halfway between X and Z.</li>
+<li>A gate keeps the chances for a reading along its own axis. A full turn is −1, a global phase.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Thinking X turns about the Z axis because it swaps 0 and 1. It turns about X, and that turn swaps the poles.</li>
+<li>Treating S and Rz(90°) as different turns. They are the same turn and differ only by a global phase.</li>
+</ul></aside>

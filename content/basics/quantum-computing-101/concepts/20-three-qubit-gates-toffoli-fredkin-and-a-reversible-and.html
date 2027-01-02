@@ -1,0 +1,44 @@
+---
+title: Three-qubit gates: Toffoli, Fredkin and a reversible AND
+mark: 26
+stamp: Step 26 of 49
+group: Part 5 · Many qubits
+room: qc101/fig-26
+---
+
+<p class="core"><b class="label">Core idea</b>The Toffoli gate flips its target only when both of its controls are 1. If the target starts at 0, it ends up holding the AND of the controls, and the inputs survive, so nothing is lost. The Fredkin gate swaps two qubits when its control is 1.</p>
+<div class="prose">
+<p>An ordinary AND gate takes two bits and outputs one. If the output is 0, you can't tell whether the inputs were 00, 01 or 10: information is lost, so AND can't be undone. Quantum gates must be reversible, so they can't work like that.</p>
+<p>The <strong>Toffoli</strong> gate, also called CCX or CCNOT, fixes this. It has two controls and a target. It flips the target only when both controls are 1, and it leaves the controls as they were. Start the target at 0 and it ends up as a AND b, while a and b are still there. Apply the Toffoli again and the target goes back to 0.</p>
+<p>With Toffoli and NOT you can build any ordinary logic circuit in a reversible way, using extra qubits for scratch work. So a quantum computer can run any classical calculation, which algorithms need when they compute a function inside a circuit (<a href="concepts-27.html">step 33</a>). The <strong>Fredkin</strong> gate, or controlled-SWAP, is another reversible gate that can do the same job: it swaps two qubits when its control is 1.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why insist on reversible logic?</p><p>Every gate in a quantum computer is unitary, and unitary means reversible (<a href="toolkit-5.html">step 8</a>). Until the final measurement, nothing can be thrown away, so every calculation has to be written in a reversible form.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Can a Toffoli create entanglement?</p><p>Yes. If its controls are in superposition, the target ends up flipped in some parts of the state and not others, which entangles it with the controls.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Is a Toffoli one gate on real hardware?</p><p>Rarely. Most machines build it from smaller gates. The textbook recipe uses 6 CNOTs plus 9 one-qubit gates, which is one reason circuits get longer when they're compiled.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>A Toffoli has 8 possible inputs. Only two of them, 110 and 111 in the order (a, b, target), change: they swap with each other. The other six pass through unchanged.</p></aside>
+<figure data-drawing="fig-26" data-scene="room" id="fig-26"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="view" data-label="The circuit being run." id="f26-c"></div><div class="fig-row three">
+<div class="view" data-label="Bloch sphere for control a (q0)." id="f26-q0"></div>
+<div class="view" data-label="Bloch sphere for control b (q1)." id="f26-q1"></div>
+<div class="view" data-label="Bloch sphere for the target (q2)." id="f26-q2"></div>
+</div><div class="fig-row wide-left">
+<div class="view" data-label="3D probability bars for the eight states." id="f26-bars"></div>
+<div class="readout" id="f26-ro"></div>
+</div></div></div></div></div><div class="ctrl">
+
+<button data-in="0" type="button">a = 0, b = 0</button><button data-in="1" type="button">a = 1, b = 0</button><button data-in="2" type="button">a = 0, b = 1</button><button data-in="3" type="button">a = 1, b = 1</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>The circuit being run.</li><li>Input a = 0, b = 0. Not both controls are 1, so the target stays 0.</li><li>Input a = 1, b = 0. Set a = 1.</li><li>Not both controls are 1, so the target stays 0.</li><li>Input a = 0, b = 1. Set b = 1.</li><li>Not both controls are 1, so the target stays 0.</li><li>Input a = 1, b = 1. Set a = 1.</li><li>Set b = 1.</li><li>Both controls are 1, so the Toffoli flips the target.</li><li>The target became 1 only for a = 1 and b = 1: it holds a AND b, and a and b are untouched.</li><li>Worked example: 1 AND 1, then undo it.</li><li>Set a = 1.</li><li>Set b = 1.</li><li>Both controls are 1, so the Toffoli flips the target.</li><li>Apply the Toffoli again: the target flips back to 0.</li><li>The target went 0 → 1 → 0, and a and b were never touched.</li></ol><p class="drag-hint">Drag any panel to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> The two controls, a on q0 and b on q1, are set by X gates, and the Toffoli then acts on the target q2. Only when both a and b point down, meaning 1, does the target's arrow flip. The panel builds the truth table as each input is tried.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Compute 1 AND 1 with a Toffoli, then undo it.</p>
+<ol>
+<li>Set a = 1, b = 1, target = 0. Both controls are 1, so the target flips: <span class="eq">(a, b, target) = (1, 1, 0) → (1, 1, 1)</span> The target now holds 1 AND 1 = 1.</li>
+<li>Apply the Toffoli again: (1, 1, 1) → (1, 1, 0). The target is back to 0, and a and b were never touched.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>What does a Toffoli do to (a, b, target) = (1, 0, 1)?</p><details><summary class="tag">Show answer</summary><p>Nothing. b is 0, so the target isn't flipped: (1, 0, 1) stays (1, 0, 1).</p></details></li>
+<li><p>How could you compute NOT (a AND b) with a Toffoli?</p><details><summary class="tag">Show answer</summary><p>Start the target at 1 instead of 0. It flips to 0 only when a and b are both 1.</p></details></li>
+</ol>
+</div>

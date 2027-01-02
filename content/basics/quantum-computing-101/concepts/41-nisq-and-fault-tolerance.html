@@ -1,0 +1,38 @@
+---
+title: NISQ and fault tolerance
+mark: 47
+stamp: Step 47 of 49
+group: Part 10 · Real machines
+room: qc101/fig-47
+---
+
+<p class="core"><b class="label">Core idea</b>Today's machines are NISQ, noisy intermediate-scale quantum: up to a few thousand qubits, with errors too frequent for long circuits. Fault tolerance means using error correction: many physical qubits work together as one logical qubit that fails far less often, provided the physical errors are rarer than a threshold.</p>
+<div class="prose">
+<p>John Preskill coined the term <strong>NISQ</strong> in 2018 for machines with tens to thousands of qubits but no error correction. They can run short circuits, and with clever post-processing, called error mitigation, they can estimate some results more accurately. They can't run long algorithms like Shor's, because errors pile up long before the end.</p>
+<p>The fix is <strong>quantum error correction</strong>. You can't keep spare copies of a qubit (<a href="concepts-25.html">step 31</a>), so instead one logical qubit is spread across many physical qubits in an entangled pattern. Extra measurements, called parity checks or stabilizers, ask questions like "are these two qubits the same?" without asking what they are, so they reveal errors without disturbing the data. A classical decoder works out the most likely error and the machine fixes it.</p>
+<p>The simplest picture is the repetition code: store a bit three times and take a majority vote. It fails only if two of the three flip, so with an error rate p per bit, the logical error rate is about 3p². The workhorse quantum code, the surface code, arranges qubits in a 2D grid. If the physical error rate is below a threshold, around 1% for the surface code, making the grid bigger makes logical errors rarer, exponentially. In 2024 Google showed this happening: each step up in code size cut the logical error rate by more than half.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">How can you check for errors without measuring the data?</p><p>By measuring only relationships. A parity check between two qubits asks whether they agree, not what they are. An error changes the answer, and the data itself is never read.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why not make better qubits instead?</p><p>Both are needed. Physical qubits improve slowly, while error correction, once below threshold, suppresses errors exponentially as the code grows. The catch is the cost: hundreds to thousands of physical qubits per logical qubit.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Doesn't error correction make errors of its own?</p><p>Yes, which is why the threshold exists. Fault-tolerant designs make sure a single fault can't spread into an error the code can't fix. Below threshold, the checking does more good than harm; above it, adding more qubits makes things worse.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>For the repetition code with p = 1%, the logical error rate is about 3 × 0.01² = 0.03%, thirty times better. A 2025 estimate put breaking 2,048-bit RSA with Shor's algorithm at under a million physical qubits.</p></aside>
+<figure data-drawing="fig-47" data-scene="room" id="fig-47"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="view" data-label="A 3D model of a three-qubit repetition code: three data qubits hold copies of one bit, two parity checks sit between them, red flashes show random bit flips, and a majority vote repairs them." id="f47-s"></div><div class="readout" id="f47-ro"></div></div></div></div></div><div class="ctrl">
+
+<button data-act="round" type="button">One round</button><button data-act="many" type="button">200 rounds</button><button data-act="clear" type="button">Clear</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>A 3D model of a three-qubit repetition code: three data qubits hold copies of one bit, two parity checks sit between them, red flashes show random bit flips, and a majority vote repairs them.</li><li>No flips this round: both checks agree.</li><li>No flips this round: both checks agree.</li><li>One flip: the checks point to q0, which is flipped back. The logical bit is safe.</li><li>One flip: the checks point to q0, which is flipped back. The logical bit is safe.</li><li>No flips this round: both checks agree.</li><li>Now 100 rounds quickly. After 104 rounds: each bit flipped about 10% of the time, but the logical bit failed only 2.9% of the time.</li><li>Worked example: one flip, on q1.</li><li>One flip: the checks point to q1, which is flipped back. The logical bit is safe.</li><li>One flip: the checks point to q1, which is flipped back. The logical bit is safe.</li><li>Now two flips at once, on q0 and q1.</li><li>Two or more flips: the vote goes the wrong way and the logical bit is lost. This is the rare case.</li><li>Two or more flips: the vote goes the wrong way and the logical bit is lost. This is the rare case.</li><li>With p = 1%: failures = 3 × 0.01² × 0.99 + 0.01³ ≈ 0.0003, about 0.03%, against 1% for one unprotected bit.</li></ol><p class="drag-hint">Drag the model to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> Three data qubits all hold the logical bit. Each round, each one can flip with a 10% chance, shown by a red flash. The two parity checks between them light up when their neighbours disagree, which pinpoints the flipped qubit without reading the bit, and it gets flipped back. Only when two flip at once does the vote go wrong. The panel compares the physical and logical error rates.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Each physical bit flips with p = 1%. How often does the three-bit repetition code fail?</p>
+<ol>
+<li>It fails when exactly two flip, or all three: <span class="eq">3 × p² × (1 − p) + p³</span></li>
+<li>With p = 0.01: <span class="eq">3 × 0.0001 × 0.99 + 0.000001 ≈ 0.000298</span></li>
+<li>So about 0.03%, compared with 1% for a single unprotected bit: more than thirty times better.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>With p = 10%, what's the repetition code's failure rate?</p><details><summary class="tag">Show answer</summary><p>3 × 0.01 × 0.9 + 0.001 = 0.028, about 2.8%, compared with 10% unprotected.</p></details></li>
+<li><p>The two parity checks report "q0 and q1 disagree" and "q1 and q2 agree". Which qubit flipped?</p><details><summary class="tag">Show answer</summary><p>q0: it's the only one that disagrees with a neighbour while the other pair agrees.</p></details></li>
+</ol>
+</div>

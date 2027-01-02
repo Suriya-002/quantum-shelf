@@ -1,0 +1,29 @@
+---
+title: The Rayleigh–Jeans law and the ultraviolet catastrophe
+mark: 12
+stamp: Lesson 12
+group: Blackbody radiation, chapter 4 · The classical answer, and why it fails
+drawings: blackbody/kit blackbody/l12
+---
+
+<p class="lede">This is what classical physics predicts for the glow inside a hot box. It matches the measurements at low frequencies and fails badly at high ones, because the total energy U grows without limit as we add higher frequencies. That failure is what forced Planck to invent energy steps in Chapter 5.</p>
+<p class="label">The idea in plain words</p>
+<p>Lesson 7 found that the energy in a slice of frequency is (the number of waves in the slice) × (the average energy of one wave). Classical physics gives every wave the same average energy, kT. But higher slices hold more and more waves, because the count grows like f². So the energy per slice keeps growing as the frequency goes up, and it never stops growing.</p>
+<p>Think of a school that gives every student the same lunch. If every new floor of the school has more students than the one below, and the floors never end, the kitchen would need endless food. A hot box would need endless energy in the same way. A real oven holds a small, fixed amount, so the classical answer must be wrong somewhere. Slide the top frequency in the picture and watch the two totals.</p>
+<figure data-drawing="fig-L12-m" id="fig-L12-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 300" role="img" aria-label="Energy per frequency slice against frequency inside a hot box. The measured glow rises and falls in a hump. The classical Rayleigh–Jeans curve rises forever and runs off the top. Shaded areas up to a chosen top frequency show the total energy each one predicts.">
+        <g id="L12m-g"></g>
+      </svg><div class="ctrl">
+<span class="opt"><label for="L12m-T">Temperature</label><input id="L12m-T" max="2500" min="400" step="50" type="range" value="1000"/><output for="L12m-T" id="L12m-To">1,000 K</output></span>
+<span class="opt"><label for="L12m-f">Top frequency</label><input id="L12m-f" max="400" min="10" step="5" type="range" value="250"/><output for="L12m-f" id="L12m-fo">250 THz</output></span>
+</div><div class="live"><b id="L12m-r1"></b> <span id="L12m-r2"></span> </div>
+<ol class="script" hidden><li>Energy per frequency slice against frequency inside a hot box. <b>Up to 10 THz at 1,000 K, the classical total is 4.3 × 10⁻⁶ J/m³ and the real total is 3.6 × 10⁻⁶ J/m³.</b> The real total levels off at aT⁴ = 7.57 × 10⁻⁴ J/m³. The classical total grows like the top frequency cubed and never stops.</li><li>The blue hump is the glow that is really measured. The orange curve is the classical prediction. Shaded areas are the totals up to the dashed line. <b>Up to 100 THz at 1,000 K, the classical total is 0.0043 J/m³ and the real total is 5.5 × 10⁻⁴ J/m³.</b> The real total levels off at aT⁴ = 7.57 × 10⁻⁴ J/m³. The classical total grows like the top frequency cubed and never stops.</li><li><b>Up to 200 THz at 1,000 K, the classical total is 0.034 J/m³ and the real total is 7.5 × 10⁻⁴ J/m³.</b> The real total levels off at aT⁴ = 7.57 × 10⁻⁴ J/m³. The classical total grows like the top frequency cubed and never stops.</li><li>As the line moves right, the blue area stops growing, while the orange area grows faster and faster. <b>Up to 400 THz at 1,000 K, the classical total is 0.27 J/m³ and the real total is 7.6 × 10⁻⁴ J/m³.</b> The real total levels off at aT⁴ = 7.57 × 10⁻⁴ J/m³. The classical total grows like the top frequency cubed and never stops.</li><li><b>Up to 400 THz at 2,000 K, the classical total is 0.55 J/m³ and the real total is 0.012 J/m³.</b> The real total levels off at aT⁴ = 0.0121 J/m³. The classical total grows like the top frequency cubed and never stops.</li></ol>
+<figcaption><strong>What to watch.</strong> The blue hump is the glow that is really measured. The orange curve is the classical prediction. Shaded areas are the totals up to the dashed line. As the line moves right, the blue area stops growing, while the orange area grows faster and faster.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Why is it called the ultraviolet catastrophe?</p>
+<p>Ultraviolet means beyond violet, past the high-frequency end of visible light. The name points at the high-frequency end, where the total runs away. The law already fails much lower, in the infrared for a 300 K box and in the visible for the Sun.</p>
+</aside>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">The measured curve also rises like f² at first. Isn't that the same as the classical law?</p>
+<p>At low frequency, yes. Every wave there holds almost exactly kT, so both curves rise together like f². The difference appears higher up, where real waves hold less and less while the classical law keeps giving each one the full kT.</p>
+</aside>

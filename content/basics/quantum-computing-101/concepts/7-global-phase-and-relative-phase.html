@@ -1,0 +1,43 @@
+---
+title: Global phase and relative phase
+mark: 13
+stamp: Step 13 of 49
+group: Part 3 · One qubit
+room: qc101/fig-13
+---
+
+<p class="core"><b class="label">Core idea</b>Turning both amplitudes by the same angle, a global phase, changes nothing you could ever measure. Turning one amplitude relative to the other, a relative phase, is real: it swings the arrow around the Z axis and changes what later gates do.</p>
+<div class="prose">
+<p>Each amplitude is a complex number, an arrow with a length and an angle (<a href="toolkit-1.html">step 4</a>). The lengths set the chances. What about the angles? If you turn <em>both</em> amplitudes by the same angle, multiplying the whole state by something like i or −1, every chance stays the same, now and after any later gates. That's a <strong>global phase</strong>, and it's physically meaningless: −|ψ⟩ and i|ψ⟩ are the same state as |ψ⟩.</p>
+<p>If you turn only the |1⟩ amplitude, the difference between the two angles changes. That's a <strong>relative phase</strong>. It doesn't change the chances of 0 and 1 straight away, but it is a different state. Starting from |+⟩ = 0.707|0⟩ + 0.707|1⟩, a relative phase of 90° gives |+i⟩ = 0.707|0⟩ + 0.707i|1⟩, and 180° gives |−⟩. In the 3D picture, the arrow swings around the equator.</p>
+<p>The difference shows up as soon as another gate mixes the amplitudes. A Hadamard turns |+⟩ into |0⟩ but turns |−⟩ into |1⟩. Same chances before the Hadamard, opposite answers after it. Relative phases are how quantum algorithms steer amplitudes to cancel or add up.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is −|0⟩ a different state from |0⟩?</p><p>No. The minus sign multiplies everything, so it's a global phase. No experiment can tell them apart.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why does the Bloch sphere have no place for the global phase?</p><p>Because it doesn't matter physically, the sphere is built to leave it out. Each point on the sphere stands for all the versions of a state that differ only by a global phase.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Can a global phase ever matter?</p><p>Yes, in one situation: when a gate is made controlled. A gate that only adds a global phase does nothing on its own, but its controlled version adds that phase to the control qubit's |1⟩ part only, which is a relative phase on the control. That's phase kickback in disguise (<a href="concepts-24.html">step 30</a>).</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>|+⟩, |+i⟩, |−⟩ and |−i⟩ all read 0 and 1 at 50% each. They differ only by relative phases of 0°, 90°, 180° and 270°, a quarter of the way round the equator each.</p></aside>
+<figure data-drawing="fig-13" data-scene="room" id="fig-13"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="fig-row">
+<div class="view" data-label="A Bloch sphere for the qubit." id="f13-b"></div>
+<div>
+<div class="view" data-label="A small complex plane showing the |0⟩ amplitude as an arrow." id="f13-p0"></div>
+<div class="view" data-label="A small complex plane showing the |1⟩ amplitude as an arrow." id="f13-p1"></div>
+</div>
+</div></div></div></div></div><div class="ctrl">
+
+<button data-act="glob" type="button">Turn both (global phase)</button><button data-act="rel" type="button">Turn only |1⟩ (relative phase)</button><button data-act="H" type="button">H</button><button data-act="reset" type="button">Back to |+⟩</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>Start at |+⟩: both amplitudes are 0.707.</li><li>Turn both amplitudes together: a global phase. The Bloch arrow does not move at all.</li><li>Now turn only the |1⟩ amplitude, by 90°: the arrow swings to |+i⟩.</li><li>Another 90°: |−⟩. Still 50–50 chances, but a different state.</li><li>Apply H: |−⟩ becomes |1⟩. Without the relative phase it would have become |0⟩.</li><li>Back to |+⟩ and apply H: this time the answer is |0⟩.</li><li>Worked example: first multiply |+⟩ by i.</li><li>Both amplitudes turn by 90°: 0.707i|0⟩ + 0.707i|1⟩. Same point on the sphere.</li><li>Now instead put the i on the |1⟩ part only.</li><li>0.707|0⟩ + 0.707i|1⟩ = |+i⟩: the arrow moves a quarter-turn to the +Y axis.</li></ol><p class="drag-hint">Drag any panel to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> The two small planes show the qubit's two amplitudes as arrows. When both turn together, the Bloch arrow on the left doesn't move at all: a global phase. When only the |1⟩ amplitude turns, the Bloch arrow swings around the Z axis, through |+i⟩, |−⟩ and |−i⟩. Press H afterwards to see that the relative phase changes the result.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Compare i × |+⟩ with 0.707|0⟩ + 0.707i|1⟩.</p>
+<ol>
+<li>Multiply |+⟩ by i: <span class="eq">i × (0.707|0⟩ + 0.707|1⟩) = 0.707i|0⟩ + 0.707i|1⟩</span> Both amplitudes turned by 90°: a global phase. Same state as |+⟩, same point on the sphere.</li>
+<li>Now put an i on the |1⟩ part only: <span class="eq">0.707|0⟩ + 0.707i|1⟩ = |+i⟩</span> A relative phase of 90°. The chances are still 50–50, but the arrow has moved a quarter-turn around the equator, to the +Y axis.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>Are 0.6|0⟩ + 0.8|1⟩ and −0.6|0⟩ − 0.8|1⟩ the same state?</p><details><summary class="tag">Show answer</summary><p>Yes. The second is the first times −1, a global phase.</p></details></li>
+<li><p>Are 0.6|0⟩ + 0.8|1⟩ and 0.6|0⟩ − 0.8|1⟩ the same state?</p><details><summary class="tag">Show answer</summary><p>No. Only the |1⟩ part changed sign, a relative phase of 180°. The chances match, but the arrows point to opposite sides of the Z axis.</p></details></li>
+</ol>
+</div>

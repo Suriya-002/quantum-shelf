@@ -1,0 +1,42 @@
+---
+title: The Deutsch–Jozsa algorithm
+mark: 43
+stamp: Step 43 of 49
+group: Part 9 · First algorithms
+room: qc101/fig-43
+---
+
+<p class="core"><b class="label">Core idea</b>Now f takes n bits and is promised to be either constant or balanced, meaning 0 for exactly half the inputs. One query, sandwiched between layers of Hadamards, answers the question: an all-zeros result means constant, anything else means balanced. To be certain, an ordinary computer may need 2<sup>n−1</sup> + 1 queries.</p>
+<div class="prose">
+<p>Start n qubits at 0 and apply a Hadamard to each: every input x now has the same amplitude. Call the phase oracle once, which puts a minus sign on every x where f(x) = 1. Apply Hadamards again and measure.</p>
+<p>The final amplitude of |00…0⟩ is the average of all the signs: (1 ÷ 2<sup>n</sup>) × the sum of (−1)<sup>f(x)</sup> over every x. If f is constant, every sign is the same and the average is ±1, so the result is all zeros for certain. If f is balanced, half the signs are + and half are −, they cancel exactly, and all zeros never comes up. That's interference doing the work.</p>
+<p>David Deutsch and Richard Jozsa published this in 1992. It was the first example of a quantum algorithm exponentially faster than any exact classical one: an ordinary computer that must be certain may have to check more than half of all 2<sup>n</sup> inputs before it can rule out "balanced".</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is the speedup real in practice?</p><p>Against an ordinary computer that must be 100% sure, yes. Against one that may guess, not much: checking a handful of random inputs gives a confident answer quickly. The algorithm matters because it shows interference answering a global question in one query.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">What if f is neither constant nor balanced?</p><p>Then the promise is broken, and the result no longer means anything definite. Many oracle problems come with a promise like this.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">For f = always 1, every amplitude gets a minus sign. Is the answer still all zeros?</p><p>Yes. The final amplitude of |00…0⟩ is −1, which still has a chance of 100%: a global phase.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>For n = 3, a certain classical answer may need 2<sup>2</sup> + 1 = 5 queries. For n = 50 it may need 2<sup>49</sup> + 1, about 563 trillion. The quantum circuit needs 1.</p></aside>
+<figure data-drawing="fig-43" data-scene="room" id="fig-43"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="view" data-label="The Deutsch-Jozsa circuit for three qubits: Hadamards, the phase oracle, Hadamards, then measure." id="f43-c"></div><div class="fig-row three">
+<div class="view" data-label="Bloch sphere for q2." id="f43-q2"></div>
+<div class="view" data-label="Bloch sphere for q1." id="f43-q1"></div>
+<div class="view" data-label="Bloch sphere for q0." id="f43-q0"></div>
+</div><div class="view" data-label="3D amplitude bars for the eight strings." id="f43-bars"></div></div></div></div></div><div class="ctrl">
+
+<span class="ro-k">f:</span><button data-f="c" type="button">constant</button><button data-f="b1" type="button">balanced: f = x0</button><button data-f="b2" type="button">balanced: f = x0·x1 XOR x2</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>The Deutsch-Jozsa circuit for three qubits: Hadamards, the phase oracle, Hadamards, then measure.</li><li>Testing the constant function f = 0. Hadamards: all eight amplitudes equal.</li><li>The oracle: f is 0 everywhere, so no signs change.</li><li>Hadamards again: interference.</li><li>Everything piled onto 000: constant.</li><li>Measured 000 → constant, with one query.</li><li>Testing the balanced function f = x0. Hadamards: all eight amplitudes equal.</li><li>The oracle flips the sign of exactly half of the strings, those where f = 1.</li><li>Hadamards again: interference.</li><li>The 000 bar is exactly zero: the signs cancelled. Balanced.</li><li>Measured 001 → balanced, with one query.</li><li>Testing the balanced function f = x0·x1 XOR x2. Hadamards: all eight amplitudes equal.</li><li>The oracle flips the sign of exactly half of the strings, those where f = 1.</li><li>Hadamards again: interference.</li><li>The 000 bar is exactly zero: the signs cancelled. Balanced.</li><li>Measured 100 → balanced, with one query.</li><li>Worked example: the balanced function f = x0.</li><li>Testing the balanced function f = x0. Hadamards: all eight amplitudes equal.</li><li>The oracle flips the sign of exactly half of the strings, those where f = 1.</li><li>Hadamards again: interference.</li><li>The 000 bar is exactly zero: the signs cancelled. Balanced.</li><li>Measured 001 → balanced, with one query.</li><li>The 000 amplitude was (4 × (+1) + 4 × (−1)) ÷ 8 = 0, so 000 can never appear.</li></ol><p class="drag-hint">Drag any panel to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> After the first Hadamards all eight bars are equal. The oracle flips some of them below the floor: none for the constant function, exactly half for a balanced one. After the second Hadamards, the constant function piles everything onto 000, while for a balanced function the 000 bar is exactly zero.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Run it with the balanced function f(x) = x0 (the value of q0).</p>
+<ol>
+<li>After the Hadamards all 8 amplitudes are +0.354.</li>
+<li>The oracle flips the sign wherever q0 = 1: four strings at +0.354 and four at −0.354.</li>
+<li>The final amplitude of |000⟩ is the average of the signs: <span class="eq">(4 × (+1) + 4 × (−1)) ÷ 8 = 0</span> So 000 never appears: balanced. (In fact the result is always 001.)</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>The circuit is run on a balanced function and reads 000. What went wrong?</p><details><summary class="tag">Show answer</summary><p>On a perfect machine that's impossible, so either the function broke the promise or the hardware made an error.</p></details></li>
+<li><p>How many queries would a certain classical answer need for n = 4 in the worst case?</p><details><summary class="tag">Show answer</summary><p>2<sup>3</sup> + 1 = 9: if the first 8 answers all match, the 9th settles it.</p></details></li>
+</ol>
+</div>

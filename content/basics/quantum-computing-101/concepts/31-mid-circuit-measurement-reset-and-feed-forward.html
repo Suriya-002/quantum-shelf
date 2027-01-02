@@ -1,0 +1,51 @@
+---
+title: Mid-circuit measurement, reset and feed-forward
+mark: 37
+stamp: Step 37 of 49
+group: Part 7 · Circuits
+room: qc101/fig-37
+---
+
+<p class="core"><b class="label">Core idea</b>Some machines can measure a qubit in the middle of a circuit, reset it to 0 and use it again, or pick later gates based on a result while the circuit is still running. This last trick, feed-forward, is what teleportation and error correction need.</p>
+<div class="prose">
+<p>In a plain circuit, all measurements come at the end. A <strong>mid-circuit measurement</strong> reads some qubits while others carry on undisturbed, unless they're entangled with the measured ones, in which case they collapse to match (<a href="concepts-6.html">step 12</a>).</p>
+<p>A <strong>reset</strong> returns a qubit to |0⟩: measure it, and if it reads 1, flip it with an X. The qubit can then be reused for something else, which saves qubits. <strong>Feed-forward</strong>, also called a dynamic circuit, means the result of a measurement decides which gates come next, all within the same run. In Qiskit it's written with a block such as <span class="ket">with qc.if_test((c, 1)): qc.x(1)</span>, which applies X to qubit 1 only if bit c is 1.</p>
+<p>The hard part on hardware is speed. The result has to be read, sent to the control electronics, processed and turned into the next pulse before the other qubits lose their state.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Couldn't you replace feed-forward with an ordinary controlled gate?</p><p>In principle, yes. A rule called the deferred measurement principle says any gate controlled by a measured bit can be swapped for a quantum-controlled gate, with the measurement moved to the end. Feed-forward saves qubits and gates, and error correction can't wait until the end.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does measuring one qubit disturb its neighbours?</p><p>It shouldn't, unless they're entangled. In practice, measurement can leak a little noise into nearby qubits, which hardware teams work hard to reduce.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Can a qubit be reset without being measured?</p><p>Some machines can actively pump a qubit back to 0 with a sequence of pulses. Either way, the qubit's old state is erased, which is the one non-reversible step besides measurement.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>On superconducting machines, measuring a qubit and acting on the result takes on the order of a microsecond, a small slice of the roughly 100 µs a qubit keeps its state.</p></aside>
+<figure data-drawing="fig-37" data-scene="room" id="fig-37"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="view" data-label="A dynamic circuit: H on q0, measure q0 into bit c, X on q1 only if c is 1, then reset q0." id="f37-c"></div><div class="fig-row two">
+<div class="view" data-label="Bloch sphere for q0." id="f37-q0"></div>
+<div class="view" data-label="Bloch sphere for q1." id="f37-q1"></div>
+</div></div></div></div></div><div class="ctrl">
+
+<button data-act="run" type="button">Run once</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>A dynamic circuit: H on q0, measure q0 into bit c, X on q1 only if c is 1, then reset q0.</li><li>H on q0: an even mix.</li><li>Measure q0 in the middle of the circuit… q0 read 1, so bit c = 1.</li><li>c = 1, so the X on q1 runs: q1 flips to 1.</li><li>Reset q0: it reads 1, so an X flips it back to 0.</li><li>Done: q0 is back at 0 and ready for reuse, and q1 holds the result (1).</li><li>H on q0: an even mix.</li><li>Measure q0 in the middle of the circuit… q0 read 0, so bit c = 0.</li><li>c = 0, so the X on q1 is skipped.</li><li>Reset q0: it already reads 0, so nothing to do.</li><li>Done: q0 is back at 0 and ready for reuse, and q1 holds the result (0).</li><li>Worked example: suppose the mid-circuit measurement reads 1.</li><li>H on q0: an even mix.</li><li>Measure q0 in the middle of the circuit… q0 read 1, so bit c = 1.</li><li>c = 1, so the X on q1 runs: q1 flips to 1.</li><li>Reset q0: it reads 1, so an X flips it back to 0.</li><li>Done: q0 is back at 0 and ready for reuse, and q1 holds the result (1).</li></ol><p class="drag-hint">Drag either sphere to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> q0 becomes an even mix and is measured halfway through, landing at 0 or 1 at random. The next box only acts if that result was 1: then q1's arrow flips, so q1 always ends up matching q0's result. Finally the reset puts q0 back at |0⟩, ready for reuse, whatever it read.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Suppose the mid-circuit measurement of q0 reads 1.</p>
+<ol>
+<li>H then measure: q0 reads 1 (this happens half the time) and is now |1⟩. The bit c holds 1.</li>
+<li>The X on q1 is conditioned on c = 1, so it runs: q1 goes from |0⟩ to |1⟩.</li>
+<li>Reset q0: it reads 1, so an X flips it back to |0⟩. Final state: q0 = 0, q1 = 1, and q0 is free to use again.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>If the mid-circuit measurement reads 0, what happens to q1?</p><details><summary class="tag">Show answer</summary><p>Nothing. The conditional X doesn't run, so q1 stays at 0, which again matches q0's result.</p></details></li>
+<li><p>Why does teleportation need feed-forward?</p><details><summary class="tag">Show answer</summary><p>The receiver's correction depends on the sender's two measurement results. Until the right correction is applied, the receiver's qubit isn't in the teleported state (<a href="concepts-33.html">step 39</a>).</p></details></li>
+</ol>
+</div>
+<div class="recap">
+<p class="label">Let me get this straight</p>
+<ol>
+<li>Circuit diagrams: one wire per qubit, time left to right, boxes for gates, dots for controls, meters for measurements.</li>
+<li>One-qubit gates plus CNOT are universal; so are H, T and CNOT, approximately. Without T, circuits are easy to simulate.</li>
+<li>Depth counts layers; deeper circuits pick up more noise.</li>
+<li>Transpilers rewrite circuits into each chip's native gates and add SWAPs for qubits that aren't neighbours.</li>
+<li>Dynamic circuits can measure mid-way, reset qubits and choose later gates from results.</li>
+</ol>
+</div>

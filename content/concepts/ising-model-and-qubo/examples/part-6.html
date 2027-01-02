@@ -1,0 +1,53 @@
+---
+title: Bits, and the QUBO energy
+drawings: ising/kit ising/q1
+---
+
+<h2>Worked example 1 · Two bits that dislike being on together</h2>
+<p class="given"><span class="gk">Given</span> two bits with the table Q₁₁ = −1, Q₁₂ = 2, Q₂₂ = −1, and 0 below the diagonal. <span class="gk">Find</span> the energy of all 4 patterns and the best one.</p>
+<figure data-drawing="fig-Q1-e1" id="fig-Q1-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 260" role="img" aria-label="A 2 by 2 table with minus 1, 2, 0 and minus 1, with the bits along the top and the side. The patterns 00, 10, 01 and 11 light up their boxes in turn, and a bar chart on the right fills in the energies 0, minus 1, minus 1 and 0."><g id="Q1e1-g"></g></svg><div class="live"><b id="Q1e1-r1"></b> <span id="Q1e1-r2"></span> </div>
+<ol class="script" hidden><li><b>A 2-bit table, Q₁₁ = −1, Q₁₂ = 2, Q₂₂ = −1.</b> The box below the diagonal holds 0. Which pattern of two bits has the lowest energy?</li><li><b>Read the table.</b> Q₁₁ = −1 and Q₂₂ = −1 on the diagonal are single costs. Q₁₂ = 2 above it is the pair cost.</li><li><b>Write the energy.</b> E = −x₁ − x₂ + 2x₁x₂, with a plus sign in front of the pair term.</li><li><b>00 gives E = 0.</b> No bit is on, so no box is lit and nothing is paid.</li><li><b>10 gives E = −1.</b> Only box (1, 1) is lit. Bit 1 alone earns −1.</li><li><b>01 gives E = −1.</b> Only box (2, 2) is lit. Bit 2 alone earns −1.</li><li><b>11 gives E = −1 − 1 + 2 = 0.</b> All four boxes are lit. The pair cost +2 cancels the two rewards, and the box below adds 0.</li><li><b>The lowest energy is −1, at 10 and at 01.</b> Each bit alone earns −1, and switching on both adds the pair cost +2, so exactly one bit on is best.</li></ol>
+</figure>
+<ol class="work" id="Q1-ex1-w">
+<li>Read the table. Q₁₁ = −1 and Q₂₂ = −1 on the diagonal are single costs, and Q₁₂ = 2 above it is the pair cost.</li>
+<li>Write the energy, E = −x₁ − x₂ + 2x₁x₂.</li>
+<li>00 gives E = 0 + 0 + 0 = 0. No box counts.</li>
+<li>10 gives E = −1 + 0 + 0 = −1. Only box (1, 1) counts.</li>
+<li>01 gives E = 0 − 1 + 0 = −1. Only box (2, 2) counts.</li>
+<li>11 gives E = −1 − 1 + 2 = 0. All four boxes count, and the one below the diagonal adds 0.</li>
+<li>The lowest energy is −1, at 10 and at 01. Each bit alone earns −1, and switching on both adds the pair cost +2.</li>
+</ol>
+<p class="answer"><b>Answer</b> E(00) = 0, E(10) = −1, E(01) = −1 and E(11) = 0. The best is to switch on exactly one bit.</p>
+<h2>Worked example 2 · Three bits, all 8 patterns</h2>
+<p class="given"><span class="gk">Given</span> 3 bits with single costs Q₁₁ = −2, Q₂₂ = −1, Q₃₃ = −3 and pair costs Q₁₂ = 3, Q₁₃ = 1, Q₂₃ = 2. <span class="gk">Find</span> the energy of all 8 patterns and the best one.</p>
+<figure data-drawing="fig-Q1-e2" id="fig-Q1-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 280" role="img" aria-label="The 3 by 3 table on the left lights up its boxes for each pattern in turn, and a bar chart on the right fills in the 8 energies, 0, minus 2, minus 1, minus 3, 0, minus 4, minus 2 and 0. The pattern 101 is marked lowest at minus 4."><g id="Q1e2-g"></g></svg><div class="live"><b id="Q1e2-r1"></b> <span id="Q1e2-r2"></span> </div>
+<ol class="script" hidden><li><b>3 bits with the table of costs Q.</b> Diagonal −2, −1, −3 and above it 3, 1, 2. Which of the 8 patterns is lowest?</li><li><b>Write E from the table.</b> E = −2x₁ − x₂ − 3x₃ + 3x₁x₂ + x₁x₃ + 2x₂x₃, with a plus sign in front of every pair term.</li><li><b>000 has nothing on, so E = 0.</b> No box is lit.</li><li><b>One bit on, only its own cost counts.</b> 100 → −2, 010 → −1, 001 → −3. Only one diagonal box is lit each time.</li><li><b>110 → −2 − 1 + 3 = 0.</b> Boxes (1, 1), (1, 2), (2, 1), (2, 2) are lit, and (2, 1) holds 0. The pair cost 3 cancels both rewards.</li><li><b>101 → −2 − 3 + 1 = −4.</b> Boxes (1, 1), (1, 3), (3, 1), (3, 3) are lit, and (3, 1) holds 0. The pair cost between bits 1 and 3 is only 1.</li><li><b>011 → −1 − 3 + 2 = −2.</b> Boxes (2, 2), (2, 3), (3, 2), (3, 3) are lit, and (3, 2) holds 0.</li><li><b>111 → −2 − 1 − 3 + 3 + 1 + 2 = 0.</b> All 9 boxes are lit, and the 3 below the diagonal hold 0. The three pair costs add up to 6 and cancel the rewards.</li><li><b>The lowest is 101 at −4.</b> Bits 1 and 3 have big rewards and the smallest pair cost between them.</li></ol>
+</figure>
+<ol class="work" id="Q1-ex2-w">
+<li>Write the energy from the table, E = −2x₁ − x₂ − 3x₃ + 3x₁x₂ + x₁x₃ + 2x₂x₃.</li>
+<li>000 has nothing on, so E = 0.</li>
+<li>With one bit on, only its own cost counts, so 100 → −2, 010 → −1 and 001 → −3.</li>
+<li>110 → −2 − 1 + 3 = 0.</li>
+<li>101 → −2 − 3 + 1 = −4.</li>
+<li>011 → −1 − 3 + 2 = −2.</li>
+<li>111 → −2 − 1 − 3 + 3 + 1 + 2 = 0.</li>
+<li>The lowest is 101 at −4. Bits 1 and 3 have big rewards and the smallest pair cost between them.</li>
+</ol>
+<p class="answer"><b>Answer</b> 000 → 0, 100 → −2, 010 → −1, 001 → −3, 110 → 0, 101 → −4, 011 → −2 and 111 → 0. The best pattern is 101, at −4.</p>
+<h2>Worked example 3 · x<sup>T</sup>Qx by picking boxes</h2>
+<p class="given"><span class="gk">Given</span> the table Q of worked example 2 and the pattern x = (1, 0, 1). <span class="gk">Find</span> x<sup>T</sup>Qx by crossing out rows and columns, and check it with formula (6).</p>
+<figure data-drawing="fig-Q1-e3" id="fig-Q1-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 260" role="img" aria-label="The table Q with the bits 1, 0, 1 along the top and down the side. Row 2 and column 2 are crossed out. The four boxes left, minus 2, 1, 0 and minus 3, add up to minus 4, which matches the formula."><g id="Q1e3-g"></g></svg><div class="live"><b id="Q1e3-r1"></b> <span id="Q1e3-r2"></span> </div>
+<ol class="script" hidden><li><b>The table Q from worked example 2, and x = (1, 0, 1).</b> xᵀQx asks for every box times its row bit and its column bit.</li><li><b>Write the bits along the top and down the side.</b> Row 1 and column 1 get the bit x₁, and so on for 2 and 3.</li><li><b>Row 2 has x₂ = 0. Cross it out.</b> Every box in row 2 is multiplied by x₂ = 0, so the whole row adds 0.</li><li><b>Column 2 has x₂ = 0 too. Cross it out.</b> Every box in column 2 is multiplied by x₂ = 0 as well.</li><li><b>Four boxes are left.</b> Boxes (1, 1), (1, 3), (3, 1), (3, 3) hold −2, 1, 0, −3.</li><li><b>Add them, −2 + 1 + 0 − 3 = −4.</b> The box below the diagonal holds 0, so it changes nothing.</li><li><b>Check with formula (6), −2 − 3 + 1 = −4 ✔</b> Q₁₁ + Q₃₃ + Q₁₃ = −2 − 3 + 1 = −4, the same energy, and the lowest of the 8 patterns.</li></ol>
+</figure>
+<ol class="work" id="Q1-ex3-w">
+<li>Write the bits 1, 0, 1 along the top for the columns and down the side for the rows.</li>
+<li>Row 2 has the bit x₂ = 0, so every box in row 2 is multiplied by 0. Cross it out.</li>
+<li>Column 2 has the bit x₂ = 0 too. Cross it out.</li>
+<li>Four boxes are left, (1, 1), (1, 3), (3, 1) and (3, 3). They hold −2, 1, 0 and −3.</li>
+<li>Add them, −2 + 1 + 0 − 3 = −4.</li>
+<li>Check with (6), E(101) = Q₁₁ + Q₃₃ + Q₁₃ = −2 − 3 + 1 = −4 ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> x<sup>T</sup>Qx = −4 for x = 101. It matches formula (6), and it is the lowest of the 8 patterns in worked example 2.</p>

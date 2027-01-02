@@ -1,0 +1,32 @@
+---
+title: What a reading does on the sphere
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A state at θ = 120° gets a plain reading. Find P(0).</p>
+<details><summary class="tag">Show solution</summary><ol><li>γ = 120°, so P(0) = cos² 60° = 0.25.</li><li>Check with (4): (1 + cos 120°) ÷ 2 = (1 − 0.5) ÷ 2 = 0.25 ✔</li></ol><p><span class="gk">Answer</span> 25%.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>The arrow is at (0.6, 0, 0.8). Find the chance of +1 along n = (0.8, 0, 0.6).</p>
+<details><summary class="tag">Show solution</summary><ol><li>r · n = 0.6 × 0.8 + 0 + 0.8 × 0.6 = 0.96.</li><li>By (4), P(+1) = (1 + 0.96) ÷ 2 = 0.98.</li></ol><p><span class="gk">Answer</span> 98%: the arrow and n are only about 16° apart.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>|+i⟩ is read along X, and then along Y. Find both chances.</p>
+<details><summary class="tag">Show solution</summary><ol><li>Along X: γ between (0, 1, 0) and (1, 0, 0) is 90°, so P(+1) = 0.5. The arrow jumps to (1, 0, 0) or (−1, 0, 0).</li><li>Along Y: either way the arrow is now at right angles to Y, so P(+1) = 0.5.</li></ol><p><span class="gk">Answer</span> 50% and then 50%. Before the X reading, |+i⟩ would have given +1 along Y every time.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Is a reading along −n a different reading from one along n?</p>
+<details><summary class="tag">Show solution</summary><p>No. It has the same two end points with the labels swapped: P(+ along −n) = (1 + r · (−n)) ÷ 2 = (1 − r · n) ÷ 2 = P(− along n). After it, the arrow is at the same two places, ±n.</p>
+</details></li>
+</ol>
+<aside class="remember"><p class="label">Remember</p>
+<ul>
+<li>A reading along n gives +1 with chance cos²(γ/2) = (1 + r · n) ÷ 2, where γ is the angle between the arrow and n.</li>
+<li>After the reading the arrow jumps to +n or −n. Reading along n again repeats the result.</li>
+<li>Reading along a direction at right angles afterwards gives 50/50: the reading erased what it did not ask about.</li>
+<li>The size of the overlap of two states is cos(γ/2), half the angle between their points.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Using cos² γ instead of cos²(γ/2). At γ = 90° the chance is 0.5, not 0.</li>
+<li>Thinking a reading only reveals the state. It also changes it to the result.</li>
+</ul></aside>

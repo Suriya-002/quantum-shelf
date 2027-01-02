@@ -1,0 +1,103 @@
+---
+title: Deriving f = (c ÷ 2L) × √(n<sub>x</sub>² + n<sub>y</sub>² + n<sub>z</sub>²)
+lesson: Which waves fit in a real box?
+drawings: blackbody/kit blackbody/l5
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip odd big"><span><i>f</i> = <span class="fr"><span><i>c</i></span><span>2<i>L</i></span></span> × <span class="sq"><span><i>n</i><sub>x</sub>² + <i>n</i><sub>y</sub>² + <i>n</i><sub>z</sub>²</span></span></span></div>
+<p class="label">On the board</p>
+<p>We start from Lesson 4's rule along one direction, λ = 2L ÷ n, and from Pythagoras. We do a flat box first, then the real box.</p>
+<h2 class="heads">Part A · A slanted wave in a flat square box</h2>
+<h2>Step 1 · A wave can run at a slant</h2>
+<p>Between two walls a wave runs straight across. In a box it can also run at a slant. A slanted wave still has crests, the tops of its humps, and they now lie along straight lines that we call crest lines. Neighboring crest lines are λ apart, measured straight across from one to the next, in the direction the wave travels.</p>
+<figure data-drawing="fig-L5-s1" id="fig-L5-s1"><p class="fig-tag">Picture for step 1</p>
+<svg viewBox="0 0 680 236" role="img" aria-label="Crest lines of a wave move across a box. First they stand upright and move straight across, then they tilt to a slant. The gap between neighboring crest lines, measured along the direction of travel, is one wavelength."><g id="L5s1-g"></g></svg><div class="live"><b id="L5s1-r1"></b> <span id="L5s1-r2"></span> </div>
+<ol class="script" hidden><li><b>Between two walls a wave runs straight across.</b> Its crest lines stand upright and move to the right, as in Lesson 4.</li><li><b>In a box a wave can also run at a slant.</b> Its crest lines tilt. The orange arrow shows the way it travels.</li><li><b>The crest lines are λ apart, measured straight across them.</b> Straight across means along the direction of travel, at right angles to the crest lines.</li></ol>
+</figure>
+<h2>Step 2 · Along the bottom wall the crests are farther apart</h2>
+<p>Walk along the bottom wall and mark where each crest line crosses it. The crest lines meet the wall at a slant, so the marks are farther apart than λ, the way a loaf cut at a slant gives longer slices. Call that spacing λ<sub>x</sub>.</p>
+<p>The picture shows a right triangle. Its longest side is λ<sub>x</sub>, along the wall. Another side is λ, straight across to the next crest line. The angle between them is θ, the angle between the wall and the direction the wave travels. Cosine is the side next to the angle divided by the longest side (Toolkit A3), so cos θ = λ ÷ λ<sub>x</sub>. Multiply both sides by λ<sub>x</sub>, then divide both sides by cos θ.</p>
+<div class="slip" id="r-1"><span><i>λ</i><sub>x</sub> = <span class="fr"><span><i>λ</i></span><span>cos <i>θ</i></span></span></span><b>(1)</b></div>
+<figure data-drawing="fig-L5-s2" id="fig-L5-s2"><p class="fig-tag">Picture for steps 2 and 3</p>
+<svg viewBox="0 0 680 300" role="img" aria-label="Slanted crest lines near the corner of a box. One crest line cuts the bottom wall and the side wall. A line from the corner straight across to that crest line has length lambda. Two right triangles show that the spacing along the bottom wall is lambda over cos theta and the spacing up the side wall is lambda over sin theta."><g id="L5s2-g"></g></svg><div class="ctrl"><label for="L5s2-t">Slant angle θ</label><input id="L5s2-t" max="70" min="20" step="1" type="range" value="35"/><output for="L5s2-t" id="L5s2-to">35°</output></div><div class="live"><b id="L5s2-r1"></b> <span id="L5s2-r2"></span> </div>
+<ol class="script" hidden><li>Slanted crest lines near the corner of a box.</li><li><b>θ = 67°, so along the bottom wall λ<sub>x</sub> = λ ÷ cos 67° = λ ÷ 0.391 = 2.56 λ.</b> Up the side wall λ<sub>y</sub> = λ ÷ sin 67° = λ ÷ 0.921 = 1.09 λ. Both are longer than λ.</li><li><b>θ = 23°, so along the bottom wall λ<sub>x</sub> = λ ÷ cos 23° = λ ÷ 0.921 = 1.09 λ.</b> Up the side wall λ<sub>y</sub> = λ ÷ sin 23° = λ ÷ 0.391 = 2.56 λ. Both are longer than λ.</li></ol>
+</figure>
+<h2>Step 3 · The same up the side wall</h2>
+<p>Do the same on the side wall. The crest lines cross it λ<sub>y</sub> apart. In the second triangle of the picture, the angle at the corner is 90° − θ, and the right angle sits where λ meets the crest line. The three angles of a triangle add up to 180°, so the angle at the top is 180° − 90° − (90° − θ) = θ. The side λ is opposite that angle, and sine is the opposite side divided by the longest side, so sin θ = λ ÷ λ<sub>y</sub>.</p>
+<div class="slip odd" id="r-2"><span><i>λ</i><sub>y</sub> = <span class="fr"><span><i>λ</i></span><span>sin <i>θ</i></span></span></span><b>(2)</b></div>
+<h2>Step 4 · Lesson 4's rule holds along each wall</h2>
+<p>The slanted wave bounces off every wall, and the bounces add up to a standing pattern, as in Lesson 4. The pattern is four copies of the slanted wave, running up-right, up-left, down-right and down-left. Each copy has crests λ<sub>x</sub> apart along any line parallel to the bottom wall, so their sum does too.</p>
+<p>Now walk along x, parallel to the bottom wall. The pattern you meet goes up and down with crests λ<sub>x</sub> apart, so its humps are λ<sub>x</sub> ÷ 2 long. The left and right walls are metal, so they are zero points. So the gap L must hold a whole number n<sub>x</sub> of these humps, which is Lesson 4's rule with λ<sub>x</sub> in place of λ. Walking along y, parallel to the side wall, gives the same with a whole number n<sub>y</sub>.</p>
+<div class="slip" id="r-3"><span><i>λ</i><sub>x</sub> = <span class="fr"><span>2<i>L</i></span><span><i>n</i><sub>x</sub></span></span>&nbsp;&nbsp; and &nbsp;&nbsp;<i>λ</i><sub>y</sub> = <span class="fr"><span>2<i>L</i></span><span><i>n</i><sub>y</sub></span></span></span><b>(3)</b></div>
+<figure data-drawing="fig-L5-s4" id="fig-L5-s4"><p class="fig-tag">Picture for step 4</p>
+<svg viewBox="0 0 680 300" role="img" aria-label="A square box holds a pattern with 3 humps along x and 2 humps along y. Graphs of the pattern along a line in the x direction and along a line in the y direction show 3 and 2 humps, each pinned to zero at the walls."><g id="L5s4-g"></g></svg><div class="live"><b id="L5s4-r1">Along x the pattern has 3 humps, and along y 2 humps.</b> <span id="L5s4-r2">Each walk ends on zero at a metal wall, so λ<sub>x</sub> = 2L ÷ 3 and λ<sub>y</sub> = 2L ÷ 2.</span> </div>
+<ol class="script" hidden><li>A square box holds a pattern with 3 humps along x and 2 humps along y.</li><li>Graphs of the pattern along a line in the x direction and along a line in the y direction show 3 and 2 humps, each pinned to zero at the walls. <b>Along x the pattern has 3 humps, and along y 2 humps.</b> Each walk ends on zero at a metal wall, so λ<sub>x</sub> = 2L ÷ 3 and λ<sub>y</sub> = 2L ÷ 2.</li></ol>
+</figure>
+<h2>Step 5 · Find cos θ and sin θ</h2>
+<p>From Step 2, cos θ = λ ÷ λ<sub>x</sub>. Put in λ<sub>x</sub> = 2L ÷ n<sub>x</sub> from (3). Dividing by a fraction is the same as multiplying by it turned upside down (Lesson 4, Step 7).</p>
+<div class="slip odd"><span>cos <i>θ</i> = <i>λ</i> ÷ <span class="fr"><span>2<i>L</i></span><span><i>n</i><sub>x</sub></span></span> = <span class="fr"><span><i>n</i><sub>x</sub> <i>λ</i></span><span>2<i>L</i></span></span></span></div>
+<p>Step 3 and λ<sub>y</sub> = 2L ÷ n<sub>y</sub> give sin θ in the same way. Together,</p>
+<div class="slip" id="r-4"><span>cos <i>θ</i> = <span class="fr"><span><i>n</i><sub>x</sub> <i>λ</i></span><span>2<i>L</i></span></span>&nbsp;&nbsp; and &nbsp;&nbsp;sin <i>θ</i> = <span class="fr"><span><i>n</i><sub>y</sub> <i>λ</i></span><span>2<i>L</i></span></span></span><b>(4)</b></div>
+<h2>Step 6 · Use cos²θ + sin²θ = 1</h2>
+<p>Toolkit A3 showed that cos²θ + sin²θ = 1 for every angle. Square both parts of (4) and add them. Squaring a fraction squares its top and its bottom, and (2L)² = 2L × 2L = 4L² (Toolkit A2).</p>
+<div class="slip odd"><span><span class="fr"><span><i>n</i><sub>x</sub>² <i>λ</i>²</span><span>4<i>L</i>²</span></span> + <span class="fr"><span><i>n</i><sub>y</sub>² <i>λ</i>²</span><span>4<i>L</i>²</span></span> = 1</span></div>
+<p>Both parts contain λ² ÷ 4L², which is (λ ÷ 2L)². Take it out as a common factor, the way 3 × 5 + 3 × 7 = 3 × (5 + 7) = 3 × 12.</p>
+<div class="slip" id="r-5"><span><span class="br">(</span><span class="fr"><span><i>λ</i></span><span>2<i>L</i></span></span><span class="br">)</span>² × (<i>n</i><sub>x</sub>² + <i>n</i><sub>y</sub>²) = 1</span><b>(5)</b></div>
+<h2>Step 7 · Get λ by itself</h2>
+<p>Divide both sides of (5) by (n<sub>x</sub>² + n<sub>y</sub>²). Then take the square root of both sides. A square root of a fraction is the root of its top over the root of its bottom, as √(1 ÷ 9) = 1 ÷ 3, so the root of 1 ÷ (n<sub>x</sub>² + n<sub>y</sub>²) is 1 ÷ √(n<sub>x</sub>² + n<sub>y</sub>²). Then multiply both sides by 2L.</p>
+<div class="slip odd"><span><span class="br">(</span><span class="fr"><span><i>λ</i></span><span>2<i>L</i></span></span><span class="br">)</span>² = <span class="fr"><span>1</span><span><i>n</i><sub>x</sub>² + <i>n</i><sub>y</sub>²</span></span></span></div>
+<div class="slip"><span><span class="fr"><span><i>λ</i></span><span>2<i>L</i></span></span> = <span class="fr"><span>1</span><span><span class="sq"><span><i>n</i><sub>x</sub>² + <i>n</i><sub>y</sub>²</span></span></span></span></span></div>
+<div class="slip odd" id="r-6"><span><i>λ</i> = <span class="fr"><span>2<i>L</i></span><span><span class="sq"><span><i>n</i><sub>x</sub>² + <i>n</i><sub>y</sub>²</span></span></span></span></span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> In a 1 m square box, n<sub>x</sub> = n<sub>y</sub> = 1 gives λ = 2 ÷ √2 = 2 ÷ 1.414 = 1.414 m.</p>
+<h2>Step 8 · Turn λ into f</h2>
+<p>Lesson 3 gave f = c ÷ λ. Put in (6) and divide by the fraction by turning it upside down.</p>
+<div class="slip"><span><i>f</i> = <i>c</i> ÷ <span class="fr"><span>2<i>L</i></span><span><span class="sq"><span><i>n</i><sub>x</sub>² + <i>n</i><sub>y</sub>²</span></span></span></span></span></div>
+<div class="slip odd" id="r-7"><span><i>f</i> = <span class="fr"><span><i>c</i></span><span>2<i>L</i></span></span> × <span class="sq"><span><i>n</i><sub>x</sub>² + <i>n</i><sub>y</sub>²</span></span></span><b>(7)</b></div>
+<p class="chk"><b>Check with numbers.</b> In a 1 m square box c ÷ 2L = 150 MHz, so (1, 1) gives f = 150 × 1.414 = 212 MHz. That is higher than 150 MHz, the lowest wave between Lesson 4's two walls 1 m apart.</p>
+<p>Here is a neat way to see (7). Mark every pattern as a dot on a grid of whole numbers, at n<sub>x</sub> across and n<sub>y</sub> up. By Pythagoras, √(n<sub>x</sub>² + n<sub>y</sub>²) is the dot's distance from the corner. So the frequency is c ÷ 2L times that distance.</p>
+<figure data-drawing="fig-L5-s8" id="fig-L5-s8"><p class="fig-tag">Picture for step 8</p>
+<svg viewBox="0 0 680 300" role="img" aria-label="A grid of dots, one for each pair of whole numbers. An arrow runs from the corner to one dot, and its length times 150 megahertz is that pattern's frequency, shown on a scale. Dots on the same quarter circle have the same frequency."><g id="L5s8-g"></g></svg><div class="live"><b id="L5s8-r1"></b> <span id="L5s8-r2"></span> </div>
+<ol class="script" hidden><li><b>(1, 1) is √(1² + 1²) = 1.414 from the corner, so f = 150 MHz × 1.414 = 212 MHz.</b> Every pattern is a dot. Its frequency is 150 MHz times its distance from the corner.</li><li><b>(2, 1) is √(2² + 1²) = 2.236 from the corner, so f = 150 MHz × 2.236 = 335 MHz.</b> Farther from the corner means a higher frequency.</li><li><b>(2, 2) is √(2² + 2²) = 2.828 from the corner, so f = 150 MHz × 2.828 = 424 MHz.</b> Two humps each way, still on the grid of whole numbers.</li><li><b>(3, 4) is √(3² + 4²) = 5.000 from the corner, so f = 150 MHz × 5.000 = 750 MHz.</b> Look at the dashed quarter circle through this dot.</li><li><b>(4, 3) is √(4² + 3²) = 5.000 from the corner, so f = 150 MHz × 5.000 = 750 MHz.</b> The same distance as (3, 4), so the same frequency. Dots on one quarter circle share a frequency.</li><li><b>(6, 1) is √(6² + 1²) = 6.083 from the corner, so f = 150 MHz × 6.083 = 912 MHz.</b> Lesson 6 counts the waves by counting the dots inside quarter circles like these.</li></ol>
+</figure>
+<h2 class="heads">Part B · A real box, with three directions</h2>
+<h2>Step 9 · Three edges, three angles</h2>
+<p>In a cube the direction of travel makes three angles, α, β and γ, with the three edges x, y and z. Step 2's triangle works along each edge, and Step 4's rule works along each edge, so λ<sub>x</sub> = λ ÷ cos α = 2L ÷ n<sub>x</sub>, and the same for y and z. Turned around as in Step 5, this gives the three cosines.</p>
+<div class="slip"><span>cos <i>α</i> = <span class="fr"><span><i>n</i><sub>x</sub> <i>λ</i></span><span>2<i>L</i></span></span>,&nbsp;&nbsp; cos <i>β</i> = <span class="fr"><span><i>n</i><sub>y</sub> <i>λ</i></span><span>2<i>L</i></span></span></span></div>
+<div class="slip odd" id="r-8"><span>cos <i>γ</i> = <span class="fr"><span><i>n</i><sub>z</sub> <i>λ</i></span><span>2<i>L</i></span></span></span><b>(8)</b></div>
+<p>In the flat box of Part A, β = 90° − θ, and cos(90° − θ) = sin θ (in a right triangle, the side next to the angle 90° − θ is the side opposite θ), so this matches (4).</p>
+<h2>Step 10 · The 3D arrow rule</h2>
+<p>Picture an arrow of length 1 pointing the way the wave travels. Its parts along the three edges are cos α, cos β and cos γ, and 3D Pythagoras (Toolkit A3) says cos²α + cos²β + cos²γ = 1. Put in (8) and take out the common factor (λ ÷ 2L)², exactly as in Step 6.</p>
+<div class="slip" id="r-9"><span><span class="br">(</span><span class="fr"><span><i>λ</i></span><span>2<i>L</i></span></span><span class="br">)</span>² × (<i>n</i><sub>x</sub>² + <i>n</i><sub>y</sub>² + <i>n</i><sub>z</sub>²) = 1</span><b>(9)</b></div>
+<figure data-drawing="fig-L5-s10" id="fig-L5-s10"><p class="fig-tag">Picture for step 10</p>
+<svg viewBox="0 0 680 300" role="img" aria-label="An arrow of length 1 turns slowly inside three axes. Its parts along the x, y and z axes are drawn in three colors, and the sum of their squares always comes to 1."><g id="L5s10-g"></g></svg><div class="live"><b id="L5s10-r1"></b> <span id="L5s10-r2"></span> </div>
+<ol class="script" hidden><li>An arrow of length 1 turns slowly inside three axes. Its parts along the x, y and z axes are drawn in three colors, and the sum of their squares always comes to 1. <b>cos α = 0.50, cos β = 0.50, cos γ = 0.71</b> 0.50² + 0.50² + 0.71² = 0.25 + 0.25 + 0.50 = 1.00, whichever way the arrow points.</li><li><b>cos α = 0.35, cos β = 0.84, cos γ = 0.42</b> 0.35² + 0.84² + 0.42² = 0.12 + 0.70 + 0.18 = 1.00, whichever way the arrow points.</li><li><b>cos α = 0.32, cos β = 0.38, cos γ = 0.87</b> 0.32² + 0.38² + 0.87² = 0.10 + 0.14 + 0.75 = 1.00, whichever way the arrow points.</li><li><b>cos α = 0.73, cos β = 0.53, cos γ = 0.43</b> 0.73² + 0.53² + 0.43² = 0.53 + 0.28 + 0.18 = 1.00, whichever way the arrow points.</li></ol>
+</figure>
+<h2>Step 11 · Solve exactly as before</h2>
+<p>Steps 7 and 8 work the same with three numbers under the square root. Divide, take the square root, multiply by 2L, then use f = c ÷ λ.</p>
+<div class="slip odd" id="r-10"><span><i>λ</i> = <span class="fr"><span>2<i>L</i></span><span><span class="sq"><span><i>n</i><sub>x</sub>² + <i>n</i><sub>y</sub>² + <i>n</i><sub>z</sub>²</span></span></span></span></span><b>(10)</b></div>
+<div class="slip big" id="r-11"><span><i>f</i> = <span class="fr"><span><i>c</i></span><span>2<i>L</i></span></span> × <span class="sq"><span><i>n</i><sub>x</sub>² + <i>n</i><sub>y</sub>² + <i>n</i><sub>z</sub>²</span></span></span><b>(11)</b></div>
+<h2>Step 12 · Check that it makes sense</h2>
+<ul>
+<li>Units. c ÷ 2L is in (m/s) ÷ m = Hz, and the square root of counts has no unit, so f is in hertz ✔</li>
+<li>Straight across. If the wave runs straight along x, its parts along y and z vanish, n<sub>y</sub> = n<sub>z</sub> = 0, and √(n<sub>x</sub>²) = n<sub>x</sub> gives back Lesson 4's f = n<sub>x</sub> × c ÷ 2L ✔ That works between two plain walls. Inside a closed box the side walls rule it out, as the doubt below explains.</li>
+<li>Every pattern is a dot on a 3D grid of whole numbers, and its frequency is c ÷ 2L times the dot's distance from the corner. Different dots at the same distance share a frequency.</li>
+</ul>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip big"><span><i>f</i> = <span class="fr"><span><i>c</i></span><span>2<i>L</i></span></span> × <span class="sq"><span><i>n</i><sub>x</sub>² + <i>n</i><sub>y</sub>² + <i>n</i><sub>z</sub>²</span></span></span></div>
+<div class="slip odd"><span><i>λ</i> = <span class="fr"><span>2<i>L</i></span><span><span class="sq"><span><i>n</i><sub>x</sub>² + <i>n</i><sub>y</sub>² + <i>n</i><sub>z</sub>²</span></span></span></span></span></div>
+<p>n<sub>x</sub>, n<sub>y</sub> and n<sub>z</sub> are whole numbers 0, 1, 2, …, at most one of them 0 for light. For a 1 m cube, c ÷ 2L = 150 MHz.</p>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>f</i></td><td>frequency of the pattern</td><td>Hz</td></tr>
+<tr><td><i>c</i></td><td>speed of light, 3.00 × 10⁸</td><td>m/s</td></tr>
+<tr><td><i>L</i></td><td>side of the cube</td><td>m</td></tr>
+<tr><td><i>n</i><sub>x</sub>, <i>n</i><sub>y</sub>, <i>n</i><sub>z</sub></td><td>humps along the x, y and z edges</td><td>none</td></tr>
+<tr><td><i>λ</i></td><td>wavelength, measured along the direction of travel</td><td>m</td></tr>
+<tr><td><i>θ</i></td><td>in a flat box, the angle between the bottom wall and the direction of travel</td><td>degrees</td></tr>
+</tbody>
+</table></div>
+</aside>

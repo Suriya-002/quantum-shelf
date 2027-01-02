@@ -1,0 +1,73 @@
+---
+title: How the relative phase sets the reading
+lesson: What a phase is, and why it matters
+drawings: bloch
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip big"><span><i>H</i> = <span class="fr"><span>1</span><span><span class="sq"><span>2</span></span></span></span><span class="br">[</span>1, 1; 1, −1<span class="br">]</span>&nbsp;&nbsp;&nbsp; <i>P</i>(0 after <i>H</i>) = <span class="fr"><span>1 + cos <i>φ</i></span><span>2</span></span></span></div>
+<p class="label">On the board</p>
+<p>We start from the two numbers of a state, written in size-and-angle form, and follow them through the H gate. Every step makes one small move.</p>
+<h2>Step 1 · Two angles and their gap</h2>
+<p>Write each number in size-and-angle form, α = |α| e<sup>iγ</sup> and β = |β| e<sup>iδ</sup>, where γ (gamma) and δ (delta) are their angles. The relative phase is the gap between the angles. We call it φ.</p>
+<div class="slip" id="r-1"><span><i>φ</i> = <i>δ</i> − <i>γ</i></span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> For 0.6|0⟩ + 0.8<i>i</i>|1⟩, γ = 0° and δ = 90°, so φ = 90°. For 0.6<i>i</i>|0⟩ − 0.8|1⟩, γ = 90° and δ = 180°, so φ = 90° again ✔</p>
+<h2>Step 2 · A global phase changes no chance</h2>
+<p>Multiply both numbers by the same e<sup>iλ</sup> (lambda). By rule (8) of the last topic, sizes multiply, and the size of e<sup>iλ</sup> is 1. So every size stays the same, and so does every chance. Both angles grow by λ, so the gap (1) stays the same too.</p>
+<div class="slip odd" id="r-2"><span>|e<sup><i>iλ</i></sup><i>α</i>|<sup>2</sup> = |e<sup><i>iλ</i></sup>|<sup>2</sup> |<i>α</i>|<sup>2</sup> = 1 × |<i>α</i>|<sup>2</sup> = |<i>α</i>|<sup>2</sup></span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> Multiply 0.6|0⟩ + 0.8|1⟩ by <i>i</i>: 0.6<i>i</i>|0⟩ + 0.8<i>i</i>|1⟩. The sizes are still 0.6 and 0.8, so P(0) = 0.36 and P(1) = 0.64 ✔</p>
+<h2>Step 3 · The H gate as a matrix</h2>
+<p>A gate is a matrix that multiplies the state's column. The H gate (called Hadamard) is the matrix below. Multiply it by [α, β]<sup>T</sup> with the row-times-column rule.</p>
+<div class="slip" id="r-3"><span><i>H</i> = <span class="fr"><span>1</span><span><span class="sq"><span>2</span></span></span></span><span class="br">[</span>1, 1; 1, −1<span class="br">]</span>,&nbsp;&nbsp;&nbsp; <i>H</i><span class="br">[</span><i>α</i>, <i>β</i><span class="br">]</span><sup>T</sup> = <span class="fr"><span>1</span><span><span class="sq"><span>2</span></span></span></span><span class="br">[</span><i>α</i> + <i>β</i>, <i>α</i> − <i>β</i><span class="br">]</span><sup>T</sup></span><b>(3)</b></div>
+<p>So the new number for 0 is (α + β) ÷ √2, and the new number for 1 is (α − β) ÷ √2.</p>
+<p class="chk"><b>Check with numbers.</b> H|0⟩: α = 1, β = 0 gives [1, 1]<sup>T</sup> ÷ √2 = [0.7071, 0.7071]<sup>T</sup>, an even 50/50 state ✔</p>
+<h2>Step 4 · Three states with the same chances</h2>
+<p>Here are three states that we use all the way through the page. Each has two numbers of size 1 ÷ √2 = 0.7071, so each reads 0 half the time and 1 half the time. They differ only in the angle of the number for 1: 0°, 180° and 90°.</p>
+<div class="slip odd" id="r-4"><span>|+⟩ = <span class="fr"><span>|0⟩ + |1⟩</span><span><span class="sq"><span>2</span></span></span></span>,&nbsp;&nbsp; |−⟩ = <span class="fr"><span>|0⟩ − |1⟩</span><span><span class="sq"><span>2</span></span></span></span>,&nbsp;&nbsp; |+<i>i</i>⟩ = <span class="fr"><span>|0⟩ + <i>i</i>|1⟩</span><span><span class="sq"><span>2</span></span></span></span></span><b>(4)</b></div>
+<p class="chk"><b>Check with numbers.</b> For |+<i>i</i>⟩, the number for 1 is <i>i</i> ÷ √2 = 0.7071<i>i</i>, of size 0.7071, so P(1) = 0.5. The relative phases are 0°, 180° and 90° ✔</p>
+<h2>Step 5 · H on |+⟩</h2>
+<p>Put α = β = 0.7071 into (3). The sum is 1.4142 and the difference is 0.</p>
+<div class="slip" id="r-5"><span><i>H</i>|+⟩ = <span class="fr"><span>1</span><span><span class="sq"><span>2</span></span></span></span><span class="br">[</span>0.7071 + 0.7071, 0.7071 − 0.7071<span class="br">]</span><sup>T</sup> = <span class="br">[</span>1, 0<span class="br">]</span><sup>T</sup> = |0⟩</span><b>(5)</b></div>
+<p class="chk"><b>Check with numbers.</b> 1.4142 ÷ 1.4142 = 1. The new number for 1 is 0, so the qubit reads 0 every time ✔</p>
+<h2>Step 6 · H on |−⟩</h2>
+<p>Now α = 0.7071 and β = −0.7071. The angles are 0° and 180°, opposite. Their sum cancels and their difference builds up.</p>
+<div class="slip odd" id="r-6"><span><i>H</i>|−⟩ = <span class="fr"><span>1</span><span><span class="sq"><span>2</span></span></span></span><span class="br">[</span>0.7071 − 0.7071, 0.7071 + 0.7071<span class="br">]</span><sup>T</sup> = <span class="br">[</span>0, 1<span class="br">]</span><sup>T</sup> = |1⟩</span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> The qubit reads 1 every time. Same chances before H as |+⟩, opposite reading after it ✔</p>
+<h2>Step 7 · H on |+i⟩</h2>
+<p>Now β = 0.7071i, at 90° from α. The sum and the difference only partly build up.</p>
+<div class="slip"><span><i>H</i>|+<i>i</i>⟩ = <span class="fr"><span>1</span><span><span class="sq"><span>2</span></span></span></span><span class="br">[</span>0.7071 + 0.7071<i>i</i>, 0.7071 − 0.7071<i>i</i><span class="br">]</span><sup>T</sup></span></div>
+<div class="slip odd" id="r-7"><span><i>H</i>|+<i>i</i>⟩ = <span class="br">[</span>0.5 + 0.5<i>i</i>, 0.5 − 0.5<i>i</i><span class="br">]</span><sup>T</sup></span><b>(7)</b></div>
+<p class="chk"><b>Check with numbers.</b> |0.5 + 0.5<i>i</i>|² = 0.25 + 0.25 = 0.5 and |0.5 − 0.5<i>i</i>|² = 0.5, so the qubit still reads 50/50 after H ✔</p>
+<h2>Step 8 · Any relative phase</h2>
+<p>Take α = 1 ÷ √2 and β = e<sup>iφ</sup> ÷ √2, the same sizes with a gap φ. By (3), the new number for 0 is (1 + e<sup>iφ</sup>) ÷ 2. Its size squared uses rule (4) of the last topic, with the real part 1 + cos φ and the imaginary part sin φ.</p>
+<div class="slip"><span>|1 + e<sup><i>iφ</i></sup>|<sup>2</sup> = (1 + cos <i>φ</i>)<sup>2</sup> + sin<sup>2</sup><i>φ</i> = 1 + 2 cos <i>φ</i> + cos<sup>2</sup><i>φ</i> + sin<sup>2</sup><i>φ</i></span></div>
+<p>cos²φ + sin²φ = 1, so this is 2 + 2 cos φ. Divide by 2² = 4 for the chance.</p>
+<div class="slip odd" id="r-8"><span><i>P</i>(0 after <i>H</i>) = <span class="fr"><span>2 + 2 cos <i>φ</i></span><span>4</span></span> = <span class="fr"><span>1 + cos <i>φ</i></span><span>2</span></span>,&nbsp;&nbsp;&nbsp; <i>P</i>(1 after <i>H</i>) = <span class="fr"><span>1 − cos <i>φ</i></span><span>2</span></span></span><b>(8)</b></div>
+<p>The second follows from the same steps with 1 − e<sup>iφ</sup>, or from P(0) + P(1) = 1.</p>
+<p class="chk"><b>Check with numbers.</b> φ = 0° gives (1 + 1) ÷ 2 = 1. φ = 180° gives (1 − 1) ÷ 2 = 0. φ = 90° gives (1 + 0) ÷ 2 = 0.5. These match steps 5, 6 and 7 ✔</p>
+<h2>Step 9 · Why matching angles build up and opposite angles cancel</h2>
+<p>Add two numbers of the same size r at angles A and B. Steps like step 8, with cos A cos B + sin A sin B = cos(A − B) from school trigonometry, give |e<sup>iA</sup> + e<sup>iB</sup>|² = 2 + 2 cos(A − B). The double-angle rule, cos 2u = 2 cos²u − 1 (rule (8) of the last topic with A = B = u, then sin²u = 1 − cos²u), turns 2 + 2 cos x into 4 cos²(x ÷ 2). Take the square root and multiply by r.</p>
+<div class="slip" id="r-9"><span>|<i>r</i> e<sup><i>iA</i></sup> + <i>r</i> e<sup><i>iB</i></sup>| = 2<i>r</i> |cos <span class="fr"><span><i>A</i> − <i>B</i></span><span>2</span></span>|</span><b>(9)</b></div>
+<p class="chk"><b>Check with numbers.</b> A gap of 0° gives 2r, the most. A gap of 180° gives 2r × cos 90° = 0, full cancelling. A gap of 90° with r = 0.7071 gives 2 × 0.7071 × 0.7071 = 1 ✔</p>
+<figure data-drawing="fig-t2s9" id="fig-t2s9"><p class="fig-tag">Picture for step 9</p>
+<svg aria-label="Two arrows of the same size, one along the real direction and one at an angle that grows from 0 to 360 degrees, are added tip to tail. The green arrow of their sum is longest when the angles match and shrinks to nothing when they are opposite." role="img" viewbox="0 0 680 270"><g id="t2s9-g"></g></svg><div class="live"><b id="t2s9-r1"></b> <span id="t2s9-r2"></span> </div>
+<ol class="script" hidden><li>Two arrows of the same size, one along the real direction and one at an angle that grows from 0 to 360 degrees, are added tip to tail. <b id="t2s9-r1" data-words="Gap 0°: the sum is 1.414 long.">Gap 0°: the sum is 1.414 long.</b> <span id="t2s9-r2" data-words="The arrows point the same way, so the sum is 2r, the most it can be.">The arrows point the same way, so the sum is 2r, the most it can be.</span></li><li><b id="t2s9-r1" data-words="Gap 90°: the sum is 1 long.">Gap 90°: the sum is 1 long.</b> <span id="t2s9-r2" data-words="The orange arrow starts at the tip of the blue one. The green sum is 2r |cos(gap ÷ 2)| long.">The orange arrow starts at the tip of the blue one. The green sum is 2r |cos(gap ÷ 2)| long.</span></li><li><b id="t2s9-r1" data-words="Gap 180°: the sum is 0 long.">Gap 180°: the sum is 0 long.</b> <span id="t2s9-r2" data-words="The arrows point opposite ways, so they cancel and the sum is 0.">The arrows point opposite ways, so they cancel and the sum is 0.</span></li><li><b id="t2s9-r1" data-words="Gap 270°: the sum is 1 long.">Gap 270°: the sum is 1 long.</b> <span id="t2s9-r2" data-words="The orange arrow starts at the tip of the blue one. The green sum is 2r |cos(gap ÷ 2)| long.">The orange arrow starts at the tip of the blue one. The green sum is 2r |cos(gap ÷ 2)| long.</span></li><li><b id="t2s9-r1" data-words="Gap 357°: the sum is 1.414 long.">Gap 357°: the sum is 1.414 long.</b> <span id="t2s9-r2" data-words="The arrows point the same way, so the sum is 2r, the most it can be.">The arrows point the same way, so the sum is 2r, the most it can be.</span></li></ol>
+</figure>
+<h2>Step 10 · A global phase never shows, even after gates</h2>
+<p>A gate multiplies the column by a matrix. Multiplying the column by e<sup>iλ</sup> first multiplies every entry of the answer by e<sup>iλ</sup>, because a number that multiplies both entries can be taken out of each row's sum. So every final number gets the same extra factor, and by step 2 every chance after the gate is unchanged.</p>
+<div class="slip odd" id="r-10"><span><i>M</i>(e<sup><i>iλ</i></sup>|<i>ψ</i>⟩) = e<sup><i>iλ</i></sup>(<i>M</i>|<i>ψ</i>⟩)</span><b>(10)</b></div>
+<p class="chk"><b>Check with numbers.</b> H(<i>i</i>|+⟩) = <i>i</i>(H|+⟩) = <i>i</i>|0⟩. P(0) = |<i>i</i>|² = 1, the same as for H|+⟩ ✔</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result"><p class="label">Result</p>
+<div class="slip odd big"><span><i>P</i>(0 after <i>H</i>) = <span class="fr"><span>1 + cos <i>φ</i></span><span>2</span></span>,&nbsp;&nbsp; <i>P</i>(1 after <i>H</i>) = <span class="fr"><span>1 − cos <i>φ</i></span><span>2</span></span></span></div>
+<p>The relative phase φ is the gap between the angles of the two numbers. It does not change the chances of a plain reading, but it decides the reading after a gate that adds the two numbers. A global phase turns both angles together and never shows in any reading.</p>
+<p class="label">Rules to cite</p>
+<ul>
+<li>(1) Relative phase · <span class="m"><i>φ</i> = angle of <i>β</i> − angle of <i>α</i></span></li>
+<li>(2) and (10) Global phase · <span class="m">changes no chance, before or after any gate</span></li>
+<li>(3) H gate · <span class="m">new <i>α</i> = (<i>α</i> + <i>β</i>) ÷ √2, new <i>β</i> = (<i>α</i> − <i>β</i>) ÷ √2</span></li>
+<li>(4) Three even states · <span class="m">|+⟩, |−⟩, |+<i>i</i>⟩ with phases 0°, 180°, 90°</span></li>
+<li>(8) Reading after H · <span class="m"><i>P</i>(0) = (1 + cos <i>φ</i>) ÷ 2</span></li>
+<li>(9) Adding equal sizes · <span class="m">|sum| = 2<i>r</i> |cos(gap ÷ 2)|</span></li>
+</ul>
+</aside>

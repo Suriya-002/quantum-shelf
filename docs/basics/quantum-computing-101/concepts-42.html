@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Qiskit workflow: Sampler and Estimator · Quantum Computing 101 · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+<link rel="stylesheet" href="../../theme/room.css?v=02fbff07">
+</head>
+<body data-root="../../" data-lesson="Quantum Computing 101, Step 48: The Qiskit workflow" data-path="basics/quantum-computing-101/concepts-42.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Basics</a><span aria-hidden="true">›</span><a href="index.html">Quantum Computing 101</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Quantum Computing 101</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · The big picture</li><li><a href="concepts-1.html"><i>0</i>The whole machine at a glance</a></li><li><a href="concepts-2.html"><i>1</i>Bits, and problems too big for them</a></li><li><a href="concepts-3.html"><i>2</i>Where quantum computers help, and the myths</a></li><li><a href="concepts-4.html"><i>3</i>A short history</a></li><li class="heads">Part 2 · <a href="tools.html">The maths you need, gently</a></li><li class="heads">Part 3 · One qubit</li><li><a href="concepts-5.html"><i>11</i>What a qubit is</a></li><li><a href="concepts-6.html"><i>12</i>Measurement and the Born rule</a></li><li><a href="concepts-7.html"><i>13</i>Global phase and relative phase</a></li><li><a href="concepts-8.html"><i>14</i>The Bloch sphere</a></li><li><a href="concepts-9.html"><i>15</i>Measuring in other bases</a></li><li class="heads">Part 4 · Gates on one qubit</li><li><a href="concepts-10.html"><i>16</i>What a gate is</a></li><li><a href="concepts-11.html"><i>17</i>The Pauli gates X, Y and Z</a></li><li><a href="concepts-12.html"><i>18</i>The Hadamard gate</a></li><li><a href="concepts-13.html"><i>19</i>The S and T gates</a></li><li><a href="concepts-14.html"><i>20</i>Rotations by any angle: RX, RY, RZ and U</a></li><li><a href="concepts-15.html"><i>21</i>Chaining gates</a></li><li class="heads">Part 5 · Many qubits</li><li><a href="concepts-16.html"><i>22</i>n qubits need 2ⁿ numbers</a></li><li><a href="concepts-17.html"><i>23</i>Writing multi-qubit states, and qubit order</a></li><li><a href="concepts-18.html"><i>24</i>Product states and entangled states</a></li><li><a href="concepts-19.html"><i>25</i>Two-qubit gates: CNOT, CZ, SWAP and controlled-U</a></li><li><a href="concepts-20.html"><i>26</i>Three-qubit gates: Toffoli, Fredkin and a reversible AND</a></li><li><a href="concepts-21.html"><i>27</i>The Bell states</a></li><li><a href="concepts-22.html"><i>28</i>What entanglement can and can't do</a></li><li class="heads">Part 6 · The rules that make it work</li><li><a href="concepts-23.html"><i>29</i>Interference</a></li><li><a href="concepts-24.html"><i>30</i>Phase kickback</a></li><li><a href="concepts-25.html"><i>31</i>No-cloning</a></li><li><a href="concepts-26.html"><i>32</i>Why superposition alone isn't a speedup</a></li><li><a href="concepts-27.html"><i>33</i>Reversibility, ancillas and uncomputing</a></li><li class="heads">Part 7 · Circuits</li><li><a href="concepts-28.html"><i>34</i>Reading a circuit diagram</a></li><li><a href="concepts-29.html"><i>35</i>Universal gate sets</a></li><li><a href="concepts-30.html"><i>36</i>Width, depth, native gates and transpiling</a></li><li><a href="concepts-31.html"><i>37</i>Mid-circuit measurement, reset and feed-forward</a></li><li class="heads">Part 8 · First protocols</li><li><a href="concepts-32.html"><i>38</i>Superdense coding</a></li><li><a href="concepts-33.html"><i>39</i>Teleportation</a></li><li><a href="concepts-34.html"><i>40</i>BB84 quantum key distribution</a></li><li class="heads">Part 9 · First algorithms</li><li><a href="concepts-35.html"><i>41</i>Oracles</a></li><li><a href="concepts-36.html"><i>42</i>Deutsch's algorithm</a></li><li><a href="concepts-37.html"><i>43</i>The Deutsch–Jozsa algorithm</a></li><li><a href="concepts-38.html"><i>44</i>The Bernstein–Vazirani algorithm</a></li><li class="heads">Part 10 · Real machines</li><li><a href="concepts-39.html"><i>45</i>The kinds of hardware</a></li><li><a href="concepts-40.html"><i>46</i>Noise: T1, T2 and gate errors</a></li><li><a href="concepts-41.html"><i>47</i>NISQ and fault tolerance</a></li><li><a href="concepts-42.html" aria-current="true"><i>48</i>The Qiskit workflow: Sampler and Estimator</a></li><li><a href="concepts-43.html"><i>49</i>Reading results</a></li><li class="heads">After the steps</li><li><a href="concepts-44.html"><i>→</i>Where this leads</a></li><li><a href="concepts-45.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-46.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-47.html"><i>↗</i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 48 of 49</span>
+<p class="kicker">Concepts</p>
+<h1>The Qiskit workflow: Sampler and Estimator</h1>
+<p class="core"><b class="label">Core idea</b>Running a program follows four steps: build the circuit, transpile it for the chosen machine, run it with a primitive, and process the results. The Sampler primitive returns counts of bit strings; the Estimator returns average values of quantities such as Z on a qubit.</p>
+<div class="prose">
+<p>IBM describes the workflow in four steps, which it calls Qiskit patterns. <strong>Map</strong> the problem to a circuit. <strong>Optimize</strong> it for a particular backend with the transpiler (<a href="concepts-30.html">step 36</a>). <strong>Execute</strong> it with a primitive. <strong>Post-process</strong> the results back into an answer.</p>
+<p>There are two primitives. The <strong>Sampler</strong> takes circuits with measurements and a number of shots, and returns the counts of each bit string: use it when you want actual outcomes, such as the answers of a search. The <strong>Estimator</strong> takes a circuit without measurements plus an <strong>observable</strong>, such as Z on qubit 0 or ZZ on two qubits, and returns its average value and an error bar: use it when you want a number, such as the energy of a molecule in chemistry.</p>
+<p>Here's the Bell circuit from <a href="concepts-21.html">step 27</a>, run with both primitives on a simulator that ships with Qiskit:</p>
+<pre class="code">from qiskit import QuantumCircuit
+from qiskit.quantum_info import SparsePauliOp
+from qiskit.primitives import StatevectorSampler, StatevectorEstimator
+
+qc = QuantumCircuit(2)
+qc.h(0)
+qc.cx(0, 1)
+
+# Estimator: the average value of Z on both qubits
+est = StatevectorEstimator()
+ev = est.run([(qc, SparsePauliOp("ZZ"))]).result()[0].data.evs
+print(ev)  # 1.0: the two qubits always agree
+
+# Sampler: counts of bit strings
+qc_m = qc.copy()
+qc_m.measure_all()
+res = StatevectorSampler().run([qc_m], shots=1000).result()
+print(res[0].data.meas.get_counts())  # about {'00': 500, '11': 500}</pre>
+<p>To use real hardware, you pick a backend, transpile for it and hand the result to the runtime version of the primitive:</p>
+<pre class="code">from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2 as Sampler
+from qiskit.transpiler import generate_preset_pass_manager
+
+service = QiskitRuntimeService()
+backend = service.least_busy(operational=True, simulator=False)
+pm = generate_preset_pass_manager(optimization_level=1, backend=backend)
+isa = pm.run(qc_m)  # rewritten into the backend's native gates
+job = Sampler(mode=backend).run([isa], shots=1000)
+print(job.result()[0].data.meas.get_counts())</pre>
+<aside class="query"><b class="label">Doubt</b><p class="q">Sampler or Estimator?</p><p>Sampler when the answer is a bit string or a distribution of them. Estimator when the answer is an average quantity, which is what most chemistry and optimization methods need.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why must I transpile before sending the circuit?</p><p>IBM's hardware primitives accept only circuits already written in the machine's native gates and laid out on its qubits. Transpiling yourself also lets you see and control the result.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Will hardware give the same numbers as the simulator?</p><p>No. The simulator here is exact, apart from shot noise; hardware adds real noise. Expect a few 01s and 10s in the Bell counts, and an Estimator value somewhat below 1 (<a href="concepts-43.html">step 49</a>).</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>For 0.6|0⟩ + 0.8|1⟩, the Estimator's value of Z is 0.36 − 0.64 = −0.28. A Sampler with 1,000 shots gives about 360 zeros and 640 ones, and (360 − 640) ÷ 1,000 gives the same −0.28.</p></aside>
+<figure data-drawing="fig-48" data-scene="room" id="fig-48"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="view" data-label="A 3D pipeline: a circuit panel, a transpiler box, a backend chip, and two kinds of output: a histogram of counts for the Sampler and a single gauge for the Estimator." id="f48-s"></div></div></div></div></div><div class="ctrl">
+
+<button data-act="s" type="button">Run with Sampler</button><button data-act="e" type="button">Run with Estimator</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>A 3D pipeline: a circuit panel, a transpiler box, a backend chip, and two kinds of output: a histogram of counts for the Sampler and a single gauge for the Estimator.</li><li>Map: the circuit prepares 0.6|0⟩ + 0.8|1⟩ with an RY gate.</li><li>Optimize: the transpiler rewrites it into the backend’s native gates.</li><li>Execute: the backend runs it with the Sampler.</li><li>Post-process: the Sampler returns counts of each bit string. 1,000 shots: 365 zeros and 635 ones, close to 36% and 64%.</li><li>Map: the circuit prepares 0.6|0⟩ + 0.8|1⟩ with an RY gate.</li><li>Optimize: the transpiler rewrites it into the backend’s native gates.</li><li>Execute: the backend runs it with the Estimator.</li><li>Post-process: the Estimator returns the average of Z. ⟨Z⟩ = 0.36 − 0.64 = −0.28.</li><li>Worked example: 0.6|0⟩ + 0.8|1⟩ through both primitives.</li><li>Map: the circuit prepares 0.6|0⟩ + 0.8|1⟩ with an RY gate.</li><li>Optimize: the transpiler rewrites it into the backend’s native gates.</li><li>Execute: the backend runs it with the Estimator.</li><li>Post-process: the Estimator returns the average of Z. ⟨Z⟩ = 0.36 − 0.64 = −0.28.</li><li>Map: the circuit prepares 0.6|0⟩ + 0.8|1⟩ with an RY gate.</li><li>Optimize: the transpiler rewrites it into the backend’s native gates.</li><li>Execute: the backend runs it with the Sampler.</li><li>Post-process: the Sampler returns counts of each bit string. 1,000 shots: 345 zeros and 655 ones, close to 36% and 64%.</li><li>From the counts: (345 − 655) ÷ 1,000 = −0.31, close to the Estimator’s −0.28.</li></ol><p class="drag-hint">Drag the scene to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> The packet carries the circuit through the four steps: drawn as a circuit, rewritten by the transpiler, run on the backend, and returned. With the Sampler, the result is a histogram of bit strings filling up shot by shot. With the Estimator, it's a single gauge settling on the average value.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>The circuit prepares 0.6|0⟩ + 0.8|1⟩ on one qubit (an RY of about 106° on |0⟩).</p>
+<ol>
+<li>Estimator with the observable Z: <span class="eq">0.36 × (+1) + 0.64 × (−1) = −0.28</span></li>
+<li>Sampler with 1,000 shots: about 360 zeros and 640 ones.</li>
+<li>From those counts: <span class="eq">(360 − 640) ÷ 1,000 = −0.28</span> The two primitives agree, as they should.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>Which primitive would you use to find the most likely answer of a search?</p><details><summary class="tag">Show answer</summary><p>The Sampler: you need the bit strings and how often each appears.</p></details></li>
+<li><p>The Estimator returns −1 for Z on a qubit. Which state is it?</p><details><summary class="tag">Show answer</summary><p>|1⟩: Z reads −1 for |1⟩ every time.</p></details></li>
+</ol>
+</div>
+<div class="pager"><a class="btn slab" href="concepts-41.html">Step 47: NISQ and fault tolerance</a><a class="btn go slab" href="concepts-43.html">Step 49: Reading results <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+<script src="../../theme/scenes/room.js?v=e849ef6f"></script>
+<script src="../../theme/drawings/qc101/kit.js?v=f339a227"></script>
+<script src="../../theme/drawings/qc101/fig-48.js?v=4f66f869"></script>
+</body>
+</html>

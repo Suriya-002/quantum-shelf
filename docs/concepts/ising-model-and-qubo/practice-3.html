@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice, part 3 · Ising model and QUBO · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Concepts</a><span aria-hidden="true">›</span><a href="index.html">Ising model and QUBO</a><span aria-hidden="true">›</span><span>Practice</span></nav><p class="title">Ising model and QUBO</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Practice, part 3</p><ol><li><a href="#practice-sums"><i></i>Practice sums</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html" aria-current="page"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 3 of 9</span>
+<p class="kicker">Practice</p>
+<h1>The full Ising energy</h1>
+<h2 id="practice-sums">Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>How many pairs do 6 spins have? Use (9), then list the pairs to check.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Number of pairs = N(N − 1) ÷ 2 = 6 × 5 ÷ 2 = 15.</li><li>List them with the smaller number first. Spin 1 pairs with 2, 3, 4, 5, 6 (5 pairs). Spin 2 pairs with 3, 4, 5, 6 (4 pairs). Spin 3 pairs with 4, 5, 6 (3 pairs). Spin 4 pairs with 5, 6 (2 pairs). Spin 5 pairs with 6 (1 pair).</li><li>5 + 4 + 3 + 2 + 1 = 15 ✔</li></ol><p><span class="gk">Answer</span> 15 pairs.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>Three spins have fields h = (1, −2, 0.5) and are in the state s = (+1, +1, −1). Write out −Σᵢ hᵢsᵢ term by term and find its value.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>The minus sign reaches every term, so −Σᵢ hᵢsᵢ = −h₁s₁ − h₂s₂ − h₃s₃.</li><li>Put in the numbers. −(1)(+1) − (−2)(+1) − (0.5)(−1) = −1 + 2 + 0.5.</li><li>−1 + 2 + 0.5 = 1.5.</li></ol><p><span class="gk">Answer</span> 1.5. Spin 2 points up against a field that pulls it down, and spin 3 points down against a field that pulls it up, so their lines are above zero.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>The chain of Worked example 1 (J₁₂ = J₂₃ = 1) now has a field h₂ = −3 on the middle spin only. Find the energy of ↑↑↑ and of ↑↓↑. Which is lower, and why?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>E = −s₁s₂ − s₂s₃ − h₂s₂ = −s₁s₂ − s₂s₃ − (−3)s₂ = −s₁s₂ − s₂s₃ + 3s₂.</li><li>↑↑↑ gives E = −1 − 1 + 3 = 1.</li><li>↑↓↑ gives E = −(+1)(−1) − (−1)(+1) + 3 × (−1) = 1 + 1 − 3 = −1.</li></ol><p><span class="gk">Answer</span> ↑↑↑ has E = 1 and ↑↓↑ has E = −1, so ↑↓↑ is lower. The field pulls spin 2 down by 3, which beats its two bonds, which pull it up by 1 + 1 = 2.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>The triangle of Worked example 2 is now in the state (+1, +1, +1), where E = −2.5. Find L₃ and ΔE₃ for flipping spin 3, then check with a recount.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>L₃ = h₃ + J₁₃s₁ + J₂₃s₂ = 0 + (−1)(+1) + (1)(+1) = 0.</li><li>ΔE₃ = 2s₃L₃ = 2 × (+1) × 0 = 0.</li><li>Recount (+1, +1, −1). E = −(2)(+1)(+1) − (−1)(+1)(−1) − (1)(+1)(−1) − (0.5)(+1) = −2 − 1 + 1 − 0.5 = −2.5 ✔</li></ol><p><span class="gk">Answer</span> L₃ = 0 and ΔE₃ = 0. Spin 1 pulls spin 3 down and spin 2 pulls it up by the same amount, so flipping spin 3 leaves the energy at −2.5.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Same triangle, state (+1, +1, +1). Find ΔE₁ and ΔE₂, and check ΔE₁ with a recount. Can any single flip lower the energy from here?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>L₁ = h₁ + J₁₂s₂ + J₁₃s₃ = 0.5 + 2 × (+1) + (−1) × (+1) = 1.5, so ΔE₁ = 2 × (+1) × 1.5 = 3.</li><li>L₂ = h₂ + J₁₂s₁ + J₂₃s₃ = 0 + 2 + 1 = 3, so ΔE₂ = 2 × (+1) × 3 = 6.</li><li>Recount (−1, +1, +1). E = −(2)(−1)(+1) − (−1)(−1)(+1) − (1)(+1)(+1) − (0.5)(−1) = 2 − 1 − 1 + 0.5 = 0.5, and −2.5 + 3 = 0.5 ✔</li><li>The last sum found ΔE₃ = 0. So the three changes are 3, 6 and 0, and none is below zero.</li></ol><p><span class="gk">Answer</span> ΔE₁ = 3 and ΔE₂ = 6. No single flip lowers the energy, because every spin already points along its pull or feels no pull at all. Listing all 8 states shows −2.5 is the lowest this triangle can reach, shared by (+1, +1, +1) and (+1, +1, −1).</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>A friend writes the energy as −Σ over every i and every j with i ≠ j of Jᵢⱼsᵢsⱼ, with no i &lt; j. What goes wrong, and how could you fix it?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>With i ≠ j, both (1, 2) and (2, 1) show up, and since J₁₂ = J₂₁ they are the same term. Every pair is counted twice.</li><li>For the chain of Worked example 1 in the state ↑↑↑, the doubled sum gives −(1 + 1 + 1 + 1) = −4 in place of the true −2.</li><li>Fix it by adding over i &lt; j only, or by putting ½ in front of the doubled sum.</li></ol><p><span class="gk">Answer</span> Every pair is counted twice, so every pair energy doubles. Adding over i &lt; j, or halving the doubled sum, gives the right energy. <a href="maths-5.html">Lesson I5</a> looks at books that write it the ½ way.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>The energy has one line −Jᵢⱼsᵢsⱼ for every pair and one line −hᵢsᵢ for every spin, so E = −Σ<sub>i&lt;j</sub> Jᵢⱼsᵢsⱼ − Σᵢ hᵢsᵢ.</li>
+<li>Σ means "add up one term for every value of the counter". The minus sign in front of a Σ reaches every term.</li>
+<li>i &lt; j lists each pair once, like handshakes. N spins have N(N − 1)/2 pairs.</li>
+<li>Flipping spin i changes the energy by ΔEᵢ = 2sᵢLᵢ, with the local field Lᵢ = hᵢ + Σ<sub>j≠i</sub> Jᵢⱼsⱼ.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Counting a pair twice, by adding both (1, 2) and (2, 1).</li>
+<li>Giving the minus sign in front of Σ only to the first term. It belongs to every term.</li>
+<li>Using the new value of sᵢ in ΔEᵢ = 2sᵢLᵢ. Use the value before the flip.</li>
+</ul>
+</aside>
+<div class="pager"><a class="btn slab" href="examples-3.html">Worked examples</a><a class="btn go slab" href="maths-4.html">The maths, part 4 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 3</p><ul><li><a href="maths-3.html#r-1"><span><i>s</i> = (<i>s</i><sub>1</sub>, <i>s</i><sub>2</sub>, …, <i>s</i><sub><i>N</i></sub>),&nbsp;&nbsp; each <i>s</i><sub><i>i</i></sub> = +1 or −1</span><i>(1)</i></a></li><li><a href="maths-3.html#r-2"><span>energy of the pair <i>i</i>, <i>j</i> = −<i>J</i><sub><i>ij</i></sub> <i>s</i><sub><i>i</i></sub> <i>s</i><sub><i>j</i></sub></span><i>(2)</i></a></li><li><a href="maths-3.html#r-3"><span>energy of spin <i>i</i> in its field = −<i>h</i><sub><i>i</i></sub> <i>s</i><sub><i>i</i></sub></span><i>(3)</i></a></li><li><a href="maths-3.html#r-4"><span>− <i>h</i><sub>1</sub><i>s</i><sub>1</sub> − <i>h</i><sub>2</sub><i>s</i><sub>2</sub> − <i>h</i><sub>3</sub><i>s</i><sub>3</sub></span><i>(4)</i></a></li><li><a href="maths-3.html#r-5"><span><span class="op"><span class="hi">4</span><span class="s">Σ</span><span class="lo"><i>i</i>=1</span></span><i>i</i> = 1 + 2 + 3 + 4 = 10</span><i>(5)</i></a></li><li><a href="maths-3.html#r-6"><span><span class="op"><span class="hi">3</span><span class="s">Σ</span><span class="lo"><i>i</i>=1</span></span><i>h</i><sub><i>i</i></sub> <i>s</i><sub><i>i</i></sub> = <i>h</i><sub>1</sub><i>s</i><sub>1</sub> + <i>h</i><sub>2</sub><i>s</i><sub>2</sub> + <i>h</i><sub>3</sub><i>s</i><sub>3</sub></span><i>(6)</i></a></li><li><a href="maths-3.html#r-7"><span>= −<i>h</i><sub>1</sub><i>s</i><sub>1</sub> − <i>h</i><sub>2</sub><i>s</i><sub>2</sub> − <i>h</i><sub>3</sub><i>s</i><sub>3</sub></span><i>(7)</i></a></li><li><a href="maths-3.html#r-8"><span><span class="op"><span class="s">Σ</span><span class="lo"><i>i</i>&lt;<i>j</i></span></span><i>J</i><sub><i>ij</i></sub> <i>s</i><sub><i>i</i></sub> <i>s</i><sub><i>j</i></sub> = <i>J</i><sub>12</sub><i>s</i><sub>1</sub><i>s</i><sub>2</sub> + <i>J</i><sub>13</sub><i>s</i><sub>1</sub><i>s</i><sub>3</sub> + <i>J</i><sub>23</sub><i>s</i><sub>2</sub><i>s</i><sub>3</sub></span><i>(8)</i></a></li><li><a href="maths-3.html#r-9"><span>number of pairs = <span class="fr"><span><i>N</i>(<i>N</i> − 1)</span><span>2</span></span></span><i>(9)</i></a></li><li><a href="maths-3.html#r-10"><span><i>E</i>(<i>s</i>) = −<span class="op"><span class="s">Σ</span><span class="lo"><i>i</i>&lt;<i>j</i></span></span><i>J</i><sub><i>ij</i></sub> <i>s</i><sub><i>i</i></sub> <i>s</i><sub><i>j</i></sub> − <span class="op"><span class="s">Σ</span><span class="lo"><i>i</i></span></span><i>h</i><sub><i>i</i></sub> <i>s</i><sub><i>i</i></sub></span><i>(10)</i></a></li><li><a href="maths-3.html#r-11"><span><i>E</i> = (terms that hold <i>s</i><sub><i>i</i></sub>) + (the rest)</span><i>(11)</i></a></li><li><a href="maths-3.html#r-12"><span>(terms that hold <i>s</i><sub><i>i</i></sub>) = −<i>s</i><sub><i>i</i></sub> <span class="br">(</span><i>h</i><sub><i>i</i></sub> + <span class="op"><span class="s">Σ</span><span class="lo"><i>j</i>≠<i>i</i></span></span><i>J</i><sub><i>ij</i></sub> <i>s</i><sub><i>j</i></sub><span class="br">)</span></span><i>(12)</i></a></li><li><a href="maths-3.html#r-13"><span>so&nbsp; (terms that hold <i>s</i><sub><i>i</i></sub>) = −<i>s</i><sub><i>i</i></sub> <i>L</i><sub><i>i</i></sub></span><i>(13)</i></a></li><li><a href="maths-3.html#r-14"><span><i>E</i><sub>before</sub> = −<i>s</i><sub><i>i</i></sub><i>L</i><sub><i>i</i></sub> + (the rest)</span><i>(14)</i></a></li><li><a href="maths-3.html#r-15"><span>= +<i>s</i><sub><i>i</i></sub><i>L</i><sub><i>i</i></sub> + (the rest)</span><i>(15)</i></a></li><li><a href="maths-3.html#r-16"><span>Δ<i>E</i><sub><i>i</i></sub> = 2 <i>s</i><sub><i>i</i></sub> <i>L</i><sub><i>i</i></sub> = 2 <i>s</i><sub><i>i</i></sub> <span class="br">(</span><i>h</i><sub><i>i</i></sub> + <span class="op"><span class="s">Σ</span><span class="lo"><i>j</i>≠<i>i</i></span></span><i>J</i><sub><i>ij</i></sub> <i>s</i><sub><i>j</i></sub><span class="br">)</span></span><i>(16)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+</body>
+</html>

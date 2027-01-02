@@ -1,0 +1,37 @@
+---
+title: Matrices: how gates are written down
+mark: 7
+stamp: Step 7 of 49
+room: qc101/fig-7
+---
+
+<p class="core"><b class="label">Core idea</b>A gate is written as a small square grid of numbers called a matrix. To apply it, match each row against the state's column: multiply and add. Every matrix moves the whole plane in one consistent way, and its columns tell you where |0⟩ and |1⟩ end up.</p>
+<div class="prose">
+<p>A one-qubit gate is a 2 × 2 <strong>matrix</strong>, four numbers in two rows. To apply it to a state (a, b), take the first row, multiply its numbers by a and b and add: that's the new first amplitude. Do the same with the second row for the new second amplitude. For the matrix with rows (p, q) and (r, s), the result is (p × a + q × b, r × a + s × b).</p>
+<p>The NOT gate X has rows (0, 1) and (1, 0). Apply it to (a, b) and you get (b, a): it swaps the amplitudes. The Z gate has rows (1, 0) and (0, −1) and gives (a, −b). The Hadamard gate H has rows (1, 1) and (1, −1), all divided by √2, and gives ((a + b) ÷ √2, (a − b) ÷ √2). On this plane, all three of these act like mirrors, flipping the plane over a line.</p>
+<p>A handy shortcut: the first column of a matrix is where |0⟩ goes, and the second column is where |1⟩ goes. And to do two gates in a row, you multiply their matrices. The order is written right to left, because the state sits on the right: in H X|ψ⟩, the X touches ψ first.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does the order of two gates matter?</p><p>Usually, yes. Start from |0⟩: H then Z gives |−⟩, but Z then H gives |+⟩, a different state. <a href="concepts-15.html">Step 21</a> is all about this.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is there a matrix that does nothing?</p><p>Yes, the identity I, with rows (1, 0) and (0, 1). It leaves every state as it was. In circuits it stands for "wait".</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">How big is the matrix for a gate on several qubits?</p><p>It doubles in each direction with every qubit: 4 × 4 for two qubits, 8 × 8 for three, and 1,024 × 1,024 for ten, which is over a million numbers. Real hardware never stores these; it only applies small gates one at a time.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>A 2 × 2 matrix times a 2-entry column takes 4 multiplications and 2 additions. That's all the arithmetic a one-qubit gate needs.</p></aside>
+<figure data-drawing="fig-7" data-scene="room" id="fig-7"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="view" data-label="A plane with a grid drawn in 3D. Applying a gate flips the whole grid over a purple line, carrying the arrows for |0⟩, |1⟩ and the state with it." id="f7-s"></div></div></div></div></div><div class="ctrl">
+
+<button data-act="X" type="button">X</button><button data-act="Z" type="button">Z</button><button data-act="H" type="button">H</button><button data-act="reset" type="button">Back to normal</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>A plane with a grid drawn in 3D.</li><li>X flips the plane over the diagonal. The amplitudes swap.</li><li>The state is now (0.8, 0.6). Apply X again to swap back.</li><li>Z flips the plane over the |0⟩ axis. The second amplitude changes sign.</li><li>The state is now (0.6, −0.8). Z again restores it.</li><li>H flips the plane over the line at 22.5°, halfway between |0⟩ and the diagonal.</li><li>The state is now (0.99, −0.141). H again restores it.</li><li>Worked example: X on the state (0.6, 0.8).</li><li>First row (0, 1) times the column: 0 × 0.6 + 1 × 0.8 = 0.8.</li><li>Second row (1, 0) times the column: 1 × 0.6 + 0 × 0.8 = 0.6.</li><li>So the state becomes (0.8, 0.6). Watch the plane flip over the diagonal.</li></ol><p class="drag-hint">Drag the plane to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> Each gate turns the plane over, a half-turn in 3D about the purple flip line. The blue grid shows where every point of the plane lands. The thin arrows are where |0⟩ and |1⟩ go, which are the matrix's two columns, and the gold arrow is the state 0.6|0⟩ + 0.8|1⟩ riding along.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Apply X, with rows (0, 1) and (1, 0), to the state (0.6, 0.8).</p>
+<ol>
+<li>First row times the column: <span class="eq">0 × 0.6 + 1 × 0.8 = 0.8</span></li>
+<li>Second row times the column: <span class="eq">1 × 0.6 + 0 × 0.8 = 0.6</span></li>
+<li>The new state is (0.8, 0.6), which is 0.8|0⟩ + 0.6|1⟩. The amplitudes have swapped, and the arrow has flipped over the diagonal line.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>Apply Z, with rows (1, 0) and (0, −1), to (0.6, 0.8).</p><details><summary class="tag">Show answer</summary><p>(1 × 0.6 + 0 × 0.8, 0 × 0.6 − 1 × 0.8) = (0.6, −0.8).</p></details></li>
+<li><p>Without multiplying, where does H send |0⟩?</p><details><summary class="tag">Show answer</summary><p>To its first column, (1, 1) ÷ √2, which is (0.707, 0.707), the state |+⟩.</p></details></li>
+</ol>
+</div>

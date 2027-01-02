@@ -1,0 +1,52 @@
+---
+title: Probability and shots
+mark: 10
+stamp: Step 10 of 49
+room: qc101/fig-10
+---
+
+<p class="core"><b class="label">Core idea</b>Each run of a quantum program gives one random answer. Running it many times, in shots, and counting gives an estimate of each answer's chance. More shots give a better estimate, but slowly: four times as many shots only halves the error.</p>
+<div class="prose">
+<p>A <strong>probability</strong> is how often something happens in the long run. A fair coin lands heads with probability 0.5, which means about half of many flips, not exactly half of any few. A qubit in the state 0.6|0⟩ + 0.8|1⟩ reads 0 with probability 0.36, so over many runs about 36% of the results are 0.</p>
+<p>Each run of a circuit on a quantum computer is called a <strong>shot</strong>. Divide the count of an answer by the number of shots and you get an estimate of its probability. The estimate wobbles around the true value, and the typical size of the wobble is √(p × (1 − p) ÷ shots). For a 50% chance, 100 shots give an estimate that's typically off by about 5 percentage points, and 10,000 shots by about 0.5.</p>
+<p>Often you want an average, called an <strong>expected value</strong>. If 0 counts as +1 and 1 counts as −1, the average is the chance of 0 minus the chance of 1. With counts, it's (count of 0 − count of 1) ÷ shots.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why not run a billion shots and get the exact answer?</p><p>Each shot takes machine time, which is shared and costs money. And on a noisy machine, more shots only pin down the noisy result more precisely; they don't remove the noise.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">If an answer never shows up, is its chance zero?</p><p>Not necessarily. Something with a 0.05% chance usually won't appear at all in 1,000 shots. Zero counts only tell you the chance is probably small.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Can the counts settle on the wrong answer?</p><p>Yes. With enough shots the estimate settles on whatever the machine really does, including its errors. That's why results need checking against what an error-free machine would give (<a href="concepts-43.html">step 49</a>).</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>With a 36% chance and 1,000 shots, expect about 360 zeros. The typical wobble is √(1,000 × 0.36 × 0.64) ≈ 15, so most runs land between about 345 and 375.</p></aside>
+<figure data-drawing="fig-10" data-scene="room" id="fig-10"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="fig-row">
+<div class="view" data-label="A Bloch sphere for the qubit 0.6|0⟩ + 0.8|1⟩. Each shot measures it and the arrow snaps to the north or south pole." id="f10-b"></div>
+<div class="view" data-label="A 3D histogram of the results so far." id="f10-h"></div>
+</div></div></div></div></div><div class="ctrl">
+
+<button data-act="1" type="button">1 shot</button><button data-act="10" type="button">10 shots</button><button data-act="100" type="button">100 shots</button><button data-act="clear" type="button">Clear</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>A Bloch sphere for the qubit 0.6|0⟩ + 0.8|1⟩. A 3D histogram of the results so far.</li><li>Each shot measures the qubit: the arrow snaps to |0⟩ or |1⟩. After 1 shot: 0 came up 0 times (0%) and 1 came up 1 times. The true chances are 36% and 64%.</li><li>After 2 shots: 0 came up 0 times (0%) and 1 came up 2 times. The true chances are 36% and 64%.</li><li>After 3 shots: 0 came up 1 times (33%) and 1 came up 2 times. The true chances are 36% and 64%.</li><li>After 4 shots: 0 came up 2 times (50%) and 1 came up 2 times. The true chances are 36% and 64%.</li><li>After 5 shots: 0 came up 2 times (40%) and 1 came up 3 times. The true chances are 36% and 64%.</li><li>Five shots are too few: the bars are lumpy. Run 95 more. After 100 shots: 0 came up 37 times (37%) and 1 came up 63 times. The true chances are 36% and 64%.</li><li>Now 900 more, for 1,000 in all. After 1000 shots: 0 came up 372 times (37%) and 1 came up 628 times. The true chances are 36% and 64%.</li><li>Worked example: 1,000 shots of 0.6|0⟩ + 0.8|1⟩. Expect 1,000 × 0.36 = 360 zeros.</li><li>Running the shots… After 1000 shots: 0 came up 362 times (36%) and 1 came up 638 times. The true chances are 36% and 64%.</li><li>This run gave 362 zeros. The typical wobble is √(1,000 × 0.36 × 0.64) ≈ 15, so anything from about 345 to 375 is ordinary luck.</li></ol><p class="drag-hint">Drag either panel to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> The qubit starts as 0.6|0⟩ + 0.8|1⟩. Each shot measures it: the arrow snaps to |0⟩ at the top or |1⟩ at the bottom, and the result is added to the histogram. After a few shots the bars are lumpy; after hundreds they settle near 36% and 64%.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Run 1,000 shots of the state 0.6|0⟩ + 0.8|1⟩.</p>
+<ol>
+<li>Expected number of zeros: <span class="eq">1,000 × 0.36 = 360</span></li>
+<li>Typical wobble: <span class="eq">√(1,000 × 0.36 × 0.64) = √230.4 ≈ 15</span></li>
+<li>So a count anywhere from about 345 to 375 is normal luck, and the estimate 360 ÷ 1,000 = 36% will usually be within about 1.5 percentage points.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>Out of 2,000 shots, 1,500 read 0. Estimate the chance of 0, and the expected value of Z.</p><details><summary class="tag">Show answer</summary><p>1,500 ÷ 2,000 = 75%. ⟨Z⟩ = (1,500 − 500) ÷ 2,000 = 0.5.</p></details></li>
+<li><p>You want to halve the wobble of your estimate. How many more shots do you need?</p><details><summary class="tag">Show answer</summary><p>Four times as many, because the wobble shrinks with the square root of the number of shots.</p></details></li>
+</ol>
+</div>
+<div class="recap">
+<p class="label">Let me get this straight</p>
+<ol>
+<li>Amplitudes are complex numbers: arrows with a length and an angle. Squared lengths become probabilities.</li>
+<li>A state is a column of amplitudes, a|0⟩ + b|1⟩, whose squared sizes add up to 1.</li>
+<li>The inner product measures overlap; its square is the chance of finding one state as another.</li>
+<li>Gates are matrices: rows times the column. They must be unitary, keeping lengths and staying reversible.</li>
+<li>Eigenvectors are directions a matrix only scales. Measurements read eigenvalues of Hermitian matrices.</li>
+<li>Qubits combine by the tensor product: multiply every amplitude by every amplitude.</li>
+<li>Shots turn chances into counts. Four times the shots halves the wobble.</li>
+</ol>
+</div>

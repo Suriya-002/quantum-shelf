@@ -6,7 +6,7 @@
 
 ## Part 1, the road to quantum mechanics
 - Concepts: 1 blackbody radiation (built) · 2 light as particles · 3 atoms and their light · 4 matter as waves · 5 the double-slit experiment · 6 which path?
-- Maths: the Rayleigh-Jeans law, Planck's law and E = hf · the photoelectric equation and the Compton shift · the Rydberg formula and the Bohr model · λ = h/p · fringe spacing from path differences, and adding amplitudes before squaring · the trade-off between path knowledge and fringe contrast
+- Maths: the Rayleigh-Jeans law, Planck's law and E = hf (built) · the photoelectric equation and the Compton shift · the Rydberg formula and the Bohr model · λ = h/p · fringe spacing from path differences, and adding amplitudes before squaring · the trade-off between path knowledge and fringe contrast
 
 ## Part 2, the qubit
 - Concepts: 7 Stern-Gerlach · 8 the Bloch sphere picture of spin · 9 incompatible measurements · 10 how a two-level system changes in time · 11 two particles and entanglement · 12 EPR and Bell's theorem

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice, part 16 · Part 1, the road to quantum mechanics · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum mechanics</a><span aria-hidden="true">›</span><a href="index.html">Part 1, the road to quantum mechanics</a><span aria-hidden="true">›</span><span>Practice</span></nav><p class="title">Part 1, the road to quantum mechanics</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Practice, part 16</p><ol><li><a href="#practice-sums"><i></i>Practice sums</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html" aria-current="page"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 16 of 19</span>
+<p class="kicker">Practice</p>
+<h1>Wien's law, where the peak sits</h1>
+<h2 id="practice-sums">Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A star's glow peaks at a wavelength of 290 nm. Find its surface temperature.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Wien's law, λ<sub>peak</sub> × T = 2.898 × 10⁻³ m·K, so T = 2.898 × 10⁻³ ÷ λ<sub>peak</sub>.</li><li>290 nm = 290 × 10⁻⁹ m = 2.90 × 10⁻⁷ m.</li><li>T = 2.898 × 10⁻³ ÷ (2.90 × 10⁻⁷) = 9,993 K.</li></ol><p><span class="gk">Answer</span> About 10,000 K, a hot blue-white star.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>A kitchen oven's walls are at 500 K. At what wavelength does their glow peak?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>λ<sub>peak</sub> = 2.898 × 10⁻³ ÷ 500 = 5.80 × 10⁻⁶ m.</li></ol><p><span class="gk">Answer</span> 5.80 µm, in the infrared, so the oven doesn't visibly glow.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A lamp filament is at 3,000 K. Find its peak frequency and its peak wavelength.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>f<sub>peak</sub> = 5.879 × 10¹⁰ × 3,000 = 1.76 × 10¹⁴ Hz = 176 THz.</li><li>λ<sub>peak</sub> = 2.898 × 10⁻³ ÷ 3,000 = 9.66 × 10⁻⁷ m = 966 nm.</li></ol><p><span class="gk">Answer</span> 176 THz and 966 nm. Both peaks are in the infrared, which is why such a lamp gives out mostly heat.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Use guess and improve on x = 3(1 − e⁻ˣ), starting from x = 2. Do two rounds.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Round 1, 3(1 − e⁻²) = 3(1 − 0.1353) = 3 × 0.8647 = 2.594.</li><li>Round 2, 3(1 − e<sup>−2.594</sup>) = 3(1 − 0.0747) = 3 × 0.9253 = 2.776.</li></ol><p><span class="gk">Answer</span> 2.594, then 2.776. The guesses climb toward 2.821, just as they fell toward it from 3.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Show that, at every temperature, the wavelength of the frequency peak (c ÷ f<sub>peak</sub>) is 1.760 times the wavelength peak λ<sub>peak</sub>. Check it with the Sun.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>c ÷ f<sub>peak</sub> = c ÷ (2.821 kT ÷ h) = hc ÷ (2.821 kT).</li><li>λ<sub>peak</sub> = hc ÷ (4.965 kT).</li><li>Divide the first by the second. hc and kT cancel, leaving 4.965 ÷ 2.821 = 1.760, with no T left in it.</li><li>For the Sun, 884 nm ÷ 502 nm = 1.761, the same to rounding.</li></ol><p><span class="gk">Answer</span> The ratio is 4.965 ÷ 2.821 = 1.760 at every temperature.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Some stars look blue and some look red. Which kind is hotter, and why?
+        </p>
+<details><summary class="tag">Show solution</summary><p>The blue ones. Wien's law says the peak wavelength times the temperature is fixed, so a hotter star has a shorter peak wavelength. Short wavelengths are the blue end of the rainbow, so hotter stars look blue and cooler stars look red.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>At a peak the slope is zero.</li>
+<li>Per frequency, the peak needs x = 3(1 − e⁻ˣ), so x = 2.821 and f<sub>peak</sub> = 2.821 kT ÷ h.</li>
+<li>Per wavelength, the peak needs x = 5(1 − e⁻ˣ), so x = 4.965 and λ<sub>peak</sub> × T = 2.898 × 10⁻³ m·K.</li>
+<li>Hotter bodies peak at shorter wavelengths, in exact proportion.</li>
+<li>The two peaks are different light, because slices of equal hertz and slices of equal nanometers don't match.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Mixing up the two numbers. 2.821 goes with frequency, 4.965 goes with wavelength.</li>
+<li>Forgetting to change nm or µm into m before using 2.898 × 10⁻³ m·K.</li>
+<li>Turning f<sub>peak</sub> into a wavelength with c ÷ f and expecting to get λ<sub>peak</sub>.</li>
+</ul>
+</aside>
+<div class="pager"><a class="btn slab" href="examples-16.html">Worked examples</a><a class="btn go slab" href="maths-17.html">The maths, part 17 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 16</p><ul><li><a href="maths-16.html#r-1"><span><i>y</i> = <span class="fr"><span><i>x</i>³</span><span>e<sup><i>x</i></sup> − 1</span></span></span><i>(1)</i></a></li><li><a href="maths-16.html#r-2"><span>slope of <i>x</i>³ = 3<i>x</i>²,&nbsp;&nbsp;&nbsp; slope of (e<sup><i>x</i></sup> − 1) = e<sup><i>x</i></sup></span><i>(2)</i></a></li><li><a href="maths-16.html#r-3"><span>slope of <i>y</i> = <span class="fr"><span>3<i>x</i>² (e<sup><i>x</i></sup> − 1) − <i>x</i>³ e<sup><i>x</i></sup></span><span>(e<sup><i>x</i></sup> − 1)²</span></span></span><i>(3)</i></a></li><li><a href="maths-16.html#r-4"><span>3<i>x</i>² (e<sup><i>x</i></sup> − 1) − <i>x</i>³ e<sup><i>x</i></sup> = 0</span><i>(4)</i></a></li><li><a href="maths-16.html#r-5"><span><i>x</i> = 3(1 − e<sup>−<i>x</i></sup>)</span><i>(5)</i></a></li><li><a href="maths-16.html#r-6"><span><i>f</i><sub>peak</sub> = 2.821 × <span class="fr"><span><i>kT</i></span><span><i>h</i></span></span></span><i>(6)</i></a></li><li><a href="maths-16.html#r-7"><span><i>f</i><sub>peak</sub> = 5.879 × 10¹⁰ Hz/K × <i>T</i></span><i>(7)</i></a></li><li><a href="maths-16.html#r-8"><span><i>u</i><sub><i>λ</i></sub> × Δ<i>λ</i> = <i>u</i><sub><i>f</i></sub> × Δ<i>f</i></span><i>(8)</i></a></li><li><a href="maths-16.html#r-9"><span>Δ<i>f</i> = <span class="fr"><span><i>c</i></span><span><i>λ</i>²</span></span> × Δ<i>λ</i></span><i>(9)</i></a></li><li><a href="maths-16.html#r-10"><span><i>u</i><sub><i>λ</i></sub> = <i>u</i><sub><i>f</i></sub> × <span class="fr"><span><i>c</i></span><span><i>λ</i>²</span></span></span><i>(10)</i></a></li><li><a href="maths-16.html#r-11"><span><i>u</i><sub><i>λ</i></sub> = <span class="fr"><span>8π<i>hc</i></span><span><i>λ</i>⁵</span></span> × <span class="fr"><span>1</span><span>e<sup><i>hc</i>/<i>λkT</i></sup> − 1</span></span></span><i>(11)</i></a></li><li><a href="maths-16.html#r-12"><span><i>u</i><sub><i>λ</i></sub> = <span class="fr"><span>8π<i>k</i>⁵<i>T</i>⁵</span><span><i>h</i>⁴<i>c</i>⁴</span></span> × <span class="fr"><span><i>x</i>⁵</span><span>e<sup><i>x</i></sup> − 1</span></span></span><i>(12)</i></a></li><li><a href="maths-16.html#r-13"><span><i>x</i> = 5(1 − e<sup>−<i>x</i></sup>)</span><i>(13)</i></a></li><li><a href="maths-16.html#r-14"><span><i>λ</i><sub>peak</sub> × <i>T</i> = <span class="fr"><span><i>hc</i></span><span>4.965 <i>k</i></span></span> = 2.898 × 10⁻³ m·K</span><i>(14)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+</body>
+</html>

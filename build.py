@@ -195,7 +195,7 @@ def read_shelf(path):
 def load(page):
     """Read whatever is written for this page under content/."""
     folder = ROOT / 'content' / page['shelf']['slug'] / page['slug']
-    page.update(lessons=[], check=None, intro='', tools=None, maths=[], examples=[], practice=[], rules=[], rule_tool={})
+    page.update(lessons=[], check=None, intro='', tools=None, toolkit=[], maths=[], examples=[], practice=[], rules=[], rule_tool={})
     if not folder.exists():
         return
 
@@ -221,7 +221,7 @@ def load(page):
     if (folder / 'tools.html').exists():
         meta, text = read(folder / 'tools.html')
         body, outline = headed(text)
-        page['tools'] = {'html': body, 'outline': outline, 'stamp': meta['stamp'], 'list': meta['outline'], 'styles': ('machines.css',)}
+        page['tools'] = {'html': body, 'outline': outline, 'stamp': meta['stamp'], 'list': meta.get('outline', ''), 'kit': meta.get('kit', ''), 'styles': ('machines.css',)}
     if (folder / 'tools.md').exists():
         meta, text = read(folder / 'tools.md')
         body, outline = headed(to_html(text, page['rules']))
@@ -234,6 +234,10 @@ def load(page):
                 tool = int(heading.group(1))
             elif rule:
                 page['rule_tool'][rule.group(1)] = tool
+
+    for path in sorted((folder / 'toolkit').glob('part-*.html'), key=part_number):        # tools that have a lesson of their own each
+        meta, text = read(path)
+        page['toolkit'].append(moved_part(part_number(path), meta, text) | {'mark': meta.get('mark', ''), 'stamp': meta['stamp']})
 
     for kind in ('maths', 'examples', 'practice'):
         for path in sorted((folder / kind).glob('part-*.*'), key=part_number):
@@ -256,7 +260,8 @@ def moved(meta, text):
     the board they hang on. The guides number and group their steps themselves."""
     return {'title': meta['title'], 'html': framed(text), 'words': [], 'scenes': [], 'steps': [], 'mark': meta.get('mark', ''),
             'terms': re.findall(r'<dt[^>]*>(.*?)</dt>\s*<dd[^>]*>(.*?)</dd>', text, flags=re.S),      # the word list of a guide
-            'stamp': meta['stamp'], 'group': meta.get('group', ''), 'drawings': meta.get('drawings', '').split()}
+            'stamp': meta['stamp'], 'group': meta.get('group', ''), 'before': meta.get('before', ''),
+            'drawings': meta.get('drawings', '').split(), 'room': meta.get('room', '')}
 
 
 def moved_part(n, meta, text):
@@ -264,7 +269,18 @@ def moved_part(n, meta, text):
     body, outline = headed(framed(text))
     results = re.findall(r'<div class="slip[^"]*" id="r-(\w+)"><span>(.*?)</span><b>\(', body, flags=re.S)
     return {'n': n, 'title': meta['title'], 'lesson': meta.get('lesson', ''), 'html': body, 'outline': outline, 'results': results, 'tools': None,
-            'scenes': [], 'steps': [], 'drawings': meta.get('drawings', '').split(), 'styles': ('machines.css',)}
+            'scenes': [], 'steps': [], 'drawings': meta.get('drawings', '').split(), 'room': meta.get('room', ''), 'styles': styles_of(meta)}
+
+
+def styles_of(meta):
+    return ('machines.css', 'room.css') if meta.get('room') else ('machines.css',)
+
+
+def moves(part):
+    """The scripts that a page with drawings needs: flat ones (drawings), or one in 3D (room)."""
+    if part.get('room'):
+        return ('scenes/room.js', f'drawings/{part["room"].split("/")[0]}/kit.js', f'drawings/{part["room"]}.js')
+    return ('scenes/drawing.js', *(f'drawings/{name}.js' for name in part['drawings'])) if part.get('drawings') else ()
 
 
 def framed(text):
@@ -302,10 +318,8 @@ def sums_with_solutions(text):
 def status(page):
     if page['slug'] == 'glossary':
         return 'Live'
-    written = bool(page['lessons'] or page['tools'] or page['maths'])
-    if not written:
-        older = 'earlier' in page or any(item.endswith('(built)') for items in page['lists'].values() for item in items)
-        return 'Moving in' if older else 'Planned'
+    if not (page['lessons'] or page['tools'] or page['maths']):
+        return 'Planned'
     parts = len(page['lists'].get('Maths parts', []))
     return 'Written' if page['lessons'] and parts and len(page['maths']) == parts else 'Part written'
 
@@ -524,13 +538,16 @@ def planned(items):
     """A list from the sitemap, shown as lines that are not written yet."""
     rows = ''
     for item in items:
-        done = item.endswith(' (built)')
-        text = item.removesuffix(' (built)')
-        m = re.match(r'(\d[\d.a-z]*(?: (?:to|and) \d\w*)?) (.+)', text)
-        n, text = m.groups() if m else ('', text)
-        note = '<small>built earlier</small>' if done else ''
-        rows += f'<li class="todo"><i>{n}</i><span>{marks(plain(text))}</span>{note}</li>'
+        m = re.match(r'(\d[\d.a-z]*(?: (?:to|and) \d\w*)?) (.+)', item)
+        n, text = m.groups() if m else ('', item)
+        rows += f'<li class="todo"><i>{n}</i><span>{marks(plain(text))}</span></li>'
     return f'<ol class="toc">{rows}</ol>'
+
+
+def still_to_come(items):
+    """What the site map plans next to the things it marks as built."""
+    rest = [item for item in items if not item.endswith(' (built)')]
+    return '<p class="kicker">Planned, not written yet</p>' + planned(rest) if rest and len(rest) < len(items) else ''
 
 
 def build_front(page):
@@ -545,12 +562,16 @@ def build_front(page):
             page['lessons'], lambda n, lesson: f'<li><i>{lesson.get("mark", n)}</i><a href="concepts-{n}.html">{lesson["title"]}</a></li>'))
         if page['check']:
             rows += '<li><i></i><a href="check.html">Check yourself</a></li>'
-        blocks['concepts'] = page['intro'] + f'<ol class="toc">{rows}</ol>'
+        blocks['concepts'] = page['intro'] + f'<ol class="toc">{rows}</ol>' + still_to_come(lists.get('Concepts', []))
     elif 'Concepts' in lists:
         blocks['concepts'] = todo + planned(lists['Concepts'])
 
     if page['tools']:
         rows = ''.join(f'<li><i>{n}</i><a href="tools.html#{anchor}">{text}</a></li>' for anchor, n, text in page['tools']['outline'])
+        if page['toolkit']:
+            kit = (f'<li class="heads">{page["tools"]["kit"]}</li>'
+                   + ''.join(f'<li><i>{part["mark"]}</i><a href="toolkit-{part["n"]}.html">{part["title"]}</a></li>' for part in page['toolkit']))
+            rows = kit + f'<li class="heads">{page["tools"]["list"]}</li>{rows}' if page['tools']['list'] else kit
         blocks['tools'] = f'<ol class="toc">{rows}</ol>'
     elif 'Maths you need first' in lists:
         blocks['tools'] = todo + planned(lists['Maths you need first'])
@@ -564,7 +585,7 @@ def build_front(page):
             elif n <= len(parts_planned):
                 text = re.sub(r'^\d+ ', '', parts_planned[n - 1])
                 rows += f'<li class="todo"><i>{n}</i><span>{marks(plain(text))}</span><small>planned</small></li>'
-        blocks['maths'] = f'<ol class="toc">{rows}</ol>'
+        blocks['maths'] = f'<ol class="toc">{rows}</ol>' + still_to_come(lists.get('Maths', []))
     else:
         topic = lists.get('Maths of the topic') or lists.get('Maths')
         if topic:
@@ -588,8 +609,6 @@ def build_front(page):
     notes = ''
     if 'note' in page:
         notes += f'<p>{page["note"]}</p>'
-    if 'earlier' in page and not page['lessons']:
-        notes += f'<p>This page already exists in an older look ({page["earlier"]}). It moves in here next, re-cut into the five sections.</p>'
     if not inner and not extra and not notes:
         notes = '<p>Nothing is written here yet.</p>'
 
@@ -607,6 +626,8 @@ def grouped(lessons, item):
     """One item per lesson, with the name of the group before the first lesson of each group."""
     out, group = [], ''
     for n, lesson in enumerate(lessons, 1):
+        if lesson.get('before'):               # a part of the guide that stands in another section
+            out.append(lesson['before'])
         if lesson.get('group', '') != group:
             group = lesson['group']
             out.append(group)
@@ -626,7 +647,7 @@ def called(n, lesson):
     """How a button names a lesson: 'Lesson 3: Two bits', or as the guide itself numbers it."""
     if 'stamp' not in lesson:
         return f'Lesson {n}: {short(lesson["title"])}'
-    step = re.match(r'(Step \w+) of|(Lesson \d+)$', lesson['stamp'])
+    step = re.match(r'(Step \w+) of|(Lesson \w+)$', lesson['stamp'])
     return (f'{step.group(1) or step.group(2)}: ' if step else '') + short(lesson['title'])
 
 
@@ -641,9 +662,8 @@ def build_lessons(page):
         back = (called(n - 1, lessons[n - 2]), f'concepts-{n - 1}.html') if n > 1 else (f'All of {page["code"] or page["title"]}', 'index.html')
         on = (called(n + 1, lessons[n]), f'concepts-{n + 1}.html') if n < total else after
         text, scripts = put_scenes(lesson['html'], lesson['scenes'], lesson['steps'])
-        if lesson.get('drawings'):
-            scripts += ('scenes/drawing.js', *(f'drawings/{name}.js' for name in lesson['drawings']))
-        styles = ('machines.css',) if 'stamp' in lesson else ()
+        scripts += moves(lesson)
+        styles = styles_of(lesson) if 'stamp' in lesson else ()
         words = ''.join(f'<li class="word"><b>{w}</b><span>{inline(meaning)}</span></li>' for w, meaning in lesson['words'])
         side = f'<aside class="side"><p>Words in this lesson</p><ul>{words}</ul></aside>' if words else ''
         inner = (rail('Lessons in Concepts', items, more) + '\n<div class="mid">' + tabs(page, 'concepts')
@@ -669,6 +689,10 @@ def build_lessons(page):
         write(f'{folder}/check.html', frame('../../', f'Check yourself · {page["name"]}', page_shell(page, '../../', 'Concepts', inner)))
 
 
+def toolname(part):
+    return (f'{part["stamp"].split(" of ")[0]}: ' if part['mark'] else '') + short(part['title'])
+
+
 def build_maths(page):
     folder = f'{page["shelf"]["slug"]}/{page["slug"]}'
     home = (f'All of {page["code"] or page["title"]}', 'index.html')
@@ -678,8 +702,22 @@ def build_maths(page):
         items = [(n, text, f'#{anchor}', False) for anchor, n, text in tools['outline']]
         back = ('Check yourself', 'check.html') if page['check'] else home
         on = ('The maths', first_file(page, 'maths')) if page['maths'] else home
+        heads, kit = tools.get('list', 'Tools'), page['toolkit']
+        if kit:                                # the lessons of the toolkit stand on pages of their own, after this one
+            listed = lambda now: [(part['mark'], part['title'], f'toolkit-{part["n"]}.html', part['n'] == now) for part in kit]
+            tools['html'] = tools['html'].replace('<p>@@toolkit@@</p>', '@@toolkit@@').replace('@@toolkit@@', '<ol class="toc">' + ''.join(
+                f'<li><i>{mark}</i><a href="{file}">{name}</a></li>' for mark, name, file, _ in listed(0)) + '</ol>')
+            items = [*listed(0), heads, *items[1:]] if heads else listed(0)
+            heads, on = tools['kit'], (toolname(kit[0]), 'toolkit-1.html')
+            for i, part in enumerate(kit):
+                before = (toolname(kit[i - 1]), f'toolkit-{i}.html') if i else ('Maths you need first', 'tools.html')
+                after = (toolname(kit[i + 1]), f'toolkit-{i + 2}.html') if i + 1 < len(kit) else ('The maths', first_file(page, 'maths')) if page['maths'] else home
+                inner = (rail(tools['kit'], listed(part['n'])) + '\n<div class="mid">' + tabs(page, 'tools')
+                         + sheet(part['stamp'], 'Maths you need first', part['title'], part['html'], pager(before, after)) + '</div>\n'
+                         + results_side('Results so far', [('', f'toolkit-{part["n"]}.html', part['results'])], spy=True))
+                write(f'{folder}/toolkit-{part["n"]}.html', frame('../../', f'{bare(part["title"])} · {page["name"]}', page_shell(page, '../../', 'Maths you need first', inner), scripts=moves(part), styles=part['styles']))
         count = len(tools['outline'])
-        inner = (rail(tools.get('list', 'Tools'), items) + '\n<div class="mid">' + tabs(page, 'tools')
+        inner = (rail(heads, items) + '\n<div class="mid">' + tabs(page, 'tools')
                  + sheet(tools.get('stamp', f'{count} tools'), 'Before the maths', 'Maths you need first', tools['html'], pager(back, on)) + '</div>\n'
                  + results_side('Rules so far', [('', 'tools.html', page['rules'])], spy=True))
         write(f'{folder}/tools.html', frame('../../', f'Maths you need first · {page["name"]}', page_shell(page, '../../', 'Maths you need first', inner), styles=tools.get('styles', ())))
@@ -714,8 +752,7 @@ def build_maths(page):
                 heading = f'Practice, part {n}'
             items = [item if isinstance(item, str) else (item[1], item[2], f'#{item[0]}', False) for item in part['outline']]
             body, scripts = put_scenes(part['html'], part['scenes'], part['steps'])
-            if part.get('drawings'):
-                scripts += ('scenes/drawing.js', *(f'drawings/{name}.js' for name in part['drawings']))
+            scripts += moves(part)
             inner = (rail(heading, items) + '\n<div class="mid">' + tabs(page, kind)
                      + sheet(stamp, f'{names[kind]} · {part["lesson"]}' if part.get('lesson') else names[kind], title, body, pager(back, on)) + '</div>\n' + side)
             write(f'{folder}/{kind}-{n}.html', frame('../../', f'{names[kind]}, part {n} · {page["name"]}',

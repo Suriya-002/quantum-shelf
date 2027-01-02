@@ -6,20 +6,22 @@ Each topic is told as a small story first, with people doing things in it (you t
 
 ## What is written so far
 
-The site has ten shelves and a page for every topic I plan to cover. Most pages only show their plan for now. Four are written:
+The site has ten shelves and a page for every topic I plan to cover. Most pages only show their plan for now. Six are written:
 
 - A4 Information theory: seven lessons and all five maths parts, with 25 worked examples and practice sums
 - B3 Quantum information theory: twelve lessons and all twelve maths parts, with 60 worked examples and practice sums
 - Error correction, stage 1, quantum codes: seventeen lessons and all twelve maths parts, with 60 worked examples and practice sums
 - Superconducting: fourteen lessons with all their maths, 42 worked examples, practice sums and chapter tests, five pages of history, and one full run of the machine from start to finish
+- The Bloch sphere: thirteen topics with all their maths, 42 worked examples and practice sums
+- The Ising model and QUBO: nine lessons with all their maths, 27 worked examples, practice sums and two chapter tests
+
+Two are part written. Quantum Computing 101 has its 50 steps, and seven of them are the maths you need first. Quantum Mechanics, part 1, has its first topic, blackbody radiation, which is nineteen lessons with all their maths, 57 worked examples and practice sums.
 
 Seven more pages have their Concepts section: trapped ions, neutral atoms, photons, silicon spins, topological qubits, quantum annealing together with the flux qubit, and how quantum error correction works.
 
-Those seven and Superconducting started as guides that I made earlier in a different look. Their words are the same as before and only the design is new. Their 273 drawings used to play by themselves, and now they wait for the arrows like every other scene.
+Those seven, the two part written pages, Superconducting, the Bloch sphere and the Ising page started as guides that I made earlier in a different look. Their words are the same as before and only the design is new. Their 699 drawings used to play by themselves, and now they wait for the arrows like every other scene. The 50 drawings of Quantum Computing 101 are in 3D, and they still turn when you drag them.
 
 Wherever there is a scene, two arrows stand under it. A press on the right arrow plays the next step.
-
-Four pages carry a "Moving in" stamp. Their material (Quantum Computing 101, the Bloch sphere, blackbody radiation, and the Ising model and QUBO) was written earlier too and still has to be moved in.
 
 ## Every page has five sections
 
@@ -35,7 +37,7 @@ Four pages carry a "Moving in" stamp. Their material (Quantum Computing 101, the
 |---|---|
 | `sitemap/` | One file per shelf: its pages, and what each page is planned to hold |
 | `content/` | The lessons that are written, as Markdown. The guides that were moved in are kept as HTML |
-| `theme/` | The look: stylesheets, fonts, textures, the cardboard puppets, the scenes, and the drawings of the machines |
+| `theme/` | The look: stylesheets, fonts, textures, the cardboard puppets, the scenes, and the drawings of the guides |
 | `build.py` | Turns the three folders above into `docs/` |
 | `stage.py` | Draws the scenes that are written inside the Markdown files, for `build.py` |
 | `docs/` | The built site. GitHub Pages serves this folder as it is |

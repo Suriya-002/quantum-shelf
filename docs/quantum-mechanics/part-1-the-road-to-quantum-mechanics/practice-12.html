@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice, part 12 · Part 1, the road to quantum mechanics · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum mechanics</a><span aria-hidden="true">›</span><a href="index.html">Part 1, the road to quantum mechanics</a><span aria-hidden="true">›</span><span>Practice</span></nav><p class="title">Part 1, the road to quantum mechanics</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Practice, part 12</p><ol><li><a href="#practice-sums"><i></i>Practice sums</a></li><li><a href="#chapter-4-test"><i></i>Chapter 4 test · Test yourself on the classical answer</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html" aria-current="page"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 12 of 19</span>
+<p class="kicker">Practice</p>
+<h1>The Rayleigh–Jeans law and the ultraviolet catastrophe</h1>
+<h2 id="practice-sums">Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Use the Rayleigh–Jeans law to find u(f) at 2 THz in a box at 300 K.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Waves per slice, 8πf² ÷ c³ = 25.13 × (2 × 10¹²)² ÷ (2.70 × 10²⁵) = 25.13 × 4 × 10²⁴ ÷ (2.70 × 10²⁵) = 3.72 per m³ per Hz.</li><li>u = 3.72 × 4.143 × 10⁻²¹ = 1.54 × 10⁻²⁰ J/(m³·Hz).</li><li>Quick check. This is twice the frequency of <a href="examples-12.html#example-1">worked example 1</a>, so the answer is 2² = 4 times bigger, 4 × 3.86 × 10⁻²¹ = 1.54 × 10⁻²⁰ ✔</li></ol><p><span class="gk">Answer</span> 1.54 × 10⁻²⁰ J/(m³·Hz).</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>In the Rayleigh–Jeans law, by what factor does u(f) change if you double T? If you double f? If you double both?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>u = 8πf²kT ÷ c³ has one T on top, so doubling T doubles u.</li><li>It has f², so doubling f multiplies u by 2² = 4.</li><li>Doubling both gives 2 × 4 = 8.</li></ol><p><span class="gk">Answer</span> 2 times, 4 times, and 8 times.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Find the Rayleigh–Jeans total up to 100 THz in a box at 300 K, and compare it with the true total of 6.13 × 10⁻⁶ J/m³.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>U = 8πkT (f<sub>max</sub>)³ ÷ (3c³) = 1.041 × 10⁻¹⁹ × (10¹⁴)³ ÷ (8.10 × 10²⁵).</li><li>(10¹⁴)³ = 10⁴², and 10⁴² ÷ (8.10 × 10²⁵) = 1.235 × 10¹⁶.</li><li>U = 1.041 × 10⁻¹⁹ × 1.235 × 10¹⁶ = 1.29 × 10⁻³ J/m³.</li><li>Compare, 1.29 × 10⁻³ ÷ (6.13 × 10⁻⁶) = about 210.</li></ol><p><span class="gk">Answer</span> 1.29 × 10⁻³ J/m³, about 210 times too much. (A tenth of the f<sub>max</sub> in <a href="examples-12.html#example-3">worked example 3</a> gives a thousandth of its total.)</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>At what frequency does the Rayleigh–Jeans law for a 300 K box give u(f) = 1.00 × 10⁻¹⁸ J/(m³·Hz)?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Start from u = 8πf²kT ÷ c³. Multiply both sides by c³ and divide both sides by 8πkT to get f² = u × c³ ÷ (8πkT).</li><li>f² = 1.00 × 10⁻¹⁸ × 2.70 × 10²⁵ ÷ (1.041 × 10⁻¹⁹) = 2.59 × 10²⁶.</li><li>Take the square root, f = 1.61 × 10¹³ Hz.</li></ol><p><span class="gk">Answer</span> 1.61 × 10¹³ Hz, which is 16.1 THz.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>The true total energy in a 300 K box is 6.13 × 10⁻⁶ J/m³. Up to what frequency has the Rayleigh–Jeans law already used up all of it?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Set U = 8πkT (f<sub>max</sub>)³ ÷ (3c³) equal to 6.13 × 10⁻⁶.</li><li>Multiply both sides by 3c³ and divide both sides by 8πkT, (f<sub>max</sub>)³ = 6.13 × 10⁻⁶ × 8.10 × 10²⁵ ÷ (1.041 × 10⁻¹⁹) = 4.77 × 10³⁹.</li><li>Take the cube root, f<sub>max</sub> = 1.68 × 10¹³ Hz = 16.8 THz.</li></ol><p><span class="gk">Answer</span> 16.8 THz. The real glow at 300 K peaks near 17.6 THz, so the classical law has spent the whole box's energy before it even reaches the peak.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Why can't we fix the catastrophe by saying that light above some frequency just doesn't exist in the box?
+        </p>
+<details><summary class="tag">Show solution</summary><p>Lessons 5 and 6 showed that a box holds waves of every allowed frequency, with no top, and nothing in classical physics provides one. Also, the measured curve doesn't stop at a sharp edge. It falls off smoothly, and where it falls moves with temperature, since the peak frequency grows in step with T (Lesson 2). A fixed cutoff can't copy that. Something must make high-frequency waves hold less and less energy.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>Classical physics gives u(f) = 8πf²kT ÷ c³, the Rayleigh–Jeans law.</li>
+<li>It matches the measured glow at low frequency.</li>
+<li>Its total up to f<sub>max</sub> is 8πkT (f<sub>max</sub>)³ ÷ (3c³), which grows forever. This is the ultraviolet catastrophe.</li>
+<li>The counting of waves is fine. The fix must make high-frequency waves hold much less than kT.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Forgetting the 3 when adding up f². The area under f² from 0 to f<sub>max</sub> is (f<sub>max</sub>)³ ÷ 3.</li>
+<li>Using the Rayleigh–Jeans law at high frequency, where it is wrong by huge factors.</li>
+<li>Mixing THz and Hz. 1 THz = 10¹² Hz, so put frequencies into the formulas in hertz.</li>
+</ul>
+</aside>
+<h2 id="chapter-4-test">Chapter 4 test · Test yourself on the classical answer</h2>
+<p>These sums mix Lessons 11 and 12, with the wave counting of Lesson 6 behind them. Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A very soft spring with K = 1 N/m sits in a box at 600 K. Roughly how far does heat make it jiggle?
+      </p>
+<details><summary class="tag">Show solution</summary><ol><li>Classical physics gives the stretch part ½kT on average (<a href="maths-11.html">Lesson 11</a>), so ½K⟨x²⟩ = ½kT and ⟨x²⟩ = kT ÷ K.</li><li>kT = 1.381 × 10⁻²³ × 600 = 8.29 × 10⁻²¹ J, so ⟨x²⟩ = 8.29 × 10⁻²¹ ÷ 1 = 8.29 × 10⁻²¹ m².</li><li>The typical jiggle is √(8.29 × 10⁻²¹) = 9.1 × 10⁻¹¹ m.</li></ol><p><span class="gk">Answer</span> About 9.1 × 10⁻¹¹ m, roughly a tenth of a nanometer, about the size of an atom.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>A box of light is at 1,500 K. What average energy does classical physics give a 2 GHz radio wave in it, and a 200 THz infrared wave? What does the Rayleigh–Jeans law give for u at 200 THz?
+      </p>
+<details><summary class="tag">Show solution</summary><ol><li>Classical physics gives every wave kT, whatever its frequency (<a href="maths-11.html">Lesson 11</a>). kT = 1.381 × 10⁻²³ × 1,500 = 2.07 × 10⁻²⁰ J, for both waves.</li><li>The Rayleigh–Jeans law (<a href="maths-12.html">Lesson 12</a>) is u = 8πf²kT ÷ c³.</li><li>8π × (2 × 10¹⁴)² = 1.005 × 10³⁰. Times 2.07 × 10⁻²⁰ gives 2.08 × 10¹⁰. Divided by (3.00 × 10⁸)³ = 2.7 × 10²⁵ gives 7.71 × 10⁻¹⁶ J/(m³·Hz).</li></ol><p><span class="gk">Answer</span> Both waves get 2.07 × 10⁻²⁰ J, and Rayleigh–Jeans gives u = 7.71 × 10⁻¹⁶ J/(m³·Hz) at 200 THz.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A 2 kg mass on a spring swings so that its oval on the stretch–speed map reaches 0.1 m of stretch and 0.5 m/s of speed. Find the energy E and the stiffness K. Then check that the oval's area agrees with Lesson 11's formula.
+      </p>
+<details><summary class="tag">Show solution</summary><ol><li>At top speed all the energy is motion, so E = ½mb² = ½ × 2 × 0.5² = 0.25 J.</li><li>At the biggest stretch all the energy is stretch, so E = ½Ka². Get K by itself, K = 2E ÷ a² = 0.5 ÷ 0.01 = 50 N/m.</li><li>The oval's area is πab = π × 0.1 × 0.5 = 0.157 (<a href="toolkit-4.html">Toolkit A4</a>).</li><li><a href="maths-11.html">Lesson 11</a>'s formula gives 2πE ÷ √(Km) = 2π × 0.25 ÷ √(50 × 2) = 1.571 ÷ 10 = 0.157 ✔</li></ol><p><span class="gk">Answer</span> E = 0.25 J and K = 50 N/m, and both ways give an area of 0.157.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>In the Rayleigh–Jeans law, compare two slices of frequency, one from 1 to 1.1 THz and one from 10 to 11 THz. How many times more energy does the second slice hold?
+      </p>
+<details><summary class="tag">Show solution</summary><ol><li>The energy in a slice is the area under u(f) across it, and in the Rayleigh–Jeans law u grows as f² (<a href="maths-12.html">Lesson 12</a>). So compare the areas under f².</li><li>The area under f² from p to q is (q³ − p³) ÷ 3 (<a href="toolkit-9.html">Toolkit A9</a>).</li><li>Measuring f in THz, the first slice gives (1.1³ − 1³) ÷ 3 = 0.331 ÷ 3 = 0.1103, and the second gives (11³ − 10³) ÷ 3 = 331 ÷ 3 = 110.3.</li><li>110.3 ÷ 0.1103 = 1,000.</li></ol><p><span class="gk">Answer</span> Exactly 1,000 times. The second slice is 10 times wider and its u is about 100 times taller, and 10 × 100 = 1,000.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>In the Rayleigh–Jeans law, what fraction of the total energy up to f<sub>max</sub> sits in the top half of the frequencies, between f<sub>max</sub> ÷ 2 and f<sub>max</sub>? Then find the energy in that top half for a 300 K box with f<sub>max</sub> = 60 THz, and compare it with the true total energy, 6.13 × 10⁻⁶ J per m³.
+      </p>
+<details><summary class="tag">Show solution</summary><ol><li>The total up to f<sub>max</sub> is U = 8πkT f<sub>max</sub>³ ÷ 3c³ (<a href="maths-12.html">Lesson 12</a>), which grows as f<sub>max</sub>³.</li><li>Up to f<sub>max</sub> ÷ 2 it is (½)³ = ⅛ of that. So the top half holds 1 − ⅛ = ⅞ of the energy, whatever T and f<sub>max</sub> are.</li><li>For 300 K and 60 THz, U = 8π × 4.143 × 10⁻²¹ × (6 × 10¹³)³ ÷ (3 × 2.7 × 10²⁵) = 2.78 × 10⁻⁴ J per m³.</li><li>The top half holds ⅞ × 2.78 × 10⁻⁴ = 2.43 × 10⁻⁴ J per m³.</li><li>2.43 × 10⁻⁴ ÷ (6.13 × 10⁻⁶) = 40.</li></ol><p><span class="gk">Answer</span> ⅞ of the energy sits in the top half. Here that is 2.43 × 10⁻⁴ J per m³, about 40 times more than the whole box really holds. The law piles its energy into the highest frequencies you let it have, which is the catastrophe in one line.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Classical physics gives every wave kT (Lesson 11), and higher slices of frequency hold more and more waves (Lesson 6). Explain why these two facts together give an endless total energy, and which of the two Planck later changed.
+      </p>
+<details><summary class="tag">Show solution</summary><p>The number of waves in a slice of width Δf is 8πf²VΔf ÷ c³ (<a href="maths-6.html">Lesson 6</a>), and it keeps growing as f grows, with no top. If each of those waves holds the same kT (<a href="maths-11.html">Lesson 11</a>), every new slice adds more energy than the one before, so adding slices forever never settles on a total (<a href="maths-12.html">Lesson 12</a>). The counting of waves is plain geometry, and Planck kept it. He changed the energy each wave holds at high frequency (<a href="maths-13.html">Lessons 13</a> to 15), so the far slices hold almost nothing.</p>
+</details></li>
+</ol>
+<div class="pager"><a class="btn slab" href="examples-12.html">Worked examples</a><a class="btn go slab" href="maths-13.html">The maths, part 13 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 12</p><ul><li><a href="maths-12.html#r-1"><span><i>u</i>(<i>f</i>) = <span class="fr"><span>8π<i>f</i><sup>2</sup></span><span><i>c</i><sup>3</sup></span></span> × ⟨<i>E</i>⟩</span><i>(1)</i></a></li><li><a href="maths-12.html#r-2"><span>⟨<i>E</i>⟩ = <i>kT</i></span><i>(2)</i></a></li><li><a href="maths-12.html#r-3"><span><i>u</i>(<i>f</i>) = <span class="fr"><span>8π<i>f</i><sup>2</sup><i>kT</i></span><span><i>c</i><sup>3</sup></span></span></span><i>(3)</i></a></li><li><a href="maths-12.html#r-4"><span><i>U</i> = <span class="op"><span class="hi"><i>f</i><sub>max</sub></span><span class="s">∫</span><span class="lo">0</span></span> <span class="fr"><span>8π<i>kT</i></span><span><i>c</i><sup>3</sup></span></span> <i>f</i><sup>2</sup> d<i>f</i></span><i>(4)</i></a></li><li><a href="maths-12.html#r-5"><span><span class="op"><span class="hi"><i>f</i><sub>max</sub></span><span class="s">∫</span><span class="lo">0</span></span> <i>f</i><sup>2</sup> d<i>f</i> = <span class="fr"><span>(<i>f</i><sub>max</sub>)<sup>3</sup></span><span>3</span></span></span><i>(5)</i></a></li><li><a href="maths-12.html#r-6"><span><i>U</i> = <span class="fr"><span>8π<i>kT</i> (<i>f</i><sub>max</sub>)<sup>3</sup></span><span>3<i>c</i><sup>3</sup></span></span></span><i>(6)</i></a></li><li><a href="maths-12.html#r-7"><span>⟨<i>E</i>⟩ = <span class="fr"><span><i>c</i><sup>3</sup> × <i>u</i><sub>measured</sub></span><span>8π<i>f</i><sup>2</sup></span></span></span><i>(7)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+</body>
+</html>

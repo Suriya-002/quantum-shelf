@@ -1,0 +1,42 @@
+---
+title: The Hadamard gate
+mark: 18
+stamp: Step 18 of 49
+group: Part 4 · Gates on one qubit
+room: qc101/fig-18
+---
+
+<p class="core"><b class="label">Core idea</b>The Hadamard gate H is a half-turn about the axis halfway between X and Z. It turns |0⟩ into the even mix |+⟩ and |1⟩ into |−⟩, and back again. It's the usual way to create a superposition, and applying it twice does nothing.</p>
+<div class="prose">
+<p>H turns the sphere 180° about a tilted axis that points halfway between +X and +Z. That half-turn carries the north pole <span class="ket">|0⟩</span> to <span class="ket">|+⟩</span> on the X axis, and the south pole <span class="ket">|1⟩</span> to <span class="ket">|−⟩</span>. In amplitudes: <span class="eq">H|0⟩ = 0.707|0⟩ + 0.707|1⟩ &nbsp; H|1⟩ = 0.707|0⟩ − 0.707|1⟩</span></p>
+<p>For a general state, H turns (a, b) into ((a + b) ÷ √2, (a − b) ÷ √2). Its matrix has 0.707 in every entry, with a minus sign in the bottom right. Because it's a half-turn, a second H turns everything back: H then H does nothing.</p>
+<p>H swaps the roles of the Z and X axes. That's why an H before readout measures in the X basis (<a href="concepts-9.html">step 15</a>), and why H appears at the start and end of so many algorithms: it moves information between "which bit" and "which phase". Applied to each of n qubits that start at 0, it creates an even mix of all 2<sup>n</sup> bit strings at once (<a href="concepts-26.html">step 32</a>).</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Isn't H a random number generator?</p><p>H followed by a measurement gives a fair random bit, and real random number services work this way. But H itself isn't random. Apply it twice and |0⟩ comes back every time, because the two paths to |1⟩ cancel (<a href="concepts-23.html">step 29</a>).</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">|0⟩ to |+⟩ is only a quarter of the way round the sphere. Why call it a half-turn?</p><p>Because the axis is tilted. A full 180° turn about the diagonal axis is exactly what carries the north pole down to the X axis; the arrow travels along a small circle around the tilted axis, not along the equator.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What does H do to states on the Y axis?</p><p>It flips them to the other side: |+i⟩ becomes |−i⟩ and |−i⟩ becomes |+i⟩, up to a global phase. The Y axis is at right angles to H's axis, so a half-turn reverses it.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>The Hadamard is named after the French mathematician Jacques Hadamard, who studied matrices of +1s and −1s in 1893. Every entry of the quantum version is ±1 ÷ √2 ≈ ±0.707.</p></aside>
+<figure data-drawing="fig-18" data-scene="room" id="fig-18"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="fig-row">
+<div class="view" data-label="A Bloch sphere with labelled axes and the Hadamard's tilted axis, halfway between X and Z. Each H turns the gold arrow 180 degrees about it." id="f18-s"></div>
+<div class="readout" id="f18-ro"></div>
+</div></div></div></div></div><div class="ctrl">
+
+<button data-g="H" type="button">H</button>
+<button data-st="0" type="button">Start at |0⟩</button><button data-st="1" type="button">Start at |1⟩</button><button data-st="i" type="button">Start at |+i⟩</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>Start at |0⟩.</li><li>H turns it 180° about the tilted axis: |0⟩ becomes |+⟩, an even mix.</li><li>A second H turns it back to |0⟩. H then H does nothing.</li><li>Start at |1⟩.</li><li>H turns |1⟩ into |−⟩: an even mix with a minus sign.</li><li>And back to |1⟩.</li><li>Start at |+i⟩, on the Y axis.</li><li>H flips it across to |−i⟩, because Y is at right angles to H’s axis.</li><li>Worked example: start at 0.6|0⟩ + 0.8|1⟩.</li><li>New first amplitude: (0.6 + 0.8) ÷ √2 ≈ 0.990. New second: (0.6 − 0.8) ÷ √2 ≈ −0.141.</li><li>0.990|0⟩ − 0.141|1⟩: 0 now comes up 98% of the time.</li></ol><p class="drag-hint">Drag the sphere to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> The faint purple line is H's axis, halfway between X and Z. Each H turns the arrow 180° about it: |0⟩ swings out to |+⟩ and back, |1⟩ swings to |−⟩ and back. Starting from |+i⟩, the arrow flips across to |−i⟩.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Apply H to 0.6|0⟩ + 0.8|1⟩.</p>
+<ol>
+<li>New first amplitude: <span class="eq">(0.6 + 0.8) ÷ √2 = 1.4 ÷ 1.414 ≈ 0.990</span></li>
+<li>New second amplitude: <span class="eq">(0.6 − 0.8) ÷ √2 = −0.2 ÷ 1.414 ≈ −0.141</span></li>
+<li>So the state is 0.990|0⟩ − 0.141|1⟩: 0 comes up 98% of the time and 1 only 2%. The arrow went from near the bottom-front of the sphere to near the top.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>What is H|−⟩?</p><details><summary class="tag">Show answer</summary><p>|1⟩. H swaps |1⟩ and |−⟩ both ways.</p></details></li>
+<li><p>What is H applied to 0.8|0⟩ + 0.6|1⟩? Give the chances.</p><details><summary class="tag">Show answer</summary><p>(1.4 ÷ 1.414, 0.2 ÷ 1.414) ≈ (0.990, 0.141): 98% for 0 and 2% for 1.</p></details></li>
+</ol>
+</div>

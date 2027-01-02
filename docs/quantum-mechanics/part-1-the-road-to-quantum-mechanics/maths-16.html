@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The maths, part 16 · Part 1, the road to quantum mechanics · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum mechanics</a><span aria-hidden="true">›</span><a href="index.html">Part 1, the road to quantum mechanics</a><span aria-hidden="true">›</span><span>The maths</span></nav><p class="title">Part 1, the road to quantum mechanics</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Steps in part 16</p><ol><li class="heads">Part A · The peak, counting per frequency</li><li><a href="#step-1"><i>1</i>Write Planck's law with x</a></li><li><a href="#step-2"><i>2</i>The top of a hill is flat</a></li><li><a href="#step-3"><i>3</i>The slopes of the top and the bottom</a></li><li><a href="#step-4"><i>4</i>Use the quotient rule</a></li><li><a href="#step-5"><i>5</i>Set the slope to zero</a></li><li><a href="#step-6"><i>6</i>Tidy up</a></li><li><a href="#step-7"><i>7</i>Solve by guess and improve</a></li><li><a href="#step-8"><i>8</i>Turn x back into a frequency</a></li><li class="heads">Part B · The peak, counting per wavelength</li><li><a href="#step-9"><i>9</i>The same light, sliced by wavelength</a></li><li><a href="#step-10"><i>10</i>How many hertz fit in a slice of wavelength</a></li><li><a href="#step-11"><i>11</i>Put (9) into (8)</a></li><li><a href="#step-12"><i>12</i>Write it with λ</a></li><li><a href="#step-13"><i>13</i>Write it with x again</a></li><li><a href="#step-14"><i>14</i>The same steps, with 5 in place of 3</a></li><li><a href="#step-15"><i>15</i>Wien's law</a></li><li><a href="#step-16"><i>16</i>Check that it makes sense</a></li><li><a href="#step-17"><i>17</i>Why the two peaks are different light</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html" aria-current="page"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 16 of 19</span>
+<p class="kicker">The maths · Wien's law, where the peak sits</p>
+<h1>Deriving where the peak sits</h1>
+<p class="label">By the end you can show</p>
+<div class="slip odd big"><span><i>f</i><sub>peak</sub> = 2.821 × <span class="fr"><span><i>kT</i></span><span><i>h</i></span></span></span></div>
+<div class="slip big"><span><i>λ</i><sub>peak</sub> × <i>T</i> = <span class="fr"><span><i>hc</i></span><span>4.965 <i>k</i></span></span> = 2.898 × 10⁻³ m·K</span></div>
+<p class="label">On the board</p>
+<p>We start from Planck's law in Lesson 15 and the slope rules of Toolkit A8. Part A finds the peak when the spectrum is cut into equal slices of frequency. Part B finds it for equal slices of wavelength, which is how Lesson 2's measurements were made.</p>
+<h2 class="heads">Part A · The peak, counting per frequency</h2>
+<h2 id="step-1"><i>Step 1</i><span>Write Planck's law with x</span></h2>
+<p>Lesson 15 wrote Planck's law with x = hf ÷ kT, the step size measured in units of kT. At one fixed temperature, the front part 8πk³T³ ÷ (h²c³) is just a fixed number. So the shape of the curve is the shape of the second part. Where that part is biggest, the glow is biggest.</p>
+<div class="slip" id="r-1"><span><i>y</i> = <span class="fr"><span><i>x</i>³</span><span>e<sup><i>x</i></sup> − 1</span></span></span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> At x = 1, y = 1 ÷ 1.718 = 0.582. At x = 2, y = 8 ÷ 6.389 = 1.252. At x = 4, y = 64 ÷ 53.6 = 1.194. It goes up, then comes down, so there is a top somewhere between.</p>
+<h2 id="step-2"><i>Step 2</i><span>The top of a hill is flat</span></h2>
+<p>Left of the top, the curve climbs, so its slope is positive. Right of the top, it falls, so its slope is negative. The slope can only go from plus to minus by passing through zero, and that happens exactly at the top. So the peak is where the slope of y is zero (Toolkit A8). Slide the point in the picture and watch the slope.</p>
+<figure data-scene="drawing" data-drawing="fig-L16-s2" id="fig-L16-s2"><p class="fig-tag">Picture for step 2</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 250" role="img" aria-label="The curve x cubed over e to the x minus one, with a point that slides along it and a tangent line showing the slope. Left of the top the line tilts up, right of the top it tilts down, and at the top it is flat."><g id="L16s2-g"></g></svg></div></div></div></div><div class="ctrl"><label for="L16s2-x">Point at x</label><input id="L16s2-x" max="9.5" min="0.3" step="0.01" type="range" value="1.5"/><output for="L16s2-x" id="L16s2-xo">1.50</output></div><div class="live"><b id="L16s2-r1"></b> <span id="L16s2-r2"></span> </div>
+<ol class="script" hidden><li>The curve x cubed over e to the x minus one, with a point that slides along it and a tangent line showing the slope.</li><li><b>At x = 1.00 the slope is +0.83, so the curve still climbs.</b> The slope is positive left of the top and negative right of it. Exactly at the top it is zero.</li><li><b>At x = 2.00 the slope is +0.43, so the curve still climbs.</b> The slope is positive left of the top and negative right of it. Exactly at the top it is zero.</li><li><b>At x = 2.82 the slope is 0.00. The curve is flat, so this is the top.</b> The slope is positive left of the top and negative right of it. Exactly at the top it is zero.</li><li><b>At x = 4.00 the slope is −0.32, so the curve is coming down.</b> The slope is positive left of the top and negative right of it. Exactly at the top it is zero.</li><li><b>At x = 6.00 the slope is −0.27, so the curve is coming down.</b> The slope is positive left of the top and negative right of it. Exactly at the top it is zero.</li><li><b>At x = 8.00 the slope is −0.11, so the curve is coming down.</b> The slope is positive left of the top and negative right of it. Exactly at the top it is zero.</li></ol>
+</figure>
+<h2 id="step-3"><i>Step 3</i><span>The slopes of the top and the bottom</span></h2>
+<p>y is a fraction. Call its top part x³ and its bottom part eˣ − 1. Toolkit A8 gives the slope of each. The slope of x³ is 3x². The slope of eˣ is eˣ itself, and the −1 is a constant, which doesn't tilt anything.</p>
+<div class="slip odd" id="r-2"><span>slope of <i>x</i>³ = 3<i>x</i>²,&nbsp;&nbsp;&nbsp; slope of (e<sup><i>x</i></sup> − 1) = e<sup><i>x</i></sup></span><b>(2)</b></div>
+<h2 id="step-4"><i>Step 4</i><span>Use the quotient rule</span></h2>
+<p>Toolkit A8's quotient rule says the slope of top ÷ bottom is (slope of top × bottom − top × slope of bottom) ÷ bottom². Put in the pieces from (2).</p>
+<div class="slip" id="r-3"><span>slope of <i>y</i> = <span class="fr"><span>3<i>x</i>² (e<sup><i>x</i></sup> − 1) − <i>x</i>³ e<sup><i>x</i></sup></span><span>(e<sup><i>x</i></sup> − 1)²</span></span></span><b>(3)</b></div>
+<h2 id="step-5"><i>Step 5</i><span>Set the slope to zero</span></h2>
+<p>A fraction is zero only when its top is zero. The bottom, (eˣ − 1)², is never zero for x bigger than 0. So the top of (3) must be zero.</p>
+<div class="slip odd" id="r-4"><span>3<i>x</i>² (e<sup><i>x</i></sup> − 1) − <i>x</i>³ e<sup><i>x</i></sup> = 0</span><b>(4)</b></div>
+<h2 id="step-6"><i>Step 6</i><span>Tidy up</span></h2>
+<p>Divide both sides of (4) by x². This is allowed because x isn't 0.</p>
+<div class="slip"><span>3(e<sup><i>x</i></sup> − 1) − <i>x</i> e<sup><i>x</i></sup> = 0</span></div>
+<p>Add x eˣ to both sides.</p>
+<div class="slip odd"><span>3(e<sup><i>x</i></sup> − 1) = <i>x</i> e<sup><i>x</i></sup></span></div>
+<p>Divide both sides by eˣ. On the left, (eˣ − 1) ÷ eˣ = 1 − 1 ÷ eˣ = 1 − e⁻ˣ (Toolkit A5).</p>
+<div class="slip" id="r-5"><span><i>x</i> = 3(1 − e<sup>−<i>x</i></sup>)</span><b>(5)</b></div>
+<h2 id="step-7"><i>Step 7</i><span>Solve by guess and improve</span></h2>
+<p>No neat formula solves (5), because x sits both outside and inside the e. So we guess and improve. Put a guess into the right side of (5) and work it out. The answer is a better guess. Repeat until the number stops changing. Keep every digit your calculator shows.</p>
+<p>Start with x = 3. Then 3(1 − e⁻³) = 3(1 − 0.0498) = 2.8506. Put 2.8506 in, and out comes 2.8266. Then 2.8224, then 2.8216, then 2.8215, then 2.8214, and after that it stays at 2.8214. The steps shrink about five times each round, so the guesses close in fast.</p>
+<figure data-scene="drawing" data-drawing="fig-L16-s7" id="fig-L16-s7"><p class="fig-tag">Picture for step 7</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="A zoomed graph of the line y equals x and the curve y equals 3 times 1 minus e to the minus x. A staircase of guesses starts at 3 and closes in on the crossing at 2.8214, with each guess listed on the right."><g id="L16s7-g"></g></svg></div></div></div></div><div class="live"><b id="L16s7-r1"></b> <span id="L16s7-r2"></span> </div>
+<ol class="script" hidden><li><b>Where do y = x and y = 3(1 − e⁻ˣ) cross?</b> The crossing is the x we want. Start with a guess, x = 3.</li><li><b>Guess 3 gives 3(1 − e⁻³) = 2.8506.</b> Up to the orange curve, then across to the dashed line. That’s the next guess.</li><li><b>Guess 2.8506 gives 2.8266.</b> Down to the curve, across to the line. Each round lands closer to the crossing.</li><li><b>Guess 2.8266 gives 2.8224.</b> The steps shrink about five times each round.</li><li><b>Guess 2.8224 gives 2.8216.</b> Now the change is in the fourth decimal place.</li><li><b>2.8216 gives 2.8215, then 2.8214, and it stops changing.</b> So x = 2.821 solves x = 3(1 − e⁻ˣ).</li></ol>
+</figure>
+<div class="slip odd"><span><i>x</i> = 2.821</span></div>
+<h2 id="step-8"><i>Step 8</i><span>Turn x back into a frequency</span></h2>
+<p>x was short for hf ÷ kT. So at the peak, hf ÷ kT = 2.821. Multiply both sides by kT, then divide both sides by h.</p>
+<div class="slip" id="r-6"><span><i>f</i><sub>peak</sub> = 2.821 × <span class="fr"><span><i>kT</i></span><span><i>h</i></span></span></span><b>(6)</b></div>
+<p>Work out the fixed part with the exact values of k and h. 2.8214 × 1.380649 × 10⁻²³ ÷ (6.62607015 × 10⁻³⁴) = 5.879 × 10¹⁰ hertz per kelvin. (With the rounded values 1.381 and 6.626 you get 5.880 × 10¹⁰, a tiny rounding difference.)</p>
+<div class="slip odd" id="r-7"><span><i>f</i><sub>peak</sub> = 5.879 × 10¹⁰ Hz/K × <i>T</i></span><b>(7)</b></div>
+<p class="chk"><b>Check with numbers.</b> At 1,000 K the peak frequency is 5.879 × 10¹³ Hz, about 59 THz. At 2,000 K it is twice as much, 118 THz. Hotter means a higher peak frequency, in step with T.</p>
+<h2 class="heads">Part B · The peak, counting per wavelength</h2>
+<h2 id="step-9"><i>Step 9</i><span>The same light, sliced by wavelength</span></h2>
+<p>The 1890s measurements spread light with a prism and measured the energy in equal slices of wavelength. A thin slice from λ to λ + Δλ holds exactly the same light as the matching slice of frequency, from c ÷ (λ + Δλ) up to c ÷ λ, which is Δf wide. Same light, same energy. If u<sub>λ</sub> is the energy per meter of wavelength and u<sub>f</sub> the energy per hertz, then</p>
+<div class="slip" id="r-8"><span><i>u</i><sub><i>λ</i></sub> × Δ<i>λ</i> = <i>u</i><sub><i>f</i></sub> × Δ<i>f</i></span><b>(8)</b></div>
+<figure data-scene="drawing" data-drawing="fig-L16-s9" id="fig-L16-s9"><p class="fig-tag">Picture for step 9</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 240" role="img" aria-label="A wavelength scale from 400 to 1,000 nanometers cut into six equal slices of 100 nanometers, joined by lines to a frequency scale. The matching frequency slices are unequal, 150 terahertz wide at 400 to 500 nanometers and only 33 terahertz wide at 900 to 1,000 nanometers."><g id="L16s9-g"></g></svg></div></div></div></div><div class="live"><b id="L16s9-r1"></b> <span id="L16s9-r2"></span> </div>
+<ol class="script" hidden><li><b>The slice 400 to 500 nm holds the light from 750 to 600 THz.</b> That’s 150 THz of light in a slice 100 nm wide.</li><li><b>The slice 500 to 600 nm holds the light from 600 to 500 THz.</b> That’s 100 THz of light in a slice 100 nm wide.</li><li><b>The slice 600 to 700 nm holds the light from 500 to 429 THz.</b> That’s 71 THz of light in a slice 100 nm wide.</li><li><b>The slice 700 to 800 nm holds the light from 429 to 375 THz.</b> That’s 54 THz of light in a slice 100 nm wide.</li><li><b>The slice 800 to 900 nm holds the light from 375 to 333 THz.</b> That’s 42 THz of light in a slice 100 nm wide.</li><li><b>The slice 900 to 1,000 nm holds the light from 333 to 300 THz.</b> That’s only 33 THz, less than a quarter of the first slice. Long-wavelength slices hold far fewer hertz.</li></ol>
+</figure>
+<h2 id="step-10"><i>Step 10</i><span>How many hertz fit in a slice of wavelength</span></h2>
+<p>f = c ÷ λ. Nudge λ by a tiny Δλ and see how much f changes. Toolkit A8 says the slope of 1 ÷ λ is −1 ÷ λ², so the slope of c ÷ λ is −c ÷ λ². The minus sign only says f goes down when λ goes up. The width of the frequency slice is the size of the change.</p>
+<div class="slip odd" id="r-9"><span>Δ<i>f</i> = <span class="fr"><span><i>c</i></span><span><i>λ</i>²</span></span> × Δ<i>λ</i></span><b>(9)</b></div>
+<p class="chk"><b>Check with numbers.</b> A slice 1 nm wide at 500 nm holds 3.00 × 10⁸ × 10⁻⁹ ÷ (5 × 10⁻⁷)² = 1.2 × 10¹² Hz, which is 1.2 THz. The same 1 nm at 900 nm holds only 0.37 THz.</p>
+<h2 id="step-11"><i>Step 11</i><span>Put (9) into (8)</span></h2>
+<p>Replace Δf in (8) with (c ÷ λ²) × Δλ, then divide both sides by Δλ.</p>
+<div class="slip" id="r-10"><span><i>u</i><sub><i>λ</i></sub> = <i>u</i><sub><i>f</i></sub> × <span class="fr"><span><i>c</i></span><span><i>λ</i>²</span></span></span><b>(10)</b></div>
+<h2 id="step-12"><i>Step 12</i><span>Write it with λ</span></h2>
+<p>Planck's law per hertz is u<sub>f</sub> = (8πh f³ ÷ c³) ÷ (e<sup>hf/kT</sup> − 1). Put f = c ÷ λ into it. Then f³ ÷ c³ = (c³ ÷ λ³) ÷ c³ = 1 ÷ λ³, so the front becomes 8πh ÷ λ³. Multiply by c ÷ λ² from (10). The powers of λ add, λ³ × λ² = λ⁵ (Toolkit A2).</p>
+<div class="slip odd" id="r-11"><span><i>u</i><sub><i>λ</i></sub> = <span class="fr"><span>8π<i>hc</i></span><span><i>λ</i>⁵</span></span> × <span class="fr"><span>1</span><span>e<sup><i>hc</i>/<i>λkT</i></sup> − 1</span></span></span><b>(11)</b></div>
+<h2 id="step-13"><i>Step 13</i><span>Write it with x again</span></h2>
+<p>For a wavelength, x = hf ÷ kT = hc ÷ (λkT). So 1 ÷ λ = xkT ÷ (hc), and 1 ÷ λ⁵ = x⁵k⁵T⁵ ÷ (h⁵c⁵). Put that into (11) and cancel one h and one c.</p>
+<div class="slip" id="r-12"><span><i>u</i><sub><i>λ</i></sub> = <span class="fr"><span>8π<i>k</i>⁵<i>T</i>⁵</span><span><i>h</i>⁴<i>c</i>⁴</span></span> × <span class="fr"><span><i>x</i>⁵</span><span>e<sup><i>x</i></sup> − 1</span></span></span><b>(12)</b></div>
+<p>At a fixed temperature the front is again a fixed number, and each wavelength has its own x. So the peak per wavelength is the top of x⁵ ÷ (eˣ − 1). It has 5 where Part A had 3.</p>
+<h2 id="step-14"><i>Step 14</i><span>The same steps, with 5 in place of 3</span></h2>
+<p>The slope of x⁵ is 5x⁴. The quotient rule gives the top 5x⁴(eˣ − 1) − x⁵eˣ, and the peak needs it to be zero. Divide by x⁴, add x eˣ to both sides, and divide by eˣ, exactly as in Step 6.</p>
+<div class="slip odd" id="r-13"><span><i>x</i> = 5(1 − e<sup>−<i>x</i></sup>)</span><b>(13)</b></div>
+<p>Guess and improve from 5. Then 5(1 − e⁻⁵) = 4.9663, then 4.9652, then 4.9651, and it stays at 4.9651. So x = 4.965 at the peak.</p>
+<h2 id="step-15"><i>Step 15</i><span>Wien's law</span></h2>
+<p>At the peak, hc ÷ (λ<sub>peak</sub> kT) = 4.965. Multiply both sides by λ<sub>peak</sub> T and divide both sides by 4.965.</p>
+<div class="slip big" id="r-14"><span><i>λ</i><sub>peak</sub> × <i>T</i> = <span class="fr"><span><i>hc</i></span><span>4.965 <i>k</i></span></span> = 2.898 × 10⁻³ m·K</span><b>(14)</b></div>
+<p>The number comes from the exact values of h, c and k. With our rounded values, 6.626 × 10⁻³⁴ × 3.00 × 10⁸ ÷ (4.965 × 1.381 × 10⁻²³) = 2.899 × 10⁻³, a rounding difference in the last digit.</p>
+<h2 id="step-16"><i>Step 16</i><span>Check that it makes sense</span></h2>
+<ul>
+<li>Units. h × c ÷ k is (J·s × m/s) ÷ (J/K) = m·K, a length times a temperature. ✔</li>
+<li>Lesson 2's measurements gave about 2.9 × 10⁻³ m·K. Planck's law gives 2.898 × 10⁻³ m·K. ✔</li>
+<li>Today h and k come from other experiments, and since 2019 they are fixed, so this is a true prediction. Planck had to run it backwards, using the measured number to find h and k (Lesson 18).</li>
+<li>The product is fixed, so a hotter body has a shorter peak wavelength. A body at twice the temperature peaks at half the wavelength.</li>
+</ul>
+<h2 id="step-17"><i>Step 17</i><span>Why the two peaks are different light</span></h2>
+<p>For the Sun, Part A puts the peak at 339 THz, which is light 884 nm long. Part B puts it at 502 nm. These are different kinds of light, one green-blue and one invisible infrared, and both answers are right. The picture in Step 9 shows why. A slice 1 nm wide at short wavelengths holds many more hertz than a slice 1 nm wide at long wavelengths. So when we count per nanometer, short wavelengths get bigger slices of the spectrum, and the peak moves to shorter wavelengths. Worked example 1 shows both peaks on one graph.</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip odd big"><span><i>f</i><sub>peak</sub> = 2.821 × <span class="fr"><span><i>kT</i></span><span><i>h</i></span></span> = 5.879 × 10¹⁰ Hz/K × <i>T</i></span></div>
+<div class="slip big"><span><i>λ</i><sub>peak</sub> × <i>T</i> = <span class="fr"><span><i>hc</i></span><span>4.965 <i>k</i></span></span> = 2.898 × 10⁻³ m·K</span></div>
+<p>2.821 solves x = 3(1 − e⁻ˣ) and goes with slices of frequency. 4.965 solves x = 5(1 − e⁻ˣ) and goes with slices of wavelength.</p>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>f</i><sub>peak</sub></td><td>frequency of the peak, counting per hertz</td><td>Hz</td></tr>
+<tr><td><i>λ</i><sub>peak</sub></td><td>wavelength of the peak, counting per meter of wavelength</td><td>m</td></tr>
+<tr><td><i>T</i></td><td>temperature</td><td>K</td></tr>
+<tr><td><i>x</i></td><td>hf ÷ kT, the step size in units of kT</td><td>none</td></tr>
+<tr><td><i>h</i></td><td>Planck's constant, 6.626 × 10⁻³⁴</td><td>J·s</td></tr>
+<tr><td><i>k</i></td><td>Boltzmann's constant, 1.381 × 10⁻²³</td><td>J/K</td></tr>
+<tr><td><i>c</i></td><td>speed of light, 3.00 × 10⁸</td><td>m/s</td></tr>
+</tbody>
+</table></div>
+</aside>
+<div class="pager"><a class="btn slab" href="tools.html">Maths you need first</a><a class="btn go slab" href="examples-16.html">Worked examples <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results" data-spy><p>Results so far</p><ul><li><a href="maths-16.html#r-1"><span><i>y</i> = <span class="fr"><span><i>x</i>³</span><span>e<sup><i>x</i></sup> − 1</span></span></span><i>(1)</i></a></li><li><a href="maths-16.html#r-2"><span>slope of <i>x</i>³ = 3<i>x</i>²,&nbsp;&nbsp;&nbsp; slope of (e<sup><i>x</i></sup> − 1) = e<sup><i>x</i></sup></span><i>(2)</i></a></li><li><a href="maths-16.html#r-3"><span>slope of <i>y</i> = <span class="fr"><span>3<i>x</i>² (e<sup><i>x</i></sup> − 1) − <i>x</i>³ e<sup><i>x</i></sup></span><span>(e<sup><i>x</i></sup> − 1)²</span></span></span><i>(3)</i></a></li><li><a href="maths-16.html#r-4"><span>3<i>x</i>² (e<sup><i>x</i></sup> − 1) − <i>x</i>³ e<sup><i>x</i></sup> = 0</span><i>(4)</i></a></li><li><a href="maths-16.html#r-5"><span><i>x</i> = 3(1 − e<sup>−<i>x</i></sup>)</span><i>(5)</i></a></li><li><a href="maths-16.html#r-6"><span><i>f</i><sub>peak</sub> = 2.821 × <span class="fr"><span><i>kT</i></span><span><i>h</i></span></span></span><i>(6)</i></a></li><li><a href="maths-16.html#r-7"><span><i>f</i><sub>peak</sub> = 5.879 × 10¹⁰ Hz/K × <i>T</i></span><i>(7)</i></a></li><li><a href="maths-16.html#r-8"><span><i>u</i><sub><i>λ</i></sub> × Δ<i>λ</i> = <i>u</i><sub><i>f</i></sub> × Δ<i>f</i></span><i>(8)</i></a></li><li><a href="maths-16.html#r-9"><span>Δ<i>f</i> = <span class="fr"><span><i>c</i></span><span><i>λ</i>²</span></span> × Δ<i>λ</i></span><i>(9)</i></a></li><li><a href="maths-16.html#r-10"><span><i>u</i><sub><i>λ</i></sub> = <i>u</i><sub><i>f</i></sub> × <span class="fr"><span><i>c</i></span><span><i>λ</i>²</span></span></span><i>(10)</i></a></li><li><a href="maths-16.html#r-11"><span><i>u</i><sub><i>λ</i></sub> = <span class="fr"><span>8π<i>hc</i></span><span><i>λ</i>⁵</span></span> × <span class="fr"><span>1</span><span>e<sup><i>hc</i>/<i>λkT</i></sup> − 1</span></span></span><i>(11)</i></a></li><li><a href="maths-16.html#r-12"><span><i>u</i><sub><i>λ</i></sub> = <span class="fr"><span>8π<i>k</i>⁵<i>T</i>⁵</span><span><i>h</i>⁴<i>c</i>⁴</span></span> × <span class="fr"><span><i>x</i>⁵</span><span>e<sup><i>x</i></sup> − 1</span></span></span><i>(12)</i></a></li><li><a href="maths-16.html#r-13"><span><i>x</i> = 5(1 − e<sup>−<i>x</i></sup>)</span><i>(13)</i></a></li><li><a href="maths-16.html#r-14"><span><i>λ</i><sub>peak</sub> × <i>T</i> = <span class="fr"><span><i>hc</i></span><span>4.965 <i>k</i></span></span> = 2.898 × 10⁻³ m·K</span><i>(14)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+<script src="../../theme/scenes/drawing.js?v=79687939"></script>
+<script src="../../theme/drawings/blackbody/kit.js?v=7ba28200"></script>
+<script src="../../theme/drawings/blackbody/l16.js?v=f7c792bd"></script>
+</body>
+</html>

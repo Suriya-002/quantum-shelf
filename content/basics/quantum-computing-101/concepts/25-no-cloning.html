@@ -1,0 +1,41 @@
+---
+title: No-cloning
+mark: 31
+stamp: Step 31 of 49
+group: Part 6 · The rules that make it work
+room: qc101/fig-31
+---
+
+<p class="core"><b class="label">Core idea</b>No machine can copy an unknown quantum state. A CNOT copies |0⟩ and |1⟩ perfectly, but given |+⟩ it makes an entangled pair instead of two copies. This rule protects quantum keys and is why quantum information can't be backed up like a file.</p>
+<div class="prose">
+<p>A copier would take an unknown state |ψ⟩ and a blank qubit at |0⟩ and produce |ψ⟩|ψ⟩, for every possible ψ. In 1982 William Wootters and Wojciech Zurek, and separately Dennis Dieks, proved that no quantum operation can do this. The proof needs only the fact that gates act the same way on every part of a superposition.</p>
+<p>You can see it with a CNOT. It copies the plain states: |0⟩|0⟩ → |0⟩|0⟩ and |1⟩|0⟩ → |1⟩|1⟩. Feed it |+⟩ and it acts on each part separately, giving (|00⟩ + |11⟩) ÷ √2, a Bell pair. Two real copies would be |+⟩|+⟩ = (|00⟩ + |01⟩ + |10⟩ + |11⟩) ÷ 2, a different state. On the spheres, instead of two arrows pointing at |+⟩, you get two arrows that have shrunk to nothing.</p>
+<p>The consequences are everywhere. An eavesdropper can't copy a quantum key in transit (<a href="concepts-34.html">step 40</a>). Error correction can't keep spare copies, so it spreads information across entangled qubits instead (covered in 102). And moving a state is fine, as long as the original is destroyed in the process, which is what teleportation does (<a href="concepts-33.html">step 39</a>).</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">I can copy a state I know, can't I?</p><p>Yes. If you know the state is |+⟩, prepare another |+⟩. No-cloning forbids copying a state you don't know, which is the only kind worth protecting.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Can you make imperfect copies?</p><p>Yes. The best general-purpose copier for qubits makes two copies that each match the original with a fidelity of 5/6, about 83%. Better than that is impossible.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Then why does the CNOT copy |0⟩ and |1⟩?</p><p>Because those are known to be one of two perfectly distinguishable states, which is really classical information. Copying bits is always allowed; it's superpositions that can't be copied.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>The CNOT "copy" of |+⟩ is 0.707|00⟩ + 0.707|11⟩, while a true pair of copies would be 0.5 on each of the four outcomes. Their overlap is 0.707 × 0.5 + 0.707 × 0.5 ≈ 0.707, so they're far from the same.</p></aside>
+<figure data-drawing="fig-31" data-scene="room" id="fig-31"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="view" data-label="The attempted copier: prepare q0, then a CNOT from q0 onto a blank q1." id="f31-c"></div><div class="fig-row two and-bars">
+<div class="view" data-label="Bloch sphere for the original, q0." id="f31-q0"></div>
+<div class="view" data-label="Bloch sphere for the would-be copy, q1." id="f31-q1"></div>
+<div class="view alone" data-label="3D amplitude bars for 00, 01, 10 and 11." id="f31-bars"></div></div></div></div></div></div><div class="ctrl">
+
+<button data-in="0" type="button">Copy |0⟩</button><button data-in="1" type="button">Copy |1⟩</button><button data-in="p" type="button">Copy |+⟩</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>The attempted copier: prepare q0, then a CNOT from q0 onto a blank q1.</li><li>Faint blue arrows: what two perfect copies of |0⟩ would look like.</li><li>CNOT from q0 onto the blank q1: the attempted copy.</li><li>Copied: both arrows match |0⟩. Plain 0s and 1s can be copied.</li><li>Faint blue arrows: what two perfect copies of |1⟩ would look like.</li><li>Prepare q0 = |1⟩.</li><li>CNOT from q0 onto the blank q1: the attempted copy.</li><li>Copied: both arrows match |1⟩. Plain 0s and 1s can be copied.</li><li>Faint blue arrows: what two perfect copies of |+⟩ would look like.</li><li>Prepare q0 = |+⟩.</li><li>CNOT from q0 onto the blank q1: the attempted copy.</li><li>Failed: both arrows shrank to nothing. The result is a Bell pair, not two copies of |+⟩.</li><li>Worked example: try to copy |+⟩.</li><li>Faint blue arrows: what two perfect copies of |+⟩ would look like.</li><li>Prepare q0 = |+⟩.</li><li>CNOT from q0 onto the blank q1: the attempted copy.</li><li>Failed: both arrows shrank to nothing. The result is a Bell pair, not two copies of |+⟩.</li><li>The CNOT gave 0.707|00⟩ + 0.707|11⟩. Two copies would be 0.5 on all four bars. They do not match.</li></ol><p class="drag-hint">Drag any panel to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> The faint blue arrows show what two perfect copies would look like. For |0⟩ and |1⟩, the gold arrows land right on them: copying works. For |+⟩, both gold arrows shrink to nothing and the bars show a Bell pair, not the four equal bars of two copies.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Try to copy |+⟩ with a CNOT.</p>
+<ol>
+<li>The input is |+⟩ on q0 and |0⟩ on q1: <span class="eq">0.707|00⟩ + 0.707|01⟩</span> (in Qiskit's order, q0 on the right).</li>
+<li>The CNOT flips q1 where q0 is 1: <span class="eq">0.707|00⟩ + 0.707|11⟩</span></li>
+<li>Two true copies would be <span class="eq">0.5|00⟩ + 0.5|01⟩ + 0.5|10⟩ + 0.5|11⟩</span> They don't match, so the copy failed.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>Does the CNOT copier work for |−⟩?</p><details><summary class="tag">Show answer</summary><p>No. It gives (|00⟩ − |11⟩) ÷ √2, another Bell pair, not |−⟩|−⟩.</p></details></li>
+<li><p>Why does no-cloning stop an eavesdropper on a quantum key?</p><details><summary class="tag">Show answer</summary><p>To read the key without being noticed she'd need to keep a copy and pass the original on. She can't copy, so she has to measure, which disturbs the qubits and shows up as errors.</p></details></li>
+</ol>
+</div>

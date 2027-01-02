@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a qubit is · Quantum Computing 101 · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+<link rel="stylesheet" href="../../theme/room.css?v=02fbff07">
+</head>
+<body data-root="../../" data-lesson="Quantum Computing 101, Step 11: What a qubit is" data-path="basics/quantum-computing-101/concepts-5.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Basics</a><span aria-hidden="true">›</span><a href="index.html">Quantum Computing 101</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Quantum Computing 101</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · The big picture</li><li><a href="concepts-1.html"><i>0</i>The whole machine at a glance</a></li><li><a href="concepts-2.html"><i>1</i>Bits, and problems too big for them</a></li><li><a href="concepts-3.html"><i>2</i>Where quantum computers help, and the myths</a></li><li><a href="concepts-4.html"><i>3</i>A short history</a></li><li class="heads">Part 2 · <a href="tools.html">The maths you need, gently</a></li><li class="heads">Part 3 · One qubit</li><li><a href="concepts-5.html" aria-current="true"><i>11</i>What a qubit is</a></li><li><a href="concepts-6.html"><i>12</i>Measurement and the Born rule</a></li><li><a href="concepts-7.html"><i>13</i>Global phase and relative phase</a></li><li><a href="concepts-8.html"><i>14</i>The Bloch sphere</a></li><li><a href="concepts-9.html"><i>15</i>Measuring in other bases</a></li><li class="heads">Part 4 · Gates on one qubit</li><li><a href="concepts-10.html"><i>16</i>What a gate is</a></li><li><a href="concepts-11.html"><i>17</i>The Pauli gates X, Y and Z</a></li><li><a href="concepts-12.html"><i>18</i>The Hadamard gate</a></li><li><a href="concepts-13.html"><i>19</i>The S and T gates</a></li><li><a href="concepts-14.html"><i>20</i>Rotations by any angle: RX, RY, RZ and U</a></li><li><a href="concepts-15.html"><i>21</i>Chaining gates</a></li><li class="heads">Part 5 · Many qubits</li><li><a href="concepts-16.html"><i>22</i>n qubits need 2ⁿ numbers</a></li><li><a href="concepts-17.html"><i>23</i>Writing multi-qubit states, and qubit order</a></li><li><a href="concepts-18.html"><i>24</i>Product states and entangled states</a></li><li><a href="concepts-19.html"><i>25</i>Two-qubit gates: CNOT, CZ, SWAP and controlled-U</a></li><li><a href="concepts-20.html"><i>26</i>Three-qubit gates: Toffoli, Fredkin and a reversible AND</a></li><li><a href="concepts-21.html"><i>27</i>The Bell states</a></li><li><a href="concepts-22.html"><i>28</i>What entanglement can and can't do</a></li><li class="heads">Part 6 · The rules that make it work</li><li><a href="concepts-23.html"><i>29</i>Interference</a></li><li><a href="concepts-24.html"><i>30</i>Phase kickback</a></li><li><a href="concepts-25.html"><i>31</i>No-cloning</a></li><li><a href="concepts-26.html"><i>32</i>Why superposition alone isn't a speedup</a></li><li><a href="concepts-27.html"><i>33</i>Reversibility, ancillas and uncomputing</a></li><li class="heads">Part 7 · Circuits</li><li><a href="concepts-28.html"><i>34</i>Reading a circuit diagram</a></li><li><a href="concepts-29.html"><i>35</i>Universal gate sets</a></li><li><a href="concepts-30.html"><i>36</i>Width, depth, native gates and transpiling</a></li><li><a href="concepts-31.html"><i>37</i>Mid-circuit measurement, reset and feed-forward</a></li><li class="heads">Part 8 · First protocols</li><li><a href="concepts-32.html"><i>38</i>Superdense coding</a></li><li><a href="concepts-33.html"><i>39</i>Teleportation</a></li><li><a href="concepts-34.html"><i>40</i>BB84 quantum key distribution</a></li><li class="heads">Part 9 · First algorithms</li><li><a href="concepts-35.html"><i>41</i>Oracles</a></li><li><a href="concepts-36.html"><i>42</i>Deutsch's algorithm</a></li><li><a href="concepts-37.html"><i>43</i>The Deutsch–Jozsa algorithm</a></li><li><a href="concepts-38.html"><i>44</i>The Bernstein–Vazirani algorithm</a></li><li class="heads">Part 10 · Real machines</li><li><a href="concepts-39.html"><i>45</i>The kinds of hardware</a></li><li><a href="concepts-40.html"><i>46</i>Noise: T1, T2 and gate errors</a></li><li><a href="concepts-41.html"><i>47</i>NISQ and fault tolerance</a></li><li><a href="concepts-42.html"><i>48</i>The Qiskit workflow: Sampler and Estimator</a></li><li><a href="concepts-43.html"><i>49</i>Reading results</a></li><li class="heads">After the steps</li><li><a href="concepts-44.html"><i>→</i>Where this leads</a></li><li><a href="concepts-45.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-46.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-47.html"><i>↗</i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 11 of 49</span>
+<p class="kicker">Concepts</p>
+<h1>What a qubit is</h1>
+<div class="partline" id="part-3">
+<p class="eyebrow">Part 3 · One qubit</p>
+<h2>The qubit, and what reading it does</h2>
+<p class="lede">One qubit already shows most of what's strange about quantum computing: amplitudes instead of plain chances, a phase you can't see directly, and a measurement that changes what it measures. From here on every qubit is drawn as an arrow in a 3D sphere.</p>
+</div>
+<p class="core"><b class="label">Core idea</b>A qubit is anything with two basic quantum states, |0⟩ and |1⟩, that can also be in a superposition a|0⟩ + b|1⟩. Drawn in 3D, it's an arrow in a sphere: pointing up is 0, pointing down is 1, and every other direction is a superposition.</p>
+<div class="prose">
+<p>Many physical things can be qubits, as long as they have two states you can tell apart and control: the spin of an electron (up or down), the polarization of a photon (horizontal or vertical), the two lowest energy levels of a tiny superconducting circuit, or two energy levels of a single atom or ion.</p>
+<p>An ordinary bit is always 0 or 1. A qubit can be in a <strong>superposition</strong> a|0⟩ + b|1⟩, with amplitudes a and b. It's tempting to think the qubit is secretly 0 or 1 and you don't know which, like a coin under a cup. That picture is wrong. The superposition is a definite state of its own, and its amplitudes carry signs and phases that a hidden coin doesn't have. Those signs let amplitudes cancel each other out, which is the source of quantum speedups (<a href="concepts-23.html">step 29</a>).</p>
+<p>Reading the qubit gives 0 with chance |a|² and 1 with chance |b|². In the 3D picture, the arrow's tilt down from the north pole sets those chances: straight up is always 0, straight down is always 1, and anywhere on the equator is 50–50. The direction around the equator is the phase, which <a href="concepts-7.html">step 13</a> explains.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">So is a qubit 0 and 1 at the same time?</p><p>That's a popular phrase, but it misleads. The qubit is in one state, a|0⟩ + b|1⟩, which has amplitudes for both outcomes. A measurement gives one outcome, at random, with chances set by the amplitudes.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">How much information is in one qubit?</p><p>Describing its state takes two angles, which can be any numbers. But a measurement only ever gives you one bit. A theorem by Alexander Holevo (1973) says n qubits can deliver at most n bits of readable information, or 2n if the receiver also shares entanglement with the sender (<a href="concepts-32.html">step 38</a>).</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Does a superposition last forever?</p><p>Not on real hardware. Heat and stray signals slowly push the arrow around and shrink it, so the qubit drifts towards 0 or towards a plain coin flip. That's noise, covered in <a href="concepts-40.html">step 46</a>.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Tilt the arrow 60° down from the north pole and the qubit reads 0 with a 75% chance and 1 with a 25% chance. At 90°, on the equator, it's 50% each.</p></aside>
+<figure data-drawing="fig-11" data-scene="room" id="fig-11"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="fig-row">
+<div class="view" data-label="A Bloch sphere with labelled X, Y and Z axes and a gold arrow for the qubit. A slider tilts the arrow from the north pole, |0⟩, to the south pole, |1⟩." id="f11-s"></div>
+<div class="readout" id="f11-ro"></div>
+</div></div></div></div></div><div class="ctrl">
+
+<label for="f11-th">Tilt</label><input id="f11-th" max="180" min="0" step="1" type="range" value="0"/><output id="f11-out">0°</output>
+<button data-act="0" type="button">|0⟩</button><button data-act="p" type="button">|+⟩</button><button data-act="1" type="button">|1⟩</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>Straight up is |0⟩: it always reads 0.</li><li>Tilt 60°: chance of 0 is 75%, chance of 1 is 25%. A superposition.</li><li>Tilt 90°: chance of 0 is 50%, chance of 1 is 50%. On the equator it is a fair coin.</li><li>Tilt 140°: chance of 0 is 12%, chance of 1 is 88%.</li><li>Straight down is |1⟩: it always reads 1.</li><li>Worked example: tilt the arrow 60° from the north pole.</li><li>Half of 60° is 30°. The amplitudes are cos 30° ≈ 0.866 and sin 30° = 0.5.</li><li>Square them: 0.866² ≈ 0.75 and 0.5² = 0.25. So 0 comes up 75% of the time.</li></ol><p class="drag-hint">Drag the sphere to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> The gold arrow is the qubit. Up, along the blue Z axis, is |0⟩; down is |1⟩. As the arrow tilts from top to bottom through the X side, the panel shows the two amplitudes and the chances of reading 0 and 1 changing smoothly. Every point in between is a superposition.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Tilt the arrow 60° from the north pole towards the X axis.</p>
+<ol>
+<li>For a tilt θ in this direction, the amplitudes are cos(θ ÷ 2) and sin(θ ÷ 2). Half of 60° is 30°: <span class="eq">a = cos 30° ≈ 0.866 &nbsp; b = sin 30° = 0.5</span></li>
+<li>Square them for the chances: <span class="eq">0.866² ≈ 0.75 and 0.5² = 0.25</span> So 0 comes up 75% of the time and 1 comes up 25%.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>What are the chances for a tilt of 120°?</p><details><summary class="tag">Show answer</summary><p>Half of 120° is 60°. cos 60° = 0.5 and sin 60° ≈ 0.866, so 25% for 0 and 75% for 1.</p></details></li>
+<li><p>Where on the sphere is a state that reads 0 and 1 equally often?</p><details><summary class="tag">Show answer</summary><p>Anywhere on the equator. Which point on the equator depends on the phase.</p></details></li>
+</ol>
+</div>
+<div class="pager"><a class="btn slab" href="concepts-4.html">Step 3: A short history</a><a class="btn go slab" href="concepts-6.html">Step 12: Measurement and the Born rule <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+<script src="../../theme/scenes/room.js?v=e849ef6f"></script>
+<script src="../../theme/drawings/qc101/kit.js?v=f339a227"></script>
+<script src="../../theme/drawings/qc101/fig-11.js?v=db48e0f5"></script>
+</body>
+</html>

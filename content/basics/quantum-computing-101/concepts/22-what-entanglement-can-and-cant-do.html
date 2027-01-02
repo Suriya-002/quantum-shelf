@@ -1,0 +1,57 @@
+---
+title: What entanglement can and can't do
+mark: 28
+stamp: Step 28 of 49
+group: Part 5 · Many qubits
+room: qc101/fig-28
+---
+
+<p class="core"><b class="label">Core idea</b>Entangled qubits produce correlations that no pre-arranged plan can match, and Bell tests such as CHSH prove it: entanglement scores up to 2.83 where any plan tops out at 2. But entanglement can't send a message: each side's own results look like fair coin flips whatever the other side does.</p>
+<div class="prose">
+<p>Give Alice and Bob one qubit each of a Bell pair and send them far apart. In each round, Alice picks one of two measurement directions, a or a', and Bob picks one of two, b or b'. Each gets a result, +1 or −1. Over many rounds they work out how often their results agree for each combination. Agreement is summed up as a <strong>correlation</strong> E, from +1 (always agree) to −1 (always disagree).</p>
+<p>The <strong>CHSH test</strong> combines four correlations: S = E(a, b) + E(a, b') + E(a', b) − E(a', b'). If the qubits carried pre-arranged answers for every possible question, S could never be bigger than 2. With a Bell pair and well-chosen directions, quantum mechanics predicts S = 2√2 ≈ 2.83, and experiments find it. The pre-arranged-answers picture is ruled out. That's what the 2022 Nobel prize recognized.</p>
+<p>Here's the limit: Alice's own results are 50–50 no matter which direction Bob picks, or whether he measures at all. The correlation only appears when the two lists are brought together, which takes an ordinary message. So entanglement can't be used to signal faster than light. It's a resource that protocols use up: once measured, a Bell pair is spent.</p>
+<p>More than two qubits can share entanglement. The <strong>GHZ state</strong> (|000⟩ + |111⟩) ÷ √2 links three qubits: all three always agree, and measuring any one settles the other two.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why can't pre-arranged answers beat 2?</p><p>Suppose every round carries fixed answers a, a', b, b', each +1 or −1. Then S = a(b + b') + a'(b − b'). Either b and b' are equal, so b − b' = 0 and b + b' = ±2, or they differ, so b + b' = 0 and b − b' = ±2. Either way each round gives ±2, and the average can't exceed 2.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Doesn't the instant correlation break relativity?</p><p>No. Nothing that either side controls shows up on the other side's results alone. Relativity forbids sending information faster than light, and entanglement doesn't send any.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Were early Bell tests watertight?</p><p>Early experiments had loopholes, such as detectors that missed many particles. In 2015 three groups, in Delft, Vienna and at NIST, closed the main loopholes at the same time, and the quantum predictions held.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>With the best directions, each of the four correlations is ±0.707, so S = 4 × 0.707 = 2√2 ≈ 2.83. No quantum state can score higher; that ceiling is called Tsirelson's bound.</p></aside>
+<figure data-drawing="fig-28" data-scene="room" id="fig-28"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="fig-row two">
+<div class="view" data-label="Alice's Bloch sphere with her two measurement directions, a along Z and a' along X." id="f28-a"></div>
+<div class="view" data-label="Bob's Bloch sphere with his two measurement directions, b and b', at 45 degrees between Z and X." id="f28-b"></div>
+</div><div class="fig-row two bars">
+<div class="view" data-label="3D bars for the four measured correlations." id="f28-e"></div>
+<div class="view" data-label="3D bars comparing the measured score S with the limit of 2 for pre-arranged answers." id="f28-s"></div>
+</div></div></div></div></div><div class="ctrl">
+
+<button data-act="run" type="button">Run 400 rounds</button><button data-act="clear" type="button">Clear</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>Each round, Alice and Bob each pick a direction at random and measure.</li><li>Round 1: Alice measured along a′ and got −1; Bob measured along b′ and got +1.</li><li>Round 2: Alice measured along a and got −1; Bob measured along b′ and got −1.</li><li>Round 3: Alice measured along a and got +1; Bob measured along b and got +1.</li><li>Now 400 rounds quickly. After 403 rounds: S ≈ 2.7, above the limit of 2. Alice got +1 in 51% of her rounds, whatever Bob chose.</li><li>Worked example: the CHSH score with the best directions.</li><li>Quantum mechanics gives E(a,b) = E(a,b′) = E(a′,b) = 0.707 and E(a′,b′) = −0.707.</li><li>S = 0.707 + 0.707 + 0.707 − (−0.707) = 2.83.</li><li>2.83 is bigger than 2, which no pre-arranged plan can reach.</li></ol><p class="drag-hint">Drag any panel to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> Each round, Alice and Bob each pick a direction at random (lit in purple) and measure their half of a Bell pair. The four correlation bars settle near +0.71, +0.71, +0.71 and −0.71. The score bar climbs to about 2.83, past the limit of 2 for any pre-arranged plan, while Alice's own results stay at about 50% +1 and 50% −1.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Work out the CHSH score with the best directions.</p>
+<ol>
+<li>Quantum mechanics gives E(a, b) = E(a, b') = E(a', b) = 0.707 and E(a', b') = −0.707.</li>
+<li>Add them with the CHSH signs: <span class="eq">S = 0.707 + 0.707 + 0.707 − (−0.707) = 2.83</span></li>
+<li>2.83 is bigger than 2, which no set of pre-arranged answers can reach.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>Alice and Bob share a Bell pair. Bob measures first. What are Alice's chances of +1?</p><details><summary class="tag">Show answer</summary><p>50%, whatever Bob did. That's why no message gets through.</p></details></li>
+<li><p>Three qubits are in the GHZ state and q0 reads 1. What will q1 and q2 read?</p><details><summary class="tag">Show answer</summary><p>Both 1. The only parts of the state are |000⟩ and |111⟩.</p></details></li>
+</ol>
+</div>
+<div class="recap">
+<p class="label">Let me get this straight</p>
+<ol>
+<li>n qubits need 2<sup>n</sup> amplitudes, but a measurement gives only n bits.</li>
+<li>Qiskit writes qubit 0 on the right: |q2 q1 q0⟩. The bit string is also the amplitude's position.</li>
+<li>Product states split into one state per qubit; entangled states don't, and their arrows shrink.</li>
+<li>CNOT, CZ and SWAP act on two qubits; with a control in superposition they create entanglement.</li>
+<li>Toffoli computes AND reversibly, so quantum computers can run any classical logic.</li>
+<li>H then CNOT makes a Bell pair: random results that always agree.</li>
+<li>Entanglement beats any pre-arranged plan (CHSH: 2.83 against 2) but can't send messages.</li>
+</ol>
+</div>

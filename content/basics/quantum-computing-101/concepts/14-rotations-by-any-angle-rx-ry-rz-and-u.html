@@ -1,0 +1,43 @@
+---
+title: Rotations by any angle: RX, RY, RZ and U
+mark: 20
+stamp: Step 20 of 49
+group: Part 4 · Gates on one qubit
+room: qc101/fig-20
+---
+
+<p class="core"><b class="label">Core idea</b>RX(θ), RY(θ) and RZ(θ) turn the sphere by any angle θ about the X, Y or Z axis. The general gate U(θ, φ, λ) can make any one-qubit gate at all. The Pauli gates, H, S and T are all special cases of these.</p>
+<div class="prose">
+<p>The fixed gates so far turn by set amounts: 180° for the Paulis and H, 90° for S, 45° for T. The <strong>rotation gates</strong> take the angle as a dial. RY(θ) turns about the Y axis by θ, and starting from |0⟩ it gives cos(θ ÷ 2)|0⟩ + sin(θ ÷ 2)|1⟩, so you can dial in any chance of reading 1 you like. RX and RZ do the same about their axes.</p>
+<p>The familiar gates are particular settings. RX(180°) is X, RY(180°) is Y and RZ(180°) is Z, each up to a global phase. RZ(90°) is S and RZ(45°) is T, again up to a global phase. RY(90°) turns |0⟩ into |+⟩, like H does, though it isn't H for every state.</p>
+<p>Any one-qubit gate can be built from three rotations: a turn about Z, then about Y, then about Z again. Qiskit packages this as <strong>U(θ, φ, λ)</strong>, which equals RZ(φ) · RY(θ) · RZ(λ) up to a global phase. Three angles are enough to reach every possible rotation of the sphere.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why does code use π instead of degrees?</p><p>Quantum software measures angles in radians: π radians is 180°, π/2 is 90° and π/4 is 45°. In Qiskit, a 60° turn about Y on qubit 0 is written qc.ry(math.pi / 3, 0).</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">If RX(180°) is X only up to a global phase, are they really the same gate?</p><p>On their own, yes: no measurement can tell them apart. The difference, a factor of −i, only shows up if you build controlled versions of them.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What does a 360° turn do?</p><p>The arrow comes all the way back, but the numbers in the state get multiplied by −1. That's a global phase, invisible on its own. It takes 720° to get exactly the same numbers back, a strange feature that spin-½ particles share.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>RY(60°) on |0⟩ gives a 75% chance of 0. RY(90°) gives 50%, RY(120°) gives 25% and RY(180°) gives 0%.</p></aside>
+<figure data-drawing="fig-20" data-scene="room" id="fig-20"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="fig-row">
+<div class="view" data-label="A Bloch sphere with labelled axes. A chosen rotation gate turns the gold arrow about its axis by the angle set on the slider." id="f20-s"></div>
+<div class="readout" id="f20-ro"></div>
+</div></div></div></div></div><div class="ctrl">
+
+<button data-r="RX" type="button">RX</button><button aria-pressed="true" data-r="RY" type="button">RY</button><button data-r="RZ" type="button">RZ</button>
+<label for="f20-ang">θ</label><input id="f20-ang" max="360" min="15" step="15" type="range" value="60"/><output id="f20-out">60°</output>
+<button data-act="go" type="button">Apply</button><button data-act="r0" type="button">Start at |0⟩</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>Start at |0⟩.</li><li>RY(60°): a 60° turn about Y. The chance of 1 becomes 25%.</li><li>RY(60°) again: the angles add to 120°, so the chance of 1 is 75%.</li><li>RY(60°) once more: 180°, the south pole.</li><li>Back to |0⟩. RX(90°): a quarter-turn about X, down to |−i⟩.</li><li>RZ(90°): a quarter-turn about Z, around the equator to |+⟩.</li><li>RZ(270°): three quarters of the way round the equator, from |+⟩ to |−i⟩.</li><li>Worked example: RY(60°) on |0⟩.</li><li>Half of 60° is 30°: the amplitudes become cos 30° ≈ 0.866 and sin 30° = 0.5.</li><li>Chances: 0.75 and 0.25.</li><li>RY(60°) again: the angles add to 120°, giving 0.5|0⟩ + 0.866|1⟩, so 25% and 75%.</li></ol><p class="drag-hint">Drag the sphere to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> Choose RX, RY or RZ and an angle, then press Apply. The arrow turns about that axis by exactly that angle. From |0⟩, RY by different angles tilts the arrow by different amounts, and the panel shows the chance of 1 growing from 0% to 100% as the angle goes from 0° to 180°.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Apply RY(60°) to |0⟩.</p>
+<ol>
+<li>RY(θ)|0⟩ = cos(θ ÷ 2)|0⟩ + sin(θ ÷ 2)|1⟩. Half of 60° is 30°: <span class="eq">cos 30° ≈ 0.866 &nbsp; sin 30° = 0.5</span></li>
+<li>The state is 0.866|0⟩ + 0.5|1⟩, with chances 0.75 and 0.25.</li>
+<li>Apply RY(60°) again and the angles add to 120°: now 0.5|0⟩ + 0.866|1⟩, so 25% and 75%.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>Which RY angle on |0⟩ gives a 50% chance of reading 1?</p><details><summary class="tag">Show answer</summary><p>90°: cos 45° = sin 45° ≈ 0.707, and 0.707² = 0.5.</p></details></li>
+<li><p>Which rotation equals the S gate, up to a global phase?</p><details><summary class="tag">Show answer</summary><p>RZ(90°), a quarter-turn about the Z axis.</p></details></li>
+</ol>
+</div>

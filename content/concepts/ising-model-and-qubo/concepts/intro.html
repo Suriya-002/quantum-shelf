@@ -1,0 +1,32 @@
+---
+
+---
+
+<p class="lede">Quantum annealers, and many ordinary solvers too, take a problem in one of two forms. One is an Ising model of spins that point up or down. The other is a QUBO, a formula of 0s and 1s. This course builds both from school maths and derives every sign and every conversion on the board, so you can turn a real problem into either form and read what the numbers mean.</p>
+<p class="series">Every energy formula on this page is written with its signs in full. Lesson I5 shows how to read the plus-sign form that D-Wave's software uses.</p>
+<div aria-label="What is in this course" class="specs" role="list">
+<div class="spec" role="listitem"><span class="num">9</span><span class="what">lessons in 2 chapters</span></div>
+<div class="spec" role="listitem"><span class="num">76</span><span class="what">animations, including one for every worked example</span></div>
+<div class="spec" role="listitem"><span class="num">27</span><span class="what">worked examples, solved line by line</span></div>
+<div class="spec" role="listitem"><span class="num">70</span><span class="what">practice and test sums, each with a full solution</span></div>
+</div>
+<p class="eyebrow signs-h">The signs at a glance</p>
+<div class="table-box"><table>
+<thead><tr><th scope="col"></th><th scope="col">Minus-sign form, used in physics books and as the main form here</th><th scope="col">Plus-sign form, used by D-Wave and most optimization papers</th></tr></thead>
+<tbody>
+<tr><th scope="row">The energy</th><td class="mth">E = −Σ<sub>i&lt;j</sub> J<sub>ij</sub> s<sub>i</sub> s<sub>j</sub> − Σ<sub>i</sub> h<sub>i</sub> s<sub>i</sub></td><td class="mth">E′ = Σ<sub>i</sub> h′<sub>i</sub> s<sub>i</sub> + Σ<sub>i&lt;j</sub> J′<sub>ij</sub> s<sub>i</sub> s<sub>j</sub></td></tr>
+<tr><th scope="row">A pair that likes to agree</th><td class="mth">J<sub>ij</sub> &gt; 0</td><td class="mth">J′<sub>ij</sub> &lt; 0</td></tr>
+<tr><th scope="row">A pair that likes to disagree</th><td class="mth">J<sub>ij</sub> &lt; 0</td><td class="mth">J′<sub>ij</sub> &gt; 0</td></tr>
+<tr><th scope="row">A spin that likes to point up</th><td class="mth">h<sub>i</sub> &gt; 0</td><td class="mth">h′<sub>i</sub> &lt; 0</td></tr>
+<tr><th scope="row">The same model when</th><td class="mth" colspan="2">J′<sub>ij</sub> = −J<sub>ij</sub> &nbsp;and&nbsp; h′<sub>i</sub> = −h<sub>i</sub>, which makes E′ = E for every arrangement &nbsp;(derived in <a href="concepts-5.html">Lesson I5</a>)</td></tr>
+</tbody>
+</table></div>
+<div class="howto">
+<p><strong>How to use this course</strong></p>
+<ol>
+<li>Go in order. Every lesson lists what it needs first, and the only maths it assumes is multiplying and adding signed numbers.</li>
+<li>Every lesson has the same parts in the same order. The idea in plain words and the main animation, what you need, the goal, the derivation on the board, the result, worked examples, practice sums and a remember box.</li>
+<li>Animations move on one step each time you press an arrow. In a worked example, use the arrows to go one line at a time, and the matching line of the working lights up below.</li>
+<li>Try each practice sum on paper before you open its solution. Each chapter ends with a test and a short story from history.</li>
+</ol>
+</div>

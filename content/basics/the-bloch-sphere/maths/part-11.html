@@ -1,0 +1,71 @@
+---
+title: Points inside the sphere
+lesson: Inside the sphere: what a shorter arrow means
+drawings: bloch
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip odd big"><span><b>r</b> = <i>p</i> <b>r</b><sub>1</sub> + (1 − <i>p</i>) <b>r</b><sub>2</sub>,&nbsp;&nbsp; |<b>r</b>| ≤ 1</span></div>
+<div class="slip"><span><i>ρ</i> = <span class="fr"><span>1</span><span>2</span></span>(<i>I</i> + <i>x</i>X + <i>y</i>Y + <i>z</i>Z),&nbsp;&nbsp; purity = <span class="fr"><span>1 + |<b>r</b>|<sup>2</sup></span><span>2</span></span></span></div>
+<p class="label">On the board</p>
+<p>We start from a mix of two pure states with known chances and follow every average. Every step makes one small move.</p>
+<h2>Step 1 · Chances in a mix</h2>
+<p>A mix of ψ₁ with chance p and ψ₂ with chance 1 − p gives each result with the weighted average of the two chances.</p>
+<div class="slip" id="r-1"><span><i>P</i>(+ along <b>n</b>) = <i>p P</i><sub>1</sub> + (1 − <i>p</i>) <i>P</i><sub>2</sub></span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> Half |0⟩ and half |1⟩: P(0) = 0.5 × 1 + 0.5 × 0 = 0.5 ✔</p>
+<h2>Step 2 · The point is the weighted average of the points</h2>
+<p>Each coordinate is an average of ±1 readings, and averages mix in the same way as chances. So each coordinate of the mix is the weighted average of the coordinates of the parts.</p>
+<div class="slip odd" id="r-2"><span><b>r</b> = <i>p</i> <b>r</b><sub>1</sub> + (1 − <i>p</i>) <b>r</b><sub>2</sub></span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> Half |0⟩ and half |1⟩: 0.5 × (0, 0, 1) + 0.5 × (0, 0, −1) = (0, 0, 0), the center ✔</p>
+<figure data-drawing="fig-t11s2" id="fig-t11s2"><p class="fig-tag">Picture for step 2</p>
+<svg aria-label="The arrows of the states 0 and plus, and the violet arrow of their mix. As the chance of 0 runs from 0 to 1, the tip of the mix slides along the straight line between the two tips, always inside the sphere." role="img" viewbox="0 0 680 270"><g id="t11s2-g"></g></svg><div class="live"><b id="t11s2-r1"></b> <span id="t11s2-r2"></span> </div>
+<ol class="script" hidden><li>The arrows of the states 0 and plus, and the violet arrow of their mix. <b id="t11s2-r1" data-words="50% |0⟩ and 50% |+⟩.">50% |0⟩ and 50% |+⟩.</b> <span id="t11s2-r2" data-words="The mix is at (0.5, 0, 0.5), on the straight line between the two tips. It touches the surface only at the two ends.">The mix is at (0.5, 0, 0.5), on the straight line between the two tips. It touches the surface only at the two ends.</span></li><li><b id="t11s2-r1" data-words="100% |0⟩ and 0% |+⟩.">100% |0⟩ and 0% |+⟩.</b> <span id="t11s2-r2" data-words="The mix is at (0, 0, 1), on the straight line between the two tips. It touches the surface only at the two ends.">The mix is at (0, 0, 1), on the straight line between the two tips. It touches the surface only at the two ends.</span></li><li><b id="t11s2-r1" data-words="0% |0⟩ and 100% |+⟩.">0% |0⟩ and 100% |+⟩.</b> <span id="t11s2-r2" data-words="The mix is at (1, 0, 0), on the straight line between the two tips. It touches the surface only at the two ends.">The mix is at (1, 0, 0), on the straight line between the two tips. It touches the surface only at the two ends.</span></li><li><b id="t11s2-r1" data-words="51% |0⟩ and 49% |+⟩.">51% |0⟩ and 49% |+⟩.</b> <span id="t11s2-r2" data-words="The mix is at (0.492, 0, 0.508), on the straight line between the two tips. It touches the surface only at the two ends.">The mix is at (0.492, 0, 0.508), on the straight line between the two tips. It touches the surface only at the two ends.</span></li></ol>
+</figure>
+<h2>Step 3 · The reading rule still holds</h2>
+<p>Put P₁ = (1 + r₁ · n) ÷ 2 and P₂ = (1 + r₂ · n) ÷ 2 into (1). The two halves combine because p + (1 − p) = 1, and the dot products combine into (2).</p>
+<div class="slip"><span><i>p</i> <span class="fr"><span>1 + <b>r</b><sub>1</sub> · <b>n</b></span><span>2</span></span> + (1 − <i>p</i>) <span class="fr"><span>1 + <b>r</b><sub>2</sub> · <b>n</b></span><span>2</span></span> = <span class="fr"><span>1 + (<i>p</i><b>r</b><sub>1</sub> + (1 − <i>p</i>)<b>r</b><sub>2</sub>) · <b>n</b></span><span>2</span></span></span></div>
+<div class="slip odd" id="r-3"><span><i>P</i>(+ along <b>n</b>) = <span class="fr"><span>1 + <b>r</b> · <b>n</b></span><span>2</span></span></span><b>(3)</b></div>
+<p class="chk"><b>Check with numbers.</b> 75% |0⟩ and 25% |+⟩: r = (0.25, 0, 0.75). Along X, (1 + 0.25) ÷ 2 = 0.625. Directly by (1): 0.75 × 0.5 + 0.25 × 1 = 0.625 ✔</p>
+<h2>Step 4 · Mixed points are inside</h2>
+<p>The length of a sum of two arrows is at most the sum of their lengths. Both parts have length 1, so the mix has length at most p + (1 − p) = 1, and exactly 1 only when the two parts are the same point.</p>
+<div class="slip" id="r-4"><span>|<b>r</b>| ≤ <i>p</i>|<b>r</b><sub>1</sub>| + (1 − <i>p</i>)|<b>r</b><sub>2</sub>| = 1</span><b>(4)</b></div>
+<p class="chk"><b>Check with numbers.</b> (0.25, 0, 0.75) has length √(0.0625 + 0.5625) = √0.625 = 0.79, inside ✔</p>
+<h2>Step 5 · Only the point matters</h2>
+<p>By (3), every reading depends only on r. So two different mixes with the same point give the same chances for every reading, and no measurement can tell them apart.</p>
+<div class="slip odd" id="r-5"><span>same <b>r</b> &nbsp;⟹&nbsp; same chances for every reading</span><b>(5)</b></div>
+<p class="chk"><b>Check with numbers.</b> Half |0⟩ + half |1⟩ and half |+⟩ + half |−⟩ both have r = (0, 0, 0), so both give 50/50 along every direction ✔</p>
+<h2>Step 6 · The density matrix</h2>
+<p>The point can also be stored as a 2 × 2 table called the density matrix, ρ (rho). For a pure state its entries are the products of the two numbers: |α|² and |β|² on the diagonal, α*β and its flip αβ* off it. By the axes topic these are (1 + z) ÷ 2, (1 − z) ÷ 2 and (x ± iy) ÷ 2. For a mix, the tables average with the same weights as the points.</p>
+<div class="slip" id="r-6"><span><i>ρ</i> = <span class="fr"><span>1</span><span>2</span></span><span class="br">[</span>1 + <i>z</i>, <i>x</i> − <i>iy</i>; <i>x</i> + <i>iy</i>, 1 − <i>z</i><span class="br">]</span> = <span class="fr"><span>1</span><span>2</span></span>(<i>I</i> + <i>x</i>X + <i>y</i>Y + <i>z</i>Z)</span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> |+⟩ has (x, y, z) = (1, 0, 0), so ρ = ½[1, 1; 1, 1]. From its numbers: |α|² = αβ* = 0.5 ✔</p>
+<h2>Step 7 · Purity</h2>
+<p>The purity is the sum of the diagonal entries of ρ × ρ, written Tr(ρ²). Multiply out the two diagonal entries of ρ²: ¼[(1 + z)² + (x − iy)(x + iy)] and ¼[(x + iy)(x − iy) + (1 − z)²]. Use (x − iy)(x + iy) = x² + y², and add.</p>
+<div class="slip odd"><span>Tr(<i>ρ</i><sup>2</sup>) = <span class="fr"><span>1</span><span>4</span></span>[(1 + <i>z</i>)<sup>2</sup> + (1 − <i>z</i>)<sup>2</sup> + 2<i>x</i><sup>2</sup> + 2<i>y</i><sup>2</sup>] = <span class="fr"><span>1</span><span>4</span></span>[2 + 2<i>x</i><sup>2</sup> + 2<i>y</i><sup>2</sup> + 2<i>z</i><sup>2</sup>]</span></div>
+<div class="slip" id="r-7"><span>purity = Tr(<i>ρ</i><sup>2</sup>) = <span class="fr"><span>1 + |<b>r</b>|<sup>2</sup></span><span>2</span></span></span><b>(7)</b></div>
+<p class="chk"><b>Check with numbers.</b> On the surface, (1 + 1) ÷ 2 = 1. At the center, (1 + 0) ÷ 2 = 0.5. For |r| = 0.5, (1 + 0.25) ÷ 2 = 0.625 ✔</p>
+<h2>Step 8 · Noise moves the arrow inside</h2>
+<p>Two kinds of noise act on a qubit left alone. Energy loss pulls z toward 1, the north pole |0⟩, over the time T1. Phase loss shrinks x and y toward 0 over the time T2. Seen from a frame that turns with the qubit, as in the hardware topic, the coordinates change like this:</p>
+<div class="slip odd" id="r-8"><span><i>z</i>(<i>t</i>) = 1 − (1 − <i>z</i><sub>0</sub>)e<sup>−<i>t</i>/<i>T</i><sub>1</sub></sup>,&nbsp;&nbsp; <i>x</i>(<i>t</i>) = <i>x</i><sub>0</sub>e<sup>−<i>t</i>/<i>T</i><sub>2</sub></sup>,&nbsp;&nbsp; <i>y</i>(<i>t</i>) = <i>y</i><sub>0</sub>e<sup>−<i>t</i>/<i>T</i><sub>2</sub></sup></span><b>(8)</b></div>
+<p class="chk"><b>Check with numbers.</b> |+⟩ with T1 = 100 µs and T2 = 80 µs, after 40 µs: x = e<sup>−0.5</sup> = 0.6065 and z = 1 − e<sup>−0.4</sup> = 0.3297. The length is √(0.6065² + 0.3297²) = √0.4766 = 0.690 ✔</p>
+<figure data-drawing="fig-t11s8" id="fig-t11s8"><p class="fig-tag">Picture for step 8</p>
+<svg aria-label="The arrow starts at plus on the equator. Over time its part across the Z axis shrinks and it rises toward the north pole, ending at 0. A clock counts the microseconds and the arrow's length is shown." role="img" viewbox="0 0 680 270"><g id="t11s8-g"></g></svg><div class="live"><b id="t11s8-r1"></b> <span id="t11s8-r2"></span> </div>
+<ol class="script" hidden><li>The arrow starts at plus on the equator. <b id="t11s8-r1" data-words="t = 0 µs: the arrow has length 1.">t = 0 µs: the arrow has length 1.</b> <span id="t11s8-r2" data-words="T1 = 100 µs and T2 = 80 µs.">T1 = 100 µs and T2 = 80 µs.</span></li><li><b id="t11s8-r1" data-words="t = 80 µs: the arrow has length 0.662.">t = 80 µs: the arrow has length 0.662.</b> <span id="t11s8-r2" data-words="The part across Z shrinks over T2 while z rises toward 1 over T1.">The part across Z shrinks over T2 while z rises toward 1 over T1.</span></li><li><b id="t11s8-r1" data-words="t = 161 µs: the arrow has length 0.811.">t = 161 µs: the arrow has length 0.811.</b> <span id="t11s8-r2" data-words="The part across Z shrinks over T2 while z rises toward 1 over T1.">The part across Z shrinks over T2 while z rises toward 1 over T1.</span></li><li><b id="t11s8-r1" data-words="t = 300 µs: the arrow has length 0.951.">t = 300 µs: the arrow has length 0.951.</b> <span id="t11s8-r2" data-words="After 300 µs the arrow is almost back at |0⟩: energy loss has reset the qubit.">After 300 µs the arrow is almost back at |0⟩: energy loss has reset the qubit.</span></li></ol>
+</figure>
+<h2>Step 9 · One qubit of an entangled pair</h2>
+<p>Take the pair (|00⟩ + |11⟩) ÷ √2 and read only the first qubit. Along Z it gives 0 with chance |1 ÷ √2|² = 0.5. H on the first qubit gives (|00⟩ + |10⟩ + |01⟩ − |11⟩) ÷ 2, where the first qubit reads 0 with chance (½)² + (½)² = 0.5, so along X it is 50/50 too, and the same steps give 50/50 along Y. So its point is the center.</p>
+<div class="slip" id="r-9"><span>first qubit of (|00⟩ + |11⟩) ÷ √2: &nbsp;<b>r</b> = (0, 0, 0)</span><b>(9)</b></div>
+<p class="chk"><b>Check with numbers.</b> All three averages are 0.5 − 0.5 = 0, so the arrow has length 0 and purity (1 + 0) ÷ 2 = 0.5 ✔</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result"><p class="label">Result</p>
+<div class="slip odd big"><span><b>r</b> = <i>p</i><b>r</b>₁ + (1 − <i>p</i>)<b>r</b>₂,&nbsp; <i>P</i>(+ along <b>n</b>) = (1 + <b>r</b> · <b>n</b>) ÷ 2,&nbsp; purity = (1 + |<b>r</b>|²) ÷ 2</span></div>
+<p>A mixed state's point is the weighted average of its parts' points, inside the sphere. The reading rule is unchanged. The arrow's length measures how predictable the qubit is, from 1 on the surface to 0 at the center. Noise and entanglement move arrows inside.</p>
+<p class="label">Rules to cite</p>
+<ul>
+<li>(2) Point of a mix · <span class="m">weighted average of the points</span></li>
+<li>(3) Reading rule · <span class="m">(1 + <b>r</b> · <b>n</b>) ÷ 2, for any arrow length</span></li>
+<li>(4) Inside · <span class="m">|<b>r</b>| ≤ 1</span></li>
+<li>(6) Density matrix · <span class="m">½(<i>I</i> + <i>x</i>X + <i>y</i>Y + <i>z</i>Z)</span></li>
+<li>(7) Purity · <span class="m">(1 + |<b>r</b>|²) ÷ 2</span></li>
+<li>(8) Noise · <span class="m"><i>z</i> → 1 over <i>T</i>1, <i>x</i> and <i>y</i> → 0 over <i>T</i>2</span></li>
+</ul>
+</aside>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice, part 7 · Part 1, the road to quantum mechanics · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum mechanics</a><span aria-hidden="true">›</span><a href="index.html">Part 1, the road to quantum mechanics</a><span aria-hidden="true">›</span><span>Practice</span></nav><p class="title">Part 1, the road to quantum mechanics</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Practice, part 7</p><ol><li><a href="#practice-sums"><i></i>Practice sums</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html" aria-current="page"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 7 of 19</span>
+<p class="kicker">Practice</p>
+<h1>How much energy sits in each slice of frequency?</h1>
+<h2 id="practice-sums">Practice sums</h2>
+<p>Try each one on paper first, then open the solution. Use c = 3.00 × 10⁸ m/s and 8π = 25.13.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Find the wave count g(f) at f = 10 THz.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>f² = (1.0 × 10¹³)² = 1.0 × 10²⁶.</li><li>g = 25.13 × 1.0 × 10²⁶ ÷ (2.70 × 10²⁵) = 93.1.</li></ol><p><span class="gk">Answer</span> 93.1 waves per m³ per Hz.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>At some frequency the wave count is 93.1 per m³ per Hz, and each wave holds 2.0 × 10⁻²¹ J on average. Find u.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>u = g × ⟨E⟩ = 93.1 × 2.0 × 10⁻²¹.</li><li>93.1 × 2.0 = 186.2, so u = 186.2 × 10⁻²¹ = 1.86 × 10⁻¹⁹.</li></ol><p><span class="gk">Answer</span> 1.86 × 10⁻¹⁹ J/(m³·Hz).</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Where u = 1.86 × 10⁻¹⁹ J/(m³·Hz), how much energy per cubic meter sits in a slice 0.5 THz wide?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>0.5 THz = 5 × 10¹¹ Hz.</li><li>Energy per m³ = u × Δf = 1.86 × 10⁻¹⁹ × 5 × 10¹¹ = 9.3 × 10⁻⁸ J/m³.</li></ol><p><span class="gk">Answer</span> 9.3 × 10⁻⁸ J per m³.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A slice 2 THz wide holds 6 × 10⁻⁷ J in every cubic meter, spread evenly across it. Find u. Then cut the slice into two halves. How much energy does each half hold, and what is u for each half?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>u = (energy per m³) ÷ Δf = 6 × 10⁻⁷ ÷ (2 × 10¹²) = 3 × 10⁻¹⁹ J/(m³·Hz).</li><li>Each half holds half the energy, 3 × 10⁻⁷ J per m³, in half the width, 1 × 10¹² Hz.</li><li>u for each half = 3 × 10⁻⁷ ÷ (1 × 10¹²) = 3 × 10⁻¹⁹, the same as before.</li></ol><p><span class="gk">Answer</span> u = 3 × 10⁻¹⁹ J/(m³·Hz), and it stays 3 × 10⁻¹⁹ for each half, which is exactly why we divide by the width.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Suppose every wave held the same energy ⟨E⟩ = 4.143 × 10⁻²¹ J at every frequency. Find the total energy per cubic meter in all frequencies from 0 up to 100 THz. What happens if you go up to 200 THz instead?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>U = area under u(f) = area under (8π⟨E⟩ ÷ c³) × f² from 0 to f<sub>max</sub>.</li><li>Toolkit A9 gives the area under f² from 0 to f<sub>max</sub> as f<sub>max</sub>³ ÷ 3. So U = (8π⟨E⟩ ÷ c³) × f<sub>max</sub>³ ÷ 3.</li><li>8π⟨E⟩ ÷ c³ = 25.13 × 4.143 × 10⁻²¹ ÷ (2.70 × 10²⁵) = 3.86 × 10⁻⁴⁵.</li><li>f<sub>max</sub>³ ÷ 3 = (1.0 × 10¹⁴)³ ÷ 3 = 3.33 × 10⁴¹, so U = 3.86 × 10⁻⁴⁵ × 3.33 × 10⁴¹ = 1.29 × 10⁻³ J/m³.</li><li>Doubling f<sub>max</sub> multiplies f<sub>max</sub>³ by 8, so U = 1.03 × 10⁻² J/m³, and it keeps growing the higher you go.</li></ol><p><span class="gk">Answer</span> 1.29 × 10⁻³ J per m³ up to 100 THz, and 8 times that, 1.03 × 10⁻² J per m³, up to 200 THz. With no top frequency it would never stop growing. Lesson 12 shows why that is a disaster.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Why do we divide the energy in a slice by the slice's width before drawing it?
+        </p>
+<details><summary class="tag">Show solution</summary><p>Otherwise the picture would depend on how we cut. Cut every slice in half and each one holds half the energy, so bars of "energy in the slice" would all shrink by half. Energy ÷ width stays the same however thin we cut, so it gives one smooth curve that belongs to the light itself.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>Energy in a slice = number of waves in it × average energy of one wave.</li>
+<li>u(f) is energy per cubic meter per hertz, so it doesn't depend on the box size or the slice width.</li>
+<li>The master formula is u(f) = (8πf² ÷ c³) × ⟨E⟩ = g(f) × ⟨E⟩.</li>
+<li>The total energy per cubic meter, U, is the area under u(f).</li>
+<li>What's left to find is ⟨E⟩, the average energy of one wave at temperature T.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Forgetting to divide by Δf, and calling the energy in a slice u.</li>
+<li>Mixing THz and Hz. 1 THz is 10¹² Hz.</li>
+<li>Thinking u is an energy. It is energy per m³ per Hz, so you must multiply by a width and a volume to get joules.</li>
+</ul>
+</aside>
+<div class="pager"><a class="btn slab" href="examples-7.html">Worked examples</a><a class="btn go slab" href="maths-8.html">The maths, part 8 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 7</p><ul><li><a href="maths-7.html#r-1"><span>energy density = <span class="fr"><span>energy</span><span><i>V</i></span></span></span><i>(1)</i></a></li><li><a href="maths-7.html#r-2"><span>Δ<i>E</i> = Δ<i>N</i> × ⟨<i>E</i>⟩</span><i>(2)</i></a></li><li><a href="maths-7.html#r-3"><span>Δ<i>N</i> = <span class="fr"><span>8π<i>f</i><sup>2</sup></span><span><i>c</i><sup>3</sup></span></span> × <i>V</i> × Δ<i>f</i></span><i>(3)</i></a></li><li><a href="maths-7.html#r-4"><span>Δ<i>E</i> = <span class="fr"><span>8π<i>f</i><sup>2</sup></span><span><i>c</i><sup>3</sup></span></span> × <i>V</i> × Δ<i>f</i> × ⟨<i>E</i>⟩</span><i>(4)</i></a></li><li><a href="maths-7.html#r-5"><span><span class="fr"><span>Δ<i>E</i></span><span><i>V</i></span></span> = <span class="fr"><span>8π<i>f</i><sup>2</sup></span><span><i>c</i><sup>3</sup></span></span> × ⟨<i>E</i>⟩ × Δ<i>f</i></span><i>(5)</i></a></li><li><a href="maths-7.html#r-6"><span><i>u</i>(<i>f</i>) = <span class="fr"><span>Δ<i>E</i></span><span><i>V</i> × Δ<i>f</i></span></span> = <span class="fr"><span>8π<i>f</i><sup>2</sup></span><span><i>c</i><sup>3</sup></span></span> × ⟨<i>E</i>⟩</span><i>(6)</i></a></li><li><a href="maths-7.html#r-7"><span><i>u</i>(<i>f</i>) = <i>g</i>(<i>f</i>) × ⟨<i>E</i>⟩</span><i>(7)</i></a></li><li><a href="maths-7.html#r-8"><span><i>U</i> = <i>u</i>(<i>f</i><sub>1</sub>)Δ<i>f</i> + <i>u</i>(<i>f</i><sub>2</sub>)Δ<i>f</i> + … = <span class="op"><span class="hi">∞</span><span class="s">∫</span><span class="lo">0</span></span><i>u</i>(<i>f</i>) d<i>f</i></span><i>(8)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+</body>
+</html>

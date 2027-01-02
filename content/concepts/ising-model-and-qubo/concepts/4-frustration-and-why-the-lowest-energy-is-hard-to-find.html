@@ -1,0 +1,28 @@
+---
+title: Frustration, and why the lowest energy is hard to find
+mark: I4
+stamp: Lesson I4
+group: Chapter 1 · The Ising model
+drawings: ising/kit ising/i4
+---
+
+<p class="lede">The third line is for a triangle whose three couplings are all J = −1. Every Ising solver, ordinary or quantum, is hunting for the arrangement with the lowest energy. This lesson shows why that hunt is hard. Some bonds can never all be happy at once, and the number of arrangements doubles with every spin, so checking them all soon takes longer than the age of the universe.</p>
+<p class="label">The idea in plain words</p>
+<p>Three friends each pick a shirt, red or blue, and every pair of them has promised to wear different colors. Friend 1 picks red, so friend 2 picks blue. Friend 3 must differ from both of them, and with only two colors that can't happen. One promise always gets broken. Physicists call this frustration.</p>
+<p>Spins on a triangle whose bonds all want to disagree are stuck in the same way. However you set them, at least one bond is unhappy. The best you can do is break exactly one bond, and there are 6 ways to do that, so the lowest energy is shared by 6 arrangements.</p>
+<p>The arrangement with the lowest energy is called the ground state. For 3 spins you can find it by checking all 8 arrangements. Every new spin doubles that list, and by 100 spins checking them all would take thousands of times longer than the universe has existed. Try the triangle below and see if you can make all three bonds green.</p>
+<figure data-drawing="fig-I4-m" id="fig-I4-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="Three spins on a triangle whose three bonds all have J equal to minus 1. Each bond is green when the two spins disagree and orange dashed when they agree, and the energy is shown in the middle. On the right all 8 arrangements are sorted into two rows, energy plus 3 and energy minus 1, and the current one is outlined.">
+        <g id="I4m-g"></g>
+      </svg><div class="ctrl">
+<button id="I4m-f1" type="button">Flip spin 1</button>
+<button id="I4m-f2" type="button">Flip spin 2</button>
+<button id="I4m-f3" type="button">Flip spin 3</button>
+<button id="I4m-up" type="button">All up</button>
+</div><div class="live"><b id="I4m-r1"></b> <span id="I4m-r2"></span> </div>
+<ol class="script" hidden><li>Three spins on a triangle whose three bonds all have J equal to minus 1. <b>State ↑↑↑. E = s₁s₂ + s₁s₃ + s₂s₃ = (+1) + (+1) + (+1) = +3</b> All three bonds are unhappy, the highest energy there is. Flip spins and try to make every bond green.</li><li><b>State ↑↑↓. E = s₁s₂ + s₁s₃ + s₂s₃ = (+1) + (−1) + (−1) = −1</b> Two bonds are happy and one is unhappy. You have visited 2 of the 8 arrangements, and none makes all three bonds green.</li><li><b>State ↑↓↓. E = s₁s₂ + s₁s₃ + s₂s₃ = (−1) + (−1) + (+1) = −1</b> Two bonds are happy and one is unhappy. You have visited 3 of the 8 arrangements, and none makes all three bonds green.</li><li><b>State ↑↓↑. E = s₁s₂ + s₁s₃ + s₂s₃ = (−1) + (+1) + (−1) = −1</b> Two bonds are happy and one is unhappy. You have visited 4 of the 8 arrangements, and none makes all three bonds green.</li><li><b>State ↓↓↑. E = s₁s₂ + s₁s₃ + s₂s₃ = (+1) + (−1) + (−1) = −1</b> Two bonds are happy and one is unhappy. You have visited 5 of the 8 arrangements, and none makes all three bonds green.</li><li><b>State ↓↓↓. E = s₁s₂ + s₁s₃ + s₂s₃ = (+1) + (+1) + (+1) = +3</b> All three bonds are unhappy, the highest energy there is. Flip spins and try to make every bond green.</li><li><b>State ↓↑↓. E = s₁s₂ + s₁s₃ + s₂s₃ = (−1) + (+1) + (−1) = −1</b> Two bonds are happy and one is unhappy. You have visited 7 of the 8 arrangements, and none makes all three bonds green.</li><li><b>State ↓↑↑. E = s₁s₂ + s₁s₃ + s₂s₃ = (−1) + (−1) + (+1) = −1</b> Two bonds are happy and one is unhappy. You have visited all 8 arrangements. None makes all three bonds green, so −1 is the lowest this triangle can reach.</li></ol>
+<figcaption><strong>What to watch.</strong> With every J = −1, each pair's part −(−1)sᵢsⱼ is just +sᵢsⱼ, so a pair that agrees adds +1 and a pair that disagrees adds −1. A bond is green when its two spins disagree and orange dashed when they agree. Arrangements you have visited are filled in on the right. However you flip, at least one bond stays orange.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">What if a loop mixes bonds that like to agree with bonds that like to disagree?</p>
+<p>Walk round it again. A happy agree bond keeps the direction, and a happy disagree bond flips it. You can make every bond happy only if the number of flips is even. So a loop is frustrated when it has an odd number of disagree bonds (J below zero), whatever its length. Practice sum 4 is one example.</p>
+</aside>

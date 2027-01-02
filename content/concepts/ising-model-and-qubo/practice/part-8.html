@@ -1,0 +1,47 @@
+---
+title: Writing real problems as QUBO and Ising
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Find the penalty P for x = (1, 1, 0) in two ways, with (2) and with (4).
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>With (2), the count is 2, so P = (2 − 1)² = 1.</li><li>With (4), P = 1 − 1 − 1 − 0 + 2 × 1 × 1 + 0 + 0 = 1 ✔</li></ol><p><span class="gk">Answer</span> P = 1. Two dishes break the rule, and the fine is 1 × λ.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>A triangle network has 3 links. Put dot 1 on the up team and dots 2 and 3 on the down team. Find Σs<sub>i</sub>s<sub>j</sub> and the cut size.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>s = (+1, −1, −1). s<sub>1</sub>s<sub>2</sub> = −1, s<sub>1</sub>s<sub>3</sub> = −1 and s<sub>2</sub>s<sub>3</sub> = +1.</li><li>Σs<sub>i</sub>s<sub>j</sub> = −1 − 1 + 1 = −1.</li><li>(7) gives cut = (3 − (−1)) ÷ 2 = 2.</li></ol><p><span class="gk">Answer</span> Σs<sub>i</sub>s<sub>j</sub> = −1 and the cut is 2, the most a triangle allows.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Three dishes now give rewards 2, 1 and 3, and we want the biggest reward. Write the cost as −2x<sub>1</sub> − x<sub>2</sub> − 3x<sub>3</sub> and find the smallest λ that keeps the rule "exactly one".
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>The best fair pick is dish 3 alone, with E = −3.</li><li>The most tempting rule breaker picks dishes 1 and 3, cost −5 with P = 1, so E = −5 + λ.</li><li>We need −5 + λ &gt; −3, so λ &gt; 2.</li><li>Check the others. 011 gives −4 + λ, 110 gives −3 + λ, 111 gives −6 + 4λ and 000 gives λ. With λ &gt; 2 each is above −3.</li></ol><p><span class="gk">Answer</span> λ must be more than 2. At exactly λ = 2, the patterns 101 and 001 tie at −3, so take a bit more, such as λ = 3.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Numbers 6, 5, 3 and 2. Find Σa<sub>i</sub>², J<sub>12</sub> and J<sub>34</sub>, and a split with E = 0.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Σa<sub>i</sub>² = 36 + 25 + 9 + 4 = 74.</li><li>(13) gives J<sub>12</sub> = −2 × 6 × 5 = −60 and J<sub>34</sub> = −2 × 3 × 2 = −12.</li><li>The total is 16, so each side needs 8. 6 + 2 = 8 and 5 + 3 = 8.</li><li>s = (+1, −1, −1, +1) gives D = 6 − 5 − 3 + 2 = 0, so E = 0.</li></ol><p><span class="gk">Answer</span> Σa<sub>i</sub>² = 74, J<sub>12</sub> = −60, J<sub>34</sub> = −12, and {6, 2} against {5, 3}.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>The numbers 3, 3 and 2 can't be split fairly. Write the Ising numbers and find the lowest E. Then check it with (12).
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Σa<sub>i</sub>² = 9 + 9 + 4 = 22, and J<sub>12</sub> = −18, J<sub>13</sub> = −12, J<sub>23</sub> = −12.</li><li>The total is 8, an even number, but no group adds to 4. The closest are {3} against {3, 2}, D = 3 − 5 = −2, and {3, 2} against {3}, D = 2.</li><li>So the lowest is E = (±2)² = 4. Other splits give {3, 3} against {2}, E = 4² = 16, or everything on one side, E = 8² = 64.</li><li>Check s = (+1, −1, −1) with (12). The pairs give 9 × (−1) + 6 × (−1) + 6 × (+1) = −9, so E = 22 + 2 × (−9) = 4 ✔</li></ol><p><span class="gk">Answer</span> The lowest energy is E = 4, from splitting one 3 against the other 3 and the 2. A lowest energy above 0 tells you no perfect split exists.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Why not make D = Σa<sub>i</sub>s<sub>i</sub> itself the energy, without squaring it?
+        </p>
+<details><summary class="tag">Show solution</summary><p>D can be negative. The lowest possible D puts every number on the right pan, D = −(a<sub>1</sub> + a<sub>2</sub> + …), which is the worst split of all. For 4, 3, 2 and 1 it gives D = −10. A solver hunting for low energy would run straight there. Squaring makes tipping to either side cost energy, so the lowest point is a level balance.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>A rule becomes a penalty, a square that is 0 when the rule holds. x² = x turns it into a QUBO.</li>
+<li>λ must be bigger than anything you could save by breaking the rule.</li>
+<li>Max-Cut has cut = (m − Σs<sub>i</sub>s<sub>j</sub>) ÷ 2, so it is an Ising model with J = −1 on every link and h = 0, in the minus-sign form.</li>
+<li>Partitioning uses E = (Σa<sub>i</sub>s<sub>i</sub>)² with J<sub>ij</sub> = −2a<sub>i</sub>a<sub>j</sub>, h = 0 and plain number Σa<sub>i</sub>². E = 0 is a perfect split.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Forgetting the 2 in front of the pair terms when you square a sum. Each pair shows up twice in the grid.</li>
+<li>Writing J = +1 for Max-Cut in the minus-sign form. That rewards uncut links. J′ = +1 is right only in the plus-sign form.</li>
+<li>Choosing λ too small, so the lowest energy breaks the rule.</li>
+</ul>
+</aside>

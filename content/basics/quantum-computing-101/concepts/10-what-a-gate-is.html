@@ -1,0 +1,49 @@
+---
+title: What a gate is
+mark: 16
+stamp: Step 16 of 49
+group: Part 4 · Gates on one qubit
+room: qc101/fig-16
+---
+
+<div class="partline" id="part-4">
+<p class="eyebrow">Part 4 · Gates on one qubit</p>
+<h2>Every gate is a turn of the sphere</h2>
+<p class="lede">A gate on one qubit turns the Bloch sphere about some axis by some angle. In every figure in this part, the gate's axis is drawn as a purple dashed line and the gold arrow turns about it, leaving a purple arc along its path.</p>
+</div>
+<p class="core"><b class="label">Core idea</b>A gate is an action that changes a qubit's state. On the Bloch sphere, every one-qubit gate is a rotation about some axis by some angle, and every gate can be undone by turning back the same amount.</p>
+<div class="prose">
+<p>On an ordinary computer, a logic gate such as AND or NOT is a tiny circuit that bits flow through. A quantum <strong>gate</strong> is different: it's something you do to a qubit, usually a carefully shaped pulse of microwaves or laser light. The qubit stays where it is and its state changes.</p>
+<p>For one qubit, every gate has a simple picture: it turns the whole Bloch sphere about some axis by some angle, carrying the arrow along a circle around that axis. The axis and the angle are all there is to know about the gate. In maths it's a 2 × 2 unitary matrix (<a href="toolkit-5.html">step 8</a>), and the rotation is that matrix drawn in 3D.</p>
+<p>Because a gate is a rotation, it can always be undone: turn back by the same angle about the same axis. The undo gate is written U† ("U dagger"). Measurement is not a gate, because it can't be undone.</p>
+<p>On hardware, the size of the turn usually comes from how long or how strong the pulse is, and the direction of the axis around the equator comes from the timing, or phase, of the pulse. Turns about the Z axis often need no pulse at all: the control software shifts the timing of every later pulse instead.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does the qubit move through the gate, like a signal through a chip?</p><p>For most machines, no: the qubit stays put and the gate is a pulse aimed at it. Photonic machines are the exception. There the qubit is a photon that really does fly through components such as beam splitters, so each gate is a piece of hardware.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Can any rotation be a gate?</p><p>In principle, yes: any axis and any angle. In practice each machine offers a few native gates and builds the rest out of them (steps <a href="concepts-29.html">35</a> and <a href="concepts-30.html">36</a>).</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What happens to a qubit that's on the rotation axis?</p><p>Nothing visible. A state sitting on the axis turns in place, so the arrow doesn't move. For example, any turn about the Z axis leaves |0⟩ and |1⟩ where they are.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>On superconducting chips, a one-qubit gate pulse lasts a few tens of nanoseconds. On trapped ions it takes microseconds, about a hundred times longer, though ions also keep their state far longer.</p></aside>
+<figure data-drawing="fig-16" data-scene="room" id="fig-16"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="fig-row">
+<div class="view" data-label="A Bloch sphere with labelled axes. A chosen rotation axis is drawn in purple and the gold arrow turns about it by the chosen angle." id="f16-s"></div>
+<div class="readout" id="f16-ro"></div>
+</div></div></div></div></div><div class="ctrl">
+
+<span class="ro-k">Axis:</span><button aria-pressed="true" data-ax="x" type="button">X</button><button data-ax="y" type="button">Y</button><button data-ax="z" type="button">Z</button><button data-ax="t" type="button">Tilted</button>
+<label for="f16-ang">Angle</label><input id="f16-ang" max="180" min="15" step="15" type="range" value="90"/><output id="f16-out">90°</output>
+<button data-act="go" type="button">Turn</button><button data-act="undo" type="button">Undo</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>Start at |0⟩, the north pole.</li><li>Turn 90° about the X axis: the arrow follows a circle around X, down to |−i⟩.</li><li>Undo: turn back 90° about the same axis.</li><li>Turn 180° about the Y axis: the north pole goes to the south pole.</li><li>Undo it.</li><li>Turn 120° about a tilted axis, pointing between X, Y and Z: |0⟩ lands on |+⟩.</li><li>Now turn 90° about Z: the arrow swings around the equator to |+i⟩.</li><li>A state on the axis does not move: back to |0⟩, then a Z turn.</li><li>Worked example: start at |0⟩.</li><li>A quarter-turn about X carries the arrow down the front to the −Y axis: 0.707|0⟩ − 0.707i|1⟩ = |−i⟩.</li><li>It is on the equator now, so the chances are 50% each.</li><li>Turn back 90° about X and it returns to |0⟩.</li></ol><p class="drag-hint">Drag the sphere to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> Pick an axis and an angle, then press Turn. The purple dashed line is the axis and the faint purple circle is the path the tip must follow; the bright purple arc is how far it went. Undo turns back along the same circle. A state that lies on the axis doesn't move.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Turn |0⟩ by 90° about the X axis, then undo it.</p>
+<ol>
+<li>The arrow starts at the north pole. A quarter-turn about X carries it down the front of the sphere to the equator, onto the −Y axis: <span class="eq">0.707|0⟩ − 0.707i|1⟩ = |−i⟩</span></li>
+<li>The chances are now 50% each, because the arrow is on the equator.</li>
+<li>Turn back 90° about X and it returns to |0⟩. Every gate can be undone like this.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>Where does |0⟩ go after a 180° turn about the Y axis?</p><details><summary class="tag">Show answer</summary><p>To the south pole, |1⟩. A half-turn about any axis on the equator swaps the poles.</p></details></li>
+<li><p>What does a turn about the Z axis do to |1⟩?</p><details><summary class="tag">Show answer</summary><p>Nothing you can see. |1⟩ lies on the Z axis, so it turns in place.</p></details></li>
+</ol>
+</div>

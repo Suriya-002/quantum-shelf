@@ -1,0 +1,66 @@
+---
+title: Height, chances and opposite points
+lesson: What the north pole, the south pole and the height mean
+drawings: bloch
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip big"><span><i>z</i> = <i>P</i>(0) − <i>P</i>(1),&nbsp;&nbsp; <i>P</i>(0) = <span class="fr"><span>1 + <i>z</i></span><span>2</span></span>,&nbsp;&nbsp; <i>P</i>(1) = <span class="fr"><span>1 − <i>z</i></span><span>2</span></span></span></div>
+<div class="slip odd"><span>opposite points: &nbsp;<i>α</i><sub>1</sub>*<i>α</i><sub>2</sub> + <i>β</i><sub>1</sub>*<i>β</i><sub>2</sub> = 0</span></div>
+<p class="label">On the board</p>
+<p>We start from the standard form and the height z = cos θ. Every step makes one small move.</p>
+<h2>Step 1 · The two poles</h2>
+<p>Put θ = 0 into the standard form: cos 0 = 1 and sin 0 = 0, so the state is |0⟩. Put θ = 180°: cos 90° = 0 and sin 90° = 1, so the state is e<sup>iφ</sup>|1⟩, which is |1⟩ with a global phase.</p>
+<div class="slip" id="r-1"><span>north pole (0, 0, 1) = |0⟩,&nbsp;&nbsp;&nbsp; south pole (0, 0, −1) = |1⟩</span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> |0⟩ has P(0) = 1² = 1. |1⟩ has P(1) = |e<sup>iφ</sup>|² = 1 ✔</p>
+<h2>Step 2 · The chances from θ</h2>
+<p>The number for 0 is cos(θ/2) and the number for 1 has size sin(θ/2), so the chance rule gives:</p>
+<div class="slip odd" id="r-2"><span><i>P</i>(0) = cos<sup>2</sup><span class="br">(</span><span class="fr"><span><i>θ</i></span><span>2</span></span><span class="br">)</span>,&nbsp;&nbsp; <i>P</i>(1) = sin<sup>2</sup><span class="br">(</span><span class="fr"><span><i>θ</i></span><span>2</span></span><span class="br">)</span></span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> θ = 60°: cos² 30° = 0.866² = 0.75 and sin² 30° = 0.25 ✔</p>
+<h2>Step 3 · A double-angle rule</h2>
+<p>Rule (8) of the first topic with A = B = θ/2 says e<sup>i θ/2</sup> × e<sup>i θ/2</sup> = e<sup>iθ</sup>. Multiply out the left side with rule (3) of that topic. Its real part is cos²(θ/2) − sin²(θ/2), and the real part of the right side is cos θ.</p>
+<div class="slip" id="r-3"><span>cos <i>θ</i> = cos<sup>2</sup><span class="br">(</span><span class="fr"><span><i>θ</i></span><span>2</span></span><span class="br">)</span> − sin<sup>2</sup><span class="br">(</span><span class="fr"><span><i>θ</i></span><span>2</span></span><span class="br">)</span></span><b>(3)</b></div>
+<p class="chk"><b>Check with numbers.</b> θ = 60°: 0.75 − 0.25 = 0.5 = cos 60° ✔ θ = 90°: 0.5 − 0.5 = 0 = cos 90° ✔</p>
+<h2>Step 4 · The height is P(0) − P(1)</h2>
+<p>The height of the point is z = cos θ. By (3) and (2), it equals the chance of 0 minus the chance of 1.</p>
+<div class="slip odd" id="r-4"><span><i>z</i> = cos <i>θ</i> = <i>P</i>(0) − <i>P</i>(1)</span><b>(4)</b></div>
+<p class="chk"><b>Check with numbers.</b> 0.6|0⟩ + 0.8|1⟩ has z = −0.28 (last topic), and 0.36 − 0.64 = −0.28 ✔</p>
+<h2>Step 5 · The chances from the height</h2>
+<p>We have two facts: P(0) + P(1) = 1 and P(0) − P(1) = z. Add them, and P(1) cancels: 2P(0) = 1 + z. Subtract the second from the first, and P(0) cancels: 2P(1) = 1 − z. Divide each by 2.</p>
+<div class="slip big" id="r-5"><span><i>P</i>(0) = <span class="fr"><span>1 + <i>z</i></span><span>2</span></span>,&nbsp;&nbsp;&nbsp; <i>P</i>(1) = <span class="fr"><span>1 − <i>z</i></span><span>2</span></span></span><b>(5)</b></div>
+<p class="chk"><b>Check with numbers.</b> z = 0.5: P(0) = 1.5 ÷ 2 = 0.75 and P(1) = 0.5 ÷ 2 = 0.25. z = 0: 0.5 and 0.5. z = −1: 0 and 1 ✔</p>
+<h2>Step 6 · The number line is the Z axis</h2>
+<p>Carry a point (x, y, z) straight across to the Z axis at the same height: it lands on (0, 0, z). By (5) the chance of reading 1 there is (1 − z) ÷ 2, which runs from 0 at the top to 1 at the bottom. That is the number line of the earlier topic, standing up inside the sphere.</p>
+<div class="slip odd" id="r-6"><span>(<i>x</i>, <i>y</i>, <i>z</i>) &nbsp;→&nbsp; (0, 0, <i>z</i>),&nbsp;&nbsp; <i>P</i>(1) = <span class="fr"><span>1 − <i>z</i></span><span>2</span></span></span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> |+⟩, |−⟩, |+<i>i</i>⟩ and |−<i>i</i>⟩ all have z = 0, so they all land on the middle of the axis, P(1) = 0.5, the one spot the line gave them ✔</p>
+<figure data-drawing="fig-t6s6" id="fig-t6s6"><p class="fig-tag">Picture for step 6</p>
+<svg aria-label="The number line from the earlier topic stands up, and the sphere grows around it so that the line becomes the vertical Z axis. The four even states on the equator are carried across to the middle of the axis. A state at theta 60 degrees is carried across to height 0.5, where the chance of reading 1 is 0.25." role="img" viewbox="0 0 680 290"><g id="t6s6-g"></g></svg><div class="live"><b id="t6s6-r1"></b> <span id="t6s6-r2"></span> </div>
+<ol class="script" hidden><li><b id="t6s6-r1" data-words="The number line: the chance of reading 1, from 0 at the top to 1 at the bottom.">The number line: the chance of reading 1, from 0 at the top to 1 at the bottom.</b> <span id="t6s6-r2" data-words="The four even states all sit on its middle.">The four even states all sit on its middle.</span></li><li><b id="t6s6-r1" data-words="The sphere grows around the line, and the line is its Z axis.">The sphere grows around the line, and the line is its Z axis.</b> <span id="t6s6-r2" data-words="The top of the line is |0⟩ and the bottom is |1⟩, the two poles.">The top of the line is |0⟩ and the bottom is |1⟩, the two poles.</span></li><li><b id="t6s6-r1" data-words="The four even states move out to the equator, at height 0.">The four even states move out to the equator, at height 0.</b> <span id="t6s6-r2" data-words="Carried back across to the Z axis, all four land on its middle, P(1) = 0.5. The line kept only this part of them.">Carried back across to the Z axis, all four land on its middle, P(1) = 0.5. The line kept only this part of them.</span></li><li><b id="t6s6-r1" data-words="A state at θ = 60° sits at height 0.5.">A state at θ = 60° sits at height 0.5.</b> <span id="t6s6-r2" data-words="Carried across to the axis it lands at z = 0.5, where P(1) = 0.25. The axis reads the chances of every point.">Carried across to the axis it lands at z = 0.5, where P(1) = 0.25. The axis reads the chances of every point.</span></li></ol>
+</figure>
+<h2>Step 7 · The overlap of two states</h2>
+<p>For two states ψ (psi) and χ (chi), the overlap is the number found by multiplying the matching numbers, with the numbers of χ flipped (z*), and adding. When you measure in a way that has χ as one of its two outcomes, the chance of getting χ from ψ is the overlap's size squared. This is the chance rule in a general form. Two states can be told apart perfectly when their overlap is 0.</p>
+<div class="slip" id="r-7"><span>overlap = <i>α</i><sub>χ</sub>* <i>α</i><sub>ψ</sub> + <i>β</i><sub>χ</sub>* <i>β</i><sub>ψ</sub>,&nbsp;&nbsp;&nbsp; chance = |overlap|<sup>2</sup></span><b>(7)</b></div>
+<p class="chk"><b>Check with numbers.</b> |0⟩ and |1⟩: 1 × 0 + 0 × 1 = 0. |+⟩ and |−⟩: 0.7071 × 0.7071 + 0.7071 × (−0.7071) = 0.5 − 0.5 = 0 ✔ And the chance of getting |0⟩ from |+⟩ is (1 × 0.7071)² = 0.5, the usual P(0) ✔</p>
+<h2>Step 8 · The opposite point</h2>
+<p>The point opposite (x, y, z) is (−x, −y, −z). With school rules, cos(180° − θ) = −cos θ, sin(180° − θ) = sin θ, and adding 180° to φ flips the signs of cos φ and sin φ. So the opposite point has these angles:</p>
+<div class="slip odd" id="r-8"><span><i>θ</i>′ = 180° − <i>θ</i>,&nbsp;&nbsp; <i>φ</i>′ = <i>φ</i> + 180°</span><b>(8)</b></div>
+<p class="chk"><b>Check with numbers.</b> The opposite of (0, 0.866, 0.5), with θ = 60° and φ = 90°, is θ′ = 120° and φ′ = 270°: (sin 120° cos 270°, sin 120° sin 270°, cos 120°) = (0, −0.866, −0.5) ✔</p>
+<h2>Step 9 · Opposite points have overlap 0</h2>
+<p>Put (8) into the standard form. cos(90° − θ/2) = sin(θ/2), sin(90° − θ/2) = cos(θ/2), and e<sup>i(φ + 180°)</sup> = −e<sup>iφ</sup>. So the opposite state is sin(θ/2)|0⟩ − e<sup>iφ</sup> cos(θ/2)|1⟩. Now use (7). The flipped e<sup>iφ</sup> is e<sup>−iφ</sup>, and e<sup>−iφ</sup>e<sup>iφ</sup> = e<sup>0</sup> = 1.</p>
+<div class="slip"><span>overlap = sin(<i>θ</i>/2) cos(<i>θ</i>/2) + (−e<sup>−<i>iφ</i></sup> cos(<i>θ</i>/2)) × e<sup><i>iφ</i></sup> sin(<i>θ</i>/2)</span></div>
+<div class="slip odd" id="r-9"><span>overlap = sin(<i>θ</i>/2) cos(<i>θ</i>/2) − cos(<i>θ</i>/2) sin(<i>θ</i>/2) = 0</span><b>(9)</b></div>
+<p>So every pair of opposite points can be told apart perfectly. The angle between the two columns is 90°, and on the sphere it is 180°: the half angle doubles it.</p>
+<p class="chk"><b>Check with numbers.</b> 0.866|0⟩ + 0.5<i>i</i>|1⟩ and its opposite 0.5|0⟩ − 0.866<i>i</i>|1⟩: 0.5 × 0.866 + (0.866<i>i</i>) × (0.5<i>i</i>) = 0.433 + 0.433<i>i</i>² = 0.433 − 0.433 = 0 ✔</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result"><p class="label">Result</p>
+<div class="slip big"><span><i>P</i>(0) = <span class="fr"><span>1 + <i>z</i></span><span>2</span></span>,&nbsp; <i>P</i>(1) = <span class="fr"><span>1 − <i>z</i></span><span>2</span></span>,&nbsp;&nbsp; opposite points ⟺ overlap 0</span></div>
+<p>The north pole is |0⟩ and the south pole is |1⟩. The height z of any point is P(0) − P(1), so the height alone gives the chances of reading 0 and 1, and the vertical axis is the number line. Opposite points are states that can be told apart perfectly.</p>
+<p class="label">Rules to cite</p>
+<ul>
+<li>(1) Poles · <span class="m">north |0⟩, south |1⟩</span></li>
+<li>(3) Double angle · <span class="m">cos <i>θ</i> = cos²(<i>θ</i>/2) − sin²(<i>θ</i>/2)</span></li>
+<li>(4) and (5) Height and chances · <span class="m"><i>z</i> = <i>P</i>(0) − <i>P</i>(1), <i>P</i>(0) = (1 + <i>z</i>) ÷ 2</span></li>
+<li>(7) Overlap · <span class="m"><i>α</i><sub>χ</sub>*<i>α</i><sub>ψ</sub> + <i>β</i><sub>χ</sub>*<i>β</i><sub>ψ</sub>, chance = |overlap|²</span></li>
+<li>(8) and (9) Opposite point · <span class="m"><i>θ</i>′ = 180° − <i>θ</i>, <i>φ</i>′ = <i>φ</i> + 180°, overlap 0</span></li>
+</ul>
+</aside>

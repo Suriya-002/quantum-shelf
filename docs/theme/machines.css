@@ -60,7 +60,7 @@
 .drawn .lb-xs { font-size: 11.5px; font-weight: 500; fill: var(--c-ink2); }
 .drawn .lb-m { font-size: 12.5px; fill: var(--c-ink2); }
 .drawn .lb-mth { font-family: var(--text); font-size: 15px; fill: var(--c-ink); }
-.drawn .lb-g { font-size: 12px; font-weight: 700; }
+.drawn .lb-g { font-size: 12px; font-weight: 700; fill: var(--c-ink); }
 .drawn text.tc-ink { fill: var(--c-ink); }
 .drawn text.tc-ink3 { fill: var(--c-ink3); }
 .drawn .lb-xl { font-size: 20px; font-weight: 600; fill: var(--c-ink); }
@@ -263,6 +263,19 @@
 .gloss > div:last-child { border-bottom: 0; }
 .table-box caption { padding: 0 4px 10px; text-align: left; font-weight: 700; }
 .table-box td, .table-box th { text-align: left; vertical-align: top; }
+
+/* ---------- the Bloch sphere ---------- */
+.ctrl .opt { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1 1 280px; min-width: 0; }
+.ctrl .opt output { min-width: 5ch; }
+.drawn .lb-ax { font: 600 15px/1 var(--head); }
+.drawn .lb-ket { font-size: 13px; fill: var(--c-ink); }
+.drawn .lb-bar { font-size: 12.5px; font-weight: 700; fill: var(--c-ink); }
+.drawn .ball-hit { cursor: grab; }
+.drawn .ball-hit:active { cursor: grabbing; }
+.drawn svg.drag { touch-action: pan-y; }
+.bridge { margin-top: 30px; padding-top: 18px; border-top: 2px dashed rgba(107, 72, 38, .35); }          /* what this topic hands on to the next */
+.sheet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; align-items: start; }
+.sheet-grid > * { margin: 0; }
 
 /* ---------- the course on superconducting qubits: formulas, sums, results ---------- */
 

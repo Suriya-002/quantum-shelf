@@ -1,0 +1,32 @@
+---
+title: Why a number line is not enough, and why a circle is not either
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Where does 0.8|0⟩ + 0.6|1⟩ sit on the line of chances of reading 1?</p>
+<details><summary class="tag">Show solution</summary><ol><li>P(1) = 0.6² = 0.36.</li></ol><p><span class="gk">Answer</span> At 0.36, a little more than a third of the way down.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>On the circle of real states, at what angle from the top is 0.8|0⟩ + 0.6|1⟩ drawn?</p>
+<details><summary class="tag">Show solution</summary><ol><li>cos t = 0.8 and sin t = 0.6, so t = 36.87°.</li><li>By (5) it is drawn at 2t = 73.74° from the top, on the right.</li></ol><p><span class="gk">Answer</span> 73.74° from the top.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>The state is (|0⟩ + e<sup>i120°</sup>|1⟩) ÷ √2. Find its chance of reading 0 after H with rule (7).</p>
+<details><summary class="tag">Show solution</summary><ol><li>Equal sizes, so t = 45° and θ = 2t = 90°, with sin θ = 1.</li><li>φ = 120°, so cos φ = −0.5.</li><li>P(0 after H) = (1 + 1 × (−0.5)) ÷ 2 = 0.25.</li></ol><p><span class="gk">Answer</span> 25%.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>How many different states have P(1) = 0.5?</p>
+<details><summary class="tag">Show solution</summary><p>One for every relative phase from 0° up to 360°: infinitely many, forming a whole ring. |+⟩, |+i⟩, |−⟩ and |−i⟩ are four of them, at 0°, 90°, 180° and 270°.</p>
+</details></li>
+</ol>
+<aside class="remember"><p class="label">Remember</p>
+<ul>
+<li>Two states are the same only if they differ by a global phase. Otherwise some gate and reading tells them apart.</li>
+<li>A line holds only the split of the chances. |+⟩, |−⟩, |+i⟩ and |−i⟩ all land on its middle.</li>
+<li>A circle holds the real states cos t|0⟩ + sin t|1⟩, drawn at angle 2t. It has no spot for |+i⟩ or |−i⟩.</li>
+<li>Each split needs a ring of states, one per phase, and the rings close to points at |0⟩ and |1⟩: a sphere.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Thinking a state is fixed by its chances. The chances fix only the ring; the phase picks the point on it.</li>
+<li>Drawing the real state at angle t instead of 2t. Then |0⟩ and −|0⟩, the same state, would get two different points.</li>
+</ul></aside>

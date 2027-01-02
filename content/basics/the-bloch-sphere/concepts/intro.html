@@ -1,0 +1,39 @@
+---
+drawings: bloch
+---
+
+<p class="lede">The Bloch sphere is a picture of every state one qubit can be in. Each state is one point on the surface of a ball of radius 1. The top point is the state that always reads 0, the bottom point is the state that always reads 1, and every other point is a state that reads 0 or 1 with fixed chances and carries a phase. This page builds the picture from the definition of a qubit's state, one step at a time, and derives every formula on the board.</p>
+<div aria-label="What is on this page" class="specs" role="list">
+<div class="spec" role="listitem"><span class="num">13</span><span class="what">topics, in order, each building on the last</span></div>
+<div class="spec" role="listitem"><span class="num">73</span><span class="what">animations, including one for every worked example</span></div>
+<div class="spec" role="listitem"><span class="num">42</span><span class="what">worked examples, solved line by line</span></div>
+<div class="spec" role="listitem"><span class="num">60</span><span class="what">practice sums, each with a full solution</span></div>
+</div>
+<div class="howto yourqs">
+<p><strong>The questions this page answers, and where</strong></p>
+<ol>
+<li><a href="concepts-2.html">What is a phase, and why does it matter?</a> <span class="where">What a phase is</span></li>
+<li><a href="concepts-3.html">Why is a qubit drawn on a sphere and not on a number line from 0 to 1?</a> <span class="where">Why a line is not enough</span></li>
+<li><a href="concepts-3.html">Why a sphere and not a circle?</a> <span class="where">Why a line is not enough</span></li>
+<li><a href="concepts-5.html">Why does the picture close up into a ball?</a> <span class="where">From two angles to a point</span></li>
+<li><a href="concepts-6.html">What do the north pole and the south pole mean?</a> <span class="where">North pole, south pole</span></li>
+<li><a href="concepts-8.html">What happens when the arrow goes around a circle?</a> <span class="where">The circles</span></li>
+<li><a href="concepts-8.html">If you slice the sphere into circles, what does each circle mean?</a> <span class="where">The circles</span></li>
+<li><a href="concepts-8.html">What does spinning in place at one point do?</a> <span class="where">The circles</span></li>
+<li><a href="concepts-11.html">What does an arrow that stops short of the surface mean?</a> <span class="where">Inside the sphere</span></li>
+</ol>
+</div>
+<figure data-drawing="fig-hx" id="fig-hx"><p class="fig-tag">Animation · the whole picture at a glance</p>
+<svg aria-label="A sphere with labelled X, Y and Z axes and a violet arrow from its center to its surface. Two sliders set the angles theta and phi. On the right, the two numbers of the state are drawn as arrows on two small grids, with the chances of reading 0 and 1 as bars below." role="img" viewbox="0 0 680 300"><g id="hx-g"></g></svg><div class="ctrl"><span class="opt"><label for="hx-th">θ</label><input id="hx-th" max="180" min="0" step="1" type="range" value="60"/><output for="hx-th" id="hx-tho">60°</output></span><span class="opt"><label for="hx-ph">φ</label><input id="hx-ph" max="360" min="0" step="1" type="range" value="90"/><output for="hx-ph" id="hx-pho">90°</output></span></div><div class="live"><b id="hx-r1"></b> <span id="hx-r2"></span> </div>
+<ol class="script" hidden><li>A sphere with labelled X, Y and Z axes and a violet arrow from its center to its surface. <b id="hx-r1" data-words="θ = 60°, φ = 90°. The chance of reading 0 is 75%.">θ = 60°, φ = 90°. The chance of reading 0 is 75%.</b> <span id="hx-r2" data-words="The number for 0 is 0.866, and the number for 1 is 0.5i, with size 0.5 at angle 90°.">The number for 0 is 0.866, and the number for 1 is 0.5i, with size 0.5 at angle 90°.</span></li><li><b id="hx-r1" data-words="θ = 0°, φ = 0°. The chance of reading 0 is 100%.">θ = 0°, φ = 0°. The chance of reading 0 is 100%.</b> <span id="hx-r2" data-words="The number for 0 is 1, and the number for 1 is 0, with size 0 at angle none (size 0).">The number for 0 is 1, and the number for 1 is 0, with size 0 at angle none (size 0).</span></li><li><b id="hx-r1" data-words="θ = 90°, φ = 0°. The chance of reading 0 is 50%.">θ = 90°, φ = 0°. The chance of reading 0 is 50%.</b> <span id="hx-r2" data-words="The number for 0 is 0.707, and the number for 1 is 0.707, with size 0.707 at angle 0°.">The number for 0 is 0.707, and the number for 1 is 0.707, with size 0.707 at angle 0°.</span></li><li><b id="hx-r1" data-words="θ = 90°, φ = 90°. The chance of reading 0 is 50%.">θ = 90°, φ = 90°. The chance of reading 0 is 50%.</b> <span id="hx-r2" data-words="The number for 0 is 0.707, and the number for 1 is 0.707i, with size 0.707 at angle 90°.">The number for 0 is 0.707, and the number for 1 is 0.707i, with size 0.707 at angle 90°.</span></li><li><b id="hx-r1" data-words="θ = 90°, φ = 180°. The chance of reading 0 is 50%.">θ = 90°, φ = 180°. The chance of reading 0 is 50%.</b> <span id="hx-r2" data-words="The number for 0 is 0.707, and the number for 1 is −0.707, with size 0.707 at angle 180°.">The number for 0 is 0.707, and the number for 1 is −0.707, with size 0.707 at angle 180°.</span></li><li><b id="hx-r1" data-words="θ = 90°, φ = 270°. The chance of reading 0 is 50%.">θ = 90°, φ = 270°. The chance of reading 0 is 50%.</b> <span id="hx-r2" data-words="The number for 0 is 0.707, and the number for 1 is −0.707i, with size 0.707 at angle 270°.">The number for 0 is 0.707, and the number for 1 is −0.707i, with size 0.707 at angle 270°.</span></li><li><b id="hx-r1" data-words="θ = 120°, φ = 45°. The chance of reading 0 is 25%.">θ = 120°, φ = 45°. The chance of reading 0 is 25%.</b> <span id="hx-r2" data-words="The number for 0 is 0.5, and the number for 1 is 0.612 + 0.612i, with size 0.866 at angle 45°.">The number for 0 is 0.5, and the number for 1 is 0.612 + 0.612i, with size 0.866 at angle 45°.</span></li><li><b id="hx-r1" data-words="θ = 180°, φ = 0°. The chance of reading 0 is 0%.">θ = 180°, φ = 0°. The chance of reading 0 is 0%.</b> <span id="hx-r2" data-words="The number for 0 is 0, and the number for 1 is 1, with size 1 at angle 0°.">The number for 0 is 0, and the number for 1 is 1, with size 1 at angle 0°.</span></li></ol>
+<figcaption><strong>What to watch.</strong> θ tips the arrow down from the top and changes the chances. φ turns the arrow around the vertical Z axis and changes only the angle of the number for 1, so the chance bars stay still. The gold ring is every point with the same chances. Drag the sphere to look at it from another side. Each part of this picture gets its own topic below.</figcaption></figure>
+<div class="howto">
+<p><strong>How to use this page</strong></p>
+<ol>
+<li>Go in order. Every topic lists what it needs first and ends with a line that leads into the next one.</li>
+<li>Every topic has the same parts in the same order: the idea in plain words and the main animation, doubts, what you need, the goal, the derivation on the board, the result, worked examples, practice sums and a remember box.</li>
+<li>Animations move on one step each time you press an arrow. In a worked example, use the arrows to go one line at a time, and the matching line of the working lights up below the picture.</li>
+<li>On every sphere, X is orange, Y is green and Z is blue, and the qubit's state is the violet arrow. A gold dashed line is the axis a gate turns the sphere about. Drag any sphere to turn it.</li>
+<li>Try each practice sum on paper before you open its solution.</li>
+</ol>
+</div>

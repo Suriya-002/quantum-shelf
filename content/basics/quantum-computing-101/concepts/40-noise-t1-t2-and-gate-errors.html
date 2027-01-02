@@ -1,0 +1,41 @@
+---
+title: Noise: T1, T2 and gate errors
+mark: 46
+stamp: Step 46 of 49
+group: Part 10 · Real machines
+room: qc101/fig-46
+---
+
+<p class="core"><b class="label">Core idea</b>Real qubits drift. T1 is how long a qubit in |1⟩ takes to fall back to |0⟩. T2 is how long a superposition keeps its phase. Gates and readout make small errors too. On the Bloch sphere, noise drags the arrow towards the north pole or shrinks it towards the middle.</p>
+<div class="prose">
+<p><strong>T1</strong>, the relaxation time, measures energy loss. A qubit in |1⟩ has a little extra energy, and sooner or later it gives it to its surroundings and drops to |0⟩. The chance it's still in |1⟩ after a time t is e<sup>−t/T1</sup>: about 61% after half a T1, 37% after one T1. On the sphere the arrow is dragged towards the north pole.</p>
+<p><strong>T2</strong>, the dephasing time, measures how long the phase survives. Tiny random wobbles in the qubit's frequency make its arrow drift around the Z axis by an unknown amount. Averaged over many runs, the arrow's sideways part shrinks like e<sup>−t/T2</sup>, so a superposition such as |+⟩ fades into a plain coin flip. T2 can never be more than twice T1.</p>
+<p>On top of that, every gate is slightly off: a pulse a bit too long, a neighbour nudged by mistake. This is summed up as an error rate per gate. Small errors add up over a circuit: with 1,000 gates that each succeed 99.9% of the time, the whole run comes out right only about 0.999<sup>1000</sup> ≈ 37% of the time. That's why depth matters (<a href="concepts-30.html">step 36</a>).</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why not build qubits that never decay?</p><p>A qubit that touched nothing at all couldn't be controlled or read either. Every qubit needs some connection to the outside, and every connection lets a little noise in. The craft is keeping the good connections strong and the bad ones weak.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">A shorter arrow meant entanglement in <a href="concepts-18.html">step 24</a>. Does it mean noise now?</p><p>It means the same thing in both cases: the qubit is entangled with something else. In <a href="concepts-18.html">step 24</a> that was another qubit; with noise it's the surroundings, which nobody can measure, so the information is lost.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Can some of the dephasing be undone?</p><p>The slow part, yes. A trick called spin echo flips the qubit halfway through a wait, so slow drifts run backwards and cancel. Repeating it, called dynamical decoupling, is standard on today's machines.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>With T1 = 100 µs, a qubit left in |1⟩ is still there after 50 µs with a chance of e<sup>−0.5</sup> ≈ 61%, and after 100 µs with e<sup>−1</sup> ≈ 37%.</p></aside>
+<figure data-drawing="fig-46" data-scene="room" id="fig-46"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="fig-row">
+<div class="view" data-label="A Bloch sphere with many faint copies of the qubit and a gold arrow for their average. In the T1 view, copies jump from |1⟩ to |0⟩ at random times; in the T2 view, copies drift apart around the equator and the average shrinks." id="f46-s"></div>
+<div class="readout" id="f46-ro"></div>
+</div></div></div></div></div><div class="ctrl">
+
+<button data-m="t1" type="button">T1: decay from |1⟩</button><button data-m="t2" type="button">T2: dephasing of |+⟩</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>A Bloch sphere with many faint copies of the qubit and a gold arrow for their average.</li><li>T1: every run starts in |1⟩ and drops to |0⟩ at a random moment. The gold average slides up.</li><li>T2: runs start at |+⟩ and drift apart around the equator. The average shrinks.</li><li>Worked example: T1 = 100 µs, starting in |1⟩.</li><li>After 50 µs: e<sup>−0.5</sup> ≈ 0.61, a 61% chance it is still |1⟩.</li><li>After 100 µs: e<sup>−1</sup> ≈ 0.37.</li><li>After 200 µs: e<sup>−2</sup> ≈ 0.14. Each extra T1 multiplies by about 0.37.</li></ol><p class="drag-hint">Drag the sphere to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> The thin arrows are 24 runs of the same qubit; the gold arrow is their average, which is what any measurement sees. In the T1 view, each run sits at |1⟩ until, at a random moment, it drops to |0⟩, and the average slides up to the north pole. In the T2 view, the runs fan out around the equator, and the average shrinks towards the centre.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>A qubit with T1 = 100 µs starts in |1⟩.</p>
+<ol>
+<li>After 50 µs: <span class="eq">e<sup>−50/100</sup> = e<sup>−0.5</sup> ≈ 0.61</span> A 61% chance it's still |1⟩.</li>
+<li>After 100 µs: e<sup>−1</sup> ≈ 0.37. After 200 µs: e<sup>−2</sup> ≈ 0.14.</li>
+<li>Every extra T1 multiplies the survival chance by about 0.37.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>A qubit has T1 = 50 µs. What fraction is still in |1⟩ after 50 µs?</p><details><summary class="tag">Show answer</summary><p>e<sup>−1</sup> ≈ 37%.</p></details></li>
+<li><p>A circuit has 100 gates, each 99% reliable. About how often does the whole run succeed?</p><details><summary class="tag">Show answer</summary><p>0.99<sup>100</sup> ≈ 0.37, about 37% of the time.</p></details></li>
+</ol>
+</div>

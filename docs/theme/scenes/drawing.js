@@ -6,6 +6,7 @@
 var Drawings = {
   made: {},                                  // name of the figure -> { build, warm }, added by the files in theme/drawings/
   clock: 0,                                  // the time of the drawing on show, in milliseconds
+  turned: {},                                // how far the reader has turned the spheres of that drawing
   films: {},                                 // name of the figure -> where its steps begin and end, and what is turned or pressed on the way
   add: function (name, build, warm) { Drawings.made[name] = { build: build, warm: warm || 0 }; },
 
@@ -27,6 +28,21 @@ var Drawings = {
     el.dataset.words = words;
     var x = el.getAttribute('x');
     el.innerHTML = words.split('|').map(function (part, i) { return '<tspan x="' + x + '" dy="' + (i ? 17 : 0) + '">' + part + '</tspan>'; }).join('');
+  },
+
+  // words with a power typed as e^(i45°): the power is raised, in a drawing and in the line under it
+  words: function (el, words) {
+    var parts = words.split(/\^\(((?:[^()]|\([^()]*\))*)\)/), svg = el.namespaceURI !== document.body.namespaceURI;
+    if (parts.length === 1) { el.textContent = words; return; }
+    el.textContent = '';
+    parts.forEach(function (part, i) {
+      if (!part && i) return;
+      var bit = svg ? document.createElementNS(el.namespaceURI, 'tspan') : document.createElement(i % 2 ? 'sup' : 'span');
+      if (svg && i % 2) { bit.setAttribute('dy', '-.5em'); bit.setAttribute('font-size', '74%'); }
+      else if (svg && i) bit.setAttribute('dy', '.37em');
+      bit.textContent = part;
+      el.appendChild(bit);
+    });
   },
 
   // an arrow with a dark edge, for the arrows that lie on kraft
@@ -60,7 +76,7 @@ Scenes.drawing = function (fig) {
   var blank = parts.map(function (el) { return el && el.innerHTML; });
   var pace = film.pace || 83;                // milliseconds that a picture stands
   var api, now, drawn, touched = false, timer, line;
-  var luck = 0, clock = 0;                   // two drawings on one page must not mix up their chances and their clocks
+  var luck = 0, clock = 0, turned = {};      // two drawings on one page must not mix up their chances, their clocks and their spheres
 
   // The pictures of the film: from the first stop on, step by step, without the stretches in which nothing moves.
   // A step that gathers many runs into a chart can name a third number: it then shows every third picture, say.
@@ -75,6 +91,7 @@ Scenes.drawing = function (fig) {
   function own(work) {                       // whatever the drawing does, it does with its own chances and its own clock
     Drawings.s = luck;
     Drawings.clock = clock;
+    Drawings.turned = turned;
     work();
     luck = Drawings.s;
     clock = Drawings.clock;
@@ -141,6 +158,11 @@ Scenes.drawing = function (fig) {
   fig.addEventListener('input', play);
   fig.addEventListener('click', function (e) {
     if (e.target.closest('.ctrl button, .drawn [tabindex]')) play(e);
+  });
+
+  // a sphere turns with the finger or the mouse, also while nothing else moves
+  parts[0].addEventListener('pointermove', function (e) {
+    if (e.buttons && api && e.target.closest('.drag')) own(function () { api.draw(); });
   });
 
   function fits() { fig.classList.toggle('slides', parts[0].scrollWidth > parts[0].clientWidth + 8); }      // on a phone it is wider than its board

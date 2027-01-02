@@ -1,0 +1,32 @@
+---
+title: What X, Y and Z mean: each coordinate is an average of readings
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Find the three averages of |−⟩.</p>
+<details><summary class="tag">Show solution</summary><ol><li>α*β = 0.7071 × (−0.7071) = −0.5.</li><li>⟨X⟩ = 2 × (−0.5) = −1, ⟨Y⟩ = 0, ⟨Z⟩ = 0.5 − 0.5 = 0.</li></ol><p><span class="gk">Answer</span> (−1, 0, 0), the −X end.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A state has θ = 90° and φ = 60°. Find the chances of +1 along X and along Y.</p>
+<details><summary class="tag">Show solution</summary><ol><li>x = sin 90° cos 60° = 0.5 and y = sin 90° sin 60° = 0.866.</li><li>P(+ along X) = 1.5 ÷ 2 = 0.75 and P(+ along Y) = 1.866 ÷ 2 = 0.933.</li></ol><p><span class="gk">Answer</span> 75% along X and 93.3% along Y.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Show that ⟨Y⟩ = −1 for |−i⟩, using S† and H directly.</p>
+<details><summary class="tag">Show solution</summary><ol><li>S† multiplies −0.7071i by −i: (−i)(−0.7071i) = 0.7071i² = −0.7071, giving |−⟩.</li><li>H on |−⟩ gives |1⟩, read as −1 every time.</li></ol><p><span class="gk">Answer</span> Every reading is −1, so ⟨Y⟩ = −1.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>1,000 copies read along X give 853 results of +1 and 147 of −1. Along Y and along Z the results are 500 and 500. Where is the point, and what is strange about it?</p>
+<details><summary class="tag">Show solution</summary><ol><li>⟨X⟩ ≈ (853 − 147) ÷ 1,000 = 0.706, ⟨Y⟩ ≈ 0 and ⟨Z⟩ ≈ 0.</li><li>The point (0.706, 0, 0) is only 0.706 from the center, so it is not on the sphere, while rule (8) puts every state written with two numbers on the sphere.</li></ol><p><span class="gk">Answer</span> The copies were not all prepared in one state of that kind. A point inside the sphere is a mixed state, which the topic on the inside of the sphere explains.</p>
+</details></li>
+</ol>
+<aside class="remember"><p class="label">Remember</p>
+<ul>
+<li>Count each reading as +1 or −1. The average along Z is z, along X (H then read) is x, and along Y (S†, H, then read) is y.</li>
+<li>x = 2 Re(α*β) = sin θ cos φ, y = 2 Im(α*β) = sin θ sin φ, z = |α|² − |β|² = cos θ.</li>
+<li>The chance of +1 along an axis is (1 + coordinate) ÷ 2.</li>
+<li>x² + y² + z² = 1 for every state, which is why the states form a sphere.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Forgetting the H before a reading along X. A plain reading gives z, not x.</li>
+<li>Using the angle φ alone for a chance. The chance along X needs x = sin θ cos φ, which uses both angles.</li>
+</ul></aside>

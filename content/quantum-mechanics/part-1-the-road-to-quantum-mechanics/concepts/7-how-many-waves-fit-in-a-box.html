@@ -1,0 +1,31 @@
+---
+title: How many waves fit in a box?
+mark: 6
+stamp: Lesson 6
+group: Blackbody radiation, chapter 2 · Waves in a box
+drawings: blackbody/kit blackbody/l6
+---
+
+<p class="lede">N is how many waves with frequency below f fit in a box of volume V. g(f) is how many waves sit in each cubic meter for every hertz of frequency. Planck's law is (how many waves fit) × (energy each wave holds), and g(f) is the first half of it.</p>
+<p class="label">The idea in plain words</p>
+<p>Lesson 5 labeled every wave pattern in a cube by three whole numbers, n<sub>x</sub>, n<sub>y</sub> and n<sub>z</sub>, the number of humps along the x, y and z edges. Put one dot for each pattern on a grid, like seats in a stadium labeled by row, seat and floor. One dot, one wave pattern.</p>
+<p>A pattern's frequency depends only on how far its dot sits from the corner of the grid. So the question "how many waves are below this frequency?" turns into "how many dots lie within this distance of the corner?" Counting thousands of dots one by one is slow, but each dot has its own little cube of space, so the count is simply the volume of the region. The region is one eighth of a ball. Then we double the count, because light can wiggle in two ways.</p>
+<p>The picture below does the flat version. Slide the radius and compare the number of dots inside the quarter circle with its area.</p>
+<figure data-drawing="fig-L6-m" id="fig-L6-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 300" role="img" aria-label="A quarter circle on a grid of dots. A slider sets the radius. The number of dots inside is compared with the area of the quarter circle, and their ratio gets closer to 1 as the circle grows.">
+        <g id="L6m-g"></g>
+      </svg><div class="ctrl">
+<label for="L6m-r">Radius</label>
+<input id="L6m-r" max="40" min="3" step="1" type="range" value="10"/>
+<output for="L6m-r" id="L6m-ro">R = 10</output>
+</div><div class="live"><b id="L6m-r1"></b> <span id="L6m-r2"></span> </div>
+<ol class="script" hidden><li>A quarter circle on a grid of dots. <b>R = 10 gives 69 dots inside, and the quarter circle’s area is 78.5.</b> Dots ÷ area = 0.88. The bigger the circle, the closer this gets to 1.</li><li><b>R = 5 gives 15 dots inside, and the quarter circle’s area is 19.6.</b> Dots ÷ area = 0.76. The bigger the circle, the closer this gets to 1.</li><li><b>R = 8 gives 41 dots inside, and the quarter circle’s area is 50.3.</b> Dots ÷ area = 0.82. The bigger the circle, the closer this gets to 1.</li><li><b>R = 14 gives 139 dots inside, and the quarter circle’s area is 153.9.</b> Dots ÷ area = 0.90. The bigger the circle, the closer this gets to 1.</li><li><b>R = 20 gives 294 dots inside, and the quarter circle’s area is 314.2.</b> Dots ÷ area = 0.94. The bigger the circle, the closer this gets to 1.</li><li><b>R = 28 gives 585 dots inside, and the quarter circle’s area is 615.8.</b> Dots ÷ area = 0.95. The bigger the circle, the closer this gets to 1.</li><li><b>R = 40 gives 1,216 dots inside, and the quarter circle’s area is 1,256.6.</b> Dots ÷ area = 0.97. The bigger the circle, the closer this gets to 1.</li></ol>
+<figcaption><strong>What to watch.</strong> Blue dots are inside the quarter circle and gray dots are outside. Only dots with both numbers 1 or more are counted. As the radius grows, the dot count and the area become nearly the same number, so we can count dots by measuring area.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">What about the patterns with a zero, from Lesson 5?</p>
+<p>For light, one of the three numbers may be 0, and such a pattern has only one way to wiggle. Those dots sit on the three flat faces of the eighth-ball. A face holds about R² dots while the inside holds about R³, so when R is in the thousands or millions they hardly matter. Worked example 1 shows that adding them brings the careful count close to the formula, 300 against 310.</p>
+</aside>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Is there another way to see the thin slice?</p>
+<p>Yes. The waves between f and f + Δf are the dots in a thin peel of the eighth-ball, like orange peel. Toolkit A4 says a thin shell's volume is its area times its thickness. One eighth of the sphere's area is 4πR² ÷ 8, the thickness is ΔR = 2LΔf ÷ c, and doubling for two wiggles gives 8πf²VΔf ÷ c³, the same as (12).</p>
+</aside>

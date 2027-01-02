@@ -1,0 +1,63 @@
+---
+title: Two motions of a real qubit
+lesson: How a real qubit moves on the sphere
+drawings: bloch
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip big"><span><i>φ</i>(<i>t</i>) = <i>φ</i><sub>0</sub> − 2π<i>f t</i>,&nbsp;&nbsp; <i>P</i><sub>1</sub>(<i>t</i>) = sin<sup>2</sup><span class="br">(</span><span class="fr"><span>Ω<i>t</i></span><span>2</span></span><span class="br">)</span></span></div>
+<div class="slip odd"><span>off the qubit frequency by Δ: &nbsp;<i>P</i><sub>1</sub> at most <span class="fr"><span>Ω<sup>2</sup></span><span>Ω<sup>2</sup> + Δ<sup>2</sup></span></span></span></div>
+<p class="label">On the board</p>
+<p>We start from the energies of |0⟩ and |1⟩, find the turning about Z, remove it with a turning frame, and then add a pulse. Every step makes one small move.</p>
+<h2>Step 1 · Energy gap and frequency</h2>
+<p>The energy gap E₁ − E₀ and the qubit frequency f are tied together by Planck's constant, h = 6.626 × 10⁻³⁴ joule-seconds.</p>
+<div class="slip" id="r-1"><span><i>f</i> = <span class="fr"><span><i>E</i><sub>1</sub> − <i>E</i><sub>0</sub></span><span><i>h</i></span></span></span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> f = 5 GHz needs E₁ − E₀ = 6.626 × 10⁻³⁴ × 5 × 10⁹ = 3.313 × 10⁻²⁴ joules ✔</p>
+<h2>Step 2 · Each level's number turns</h2>
+<p>A state with a definite energy E keeps the size of its number and turns its angle backward by 2π × E ÷ h every second. This is how quantum states change in time, and this page takes it as given. After a time t, by rule (8) of the first topic:</p>
+<div class="slip odd" id="r-2"><span><i>α</i>(<i>t</i>) = <i>α</i> e<sup>−<i>i</i>2π<i>E</i><sub>0</sub><i>t</i>/<i>h</i></sup>,&nbsp;&nbsp; <i>β</i>(<i>t</i>) = <i>β</i> e<sup>−<i>i</i>2π<i>E</i><sub>1</sub><i>t</i>/<i>h</i></sup></span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> The sizes |α| and |β| do not change, so P(0), P(1) and θ stay the same ✔</p>
+<h2>Step 3 · The arrow turns about Z</h2>
+<p>Take out the global phase by multiplying both numbers by e<sup>i2πE₀t/h</sup>. Then α keeps its angle, and β's angle has dropped by 2π(E₁ − E₀)t ÷ h, which is 2πft by (1). β's angle is φ.</p>
+<div class="slip" id="r-3"><span><i>φ</i>(<i>t</i>) = <i>φ</i><sub>0</sub> − 2π<i>f t</i>,&nbsp;&nbsp; one full turn every <i>T</i> = <span class="fr"><span>1</span><span><i>f</i></span></span></span><b>(3)</b></div>
+<p class="chk"><b>Check with numbers.</b> f = 5 GHz: T = 1 ÷ (5 × 10⁹) s = 0.2 ns. After 0.05 ns the arrow has turned 360° × 0.05 ÷ 0.2 = 90° ✔</p>
+<h2>Step 4 · The turning frame</h2>
+<p>Describe the arrow from a frame that turns about Z with it, at the same rate. In that frame the angle is φ(t) + 2πft, which by (3) stays at φ₀: a qubit left alone stands still. The earlier topics, including the noise formulas of the topic on the inside, are drawn in this frame.</p>
+<div class="slip odd" id="r-4"><span><i>φ</i><sub>frame</sub> = <i>φ</i>(<i>t</i>) + 2π<i>f t</i> = <i>φ</i><sub>0</sub></span><b>(4)</b></div>
+<p class="chk"><b>Check with numbers.</b> φ₀ = 0, after 0.05 ns at 5 GHz: φ = −90° in the lab, and −90° + 90° = 0° in the frame ✔</p>
+<figure data-drawing="fig-t13s4" id="fig-t13s4"><p class="fig-tag">Picture for step 4</p>
+<svg aria-label="Two spheres with the same state. Seen from the lab, the arrow turns about the Z axis. Seen from the turning frame, the same arrow stands still. A clock counts the nanoseconds." role="img" viewbox="0 0 680 270"><g id="t13s4-g"></g></svg><div class="live"><b id="t13s4-r1"></b> <span id="t13s4-r2"></span> </div>
+<ol class="script" hidden><li>Two spheres with the same state. Seen from the lab, the arrow turns about the Z axis. Seen from the turning frame, the same arrow stands still. <b id="t13s4-r1" data-words="The same qubit seen two ways, at t = 0.000 ns.">The same qubit seen two ways, at t = 0.000 ns.</b> <span id="t13s4-r2" data-words="In the lab φ has dropped to 0°. In the turning frame φ + 2πft stays at 0°.">In the lab φ has dropped to 0°. In the turning frame φ + 2πft stays at 0°.</span></li><li><b id="t13s4-r1" data-words="The same qubit seen two ways, at t = 0.051 ns.">The same qubit seen two ways, at t = 0.051 ns.</b> <span id="t13s4-r2" data-words="In the lab φ has dropped to −92°. In the turning frame φ + 2πft stays at 0°.">In the lab φ has dropped to −92°. In the turning frame φ + 2πft stays at 0°.</span></li><li><b id="t13s4-r1" data-words="The same qubit seen two ways, at t = 0.099 ns.">The same qubit seen two ways, at t = 0.099 ns.</b> <span id="t13s4-r2" data-words="In the lab φ has dropped to −178°. In the turning frame φ + 2πft stays at 0°.">In the lab φ has dropped to −178°. In the turning frame φ + 2πft stays at 0°.</span></li><li><b id="t13s4-r1" data-words="The same qubit seen two ways, at t = 0.150 ns.">The same qubit seen two ways, at t = 0.150 ns.</b> <span id="t13s4-r2" data-words="In the lab φ has dropped to −270°. In the turning frame φ + 2πft stays at 0°.">In the lab φ has dropped to −270°. In the turning frame φ + 2πft stays at 0°.</span></li><li><b id="t13s4-r1" data-words="The same qubit seen two ways, at t = 0.198 ns.">The same qubit seen two ways, at t = 0.198 ns.</b> <span id="t13s4-r2" data-words="In the lab φ has dropped to −356°. In the turning frame φ + 2πft stays at 0°.">In the lab φ has dropped to −356°. In the turning frame φ + 2πft stays at 0°.</span></li></ol>
+</figure>
+<h2>Step 5 · A pulse turns the arrow about X</h2>
+<p>A microwave pulse at the qubit frequency, seen in the turning frame, acts as a steady turn about an axis in the equator. A pulse with phase 0 turns about X, and one with phase 90° turns about Y. The turning rate Ω, called the Rabi frequency, grows with the pulse's strength. Ω is an angle per second, and Ω ÷ 2π is the same rate counted in full turns per second. Starting at |0⟩, a turn about X moves the arrow through |−i⟩ to |1⟩ and back, with the angle Ωt from the top. By the poles topic, P(1) = sin²(θ ÷ 2):</p>
+<div class="slip" id="r-5"><span><i>P</i><sub>1</sub>(<i>t</i>) = sin<sup>2</sup><span class="br">(</span><span class="fr"><span>Ω<i>t</i></span><span>2</span></span><span class="br">)</span></span><b>(5)</b></div>
+<p class="chk"><b>Check with numbers.</b> Ω ÷ 2π = 12.5 MHz turns 360° × 12.5 × 10⁶ × 20 × 10⁻⁹ = 90° in 20 ns, so P₁ = sin² 45° = 0.5 ✔. In 40 ns it turns 180° and P₁ = sin² 90° = 1: this pulse is the X gate ✔</p>
+<h2>Step 6 · Off the frequency, the axis tilts</h2>
+<p>Suppose the pulse's frequency f<sub>d</sub> differs from f, write Δ = 2π(f − f<sub>d</sub>), an angle per second like Ω, and use a frame turning at f<sub>d</sub>. In that frame the arrow also turns about −Z at the rate Δ, by step 3. Two steady turns acting together, about X at the rate Ω and about −Z at the rate Δ, make one steady turn about the axis along (Ω, 0, −Δ), at the rate √(Ω² + Δ²).</p>
+<div class="slip odd"><span><b>n</b> = <span class="fr"><span>(Ω, 0, −Δ)</span><span>√(Ω<sup>2</sup> + Δ<sup>2</sup>)</span></span>,&nbsp;&nbsp; tilted out of the equator by <i>δ</i>, with tan <i>δ</i> = <span class="fr"><span>Δ</span><span>Ω</span></span></span></div>
+<p>Start at |0⟩ and let χ be the angle turned. The part of the arrow along n stays as it is. The part across n turns, so its height is multiplied by cos χ. The part along n has height n<sub>z</sub>², and the part across has height 1 − n<sub>z</sub>², so z = n<sub>z</sub>² + (1 − n<sub>z</sub>²) cos χ. With P₁ = (1 − z) ÷ 2 and 1 − n<sub>z</sub>² = Ω² ÷ (Ω² + Δ²):</p>
+<div class="slip" id="r-6"><span><i>P</i><sub>1</sub> = <span class="fr"><span>Ω<sup>2</sup></span><span>Ω<sup>2</sup> + Δ<sup>2</sup></span></span> sin<sup>2</sup><span class="br">(</span><span class="fr"><span><i>χ</i></span><span>2</span></span><span class="br">)</span>,&nbsp;&nbsp; <i>χ</i> = √(Ω<sup>2</sup> + Δ<sup>2</sup>) <i>t</i></span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> Δ = Ω: δ = 45°, and P₁ is at most 0.5, reached at χ = 180° ✔. Δ = 0: (6) becomes (5) ✔</p>
+<figure data-drawing="fig-t13s6" id="fig-t13s6"><p class="fig-tag">Picture for step 6</p>
+<svg aria-label="A sphere with a gold dashed axis that tilts further out of the equator as the pulse moves off the qubit frequency. The arrow starts at 0 and runs around a gold circle about that axis. The further off the frequency, the smaller the circle and the lower the highest chance of 1." role="img" viewbox="0 0 680 270"><g id="t13s6-g"></g></svg><div class="live"><b id="t13s6-r1"></b> <span id="t13s6-r2"></span> </div>
+<ol class="script" hidden><li>A sphere with a gold dashed axis that tilts further out of the equator as the pulse moves off the qubit frequency.</li><li><b id="t13s6-r1" data-words="On the qubit frequency: the axis is X and the arrow reaches |1⟩.">On the qubit frequency: the axis is X and the arrow reaches |1⟩.</b> <span id="t13s6-r2" data-words="Largest P(1) = 1. The gold circle is the path of the arrow about the axis.">Largest P(1) = 1. The gold circle is the path of the arrow about the axis.</span></li><li><b id="t13s6-r1" data-words="Off the frequency by Δ = 0.5 × Ω: the axis tilts 26.6° below the equator.">Off the frequency by Δ = 0.5 × Ω: the axis tilts 26.6° below the equator.</b> <span id="t13s6-r2" data-words="Largest P(1) = 0.8. The gold circle is the path of the arrow about the axis.">Largest P(1) = 0.8. The gold circle is the path of the arrow about the axis.</span></li><li><b id="t13s6-r1" data-words="Off the frequency by Δ = 1 × Ω: the axis tilts 45° below the equator.">Off the frequency by Δ = 1 × Ω: the axis tilts 45° below the equator.</b> <span id="t13s6-r2" data-words="Largest P(1) = 0.5. The gold circle is the path of the arrow about the axis.">Largest P(1) = 0.5. The gold circle is the path of the arrow about the axis.</span></li><li><b id="t13s6-r1" data-words="Off the frequency by Δ = 2 × Ω: the axis tilts 63.4° below the equator.">Off the frequency by Δ = 2 × Ω: the axis tilts 63.4° below the equator.</b> <span id="t13s6-r2" data-words="Largest P(1) = 0.2. The gold circle is the path of the arrow about the axis.">Largest P(1) = 0.2. The gold circle is the path of the arrow about the axis.</span></li></ol>
+</figure>
+<h2>Step 7 · How many gates fit in T2</h2>
+<p>Every gate takes time, and while it runs, noise shrinks the arrow as in the topic on the inside. The ratio of T2 to the length of a gate says roughly how many gates fit before the phase is lost.</p>
+<div class="slip odd" id="r-7"><span>gates that fit in <i>T</i><sub>2</sub> ≈ <span class="fr"><span><i>T</i><sub>2</sub></span><span>gate time</span></span></span><b>(7)</b></div>
+<p class="chk"><b>Check with numbers.</b> T2 = 80 µs and a 40 ns X gate: 80 × 10⁻⁶ ÷ (40 × 10⁻⁹) = 2,000. During one gate, x is multiplied by e<sup>−40 ns ÷ 80 µs</sup> = e<sup>−0.0005</sup> = 0.9995 ✔</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result"><p class="label">Result</p>
+<div class="slip big"><span><i>φ</i>(<i>t</i>) = <i>φ</i>₀ − 2π<i>ft</i>,&nbsp; <i>P</i>₁ = sin²(Ω<i>t</i> ÷ 2),&nbsp; off by Δ: <i>P</i>₁ ≤ Ω² ÷ (Ω² + Δ²)</span></div>
+<p>Left alone, the arrow turns about Z at the qubit frequency, gigahertz, while its height stays fixed. A frame turning with it removes that motion. In that frame, a pulse at the qubit frequency turns the arrow about an axis in the equator at the Rabi frequency, megahertz, and the pulse's length sets the gate. Off the frequency, the axis tilts and |1⟩ is out of reach.</p>
+<p class="label">Rules to cite</p>
+<ul>
+<li>(1) Qubit frequency · <span class="m"><i>f</i> = (<i>E</i>₁ − <i>E</i>₀) ÷ <i>h</i></span></li>
+<li>(3) Left alone · <span class="m"><i>φ</i>(<i>t</i>) = <i>φ</i>₀ − 2π<i>ft</i>, one turn every 1 ÷ <i>f</i></span></li>
+<li>(4) Turning frame · <span class="m"><i>φ</i> + 2π<i>ft</i> stays at <i>φ</i>₀</span></li>
+<li>(5) Pulse on the frequency · <span class="m"><i>P</i>₁ = sin²(Ω<i>t</i> ÷ 2)</span></li>
+<li>(6) Pulse off the frequency · <span class="m"><i>P</i>₁ = Ω² ÷ (Ω² + Δ²) × sin²(<i>χ</i> ÷ 2)</span></li>
+<li>(7) Gates in T2 · <span class="m"><i>T</i>₂ ÷ gate time</span></li>
+</ul>
+</aside>

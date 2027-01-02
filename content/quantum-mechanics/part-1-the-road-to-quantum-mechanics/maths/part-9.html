@@ -1,0 +1,92 @@
+---
+title: Deriving P ∝ e<sup>−E/kT</sup>
+lesson: Boltzmann's rule
+drawings: blackbody/kit blackbody/l9
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip odd big"><span><i>P</i> ∝ e<sup>−<i>E</i>/<i>kT</i></sup></span></div>
+<p class="label">On the board</p>
+<p>We start from the gas law P = nkT of Lesson 8. Part A finds how air thins with height. Part B shows why every kind of energy follows the same rule.</p>
+<h2 class="heads">Part A · Air thins with height</h2>
+<h2>Step 1 · A layer of air has weight</h2>
+<p>Picture a tall column of air standing on A = 1 m² of ground, and look at a thin layer of it, Δh thick. Δh (say "delta h") just means a small bit of height. The layer's volume is A × Δh, so it holds n × A × Δh molecules. Gravity pulls each one down with its weight, m g, where g = 9.81 m/s².</p>
+<div class="slip" id="r-1"><span>weight of the layer = <i>n</i> <i>A</i> Δ<i>h</i> × <i>m</i> <i>g</i></span><b>(1)</b></div>
+<h2>Step 2 · The push from below holds the layer up</h2>
+<p>The air under the layer pushes up on it with pressure P<sub>bottom</sub>, and the air over it pushes down with pressure P<sub>top</sub>. The layer doesn't fall, so the extra push from below exactly holds up its weight.</p>
+<div class="slip odd"><span>(<i>P</i><sub>bottom</sub> − <i>P</i><sub>top</sub>) × <i>A</i> = <i>n</i> <i>A</i> Δ<i>h</i> <i>m</i> <i>g</i></span></div>
+<p>Divide both sides by A, and call the pressure drop ΔP = P<sub>bottom</sub> − P<sub>top</sub>.</p>
+<div class="slip" id="r-2"><span>Δ<i>P</i> = <i>n</i> <i>m</i> <i>g</i> Δ<i>h</i></span><b>(2)</b></div>
+<figure data-drawing="fig-L9-s2" id="fig-L9-s2"><p class="fig-tag">Picture for steps 1 and 2</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A column of air, crowded at the bottom, with one thin layer marked. The layer's weight pulls down, the air below pushes up and the air above pushes down. Bars show that the push from below equals the push from above plus the weight."><g id="L9s2-g"></g></svg><div class="live"><b id="L9s2-r1"></b> <span id="L9s2-r2"></span> </div>
+<ol class="script" hidden><li><b>A thin layer of air, Δh thick, inside a tall column.</b> Air is more crowded near the ground, so the air just below the layer is more crowded than just above it.</li><li><b>Gravity pulls every molecule in the layer down.</b> The layer’s weight is (molecules in it) × m g = n A Δh × m g.</li><li><b>The air below pushes up, and the air above pushes down.</b> The push from below is bigger, because the air below is more crowded and presses harder.</li><li><b>The layer floats, so push from below = push from above + weight.</b> Per square meter, (pressure below) − (pressure above) = n m g Δh. That is equation (2).</li></ol>
+</figure>
+<h2>Step 3 · Use the gas law</h2>
+<p>Lesson 8 gave P = nkT. Keep the temperature the same at every height, which is a simple model of the air. Then the pressure changes only because n changes. If n drops by Δn across the layer, the pressure drops by kT × Δn.</p>
+<div class="slip odd" id="r-3"><span>Δ<i>P</i> = <i>k</i> <i>T</i> Δ<i>n</i></span><b>(3)</b></div>
+<h2>Step 4 · Put (2) and (3) together</h2>
+<p>Both are the same pressure drop, so kT Δn = n m g Δh. Divide both sides by kT.</p>
+<div class="slip" id="r-4"><span>Δ<i>n</i> = <span class="fr"><span><i>m</i> <i>g</i> Δ<i>h</i></span><span><i>k</i> <i>T</i></span></span> × <i>n</i></span><b>(4)</b></div>
+<p>In words, every time you go up by Δh, the crowd loses the same fraction of itself, m g Δh ÷ kT. That fraction doesn't depend on how high you already are.</p>
+<h2>Step 5 · The same fraction lost at every step gives e⁻ˣ</h2>
+<p>Climb to height h in N small steps, each one Δh = h ÷ N tall. Write x = m g h ÷ kT. By (4), each step loses the fraction m g (h ÷ N) ÷ kT = x ÷ N of the molecules, so it keeps the fraction 1 − x/N, and after all N steps the fraction left is (1 − x/N)<sup>N</sup>. With very many tiny steps this becomes e⁻ˣ (<a href="toolkit-5.html">Toolkit A5</a>).</p>
+<div class="slip odd" id="r-5"><span><i>n</i>(<i>h</i>) = <i>n</i>(0) × e<sup>−<i>m</i><i>g</i><i>h</i>/<i>kT</i></sup></span><b>(5)</b></div>
+<p class="chk"><b>Check with numbers.</b> For nitrogen at 288 K, kT ÷ mg = 8.72 km. So every 8.72 km up, the air thins by a factor e = 2.718.</p>
+<figure data-drawing="fig-L9-s5" id="fig-L9-s5"><p class="fig-tag">Picture for step 5</p>
+<svg viewBox="0 0 680 260" role="img" aria-label="A staircase falls from 1 as height grows, each step keeping the same fraction. A slider sets the number of steps. With more steps the staircase hugs the smooth curve e to the minus x and ends near 0.368."><g id="L9s5-g"></g></svg><div class="ctrl"><label for="L9s5-n">Number of steps</label><input id="L9s5-n" max="50" min="2" step="1" type="range" value="4"/><output for="L9s5-n" id="L9s5-no">4</output></div><div class="live"><b id="L9s5-r1"></b> <span id="L9s5-r2"></span> </div>
+<ol class="script" hidden><li>A staircase falls from 1 as height grows, each step keeping the same fraction. <b>N = 2 steps, each keeps 1 − 1/2 = 0.5 of the molecules.</b> After all 2 steps, 0.5² = 0.250 is left. With more and more steps it heads to e⁻¹ = 0.368.</li><li><b>N = 4 steps, each keeps 1 − 1/4 = 0.75 of the molecules.</b> After all 4 steps, 0.75⁴ = 0.316 is left. With more and more steps it heads to e⁻¹ = 0.368.</li><li><b>N = 10 steps, each keeps 1 − 1/10 = 0.9 of the molecules.</b> After all 10 steps, 0.9¹⁰ = 0.349 is left. With more and more steps it heads to e⁻¹ = 0.368.</li><li>With more steps the staircase hugs the smooth curve e to the minus x and ends near 0.368. <b>N = 50 steps, each keeps 1 − 1/50 = 0.98 of the molecules.</b> After all 50 steps, 0.98⁵⁰ = 0.364 is left. With more and more steps it heads to e⁻¹ = 0.368.</li></ol>
+</figure>
+<h2>Step 6 · Height costs energy</h2>
+<p>To lift one molecule to height h, you push up with a force equal to its weight, m g, over the distance h. By Lesson 8, work = force × distance.</p>
+<div class="slip" id="r-6"><span><i>E</i> = <i>m</i> <i>g</i> <i>h</i></span><b>(6)</b></div>
+<h2>Step 7 · So the chance goes as e<sup>−E/kT</sup></h2>
+<p>The chance of finding a given molecule at height h is proportional to how crowded that height is, n(h). Put (6) into (5).</p>
+<div class="slip odd" id="r-7"><span><i>P</i> ∝ e<sup>−<i>E</i>/<i>kT</i></sup>,&nbsp;&nbsp; with <i>E</i> = <i>m</i><i>g</i><i>h</i></span><b>(7)</b></div>
+<p>So far this is only for the energy of height. From here on, P means a chance, not a pressure.</p>
+<h2 class="heads">Part B · Why every kind of energy follows the same rule</h2>
+<h2>Step 8 · The chance depends only on the energy</h2>
+<p>Take any small thing that shares heat with big surroundings, like a molecule in the air or a light wave in a hot oven. It keeps trading energy back and forth with them. The surroundings only notice how much energy the small thing has borrowed. So two states with the same energy are equally likely, and the chance of a state depends only on its energy. Write it as C × w(E), where C is a fixed number and we choose w so that w(0) = 1.</p>
+<div class="slip" id="r-8"><span><i>P</i>(a state) = <i>C</i> × <i>w</i>(<i>E</i>)</span><b>(8)</b></div>
+<h2>Step 9 · Two small things at once</h2>
+<p>Take two small things that don't affect each other, A in a state of energy E₁ and B in a state of energy E₂. By the "and" rule (<a href="toolkit-7.html">Toolkit A7</a>), the chance of both is the product of the two chances.</p>
+<div class="slip odd" id="r-9"><span><i>P</i>(A and B) = <i>C</i><sub>A</sub> <i>w</i>(<i>E</i><sub>1</sub>) × <i>C</i><sub>B</sub> <i>w</i>(<i>E</i><sub>2</sub>)</span><b>(9)</b></div>
+<h2>Step 10 · Together they are also one thing</h2>
+<p>A and B together make one bigger small thing, with energy E₁ + E₂. The rule w comes from the surroundings, so the same rule applies, and the chance is C<sub>AB</sub> × w(E₁ + E₂). Setting E₁ = E₂ = 0 shows that C<sub>AB</sub> = C<sub>A</sub> × C<sub>B</sub>, since w(0) = 1. Cancel those fixed numbers from both sides.</p>
+<div class="slip" id="r-10"><span><i>w</i>(<i>E</i><sub>1</sub>) × <i>w</i>(<i>E</i><sub>2</sub>) = <i>w</i>(<i>E</i><sub>1</sub> + <i>E</i><sub>2</sub>)</span><b>(10)</b></div>
+<p>Chances multiply while energies add.</p>
+<figure data-drawing="fig-L9-s10" id="fig-L9-s10"><p class="fig-tag">Picture for steps 9 and 10</p>
+<svg viewBox="0 0 680 280" role="img" aria-label="A five by five grid of squares. Rows are the energy of thing A and columns the energy of thing B. Each square holds the product of the two chances. All squares on a slanted line with the same total energy hold the same value, which equals w of the total."><g id="L9s10-g"></g></svg><div class="live"><b id="L9s10-r1"></b> <span id="L9s10-r2"></span> </div>
+<ol class="script" hidden><li><b>Thing A can have energy 0, 1, 2, 3 or 4, and so can thing B.</b> The bars on the right show an example chance rule w(E), here with r = 0.6.</li><li><b>Each square holds w(E₁) × w(E₂), the chance of both.</b> That is the "and" rule. Darker squares are more likely.</li><li><b>Every square with total energy 3 holds the same value, 0.216.</b> 1 × 0.216 = 0.6 × 0.36 = 0.36 × 0.6 = 0.216 × 1, and that is w(3).</li><li><b>Total energy 8. Every square on this slanted line holds w(8) = 0.017.</b> So w(E₁) × w(E₂) = w(E₁ + E₂). Chances multiply while energies add.</li></ol>
+</figure>
+<h2>Step 11 · Find w</h2>
+<p>Measure energy in any unit you like, and call r = w(1). Then (10) gives w(2) = w(1) × w(1) = r², and w(3) = w(2) × w(1) = r³. Halves work too. Since w(½) × w(½) = w(1), w(½) = √r, and r<sup>½</sup> is the number that times itself gives r, so it fits. Powers of any number follow the same rules (<a href="toolkit-2.html">Toolkit A2</a>, and <a href="toolkit-5.html">Toolkit A5</a> uses eˣ for any x). The pattern is a power.</p>
+<div class="slip odd" id="r-11"><span><i>w</i>(<i>E</i>) = <i>r</i><sup><i>E</i></sup></span><b>(11)</b></div>
+<h2>Step 12 · Write it with e</h2>
+<p>Any positive number r can be written as e<sup>−β</sup> for some number β (say "beta"). For r = 0.5, β = 0.693. Then by the power rule of <a href="toolkit-2.html">Toolkit A2</a>, r<sup>E</sup> = (e<sup>−β</sup>)<sup>E</sup> = e<sup>−βE</sup>. Higher energies have to be less likely, or the chances of the endless list of higher and higher energies could never add up to 1. So r is less than 1, and β is positive.</p>
+<div class="slip" id="r-12"><span><i>w</i>(<i>E</i>) = e<sup>−β<i>E</i></sup></span><b>(12)</b></div>
+<h2>Step 13 · Part A fixes β</h2>
+<p>For the energy of height, (7) says the rule is e<sup>−E/kT</sup>. The rule w belongs to the surroundings at temperature T, so it is the same for every kind of energy.</p>
+<div class="slip odd" id="r-13"><span>β = <span class="fr"><span>1</span><span><i>k</i> <i>T</i></span></span></span><b>(13)</b></div>
+<h2>Step 14 · Boltzmann's rule</h2>
+<p>Put (13) into (12), and that into (8).</p>
+<div class="slip big" id="r-14"><span><i>P</i> ∝ e<sup>−<i>E</i>/<i>kT</i></sup></span><b>(14)</b></div>
+<p>Each extra kT of energy makes a state e = 2.718 times less likely.</p>
+<p class="chk"><b>Check with numbers.</b> A state with E = kT is e⁻¹ = 0.368 times as likely as a state with E = 0.</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip big"><span><i>P</i> ∝ e<sup>−<i>E</i>/<i>kT</i></sup>,&nbsp;&nbsp; <i>n</i>(<i>h</i>) = <i>n</i>(0) e<sup>−<i>m</i><i>g</i><i>h</i>/<i>kT</i></sup></span></div>
+<p>To compare two states, use the ratio P₂ ÷ P₁ = e<sup>−(E₂ − E₁)/kT</sup>. The fixed number C cancels.</p>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>P</i></td><td>chance of finding the thing in a state</td><td>none</td></tr>
+<tr><td><i>E</i></td><td>energy of that state</td><td>J</td></tr>
+<tr><td><i>k</i></td><td>Boltzmann's constant, 1.381 × 10⁻²³</td><td>J/K</td></tr>
+<tr><td><i>T</i></td><td>temperature</td><td>K</td></tr>
+<tr><td><i>m</i> <i>g</i></td><td>weight of one molecule</td><td>N</td></tr>
+<tr><td><i>h</i></td><td>height</td><td>m</td></tr>
+<tr><td><i>n</i>(<i>h</i>)</td><td>molecules per cubic meter at height h</td><td>1/m³</td></tr>
+</tbody>
+</table></div>
+</aside>

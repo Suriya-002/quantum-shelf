@@ -1,0 +1,73 @@
+---
+title: What a circle on the sphere holds
+lesson: The circles: what slicing the sphere means
+drawings: bloch
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip big"><span>every point with <b>r</b> · <b>n</b> = <i>c</i> has <i>P</i>(+ along <b>n</b>) = <span class="fr"><span>1 + <i>c</i></span><span>2</span></span></span></div>
+<div class="slip odd"><span>around a circle of constant height: same <i>P</i>(0), only <i>φ</i> changes&nbsp;&nbsp;&nbsp; spinning in place: nothing changes</span></div>
+<p class="label">On the board</p>
+<p>We start from the coordinates as averages, and the dot product. Every step makes one small move.</p>
+<h2>Step 1 · A flat cut gives a circle</h2>
+<p>Let n be a direction of length 1. The points r of the sphere with r · n = c all reach the same distance c along n. Split each such r into its part along n, which is c n, and the rest, r − c n, which is at right angles to n. Pythagoras with |r| = 1 gives the length of the rest.</p>
+<div class="slip" id="r-1"><span>|<b>r</b> − <i>c</i><b>n</b>|<sup>2</sup> = 1 − <i>c</i><sup>2</sup>:&nbsp;&nbsp; a circle with center <i>c</i><b>n</b> and radius <span class="sq"><span>1 − <i>c</i><sup>2</sup></span></span></span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> A cut across Z at c = 0.5 has radius √(1 − 0.25) = 0.866, the radius sin 60° of the ring at θ = 60° ✔</p>
+<h2>Step 2 · A cut across Z: one height, one pair of chances</h2>
+<p>With n = (0, 0, 1), r · n = z. So every point of the cut has height c, and by the poles topic every state on it has the same chances.</p>
+<div class="slip odd" id="r-2"><span><i>P</i>(0) = <span class="fr"><span>1 + <i>c</i></span><span>2</span></span>,&nbsp;&nbsp; <i>P</i>(1) = <span class="fr"><span>1 − <i>c</i></span><span>2</span></span>&nbsp;&nbsp; for every point of the cut</span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> c = 0.5 gives 0.75 and 0.25 for every point of that circle ✔</p>
+<h2>Step 3 · Around the circle, only φ changes</h2>
+<p>A fixed height z = cos θ fixes θ. So the points of the circle differ only in φ. In the standard form, the only part that changes is e<sup>iφ</sup>, the relative phase.</p>
+<div class="slip" id="r-3"><span>cos(<i>θ</i>/2)|0⟩ + e<sup><i>iφ</i></sup> sin(<i>θ</i>/2)|1⟩,&nbsp;&nbsp; <i>θ</i> fixed, <i>φ</i> from 0° to 360°</span><b>(3)</b></div>
+<p class="chk"><b>Check with numbers.</b> θ = 60°: φ = 0° gives 0.866|0⟩ + 0.5|1⟩, and φ = 90° gives 0.866|0⟩ + 0.5<i>i</i>|1⟩. Same sizes, different angle ✔</p>
+<h2>Step 4 · What changes: the X and Y readings</h2>
+<p>x = sin θ cos φ and y = sin θ sin φ both change with φ. So the chances along X and along Y change as the point goes around, while the chances along Z stay put.</p>
+<div class="slip odd" id="r-4"><span><i>P</i>(+ along X) = <span class="fr"><span>1 + sin <i>θ</i> cos <i>φ</i></span><span>2</span></span>,&nbsp;&nbsp; <i>P</i>(+ along Y) = <span class="fr"><span>1 + sin <i>θ</i> sin <i>φ</i></span><span>2</span></span></span><b>(4)</b></div>
+<p class="chk"><b>Check with numbers.</b> θ = 60°: φ = 0° gives (1 + 0.866) ÷ 2 = 0.933, φ = 90° gives 0.5, and φ = 180° gives 0.067 ✔</p>
+<figure data-drawing="fig-t8s4" id="fig-t8s4"><p class="fig-tag">Picture for step 4</p>
+<svg aria-label="On the left, a point runs around the circle at height 0.5. On the right, a graph against phi shows the chance of 0 as a flat blue line at 0.75, the chance of plus 1 along X as an orange wave from 0.933 down to 0.067 and back, and the chance of plus 1 along Y as a green wave." role="img" viewbox="0 0 680 270"><g id="t8s4-g"></g></svg><div class="live"><b id="t8s4-r1"></b> <span id="t8s4-r2"></span> </div>
+<ol class="script" hidden><li>On the left, a point runs around the circle at height 0.5. <b id="t8s4-r1" data-words="φ = 0°: P(0) = 0.75, P(+ along X) = 0.933, P(+ along Y) = 0.5.">φ = 0°: P(0) = 0.75, P(+ along X) = 0.933, P(+ along Y) = 0.5.</b> <span id="t8s4-r2" data-words="The blue line stays flat: the plain reading cannot see φ. The orange and green waves move: readings along X and Y can.">The blue line stays flat: the plain reading cannot see φ. The orange and green waves move: readings along X and Y can.</span></li><li><b id="t8s4-r1" data-words="φ = 90°: P(0) = 0.75, P(+ along X) = 0.5, P(+ along Y) = 0.933.">φ = 90°: P(0) = 0.75, P(+ along X) = 0.5, P(+ along Y) = 0.933.</b> <span id="t8s4-r2" data-words="The blue line stays flat: the plain reading cannot see φ. The orange and green waves move: readings along X and Y can.">The blue line stays flat: the plain reading cannot see φ. The orange and green waves move: readings along X and Y can.</span></li><li><b id="t8s4-r1" data-words="φ = 180°: P(0) = 0.75, P(+ along X) = 0.067, P(+ along Y) = 0.5.">φ = 180°: P(0) = 0.75, P(+ along X) = 0.067, P(+ along Y) = 0.5.</b> <span id="t8s4-r2" data-words="The blue line stays flat: the plain reading cannot see φ. The orange and green waves move: readings along X and Y can.">The blue line stays flat: the plain reading cannot see φ. The orange and green waves move: readings along X and Y can.</span></li><li><b id="t8s4-r1" data-words="φ = 270°: P(0) = 0.75, P(+ along X) = 0.5, P(+ along Y) = 0.067.">φ = 270°: P(0) = 0.75, P(+ along X) = 0.5, P(+ along Y) = 0.067.</b> <span id="t8s4-r2" data-words="The blue line stays flat: the plain reading cannot see φ. The orange and green waves move: readings along X and Y can.">The blue line stays flat: the plain reading cannot see φ. The orange and green waves move: readings along X and Y can.</span></li><li><b id="t8s4-r1" data-words="φ = 358°: P(0) = 0.75, P(+ along X) = 0.933, P(+ along Y) = 0.489.">φ = 358°: P(0) = 0.75, P(+ along X) = 0.933, P(+ along Y) = 0.489.</b> <span id="t8s4-r2" data-words="The blue line stays flat: the plain reading cannot see φ. The orange and green waves move: readings along X and Y can.">The blue line stays flat: the plain reading cannot see φ. The orange and green waves move: readings along X and Y can.</span></li></ol>
+</figure>
+<h2>Step 5 · The equator holds every 50/50 state</h2>
+<p>At c = 0 the cut is the equator, θ = 90°, and every point has P(0) = 0.5. The named states sit at quarter turns, and every other phase sits between them.</p>
+<div class="slip" id="r-5"><span>|+⟩ at <i>φ</i> = 0°,&nbsp; |+<i>i</i>⟩ at 90°,&nbsp; |−⟩ at 180°,&nbsp; |−<i>i</i>⟩ at 270°</span><b>(5)</b></div>
+<p class="chk"><b>Check with numbers.</b> (|0⟩ + e<sup>i45°</sup>|1⟩) ÷ √2 is on the equator at φ = 45°, with x = cos 45° = 0.7071 and P(+ along X) = 1.7071 ÷ 2 = 0.854 ✔</p>
+<h2>Step 6 · Half circles from top to bottom</h2>
+<p>Fix φ and let θ run from 0° to 180°. The point moves on a half circle from the north pole to the south pole. The relative phase stays the same and the split of the chances changes. The half circles at φ = 0° and φ = 180° together make the circle of real states from the line topic.</p>
+<div class="slip odd" id="r-6"><span><i>φ</i> fixed,&nbsp; <i>θ</i> from 0° to 180°:&nbsp; same phase, changing chances</span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> φ = 0°, θ = 106.26° is 0.6|0⟩ + 0.8|1⟩, on the half circle through |+⟩ ✔</p>
+<h2>Step 7 · Cuts across X and across Y</h2>
+<p>With n = (1, 0, 0), r · n = x, the X average. So every point of a cut across X has the same X average c, and the same chance of +1 along X. The same holds for Y.</p>
+<div class="slip" id="r-7"><span><i>P</i>(+ along X) = <span class="fr"><span>1 + <i>c</i></span><span>2</span></span>&nbsp;&nbsp; on every point of a cut across X at <i>c</i></span><b>(7)</b></div>
+<p class="chk"><b>Check with numbers.</b> The cut across X at c = 0.5 holds (0.5, 0.866, 0), with θ = 90° and φ = 60°, and (0.5, 0, 0.866), with θ = 30° and φ = 0°. Their x values are cos 60° = 0.5 and sin 30° = 0.5, so both give P(+ along X) = 0.75 ✔</p>
+<h2>Step 8 · A cut across any direction</h2>
+<p>The measurement topic shows that a reading along any direction n gives +1 with chance (1 + r · n) ÷ 2. So for a cut across any direction, every point of the circle has the same chance for a reading along that direction. Rules (2) and (7) are three cases of this.</p>
+<div class="slip odd" id="r-8"><span><i>P</i>(+ along <b>n</b>) = <span class="fr"><span>1 + <b>r</b> · <b>n</b></span><span>2</span></span> = <span class="fr"><span>1 + <i>c</i></span><span>2</span></span></span><b>(8)</b></div>
+<p class="chk"><b>Check with numbers.</b> For n = (0, 0, 1) this is (1 + z) ÷ 2 = P(0), rule (2) ✔</p>
+<h2>Step 9 · Spinning in place moves nothing</h2>
+<p>Multiply both numbers by e<sup>iγ</sup>. The flipped e<sup>iγ</sup> is e<sup>−iγ</sup>, so the product α*β that gives x and y becomes e<sup>−iγ</sup>e<sup>iγ</sup> α*β = α*β, unchanged. The sizes are unchanged too, so z is unchanged. The point does not move.</p>
+<div class="slip" id="r-9"><span>(e<sup><i>iγ</i></sup><i>α</i>)*(e<sup><i>iγ</i></sup><i>β</i>) = <i>α</i>*<i>β</i>,&nbsp;&nbsp; |e<sup><i>iγ</i></sup><i>α</i>|<sup>2</sup> = |<i>α</i>|<sup>2</sup></span><b>(9)</b></div>
+<p class="chk"><b>Check with numbers.</b> 0.6|0⟩ + 0.8|1⟩ times <i>i</i> is 0.6<i>i</i>|0⟩ + 0.8<i>i</i>|1⟩. α*β = (−0.6<i>i</i>)(0.8<i>i</i>) = −0.48<i>i</i>² = 0.48, the same as before, so x = 0.96 still ✔</p>
+<figure data-drawing="fig-t8s9" id="fig-t8s9"><p class="fig-tag">Picture for step 9</p>
+<svg aria-label="On the left, the point of the state 0.6, 0.8 on the sphere stays still. On the right, a grid shows the two numbers of the state turning together all the way around, with the gap between them fixed. The values of x, y and z stay the same throughout." role="img" viewbox="0 0 680 270"><g id="t8s9-g"></g></svg><div class="live"><b id="t8s9-r1"></b> <span id="t8s9-r2"></span> </div>
+<ol class="script" hidden><li>On the left, the point of the state 0.6, 0.8 on the sphere stays still. On the right, a grid shows the two numbers of the state turning together all the way around, with the gap between them fixed. <b id="t8s9-r1" data-words="Both numbers turned by 0°.">Both numbers turned by 0°.</b> <span id="t8s9-r2" data-words="α*β stays 0.48 and the sizes stay 0.6 and 0.8, so x, y and z stay the same. The point does not move.">α*β stays 0.48 and the sizes stay 0.6 and 0.8, so x, y and z stay the same. The point does not move.</span></li><li><b id="t8s9-r1" data-words="Both numbers turned by 90°.">Both numbers turned by 90°.</b> <span id="t8s9-r2" data-words="α*β stays 0.48 and the sizes stay 0.6 and 0.8, so x, y and z stay the same. The point does not move.">α*β stays 0.48 and the sizes stay 0.6 and 0.8, so x, y and z stay the same. The point does not move.</span></li><li><b id="t8s9-r1" data-words="Both numbers turned by 180°.">Both numbers turned by 180°.</b> <span id="t8s9-r2" data-words="α*β stays 0.48 and the sizes stay 0.6 and 0.8, so x, y and z stay the same. The point does not move.">α*β stays 0.48 and the sizes stay 0.6 and 0.8, so x, y and z stay the same. The point does not move.</span></li><li><b id="t8s9-r1" data-words="Both numbers turned by 271°.">Both numbers turned by 271°.</b> <span id="t8s9-r2" data-words="α*β stays 0.48 and the sizes stay 0.6 and 0.8, so x, y and z stay the same. The point does not move.">α*β stays 0.48 and the sizes stay 0.6 and 0.8, so x, y and z stay the same. The point does not move.</span></li></ol>
+</figure>
+<h2>Step 10 · The two circles, side by side</h2>
+<p>Going around the circle of constant height through a point changes the relative phase: the point moves, the X and Y readings change, and the plain reading stays the same. Spinning in place is a global phase: the point stays, and no reading changes at all.</p>
+<div class="slip odd" id="r-10"><span>around the Z axis: <i>φ</i> → <i>φ</i> + <i>λ</i>, point moves;&nbsp;&nbsp; in place: both × e<sup><i>iγ</i></sup>, point stays</span><b>(10)</b></div>
+<p class="chk"><b>Check with numbers.</b> Multiply only the number for 1 of |+⟩ by <i>i</i>: φ goes from 0° to 90°, and the point moves from |+⟩ to |+<i>i</i>⟩. Multiply both numbers of |+⟩ by <i>i</i>: the point stays at |+⟩ ✔</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result"><p class="label">Result</p>
+<div class="slip big"><span><i>P</i>(+ along <b>n</b>) = <span class="fr"><span>1 + <i>c</i></span><span>2</span></span> for every point of the cut <b>r</b> · <b>n</b> = <i>c</i></span></div>
+<p>Every flat cut of the sphere is a circle, and every state on it has the same chances for a reading across the cut. On a circle of constant height that means the same chances of 0 and 1, and going around changes only the relative phase, which shows up along X and Y. Spinning in place is a global phase and moves nothing.</p>
+<p class="label">Rules to cite</p>
+<ul>
+<li>(1) A cut is a circle · <span class="m">center <i>c</i><b>n</b>, radius √(1 − <i>c</i>²)</span></li>
+<li>(2) and (3) Circles of constant height · <span class="m">same <i>P</i>(0), only <i>φ</i> changes</span></li>
+<li>(4) X and Y around the circle · <span class="m"><i>P</i>(+ along X) = (1 + sin <i>θ</i> cos <i>φ</i>) ÷ 2</span></li>
+<li>(5) Equator · <span class="m">every 50/50 state</span></li>
+<li>(7) and (8) Any cut · <span class="m"><i>P</i>(+ along <b>n</b>) = (1 + <i>c</i>) ÷ 2</span></li>
+<li>(9) Spinning in place · <span class="m"><i>α</i>*<i>β</i> and the sizes do not change</span></li>
+</ul>
+</aside>

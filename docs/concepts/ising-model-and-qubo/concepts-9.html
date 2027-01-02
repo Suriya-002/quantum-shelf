@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing real problems as QUBO and Ising · Ising model and QUBO · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+</head>
+<body data-root="../../" data-lesson="Ising model and QUBO, Lesson Q3: Writing real problems as QUBO and Ising" data-path="concepts/ising-model-and-qubo/concepts-9.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Concepts</a><span aria-hidden="true">›</span><a href="index.html">Ising model and QUBO</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Ising model and QUBO</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Chapter 1 · The Ising model</li><li><a href="concepts-1.html"><i>I1</i>Spins, and why the energy has a minus sign</a></li><li><a href="concepts-2.html"><i>I2</i>A spin in a field</a></li><li><a href="concepts-3.html"><i>I3</i>The full Ising energy</a></li><li><a href="concepts-4.html"><i>I4</i>Frustration, and why the lowest energy is hard to find</a></li><li><a href="concepts-5.html"><i>I5</i>The plus-sign form, as D-Wave writes it</a></li><li><a href="concepts-6.html"><i></i>A row that never switches, and a sheet that does</a></li><li class="heads">Chapter 2 · QUBO</li><li><a href="concepts-7.html"><i>Q1</i>Bits, and the QUBO energy</a></li><li><a href="concepts-8.html"><i>Q2</i>Turning Ising into QUBO, and back</a></li><li><a href="concepts-9.html" aria-current="true"><i>Q3</i>Writing real problems as QUBO and Ising</a></li><li><a href="concepts-10.html"><i>Q4</i>Finding the lowest energy</a></li><li><a href="concepts-11.html"><i></i>From magnets to machines that hunt for low energy</a></li><li class="heads">After the course</li><li><a href="concepts-12.html"><i></i>Where this goes next</a></li><li class="heads">Reference</li><li><a href="concepts-13.html"><i></i>How the story unfolded</a></li><li><a href="concepts-14.html"><i></i>Words used in this course</a></li><li><a href="concepts-15.html"><i></i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson Q3</span>
+<p class="kicker">Concepts</p>
+<h1>Writing real problems as QUBO and Ising</h1>
+<p class="lede">A solver can do only one thing. It finds the arrangement with the lowest energy. To use it on a real task, you write the task as an energy whose lowest point is the answer. This lesson builds three such energies from scratch, one in each part, and every sign in them is derived on the board.</p>
+<p class="label">The idea in plain words</p>
+<p>A solver is like a ball let go on a hilly field. It rolls to the lowest point it can find. Your job is to shape the field so that its lowest point is the answer you want.</p>
+<p>Three tools do most of the shaping. The first is a fine for breaking a rule, called a penalty. The second is the agree detector s<sub>i</sub>s<sub>j</sub> from Lesson I1, which tells whether two dots are on the same team. The third is a square. A square is never below zero, and it is zero only when the number inside it is zero.</p>
+<p>In the picture below, split the five dots into two teams. A link between dots on different teams is called cut. Try to cut as many links as you can, and watch the Ising energy fall as you do.</p>
+<figure data-scene="drawing" data-drawing="fig-Q3-m" id="fig-Q3-m"><p class="fig-tag">Animation · the main idea</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 300" role="img" aria-label="A network of five dots joined by seven links. Each dot is a spin on the up team or the down team. Links between the two teams are cut and drawn in green, the others are orange dashes. A table lists each link's s i s j, and below it the sum and the cut size from the formula.">
+        <g id="Q3m-g"></g>
+      </svg></div></div></div></div><div class="ctrl">
+<span class="grp"><button aria-pressed="false" id="Q3m-d1" type="button">Dot 1</button><button aria-pressed="false" id="Q3m-d2" type="button">Dot 2</button><button aria-pressed="false" id="Q3m-d3" type="button">Dot 3</button><button aria-pressed="false" id="Q3m-d4" type="button">Dot 4</button><button aria-pressed="false" id="Q3m-d5" type="button">Dot 5</button></span>
+<span class="grp"><button id="Q3m-best" type="button">Best cut</button><button id="Q3m-same" type="button">All on one team</button></span>
+</div><div class="live"><b id="Q3m-r1"></b> <span id="Q3m-r2"></span> </div>
+<ol class="script" hidden><li>A network of five dots joined by seven links. <b>Cut size 0 of 7 links, and Σ sᵢsⱼ = 7.</b> (m − Σ sᵢsⱼ) ÷ 2 = (7 − 7) ÷ 2 = 0 ✔ All the dots are on one team, so no link is cut.</li><li><b>Cut size 3 of 7 links, and Σ sᵢsⱼ = 1.</b> (m − Σ sᵢsⱼ) ÷ 2 = (7 − 1) ÷ 2 = 3 ✔ The best cut here is 6.</li><li><b>Cut size 4 of 7 links, and Σ sᵢsⱼ = −1.</b> (m − Σ sᵢsⱼ) ÷ 2 = (7 − (−1)) ÷ 2 = 4 ✔ The best cut here is 6.</li><li><b>Cut size 6 of 7 links, and Σ sᵢsⱼ = −5.</b> (m − Σ sᵢsⱼ) ÷ 2 = (7 − (−5)) ÷ 2 = 6 ✔ This is the best cut for this network.</li></ol>
+<figcaption><strong>What to watch.</strong> Each dot button moves that dot to the other team. A cut link has s<sub>i</sub>s<sub>j</sub> = −1 and turns green. Every extra cut link lowers Σs<sub>i</sub>s<sub>j</sub> by 2, so the biggest cut is the lowest energy of an Ising model with J = −1 on every link.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Why not make λ huge, just to be safe?</p>
+<p>A huge λ does keep the rule, but it squashes everything else. A D-Wave quantum computer, for example, divides every h and J by one common number so that the biggest one fits its allowed range, and it can set those numbers only so precisely. If the fines are a thousand times bigger than the costs, the differences between the costs shrink to almost nothing after that division and can get lost. So pick λ a little above the most you could save by breaking the rule.</p>
+</aside>
+<div class="pager"><a class="btn slab" href="concepts-8.html">Lesson Q2: Turning Ising into QUBO</a><a class="btn go slab" href="concepts-10.html">Lesson Q4: Finding the lowest energy <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+<script src="../../theme/scenes/drawing.js?v=79687939"></script>
+<script src="../../theme/drawings/ising/kit.js?v=611c98ef"></script>
+<script src="../../theme/drawings/ising/q3.js?v=03edc31c"></script>
+</body>
+</html>

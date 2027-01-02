@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice, part 2 · Ising model and QUBO · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Concepts</a><span aria-hidden="true">›</span><a href="index.html">Ising model and QUBO</a><span aria-hidden="true">›</span><span>Practice</span></nav><p class="title">Ising model and QUBO</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Practice, part 2</p><ol><li><a href="#practice-sums"><i></i>Practice sums</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html" aria-current="page"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 2 of 9</span>
+<p class="kicker">Practice</p>
+<h1>A spin in a field</h1>
+<h2 id="practice-sums">Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>One spin feels a field h = 2.5. Find its two energies, up and down, and the gap between them.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Up, E = −2.5 × (+1) = −2.5.</li><li>Down, E = −2.5 × (−1) = +2.5.</li><li>Gap = 2.5 − (−2.5) = 5, which is 2h = 2 × 2.5 ✔</li></ol><p><span class="gk">Answer</span> Up −2.5, down +2.5, gap 5.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>A spin points up in a field h = −4. Find its energy. Is up its favored direction?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>E = −h s = −(−4) × (+1) = +4.</li><li>h is below 0, so the field favors down. Down has E = −(−4) × (−1) = −4.</li></ol><p><span class="gk">Answer</span> E = +4. Up is not favored. It is 8 above down.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A spin's energy is +0.75 when it points up. Find h and the energy when it points down.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Up gives E = −h × (+1) = −h, so −h = 0.75.</li><li>Multiply both sides by −1, h = −0.75.</li><li>Down gives E = −h × (−1) = +h = −0.75.</li></ol><p><span class="gk">Answer</span> h = −0.75, and down has E = −0.75. The field pushes down, so down is the low state.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Two spins have J = 2, h₁ = 1 and h₂ = −1. Find all four energies and the lowest state.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>↑↑ gives −2(+1)(+1) − 1(+1) − (−1)(+1) = −2 − 1 + 1 = −2.</li><li>↑↓ gives −2(+1)(−1) − 1(+1) − (−1)(−1) = 2 − 1 − 1 = 0.</li><li>↓↑ gives −2(−1)(+1) − 1(−1) − (−1)(+1) = 2 + 1 + 1 = +4.</li><li>↓↓ gives −2(−1)(−1) − 1(−1) − (−1)(−1) = −2 + 1 − 1 = −2.</li></ol><p><span class="gk">Answer</span> ↑↑ −2, ↑↓ 0, ↓↑ +4, ↓↓ −2. ↑↑ and ↓↓ tie for lowest at −2, because in both of them the two field parts cancel.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Spin 1 has a field h₁ = 2, and the pair has J = 1. How far below 0 must h₂ go before the lowest state becomes ↑↓?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Put each state into (7) with h₂ left as a letter. ↑↑ gives −1 − 2 − h₂ = −3 − h₂. ↑↓ gives +1 − 2 + h₂ = −1 + h₂. ↓↑ gives +1 + 2 − h₂ = 3 − h₂. ↓↓ gives −1 + 2 + h₂ = 1 + h₂.</li><li>↓↓ is always 2 above ↑↓, and with h₂ below 0, ↓↑ is above 3 while ↑↓ is below −1. So only ↑↑ can beat ↑↓.</li><li>↑↓ is lower than ↑↑ when −1 + h₂ &lt; −3 − h₂. Add h₂ to both sides, −1 + 2h₂ &lt; −3. Add 1 to both sides, 2h₂ &lt; −2. Divide by 2, h₂ &lt; −1.</li><li>Check with h₂ = −2. ↑↑ = −1, ↑↓ = −3, ↓↑ = 5, ↓↓ = −1, so ↑↓ is lowest ✔</li></ol><p><span class="gk">Answer</span> h₂ must go below −1. At exactly h₂ = −1, ↑↑ and ↑↓ tie at −2.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Flip both spins of any state, so ↑↑ becomes ↓↓ and ↑↓ becomes ↓↑. What happens to the pair part of (7), and to each field part? What does that mean when both fields are 0?
+        </p>
+<details><summary class="tag">Show solution</summary><p>The pair part stays the same, because (−s₁)(−s₂) = s₁s₂. Each field part changes sign, because −h(−s) = +hs. So with both fields at 0, a state and its fully flipped copy always have the same energy, and the lowest states come in pairs, like ↑↑ and ↓↓ in Lesson I1. A field is what breaks the tie. <a href="maths-4.html">Lesson I4</a> uses this.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>One spin in a field has E = −h s, so up gets −h and down gets +h.</li>
+<li>The two energies are 2h apart when h &gt; 0. In general the gap is twice h with its sign dropped, so h = −1.5 gives a gap of 3.</li>
+<li>The sign of h picks the direction. h &gt; 0 favors up and h &lt; 0 favors down, and the minus sign in front stays.</li>
+<li>For two spins, E = −J s₁s₂ − h₁s₁ − h₂s₂, every part with its own minus sign.</li>
+<li>With J &lt; 0 and equal fields h &gt; 0, the fields win when h &gt; −J.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Writing E = h s. Then the field would push the spin the wrong way.</li>
+<li>Forgetting the spin's own sign. For a down spin, −h × (−1) = +h.</li>
+<li>Adding the parts before finding each part's sign. Work out each part with its sign first, then add.</li>
+</ul>
+</aside>
+<div class="pager"><a class="btn slab" href="examples-2.html">Worked examples</a><a class="btn go slab" href="maths-3.html">The maths, part 3 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 2</p><ul><li><a href="maths-2.html#r-1"><span><i>h</i> &gt; 0 pushes up,&nbsp;&nbsp;&nbsp; <i>h</i> &lt; 0 pushes down</span><i>(1)</i></a></li><li><a href="maths-2.html#r-2"><span>when <i>h</i> &gt; 0,&nbsp;&nbsp;&nbsp; <i>E</i>(up) &lt; <i>E</i>(down)</span><i>(2)</i></a></li><li><a href="maths-2.html#r-3"><span>first try&nbsp;&nbsp;&nbsp; <i>E</i> = +<i>h</i> <i>s</i></span><i>(3)</i></a></li><li><a href="maths-2.html#r-4"><span><i>E</i> = −<i>h</i> <i>s</i></span><i>(4)</i></a></li><li><a href="maths-2.html#r-5"><span><i>E</i>(down) − <i>E</i>(up) = (+<i>h</i>) − (−<i>h</i>) = 2<i>h</i></span><i>(5)</i></a></li><li><a href="maths-2.html#r-6"><span>and&nbsp;&nbsp; <i>E</i>(up) = −<i>h</i> &gt; 0</span><i>(6)</i></a></li><li><a href="maths-2.html#r-7"><span><i>E</i> = −<i>J</i> <i>s</i><sub>1</sub><i>s</i><sub>2</sub> − <i>h</i><sub>1</sub><i>s</i><sub>1</sub> − <i>h</i><sub>2</sub><i>s</i><sub>2</sub></span><i>(7)</i></a></li><li><a href="maths-2.html#r-8"><span><i>E</i>(↓↓) = −<i>J</i>(−1)(−1) − <i>h</i>(−1) − <i>h</i>(−1) = −<i>J</i> + 2<i>h</i></span><i>(8)</i></a></li><li><a href="maths-2.html#r-9"><span><i>h</i> &gt; −<i>J</i></span><i>(9)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+</body>
+</html>

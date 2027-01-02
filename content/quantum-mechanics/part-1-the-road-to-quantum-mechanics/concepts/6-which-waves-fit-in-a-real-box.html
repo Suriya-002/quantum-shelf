@@ -1,0 +1,30 @@
+---
+title: Which waves fit in a real box?
+mark: 5
+stamp: Lesson 5
+group: Blackbody radiation, chapter 2 · Waves in a box
+drawings: blackbody/kit blackbody/l5
+---
+
+<p class="lede">A hot oven is a box with six walls, so the light inside can run at a slant as well as straight across. This formula gives every wave that fits in a cube of side L, using three whole numbers n<sub>x</sub>, n<sub>y</sub> and n<sub>z</sub>. Lesson 6 counts these waves, and that count is the first half of Planck's law.</p>
+<p class="label">The idea in plain words</p>
+<p>Lesson 4 had only two walls, so the wave could only run straight back and forth between them. A real oven is a box with six walls. Inside it, light can also run at a slant and bounce off every wall, like a ball on a pool table.</p>
+<p>Here is the trick. Walk across the box from one wall to the facing wall. The pattern you meet on the way must still fit whole humps between those two walls, just as in Lesson 4. That gives one whole number for each of the box's three edge directions, n<sub>x</sub> along the x edge, n<sub>y</sub> along the y edge and n<sub>z</sub> along the z edge. Pythagoras then joins the three numbers into one frequency.</p>
+<p>Pick two numbers in the picture below and watch the pattern they make in a flat square box.</p>
+<figure data-drawing="fig-L5-m" id="fig-L5-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 300" role="img" aria-label="On the left, a square box 1 meter on each side holds a standing wave pattern of humps, chosen by two sliders. On the right, the same pattern is a dot on a grid of whole numbers, and its frequency is 150 megahertz times the dot's distance from the corner.">
+        <g id="L5m-g"></g>
+      </svg><div class="ctrl">
+<span class="opt"><label for="L5m-x">Humps along x, n<sub>x</sub></label><input id="L5m-x" max="4" min="1" step="1" type="range" value="2"/><output for="L5m-x" id="L5m-xo">2</output></span>
+<span class="opt"><label for="L5m-y">Humps along y, n<sub>y</sub></label><input id="L5m-y" max="4" min="1" step="1" type="range" value="3"/><output for="L5m-y" id="L5m-yo">3</output></span>
+</div><div class="live"><b id="L5m-r1"></b> <span id="L5m-r2"></span> </div>
+<ol class="script" hidden><li>On the left, a square box 1 meter on each side holds a standing wave pattern of humps, chosen by two sliders.</li><li><b>n<sub>x</sub> = 2 and n<sub>y</sub> = 3 give f = 150 MHz × √(4 + 9) = 150 × 3.606 = 541 MHz.</b> Along x there are 2 humps and along y 3 humps. λ = 2 m ÷ 3.606 = 0.555 m.</li><li><b>n<sub>x</sub> = 1 and n<sub>y</sub> = 1 give f = 150 MHz × √(1 + 1) = 150 × 1.414 = 212 MHz.</b> Along x there is 1 hump and along y 1 hump. λ = 2 m ÷ 1.414 = 1.41 m.</li><li><b>n<sub>x</sub> = 2 and n<sub>y</sub> = 1 give f = 150 MHz × √(4 + 1) = 150 × 2.236 = 335 MHz.</b> Along x there are 2 humps and along y 1 hump. λ = 2 m ÷ 2.236 = 0.894 m.</li><li><b>n<sub>x</sub> = 2 and n<sub>y</sub> = 2 give f = 150 MHz × √(4 + 4) = 150 × 2.828 = 424 MHz.</b> Along x there are 2 humps and along y 2 humps. λ = 2 m ÷ 2.828 = 0.707 m.</li><li><b>n<sub>x</sub> = 3 and n<sub>y</sub> = 1 give f = 150 MHz × √(9 + 1) = 150 × 3.162 = 474 MHz.</b> Along x there are 3 humps and along y 1 hump. λ = 2 m ÷ 3.162 = 0.633 m.</li></ol>
+<figcaption><strong>What to watch.</strong> Each colored square is one hump of the pattern, swinging up (orange) and down (blue), with the dashed lines staying still. Count the humps along x and along y to get n<sub>x</sub> and n<sub>y</sub>. On the right the same pattern is a dot on a grid. Its frequency is 150 MHz times the dot's distance from the corner.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Can one of the three numbers be 0?</p>
+<p>For light in a closed box, one of them can be 0, but never two. Metal only forces the part of the push that lies along its surface to be zero. A push pointing straight into a wall is allowed. A pattern like (1, 1, 0) is flat along z, and its push points along z, straight into the two walls at the ends of the z edge, so it is allowed. With two zeros, such as (1, 0, 0), the push would have to keep the same strength right up to some side wall while lying along it, and there it must be zero, so that pattern can't exist. Lesson 6 counts only the patterns with all three numbers 1 or more. The ones with a 0 are a thin layer on the edge of that count, and they hardly matter once the counts are huge.</p>
+</aside>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Does the box have to be a cube?</p>
+<p>No. In a box with sides L<sub>x</sub>, L<sub>y</sub> and L<sub>z</sub>, each direction gets its own rung size, and f = c × √((n<sub>x</sub> ÷ 2L<sub>x</sub>)² + (n<sub>y</sub> ÷ 2L<sub>y</sub>)² + (n<sub>z</sub> ÷ 2L<sub>z</sub>)²). With all three sides equal to L, this becomes (11). A cube keeps the sums simple.</p>
+</aside>

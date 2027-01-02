@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice, part 19 · Part 1, the road to quantum mechanics · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum mechanics</a><span aria-hidden="true">›</span><a href="index.html">Part 1, the road to quantum mechanics</a><span aria-hidden="true">›</span><span>Practice</span></nav><p class="title">Part 1, the road to quantum mechanics</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Practice, part 19</p><ol><li><a href="#practice-sums"><i></i>Practice sums</a></li><li><a href="#chapter-6-test"><i></i>Chapter 6 test · Test yourself on what Planck's law predicts</a></li><li><a href="#every-result-on-one-sheet"><i></i>Every result on one sheet</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html" aria-current="page"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 19 of 19</span>
+<p class="kicker">Practice</p>
+<h1>Real blackbodies, from the Sun to the sky's leftover glow</h1>
+<h2 id="practice-sums">Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Human skin has an emissivity of about 0.98. How much does each square meter of skin at 306 K glow?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>306⁴ = 8.768 × 10⁹.</li><li>σT⁴ = 5.670 × 10⁻⁸ × 8.768 × 10⁹ = 497 W/m².</li><li>P = ε × σT⁴ = 0.98 × 497 = 487 W/m².</li></ol><p><span class="gk">Answer</span> About 487 W/m².</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>A hot plate is at 1,000 K. At what wavelength does its glow peak?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>λ<sub>peak</sub> = b ÷ T = 2.898 × 10⁻³ ÷ 1,000 = 2.898 × 10⁻⁶ m.</li></ol><p><span class="gk">Answer</span> About 2.9 µm, in the infrared.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Aluminium foil (ε = 0.03) and a painted wall (ε = 0.9) are both at 310 K. Find each one's glow per square meter, and how many times more the paint glows.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>σT⁴ = 5.670 × 10⁻⁸ × 310⁴ = 5.670 × 10⁻⁸ × 9.235 × 10⁹ = 523.6 W/m².</li><li>Foil, 0.03 × 523.6 = 15.7 W/m². Paint, 0.9 × 523.6 = 471 W/m².</li><li>471 ÷ 15.7 = 30, which is also 0.9 ÷ 0.03.</li></ol><p><span class="gk">Answer</span> 15.7 W/m² and 471 W/m². The paint glows 30 times as much.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>The star Sirius has a surface temperature of about 9,850 K. Where does its glow peak? Why does it still look blue-white instead of invisible?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>λ<sub>peak</sub> = 2.898 × 10⁻³ ÷ 9,850 = 2.94 × 10⁻⁷ m = 294 nm, in the ultraviolet.</li><li>The visible band, 400 to 700 nm, sits just to the long side of the peak, where the curve is still high. There the curve falls from the blue end to the red end, so blue is strongest.</li></ol><p><span class="gk">Answer</span> 294 nm. Plenty of its glow is still visible, with more blue than red, so it looks blue-white.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>A star has the same radius as the Sun but gives out 16 times as much power. Find its surface temperature.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>By (6), T⁴ = L ÷ (4πR²σ). The radius is the same, so T⁴ is 16 times the Sun's.</li><li>So T is the fourth root of 16 times the Sun's temperature. The fourth root of 16 is 2.</li><li>T = 2 × 5,772 = 11,544 K.</li></ol><p><span class="gk">Answer</span> About 11,500 K, twice the Sun's temperature.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>A vacuum flask has silvered walls with an emissivity of about 0.02. Why does that help keep tea hot?
+        </p>
+<details><summary class="tag">Show solution</summary><p>Heat escapes partly as glow. By (3) the glow is ε × σT⁴, so walls with ε = 0.02 give out only one fiftieth of what black walls would. By Kirchhoff's rule they also absorb only 2% of the glow that falls on them, so they reflect most of it straight back toward the tea.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>A real surface gives out P = ε × σT⁴ per square meter. Its emissivity ε is between 0 and 1, and it equals the fraction the surface absorbs.</li>
+<li>A star's temperature comes from its color, T = b ÷ λ<sub>peak</sub>, or from its power and size, T = (L ÷ 4πR²σ)<sup>1/4</sup>.</li>
+<li>The fourth root is a square root taken twice.</li>
+<li>The microwave sky, at 2.72548 K, is the most perfect blackbody ever measured.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Forgetting the fourth root. T⁴ = 1.110 × 10¹⁵ is not a temperature. Take two square roots to get T.</li>
+<li>Using the diameter in 4πR². R is the radius, half the diameter.</li>
+<li>Using degrees Celsius. σT⁴ and b ÷ T need kelvin, so 33 °C must become 306 K.</li>
+</ul>
+</aside>
+<h2 id="chapter-6-test">Chapter 6 test · Test yourself on what Planck's law predicts</h2>
+<p>These sums mix Lessons 16 to 19. Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A glowing body's light peaks at a wavelength of 1.45 µm. Find its temperature.
+      </p>
+<details><summary class="tag">Show solution</summary><ol><li>Wien's law (<a href="maths-16.html">Lesson 16</a>) says λ<sub>peak</sub> × T = 2.898 × 10⁻³ m·K.</li><li>Divide both sides by λ<sub>peak</sub>. T = 2.898 × 10⁻³ ÷ (1.45 × 10⁻⁶) = 1,999 K.</li></ol><p><span class="gk">Answer</span> About 2,000 K.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>How much power comes out of each square meter of a hole in an oven at 800 K?
+      </p>
+<details><summary class="tag">Show solution</summary><ol><li>The power per m² is σT⁴ (<a href="maths-17.html">Lesson 17</a>), with σ = 5.670 × 10⁻⁸ W/(m²·K⁴).</li><li>800⁴ = 4.096 × 10¹¹, so σT⁴ = 5.670 × 10⁻⁸ × 4.096 × 10¹¹ = 2.32 × 10⁴ W/m².</li></ol><p><span class="gk">Answer</span> 2.32 × 10⁴ W, about 23 kW, from each square meter.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A hot plate's glow peaks at 4 µm. You turn it up until the peak moves to 2 µm. Treat it as a blackbody. By how many times does its glow per square meter grow? Find both temperatures and both glows.
+      </p>
+<details><summary class="tag">Show solution</summary><ol><li>Wien's law (<a href="maths-16.html">Lesson 16</a>) gives T₁ = 2.898 × 10⁻³ ÷ (4 × 10⁻⁶) = 724.5 K and T₂ = 2.898 × 10⁻³ ÷ (2 × 10⁻⁶) = 1,449 K. Half the peak wavelength means twice the temperature.</li><li>The glow σT⁴ (<a href="maths-17.html">Lesson 17</a>) grows by 2⁴ = 16.</li><li>σT₁⁴ = 5.670 × 10⁻⁸ × 724.5⁴ = 1.56 × 10⁴ W/m², and σT₂⁴ = 16 × 1.56 × 10⁴ = 2.50 × 10⁵ W/m².</li></ol><p><span class="gk">Answer</span> 16 times, from about 15,600 W/m² at 724.5 K to about 250,000 W/m² at 1,449 K.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Star A's glow, counted per wavelength, peaks at 400 nm. Star B's glow, counted per frequency, peaks at 400 THz. Which star is hotter?
+      </p>
+<details><summary class="tag">Show solution</summary><ol><li>Star A, per wavelength, T = 2.898 × 10⁻³ ÷ (4.00 × 10⁻⁷) = 7,245 K (<a href="maths-16.html">Lesson 16</a>).</li><li>Star B, per frequency, f<sub>peak</sub> = 5.879 × 10¹⁰ Hz/K × T, so T = 4.00 × 10¹⁴ ÷ (5.879 × 10¹⁰) = 6,804 K.</li><li>400 THz is light 750 nm long, but the two peaks count the light in different slices, so each star needs its own matching rule.</li></ol><p><span class="gk">Answer</span> Star A is hotter, 7,245 K against 6,804 K.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A radiator panel has 2 m² of surface, painted with emissivity 0.9. It sits at 330 K in a room whose walls are at 293 K. Treat the walls as a blackbody. Find the panel's net loss by glowing.
+      </p>
+<details><summary class="tag">Show solution</summary><ol><li>The panel gives out εσT⁴ per m² (<a href="maths-19.html">Lesson 19</a>), which is 0.9 × 5.670 × 10⁻⁸ × 330⁴ = 605 W/m².</li><li>It absorbs the fraction a = ε = 0.9 of the walls' glow (Kirchhoff's rule, <a href="maths-1.html">Lesson 1</a>), so it takes in 0.9 × 5.670 × 10⁻⁸ × 293⁴ = 376 W/m².</li><li>Net loss per m² = 605 − 376 = 229 W/m². For 2 m² that's 2 × 229 = 458 W.</li></ol><p><span class="gk">Answer</span> About 458 W leave the panel by glowing.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Planck used b = 2.94 × 10⁻³ m·K and a = 7.061 × 10⁻¹⁶ J/(m³·K⁴). Today's values are b = 2.898 × 10⁻³ m·K and a = 7.566 × 10⁻¹⁶ J/(m³·K⁴). (a) Use Lesson 18's formulas to show that k grows as a × b³ and h as a × b⁴. (b) Use that to explain why his k came out about 2.5% low and his h about 1.1% low.
+      </p>
+<details><summary class="tag">Show solution</summary><ol><li><a href="maths-18.html">Lesson 18</a> gives h ÷ k = 4.965b ÷ c and k = (15c³ ÷ 8π⁵) × a × (h ÷ k)³.</li><li>Put the first into the second. k = (15c³ ÷ 8π⁵) × a × (4.965b ÷ c)³ = (15 × 4.965³ ÷ 8π⁵) × a × b³. The c³ cancels, so k grows as a × b³.</li><li>h = k × (h ÷ k) = k × 4.965b ÷ c, so h grows as a × b³ × b = a × b⁴, for the same c.</li><li>His a was 7.061 ÷ 7.566 = 0.9333 of today's (6.7% low). His b was 2.94 ÷ 2.898 = 1.0145 of today's (1.45% high).</li><li>k comes out 0.9333 × 1.0145³ = 0.9333 × 1.0441 = 0.974 of today's, about 2.5% low. h comes out 0.9333 × 1.0145⁴ = 0.9333 × 1.0592 = 0.9886, about 0.989 of today's, about 1.1% low.</li></ol><p><span class="gk">Answer</span> k grows as a × b³ and h as a × b⁴. His low a pulled both down and his high b pushed both up, more for h because it carries one more b. Together they give 0.974 and 0.989 of today's values, which match his 1.346 × 10⁻²³ J/K and 6.55 × 10⁻³⁴ J·s.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>The Sun gives out L = 3.828 × 10²⁶ W, and Earth is d = 1.496 × 10¹¹ m away. (a) How much sunlight falls on each square meter that faces the Sun at Earth's distance? (b) A black ball at Earth's distance soaks up sunlight on its face, of area πr², and glows from its whole surface, of area 4πr². What temperature does it settle at?
+      </p>
+<details><summary class="tag">Show solution</summary><ol><li>At distance d the Sun's power is spread over a sphere of area 4πd² (<a href="toolkit-4.html">Toolkit A4</a>) = 4π × (1.496 × 10¹¹)² = 2.812 × 10²³ m².</li><li>Sunlight per m² = 3.828 × 10²⁶ ÷ (2.812 × 10²³) = 1,361 W/m².</li><li>The ball takes in 1,361 × πr² and gives out σT⁴ × 4πr² (<a href="maths-17.html">Lesson 17</a>). It stops warming when the two are equal. The π and the r² cancel, so σT⁴ = 1,361 ÷ 4 = 340 W/m².</li><li>T⁴ = 340 ÷ (5.670 × 10⁻⁸) = 6.00 × 10⁹. Take the square root twice, as in <a href="maths-19.html">Lesson 19</a>. √(6.00 × 10⁹) = 77,460, and √77,460 = 278 K.</li></ol><p><span class="gk">Answer</span> 1,361 W/m², which matches the value the International Astronomical Union adopted in 2015 for sunlight at Earth, and the black ball settles at about 278 K, about 5 °C.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>The Sun's surface (5,772 K) and the microwave sky (2.725 K) are both blackbodies. What one number decides where each glow peaks and how strong it is? How many times more does each square meter of the Sun give out?
+      </p>
+<details><summary class="tag">Show solution</summary><p>Temperature alone decides both. Wien's law (<a href="maths-16.html">Lesson 16</a>) puts the peaks at λ<sub>peak</sub> = 2.898 × 10⁻³ ÷ T, which is 502 nm for the Sun and 1.06 mm for the sky. The Stefan–Boltzmann law (<a href="maths-17.html">Lesson 17</a>) makes the glow per square meter σT⁴, so the Sun gives out (5,772 ÷ 2.725)⁴ = 2.0 × 10¹³ times more per square meter. The two curves have exactly the same shape, stretched by temperature (<a href="maths-15.html">Lesson 15</a>).</p>
+</details></li>
+</ol>
+<h2 id="every-result-on-one-sheet">Every result on one sheet</h2>
+<div class="table-box"><table>
+<thead><tr><th scope="col">Lesson</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="toolkit-1.html">A1</a> Powers of ten</th><td class="mth">10ᵃ × 10ᵇ = 10ᵃ⁺ᵇ,&nbsp; 10⁰ = 1,&nbsp; 10⁻ⁿ = 1/10ⁿ</td></tr>
+<tr><th scope="row"><a href="toolkit-2.html">A2</a> Powers</th><td class="mth">aᵐ × aⁿ = aᵐ⁺ⁿ,&nbsp; (aᵐ)ⁿ = aᵐⁿ,&nbsp; a⁻ⁿ = 1/aⁿ</td></tr>
+<tr><th scope="row"><a href="toolkit-3.html">A3</a> Triangles</th><td class="mth">a² + b² = c²,&nbsp; sin²θ + cos²θ = 1,&nbsp; 360° = 2π</td></tr>
+<tr><th scope="row"><a href="toolkit-4.html">A4</a> Circles and balls</th><td class="mth">C = 2πr,&nbsp; A = πr²,&nbsp; S = 4πr²,&nbsp; V = (4/3)πr³,&nbsp; shell ≈ 4πr²t</td></tr>
+<tr><th scope="row"><a href="toolkit-5.html">A5</a> The number e</th><td class="mth">eˣ = 1 + x + x²/2 + x³/6 + …,&nbsp; eˣ ≈ 1 + x for small x</td></tr>
+<tr><th scope="row"><a href="toolkit-6.html">A6</a> Endless sums</th><td class="mth">1 + r + r² + … = 1/(1 − r),&nbsp; r + 2r² + 3r³ + … = r/(1 − r)²</td></tr>
+<tr><th scope="row"><a href="toolkit-7.html">A7</a> Chance</th><td class="mth">⟨x⟩ = x₁P₁ + x₂P₂ + …,&nbsp; P₁ + P₂ + … = 1</td></tr>
+<tr><th scope="row"><a href="toolkit-8.html">A8</a> Slope</th><td class="mth">(xⁿ)′ = nxⁿ⁻¹,&nbsp; (eᵃˣ)′ = a eᵃˣ,&nbsp; (uv)′ = u′v + uv′,&nbsp; (1/x)′ = −1/x²,&nbsp; (u/v)′ = (u′v − uv′)/v²</td></tr>
+<tr><th scope="row"><a href="toolkit-9.html">A9</a> Area</th><td class="mth">∫ₐᵇ y dx = F(b) − F(a),&nbsp; ∫₀<sup>∞</sup> xⁿe⁻ᵏˣ dx = n!/kⁿ⁺¹</td></tr>
+<tr><th scope="row"><a href="toolkit-10.html">A10</a> Euler's sum</th><td class="mth">1 + 1/2⁴ + 1/3⁴ + … = π⁴/90</td></tr>
+<tr><th scope="row"><a href="maths-1.html">1</a> Blackbody</th><td class="mth">e = a × B (a = fraction absorbed),&nbsp; left after N bounces = (1 − a)ᴺ</td></tr>
+<tr><th scope="row"><a href="maths-2.html">2</a> Measurements</th><td class="mth">u(f, T) = T³F(f/T),&nbsp; peak ∝ T,&nbsp; total ∝ T⁴</td></tr>
+<tr><th scope="row"><a href="maths-3.html">3</a> Wave speed</th><td class="mth">c = f × λ</td></tr>
+<tr><th scope="row"><a href="maths-4.html">4</a> Two walls</th><td class="mth">f = n c/2L,&nbsp; λ = 2L/n</td></tr>
+<tr><th scope="row"><a href="maths-5.html">5</a> A real box</th><td class="mth">f = (c/2L)√(nx² + ny² + nz²)</td></tr>
+<tr><th scope="row"><a href="maths-6.html">6</a> Counting waves</th><td class="mth">N = (8π/3) V f³/c³,&nbsp; g(f) = 8πf²/c³</td></tr>
+<tr><th scope="row"><a href="maths-7.html">7</a> Energy per slice</th><td class="mth">u(f) = (8πf²/c³) ⟨E⟩</td></tr>
+<tr><th scope="row"><a href="maths-8.html">8</a> Temperature</th><td class="mth">½ m⟨vx²⟩ = ½ kT</td></tr>
+<tr><th scope="row"><a href="maths-9.html">9</a> Boltzmann's rule</th><td class="mth">P ∝ e<sup>−E/kT</sup></td></tr>
+<tr><th scope="row"><a href="maths-10.html">10</a> Energy ladder</th><td class="mth">⟨E⟩ = s/(e<sup>s/kT</sup> − 1)</td></tr>
+<tr><th scope="row"><a href="maths-11.html">11</a> Classical share</th><td class="mth">⟨E⟩ = kT for every wave</td></tr>
+<tr><th scope="row"><a href="maths-12.html">12</a> Rayleigh–Jeans</th><td class="mth">u(f) = 8πf²kT/c³</td></tr>
+<tr><th scope="row"><a href="maths-13.html">13</a> Energy steps</th><td class="mth">s = hf</td></tr>
+<tr><th scope="row"><a href="maths-14.html">14</a> Planck's average</th><td class="mth">⟨E⟩ = hf/(e<sup>hf/kT</sup> − 1),&nbsp; x = hf/kT,&nbsp; share x/(eˣ − 1) = ½ at x = 1.256</td></tr>
+<tr><th scope="row"><a href="maths-15.html">15</a> Planck's law</th><td class="mth">u(f) = (8πhf³/c³)/(e<sup>hf/kT</sup> − 1)</td></tr>
+<tr><th scope="row"><a href="maths-16.html">16</a> Wien's law</th><td class="mth">f_peak = 2.821 kT/h,&nbsp; λ_peak T = 2.898 × 10⁻³ m·K</td></tr>
+<tr><th scope="row"><a href="maths-17.html">17</a> Stefan–Boltzmann</th><td class="mth">U = aT⁴,&nbsp; a = 8π⁵k⁴/(15h³c³),&nbsp; power per m² = σT⁴,&nbsp; σ = 2π⁵k⁴/(15h³c²)</td></tr>
+<tr><th scope="row"><a href="maths-18.html">18</a> h and k</th><td class="mth">h/k = 4.965 b/c,&nbsp; k = (15c³/8π⁵) a (h/k)³</td></tr>
+<tr><th scope="row"><a href="maths-19.html">19</a> Real bodies</th><td class="mth">P = εσT⁴,&nbsp; T = [L/(4πR²σ)]<sup>1/4</sup></td></tr>
+</tbody>
+</table></div>
+<div class="pager"><a class="btn slab" href="examples-19.html">Worked examples</a><a class="btn go slab" href="index.html">All of Part 1, the road to quantum mechanics <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 19</p><ul><li><a href="maths-19.html#r-1"><span>glow per m² = <i>σ</i><i>T</i>⁴</span><i>(1)</i></a></li><li><a href="maths-19.html#r-2"><span><i>ε</i> = the fraction it absorbs</span><i>(2)</i></a></li><li><a href="maths-19.html#r-3"><span><i>P</i> = <i>ε</i> × <i>σ</i><i>T</i>⁴</span><i>(3)</i></a></li><li><a href="maths-19.html#r-4"><span><i>T</i> = <span class="fr"><span><i>b</i></span><span><i>λ</i><sub>peak</sub></span></span></span><i>(4)</i></a></li><li><a href="maths-19.html#r-5"><span><i>L</i> = 4π<i>R</i>² × <i>σ</i><i>T</i>⁴</span><i>(5)</i></a></li><li><a href="maths-19.html#r-6"><span><i>T</i>⁴ = <span class="fr"><span><i>L</i></span><span>4π<i>R</i>² × <i>σ</i></span></span></span><i>(6)</i></a></li><li><a href="maths-19.html#r-7"><span><i>T</i> = <span class="br">(</span><span class="fr"><span><i>L</i></span><span>4π<i>R</i>² × <i>σ</i></span></span><span class="br">)</span><sup>1/4</sup></span><i>(7)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+</body>
+</html>

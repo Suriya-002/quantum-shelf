@@ -1,0 +1,198 @@
+---
+title: How do powers work?
+mark: A2
+stamp: Toolkit A2
+drawings: blackbody/kit blackbody/a2
+---
+
+<p class="lede">Lesson 1 uses powers like (1 − a)ᴺ for light fading inside a hot box. Lesson 10 turns (e<sup>−s/kT</sup>)ⁿ into e<sup>−ns/kT</sup> and needs rⁿ to shrink, and Toolkit A5 builds the number e out of powers. The rules for tens in A1 work for any number, and this lesson shows why.</p>
+<p class="label">The idea in plain words</p>
+<p>In A1 we counted tens. Nothing in those rules needed the number to be ten. 2³ means three 2s multiplied, 2 × 2 × 2 = 8. A power is just a count of how many times the same number is multiplied.</p>
+<p>Doubling again and again gives 1, 2, 4, 8, 16 and grows fast. Halving a chocolate bar again and again gives ½, ¼, ⅛ and shrinks toward nothing without ever getting there. The picture below does both at once.</p>
+<figure data-drawing="fig-A2-m" id="fig-A2-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 252" role="img" aria-label="On the left, a square of small blocks fills up as two to the power n, doubling at each step. On the right, a chocolate bar is halved at each step, leaving one over two to the power n of it."><g id="A2m-g"></g></svg><div class="ctrl">
+<label for="A2m-n">Steps</label>
+<input id="A2m-n" max="10" min="0" step="1" type="range" value="6"/>
+<output for="A2m-n" id="A2m-no">n = 6</output>
+</div><div class="live"><b id="A2m-r1"></b> <span id="A2m-r2"></span> </div>
+<ol class="script" hidden><li>On the left, a square of small blocks fills up as two to the power n, doubling at each step. <b>2⁶ = 64 blocks, and (½)⁶ = 1/64 of the bar.</b> Each step doubles the blocks and halves the bar. 64 × 1/64 = 1, so the two always balance.</li><li><b>2⁷ = 128 blocks, and (½)⁷ = 1/128 of the bar.</b> Each step doubles the blocks and halves the bar. 128 × 1/128 = 1, so the two always balance.</li><li><b>2⁸ = 256 blocks, and (½)⁸ = 1/256 of the bar.</b> Each step doubles the blocks and halves the bar. 256 × 1/256 = 1, so the two always balance.</li><li><b>2⁹ = 512 blocks, and (½)⁹ = 1/512 of the bar.</b> Each step doubles the blocks and halves the bar. 512 × 1/512 = 1, so the two always balance.</li><li><b>2¹⁰ = 1,024 blocks, and (½)¹⁰ = 1/1,024 of the bar.</b> Each step doubles the blocks and halves the bar. After 10 steps there are 1,024 blocks, and less than a thousandth of the bar is left.</li></ol>
+<figcaption><strong>What to watch.</strong> Each step multiplies by the same number again, 2 on the left and ½ on the right. The step count n is the power. The new half of each picture flashes as it changes.</figcaption></figure>
+<p class="label">You need first</p>
+<ul>
+<li><a href="toolkit-1.html">Toolkit A1</a> · powers of ten, and the counting idea behind them</li>
+</ul>
+<h2 class="heads">Deriving the rules for powers of any number</h2>
+<p class="label">By the end you can show</p>
+<div class="slip odd big"><span><i>a</i><sup><i>m</i></sup> × <i>a</i><sup><i>n</i></sup> = <i>a</i><sup><i>m</i> + <i>n</i></sup>&nbsp;&nbsp;&nbsp; <i>a</i><sup><i>m</i></sup> ÷ <i>a</i><sup><i>n</i></sup> = <i>a</i><sup><i>m</i> − <i>n</i></sup>&nbsp;&nbsp;&nbsp; (<i>a</i><sup><i>m</i></sup>)<sup><i>n</i></sup> = <i>a</i><sup><i>m</i> × <i>n</i></sup></span></div>
+<div class="slip big"><span><i>a</i><sup>0</sup> = 1&nbsp;&nbsp;&nbsp; <i>a</i><sup>−<i>n</i></sup> = <span class="fr"><span>1</span><span><i>a</i><sup><i>n</i></sup></span></span>&nbsp;&nbsp;&nbsp; (<i>a</i> × <i>b</i>)<sup><i>n</i></sup> = <i>a</i><sup><i>n</i></sup> × <i>b</i><sup><i>n</i></sup></span></div>
+<div class="slip odd big"><span><i>r</i><sup><i>n</i></sup> shrinks toward 0 as <i>n</i> grows, when 0 &lt; <i>r</i> &lt; 1</span></div>
+<p class="label">On the board</p>
+<p>We start from what a power means, and count copies exactly as A1 counted tens.</p>
+<h2>Step 1 · A power counts how many times a number is multiplied</h2>
+<p>We call the number being multiplied the base, and the count the power. 2³ = 2 × 2 × 2 = 8. The base can be any number, even a fraction, so (½)³ = ½ × ½ × ½ = ⅛.</p>
+<div class="slip" id="r-1"><span><i>a</i><sup><i>n</i></sup> = <i>a</i> × <i>a</i> × … × <i>a</i>&nbsp;&nbsp; (<i>n</i> copies of <i>a</i>)</span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> 5² = 5 × 5 = 25, and 0.3² = 0.3 × 0.3 = 0.09.</p>
+<h2>Step 2 · Multiplying adds the powers</h2>
+<p>aᵐ is m copies of a multiplied together, and aⁿ is n more copies. Multiplying the two puts all the copies in one row, so there are m + n copies.</p>
+<div class="slip odd" id="r-2"><span><i>a</i><sup><i>m</i></sup> × <i>a</i><sup><i>n</i></sup> = <i>a</i><sup><i>m</i> + <i>n</i></sup></span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> 2³ × 2² = 8 × 4 = 32, and 2⁵ = 32 ✔</p>
+<figure data-drawing="fig-A2-s2" id="fig-A2-s2"><p class="fig-tag">Picture for step 2</p>
+<svg viewBox="0 0 680 214" role="img" aria-label="A group of m twos and a group of n twos slide together into one row, and the twos are counted, showing two to the m times two to the n equals two to the m plus n."><g id="A2s2-g"></g></svg><div class="ctrl"><label for="A2s2-m">m</label><input id="A2s2-m" max="5" min="1" step="1" type="range" value="3"/><output for="A2s2-m" id="A2s2-mo">m = 3</output><label for="A2s2-n">n</label><input id="A2s2-n" max="5" min="1" step="1" type="range" value="2"/><output for="A2s2-n" id="A2s2-no">n = 2</output></div><div class="live"><b id="A2s2-r1"></b> <span id="A2s2-r2"></span> </div>
+<ol class="script" hidden><li>A group of m twos and a group of n twos slide together into one row, and the twos are counted, showing two to the m times two to the n equals two to the m plus n.</li><li><b>2³ × 2² = 2⁵ = 32.</b> 3 twos and 2 twos make 5 twos. Check, 8 × 4 = 32 ✔</li><li><b>2¹ × 2⁴ = 2⁵ = 32.</b> 1 two and 4 twos make 5 twos. Check, 2 × 16 = 32 ✔</li><li><b>2⁴ × 2⁴ = 2⁸ = 256.</b> 4 twos and 4 twos make 8 twos. Check, 16 × 16 = 256 ✔</li><li><b>2² × 2⁵ = 2⁷ = 128.</b> 2 twos and 5 twos make 7 twos. Check, 4 × 32 = 128 ✔</li><li><b>2⁵ × 2¹ = 2⁶ = 64.</b> 5 twos and 1 two make 6 twos. Check, 32 × 2 = 64 ✔</li></ol>
+</figure>
+<h2>Step 3 · Dividing subtracts the powers</h2>
+<p>Write aᵐ ÷ aⁿ as a fraction, with m copies of a on top and n copies on the bottom. Each copy on the bottom cancels one copy on top, because a ÷ a = 1. (This needs a not to be 0, because you can't divide by 0.) So m − n copies are left.</p>
+<div class="slip" id="r-3"><span><i>a</i><sup><i>m</i></sup> ÷ <i>a</i><sup><i>n</i></sup> = <i>a</i><sup><i>m</i> − <i>n</i></sup></span><b>(3)</b></div>
+<p class="chk"><b>Check with numbers.</b> 2⁵ ÷ 2² = 32 ÷ 4 = 8, and 2³ = 8 ✔</p>
+<figure data-drawing="fig-A2-s3" id="fig-A2-s3"><p class="fig-tag">Picture for steps 3 and 4</p>
+<svg viewBox="0 0 680 230" role="img" aria-label="A fraction of twos. Each pair of a two on top and a two on the bottom is crossed out. With five over two, three twos are left on top. With three over three, everything cancels and 1 is left. With two over five, three twos are left on the bottom."><g id="A2s3-g"></g></svg><div class="ctrl"><span class="grp"><button aria-pressed="true" id="A2s3-b0" type="button">2⁵ ÷ 2²</button><button aria-pressed="false" id="A2s3-b1" type="button">2³ ÷ 2³</button><button aria-pressed="false" id="A2s3-b2" type="button">2² ÷ 2⁵</button></span></div><div class="live"><b id="A2s3-r1"></b> <span id="A2s3-r2"></span> </div>
+<ol class="script" hidden><li>A fraction of twos.</li><li><b>In 2⁵ ÷ 2², two pairs cancel and three twos are left on top.</b> So 2⁵ ÷ 2² = 2³ = 8. Check, 32 ÷ 4 = 8 ✔</li><li><b>In 2³ ÷ 2³, every two cancels.</b> Nothing is left but 1 ÷ 1 = 1, and rule (3) gives 2³⁻³ = 2⁰. So 2⁰ = 1.</li><li><b>In 2² ÷ 2⁵, two pairs cancel and three twos are left on the bottom.</b> So 2² ÷ 2⁵ = 1 ÷ 2³ = 1/8, and rule (3) gives 2²⁻⁵ = 2⁻³. So 2⁻³ = 1/8.</li></ol>
+</figure>
+<h2>Step 4 · Zero and minus powers</h2>
+<p>Any number divided by itself is 1, so aⁿ ÷ aⁿ = 1. Rule (3) says the same division is a<sup>n − n</sup> = a⁰. So a⁰ = 1, whatever a is (as long as it isn't 0).</p>
+<div class="slip odd" id="r-4"><span><i>a</i><sup>0</sup> = 1</span><b>(4)</b></div>
+<p>When the bottom has more copies, the leftovers stay on the bottom. a⁰ ÷ aⁿ is 1 ÷ aⁿ, and rule (3) says it is a<sup>0 − n</sup> = a⁻ⁿ.</p>
+<div class="slip" id="r-5"><span><i>a</i><sup>−<i>n</i></sup> = <span class="fr"><span>1</span><span><i>a</i><sup><i>n</i></sup></span></span></span><b>(5)</b></div>
+<p class="chk"><b>Check with numbers.</b> 2⁻³ = 1 ÷ 2³ = 1 ÷ 8 = 0.125. Press <b>2³ ÷ 2³</b> and <b>2² ÷ 2⁵</b> in the picture above to see both rules happen.</p>
+<h2>Step 5 · A power of a power multiplies the powers</h2>
+<p>(aᵐ)ⁿ means n copies of aᵐ multiplied together. Each of those is m copies of a. So there are n groups of m copies, which is m × n copies of a.</p>
+<div class="slip odd" id="r-6"><span>(<i>a</i><sup><i>m</i></sup>)<sup><i>n</i></sup> = <i>a</i><sup><i>m</i> × <i>n</i></sup></span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> (2³)² = 8² = 64, and 2⁶ = 64 ✔ Lesson 10 uses this rule to turn (e<sup>−s/kT</sup>)ⁿ into e<sup>−ns/kT</sup>.</p>
+<figure data-drawing="fig-A2-s5" id="fig-A2-s5"><p class="fig-tag">Picture for step 5</p>
+<svg viewBox="0 0 680 250" role="img" aria-label="n rows, each holding m twos, slide into one long row of m times n twos, which are counted, showing two to the m, all to the n, equals two to the m times n."><g id="A2s5-g"></g></svg><div class="ctrl"><label for="A2s5-m">m</label><input id="A2s5-m" max="4" min="1" step="1" type="range" value="3"/><output for="A2s5-m" id="A2s5-mo">m = 3</output><label for="A2s5-n">n</label><input id="A2s5-n" max="4" min="1" step="1" type="range" value="2"/><output for="A2s5-n" id="A2s5-no">n = 2</output></div><div class="live"><b id="A2s5-r1"></b> <span id="A2s5-r2"></span> </div>
+<ol class="script" hidden><li>n rows, each holding m twos, slide into one long row of m times n twos, which are counted, showing two to the m, all to the n, equals two to the m times n.</li><li><b>(2³)² = 2⁶ = 64.</b> 2 groups of 3 twos make 3 × 2 = 6 twos. Check, 8 × 8 = 64 ✔</li><li><b>(2²)³ = 2⁶ = 64.</b> 3 groups of 2 twos make 2 × 3 = 6 twos. Check, 4 × 4 × 4 = 64 ✔</li><li><b>(2⁴)² = 2⁸ = 256.</b> 2 groups of 4 twos make 4 × 2 = 8 twos. Check, 16 × 16 = 256 ✔</li><li><b>(2¹)⁴ = 2⁴ = 16.</b> 4 groups of 1 two make 1 × 4 = 4 twos. Check, 2 × 2 × 2 × 2 = 16 ✔</li><li><b>(2⁴)⁴ = 2¹⁶ = 65,536.</b> 4 groups of 4 twos make 4 × 4 = 16 twos. Check, 16 × 16 × 16 × 16 = 65,536 ✔</li><li><b>(2³)³ = 2⁹ = 512.</b> 3 groups of 3 twos make 3 × 3 = 9 twos. Check, 8 × 8 × 8 = 512 ✔</li></ol>
+</figure>
+<h2>Step 6 · Powers of a product and of a fraction</h2>
+<p>(a × b)ⁿ is n copies of (a × b) multiplied together. Multiplying doesn't care about order, so gather all the a's together and all the b's together. That gives n a's and n b's.</p>
+<div class="slip" id="r-7"><span>(<i>a</i> × <i>b</i>)<sup><i>n</i></sup> = <i>a</i><sup><i>n</i></sup> × <i>b</i><sup><i>n</i></sup></span><b>(7)</b></div>
+<p>A fraction works the same way, with the a's gathered on top and the b's on the bottom.</p>
+<div class="slip odd" id="r-8"><span><span class="br">(</span><span class="fr"><span><i>a</i></span><span><i>b</i></span></span><span class="br">)</span><sup><i>n</i></sup> = <span class="fr"><span><i>a</i><sup><i>n</i></sup></span><span><i>b</i><sup><i>n</i></sup></span></span></span><b>(8)</b></div>
+<p class="chk"><b>Check with numbers.</b> (2 × 3)² = 6² = 36, and 2² × 3² = 4 × 9 = 36 ✔ Also (½)³ = 1³ ÷ 2³ = 1/8 ✔</p>
+<h2>Step 7 · Powers of a number between 0 and 1 shrink toward 0</h2>
+<p>Take a number r between 0 and 1, like ½ or 0.3. Each extra factor of r keeps only part of what was there, so rⁿ⁺¹ = rⁿ × r is smaller than rⁿ. The shrinking never stops. With r = ½, ten halvings leave (½)¹⁰ = 1/1,024, less than a thousandth, and twenty halvings leave less than a millionth. The result gets as close to 0 as you like. It never reaches 0, because multiplying positive numbers always gives a positive number.</p>
+<div class="slip" id="r-9"><span><i>r</i><sup><i>n</i></sup> → 0 as <i>n</i> grows,&nbsp;&nbsp; when 0 &lt; <i>r</i> &lt; 1</span><b>(9)</b></div>
+<p>The arrow → means “gets closer and closer to”. If r is bigger than 1 the opposite happens, and rⁿ grows without end, like 2¹⁰ = 1,024. If r = 1 it stays at 1. The smaller r is, the faster rⁿ shrinks. Slide r in the picture and watch.</p>
+<figure data-drawing="fig-A2-s7" id="fig-A2-s7"><p class="fig-tag">Picture for step 7</p>
+<svg viewBox="0 0 680 250" role="img" aria-label="Thirteen bars show r to the power n for n from 0 to 12. Each bar is r times the bar before it, so with r between 0 and 1 the bars shrink toward zero, faster for smaller r."><g id="A2s7-g"></g></svg><div class="ctrl"><label for="A2s7-r">r</label><input id="A2s7-r" max="0.95" min="0.1" step="0.05" type="range" value="0.5"/><output for="A2s7-r" id="A2s7-ro">r = 0.50</output></div><div class="live"><b id="A2s7-r1"></b> <span id="A2s7-r2"></span> </div>
+<ol class="script" hidden><li>Thirteen bars show r to the power n for n from 0 to 12. <b>With r = 0.5, each bar is 0.5 times the one before.</b> rⁿ first drops below 0.01 at n = 7, where it is 0.0078. It never reaches exactly 0.</li><li><b>With r = 0.3, each bar is 0.3 times the one before.</b> rⁿ first drops below 0.01 at n = 4, where it is 0.0081. It never reaches exactly 0.</li><li><b>With r = 0.8, each bar is 0.8 times the one before.</b> rⁿ first drops below 0.01 at n = 21, where it is 0.0092. It never reaches exactly 0.</li><li><b>With r = 0.9, each bar is 0.9 times the one before.</b> rⁿ first drops below 0.01 at n = 44, where it is 0.0097. It never reaches exactly 0.</li><li><b>With r = 0.6, each bar is 0.6 times the one before.</b> rⁿ first drops below 0.01 at n = 10, where it is 0.0060. It never reaches exactly 0.</li></ol>
+</figure>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip big"><span><i>a</i><sup><i>m</i></sup> × <i>a</i><sup><i>n</i></sup> = <i>a</i><sup><i>m</i> + <i>n</i></sup>,&nbsp;&nbsp; <i>a</i><sup><i>m</i></sup> ÷ <i>a</i><sup><i>n</i></sup> = <i>a</i><sup><i>m</i> − <i>n</i></sup>,&nbsp;&nbsp; (<i>a</i><sup><i>m</i></sup>)<sup><i>n</i></sup> = <i>a</i><sup><i>m</i> × <i>n</i></sup></span></div>
+<div class="slip odd big"><span><i>a</i><sup>0</sup> = 1,&nbsp;&nbsp; <i>a</i><sup>−<i>n</i></sup> = <span class="fr"><span>1</span><span><i>a</i><sup><i>n</i></sup></span></span>,&nbsp;&nbsp; (<i>a</i> × <i>b</i>)<sup><i>n</i></sup> = <i>a</i><sup><i>n</i></sup> × <i>b</i><sup><i>n</i></sup></span></div>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>a</i></td><td>the base, the number being multiplied again and again</td><td>none</td></tr>
+<tr><td><i>b</i></td><td>a second base, in rules (7) and (8)</td><td>none</td></tr>
+<tr><td><i>m</i>, <i>n</i></td><td>powers, counts of copies (a minus power means divide)</td><td>none, they are counts</td></tr>
+<tr><td><i>r</i></td><td>a number between 0 and 1, in rule (9)</td><td>none</td></tr>
+</tbody>
+</table></div>
+<p>The rules in words, with a check for each.</p>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Rule</th><th>In words</th><th>Check</th></tr></thead>
+<tbody>
+<tr><td><i>a</i><sup><i>m</i></sup> × <i>a</i><sup><i>n</i></sup> = <i>a</i><sup><i>m</i>+<i>n</i></sup></td><td>multiplying adds the powers</td><td>2³ × 2² = 2⁵ = 32</td></tr>
+<tr><td><i>a</i><sup><i>m</i></sup> ÷ <i>a</i><sup><i>n</i></sup> = <i>a</i><sup><i>m</i>−<i>n</i></sup></td><td>dividing subtracts the powers</td><td>2⁵ ÷ 2² = 2³ = 8</td></tr>
+<tr><td>(<i>a</i><sup><i>m</i></sup>)<sup><i>n</i></sup> = <i>a</i><sup><i>mn</i></sup></td><td>a power of a power multiplies them</td><td>(2³)² = 2⁶ = 64</td></tr>
+<tr><td><i>a</i><sup>0</sup> = 1</td><td>no copies at all leaves 1</td><td>7⁰ = 1</td></tr>
+<tr><td><i>a</i><sup>−<i>n</i></sup> = 1 ÷ <i>a</i><sup><i>n</i></sup></td><td>a minus power means divide</td><td>2⁻³ = 1/8</td></tr>
+<tr><td>(<i>ab</i>)<sup><i>n</i></sup> = <i>a</i><sup><i>n</i></sup><i>b</i><sup><i>n</i></sup></td><td>each factor gets the power</td><td>(2 × 3)² = 4 × 9 = 36</td></tr>
+<tr><td>(<i>a</i>/<i>b</i>)<sup><i>n</i></sup> = <i>a</i><sup><i>n</i></sup>/<i>b</i><sup><i>n</i></sup></td><td>top and bottom both get it</td><td>(½)³ = 1/8</td></tr>
+<tr><td><i>r</i><sup><i>n</i></sup> → 0</td><td>shrinks toward 0 when 0 &lt; r &lt; 1</td><td>(½)¹⁰ = 1/1,024</td></tr>
+</tbody>
+</table></div>
+</aside>
+<h2 class="heads">Worked examples</h2>
+<h2>Worked example 1 · Multiply by counting</h2>
+<p class="given"><span class="gk">Given</span> 2³ × 2⁴. <span class="gk">Find</span> it as one power of 2, and as an ordinary number.</p>
+<figure data-drawing="fig-A2-e1" id="fig-A2-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 236" role="img" aria-label="A group of three twos and a group of four twos slide together into one row of seven twos. They are counted, then multiplied out by doubling, 2, 4, 8, 16, 32, 64, 128."><g id="A2e1-g"></g></svg><div class="live"><b id="A2e1-r1"></b> <span id="A2e1-r2"></span> </div>
+<ol class="script" hidden><li><b>What is 2³ × 2⁴?</b> Follow the working below, one line at a time.</li><li><b>2³ is three twos, and 2⁴ is four twos.</b> Write each power as twos multiplied.</li><li><b>Side by side there are 7 twos.</b> Multiplying just lines them up, so count them.</li><li><b>So 2³ × 2⁴ = 2⁷.</b> Rule (2) says the same, 3 + 4 = 7.</li><li><b>Doubling seven times gives 128.</b> 2, 4, 8, 16, 32, 64, 128. The long way, 8 × 16 = 128 ✔</li></ol>
+</figure>
+<ol class="work" id="A2-ex1-w">
+<li>Write each power as twos multiplied, 2³ = 2 × 2 × 2 and 2⁴ = 2 × 2 × 2 × 2.</li>
+<li>Put them side by side, 2 × 2 × 2 × 2 × 2 × 2 × 2, and count. There are 7 twos.</li>
+<li>So 2³ × 2⁴ = 2⁷. Rule (2) gives the same, because 3 + 4 = 7.</li>
+<li>Multiply out by doubling, 2, 4, 8, 16, 32, 64, 128. So 2⁷ = 128. The long way gives 8 × 16 = 128 ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> 2³ × 2⁴ = 2⁷ = 128.</p>
+<h2>Worked example 2 · A power of a power</h2>
+<p class="given"><span class="gk">Given</span> (2³)². <span class="gk">Find</span> it as one power of 2, and as an ordinary number.</p>
+<figure data-drawing="fig-A2-e2" id="fig-A2-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 246" role="img" aria-label="Two boxes, each holding two cubed, open into two rows of three twos. The rows slide into one row of six twos, which multiply out to 64."><g id="A2e2-g"></g></svg><div class="live"><b id="A2e2-r1"></b> <span id="A2e2-r2"></span> </div>
+<ol class="script" hidden><li><b>What is (2³)²?</b> The small 2 outside the bracket counts copies of 2³.</li><li><b>(2³)² means 2³ × 2³.</b> Two copies of 2³, multiplied.</li><li><b>Each copy of 2³ is three twos.</b> So we have two rows of 2 × 2 × 2.</li><li><b>Two groups of three twos make 6 twos.</b> So (2³)² = 2⁶. The powers multiply, 3 × 2 = 6.</li><li><b>2⁶ = 64.</b> Doubling six times gives 2, 4, 8, 16, 32, 64. The long way, 8 × 8 = 64 ✔</li></ol>
+</figure>
+<ol class="work" id="A2-ex2-w">
+<li>(2³)² means 2³ × 2³, two copies of 2³.</li>
+<li>Each copy is 2 × 2 × 2, three twos.</li>
+<li>Two groups of three twos is 3 × 2 = 6 twos, so (2³)² = 2⁶.</li>
+<li>2⁶ = 64. The long way gives 8² = 8 × 8 = 64 ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> (2³)² = 2⁶ = 64. The powers multiply, 3 × 2 = 6. They don't add.</p>
+<h2>Worked example 3 · Powers that shrink</h2>
+<p class="given"><span class="gk">Given</span> a box whose walls send back 30% of the light at each bounce, so each bounce multiplies the light by 0.3. <span class="gk">Find</span> (0.3)⁵, the share of light left after 5 bounces, and also (½)¹⁰.</p>
+<figure data-drawing="fig-A2-e3" id="fig-A2-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 256" role="img" aria-label="Bars show the light left after each bounce, 1, 0.3, 0.09, 0.027, 0.0081 and 0.00243, each 0.3 times the one before. Then bars show halving ten times, down to 1 over 1,024."><g id="A2e3-g"></g></svg><div class="live"><b id="A2e3-r1"></b> <span id="A2e3-r2"></span> </div>
+<ol class="script" hidden><li><b>Start with all the light, 1.</b> Each bounce keeps 0.3 of what arrives.</li><li><b>Five bounces means five factors of 0.3.</b> (0.3)⁵ = 0.3 × 0.3 × 0.3 × 0.3 × 0.3</li><li><b>Multiply one step at a time.</b> 0.3, then 0.09, then 0.027, then 0.0081, then 0.00243.</li><li><b>(0.3)⁵ = 0.00243.</b> About a quarter of one percent of the light is left.</li><li><b>(½)¹⁰ = 1 ÷ 1,024 = 0.000 977.</b> Ten halvings leave just under one thousandth.</li></ol>
+</figure>
+<ol class="work" id="A2-ex3-w">
+<li>(0.3)⁵ = 0.3 × 0.3 × 0.3 × 0.3 × 0.3, five bounces.</li>
+<li>Multiply one step at a time, 0.3, then 0.09, then 0.027, then 0.0081, then 0.00243.</li>
+<li>So (0.3)⁵ = 0.00243, about a quarter of one percent of the light.</li>
+<li>(½)¹⁰ = 1 ÷ 2¹⁰ by rule (8), and 2¹⁰ = 1,024, so (½)¹⁰ = 1 ÷ 1,024 = 0.000 977, just under one thousandth.</li>
+</ol>
+<p class="answer"><b>Answer</b> (0.3)⁵ = 0.00243 and (½)¹⁰ = 1/1,024 ≈ 0.000 977. Lesson 1 uses exactly this kind of shrinking to explain why a small hole in a hot box looks perfectly black.</p>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Why must the bases match before the powers can be combined?</p>
+<p>The rules come from counting copies of one number. 2³ × 3² is 8 × 9 = 72, three copies of 2 and two copies of 3, and there is nothing to add up because the copies are of different numbers. 72 isn't a power of 2 or a power of 3 at all. When the powers match, though, rule (7) read backwards does join different bases, as in 2² × 3² = (2 × 3)² = 6² = 36.</p>
+</aside>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Can a power be a fraction, like ½?</p>
+<p>Yes. Rule (2) says r<sup>½</sup> × r<sup>½</sup> = r<sup>½ + ½</sup> = r¹ = r. So r<sup>½</sup> is the number that times itself gives r, the square root. For example 9<sup>½</sup> = 3, because 3 × 3 = 9. All the rules on this page hold for any power, whole or not, and Toolkit A5 uses eˣ for any number x. Lesson 9 relies on this.</p>
+</aside>
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Write 3² × 3³ as one power of 3, then work it out.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Multiplying adds the powers, 2 + 3 = 5, so 3² × 3³ = 3⁵.</li><li>3⁵ = 3 × 3 × 3 × 3 × 3 = 243.</li><li>Check the long way, 9 × 27 = 243 ✔</li></ol><p><span class="gk">Answer</span> 3⁵ = 243.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>Work out 5⁴ ÷ 5².
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Dividing subtracts the powers, 4 − 2 = 2, so 5⁴ ÷ 5² = 5².</li><li>5² = 25.</li><li>Check the long way, 625 ÷ 25 = 25 ✔</li></ol><p><span class="gk">Answer</span> 25.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Write (2⁴)³ as one power of 2 and work it out.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>A power of a power multiplies the powers, 4 × 3 = 12, so (2⁴)³ = 2¹².</li><li>2¹⁰ = 1,024, so 2¹² = 1,024 × 4 = 4,096.</li><li>Check the long way, 2⁴ = 16 and 16³ = 16 × 16 × 16 = 4,096 ✔</li></ol><p><span class="gk">Answer</span> 2¹² = 4,096.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Write 2⁻³ and 4⁻² as fractions and as decimals.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>A minus power means divide, so 2⁻³ = 1 ÷ 2³ = 1/8 = 0.125.</li><li>In the same way, 4⁻² = 1 ÷ 4² = 1/16 = 0.0625.</li></ol><p><span class="gk">Answer</span> 2⁻³ = 1/8 = 0.125 and 4⁻² = 1/16 = 0.0625.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>A ball dropped from 1 m bounces back to 60% of its height every time. How high does it rise after 4 bounces? After how many bounces does it first rise less than 10 cm?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Each bounce multiplies the height by 0.6, so after n bounces the height is 0.6ⁿ meters.</li><li>After 4 bounces, 0.6⁴ = 0.6 × 0.6 × 0.6 × 0.6 = 0.1296 m, about 13 cm.</li><li>After 5 bounces, 0.6⁵ = 0.1296 × 0.6 = 0.0778 m, about 7.8 cm, which is below 10 cm.</li></ol><p><span class="gk">Answer</span> About 13 cm after 4 bounces. It first rises less than 10 cm on the 5th bounce.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Does 0.9ⁿ ever reach exactly 0? Why does it shrink more slowly than 0.5ⁿ?
+        </p>
+<details><summary class="tag">Show solution</summary><p>It never reaches exactly 0, because multiplying positive numbers always gives a positive number. Each step of 0.9ⁿ keeps 90% of what was there, while each step of 0.5ⁿ keeps only half, so 0.9ⁿ loses much less each time. After 10 steps 0.5¹⁰ is about 0.001 but 0.9¹⁰ is still about 0.35. 0.5ⁿ first drops below 0.01 at n = 7, and 0.9ⁿ needs n = 44.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>aⁿ means n copies of a multiplied together.</li>
+<li>Multiplying adds the powers, dividing subtracts them, and a power of a power multiplies them.</li>
+<li>a⁰ = 1, and a⁻ⁿ = 1 ÷ aⁿ.</li>
+<li>If r is between 0 and 1, rⁿ shrinks toward 0 but never reaches it.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Adding the powers for a power of a power. (2³)² is 2⁶, not 2⁵.</li>
+<li>Combining different bases. 2³ × 3² can't be written as one power by these rules.</li>
+<li>Thinking (a + b)ⁿ = aⁿ + bⁿ. Try (1 + 1)² = 4, while 1² + 1² = 2.</li>
+</ul>
+</aside>

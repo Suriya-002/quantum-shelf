@@ -1,0 +1,53 @@
+---
+title: Reversibility, ancillas and uncomputing
+mark: 33
+stamp: Step 33 of 49
+group: Part 6 · The rules that make it work
+room: qc101/fig-33
+---
+
+<p class="core"><b class="label">Core idea</b>A quantum circuit can't erase its scratch work, so it keeps it on extra qubits called ancillas. Once a result has been used, the circuit runs its scratch steps backwards to return the ancillas to 0. This uncomputing untangles them, so they don't spoil the interference later.</p>
+<div class="prose">
+<p>Many algorithms need to compute something along the way, such as the AND of two qubits. Since gates are reversible, the answer can't overwrite an input; it goes onto an extra qubit, an <strong>ancilla</strong>, that starts at 0. A Toffoli does this: it writes a AND b onto the ancilla (<a href="concepts-20.html">step 26</a>).</p>
+<p>The trouble is that the ancilla is now entangled with the inputs. If it's left like that, the inputs no longer interfere properly, because the ancilla holds a record of which path they took, which acts like a measurement (<a href="concepts-23.html">step 29</a>). The fix is to <strong>uncompute</strong>: after the result has been used, apply the same Toffoli again. The ancilla returns to 0, unentangled, and the inputs are free to interfere.</p>
+<p>This pattern, compute, use, uncompute, goes back to Charles Bennett's work on reversible computing in 1973. It roughly doubles the number of gates, which is the price of keeping everything reversible.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why not measure the ancilla to clear it?</p><p>Measuring an ancilla that's entangled with the inputs also collapses the inputs, wiping out the superposition the algorithm needs. Uncomputing clears it without looking.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Isn't computing everything twice wasteful?</p><p>It costs gates, and compilers work hard to reduce it. But leaving scratch qubits tangled up would ruin the answer, so there's no free alternative.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Must an ancilla always start at 0?</p><p>Usually. Some clever circuits borrow a "dirty" ancilla in an unknown state and are designed to give it back unchanged, which saves qubits.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>In the example here, the ancilla costs one extra qubit and the uncompute step one extra Toffoli. Without it, the final answer drops from 0 every time to a 50–50 coin flip.</p></aside>
+<figure data-drawing="fig-33" data-scene="room" id="fig-33"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="view" data-label="The circuit, with or without the uncompute step." id="f33-c"></div><div class="fig-row three">
+<div class="view" data-label="Bloch sphere for input q0." id="f33-q0"></div>
+<div class="view" data-label="Bloch sphere for input q1." id="f33-q1"></div>
+<div class="view" data-label="Bloch sphere for the ancilla q2." id="f33-q2"></div>
+</div><div class="view" data-label="3D histogram of what q0 reads at the end." id="f33-h"></div></div></div></div></div><div class="ctrl">
+
+<button data-m="with" type="button">With uncompute</button><button data-m="without" type="button">Without uncompute</button><button data-act="clear" type="button">Clear counts</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>The circuit, with or without the uncompute step.</li><li>X on q1: it is 1.</li><li>H on q0: it is |+⟩.</li><li>Compute: the Toffoli writes q0 AND q1 onto the ancilla. q0 and the ancilla are now entangled.</li><li>Uncompute: the same Toffoli again. The ancilla is back to 0 and q0’s arrow is restored.</li><li>H on q0: |+⟩ becomes |0⟩.</li><li>Measure q0… q0 read 0. With uncomputing it reads 0 every time.</li><li>Twenty more runs with uncomputing. After 21 runs with uncomputing, q0 read 0 every time.</li><li>X on q1: it is 1.</li><li>H on q0: it is |+⟩.</li><li>Compute: the Toffoli writes q0 AND q1 onto the ancilla. q0 and the ancilla are now entangled.</li><li>H on q0, with the ancilla still entangled.</li><li>Measure q0… q0 read 0. Without uncomputing it is a coin flip.</li><li>Twenty more runs without it. After 21 runs without uncomputing, q0 read 0 and 1 about equally often.</li><li>Worked example: compute, uncompute, then interfere.</li><li>X on q1: it is 1.</li><li>H on q0: it is |+⟩.</li><li>Compute: the Toffoli writes q0 AND q1 onto the ancilla. q0 and the ancilla are now entangled.</li><li>Uncompute: the same Toffoli again. The ancilla is back to 0 and q0’s arrow is restored.</li><li>H on q0: |+⟩ becomes |0⟩.</li><li>Measure q0… q0 read 0. With uncomputing it reads 0 every time.</li><li>Skip the uncompute step and q0 is left entangled with the ancilla:</li><li>X on q1: it is 1.</li><li>H on q0: it is |+⟩.</li><li>Compute: the Toffoli writes q0 AND q1 onto the ancilla. q0 and the ancilla are now entangled.</li><li>H on q0, with the ancilla still entangled.</li><li>Measure q0… q0 read 1. Without uncomputing it is a coin flip.</li></ol><p class="drag-hint">Drag any panel to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> q0 starts in |+⟩ and q1 at 1, so the Toffoli copies q0's value onto the ancilla: q0's and the ancilla's arrows shrink to nothing as they become entangled. With the uncompute step, the second Toffoli restores both arrows, and the final H turns q0 back into a certain 0. Without it, q0 stays entangled and reads 0 or 1 at random.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Follow the state in Qiskit's order |q2 q1 q0⟩, with q2 the ancilla.</p>
+<ol>
+<li>X on q1 and H on q0: <span class="eq">0.707|010⟩ + 0.707|011⟩</span></li>
+<li>Toffoli (controls q0, q1; target q2) flips the ancilla where both are 1: <span class="eq">0.707|010⟩ + 0.707|111⟩</span> Now q0 and the ancilla are entangled.</li>
+<li>Toffoli again: back to 0.707|010⟩ + 0.707|011⟩. Then H on q0 gives |010⟩, so q0 reads 0 every time.</li>
+<li>Skip the second Toffoli and the H on q0 leaves 0 and 1 equally likely.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>What is the uncompute step for a CNOT that copied a qubit onto an ancilla?</p><details><summary class="tag">Show answer</summary><p>The same CNOT again. It undoes itself, returning the ancilla to 0.</p></details></li>
+<li><p>Why does a tangled ancilla stop interference?</p><details><summary class="tag">Show answer</summary><p>It keeps a record of which path the inputs took, and paths that can be told apart can't cancel, as if they had been measured.</p></details></li>
+</ol>
+</div>
+<div class="recap">
+<p class="label">Let me get this straight</p>
+<ol>
+<li>Amplitudes add like arrows: paths to the same result can reinforce or cancel. That's interference.</li>
+<li>A controlled gate with its target in an eigenstate kicks the eigenvalue back onto the control as a phase.</li>
+<li>Unknown quantum states can't be copied. A CNOT "copy" of a superposition makes entanglement instead.</li>
+<li>Superposition gives you every input at once, but measuring gives one at random. Interference is what turns it into a speedup.</li>
+<li>Scratch work goes on ancillas and must be uncomputed, or it spoils the interference.</li>
+</ol>
+</div>

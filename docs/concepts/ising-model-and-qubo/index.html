@@ -7,7 +7,8 @@
 <meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
 <link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
-<link rel="stylesheet" href="../../theme/site.css?v=01a62b43">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
 </head>
 <body data-root="../../">
 <div class="page">
@@ -25,19 +26,46 @@
 <div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Concepts</a><span aria-hidden="true">›</span><span>Ising model and QUBO</span></nav></div>
 <div class="cols front wrap">
 <aside class="rail"><div class="rail-box slab"><p>On this page</p><ol><li><a href="#concepts"><i>1</i>Concepts</a></li><li><a href="#tools"><i>2</i>Maths you need first</a></li><li><a href="#maths"><i>3</i>The maths</a></li><li><a href="#examples"><i>4</i>Worked examples</a></li><li><a href="#practice"><i>5</i>Practice</a></li></ol></div></aside>
-<div class="mid"><div class="sheet"><article class="paper"><span class="stamp">Moving in</span>
+<div class="mid"><div class="sheet"><article class="paper"><span class="stamp">Written</span>
 <p class="kicker">Concepts</p>
 <h1>Ising model and QUBO</h1>
-<p>This page already exists in an older look (built as its own page). It moves in here next, re-cut into the five sections.</p><h2 class="sec" id="concepts"><span class="num">1</span>Concepts</h2>
-<p class="kicker">Planned, not written yet</p><ol class="toc"><li class="todo"><i></i><span>spins that want to agree or disagree</span></li><li class="todo"><i></i><span>energy as a score</span></li><li class="todo"><i></i><span>a problem written as an energy</span></li></ol>
+<h2 class="sec" id="concepts"><span class="num">1</span>Concepts</h2>
+<p class="lede">Quantum annealers, and many ordinary solvers too, take a problem in one of two forms. One is an Ising model of spins that point up or down. The other is a QUBO, a formula of 0s and 1s. This course builds both from school maths and derives every sign and every conversion on the board, so you can turn a real problem into either form and read what the numbers mean.</p>
+<p class="series">Every energy formula on this page is written with its signs in full. Lesson I5 shows how to read the plus-sign form that D-Wave's software uses.</p>
+<div aria-label="What is in this course" class="specs" role="list">
+<div class="spec" role="listitem"><span class="num">9</span><span class="what">lessons in 2 chapters</span></div>
+<div class="spec" role="listitem"><span class="num">76</span><span class="what">animations, including one for every worked example</span></div>
+<div class="spec" role="listitem"><span class="num">27</span><span class="what">worked examples, solved line by line</span></div>
+<div class="spec" role="listitem"><span class="num">70</span><span class="what">practice and test sums, each with a full solution</span></div>
+</div>
+<p class="eyebrow signs-h">The signs at a glance</p>
+<div class="table-box"><table>
+<thead><tr><th scope="col"></th><th scope="col">Minus-sign form, used in physics books and as the main form here</th><th scope="col">Plus-sign form, used by D-Wave and most optimization papers</th></tr></thead>
+<tbody>
+<tr><th scope="row">The energy</th><td class="mth">E = −Σ<sub>i&lt;j</sub> J<sub>ij</sub> s<sub>i</sub> s<sub>j</sub> − Σ<sub>i</sub> h<sub>i</sub> s<sub>i</sub></td><td class="mth">E′ = Σ<sub>i</sub> h′<sub>i</sub> s<sub>i</sub> + Σ<sub>i&lt;j</sub> J′<sub>ij</sub> s<sub>i</sub> s<sub>j</sub></td></tr>
+<tr><th scope="row">A pair that likes to agree</th><td class="mth">J<sub>ij</sub> &gt; 0</td><td class="mth">J′<sub>ij</sub> &lt; 0</td></tr>
+<tr><th scope="row">A pair that likes to disagree</th><td class="mth">J<sub>ij</sub> &lt; 0</td><td class="mth">J′<sub>ij</sub> &gt; 0</td></tr>
+<tr><th scope="row">A spin that likes to point up</th><td class="mth">h<sub>i</sub> &gt; 0</td><td class="mth">h′<sub>i</sub> &lt; 0</td></tr>
+<tr><th scope="row">The same model when</th><td class="mth" colspan="2">J′<sub>ij</sub> = −J<sub>ij</sub> &nbsp;and&nbsp; h′<sub>i</sub> = −h<sub>i</sub>, which makes E′ = E for every arrangement &nbsp;(derived in <a href="concepts-5.html">Lesson I5</a>)</td></tr>
+</tbody>
+</table></div>
+<div class="howto">
+<p><strong>How to use this course</strong></p>
+<ol>
+<li>Go in order. Every lesson lists what it needs first, and the only maths it assumes is multiplying and adding signed numbers.</li>
+<li>Every lesson has the same parts in the same order. The idea in plain words and the main animation, what you need, the goal, the derivation on the board, the result, worked examples, practice sums and a remember box.</li>
+<li>Animations move on one step each time you press an arrow. In a worked example, use the arrows to go one line at a time, and the matching line of the working lights up below.</li>
+<li>Try each practice sum on paper before you open its solution. Each chapter ends with a test and a short story from history.</li>
+</ol>
+</div><ol class="toc"><li class="heads">Chapter 1 · The Ising model</li><li><i>I1</i><a href="concepts-1.html">Spins, and why the energy has a minus sign</a></li><li><i>I2</i><a href="concepts-2.html">A spin in a field</a></li><li><i>I3</i><a href="concepts-3.html">The full Ising energy</a></li><li><i>I4</i><a href="concepts-4.html">Frustration, and why the lowest energy is hard to find</a></li><li><i>I5</i><a href="concepts-5.html">The plus-sign form, as D-Wave writes it</a></li><li><i></i><a href="concepts-6.html">A row that never switches, and a sheet that does</a></li><li class="heads">Chapter 2 · QUBO</li><li><i>Q1</i><a href="concepts-7.html">Bits, and the QUBO energy</a></li><li><i>Q2</i><a href="concepts-8.html">Turning Ising into QUBO, and back</a></li><li><i>Q3</i><a href="concepts-9.html">Writing real problems as QUBO and Ising</a></li><li><i>Q4</i><a href="concepts-10.html">Finding the lowest energy</a></li><li><i></i><a href="concepts-11.html">From magnets to machines that hunt for low energy</a></li><li class="heads">After the course</li><li><i></i><a href="concepts-12.html">Where this goes next</a></li><li class="heads">Reference</li><li><i></i><a href="concepts-13.html">How the story unfolded</a></li><li><i></i><a href="concepts-14.html">Words used in this course</a></li><li><i></i><a href="concepts-15.html">Sources</a></li></ol>
 <h2 class="sec" id="tools"><span class="num">2</span>Maths you need first</h2>
-<p class="kicker">Comes with the maths</p>
+<ol class="toc"><li><i></i><a href="tools.html#lesson-i1-spins-and-why-the-energy-has-a-minus-sign">Lesson I1 · Spins, and why the energy has a minus sign</a></li><li><i></i><a href="tools.html#lesson-i2-a-spin-in-a-field">Lesson I2 · A spin in a field</a></li><li><i></i><a href="tools.html#lesson-i3-the-full-ising-energy">Lesson I3 · The full Ising energy</a></li><li><i></i><a href="tools.html#lesson-i4-frustration-and-why-the-lowest-energy-is-hard-to-find">Lesson I4 · Frustration, and why the lowest energy is hard to find</a></li><li><i></i><a href="tools.html#lesson-i5-the-plus-sign-form-as-d-wave-writes-it">Lesson I5 · The plus-sign form, as D-Wave writes it</a></li><li><i></i><a href="tools.html#lesson-q1-bits-and-the-qubo-energy">Lesson Q1 · Bits, and the QUBO energy</a></li><li><i></i><a href="tools.html#lesson-q2-turning-ising-into-qubo-and-back">Lesson Q2 · Turning Ising into QUBO, and back</a></li><li><i></i><a href="tools.html#lesson-q3-writing-real-problems-as-qubo-and-ising">Lesson Q3 · Writing real problems as QUBO and Ising</a></li><li><i></i><a href="tools.html#lesson-q4-finding-the-lowest-energy">Lesson Q4 · Finding the lowest energy</a></li></ol>
 <h2 class="sec" id="maths"><span class="num">3</span>The maths</h2>
-<p class="kicker">Planned, not written yet</p><ol class="toc"><li class="todo"><i></i><span>the Ising energy formula in both sign conventions</span></li><li class="todo"><i></i><span>the QUBO form</span></li><li class="todo"><i></i><span>converting one into the other</span></li><li class="todo"><i></i><span>worked problems</span></li></ol>
+<ol class="toc"><li><i>1</i><a href="maths-1.html">Deriving E = −J s₁ s₂</a></li><li><i>2</i><a href="maths-2.html">Deriving E = −h s, and the energy of two spins</a></li><li><i>3</i><a href="maths-3.html">Deriving the energy of many spins, and the flip rule</a></li><li><i>4</i><a href="maths-4.html">Deriving the flip-all symmetry, the odd-loop rule and the 2ᴺ count</a></li><li><i>5</i><a href="maths-5.html">Deriving the plus-sign form from the minus-sign form</a></li><li><i>6</i><a href="maths-6.html">Deriving E(x) = Σ Q<sub>ii</sub>x<sub>i</sub> + Σ Q<sub>ij</sub>x<sub>i</sub>x<sub>j</sub> = x<sup>T</sup>Qx</a></li><li><i>7</i><a href="maths-7.html">Deriving the conversion, both ways</a></li><li><i>8</i><a href="maths-8.html">Deriving three problem energies</a></li><li><i>9</i><a href="maths-9.html">Deriving the greedy rule and the annealing rule</a></li></ol>
 <h2 class="sec" id="examples"><span class="num">4</span>Worked examples</h2>
-<p class="kicker">Comes with the maths</p>
+<ol class="toc"><li><i>1</i><a href="examples-1.html">Spins, and why the energy has a minus sign</a></li><li><i>2</i><a href="examples-2.html">A spin in a field</a></li><li><i>3</i><a href="examples-3.html">The full Ising energy</a></li><li><i>4</i><a href="examples-4.html">Frustration, and why the lowest energy is hard to find</a></li><li><i>5</i><a href="examples-5.html">The plus-sign form, as D-Wave writes it</a></li><li><i>6</i><a href="examples-6.html">Bits, and the QUBO energy</a></li><li><i>7</i><a href="examples-7.html">Turning Ising into QUBO, and back</a></li><li><i>8</i><a href="examples-8.html">Writing real problems as QUBO and Ising</a></li><li><i>9</i><a href="examples-9.html">Finding the lowest energy</a></li></ol>
 <h2 class="sec" id="practice"><span class="num">5</span>Practice</h2>
-<p class="kicker">Comes with the maths</p>
+<ol class="toc"><li><i>1</i><a href="practice-1.html">Spins, and why the energy has a minus sign</a></li><li><i>2</i><a href="practice-2.html">A spin in a field</a></li><li><i>3</i><a href="practice-3.html">The full Ising energy</a></li><li><i>4</i><a href="practice-4.html">Frustration, and why the lowest energy is hard to find</a></li><li><i>5</i><a href="practice-5.html">The plus-sign form, as D-Wave writes it</a></li><li><i>6</i><a href="practice-6.html">Bits, and the QUBO energy</a></li><li><i>7</i><a href="practice-7.html">Turning Ising into QUBO, and back</a></li><li><i>8</i><a href="practice-8.html">Writing real problems as QUBO and Ising</a></li><li><i>9</i><a href="practice-9.html">Finding the lowest energy</a></li></ol>
 
 </article></div></div>
 </div>
@@ -46,6 +74,6 @@
 <div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
 </footer>
 </div>
-<script src="../../theme/site.js?v=bb04fbe3"></script>
+<script src="../../theme/site.js?v=81df8e69"></script>
 </body>
 </html>

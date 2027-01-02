@@ -77,7 +77,7 @@ var Scenes = {};   // each file in scenes/ adds its own scene here
       put(ghost, text);
       line.parentNode.appendChild(ghost);
     });
-    if (scene.meet) scene.meet(line);        // a drawing with knobs writes into the line while the reader turns them
+    if (scene.meet) scene.meet(line, jump);  // a drawing with knobs writes into the line while the reader turns them, and may ask for a step
     // everything in the figure that can come into view during a step (the shapes inside a puppet cannot)
     var parts = [].filter.call(fig.querySelectorAll('*'), function (el) { return !el.closest('svg'); });
     box.parentNode.insertBefore(player, box.nextSibling);
@@ -131,6 +131,11 @@ var Scenes = {};   // each file in scenes/ adds its own scene here
       if (at === 0) return;
       at -= 1;                               // while a step is playing this is the stop it started from
       rest();
+    }
+    function jump(to) {                      // straight to a step further on or further back, and then that step plays
+      at = Math.max(0, to - 1);
+      rest();
+      if (to > 0) stepOn();
     }
 
     on.addEventListener('click', stepOn);

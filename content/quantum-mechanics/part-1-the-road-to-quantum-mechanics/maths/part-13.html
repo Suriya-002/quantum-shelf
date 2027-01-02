@@ -1,0 +1,85 @@
+---
+title: Deriving s = hf
+lesson: Why the energy steps must be hf
+drawings: blackbody/kit blackbody/l13
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip big"><span><i>s</i> = <i>h</i> × <i>f</i></span></div>
+<p>with h a fixed number (Lesson 18 measures it, h = 6.626 × 10⁻³⁴ J·s)</p>
+<p class="label">On the board</p>
+<p>We start from the measured stretching rule (Lesson 2), the master formula (Lesson 7) and the ladder average (Lesson 10).</p>
+<h2 class="heads">Part A · What the measured glow says about one wave</h2>
+<h2>Step 1 · Write down the stretching rule</h2>
+<p>Lesson 2 showed that the glow at every temperature is one fixed shape, stretched. Heat the box from T to 2T and every frequency on the curve doubles, while every height grows 2³ = 8 times. In symbols, the curve is T³ times a fixed shape F that only looks at the ratio f ÷ T.</p>
+<div class="slip" id="r-1"><span><i>u</i>(<i>f</i>, <i>T</i>) = <i>T</i><sup>3</sup> × <i>F</i><span class="br">(</span><span class="fr"><span><i>f</i></span><span><i>T</i></span></span><span class="br">)</span></span><b>(1)</b></div>
+<p>F is just a name for the fixed shape. All we use is that it depends on f and T only through f ÷ T.</p>
+<figure data-drawing="fig-L13-s1" id="fig-L13-s1"><p class="fig-tag">Picture for step 1</p>
+<svg viewBox="0 0 680 262" role="img" aria-label="The measured glow at 1000 kelvin is stretched two times sideways and eight times upward, and it lands exactly on the measured glow at 2000 kelvin."><g id="L13s1-g"></g></svg><div class="live"><b id="L13s1-r1"></b> <span id="L13s1-r2"></span> </div>
+<ol class="script" hidden><li><b>The measured glow at 1,000 K and at 2,000 K.</b> The hotter curve is taller and sits further right.</li><li><b>Stretch the 1,000 K curve sideways by 2.</b> Every frequency doubles, so the peak moves from 59 THz to 118 THz.</li><li><b>Now stretch it upward by 2³ = 8.</b> It lands exactly on the 2,000 K curve.</li><li><b>Same shape, stretched. That is the stretching rule, u(f, T) = T³ × F(f/T).</b> Doubling T doubles every frequency and multiplies every height by 8.</li></ol>
+</figure>
+<h2>Step 2 · Turn the master formula around</h2>
+<p>Lesson 7 gave u = (8πf² ÷ c³) × ⟨E⟩. Multiply both sides by c³, then divide both sides by 8πf², to get ⟨E⟩ by itself.</p>
+<div class="slip odd" id="r-2"><span>⟨<i>E</i>⟩ = <span class="fr"><span><i>c</i><sup>3</sup> × <i>u</i></span><span>8π<i>f</i><sup>2</sup></span></span></span><b>(2)</b></div>
+<h2>Step 3 · Put (1) into (2), then divide by f</h2>
+<p>Replace u in (2) with T³ × F(f/T).</p>
+<div class="slip"><span>⟨<i>E</i>⟩ = <span class="fr"><span><i>c</i><sup>3</sup> × <i>T</i><sup>3</sup> × <i>F</i>(<i>f</i>/<i>T</i>)</span><span>8π<i>f</i><sup>2</sup></span></span></span></div>
+<p>Now divide both sides by f. On the right, f² × f = f³.</p>
+<div class="slip odd" id="r-3"><span><span class="fr"><span>⟨<i>E</i>⟩</span><span><i>f</i></span></span> = <span class="fr"><span><i>c</i><sup>3</sup></span><span>8π</span></span> × <span class="br">(</span><span class="fr"><span><i>T</i></span><span><i>f</i></span></span><span class="br">)</span><sup>3</sup> × <i>F</i><span class="br">(</span><span class="fr"><span><i>f</i></span><span><i>T</i></span></span><span class="br">)</span></span><b>(3)</b></div>
+<p>Look at each piece on the right. c³ ÷ 8π is a fixed number. (T ÷ f)³ is 1 ÷ (f ÷ T)³, so it only depends on the ratio f ÷ T. F(f/T) only depends on f ÷ T too. So the whole right side depends only on f ÷ T.</p>
+<h2>Step 4 · Read off the rule</h2>
+<p>If f ÷ T stays the same, then ⟨E⟩ ÷ f stays the same. Multiply both f and T by the same number m. The ratio f ÷ T doesn't change, so ⟨E⟩ ÷ f doesn't change. f got m times bigger, so ⟨E⟩ must too, to keep ⟨E⟩ ÷ f the same.</p>
+<div class="slip" id="r-4"><span><i>f</i> → <i>m</i> × <i>f</i>&nbsp; and &nbsp;<i>T</i> → <i>m</i> × <i>T</i>&nbsp;&nbsp; give &nbsp;&nbsp;⟨<i>E</i>⟩ → <i>m</i> × ⟨<i>E</i>⟩</span><b>(4)</b></div>
+<p class="chk"><b>Check with numbers.</b> A 30 THz wave in a 1,000 K box and a 60 THz wave in a 2,000 K box have the same f ÷ T, 0.03 THz per kelvin. So the second wave must hold exactly twice the average energy of the first.</p>
+<h2 class="heads">Part B · What the ladder says</h2>
+<h2>Step 5 · The ladder average</h2>
+<p>Suppose each wave's energy comes on a ladder with rungs s apart, so it can hold 0, s, 2s, 3s and so on. Lesson 10 worked out its average at temperature T.</p>
+<div class="slip odd" id="r-5"><span>⟨<i>E</i>⟩ = <span class="fr"><span><i>s</i></span><span>e<sup><i>s</i>/<i>kT</i></sup> − 1</span></span></span><b>(5)</b></div>
+<h2>Step 6 · The ladder belongs to the wave</h2>
+<p>The rungs are the energies this wave is able to hold. That is a property of the wave itself. A hotter box kicks the wave harder, so the wave climbs higher on its ladder, but the kicks don't move the rungs. So the step can depend on the wave's frequency f, but not on the temperature T. We write it s(f), said "s of f", the step of a wave of frequency f.</p>
+<h2>Step 7 · Taller steps always give a smaller average</h2>
+<p>Keep the temperature fixed and make the step taller. The first rung gets harder to reach, so the wave spends more of its time on the floor and its average drops. With (5), a step of 0.5 kT gives an average of 0.77 kT, a step of kT gives 0.58 kT, 2 kT gives 0.31 kT and 4 kT gives 0.075 kT. The average always falls as the step grows, and the doubt box at the end of this lesson proves it.</p>
+<p>So at one temperature, one average goes with exactly one step. If two ladders at the same temperature give the same average, their steps must be equal.</p>
+<figure data-drawing="fig-L13-s7" id="fig-L13-s7"><p class="fig-tag">Picture for step 7</p>
+<svg viewBox="0 0 680 262" role="img" aria-label="A curve of the ladder average against the step size, both measured in kT. The curve starts at 1 and falls toward 0. A small ladder on the right shows the rungs and the average for the chosen step."><g id="L13s7-g"></g></svg><div class="ctrl"><label for="L13s7-s">Step</label><input id="L13s7-s" max="6" min="0.1" step="0.1" type="range" value="1"/><output for="L13s7-s" id="L13s7-so">1.0 kT</output></div><div class="live"><b id="L13s7-r1"></b> <span id="L13s7-r2"></span> </div>
+<ol class="script" hidden><li>A curve of the ladder average against the step size, both measured in kT. The curve starts at 1 and falls toward 0. <b>A step of 0.3 kT gives an average of 0.86 kT.</b> Taller steps always give a smaller average, so one average goes with exactly one step.</li><li>A small ladder on the right shows the rungs and the average for the chosen step. <b>A step of 1.0 kT gives an average of 0.58 kT.</b> Taller steps always give a smaller average, so one average goes with exactly one step.</li><li><b>A step of 2.5 kT gives an average of 0.22 kT.</b> Taller steps always give a smaller average, so one average goes with exactly one step.</li><li><b>A step of 6.0 kT gives an average of 0.015 kT.</b> Taller steps always give a smaller average, so one average goes with exactly one step.</li></ol>
+</figure>
+<h2>Step 8 · Double f and T together</h2>
+<p>Take a wave of frequency f in a box at temperature T. By (5) its average is s(f) ÷ (e<sup>s(f)/kT</sup> − 1). Now take a wave of frequency 2f in a box at 2T. Its average is s(2f) ÷ (e<sup>s(2f)/2kT</sup> − 1). The rule (4) with m = 2 says the second must be exactly twice the first.</p>
+<div class="slip" id="r-6"><span><span class="fr"><span><i>s</i>(2<i>f</i>)</span><span>e<sup><i>s</i>(2<i>f</i>)/2<i>kT</i></sup> − 1</span></span> = 2 × <span class="fr"><span><i>s</i>(<i>f</i>)</span><span>e<sup><i>s</i>(<i>f</i>)/<i>kT</i></sup> − 1</span></span></span><b>(6)</b></div>
+<p>Call half of the big step q, so s(2f) = 2q. On the left, s(2f) ÷ 2kT becomes q ÷ kT, and the top becomes 2q. Then cancel the 2 on both sides.</p>
+<div class="slip odd"><span><span class="fr"><span><i>q</i></span><span>e<sup><i>q</i>/<i>kT</i></sup> − 1</span></span> = <span class="fr"><span><i>s</i>(<i>f</i>)</span><span>e<sup><i>s</i>(<i>f</i>)/<i>kT</i></sup> − 1</span></span></span></div>
+<p>Both sides are now ladder averages at the same temperature T, one with step q and one with step s(f). Step 7 says equal averages need equal steps. So q = s(f), and the big step is twice the small one.</p>
+<div class="slip" id="r-7"><span><i>s</i>(2<i>f</i>) = 2 × <i>s</i>(<i>f</i>)</span><b>(7)</b></div>
+<figure data-drawing="fig-L13-s8" id="fig-L13-s8"><p class="fig-tag">Picture for step 8</p>
+<svg viewBox="0 0 680 280" role="img" aria-label="Two ladders on one energy scale. The left wave, frequency f in a box at T, has a step of 1.2 kT. The right wave, frequency 2f in a box at 2T, must hold twice the left wave's average. Keeping the same step gives too much. Doubling the step gives exactly twice."><g id="L13s8-g"></g></svg><div class="live"><b id="L13s8-r1"></b> <span id="L13s8-r2"></span> </div>
+<ol class="script" hidden><li><b>A wave of frequency f in a box at temperature T.</b> Say its step is 1.2 kT. Then it holds 0.517 kT on average (Lesson 10).</li><li><b>Now a wave of frequency 2f in a box at 2T.</b> The rule (4) says it must hold exactly twice as much, 2 × 0.517 = 1.03 kT.</li><li><b>Try the same step, 1.2 kT, on the right.</b> In a box twice as hot, that step is only 0.6 of a kick, so the average is 1.46 kT. Too much.</li><li><b>Try a step twice as tall, 2.4 kT.</b> That is 1.2 of the hotter box’s kick, just like the left, so the average is 2 × 0.517 = 1.03 kT. Exactly twice ✔</li><li><b>Only the doubled step works, because the ladder average falls as the step grows.</b> So s(2f) = 2 × s(f). Measured in each box’s own kT, the two ladders look the same.</li></ol>
+</figure>
+<h2>Step 9 · Any factor, not just 2</h2>
+<p>Nothing was special about 2. Use the rule (4) with any number m, 3 or 10 or 0.5, and the same steps give the same result.</p>
+<div class="slip odd" id="r-8"><span><i>s</i>(<i>m</i> × <i>f</i>) = <i>m</i> × <i>s</i>(<i>f</i>)</span><b>(8)</b></div>
+<h2>Step 10 · So the step is proportional to f</h2>
+<p>Take the wave that wiggles once a second, f = 1 Hz. By (8), a wave of frequency f has f times its step, with f counted in hertz. So the step grows by the same amount for every extra hertz. Call that step per hertz h. Then the step is h × f, and h is in J·s (joules per hertz).</p>
+<div class="slip big" id="r-9"><span><i>s</i> = <i>h</i> × <i>f</i></span><b>(9)</b></div>
+<p>h is one fixed number, the same for every wave. It is called Planck's constant. Lesson 18 finds it from measurements, h = 6.626 × 10⁻³⁴ J·s.</p>
+<p class="chk"><b>Check with numbers.</b> A 2 Hz wave has step 2h, and a 600 THz wave has step 6 × 10¹⁴ × h = 3.98 × 10⁻¹⁹ J.</p>
+<h2>Step 11 · Check that it works</h2>
+<p>Put s = hf into (5), then divide by f.</p>
+<div class="slip odd" id="r-10"><span><span class="fr"><span>⟨<i>E</i>⟩</span><span><i>f</i></span></span> = <span class="fr"><span><i>h</i></span><span>e<sup><i>hf</i>/<i>kT</i></sup> − 1</span></span></span><b>(10)</b></div>
+<p>The right side depends only on f ÷ T, exactly as Step 4 demands. ✔ The classical answer is the case of steps so tiny that h might as well be 0. That gives kT (Lesson 11) and the catastrophe (Lesson 12). Measurements say h is small but not zero.</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip odd big"><span><i>s</i> = <i>h</i><i>f</i>,&nbsp;&nbsp; <i>h</i> = 6.626 × 10<sup>−34</sup> J·s</span></div>
+<p>A wave of frequency f can only hold the energies 0, hf, 2hf, 3hf and so on. The value of h is measured in Lesson 18.</p>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>s</i></td><td>the step of a wave's energy ladder</td><td>J</td></tr>
+<tr><td><i>h</i></td><td>Planck's constant, 6.626 × 10⁻³⁴</td><td>J·s</td></tr>
+<tr><td><i>f</i></td><td>the wave's frequency</td><td>Hz</td></tr>
+<tr><td>⟨<i>E</i>⟩</td><td>the wave's average energy</td><td>J</td></tr>
+<tr><td><i>kT</i></td><td>the size of a heat kick at temperature T</td><td>J</td></tr>
+</tbody>
+</table></div>
+</aside>

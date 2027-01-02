@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BB84 quantum key distribution · Quantum Computing 101 · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+<link rel="stylesheet" href="../../theme/room.css?v=02fbff07">
+</head>
+<body data-root="../../" data-lesson="Quantum Computing 101, Step 40: BB84 quantum key distribution" data-path="basics/quantum-computing-101/concepts-34.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Basics</a><span aria-hidden="true">›</span><a href="index.html">Quantum Computing 101</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Quantum Computing 101</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · The big picture</li><li><a href="concepts-1.html"><i>0</i>The whole machine at a glance</a></li><li><a href="concepts-2.html"><i>1</i>Bits, and problems too big for them</a></li><li><a href="concepts-3.html"><i>2</i>Where quantum computers help, and the myths</a></li><li><a href="concepts-4.html"><i>3</i>A short history</a></li><li class="heads">Part 2 · <a href="tools.html">The maths you need, gently</a></li><li class="heads">Part 3 · One qubit</li><li><a href="concepts-5.html"><i>11</i>What a qubit is</a></li><li><a href="concepts-6.html"><i>12</i>Measurement and the Born rule</a></li><li><a href="concepts-7.html"><i>13</i>Global phase and relative phase</a></li><li><a href="concepts-8.html"><i>14</i>The Bloch sphere</a></li><li><a href="concepts-9.html"><i>15</i>Measuring in other bases</a></li><li class="heads">Part 4 · Gates on one qubit</li><li><a href="concepts-10.html"><i>16</i>What a gate is</a></li><li><a href="concepts-11.html"><i>17</i>The Pauli gates X, Y and Z</a></li><li><a href="concepts-12.html"><i>18</i>The Hadamard gate</a></li><li><a href="concepts-13.html"><i>19</i>The S and T gates</a></li><li><a href="concepts-14.html"><i>20</i>Rotations by any angle: RX, RY, RZ and U</a></li><li><a href="concepts-15.html"><i>21</i>Chaining gates</a></li><li class="heads">Part 5 · Many qubits</li><li><a href="concepts-16.html"><i>22</i>n qubits need 2ⁿ numbers</a></li><li><a href="concepts-17.html"><i>23</i>Writing multi-qubit states, and qubit order</a></li><li><a href="concepts-18.html"><i>24</i>Product states and entangled states</a></li><li><a href="concepts-19.html"><i>25</i>Two-qubit gates: CNOT, CZ, SWAP and controlled-U</a></li><li><a href="concepts-20.html"><i>26</i>Three-qubit gates: Toffoli, Fredkin and a reversible AND</a></li><li><a href="concepts-21.html"><i>27</i>The Bell states</a></li><li><a href="concepts-22.html"><i>28</i>What entanglement can and can't do</a></li><li class="heads">Part 6 · The rules that make it work</li><li><a href="concepts-23.html"><i>29</i>Interference</a></li><li><a href="concepts-24.html"><i>30</i>Phase kickback</a></li><li><a href="concepts-25.html"><i>31</i>No-cloning</a></li><li><a href="concepts-26.html"><i>32</i>Why superposition alone isn't a speedup</a></li><li><a href="concepts-27.html"><i>33</i>Reversibility, ancillas and uncomputing</a></li><li class="heads">Part 7 · Circuits</li><li><a href="concepts-28.html"><i>34</i>Reading a circuit diagram</a></li><li><a href="concepts-29.html"><i>35</i>Universal gate sets</a></li><li><a href="concepts-30.html"><i>36</i>Width, depth, native gates and transpiling</a></li><li><a href="concepts-31.html"><i>37</i>Mid-circuit measurement, reset and feed-forward</a></li><li class="heads">Part 8 · First protocols</li><li><a href="concepts-32.html"><i>38</i>Superdense coding</a></li><li><a href="concepts-33.html"><i>39</i>Teleportation</a></li><li><a href="concepts-34.html" aria-current="true"><i>40</i>BB84 quantum key distribution</a></li><li class="heads">Part 9 · First algorithms</li><li><a href="concepts-35.html"><i>41</i>Oracles</a></li><li><a href="concepts-36.html"><i>42</i>Deutsch's algorithm</a></li><li><a href="concepts-37.html"><i>43</i>The Deutsch–Jozsa algorithm</a></li><li><a href="concepts-38.html"><i>44</i>The Bernstein–Vazirani algorithm</a></li><li class="heads">Part 10 · Real machines</li><li><a href="concepts-39.html"><i>45</i>The kinds of hardware</a></li><li><a href="concepts-40.html"><i>46</i>Noise: T1, T2 and gate errors</a></li><li><a href="concepts-41.html"><i>47</i>NISQ and fault tolerance</a></li><li><a href="concepts-42.html"><i>48</i>The Qiskit workflow: Sampler and Estimator</a></li><li><a href="concepts-43.html"><i>49</i>Reading results</a></li><li class="heads">After the steps</li><li><a href="concepts-44.html"><i>→</i>Where this leads</a></li><li><a href="concepts-45.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-46.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-47.html"><i>↗</i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 40 of 49</span>
+<p class="kicker">Concepts</p>
+<h1>BB84 quantum key distribution</h1>
+<p class="core"><b class="label">Core idea</b>Alice sends single photons, each holding a random bit in a randomly chosen basis, and Bob measures each in a random basis. They keep only the bits where their bases matched. An eavesdropper can't copy the photons, and measuring them introduces errors, about 25% of the kept bits, which Alice and Bob catch by comparing a sample.</p>
+<div class="prose">
+<p>For each photon, Alice picks a random bit and a random basis. In the Z basis, 0 and 1 are sent as |0⟩ and |1⟩, drawn here as vertical and horizontal polarization. In the X basis they're sent as |+⟩ and |−⟩, the two diagonals. Bob doesn't know her choice, so he picks his own basis at random and measures.</p>
+<p>When their bases match, Bob gets Alice's bit exactly. When they differ, his result is a coin flip (<a href="concepts-9.html">step 15</a>). Afterwards they compare their basis choices in public, never the bits, and keep only the rounds where the bases matched, about half. This is called <strong>sifting</strong>, and the kept bits are the raw key.</p>
+<p>Now suppose Eve intercepts each photon, measures it and sends on what she saw. She doesn't know Alice's basis either, so she guesses wrong half the time, and then the photon she sends on is in the wrong basis. In those rounds Bob's result is random. Overall, a quarter of the kept bits come out wrong. Alice and Bob compare a random sample of kept bits in public: if too many disagree, they throw the key away. If not, they correct the few errors and shrink the key to squeeze out anything Eve might know, and use the rest to encrypt.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does BB84 need a quantum computer?</p><p>No. It needs only single photons prepared and measured one at a time, with no entangling gates. Commercial systems have existed since the 2000s.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why exactly 25%?</p><p>Eve picks the wrong basis half the time, and when she does, Bob's result is wrong half the time: 0.5 × 0.5 = 0.25.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the channel is noisy anyway?</p><p>Alice and Bob can't tell noise from Eve, so they treat every error as possible eavesdropping. Proofs show that a secure key can still be distilled as long as the error rate stays below about 11%. Real devices can also leak information in sneakier ways, such as through detector flaws, which is an active area of security research.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>About half of the photons survive sifting. With Eve listening, about 25% of the kept bits disagree; without her, only the channel's own small error rate remains, and BB84 can make a secure key below about 11%.</p></aside>
+<figure data-drawing="fig-40" data-scene="room" id="fig-40"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="view" data-label="A 3D scene with Alice on the left and Bob on the right. Photons fly between them, each with an arrow showing its polarization: vertical or horizontal for the Z basis, diagonal for the X basis. Eve can be switched on in the middle." id="f40-s"></div><div class="readout" id="f40-ro"></div></div></div></div></div><div class="ctrl">
+
+<button aria-pressed="false" data-act="eve" type="button">Eve listening: off</button><button data-act="send" type="button">Send 20 photons</button><button data-act="clear" type="button">Clear</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>No eavesdropper. Alice sends photons one at a time.</li><li>Photon 1: Alice sent 1 in Z, Bob measured in Z and got 1. Bases match: keep it.</li><li>Photon 2: Alice sent 0 in X, Bob measured in X and got 0. Bases match: keep it.</li><li>Photon 3: Alice sent 1 in Z, Bob measured in Z and got 1. Bases match: keep it.</li><li>Photon 4: Alice sent 0 in X, Bob measured in Z and got 0. Bases differ: throw it away.</li><li>Now 20 more, quickly. Kept 13 of 24 bits. With no eavesdropper, every kept bit matches.</li><li>Now Eve listens in, measuring and re-sending every photon.</li><li>Photon 1: Alice sent 1 in X, Bob measured in Z and got 1. Bases differ: throw it away.</li><li>Photon 2: Alice sent 0 in X, Bob measured in X and got 0. Bases match: keep it.</li><li>Photon 3: Alice sent 1 in Z, Bob measured in Z and got 0. Bases match, but the bit is wrong: Eve disturbed it.</li><li>And 30 more. Kept 13 of 33 bits. With Eve listening, 3 of the kept bits are wrong, close to a quarter.</li><li>Worked example: eight photons, no eavesdropper.</li><li>Photon 1: Alice sent 1 in Z, Bob measured in Z and got 1. Bases match: keep it.</li><li>Photon 2: Alice sent 0 in X, Bob measured in Z and got 1. Bases differ: throw it away.</li><li>Photon 3: Alice sent 1 in X, Bob measured in X and got 1. Bases match: keep it.</li><li>Photon 4: Alice sent 1 in Z, Bob measured in X and got 0. Bases differ: throw it away.</li><li>Photon 5: Alice sent 0 in Z, Bob measured in Z and got 0. Bases match: keep it.</li><li>Photon 6: Alice sent 0 in X, Bob measured in X and got 0. Bases match: keep it.</li><li>Photon 7: Alice sent 1 in Z, Bob measured in X and got 1. Bases differ: throw it away.</li><li>Photon 8: Alice sent 0 in X, Bob measured in X and got 0. Bases match: keep it.</li><li>The bases matched in rounds 1, 3, 5, 6 and 8. The key is Alice’s bits there: 11000.</li></ol><p class="drag-hint">Drag the scene to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> Each photon carries its polarization arrow from Alice to Bob, and Bob's measuring box turns to his chosen basis. Rows where the bases match are kept, shown in green. With Eve switched on, she measures and re-sends every photon in her own random basis, and the error rate among kept bits climbs towards 25%.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Eight photons, with no eavesdropper.</p>
+<div class="tbl"><table class="mini">
+<thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead>
+<tbody>
+<tr><th>Alice's bit</th><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><th>Alice's basis</th><td>Z</td><td>X</td><td>X</td><td>Z</td><td>Z</td><td>X</td><td>Z</td><td>X</td></tr>
+<tr><th>Bob's basis</th><td>Z</td><td>Z</td><td>X</td><td>X</td><td>Z</td><td>X</td><td>X</td><td>X</td></tr>
+<tr><th>Keep?</th><td>yes</td><td>no</td><td>yes</td><td>no</td><td>yes</td><td>yes</td><td>no</td><td>yes</td></tr>
+</tbody>
+</table></div>
+<ol>
+<li>The bases match in rounds 1, 3, 5, 6 and 8, so Bob's bits there equal Alice's.</li>
+<li>The shared key is Alice's bits in those rounds: <span class="eq">1, 1, 0, 0, 0 → 11000</span></li>
+<li>Rounds 2, 4 and 7 are thrown away: Bob's results there were coin flips.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>Alice and Bob keep 1,000 bits and compare 200 of them. 52 disagree. What should they do?</p><details><summary class="tag">Show answer</summary><p>52 ÷ 200 = 26%, close to the 25% an intercepting eavesdropper causes and far above 11%. Throw the key away.</p></details></li>
+<li><p>Why do they compare bases in public but not bits?</p><details><summary class="tag">Show answer</summary><p>Knowing the bases doesn't reveal the bits, so it's safe to share. The bits themselves are the secret.</p></details></li>
+</ol>
+</div>
+<div class="recap">
+<p class="label">Let me get this straight</p>
+<ol>
+<li>Superdense coding: with a shared Bell pair, one qubit carries two bits.</li>
+<li>Teleportation: a Bell pair plus two ordinary bits moves an unknown state. The original is destroyed, and nothing beats light.</li>
+<li>BB84: random bases, keep the matches, check a sample. An eavesdropper causes about 25% errors and is caught.</li>
+</ol>
+</div>
+<div class="pager"><a class="btn slab" href="concepts-33.html">Step 39: Teleportation</a><a class="btn go slab" href="concepts-35.html">Step 41: Oracles <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+<script src="../../theme/scenes/room.js?v=e849ef6f"></script>
+<script src="../../theme/drawings/qc101/kit.js?v=f339a227"></script>
+<script src="../../theme/drawings/qc101/fig-40.js?v=95a4dad1"></script>
+</body>
+</html>

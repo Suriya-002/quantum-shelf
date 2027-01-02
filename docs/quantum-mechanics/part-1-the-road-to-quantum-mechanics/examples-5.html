@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked examples, part 5 · Part 1, the road to quantum mechanics · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum mechanics</a><span aria-hidden="true">›</span><a href="index.html">Part 1, the road to quantum mechanics</a><span aria-hidden="true">›</span><span>Worked examples</span></nav><p class="title">Part 1, the road to quantum mechanics</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Examples in part 5</p><ol><li><a href="#example-1"><i>1</i>One hump each way in a flat box</a></li><li><a href="#example-2"><i>2</i>Three patterns that share a frequency</a></li><li><a href="#example-3"><i>3</i>A pattern with big numbers</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html" aria-current="page"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 5 of 19</span>
+<p class="kicker">Worked examples</p>
+<h1>Which waves fit in a real box?</h1>
+<h2 id="example-1"><i>Worked example 1</i><span>One hump each way in a flat box</span></h2>
+<p class="given"><span class="gk">Given</span> a flat square box 1 m on each side holding the pattern n<sub>x</sub> = 1, n<sub>y</sub> = 1. <span class="gk">Find</span> its frequency and its wavelength.</p>
+<figure data-scene="drawing" data-drawing="fig-L5-e1" id="fig-L5-e1"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 280" role="img" aria-label="A 1 meter square box holds one big hump. On a grid of whole numbers, an arrow from the corner to the dot (1, 1) has length square root of 2. The frequency comes out as 212 megahertz, and the wavelength equals the box's diagonal, 1.414 meters."><g id="L5e1-g"></g></svg></div></div></div></div><div class="live"><b id="L5e1-r1"></b> <span id="L5e1-r2"></span> </div>
+<ol class="script" hidden><li><b>A flat square box, 1 m on each side, holding the pattern (1, 1).</b> Find its frequency and wavelength. Follow the working below.</li><li><b>The rung size is c ÷ 2L = 3.00 × 10⁸ ÷ 2 = 150 MHz.</b> The same rung size as Lesson 4’s box with walls 1 m apart.</li><li><b>The square root part is √(1² + 1²) = √2 = 1.414.</b> That is the length of the arrow from the corner to the dot (1, 1).</li><li><b>f = 150 MHz × 1.414 = 212 MHz.</b> Higher than 150 MHz, because the pattern fits a hump along x and a hump along y.</li><li><b>λ = 2L ÷ √2 = 2 ÷ 1.414 = 1.414 m.</b> That is exactly the length of the box’s diagonal, √2 × 1 m.</li><li><b>Check f × λ = 2.12 × 10⁸ × 1.414 = 3.00 × 10⁸ m/s ✔</b> The answer passes the check from Lesson 3.</li></ol>
+</figure>
+<ol class="work" id="L5-ex1-w">
+<li>The rung size is c ÷ 2L = 3.00 × 10⁸ ÷ (2 × 1) = 1.5 × 10⁸ Hz = 150 MHz.</li>
+<li>The square root part is √(1² + 1²) = √(1 + 1) = √2 = 1.414.</li>
+<li>Multiply, f = 150 MHz × 1.414 = 212 MHz.</li>
+<li>The wavelength is λ = 2L ÷ √2 = 2 ÷ 1.414 = 1.414 m, the same as the box's diagonal.</li>
+<li>Check with Lesson 3, f × λ = 2.12 × 10⁸ × 1.414 = 3.00 × 10⁸ m/s ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> f = 212 MHz and λ = 1.414 m. The waves that make this pattern run at 45°, from corner to corner.</p>
+<h2 id="example-2"><i>Worked example 2</i><span>Three patterns that share a frequency</span></h2>
+<p class="given"><span class="gk">Given</span> a cube 1 m on each side and the pattern (1, 2, 2). <span class="gk">Find</span> its frequency, and which other patterns have the same frequency.</p>
+<figure data-scene="drawing" data-drawing="fig-L5-e2" id="fig-L5-e2"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 300" role="img" aria-label="Three axes in 3D. A path goes 1 along x, 2 along y and 2 along z to the dot (1, 2, 2), and an arrow from the corner to that dot has length 3. Then arrows to (2, 1, 2) and (2, 2, 1) show the same length."><g id="L5e2-g"></g></svg></div></div></div></div><div class="live"><b id="L5e2-r1"></b> <span id="L5e2-r2"></span> </div>
+<ol class="script" hidden><li><b>A cube, 1 m on each side, and the pattern (1, 2, 2).</b> Find its frequency, and which other patterns share it.</li><li><b>1² + 2² + 2² = 1 + 4 + 4 = 9.</b> The path goes 1 along x, 2 along y and 2 along z.</li><li><b>√9 = 3, since 3 × 3 = 9.</b> The arrow from the corner to the dot (1, 2, 2) is 3 long.</li><li><b>f = 150 MHz × 3 = 450 MHz.</b> c ÷ 2L is 150 MHz for a 1 m cube, and λ = 2L ÷ 3 = 0.667 m.</li><li><b>(2, 1, 2) and (2, 2, 1) also give 4 + 1 + 4 = 9 and 4 + 4 + 1 = 9.</b> Same distance, same frequency, 450 MHz. Arrows that point toward you look shorter in a flat drawing, but all three are 3 long.</li></ol>
+</figure>
+<ol class="work" id="L5-ex2-w">
+<li>Square each number and add the squares, 1² + 2² + 2² = 1 + 4 + 4 = 9.</li>
+<li>Take the square root, √9 = 3, because 3 × 3 = 9.</li>
+<li>Multiply by the rung size, f = 150 MHz × 3 = 450 MHz. The wavelength is λ = 2L ÷ 3 = 2 ÷ 3 = 0.667 m.</li>
+<li>Swap the numbers around. (2, 1, 2) gives 4 + 1 + 4 = 9 and (2, 2, 1) gives 4 + 4 + 1 = 9, so they also have f = 450 MHz.</li>
+</ol>
+<p class="answer"><b>Answer</b> f = 450 MHz, shared by (1, 2, 2), (2, 1, 2) and (2, 2, 1). Different patterns can have exactly the same frequency.</p>
+<h2 id="example-3"><i>Worked example 3</i><span>A pattern with big numbers</span></h2>
+<p class="given"><span class="gk">Given</span> a cube 1 m on each side and the pattern (3, 4, 12). <span class="gk">Find</span> its frequency and its wavelength.</p>
+<figure data-scene="drawing" data-drawing="fig-L5-e3" id="fig-L5-e3"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 290" role="img" aria-label="Bars of length 3, 4 and 12 are squared and added to get 169, whose square root is 13. Two right triangles show the same thing in two moves, 3 and 4 make 5, then 5 and 12 make 13. The frequency is 150 megahertz times 13."><g id="L5e3-g"></g></svg></div></div></div></div><div class="live"><b id="L5e3-r1"></b> <span id="L5e3-r2"></span> </div>
+<ol class="script" hidden><li><b>A cube 1 m on each side, and the pattern (3, 4, 12).</b> Find its frequency and wavelength.</li><li><b>3² = 9, 4² = 16 and 12² = 144.</b> Square each of the three numbers.</li><li><b>9 + 16 + 144 = 169, and √169 = 13.</b> 13 × 13 = 169, so the square root is exactly 13.</li><li><b>Two moves, √(3² + 4²) = 5, then √(5² + 12²) = 13.</b> The 5 from the floor becomes the bottom of the second triangle, like the box diagonal in Toolkit A3.</li><li><b>f = 150 MHz × 13 = 1,950 MHz = 1.95 GHz.</b> Big numbers mean many humps, so a high frequency.</li><li><b>λ = 2L ÷ 13 = 0.154 m.</b> Check f × λ = 1.95 × 10⁹ × 0.1538 = 3.00 × 10⁸ m/s ✔</li></ol>
+</figure>
+<ol class="work" id="L5-ex3-w">
+<li>Square each number, 3² = 9, 4² = 16 and 12² = 144.</li>
+<li>Add them, 9 + 16 + 144 = 169, and √169 = 13, because 13 × 13 = 169.</li>
+<li>The same in two moves, like a box diagonal in Toolkit A3. Along the floor √(3² + 4²) = √25 = 5, then up √(5² + 12²) = √169 = 13.</li>
+<li>f = 150 MHz × 13 = 1,950 MHz = 1.95 GHz.</li>
+<li>λ = 2L ÷ 13 = 2 ÷ 13 = 0.154 m, and f × λ = 1.95 × 10⁹ × 0.1538 = 3.00 × 10⁸ m/s ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> f = 1.95 GHz and λ = 0.154 m, about 15 cm.</p>
+<div class="pager"><a class="btn slab" href="maths-5.html">The maths</a><a class="btn go slab" href="practice-5.html">Practice <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 5</p><ul><li><a href="maths-5.html#r-1"><span><i>λ</i><sub>x</sub> = <span class="fr"><span><i>λ</i></span><span>cos <i>θ</i></span></span></span><i>(1)</i></a></li><li><a href="maths-5.html#r-2"><span><i>λ</i><sub>y</sub> = <span class="fr"><span><i>λ</i></span><span>sin <i>θ</i></span></span></span><i>(2)</i></a></li><li><a href="maths-5.html#r-3"><span><i>λ</i><sub>x</sub> = <span class="fr"><span>2<i>L</i></span><span><i>n</i><sub>x</sub></span></span>&nbsp;&nbsp; and &nbsp;&nbsp;<i>λ</i><sub>y</sub> = <span class="fr"><span>2<i>L</i></span><span><i>n</i><sub>y</sub></span></span></span><i>(3)</i></a></li><li><a href="maths-5.html#r-4"><span>cos <i>θ</i> = <span class="fr"><span><i>n</i><sub>x</sub> <i>λ</i></span><span>2<i>L</i></span></span>&nbsp;&nbsp; and &nbsp;&nbsp;sin <i>θ</i> = <span class="fr"><span><i>n</i><sub>y</sub> <i>λ</i></span><span>2<i>L</i></span></span></span><i>(4)</i></a></li><li><a href="maths-5.html#r-5"><span><span class="br">(</span><span class="fr"><span><i>λ</i></span><span>2<i>L</i></span></span><span class="br">)</span>² × (<i>n</i><sub>x</sub>² + <i>n</i><sub>y</sub>²) = 1</span><i>(5)</i></a></li><li><a href="maths-5.html#r-6"><span><i>λ</i> = <span class="fr"><span>2<i>L</i></span><span><span class="sq"><span><i>n</i><sub>x</sub>² + <i>n</i><sub>y</sub>²</span></span></span></span></span><i>(6)</i></a></li><li><a href="maths-5.html#r-7"><span><i>f</i> = <span class="fr"><span><i>c</i></span><span>2<i>L</i></span></span> × <span class="sq"><span><i>n</i><sub>x</sub>² + <i>n</i><sub>y</sub>²</span></span></span><i>(7)</i></a></li><li><a href="maths-5.html#r-8"><span>cos <i>γ</i> = <span class="fr"><span><i>n</i><sub>z</sub> <i>λ</i></span><span>2<i>L</i></span></span></span><i>(8)</i></a></li><li><a href="maths-5.html#r-9"><span><span class="br">(</span><span class="fr"><span><i>λ</i></span><span>2<i>L</i></span></span><span class="br">)</span>² × (<i>n</i><sub>x</sub>² + <i>n</i><sub>y</sub>² + <i>n</i><sub>z</sub>²) = 1</span><i>(9)</i></a></li><li><a href="maths-5.html#r-10"><span><i>λ</i> = <span class="fr"><span>2<i>L</i></span><span><span class="sq"><span><i>n</i><sub>x</sub>² + <i>n</i><sub>y</sub>² + <i>n</i><sub>z</sub>²</span></span></span></span></span><i>(10)</i></a></li><li><a href="maths-5.html#r-11"><span><i>f</i> = <span class="fr"><span><i>c</i></span><span>2<i>L</i></span></span> × <span class="sq"><span><i>n</i><sub>x</sub>² + <i>n</i><sub>y</sub>² + <i>n</i><sub>z</sub>²</span></span></span><i>(11)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+<script src="../../theme/scenes/drawing.js?v=79687939"></script>
+<script src="../../theme/drawings/blackbody/kit.js?v=7ba28200"></script>
+<script src="../../theme/drawings/blackbody/l5.js?v=e35ac1ed"></script>
+</body>
+</html>

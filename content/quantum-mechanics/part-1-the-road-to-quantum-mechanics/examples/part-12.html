@@ -1,0 +1,46 @@
+---
+title: The Rayleigh–Jeans law and the ultraviolet catastrophe
+drawings: blackbody/kit blackbody/l12
+---
+
+<h2>Worked example 1 · Low frequency, where the law works</h2>
+<p class="given"><span class="gk">Given</span> a box at 300 K, and the slice at 1 THz (1 × 10¹² Hz). <span class="gk">Find</span> u(f) from the Rayleigh–Jeans law, and compare it with the measured value, 3.56 × 10⁻²¹ J/(m³·Hz).</p>
+<figure data-drawing="fig-L12-e1" id="fig-L12-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="On the left the sum is built up, kT, then the number of waves per slice, then their product. On the right the two values are marked on the classical and measured curves at 1 terahertz."><g id="L12e1-g"></g></svg><div class="live"><b id="L12e1-r1"></b> <span id="L12e1-r2"></span> </div>
+<ol class="script" hidden><li><b>A box at 300 K, and the slice at 1 THz.</b> Build u(f) = (waves per slice) × kT, then compare it with the measured curve.</li><li><b>kT = 1.381 × 10⁻²³ × 300 = 4.143 × 10⁻²¹ J.</b> This is what classical physics gives each wave, the gold coin on the left.</li><li><b>Waves per slice, 8πf² ÷ c³ = 0.931 per m³ per Hz.</b> 25.13 × 10²⁴ ÷ (2.70 × 10²⁵) = 0.931.</li><li><b>u = 0.931 × 4.143 × 10⁻²¹ = 3.86 × 10⁻²¹ J/(m³·Hz).</b> That is the orange dot on the classical curve at 1 THz.</li><li><b>Measured value 3.56 × 10⁻²¹, so the law is 8% high.</b> 3.86 ÷ 3.56 = 1.08. At low frequency the classical answer is close.</li></ol>
+</figure>
+<ol class="work" id="L12-ex1-w">
+<li>Find kT = 1.381 × 10⁻²³ × 300 = 4.143 × 10⁻²¹ J.</li>
+<li>Count the waves per slice, 8πf² ÷ c³ = 25.13 × (1 × 10¹²)² ÷ (3.00 × 10⁸)³ = 25.13 × 10²⁴ ÷ (2.70 × 10²⁵) = 0.931 waves per m³ per Hz.</li>
+<li>Multiply, u = 0.931 × 4.143 × 10⁻²¹ = 3.86 × 10⁻²¹ J/(m³·Hz).</li>
+<li>Compare, 3.86 ÷ 3.56 = 1.08, so the law is 8% above the measured value.</li>
+</ol>
+<p class="answer"><b>Answer</b> The Rayleigh–Jeans law gives 3.86 × 10⁻²¹ J/(m³·Hz), only 8% above the measured 3.56 × 10⁻²¹. At low frequency the classical answer is close.</p>
+<h2>Worked example 2 · High frequency, where it fails</h2>
+<p class="given"><span class="gk">Given</span> the same box at 300 K, and the slice at 300 THz (near infrared). <span class="gk">Find</span> u(f) from the Rayleigh–Jeans law, and compare it with the true value from Planck's law (Lesson 15), which agrees with every measurement.</p>
+<figure data-drawing="fig-L12-e2" id="fig-L12-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A ladder of powers of ten from ten to the minus 36 up to ten to the minus 15. The classical value sits near the top, the true value far below, nineteen powers of ten lower."><g id="L12e2-g"></g></svg><div class="live"><b id="L12e2-r1"></b> <span id="L12e2-r2"></span> </div>
+<ol class="script" hidden><li><b>The same 300 K box, now at 300 THz.</b> The numbers will be so far apart that we compare them on a scale of powers of ten.</li><li><b>Waves per slice grow 300² = 90,000 times, to 83,800 per m³ per Hz.</b> 0.931 × 90,000 = 83,800.</li><li><b>Classical u = 83,800 × 4.143 × 10⁻²¹ = 3.47 × 10⁻¹⁶ J/(m³·Hz).</b> It sits near the top of the ladder of powers of ten.</li><li><b>The true value from Planck’s law is 2.42 × 10⁻³⁵ J/(m³·Hz).</b> That is near the bottom of the ladder.</li><li><b>The classical law is 1.4 × 10¹⁹ times too big.</b> 3.47 × 10⁻¹⁶ ÷ (2.42 × 10⁻³⁵) = 1.4 × 10¹⁹, about 19 powers of ten.</li></ol>
+</figure>
+<ol class="work" id="L12-ex2-w">
+<li>300 THz is 300 times 1 THz, so the waves per slice grow 300² = 90,000 times, to 0.931 × 90,000 = 83,800 per m³ per Hz.</li>
+<li>Multiply by kT, u = 83,800 × 4.143 × 10⁻²¹ = 3.47 × 10⁻¹⁶ J/(m³·Hz).</li>
+<li>The true value from Planck's law is 2.42 × 10⁻³⁵ J/(m³·Hz).</li>
+<li>Compare, 3.47 × 10⁻¹⁶ ÷ (2.42 × 10⁻³⁵) = 1.4 × 10¹⁹.</li>
+</ol>
+<p class="answer"><b>Answer</b> The Rayleigh–Jeans law gives 3.47 × 10⁻¹⁶ J/(m³·Hz), about 10¹⁹ times too much. At high frequency the classical answer is wildly wrong.</p>
+<h2>Worked example 3 · The total up to 1,000 THz</h2>
+<p class="given"><span class="gk">Given</span> a box at 300 K. <span class="gk">Find</span> the Rayleigh–Jeans total energy per m³ from 0 up to f<sub>max</sub> = 1,000 THz (1 × 10¹⁵ Hz), and compare it with the true total, aT⁴ with a = 7.566 × 10⁻¹⁶ J/(m³·K⁴).</p>
+<figure data-drawing="fig-L12-e3" id="fig-L12-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="The area under the classical curve up to 1,000 terahertz fills step by step to 1.29 joules per cubic meter. The true glow is a tiny hump near zero holding 6.13 millionths of a joule. Two bars compare the totals."><g id="L12e3-g"></g></svg><div class="live"><b id="L12e3-r1"></b> <span id="L12e3-r2"></span> </div>
+<ol class="script" hidden><li><b>A box at 300 K. Add every slice from 0 up to 1,000 THz.</b> Use the total from equation (6), U = 8πkT (f_max)³ ÷ (3c³).</li><li><b>The total is the area under the classical curve up to 1,000 THz.</b> Equation (6) gives that whole area in one go.</li><li><b>The front part, 8π × kT = 1.041 × 10⁻¹⁹ J.</b> 25.13 × 4.143 × 10⁻²¹ = 1.041 × 10⁻¹⁹.</li><li><b>The rest, (f_max)³ ÷ (3c³) = 10⁴⁵ ÷ (8.10 × 10²⁵) = 1.235 × 10¹⁹.</b> Cubing 10¹⁵ gives 10⁴⁵, and 3c³ = 3 × 2.70 × 10²⁵ = 8.10 × 10²⁵.</li><li><b>U = 1.041 × 10⁻¹⁹ × 1.235 × 10¹⁹ = 1.29 J/m³.</b> The whole orange area holds 1.29 joules in every cubic meter.</li><li><b>The true total is aT⁴ = 6.13 × 10⁻⁶ J/m³.</b> The real glow is a tiny hump near 0, shown zoomed in.</li><li><b>Classical physics predicts about 210,000 times too much.</b> 1.29 ÷ (6.13 × 10⁻⁶) = about 210,000. With no top frequency at all, it would be endless.</li></ol>
+</figure>
+<ol class="work" id="L12-ex3-w">
+<li>Write down (6), U = 8πkT (f<sub>max</sub>)³ ÷ (3c³).</li>
+<li>The front part, 8π × kT = 25.13 × 4.143 × 10⁻²¹ = 1.041 × 10⁻¹⁹ J.</li>
+<li>The rest, (f<sub>max</sub>)³ ÷ (3c³) = (10¹⁵)³ ÷ (3 × 2.70 × 10²⁵) = 10⁴⁵ ÷ (8.10 × 10²⁵) = 1.235 × 10¹⁹.</li>
+<li>Multiply, U = 1.041 × 10⁻¹⁹ × 1.235 × 10¹⁹ = 1.29 J/m³.</li>
+<li>The true total is aT⁴ = 7.566 × 10⁻¹⁶ × 300⁴ = 7.566 × 10⁻¹⁶ × 8.1 × 10⁹ = 6.13 × 10⁻⁶ J/m³.</li>
+<li>Compare, 1.29 ÷ (6.13 × 10⁻⁶) = about 210,000.</li>
+</ol>
+<p class="answer"><b>Answer</b> Even stopping at 1,000 THz, classical physics predicts 1.29 J/m³, about 210,000 times the true 6.13 × 10⁻⁶ J/m³. Without a stopping point it predicts endless energy.</p>

@@ -1,0 +1,44 @@
+---
+title: Product states and entangled states
+mark: 24
+stamp: Step 24 of 49
+group: Part 5 · Many qubits
+room: qc101/fig-24
+---
+
+<p class="core"><b class="label">Core idea</b>If a multi-qubit state can be split into one state per qubit, it's a product state and every qubit has its own full-length arrow. If it can't be split, it's entangled: only the group has a state, and each qubit's own arrow shrinks inside its sphere.</p>
+<div class="prose">
+<p>A <strong>product state</strong> is a tensor product of single-qubit states (<a href="toolkit-6.html">step 9</a>), such as |+⟩ ⊗ |+⟩. Each qubit has a definite state of its own, and measuring one tells you nothing new about the other.</p>
+<p>An <strong>entangled state</strong> can't be split like that. The classic example is (|00⟩ + |11⟩) ÷ √2. Each qubit on its own is a fair coin, yet the two always give the same answer. Neither qubit has a state of its own; there's only a state of the pair.</p>
+<p>For two qubits there's a quick test. Call the four amplitudes A<sub>00</sub>, A<sub>01</sub>, A<sub>10</sub> and A<sub>11</sub>. The state is a product state exactly when A<sub>00</sub> × A<sub>11</sub> = A<sub>01</sub> × A<sub>10</sub>. For (|00⟩ + |11⟩) ÷ √2 the left side is 0.5 and the right side is 0, so it's entangled.</p>
+<p>On the Bloch spheres, entanglement shows as shorter arrows. A qubit's arrow has full length only when that qubit has a state of its own. For the pair (|00⟩ + |11⟩) ÷ √2, both arrows shrink to nothing: each qubit alone is completely uncertain, and all the information sits in how the two relate.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Isn't entanglement the same as ordinary correlation?</p><p>Ordinary correlation exists too: put one glove of a pair in each of two boxes and the boxes always disagree on left and right. Entangled qubits agree in every basis, not only one, and their correlations beat anything pre-arranged, as Bell tests show (<a href="concepts-22.html">step 28</a>).</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Can a one-qubit gate create or remove entanglement?</p><p>No. A gate on one qubit only turns that qubit's sphere, so the arrows keep their lengths. Making or undoing entanglement takes a gate that acts on two qubits together.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Can qubits be partly entangled?</p><p>Yes. 0.8|00⟩ + 0.6|11⟩ is entangled, but less than the even version. Each arrow shrinks to length 0.64 − 0.36 = 0.28 instead of 0.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>For a state a|00⟩ + b|11⟩, each qubit's arrow has length |a|² − |b|² (ignoring the sign). For the even mix that's 0.5 − 0.5 = 0.</p></aside>
+<figure data-drawing="fig-24" data-scene="room" id="fig-24"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="fig-row two">
+<div class="view" data-label="Bloch sphere for qubit q1." id="f24-q1"></div>
+<div class="view" data-label="Bloch sphere for qubit q0." id="f24-q0"></div>
+</div><div class="fig-row wide-left">
+<div class="view" data-label="3D amplitude bars for the four states 00, 01, 10, 11." id="f24-bars"></div>
+<div class="readout" id="f24-ro"></div>
+</div></div></div></div></div><div class="ctrl">
+
+<button data-s="pp" type="button">|+⟩ ⊗ |+⟩</button><button data-s="01" type="button">|0⟩ ⊗ |1⟩</button><button data-s="bell" type="button">(|00⟩ + |11⟩) ÷ √2</button><button data-s="part" type="button">0.8|00⟩ + 0.6|11⟩</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>|+⟩ ⊗ |+⟩ is a product state: both arrows have full length.</li><li>|0⟩ ⊗ |1⟩ is a product state: both arrows have full length.</li><li>(|00⟩ + |11⟩) ÷ √2 is entangled: the arrows shrink to nothing.</li><li>0.8|00⟩ + 0.6|11⟩ is entangled: the arrows shrink to 0.28.</li><li>(|00⟩ + |11⟩) ÷ √2 is entangled: the arrows shrink to nothing.</li><li>Worked example: test |+⟩ ⊗ |+⟩. Every amplitude is 0.5.</li><li>A₀₀ × A₁₁ = 0.25 and A₀₁ × A₁₀ = 0.25. Equal: a product state.</li><li>Now (|00⟩ + |11⟩) ÷ √2: amplitudes 0.707, 0, 0, 0.707.</li><li>A₀₀ × A₁₁ = 0.5 but A₀₁ × A₁₀ = 0. Not equal: entangled, and both arrows have shrunk to nothing.</li></ol><p class="drag-hint">Drag any panel to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> For the two product states, both arrows have full length. For the entangled states they shrink: to nothing for the even mix of 00 and 11, and to 0.28 for the uneven one. The panel runs the product test A<sub>00</sub> × A<sub>11</sub> against A<sub>01</sub> × A<sub>10</sub>.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Test |+⟩ ⊗ |+⟩ and (|00⟩ + |11⟩) ÷ √2.</p>
+<ol>
+<li>|+⟩ ⊗ |+⟩ has every amplitude 0.5: <span class="eq">A₀₀ × A₁₁ = 0.25 &nbsp; A₀₁ × A₁₀ = 0.25</span> Equal, so it's a product state.</li>
+<li>(|00⟩ + |11⟩) ÷ √2 has amplitudes 0.707, 0, 0, 0.707: <span class="eq">A₀₀ × A₁₁ = 0.5 &nbsp; A₀₁ × A₁₀ = 0</span> Not equal, so it's entangled.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>Is (|00⟩ + |01⟩) ÷ √2 entangled?</p><details><summary class="tag">Show answer</summary><p>No. A₀₀ × A₁₁ = 0.707 × 0 = 0 and A₀₁ × A₁₀ = 0.707 × 0 = 0. It's |0⟩ ⊗ |+⟩ in Qiskit's order: q1 = 0 and q0 = +.</p></details></li>
+<li><p>Is (|01⟩ + |10⟩) ÷ √2 entangled?</p><details><summary class="tag">Show answer</summary><p>Yes. A₀₀ × A₁₁ = 0 but A₀₁ × A₁₀ = 0.5. The two qubits always disagree.</p></details></li>
+</ol>
+</div>

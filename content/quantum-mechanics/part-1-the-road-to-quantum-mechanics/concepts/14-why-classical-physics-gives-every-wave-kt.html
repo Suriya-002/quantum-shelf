@@ -1,0 +1,32 @@
+---
+title: Why classical physics gives every wave kT
+mark: 11
+stamp: Lesson 11
+group: Blackbody radiation, chapter 4 · The classical answer, and why it fails
+drawings: blackbody/kit blackbody/l11
+---
+
+<div class="partline">
+<p class="label">Chapter 4</p>
+<h2>The classical answer, and why it fails</h2>
+<p>Classical physics, the physics known before 1900, says every wave holds the same average energy, kT. This chapter derives that answer and shows how it predicts an impossible, endless glow.</p>
+</div>
+<p class="lede">This is what classical physics, the physics known before 1900, predicts for each light wave in a hot box. Put it into the master formula of Lesson 7 and you get the Rayleigh–Jeans law of Lesson 12, which goes badly wrong. Seeing exactly where kT comes from shows what Planck had to change.</p>
+<p class="label">The idea in plain words</p>
+<p>A swing trades height for speed. At the top it stops for a moment, and all its energy is height energy. At the bottom it moves fastest, and all its energy is speed energy. A light wave trapped in a box does the same kind of trading, between its electric part and its magnetic part. So when heat shares out energy, one light wave behaves exactly like a mass bouncing on a spring.</p>
+<p>In classical physics a spring can hold any amount of energy at all. Its energy ladder has rungs so fine that they melt into a smooth slope. Lesson 10 already told us what tiny rungs give, an average of kT. And nothing about the wave's frequency gets into that answer, so every wave, slow or fast, gets the same kT.</p>
+<figure data-drawing="fig-L11-m" id="fig-L11-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 290" role="img" aria-label="A mass on a spring jiggles in a warm room. Its energy, split into stretch energy and motion energy, jumps whenever heat kicks it. On the right, a map of stretch and speed shows its state going round an oval whose size changes with each kick. A slider sets the temperature and buttons pick a slow or a fast wave.">
+        <g id="L11m-g"></g>
+      </svg><div class="ctrl">
+<label for="L11m-T">Temperature</label>
+<input id="L11m-T" max="600" min="100" step="50" type="range" value="300"/>
+<output for="L11m-T" id="L11m-To">300 K</output>
+<span class="grp"><button aria-pressed="true" id="L11m-b0" type="button">Slow wave</button><button aria-pressed="false" id="L11m-b1" type="button">Fast wave</button></span>
+</div><div class="live"><b id="L11m-r1"></b> <span id="L11m-r2"></span> </div>
+<ol class="script" hidden><li>A mass on a spring jiggles in a warm room. Its energy, split into stretch energy and motion energy, jumps whenever heat kicks it. <b>Average energy so far 0.71 kT, after 23 heat kicks.</b> At 300 K, kT = 4.14 × 10⁻²¹ J. The energy jumps with every heat kick, but over time it averages kT, for a slow wave and a fast wave alike.</li><li>Each heat kick changes the spring's energy, by about kT on average, so its oval on the right grows or shrinks. Between kicks the point goes round the oval as energy sloshes between stretch (gold) and motion (blue). <b>Average energy so far 0.67 kT, after 26 heat kicks.</b> At 300 K, kT = 4.14 × 10⁻²¹ J. The energy jumps with every heat kick, but over time it averages kT, for a slow wave and a fast wave alike.</li><li>The green dashed oval and the green line mark kT. <b>Average energy so far 0.74 kT, after 38 heat kicks.</b> At 300 K, kT = 4.14 × 10⁻²¹ J. The energy jumps with every heat kick, but over time it averages kT, for a slow wave and a fast wave alike.</li><li><b>Average energy so far 1.60 kT, after 10 heat kicks.</b> At 300 K, kT = 4.14 × 10⁻²¹ J. The energy jumps with every heat kick, but over time it averages kT, for a slow wave and a fast wave alike.</li><li>Change the temperature or switch to a fast wave, and the running average still settles near kT. <b>Average energy so far 0.44 kT, after 12 heat kicks.</b> At 600 K, kT = 8.28 × 10⁻²¹ J. The energy jumps with every heat kick, but over time it averages kT, for a slow wave and a fast wave alike.</li></ol>
+<figcaption><strong>What to watch.</strong> Each heat kick changes the spring's energy, by about kT on average, so its oval on the right grows or shrinks. Between kicks the point goes round the oval as energy sloshes between stretch (gold) and motion (blue). The green dashed oval and the green line mark kT. Change the temperature or switch to a fast wave, and the running average still settles near kT.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Is a light wave really a spring?</p>
+<p>No springs are hidden in light. The counting only needs two facts. The wave's energy has two parts that trade back and forth, and each part grows as the square of its size, the way ½Kx² and ½mv² do. A standing light wave has both, since its electric energy grows as the square of its electric push and its magnetic energy as the square of its magnetic push. So it shares heat exactly like a spring.</p>
+</aside>

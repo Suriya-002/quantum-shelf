@@ -1,0 +1,30 @@
+---
+title: From two angles to a point on a sphere
+mark: 5
+stamp: The sphere
+drawings: bloch
+---
+
+<p class="lede">This topic turns the two angles of a state into one point in space, derives the point's three coordinates from right triangles, and proves that every state lands exactly on the surface of a ball of radius 1, the Bloch sphere.</p>
+<p class="label">The idea in plain words</p>
+<p>Put three straight lines through one center, each at right angles to the other two, and call them X, Y and Z, with Z pointing up. Any point in space is then three numbers, x, y and z: how far it is along X, along Y and along Z.</p>
+<p>To place a state, start with an arrow of length 1 pointing straight up along Z. Tip it down from the top by the angle θ. Then turn it around the Z axis by the angle φ, measured from the X axis toward the Y axis. The tip of the arrow is the state's point.</p>
+<p>So θ is the angle down from the top and φ is the angle around. The tip's height is cos θ, the ring it sits on has radius sin θ, and φ says where on that ring it is. Those three facts give the three coordinates.</p>
+<p>Every arrow has length 1, so every state's point is at distance 1 from the center, on the surface of a ball of radius 1. That surface is the Bloch sphere. At θ = 0 the ring has radius 0, so the point is the top, |0⟩, whatever φ is, and at θ = 180° it is the bottom, |1⟩. These are the two places where the rings of the line topic close.</p>
+<figure data-drawing="fig-t5m" id="fig-t5m"><p class="fig-tag">Animation · the main idea</p>
+<svg aria-label="A sphere with labelled axes. The violet arrow is tipped from the top by theta and turned around the vertical axis by phi. A gold ring shows the circle at height cos theta, with radius sin theta. Dashed lines drop from the tip to the floor and run back to the center, and the three coordinates are shown on the right." role="img" viewbox="0 0 680 300"><g id="t5m-g"></g></svg><div class="ctrl"><span class="opt"><label for="t5m-th">θ</label><input id="t5m-th" max="180" min="0" step="1" type="range" value="60"/><output for="t5m-th" id="t5m-tho">60°</output></span><span class="opt"><label for="t5m-ph">φ</label><input id="t5m-ph" max="360" min="0" step="1" type="range" value="45"/><output for="t5m-ph" id="t5m-pho">45°</output></span></div><div class="live"><b id="t5m-r1"></b> <span id="t5m-r2"></span> </div>
+<ol class="script" hidden><li>A sphere with labelled axes. <b id="t5m-r1" data-words="θ = 60°, φ = 45°.">θ = 60°, φ = 45°.</b> <span id="t5m-r2" data-words="The point is (0.612, 0.612, 0.5), and x² + y² + z² = 1.">The point is (0.612, 0.612, 0.5), and x² + y² + z² = 1.</span></li><li><b id="t5m-r1" data-words="θ = 90°, φ = 0°.">θ = 90°, φ = 0°.</b> <span id="t5m-r2" data-words="The point is (1, 0, 0), and x² + y² + z² = 1.">The point is (1, 0, 0), and x² + y² + z² = 1.</span></li><li><b id="t5m-r1" data-words="θ = 30°, φ = 120°.">θ = 30°, φ = 120°.</b> <span id="t5m-r2" data-words="The point is (−0.25, 0.433, 0.866), and x² + y² + z² = 1.">The point is (−0.25, 0.433, 0.866), and x² + y² + z² = 1.</span></li><li><b id="t5m-r1" data-words="θ = 120°, φ = 225°.">θ = 120°, φ = 225°.</b> <span id="t5m-r2" data-words="The point is (−0.612, −0.612, −0.5), and x² + y² + z² = 1.">The point is (−0.612, −0.612, −0.5), and x² + y² + z² = 1.</span></li><li><b id="t5m-r1" data-words="θ = 150°, φ = 300°.">θ = 150°, φ = 300°.</b> <span id="t5m-r2" data-words="The point is (0.25, −0.433, −0.866), and x² + y² + z² = 1.">The point is (0.25, −0.433, −0.866), and x² + y² + z² = 1.</span></li><li><b id="t5m-r1" data-words="θ = 0°, φ = 0°. The top, |0⟩, for every φ.">θ = 0°, φ = 0°. The top, |0⟩, for every φ.</b> <span id="t5m-r2" data-words="The point is (0, 0, 1), and x² + y² + z² = 1.">The point is (0, 0, 1), and x² + y² + z² = 1.</span></li><li><b id="t5m-r1" data-words="θ = 180°, φ = 90°. The bottom, |1⟩, for every φ.">θ = 180°, φ = 90°. The bottom, |1⟩, for every φ.</b> <span id="t5m-r2" data-words="The point is (0, 0, −1), and x² + y² + z² = 1.">The point is (0, 0, −1), and x² + y² + z² = 1.</span></li></ol>
+<figcaption><strong>What to watch.</strong> The gold ring is every point with the same θ. Its height is cos θ and its radius is sin θ. The dashed lines show the arrow's shadow on the floor, of length sin θ, at angle φ from the X axis. Drag the sphere to look from another side.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Why does φ start at the X axis and turn toward Y?</p>
+<p>Because that matches the standard form. φ = 0° makes the number for 1 real and positive, which is |+⟩, so the X axis has to be where |+⟩ is. φ = 90° makes it i times a positive number, which is |+i⟩, so the turn goes from X toward Y.</p>
+</aside>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Is the sphere a real place in space?</p>
+<p>For a spin-½ particle such as an electron, yes: the arrow points along the direction in which a spin measurement gives "up" every time. For most other qubits, such as a superconducting circuit or two energy levels of an ion, the sphere is a drawing of the state, and no direction in the room goes with it.</p>
+</aside>
+<aside class="edge"><p class="label">Edge case</p>
+<p class="q">What about points inside the ball?</p>
+<p>No state written with two numbers lands inside, since <a href="maths-5.html#step-6">step 6</a> puts every one of them on the surface. Points inside do mean something, for a qubit whose state is not fully known. The topic on the inside of the sphere covers them.</p>
+</aside>
+<p class="bridge">Every state is a point on the sphere, and its height is cos θ. <strong>Next: what the top, the bottom and the height mean for the chances of reading 0 and 1.</strong></p>

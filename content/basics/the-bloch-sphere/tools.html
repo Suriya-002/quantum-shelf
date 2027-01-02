@@ -1,0 +1,90 @@
+---
+stamp: 13 topics
+outline: For each topic
+---
+
+<p class="label">You need first</p>
+<h2>Topic 1 · What a qubit's state is</h2>
+<ul>
+<li>Squares and square roots · 0.6² = 0.6 × 0.6 = 0.36, and √0.36 = 0.6.</li>
+<li>Pythagoras · in a right triangle, the long side squared equals the sum of the other two sides squared.</li>
+<li>Sine and cosine · in a right triangle whose long side is 1, the side next to the angle is the cosine and the side across from it is the sine. At 60°, cos 60° = 0.5 and sin 60° = 0.866. Pythagoras then gives cos² + sin² = 1.</li>
+<li>Angles in degrees · one full turn is 360°.</li>
+</ul>
+<h2>Topic 2 · What a phase is, and why it matters</h2>
+<ul>
+<li><a href="maths-1.html">What a qubit's state is</a> · complex numbers, size and angle, adding, multiplying adds angles, and the chance rule P = |number|².</li>
+<li>A matrix times a column · [p, q; r, s] × [x, y]<sup>T</sup> = [px + qy, rx + sy]<sup>T</sup>. The semicolon separates the rows. Example: [1, 1; 1, −1] × [0.6, 0.8]<sup>T</sup> = [1.4, −0.2]<sup>T</sup>.</li>
+</ul>
+<h2>Topic 3 · Why a number line is not enough, and why a circle is not either</h2>
+<ul>
+<li><a href="maths-1.html">What a qubit's state is</a> and <a href="maths-2.html">what a phase is</a> · the chance rule, the relative phase, global phase, and the H gate.</li>
+<li>Points on a circle of radius 1 · the point at angle t from the across direction is (cos t, sin t). For t = 53.13°, that is (0.6, 0.8).</li>
+</ul>
+<h2>Topic 4 · Why two numbers describe any qubit</h2>
+<ul>
+<li><a href="maths-1.html">What a qubit's state is</a> · size, angle, and multiplying adds angles.</li>
+<li><a href="maths-2.html">What a phase is</a> · the relative phase, and why a global phase changes nothing.</li>
+<li><a href="maths-3.html">Why a line is not enough</a> · real states drawn at twice their angle.</li>
+<li>Inverse cosine · arccos 0.6 is the angle whose cosine is 0.6, which is 53.13°.</li>
+</ul>
+<h2>Topic 5 · From two angles to a point on a sphere</h2>
+<ul>
+<li><a href="maths-4.html">Why two numbers describe any qubit</a> · the angles θ (the split) and φ (the relative phase).</li>
+<li><a href="maths-3.html">Why a line is not enough</a> · each split needs a whole ring of states.</li>
+<li>Pythagoras, sine and cosine · in a right triangle with long side 1, the side next to the angle is the cosine and the side across from it is the sine.</li>
+</ul>
+<h2>Topic 6 · What the north pole, the south pole and the height mean</h2>
+<ul>
+<li><a href="maths-5.html">From two angles to a point</a> · the height of a state's point is z = cos θ.</li>
+<li><a href="maths-4.html">Why two numbers describe any qubit</a> · the standard form cos(θ/2)|0⟩ + e<sup>iφ</sup> sin(θ/2)|1⟩.</li>
+<li><a href="maths-1.html">What a qubit's state is</a> · rule (8), multiplying adds angles, and the flipped number z*.</li>
+</ul>
+<h2>Topic 7 · What X, Y and Z mean: each coordinate is an average of readings</h2>
+<ul>
+<li><a href="maths-6.html">What the poles and the height mean</a> · z = P(0) − P(1).</li>
+<li><a href="maths-2.html">What a phase is</a> · the H gate: new numbers (α + β) ÷ √2 and (α − β) ÷ √2.</li>
+<li><a href="maths-3.html">Why a line is not enough</a> · the gate S†, which multiplies the number for 1 by −i.</li>
+<li><a href="maths-1.html">What a qubit's state is</a> · the flipped number z*, and z*z = |z|².</li>
+</ul>
+<h2>Topic 8 · The circles: what slicing the sphere means</h2>
+<ul>
+<li><a href="maths-7.html">What X, Y and Z mean</a> · each coordinate is an average, and P(+ along an axis) = (1 + coordinate) ÷ 2.</li>
+<li><a href="maths-6.html">What the poles and the height mean</a> · the height gives P(0) and P(1).</li>
+<li><a href="maths-2.html">What a phase is</a> · relative phase and global phase.</li>
+<li>The dot product · for two arrows a and b, a · b = a<sub>x</sub>b<sub>x</sub> + a<sub>y</sub>b<sub>y</sub> + a<sub>z</sub>b<sub>z</sub>. When b has length 1, a · b is how far a reaches along b. Example: (0.6, 0, 0.8) · (0, 0, 1) = 0.8.</li>
+</ul>
+<h2>Topic 9 · Every gate on one qubit is a turn of the sphere</h2>
+<ul>
+<li><a href="maths-4.html">Why two numbers describe any qubit</a> · the standard form, and taking out a global phase.</li>
+<li><a href="maths-7.html">What X, Y and Z mean</a> · x = 2 Re(α*β), y = 2 Im(α*β), z = |α|² − |β|².</li>
+<li><a href="maths-8.html">The circles</a> · a cut across a direction keeps the chances for a reading along it.</li>
+<li>A matrix times a column · [p, q; r, s] × [α, β]<sup>T</sup> = [pα + qβ, rα + sβ]<sup>T</sup>.</li>
+</ul>
+<h2>Topic 10 · What a reading does on the sphere</h2>
+<ul>
+<li><a href="maths-9.html">Every gate is a turn</a> · gates keep every angle between points.</li>
+<li><a href="maths-6.html">What the poles and the height mean</a> · P(0) = cos²(θ/2), the double-angle rule, and the overlap.</li>
+<li><a href="maths-7.html">What X, Y and Z mean</a> · readings along X and Y.</li>
+<li>Dot product and angle · for two arrows of length 1, a · b = cos γ, where γ is the angle between them. Example: (0, 0, 1) · (0.7071, 0, 0.7071) = 0.7071 = cos 45°.</li>
+</ul>
+<h2>Topic 11 · Inside the sphere: what a shorter arrow means</h2>
+<ul>
+<li><a href="maths-7.html">What X, Y and Z mean</a> · the coordinates are averages of readings.</li>
+<li><a href="maths-10.html">What a reading does</a> · P(+ along n) = (1 + r · n) ÷ 2.</li>
+<li>Weighted averages · if A happens with chance p and B with chance 1 − p, the average of a quantity is p × (its value for A) + (1 − p) × (its value for B).</li>
+</ul>
+<h2>Topic 12 · What the sphere cannot show: two qubits</h2>
+<ul>
+<li><a href="maths-4.html">Counting the numbers</a> · one qubit: 4 real numbers − 1 − 1 = 2.</li>
+<li><a href="maths-7.html">What X, Y and Z mean</a> · x = 2Re(α*β), y = 2Im(α*β), z = |α|² − |β|².</li>
+<li><a href="maths-11.html">Inside the sphere</a> · the point of a mix is the weighted average of its parts' points.</li>
+<li><a href="maths-9.html">Gates are turns</a> · a turn keeps every arrow's length.</li>
+</ul>
+<h2>Topic 13 · How a real qubit moves on the sphere</h2>
+<ul>
+<li><a href="maths-1.html">The first topic</a> · multiplying a number by e<sup>iλ</sup> adds λ to its angle.</li>
+<li><a href="maths-6.html">The poles</a> · P(1) = sin²(θ ÷ 2).</li>
+<li><a href="maths-9.html">Gates are turns</a> · Rx(λ) turns every point by λ about the X axis.</li>
+<li>Frequency · how many times something repeats per second. 1 GHz = 10⁹ per second, 1 MHz = 10⁶ per second, 1 ns = 10⁻⁹ second, 1 µs = 10⁻⁶ second.</li>
+</ul>

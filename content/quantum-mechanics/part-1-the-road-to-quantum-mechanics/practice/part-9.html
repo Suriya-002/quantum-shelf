@@ -1,0 +1,47 @@
+---
+title: Boltzmann's rule
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>How likely is a state with E = 2kT, compared with a state with E = 0?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Ratio = e<sup>−E/kT</sup> = e<sup>−2kT/kT</sup> = e⁻².</li><li>e⁻² = 1 ÷ e² = 1 ÷ 7.389 = 0.135.</li></ol><p><span class="gk">Answer</span> 0.135, about 1 in 7.4.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>At 300 K, kT = 4.14 × 10⁻²¹ J. A state has E = 8.28 × 10⁻²¹ J. Find E ÷ kT, and compare the state's chance with a state of energy 0.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>E ÷ kT = 8.28 × 10⁻²¹ ÷ (4.14 × 10⁻²¹) = 2.00. The powers of ten cancel.</li><li>Ratio = e⁻² = 0.135.</li></ol><p><span class="gk">Answer</span> E ÷ kT = 2, and the state is 0.135 times as likely.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Denver is 1,609 m above sea level. Use the one-temperature model at 288 K, where kT ÷ mg = 8.72 km. What fraction of the sea-level crowd of molecules does Denver's air have?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>By (5), n ÷ n(0) = e<sup>−h/(kT/mg)</sup>.</li><li>h ÷ (kT/mg) = 1.609 km ÷ 8.72 km = 0.1845.</li><li>e<sup>−0.1845</sup> = 0.831.</li></ol><p><span class="gk">Answer</span> About 0.83, so Denver's air holds about 83% as many molecules per m³ as air at sea level.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>State A has energy 0, and state B has energy 5 × 10⁻²¹ J. At 300 K, which state is more likely, and by how many times?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>E ÷ kT = 5 × 10⁻²¹ ÷ (4.14 × 10⁻²¹) = 1.208.</li><li>P(B) ÷ P(A) = e<sup>−1.208</sup> = 0.299.</li><li>1 ÷ 0.299 = 3.3.</li></ol><p><span class="gk">Answer</span> State A, the lower one. It is about 3.3 times as likely as B.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>A chance rule w has w(E₁) × w(E₂) = w(E₁ + E₂), and w(1) = 0.5 with energy in some unit. Find w(0), w(3) and w(½). Then find β in w(E) = e<sup>−βE</sup>.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Put E₁ = 0 and E₂ = 1. Then w(0) × w(1) = w(1), so w(0) = 1.</li><li>w(3) = w(1) × w(1) × w(1) = 0.5³ = 0.125.</li><li>w(½) × w(½) = w(1) = 0.5, so w(½) = √0.5 = 0.707.</li><li>w(1) = e<sup>−β</sup> = 0.5. Since e<sup>0.693</sup> = 2, e<sup>−0.693</sup> = 0.5, so β = 0.693.</li></ol><p><span class="gk">Answer</span> w(0) = 1, w(3) = 0.125, w(½) = 0.707 and β = 0.693.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Why must higher energies be less likely? What would go wrong if r = w(1) were bigger than 1?
+        </p>
+<details><summary class="tag">Show solution</summary><p>If r were bigger than 1, every extra unit of energy would make a state more likely. There is no top to the list of energies, so higher and higher energies would keep winning, and the chances could never add up to 1. The small thing would keep pulling more and more energy out of its surroundings, and heat would flow into it forever. That never happens, so r must be less than 1.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>Air loses the same fraction of its crowd for every step up, so n(h) = n(0) e<sup>−mgh/kT</sup>.</li>
+<li>Chances multiply while energies add, and only e<sup>−βE</sup> behaves that way.</li>
+<li>Boltzmann's rule P ∝ e<sup>−E/kT</sup>. Each extra kT makes a state 2.718 times less likely.</li>
+<li>Compare two states with the ratio e<sup>−(E₂ − E₁)/kT</sup>, where C cancels.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Writing e<sup>+E/kT</sup>. Higher energy must be less likely, so the power is negative.</li>
+<li>Using degrees Celsius in kT. Always use kelvin.</li>
+<li>Mixing units. E and kT must both be in joules, so that E ÷ kT has no unit.</li>
+</ul>
+</aside>

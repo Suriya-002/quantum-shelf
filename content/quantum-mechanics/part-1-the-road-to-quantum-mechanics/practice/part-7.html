@@ -1,0 +1,48 @@
+---
+title: How much energy sits in each slice of frequency?
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution. Use c = 3.00 × 10⁸ m/s and 8π = 25.13.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Find the wave count g(f) at f = 10 THz.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>f² = (1.0 × 10¹³)² = 1.0 × 10²⁶.</li><li>g = 25.13 × 1.0 × 10²⁶ ÷ (2.70 × 10²⁵) = 93.1.</li></ol><p><span class="gk">Answer</span> 93.1 waves per m³ per Hz.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>At some frequency the wave count is 93.1 per m³ per Hz, and each wave holds 2.0 × 10⁻²¹ J on average. Find u.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>u = g × ⟨E⟩ = 93.1 × 2.0 × 10⁻²¹.</li><li>93.1 × 2.0 = 186.2, so u = 186.2 × 10⁻²¹ = 1.86 × 10⁻¹⁹.</li></ol><p><span class="gk">Answer</span> 1.86 × 10⁻¹⁹ J/(m³·Hz).</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Where u = 1.86 × 10⁻¹⁹ J/(m³·Hz), how much energy per cubic meter sits in a slice 0.5 THz wide?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>0.5 THz = 5 × 10¹¹ Hz.</li><li>Energy per m³ = u × Δf = 1.86 × 10⁻¹⁹ × 5 × 10¹¹ = 9.3 × 10⁻⁸ J/m³.</li></ol><p><span class="gk">Answer</span> 9.3 × 10⁻⁸ J per m³.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A slice 2 THz wide holds 6 × 10⁻⁷ J in every cubic meter, spread evenly across it. Find u. Then cut the slice into two halves. How much energy does each half hold, and what is u for each half?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>u = (energy per m³) ÷ Δf = 6 × 10⁻⁷ ÷ (2 × 10¹²) = 3 × 10⁻¹⁹ J/(m³·Hz).</li><li>Each half holds half the energy, 3 × 10⁻⁷ J per m³, in half the width, 1 × 10¹² Hz.</li><li>u for each half = 3 × 10⁻⁷ ÷ (1 × 10¹²) = 3 × 10⁻¹⁹, the same as before.</li></ol><p><span class="gk">Answer</span> u = 3 × 10⁻¹⁹ J/(m³·Hz), and it stays 3 × 10⁻¹⁹ for each half, which is exactly why we divide by the width.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Suppose every wave held the same energy ⟨E⟩ = 4.143 × 10⁻²¹ J at every frequency. Find the total energy per cubic meter in all frequencies from 0 up to 100 THz. What happens if you go up to 200 THz instead?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>U = area under u(f) = area under (8π⟨E⟩ ÷ c³) × f² from 0 to f<sub>max</sub>.</li><li>Toolkit A9 gives the area under f² from 0 to f<sub>max</sub> as f<sub>max</sub>³ ÷ 3. So U = (8π⟨E⟩ ÷ c³) × f<sub>max</sub>³ ÷ 3.</li><li>8π⟨E⟩ ÷ c³ = 25.13 × 4.143 × 10⁻²¹ ÷ (2.70 × 10²⁵) = 3.86 × 10⁻⁴⁵.</li><li>f<sub>max</sub>³ ÷ 3 = (1.0 × 10¹⁴)³ ÷ 3 = 3.33 × 10⁴¹, so U = 3.86 × 10⁻⁴⁵ × 3.33 × 10⁴¹ = 1.29 × 10⁻³ J/m³.</li><li>Doubling f<sub>max</sub> multiplies f<sub>max</sub>³ by 8, so U = 1.03 × 10⁻² J/m³, and it keeps growing the higher you go.</li></ol><p><span class="gk">Answer</span> 1.29 × 10⁻³ J per m³ up to 100 THz, and 8 times that, 1.03 × 10⁻² J per m³, up to 200 THz. With no top frequency it would never stop growing. Lesson 12 shows why that is a disaster.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Why do we divide the energy in a slice by the slice's width before drawing it?
+        </p>
+<details><summary class="tag">Show solution</summary><p>Otherwise the picture would depend on how we cut. Cut every slice in half and each one holds half the energy, so bars of "energy in the slice" would all shrink by half. Energy ÷ width stays the same however thin we cut, so it gives one smooth curve that belongs to the light itself.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>Energy in a slice = number of waves in it × average energy of one wave.</li>
+<li>u(f) is energy per cubic meter per hertz, so it doesn't depend on the box size or the slice width.</li>
+<li>The master formula is u(f) = (8πf² ÷ c³) × ⟨E⟩ = g(f) × ⟨E⟩.</li>
+<li>The total energy per cubic meter, U, is the area under u(f).</li>
+<li>What's left to find is ⟨E⟩, the average energy of one wave at temperature T.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Forgetting to divide by Δf, and calling the energy in a slice u.</li>
+<li>Mixing THz and Hz. 1 THz is 10¹² Hz.</li>
+<li>Thinking u is an energy. It is energy per m³ per Hz, so you must multiply by a width and a volume to get joules.</li>
+</ul>
+</aside>

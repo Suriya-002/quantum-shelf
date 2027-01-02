@@ -1,0 +1,72 @@
+---
+title: Glossary
+mark: A–Z
+stamp: Reference
+group: After the steps
+---
+
+<dl class="gloss">
+<div><dt>Amplitude</dt><dd>The complex number attached to each possible outcome. Its squared size is the chance of that outcome.</dd></div>
+<div><dt>Ancilla</dt><dd>An extra qubit used for scratch work, usually started at 0 and returned to 0 by uncomputing.</dd></div>
+<div><dt>Basis</dt><dd>A pair of opposite states a measurement can tell apart, such as |0⟩ and |1⟩ (Z basis) or |+⟩ and |−⟩ (X basis).</dd></div>
+<div><dt>BB84</dt><dd>A protocol for sharing a secret key with single qubits in random bases, which reveals eavesdroppers through errors.</dd></div>
+<div><dt>Bell state</dt><dd>One of four maximally entangled states of two qubits, such as (|00⟩ + |11⟩) ÷ √2.</dd></div>
+<div><dt>Bit</dt><dd>The basic unit of ordinary information: 0 or 1.</dd></div>
+<div><dt>Bloch sphere</dt><dd>A sphere on which every state of one qubit is a point: the north pole is |0⟩, the south pole is |1⟩.</dd></div>
+<div><dt>Born rule</dt><dd>The rule that the chance of an outcome is the squared size of its amplitude.</dd></div>
+<div><dt>Bra, ket</dt><dd>Dirac's notation: a ket |ψ⟩ is a state written as a column, a bra ⟨ψ| is the matching row of conjugates.</dd></div>
+<div><dt>CHSH test</dt><dd>A Bell test combining four correlations. Pre-arranged answers score at most 2; entangled qubits reach 2.83.</dd></div>
+<div><dt>Circuit</dt><dd>A quantum program: qubits as wires, gates as boxes, time running left to right.</dd></div>
+<div><dt>Clifford gates</dt><dd>H, S and CNOT and their combinations. Powerful but not universal, and easy for ordinary computers to simulate.</dd></div>
+<div><dt>CNOT (CX)</dt><dd>A two-qubit gate that flips the target qubit when the control qubit is 1.</dd></div>
+<div><dt>Collapse</dt><dd>What measurement does: the qubit is left in the state that was found.</dd></div>
+<div><dt>Complex number</dt><dd>A number with a real part and an imaginary part, drawn as an arrow on a plane.</dd></div>
+<div><dt>Conjugate</dt><dd>A complex number with the sign of its imaginary part flipped: the mirror image across the real axis.</dd></div>
+<div><dt>Controlled gate</dt><dd>A gate applied to a target only when a control qubit is 1.</dd></div>
+<div><dt>CZ</dt><dd>A two-qubit gate that puts a minus sign on |11⟩.</dd></div>
+<div><dt>Decoherence</dt><dd>The loss of a qubit's quantum behaviour through unwanted contact with its surroundings.</dd></div>
+<div><dt>Depth</dt><dd>The number of layers of gates in a circuit when everything that can run in parallel does.</dd></div>
+<div><dt>Eigenvector, eigenvalue</dt><dd>A direction a matrix only stretches, and the number it stretches by.</dd></div>
+<div><dt>Entanglement</dt><dd>A shared state of several qubits that can't be split into one state per qubit.</dd></div>
+<div><dt>Estimator</dt><dd>A Qiskit primitive that returns the average value of an observable.</dd></div>
+<div><dt>Expected value</dt><dd>The long-run average of a measured quantity, such as ⟨Z⟩ = chance of 0 − chance of 1.</dd></div>
+<div><dt>Fault tolerance</dt><dd>Computing reliably with error-corrected logical qubits, designed so that faults can't spread out of control.</dd></div>
+<div><dt>Feed-forward</dt><dd>Choosing later gates based on a measurement made earlier in the same run.</dd></div>
+<div><dt>Gate</dt><dd>An operation on qubits. For one qubit, a rotation of the Bloch sphere.</dd></div>
+<div><dt>GHZ state</dt><dd>(|000⟩ + |111⟩) ÷ √2: three or more qubits that always agree.</dd></div>
+<div><dt>Global phase</dt><dd>A factor multiplying the whole state. It can never be measured.</dd></div>
+<div><dt>Hadamard (H)</dt><dd>A half-turn about the axis between X and Z. It turns |0⟩ into |+⟩ and |1⟩ into |−⟩.</dd></div>
+<div><dt>Hermitian matrix</dt><dd>A matrix equal to its own conjugate transpose. Its eigenvalues are real, so it can describe a measurement.</dd></div>
+<div><dt>Inner product</dt><dd>⟨φ|ψ⟩, a measure of how much two states overlap. Its squared size is a probability.</dd></div>
+<div><dt>Interference</dt><dd>Amplitudes adding up or cancelling when different paths lead to the same outcome.</dd></div>
+<div><dt>Logical qubit</dt><dd>One error-protected qubit built from many physical qubits.</dd></div>
+<div><dt>Measurement</dt><dd>Reading a qubit as 0 or 1. Random, and not reversible.</dd></div>
+<div><dt>NISQ</dt><dd>Noisy intermediate-scale quantum: today's machines, without error correction.</dd></div>
+<div><dt>No-cloning theorem</dt><dd>The rule that an unknown quantum state can't be copied.</dd></div>
+<div><dt>Observable</dt><dd>A measurable quantity, described by a Hermitian matrix such as Z or ZZ.</dd></div>
+<div><dt>Oracle</dt><dd>A function packaged as a reversible circuit, treated as a black box that algorithms call.</dd></div>
+<div><dt>Pauli gates</dt><dd>X, Y and Z: half-turns of the Bloch sphere about its three axes.</dd></div>
+<div><dt>Phase</dt><dd>The angle of a complex amplitude.</dd></div>
+<div><dt>Phase kickback</dt><dd>A controlled gate putting its target's eigenvalue onto the control as a phase.</dd></div>
+<div><dt>Product state</dt><dd>A state of several qubits that can be written as one state per qubit.</dd></div>
+<div><dt>Qiskit</dt><dd>IBM's open-source Python library for building and running quantum circuits.</dd></div>
+<div><dt>Qubit</dt><dd>A quantum bit: a two-level system that can be in a superposition of |0⟩ and |1⟩.</dd></div>
+<div><dt>Relative phase</dt><dd>The difference between the phases of two amplitudes. It moves the arrow around the Z axis and can be measured.</dd></div>
+<div><dt>Rotation gates</dt><dd>RX, RY and RZ: turns of the Bloch sphere by any angle about one axis.</dd></div>
+<div><dt>Sampler</dt><dd>A Qiskit primitive that returns counts of measured bit strings.</dd></div>
+<div><dt>S and T gates</dt><dd>Quarter and eighth turns about the Z axis.</dd></div>
+<div><dt>Shot</dt><dd>One run of a circuit, ending in one measured bit string.</dd></div>
+<div><dt>Superdense coding</dt><dd>Sending two bits with one qubit, using a Bell pair shared in advance.</dd></div>
+<div><dt>Superposition</dt><dd>A state a|0⟩ + b|1⟩ with amplitudes for more than one outcome.</dd></div>
+<div><dt>SWAP</dt><dd>A two-qubit gate that exchanges the qubits' states.</dd></div>
+<div><dt>T1</dt><dd>The time a qubit in |1⟩ takes to relax towards |0⟩.</dd></div>
+<div><dt>T2</dt><dd>The time a superposition keeps its phase.</dd></div>
+<div><dt>Teleportation</dt><dd>Moving an unknown qubit state using a Bell pair and two ordinary bits. The original is destroyed.</dd></div>
+<div><dt>Tensor product</dt><dd>The way separate qubits combine: every amplitude multiplied by every amplitude.</dd></div>
+<div><dt>Threshold</dt><dd>The physical error rate below which error correction helps more than it hurts.</dd></div>
+<div><dt>Toffoli (CCX)</dt><dd>A three-qubit gate that flips the target when both controls are 1: a reversible AND.</dd></div>
+<div><dt>Transpiler</dt><dd>The program that rewrites a circuit into a chip's native gates and connections.</dd></div>
+<div><dt>Unitary matrix</dt><dd>A matrix that keeps lengths the same. Every gate is one, and every one can be undone.</dd></div>
+<div><dt>Universal gate set</dt><dd>A set of gates whose combinations can make any quantum operation, such as H, T and CNOT.</dd></div>
+<div><dt>Width</dt><dd>The number of qubits a circuit uses.</dd></div>
+</dl>

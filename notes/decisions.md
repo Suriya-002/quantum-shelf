@@ -58,6 +58,18 @@ I had written guides about the machines before this site existed, each of them a
 
 Their pictures are small programs that never stood still. I kept the programs and changed how they are run. One picture stands for a twentieth of a second of the drawing's own time, twelve pictures are shown per second, and a step is the stretch of pictures from one stop to the next. Chance starts from the same number each time, so a step looks the same when I come back to it. The sliders and buttons under a drawing still work, and the drawing runs on for some seconds after I touch one. The cost is that the stops are picture numbers, so when a drawing changes its steps have to be found again.
 
+## The 3D drawings keep their own clock (January 2027)
+
+The 50 drawings of Quantum Computing 101 are in 3D, and each of them is a list of moves that wait for one another. I wanted them to keep turning when I drag them, so they could not become a row of finished pictures. They still draw themselves, and only their clock is new: it goes on by a twentieth of a second when the page tells it to and stands still the rest of the time. A step is again a stretch of pictures from one stop to the next. A press on the back arrow starts the drawing from its beginning and winds it on to the stop before, which is too quick to notice. The cost is that these pages need JavaScript for their drawings, where the older ones still show a picture without it.
+
+## A stop is where the drawing used to wait (January 2027)
+
+The drawings of Quantum Computing 101 paused by themselves after each thing they had said, so that a reader could take it in. Those pauses are now the stops. I run each drawing once, write down where it waited for half a second or longer after it had said something, and cut the film there. A few drawings wait for less time or for more, and they have their own number. The cost is that one line of text can stand under two or three stops in a row, when the drawing did several things while it was saying it.
+
+## A long toolbox gets one page for each tool (January 2027)
+
+The tools of most pages fit on one page. Blackbody radiation has ten and Quantum Computing 101 has seven, each with its own drawings, and on one page they would have been a very long scroll. So such a guide has a page for each tool and a front page that lists them. The cost is a second way to lay out the same section.
+
 ## A press late in a long step also starts the next one (December 2026)
 
 A second press during a step used to jump to the end of that step and stop there. Some steps of the drawings take ten seconds, and a press that far into a step is usually meant for the next one. So from five seconds on, a press finishes the step on screen and starts the next.

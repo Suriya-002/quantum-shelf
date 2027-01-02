@@ -1,0 +1,30 @@
+---
+title: Why two numbers describe any qubit
+mark: 4
+stamp: Two numbers
+drawings: bloch
+---
+
+<p class="lede">Every state can be written with two angles and nothing else. This topic counts why there are exactly two, and shows step by step how to turn any state into this standard form and read its two angles.</p>
+<p class="label">The idea in plain words</p>
+<p>Each of the two complex numbers has two parts, a real part and an imaginary part, so a state is written with four ordinary numbers. Not all four are free. The chances must add up to 1, so once three of them are chosen the size of the fourth is fixed. And a global phase can be taken out without changing the state, which removes one more. Two numbers are left.</p>
+<p>The two that are left have plain meanings. One says how the chances are split between 0 and 1. The other is the relative phase. We use two angles for them: θ (theta), from 0° to 180°, for the split, and φ (phi), from 0° up to 360°, for the phase.</p>
+<p>In the standard form, the number for 0 is cos(θ/2), a real number that is never negative, and the number for 1 is e<sup>iφ</sup> sin(θ/2). At θ = 0 the state is |0⟩, and at θ = 180° it is |1⟩. The half angle is there for the reason found in the last topic: drawing each state at twice its angle gives it exactly one point.</p>
+<p>To put any state into the standard form, turn both numbers together until the number for 0 lies along the real direction. That turn is a global phase, so the state has not changed. Then read θ from the size of the number for 0, and φ from the angle of the number for 1. Try it below.</p>
+<figure data-drawing="fig-t4m" id="fig-t4m"><p class="fig-tag">Animation · the main idea</p>
+<svg aria-label="Two grids show the number for 0 and the number for 1 of a state, each with its own angle. A button turns both arrows together until the number for 0 lies along the real direction. The angles theta and phi are then read off, and a small sphere shows the point they pick out." role="img" viewbox="0 0 680 300"><g id="t4m-g"></g></svg><div class="ctrl"><button aria-pressed="false" id="t4m-rm" type="button">Take out the global phase</button><span class="opt"><label for="t4m-a">Size for 0</label><input id="t4m-a" max="100" min="0" step="1" type="range" value="60"/><output for="t4m-a" id="t4m-ao">0.6</output></span><span class="opt"><label for="t4m-ga">Angle for 0</label><input id="t4m-ga" max="360" min="0" step="5" type="range" value="90"/><output for="t4m-ga" id="t4m-gao">90°</output></span><span class="opt"><label for="t4m-db">Angle for 1</label><input id="t4m-db" max="360" min="0" step="5" type="range" value="180"/><output for="t4m-db" id="t4m-dbo">180°</output></span></div><div class="live"><b id="t4m-r1"></b> <span id="t4m-r2"></span> </div>
+<ol class="script" hidden><li>Two grids show the number for 0 and the number for 1 of a state, each with its own angle. <b id="t4m-r1" data-words="The state 0.6i|0⟩ − 0.8|1⟩, as given.">The state 0.6i|0⟩ − 0.8|1⟩, as given.</b> <span id="t4m-r2" data-words="Press the button to turn both numbers by −90°, so the number for 0 lies along the real direction.">Press the button to turn both numbers by −90°, so the number for 0 lies along the real direction.</span></li><li><b id="t4m-r1" data-words="After the turn: 0.6|0⟩ + 0.8i|1⟩.">After the turn: 0.6|0⟩ + 0.8i|1⟩.</b> <span id="t4m-r2" data-words="The number for 0 is real now, so θ = 106.26° and φ = 90°. The point on the sphere did not move.">The number for 0 is real now, so θ = 106.26° and φ = 90°. The point on the sphere did not move.</span></li><li><b id="t4m-r1" data-words="The state (0.693 + 0.4i)|0⟩ − 0.6|1⟩, as given.">The state (0.693 + 0.4i)|0⟩ − 0.6|1⟩, as given.</b> <span id="t4m-r2" data-words="Press the button to turn both numbers by −30°, so the number for 0 lies along the real direction.">Press the button to turn both numbers by −30°, so the number for 0 lies along the real direction.</span></li><li><b id="t4m-r1" data-words="After the turn: 0.8|0⟩ + (−0.52 + 0.3i)|1⟩.">After the turn: 0.8|0⟩ + (−0.52 + 0.3i)|1⟩.</b> <span id="t4m-r2" data-words="The number for 0 is real now, so θ = 73.74° and φ = 150°. The point on the sphere did not move.">The number for 0 is real now, so θ = 73.74° and φ = 150°. The point on the sphere did not move.</span></li></ol>
+<figcaption><strong>What to watch.</strong> The button turns both arrows by the same angle, so the gap between them, the relative phase φ, never changes. Once the number for 0 lies along the real direction, its size gives θ = 2 × arccos(size), and the angle of the number for 1 is φ. The small sphere shows the point that θ and φ pick out, which the next topic explains.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Why make the number for 0 real, and not the number for 1?</p>
+<p>Either choice works, and both give the same picture. Making the number for 0 real and not negative is the usual habit. It works for every state except |1⟩, where the number for 0 is 0 and has no angle to turn. That state needs no phase at all, as <a href="maths-4.html#step-8">step 8</a> shows.</p>
+</aside>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Is θ the angle t from the circle in the last topic?</p>
+<p>θ is twice that angle. For a real state cos t|0⟩ + sin t|1⟩ the last topic drew the point at 2t from the top, and that is θ. So the circle of the last topic was already using θ.</p>
+</aside>
+<aside class="edge"><p class="label">Edge case</p>
+<p class="q">What is φ at the top and bottom?</p>
+<p>It does not matter. At θ = 0 the state is |0⟩ for every φ, and at θ = 180° it is |1⟩ for every φ. The phase only has a meaning when both numbers are not 0.</p>
+</aside>
+<p class="bridge">Two angles, θ for the split and φ for the phase, fix every state. <strong>Next: how those two angles become one point on a sphere, and why every state lands exactly on its surface.</strong></p>

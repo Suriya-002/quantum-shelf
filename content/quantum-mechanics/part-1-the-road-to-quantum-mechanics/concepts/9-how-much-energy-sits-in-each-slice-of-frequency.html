@@ -1,0 +1,35 @@
+---
+title: How much energy sits in each slice of frequency?
+mark: 7
+stamp: Lesson 7
+group: Blackbody radiation, chapter 3 · How heat shares out energy
+drawings: blackbody/kit blackbody/l7
+---
+
+<div class="partline">
+<p class="label">Chapter 3</p>
+<h2>How heat shares out energy</h2>
+<p>Planck's law is the number of waves times the average energy of one wave. This chapter turns the count into an energy spectrum, finds what temperature measures, and works out the average energy of a wave whose energy comes in steps.</p>
+</div>
+<p class="lede">u(f) tells you how much light energy sits in each cubic meter for every hertz of frequency. We call this the master formula, because every answer in the rest of the doc comes from it. The wave count 8πf² ÷ c³ is already known from Lesson 6, so from here on everything hangs on one number, ⟨E⟩, the average energy of one wave.</p>
+<p class="label">The idea in plain words</p>
+<p>A hot box is full of waves of every frequency, and every wave holds a little energy. We want to know how that energy is spread over the frequencies. Think of a long cake with fruit spread unevenly through it. To show where the fruit is, cut the cake into slices and weigh the fruit in each slice.</p>
+<p>For light, the slices are thin bands of frequency. The energy in one slice is the number of waves in it times the average energy of one wave, just like the coins in a row of jars are the number of jars times the average coins per jar. Then we divide by the box's volume and by the slice's width, so the answer doesn't depend on how big the box is or how thin we cut. Draw one bar per slice and you get a spectrum. Make the slices thinner and the bars become a smooth curve.</p>
+<figure data-drawing="fig-L7-m" id="fig-L7-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 300" role="img" aria-label="The spectrum of light in a box at room temperature. Bars, one per slice of frequency, sit under the smooth curve. A slider makes the slices thinner, and the bars hug the curve more and more closely.">
+        <g id="L7m-g"></g>
+      </svg><div class="ctrl">
+<label for="L7m-n">Slices</label>
+<input id="L7m-n" max="7" min="0" step="1" type="range" value="2"/>
+<output for="L7m-n" id="L7m-no">8 slices</output>
+</div><div class="live"><b id="L7m-r1"></b> <span id="L7m-r2"></span> </div>
+<ol class="script" hidden><li>The spectrum of light in a box at room temperature. <b>8 slices, each 10 THz wide.</b> Each bar’s height is its slice’s energy ÷ its width, so the bars hug the curve. Their total area stays about 6.1 × 10⁻⁶ J per m³.</li><li><b>10 slices, each 8 THz wide.</b> Each bar’s height is its slice’s energy ÷ its width, so the bars hug the curve. Their total area stays about 6.1 × 10⁻⁶ J per m³.</li><li><b>16 slices, each 5 THz wide.</b> Each bar’s height is its slice’s energy ÷ its width, so the bars hug the curve. Their total area stays about 6.1 × 10⁻⁶ J per m³.</li><li><b>20 slices, each 4 THz wide.</b> Each bar’s height is its slice’s energy ÷ its width, so the bars hug the curve. Their total area stays about 6.1 × 10⁻⁶ J per m³.</li><li><b>40 slices, each 2 THz wide.</b> Each bar’s height is its slice’s energy ÷ its width, so the bars hug the curve. Their total area stays about 6.1 × 10⁻⁶ J per m³.</li><li><b>80 slices, each 1 THz wide.</b> Each bar’s height is its slice’s energy ÷ its width, so the bars hug the curve. Their total area stays about 6.1 × 10⁻⁶ J per m³.</li></ol>
+<figcaption><strong>What to watch.</strong> This is the spectrum measured from a box at 300 K, about room temperature, the shape from Lesson 2. Because each bar is energy per hertz, the bars keep the curve’s height on average, and thinner slices hug it closer. That's what makes the smooth curve u(f) possible.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Do all the waves in a slice hold the same energy?</p>
+<p>No. At any moment some hold more and some less, and they keep trading energy with the hot walls. ⟨E⟩ is their average, like the average marks of a class. The master formula only needs the average, because the total in a slice is the number of waves times the average.</p>
+</aside>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Does u(f) change if the box is bigger?</p>
+<p>No. A box twice the volume holds twice as many waves in each slice, and twice the energy. Divided by the volume, the energy per cubic meter per hertz comes out the same. That's why u(f) describes the light, not the box.</p>
+</aside>

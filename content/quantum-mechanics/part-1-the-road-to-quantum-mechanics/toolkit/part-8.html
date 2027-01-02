@@ -1,0 +1,213 @@
+---
+title: Slope by nudging
+mark: A8
+stamp: Toolkit A8
+drawings: blackbody/kit blackbody/a8
+---
+
+<p class="lede">Lesson 16 finds where Planck's curve peaks, and a peak is exactly where the slope is zero. Lesson 16 also needs the slope of 1/λ and the slope of a fraction. This lesson builds every slope rule those lessons use, by taking a tiny step and looking.</p>
+<p class="label">The idea in plain words</p>
+<p>Walk up a hill. Its slope tells you how steep it is, how many meters you rise for each meter you move forward. On a straight road the slope is the same everywhere. On a curved hill it changes as you walk.</p>
+<p>To find the slope at one spot, take one tiny step forward and see how much you rose. Divide the rise by the step. The smaller the step, the better the answer. That one trick, nudging, gives every rule in this lesson. In the picture below, shrink the nudge and watch the cutting line turn into the line that just touches the curve.</p>
+<figure data-drawing="fig-A8-m" id="fig-A8-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 290" role="img" aria-label="A curve with a point on it. A second point a nudge to the right gives a cutting line through both points with a rise and run triangle. As the nudge shrinks, the cutting line turns into the tangent line that just touches the curve, and its slope matches the tangent's slope.">
+        <g id="A8m-g"></g>
+      </svg><div class="ctrl">
+<span class="grp"><button aria-pressed="true" id="A8m-b0" type="button">y = x²</button><button aria-pressed="false" id="A8m-b1" type="button">y = eˣ</button></span>
+<span class="opt"><label for="A8m-p">Point x</label><input id="A8m-p" max="2.5" min="0.5" step="0.1" type="range" value="2"/><output for="A8m-p" id="A8m-po">2.0</output></span>
+<span class="opt"><label for="A8m-d">Nudge</label><input id="A8m-d" max="100" min="0" step="1" type="range" value="10"/><output for="A8m-d" id="A8m-do">0.633</output></span>
+</div><div class="live"><b id="A8m-r1"></b> <span id="A8m-r2"></span> </div>
+<ol class="script" hidden><li>A curve with a point on it. A second point a nudge to the right gives a cutting line through both points with a rise and run triangle. <b>A nudge of 1.200 gives slope 5.20.</b> The tangent at x = 2.0 has slope 4.00, which is 2x. Shrink the nudge and the two agree.</li><li>The violet triangle shows its rise and run. <b>A nudge of 0.128 gives slope 4.13.</b> The tangent at x = 2.0 has slope 4.00, which is 2x. Shrink the nudge and the two agree.</li><li>As the nudge shrinks, the orange line swings onto the green tangent line, and the two slope bars on the right become equal. <b>A nudge of 0.019 gives slope 4.02.</b> The tangent at x = 2.0 has slope 4.00, which is 2x. Shrink the nudge and the two agree.</li><li><b>A nudge of 0.002 gives slope 4.00.</b> The tangent at x = 2.0 has slope 4.00, which is 2x. They now agree to 2 decimal places.</li><li><b>A nudge of 0.002 gives slope 2.72.</b> The tangent at x = 1.0 has slope 2.72, which is eˣ. They now agree to 2 decimal places.</li></ol>
+<figcaption><strong>What to watch.</strong> The orange cutting line goes through the point and a second point a nudge to the right. The violet triangle shows its rise and run. As the nudge shrinks, the orange line swings onto the green tangent line, and the two slope bars on the right become equal.</figcaption></figure>
+<p class="label">You need first</p>
+<ul>
+<li><a href="toolkit-2.html">Toolkit A2</a> · how powers work, like x³ = x × x × x</li>
+<li><a href="toolkit-5.html">Toolkit A5</a> · the number e, its series 1 + x + x²/2 + x³/6 + …, and e<sup>tiny</sup> ≈ 1 + tiny</li>
+</ul>
+<h2 class="heads">Deriving the slope rules by nudging</h2>
+<p class="label">By the end you can show</p>
+<div class="slip big"><span><i>y</i>′ = <span class="fr"><span><i>y</i>(<i>x</i> + <i>δ</i>) − <i>y</i>(<i>x</i>)</span><span><i>δ</i></span></span>&nbsp;&nbsp; for a tiny nudge <i>δ</i></span></div>
+<div class="slip odd"><span>(<i>x</i><sup><i>n</i></sup>)′ = <i>n</i><i>x</i><sup><i>n</i>−1</sup>,&nbsp;&nbsp; (e<sup><i>x</i></sup>)′ = e<sup><i>x</i></sup>,&nbsp;&nbsp; (<i>u</i><i>v</i>)′ = <i>u</i>′<i>v</i> + <i>u</i><i>v</i>′,&nbsp;&nbsp; and at a peak <i>y</i>′ = 0</span></div>
+<p class="label">On the board</p>
+<p>We start from slope = rise ÷ run, the steepness of a straight road. Every step makes one small move.</p>
+<h2 class="heads">Part A · What slope means</h2>
+<h2>Step 1 · The slope of a straight road</h2>
+<p>A road that rises 3 m for every 100 m you go along has slope 3 ÷ 100 = 0.03. Slope is how much you go up divided by how far you go along.</p>
+<div class="slip" id="r-1"><span>slope = <span class="fr"><span>rise</span><span>run</span></span></span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> Stairs with steps 15 cm high and 30 cm deep have slope 15 ÷ 30 = 0.5.</p>
+<h2>Step 2 · The slope of a curve, by nudging</h2>
+<p>A curve has a different slope at every point. Zoom in close enough, though, and any smooth curve looks straight, just as the ground looks flat even though the Earth is round. So stand at x and take a tiny step δ (the Greek letter delta, meaning "a tiny bit"). See how far the curve rose, and divide by the step. Write y(x) for the curve's height at x, so y(x + δ) is its height one tiny step further on. We write the slope of y as y′, said "y prime".</p>
+<div class="slip odd" id="r-2"><span><i>y</i>′ = <span class="fr"><span><i>y</i>(<i>x</i> + <i>δ</i>) − <i>y</i>(<i>x</i>)</span><span><i>δ</i></span></span>,&nbsp;&nbsp; with <i>δ</i> tiny</span><b>(2)</b></div>
+<p>The line through the two points cuts the curve. As δ shrinks it swings onto the line that just touches the curve at x, called the tangent. The tangent's slope is the slope of the curve. The main animation above shows this.</p>
+<h2 class="heads">Part B · Slopes of powers</h2>
+<h2>Step 3 · The slope of x²</h2>
+<p>Think of x² as the area of a square with side x. Nudge the side to x + δ. The area grows by two thin strips, each x × δ, plus a tiny corner δ × δ.</p>
+<div class="slip" id="r-3"><span>(<i>x</i> + <i>δ</i>)² − <i>x</i>² = 2<i>x</i><i>δ</i> + <i>δ</i>²</span><b>(3)</b></div>
+<p>Divide by δ to get the slope by (2), so (2xδ + δ²) ÷ δ = 2x + δ. As δ shrinks to nothing, only 2x is left.</p>
+<div class="slip odd" id="r-4"><span>slope of <i>x</i>² = 2<i>x</i></span><b>(4)</b></div>
+<figure data-drawing="fig-A8-s3" id="fig-A8-s3"><p class="fig-tag">Picture for step 3</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A square of side x grows by a nudge delta. It gains two strips of area x times delta and a small corner of delta squared. As delta shrinks, the corner vanishes much faster than the strips."><g id="A8s3-g"></g></svg><div class="live"><b id="A8s3-r1"></b> <span id="A8s3-r2"></span> </div>
+<ol class="script" hidden><li><b>A square of side x has area x².</b> Here x = 3, so the area is 9.</li><li><b>Nudge the side to x + δ.</b> The area grows by two strips, each x × δ, and a tiny corner δ × δ.</li><li><b>Change in area = 2xδ + δ².</b> Divide by the nudge δ to get the slope, 2x + δ. Here that is 6 + 0.6 = 6.6.</li><li><b>Now make the nudge tiny.</b> The corner shrinks far faster than the strips, and the slope settles at 2x = 6.</li></ol>
+</figure>
+<p class="chk"><b>Check with numbers.</b> At x = 3 with δ = 0.001, (3.001² − 9) ÷ 0.001 = 0.006001 ÷ 0.001 = 6.001, very close to 2 × 3 = 6.</p>
+<h2>Step 4 · The slope of x³</h2>
+<p>Think of x³ as the volume of a cube with side x. Nudge the side to x + δ. The cube gains three flat slabs, each x × x × δ. It also gains three thin rods, each x × δ × δ, and a tiny corner cube δ × δ × δ. The rods and the corner have δ² or δ³ in them, so they shrink away much faster than the slabs.</p>
+<div class="slip"><span>(<i>x</i> + <i>δ</i>)³ − <i>x</i>³ = 3<i>x</i>²<i>δ</i> + 3<i>x</i><i>δ</i>² + <i>δ</i>³</span></div>
+<p>Divide by δ, giving 3x² + 3xδ + δ². As δ shrinks, the 3xδ and δ² parts shrink away, and only 3x² survives.</p>
+<div class="slip odd" id="r-5"><span>slope of <i>x</i>³ = 3<i>x</i>²</span><b>(5)</b></div>
+<figure data-drawing="fig-A8-s4" id="fig-A8-s4"><p class="fig-tag">Picture for step 4</p>
+<svg viewBox="0 0 680 280" role="img" aria-label="A cube of side x gains three slabs of size x by x by delta on three faces, then three thin rods and a small corner cube. The slabs give the change 3 x squared delta."><g id="A8s4-g"></g></svg><div class="live"><b id="A8s4-r1"></b> <span id="A8s4-r2"></span> </div>
+<ol class="script" hidden><li><b>A cube of side x has volume x³.</b> Here x = 3, so the volume is 27.</li><li><b>Nudge every side to x + δ.</b> The cube gains three flat slabs, each x × x × δ.</li><li><b>Three thin rods and a tiny corner fill the gaps.</b> Their volumes, 3xδ² + δ³, have δ² or δ³ in them, so they shrink away much faster than the slabs.</li><li><b>Change ≈ 3 × x² × δ.</b> Divide by δ, so the slope of x³ is 3x², which is 27 at x = 3.</li></ol>
+</figure>
+<h2>Step 5 · The pattern for xⁿ</h2>
+<p>Write (x + δ)ⁿ as n brackets multiplied, (x + δ)(x + δ)…(x + δ). When you multiply them out, a term with exactly one δ comes from taking δ out of one bracket and x out of all the others. There are n brackets to take the δ from, so there are n such terms, each equal to xⁿ⁻¹δ. This is picking 1 bracket out of n, the simplest case of the handshake counting in step 8 of Toolkit A5. Every other term has δ² or more, and those vanish.</p>
+<div class="slip" id="r-6"><span>slope of <i>x</i><sup><i>n</i></sup> = <i>n</i> × <i>x</i><sup><i>n</i>−1</sup></span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> n = 2 gives 2x and n = 3 gives 3x², matching (4) and (5). n = 1 gives slope 1 for y = x, a line that rises 1 for every 1 along.</p>
+<h2>Step 6 · Three simple rules</h2>
+<ul>
+<li>A plain number like 5 never changes, so its slope is 0.</li>
+<li>A number times y rises that many times as much, so the slope of 4y is 4 × y′.</li>
+<li>When two things are added, their rises add up, so the slope of u + v is u′ + v′.</li>
+</ul>
+<div class="slip odd" id="r-7"><span>(<i>u</i> + <i>v</i>)′ = <i>u</i>′ + <i>v</i>′&nbsp;&nbsp; and &nbsp;&nbsp;(<i>a</i> × <i>y</i>)′ = <i>a</i> × <i>y</i>′</span><b>(7)</b></div>
+<p class="chk"><b>Check with numbers.</b> The slope of 4x − x² is 4 × 1 − 2x = 4 − 2x.</p>
+<h2 class="heads">Part C · The slopes of eˣ and e<sup>ax</sup></h2>
+<h2>Step 7 · The slope of eˣ</h2>
+<p>From Toolkit A5, eˣ = 1 + x + x²/2 + x³/6 + x⁴/24 + …. Take the slope of each piece using (6) and (7). The 1 gives 0, x gives 1, x²/2 gives 2x/2 = x, x³/6 gives 3x²/6 = x²/2, and x⁴/24 gives 4x³/24 = x³/6. So the slope is 1 + x + x²/2 + x³/6 + …, which is eˣ all over again.</p>
+<div class="slip" id="r-8"><span>slope of e<sup><i>x</i></sup> = e<sup><i>x</i></sup></span><b>(8)</b></div>
+<p>So eˣ climbs exactly as steeply as it is high, at every point. Worked example 2 shows this.</p>
+<h2>Step 8 · The slope of e<sup>ax</sup></h2>
+<p>Nudge x in e<sup>ax</sup> and take out the common factor. By the power rules of Toolkit A2, e<sup>a(x + δ)</sup> = e<sup>ax</sup> × e<sup>aδ</sup>, so the rise is e<sup>ax</sup> × (e<sup>aδ</sup> − 1). For a tiny number, e<sup>tiny</sup> ≈ 1 + tiny (Toolkit A5), so e<sup>aδ</sup> − 1 ≈ aδ. Divide the rise by δ.</p>
+<div class="slip odd" id="r-9"><span>slope of e<sup><i>a</i><i>x</i></sup> = <i>a</i> × e<sup><i>a</i><i>x</i></sup></span><b>(9)</b></div>
+<p class="chk"><b>Check with numbers.</b> With a = −1, the slope of e<sup>−x</sup> is −e<sup>−x</sup>. That's below 0, so the curve goes downhill, as it should.</p>
+<h2 class="heads">Part D · Products and fractions</h2>
+<h2>Step 9 · The product rule</h2>
+<p>Let u and v both depend on x, and picture u × v as a rectangle with sides u and v. Nudge x. Side u grows by a bit δu and side v grows by a bit δv. The area gains a strip u × δv, a strip v × δu, and a tiny corner δu × δv. Divide by δ and let δ shrink. The strips give u × (slope of v) and v × (slope of u), and the corner vanishes.</p>
+<div class="slip" id="r-10"><span>(<i>u</i> × <i>v</i>)′ = <i>u</i>′ × <i>v</i> + <i>u</i> × <i>v</i>′</span><b>(10)</b></div>
+<figure data-drawing="fig-A8-s9" id="fig-A8-s9"><p class="fig-tag">Picture for step 9</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A rectangle with sides u and v grows by a little in each direction. It gains a strip u times delta v, a strip v times delta u, and a small corner that vanishes as the nudge shrinks."><g id="A8s9-g"></g></svg><div class="live"><b id="A8s9-r1"></b> <span id="A8s9-r2"></span> </div>
+<ol class="script" hidden><li><b>A rectangle with sides u and v has area u × v.</b> Both sides depend on x, so a nudge in x changes both.</li><li><b>Nudge x. Side u grows by δu and side v grows by δv.</b> The area gains a strip u × δv, a strip v × δu, and a tiny corner δu × δv.</li><li><b>Divide the gain by the nudge δ.</b> The strips give u × (δv ÷ δ) and v × (δu ÷ δ). The corner has two tiny bits multiplied, so it shrinks away.</li><li><b>So (uv)′ = u′v + uv′.</b> δu ÷ δ is the slope of u and δv ÷ δ is the slope of v. Watch the corner vanish as the nudge shrinks.</li></ol>
+</figure>
+<h2>Step 10 · The slope of 1/x</h2>
+<p>x × (1/x) = 1 for every x, and the slope of the plain number 1 is 0. Use (10) with u = x and v = 1/x. The slope of x is 1, so 1 × (1/x) + x × (1/x)′ = 0. Subtract 1/x from both sides, then divide both sides by x.</p>
+<div class="slip odd" id="r-11"><span>slope of <span class="fr"><span>1</span><span><i>x</i></span></span> = −<span class="fr"><span>1</span><span><i>x</i>²</span></span></span><b>(11)</b></div>
+<p class="chk"><b>Check with numbers.</b> At x = 2 with δ = 0.001, (1/2.001 − 1/2) ÷ 0.001 = −0.24988, very close to −1/4 = −0.25.</p>
+<h2>Step 11 · The quotient rule, the slope of a fraction</h2>
+<p>Call the fraction q = u/v. Then u = q × v. Use (10) on that, so u′ = q′ × v + q × v′. Subtract q × v′ from both sides and divide both sides by v, to get q′ = (u′ − q × v′) ÷ v. Put q = u/v back in, and multiply the top and the bottom by v.</p>
+<div class="slip" id="r-12"><span><span class="br">(</span><span class="fr"><span><i>u</i></span><span><i>v</i></span></span><span class="br">)</span>′ = <span class="fr"><span><i>u</i>′ × <i>v</i> − <i>u</i> × <i>v</i>′</span><span><i>v</i>²</span></span></span><b>(12)</b></div>
+<p class="chk"><b>Check with numbers.</b> u = 1 and v = x give (0 × x − 1 × 1) ÷ x² = −1/x², the same as (11).</p>
+<h2 class="heads">Part E · Peaks</h2>
+<h2>Step 12 · At a peak the slope is 0</h2>
+<p>Walking over the top of a hill, you first go up, so the slope is above 0. Then you go down, so the slope is below 0. The slope changes smoothly from one to the other, so right at the top it is exactly 0 and the ground is flat for a moment. The same happens at the bottom of a valley.</p>
+<div class="slip odd" id="r-13"><span>at a peak or a valley,&nbsp;&nbsp; <i>y</i>′ = 0</span><b>(13)</b></div>
+<figure data-drawing="fig-A8-s12" id="fig-A8-s12"><p class="fig-tag">Picture for step 12</p>
+<svg viewBox="0 0 680 262" role="img" aria-label="A dot walks back and forth over a hill shaped like y = x times 4 minus x. Its tangent line tilts up on the way up, lies flat at the top where x = 2, and tilts down on the way down."><g id="A8s12-g"></g></svg><div class="ctrl"><label for="A8s12-x">Position x</label><input id="A8s12-x" max="3.6" min="0.4" step="0.05" type="range" value="1.3"/><output for="A8s12-x" id="A8s12-xo">1.30</output></div><div class="live"><b id="A8s12-r1"></b> <span id="A8s12-r2"></span> </div>
+<ol class="script" hidden><li>A dot walks back and forth over a hill shaped like y = x times 4 minus x. Its tangent line tilts up on the way up, lies flat at the top where x = 2, and tilts down on the way down. <b>At x = 0.60 the slope is 4 − 2x = 2.80, going uphill.</b> At the very top, x = 2, the ground is flat for a moment, so the slope is 0.</li><li><b>At x = 1.30 the slope is 4 − 2x = 1.40, going uphill.</b> At the very top, x = 2, the ground is flat for a moment, so the slope is 0.</li><li><b>At x = 2.00 the slope is 0. You are at the top.</b> At the very top, x = 2, the ground is flat for a moment, so the slope is 0.</li><li><b>At x = 3.00 the slope is 4 − 2x = −2.00, going downhill.</b> At the very top, x = 2, the ground is flat for a moment, so the slope is 0.</li></ol>
+</figure>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip big"><span><i>y</i>′ = <span class="fr"><span><i>y</i>(<i>x</i> + <i>δ</i>) − <i>y</i>(<i>x</i>)</span><span><i>δ</i></span></span>&nbsp;&nbsp; (<i>δ</i> tiny)</span></div>
+<div class="slip odd big"><span>(<i>x</i><sup><i>n</i></sup>)′ = <i>n</i><i>x</i><sup><i>n</i>−1</sup>,&nbsp;&nbsp; (e<sup><i>x</i></sup>)′ = e<sup><i>x</i></sup>,&nbsp;&nbsp; (e<sup><i>a</i><i>x</i></sup>)′ = <i>a</i>e<sup><i>a</i><i>x</i></sup></span></div>
+<div class="slip big"><span>(<i>u</i><i>v</i>)′ = <i>u</i>′<i>v</i> + <i>u</i><i>v</i>′,&nbsp;&nbsp; <span class="br">(</span><span class="fr"><span>1</span><span><i>x</i></span></span><span class="br">)</span>′ = −<span class="fr"><span>1</span><span><i>x</i>²</span></span>,&nbsp;&nbsp; <span class="br">(</span><span class="fr"><span><i>u</i></span><span><i>v</i></span></span><span class="br">)</span>′ = <span class="fr"><span><i>u</i>′<i>v</i> − <i>u</i><i>v</i>′</span><span><i>v</i>²</span></span></span></div>
+<p>At a peak or a valley the slope is 0.</p>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>δ</i></td><td>a tiny nudge in x</td><td>same as x</td></tr>
+<tr><td><i>y</i>′</td><td>the slope of y, its rise per unit of run</td><td>unit of y ÷ unit of x</td></tr>
+<tr><td><i>n</i></td><td>the power in xⁿ</td><td>none</td></tr>
+<tr><td><i>a</i></td><td>a fixed number, as in e<sup>ax</sup></td><td>1 ÷ unit of x</td></tr>
+<tr><td><i>u</i>, <i>v</i></td><td>two quantities that both depend on x</td><td>any</td></tr>
+</tbody>
+</table></div>
+</aside>
+<h2 class="heads">Worked examples</h2>
+<h2>Worked example 1 · The slope of x² at x = 3</h2>
+<p class="given"><span class="gk">Given</span> the curve y = x². <span class="gk">Find</span> its slope at x = 3 by nudging, and compare with rule (4).</p>
+<figure data-drawing="fig-A8-e1" id="fig-A8-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="The curve y = x squared near the point x = 3. Each stage zooms in ten times further and nudges ten times less, 0.1, 0.01 and 0.001, and the rise over run gives 6.1, 6.01 and 6.001. Then the green tangent of slope 6 is shown."><g id="A8e1-g"></g></svg><div class="live"><b id="A8e1-r1"></b> <span id="A8e1-r2"></span> </div>
+<ol class="script" hidden><li><b>The curve y = x², and the point x = 3, where y = 9.</b> Find the slope there by nudging. <b>Start at x = 3, where y = 3² = 9.</b> The dot marks the point. Each stage steps a little to the right of it.</li><li><b>A nudge of 0.1 gives rise 0.61, so slope 6.1.</b> 3.1² = 9.61, and 0.61 ÷ 0.1 = 6.1. The view is zoomed in 10 times.</li><li><b>A nudge of 0.01 gives rise 0.0601, so slope 6.01.</b> Zoomed in 100 times, the curve already looks almost straight.</li><li><b>A nudge of 0.001 gives rise 0.006001, so slope 6.001.</b> Zoomed in 1,000 times, the cutting line and the curve can’t be told apart.</li><li><b>The slopes settle at 6, which is 2 × 3.</b> The green tangent touches the curve at x = 3 with slope 6, as rule (4) says.</li></ol>
+</figure>
+<ol class="work" id="A8-ex1-w">
+<li>Start at x = 3, where y = 3² = 9.</li>
+<li>Nudge by 0.1. Then y = 3.1² = 9.61, so the rise is 0.61 and the slope is 0.61 ÷ 0.1 = 6.1.</li>
+<li>Nudge by 0.01. Then y = 3.01² = 9.0601, so the rise is 0.0601 and the slope is 0.0601 ÷ 0.01 = 6.01.</li>
+<li>Nudge by 0.001. Then y = 3.001² = 9.006001, so the rise is 0.006001 and the slope is 6.001.</li>
+<li>The slopes settle at 6, which is 2 × 3, just as rule (4) says.</li>
+</ol>
+<p class="answer"><b>Answer</b> 6. Each nudge gives 6 plus the nudge itself (6.1, 6.01, 6.001), which is the 2x + δ of step 3. As the nudge shrinks, only 6 is left.</p>
+<h2>Worked example 2 · The slope of eˣ at x = 1</h2>
+<p class="given"><span class="gk">Given</span> the curve y = eˣ. <span class="gk">Find</span> its slope at x = 1, and check it by nudging 0.001.</p>
+<figure data-drawing="fig-A8-e2" id="fig-A8-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="The curve y = e to the x with a point at x = 1. A violet bar shows the height 2.718 and a green tangent triangle with run 1 shows the rise 2.718. Then the point moves along the curve and the height and the rise stay equal."><g id="A8e2-g"></g></svg><div class="live"><b id="A8e2-r1"></b> <span id="A8e2-r2"></span> </div>
+<ol class="script" hidden><li><b>The curve y = eˣ.</b> Find its slope at x = 1.</li><li><b>Rule (8) gives slope e¹ = 2.718 at x = 1.</b> The green tangent touches the curve there. Over a run of 1 it rises 2.718.</li><li><b>Nudge 0.001, so the rise is 0.00271964 and the slope is 2.71964.</b> e raised to 1.001 is 2.72100147, and e is 2.71828183.</li><li><b>2.7196 against 2.7183, which agree to 0.05%.</b> A smaller nudge would agree even better.</li><li><b>At x = 0.32 the height is 1.38 and the slope is 1.38.</b> For eˣ the slope always equals the height. The violet bar and the green rise stay the same length.</li></ol>
+</figure>
+<ol class="work" id="A8-ex2-w">
+<li>Rule (8) says the slope of eˣ is eˣ, so at x = 1 the slope is e¹ = 2.71828.</li>
+<li>Check by nudging 0.001. e<sup>1.001</sup> = 2.72100147 and e = 2.71828183, so the rise is 0.00271964 and the slope is 0.00271964 ÷ 0.001 = 2.71964.</li>
+<li>The nudge gives 2.7196 and the rule gives 2.7183. They agree to 0.05%, and a smaller nudge agrees even better.</li>
+<li>At x = 1 the height of the curve is also 2.718. For eˣ the slope always equals the height. At x = 2, for example, both are 7.389.</li>
+</ol>
+<p class="answer"><b>Answer</b> The slope is e = 2.718, the same as the height there. eˣ is the curve whose steepness always equals its height.</p>
+<h2>Worked example 3 · Where is the top of the hill?</h2>
+<p class="given"><span class="gk">Given</span> the hill y = x(4 − x). <span class="gk">Find</span> where its top is and how high it is. Then use the same method on y = x e<sup>−x</sup>, a curve shaped like Planck's.</p>
+<figure data-drawing="fig-A8-e3" id="fig-A8-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="The hill y = 4x minus x squared with a tangent line sliding along it. The tangent lies flat at x = 2, where the height is 4. Then the curve y = x e to the minus x appears, with its flat tangent at x = 1 and height 0.368."><g id="A8e3-g"></g></svg><div class="live"><b id="A8e3-r1"></b> <span id="A8e3-r2"></span> </div>
+<ol class="script" hidden><li><b>The hill y = x(4 − x).</b> Where is its top, and how high is it?</li><li><b>Multiply out, y = 4x − x².</b> Now each piece has a slope rule we know.</li><li><b>The slope is y′ = 4 − 2x.</b> Watch the tangent tilt up on the left and down on the right. At one spot it lies flat.</li><li><b>At the top, 4 − 2x = 0, so x = 2.</b> The tangent is flat there, so this is the top.</li><li><b>The height there is y = 2 × (4 − 2) = 4.</b> So the top of the hill is the point (2, 4).</li><li><b>For y = x e⁻ˣ, y′ = (1 − x) e⁻ˣ, which is 0 at x = 1.</b> The top is at x = 1, with height 1/e = 0.368. Lesson 16 finds the top of Planck’s curve this way.</li></ol>
+</figure>
+<ol class="work" id="A8-ex3-w">
+<li>Multiply out the bracket, y = x(4 − x) = 4x − x².</li>
+<li>Take the slope with (6) and (7), y′ = 4 − 2x.</li>
+<li>At the top the slope is 0 by (13), so 4 − 2x = 0. Add 2x to both sides and divide by 2, which gives x = 2.</li>
+<li>The height there is y = 2 × (4 − 2) = 4.</li>
+<li>For y = x e<sup>−x</sup>, the product rule (10) with the slope of e<sup>−x</sup> from (9) gives y′ = 1 × e<sup>−x</sup> + x × (−e<sup>−x</sup>) = (1 − x) e<sup>−x</sup>. That is 0 at x = 1, where y = 1 × e<sup>−1</sup> = 0.368.</li>
+</ol>
+<p class="answer"><b>Answer</b> The top of y = x(4 − x) is at x = 2, height 4. The top of y = x e<sup>−x</sup> is at x = 1, height 0.368. Lesson 16 finds the top of Planck's curve in exactly this way.</p>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Why can we throw away δ² but keep δ?</p>
+<p>Because δ² is far smaller than δ when δ is small. With δ = 0.001, δ² = 0.000001, a thousand times smaller. After dividing by δ, the δ part leaves a number like 2x that stays put, while the δ² part leaves just δ, which shrinks to nothing as the nudge shrinks.</p>
+</aside>
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Find the slope of y = x² at x = 5.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>By (4), the slope of x² is 2x.</li><li>At x = 5 that is 2 × 5 = 10.</li></ol><p><span class="gk">Answer</span> 10.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>Find the slope of y = x³ at x = 2, and check it by nudging 0.001.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>By (5), the slope of x³ is 3x², so at x = 2 it is 3 × 4 = 12.</li><li>Check, 2.001³ = 8.012006001, so the rise is 0.012006001 and the slope is 0.012006001 ÷ 0.001 = 12.006, close to 12 ✔</li></ol><p><span class="gk">Answer</span> 12.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Find the slope of y = 3x² + 2x, and its value at x = 1.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>By (7), take the slope of each piece and keep the numbers in front.</li><li>The slope of 3x² is 3 × 2x = 6x, and the slope of 2x is 2 × 1 = 2.</li><li>So y′ = 6x + 2, and at x = 1 that is 6 + 2 = 8.</li></ol><p><span class="gk">Answer</span> y′ = 6x + 2, which is 8 at x = 1.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Find the slope of y = e<sup>−2x</sup> at x = 0.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>By (9) with a = −2, the slope is −2 × e<sup>−2x</sup>.</li><li>At x = 0, e⁰ = 1, so the slope is −2 × 1 = −2.</li></ol><p><span class="gk">Answer</span> −2. The curve goes downhill there, falling 2 for every 1 along.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Find where y = x² e<sup>−x</sup> has its peak, for x above 0, and how high the peak is.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Use the product rule (10) with u = x² and v = e<sup>−x</sup>, so u′ = 2x and v′ = −e<sup>−x</sup>.</li><li>y′ = 2x × e<sup>−x</sup> + x² × (−e<sup>−x</sup>) = x(2 − x) e<sup>−x</sup>.</li><li>e<sup>−x</sup> is never 0, so y′ = 0 when x = 0 or x = 2. At x = 0 the curve is at its lowest point, 0, so the peak is at x = 2.</li><li>The height is 2² × e<sup>−2</sup> = 4 × 0.1353 = 0.541.</li></ol><p><span class="gk">Answer</span> The peak is at x = 2, with height 4/e² ≈ 0.541.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>The slope of a curve is 0 at some point. Must that point be the top of a hill?
+        </p>
+<details><summary class="tag">Show solution</summary><p>No. The bottom of a valley also has slope 0, because the ground goes from downhill to uphill there. To tell which it is, look at the slope just before and just after. Uphill then downhill means a peak, and downhill then uphill means a valley. For example, y = x² has slope 2x, which is 0 at x = 0, and that point is the bottom of the curve.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>The slope is the rise divided by the run, for a tiny nudge.</li>
+<li>xⁿ has slope nxⁿ⁻¹, eˣ has slope eˣ, and e<sup>ax</sup> has slope a × e<sup>ax</sup>.</li>
+<li>(uv)′ = u′v + uv′, 1/x has slope −1/x², and (u/v)′ = (u′v − uv′)/v².</li>
+<li>At a peak or a valley the slope is 0.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Using a big nudge and calling the result the slope. It is only close when the nudge is tiny.</li>
+<li>Writing (uv)′ = u′ × v′. The product rule has two parts, u′v + uv′.</li>
+<li>Swapping the order in the quotient rule. The top is u′v − uv′, and swapping it flips the sign.</li>
+</ul>
+</aside>

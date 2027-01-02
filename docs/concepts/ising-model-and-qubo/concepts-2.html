@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A spin in a field · Ising model and QUBO · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+</head>
+<body data-root="../../" data-lesson="Ising model and QUBO, Lesson I2: A spin in a field" data-path="concepts/ising-model-and-qubo/concepts-2.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Concepts</a><span aria-hidden="true">›</span><a href="index.html">Ising model and QUBO</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Ising model and QUBO</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Chapter 1 · The Ising model</li><li><a href="concepts-1.html"><i>I1</i>Spins, and why the energy has a minus sign</a></li><li><a href="concepts-2.html" aria-current="true"><i>I2</i>A spin in a field</a></li><li><a href="concepts-3.html"><i>I3</i>The full Ising energy</a></li><li><a href="concepts-4.html"><i>I4</i>Frustration, and why the lowest energy is hard to find</a></li><li><a href="concepts-5.html"><i>I5</i>The plus-sign form, as D-Wave writes it</a></li><li><a href="concepts-6.html"><i></i>A row that never switches, and a sheet that does</a></li><li class="heads">Chapter 2 · QUBO</li><li><a href="concepts-7.html"><i>Q1</i>Bits, and the QUBO energy</a></li><li><a href="concepts-8.html"><i>Q2</i>Turning Ising into QUBO, and back</a></li><li><a href="concepts-9.html"><i>Q3</i>Writing real problems as QUBO and Ising</a></li><li><a href="concepts-10.html"><i>Q4</i>Finding the lowest energy</a></li><li><a href="concepts-11.html"><i></i>From magnets to machines that hunt for low energy</a></li><li class="heads">After the course</li><li><a href="concepts-12.html"><i></i>Where this goes next</a></li><li class="heads">Reference</li><li><a href="concepts-13.html"><i></i>How the story unfolded</a></li><li><a href="concepts-14.html"><i></i>Words used in this course</a></li><li><a href="concepts-15.html"><i></i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson I2</span>
+<p class="kicker">Concepts</p>
+<h1>A spin in a field</h1>
+<p class="lede">A coupling only cares whether two spins agree. Real problems also need a way to push single spins up or down, and the field does that job. With the coupling from Lesson I1 and the field from this lesson, you have every piece of the full Ising energy in <a href="concepts-3.html">Lesson I3</a>.</p>
+<p class="label">The idea in plain words</p>
+<p>A compass needle is a small magnet balanced on a pin. Earth's magnetism pulls on it, and the needle swings round until it points along the pull. That is its low-energy position. Twist it the other way and let go, and it swings straight back.</p>
+<p>A spin feels an outside pull in the same way. We call that pull a field and give it a number h. A positive h pushes the spin up, and a negative h pushes it down. The same minus-sign repair from Lesson I1 turns this into an energy where the pushed-along direction is the low one.</p>
+<p>Then we bring two spins together, with a coupling between them and a field on each. The coupling and the fields can want different things, and the lowest energy tells you who wins. Slide h in the picture below and watch the two energies of one spin swap places.</p>
+<figure data-scene="drawing" data-drawing="fig-I2-m" id="fig-I2-m"><p class="fig-tag">Animation · the main idea</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="One spin with field arrows beside it and a slider for the field h from minus 3 to 3. The energies of up, minus h, and down, plus h, are marked on an energy scale, the lower one in green, with a gold dot for the spin's energy right now. A button flips the spin."><g id="I2m-g"></g></svg></div></div></div></div><div class="ctrl">
+<button id="I2m-flip" type="button">Flip the spin</button>
+<label for="I2m-h">Field h</label>
+<input id="I2m-h" max="3" min="-3" step="0.5" type="range" value="1.5"/>
+<output for="I2m-h" id="I2m-ho">1.5</output>
+</div><div class="live"><b id="I2m-r1"></b> <span id="I2m-r2"></span> </div>
+<ol class="script" hidden><li>One spin with field arrows beside it and a slider for the field h from minus 3 to 3. <b>Up gets E = −h × (+1) = −1.5, and down gets E = −h × (−1) = +1.5.</b> h = 1.5 is above 0, so the field favors up. The spin points up, its low state, 3 below down.</li><li><b>Up gets E = −h × (+1) = −3, and down gets E = −h × (−1) = +3.</b> h = 3 is above 0, so the field favors up. The spin points up, its low state, 6 below down.</li><li>Drag h below 0 and the arrows turn round, so down becomes the green rung. <b>Up gets E = −h × (+1) = +1, and down gets E = −h × (−1) = −1.</b> h = −1 is below 0, so the field favors down. The spin points up, its high state, 2 above down.</li><li><b>Up gets E = −h × (+1) = +1, and down gets E = −h × (−1) = −1.</b> h = −1 is below 0, so the field favors down. The spin points down, its low state, 2 below up.</li><li><b>Up gets E = −h × (+1) = 0, and down gets E = −h × (−1) = 0.</b> h = 0 means no field. Up and down both have E = 0.</li></ol>
+<figcaption><strong>What to watch.</strong> The violet arrows show the field, longer for a bigger h. The green rung is the direction the field favors, and the gold dot is where the spin is now. Drag h below 0 and the arrows turn round, so down becomes the green rung.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Why does each field part get its own minus sign?</p>
+<p>Each part of (7) does its own job. The minus sign in front of J makes agreeing low when J &gt; 0. Each minus sign in front of an h makes the pushed-along direction low when that h &gt; 0. They are separate parts of a sum, so each one needs its own sign. In D-Wave's plus-sign form every one of these signs is a plus, and the numbers are flipped instead, h′ = −h and J′ = −J (<a href="concepts-5.html">Lesson I5</a>).</p>
+</aside>
+<div class="pager"><a class="btn slab" href="concepts-1.html">Lesson I1: Spins</a><a class="btn go slab" href="concepts-3.html">Lesson I3: The full Ising energy <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+<script src="../../theme/scenes/drawing.js?v=79687939"></script>
+<script src="../../theme/drawings/ising/kit.js?v=611c98ef"></script>
+<script src="../../theme/drawings/ising/i2.js?v=df8c473d"></script>
+</body>
+</html>

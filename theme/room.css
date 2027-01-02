@@ -1,0 +1,112 @@
+/* The drawings in 3D on the pages of Quantum Computing 101: spheres, bars and planes on canvases,
+   circuits as string and cards, and the slips of paper that the numbers are read from. */
+
+.room {
+  --c-ink: #FBF7EC; --c-ink2: #E6DECC; --c-ink3: #C2B69F; --c-line: #94703F; --c-panel: #57391B; --c-surface: #664422;
+  --c-gold: #F0B63B; --c-ice: #8FC4E0; --c-ice-strong: #C4E2F2; --c-heat: #F06A4A; --c-violet: #C9A6EE; --c-green: #A2CB8B;
+  --c-metal: #E0C392; --c-onmetal: #2B2118; --c-sphere: #B9DDF0; --c-ax-x: #F47A5E; --c-ax-y: #9AD07F; --c-ax-z: #7DB8EC;
+  position: relative;
+  display: grid;
+  gap: 10px;
+}
+.room .view { position: relative; min-width: 0; width: 100%; }
+.room canvas {
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+  filter: drop-shadow(0 1.6px .9px rgba(20, 10, 0, .5));
+}
+.room canvas.grab { cursor: grabbing; }
+
+.fig-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; align-items: center; }
+.fig-row > * { min-width: 0; }
+.fig-row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fig-row.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fig-row.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fig-row.and-bars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fig-row.wide-left { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+
+/* what the numbers are at the moment, on a slip of paper */
+.room .readout {
+  display: grid;
+  gap: 8px;
+  padding: 13px 15px 12px;
+  border-radius: 3px;
+  background: var(--paper, #FBF7EC);
+  box-shadow: 0 2px 0 #C9B58F, 0 8px 9px -4px rgba(20, 10, 0, .6);
+  color: var(--c-onmetal);
+  font: 500 15.5px/1.35 var(--text);
+  transform: rotate(.4deg);
+}
+.ro-row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.ro-bar { display: grid; grid-template-columns: auto minmax(0, 1fr) 3em; gap: 9px; align-items: center; }
+.ro-k { flex: none; }
+.ro-v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.ro-track { height: 11px; border-radius: 2px; background: #E3D6BC; overflow: hidden; }
+.ro-fill { display: block; width: 0; height: 100%; background: #5E9FC2; }
+.ro-fill.one { background: #C7492E; }
+.room .tbl { overflow: visible; }
+.room table.mini { width: 100%; min-width: 0; margin: 0; border: 0; border-collapse: collapse; background: none; box-shadow: none; font-size: 14.5px; line-height: 1.3; }
+.room table.mini th, .room table.mini td { padding: 3px 5px; border-bottom: 1px dashed rgba(90, 60, 20, .35); text-align: center; }
+.room table.mini th { font-weight: 700; }
+
+/* a circuit: lines of string, gates on cards; where it is wider than the board it can be pushed along */
+.room .string { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.room .string::-webkit-scrollbar { display: none; }
+.room .qc-circuit { display: block; width: 100%; height: auto; margin: 0 auto; filter: drop-shadow(0 1.6px .9px rgba(20, 10, 0, .62)); }
+.qc-circuit .c-wire { stroke: var(--c-ink2); stroke-width: 2; }
+.qc-circuit .c-lab { fill: var(--c-ink); font: 600 14px var(--head); }
+.qc-circuit .c-box { fill: var(--c-metal); stroke: #A67C3F; stroke-width: 1.3; }
+.qc-circuit .c-gt { fill: var(--c-onmetal); font: 600 15px var(--head); }
+.qc-circuit .c-ctl { stroke: var(--c-ink); stroke-width: 2.2; fill: none; }
+.qc-circuit .c-box + .c-ctl, .qc-circuit .c-meter ~ .c-ctl { stroke: var(--c-onmetal); }
+.qc-circuit .c-dot { fill: var(--c-ink); }
+.qc-circuit .c-targ { fill: var(--c-surface); stroke: var(--c-ink); stroke-width: 2.2; }
+.qc-circuit .c-barrier { stroke: var(--c-ink3); stroke-width: 2; stroke-dasharray: 5 5; }
+.qc-circuit .c-head { stroke: var(--c-violet); stroke-width: 2.4; stroke-dasharray: 6 5; }
+.qc-circuit .on .c-box { fill: #D8C2F0; stroke: #8E6BB8; }
+.qc-circuit .on .c-dot { fill: var(--c-violet); }
+.qc-circuit .on .c-targ, .qc-circuit .on .c-ctl { stroke: var(--c-violet); }
+.qc-circuit .on .c-box ~ .c-ctl { stroke: var(--c-onmetal); }
+
+.rail li.heads a { display: inline; padding: 0; background: none; box-shadow: none; color: inherit; font: inherit; letter-spacing: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+.paper .drag-hint { margin: 12px 0 0; color: var(--mute); font-size: 15.5px; line-height: 1.45; }
+
+@media (max-width: 640px) {
+  .fig-row, .fig-row.wide-left, .fig-row.bars { grid-template-columns: minmax(0, 1fr); }
+  .fig-row.two:not(.bars), .fig-row.four, .fig-row.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .fig-row.three { gap: 4px; }
+  .fig-row > .alone { grid-column: 1 / -1; }
+  .fig-row > div:not([class]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .room .qc-circuit { width: calc(var(--w) * .8); max-width: none !important; min-width: 0 !important; }
+}
+
+/* ---------- the blocks that stand under a drawing ---------- */
+.example {                                   /* a page out of an exercise book */
+  position: relative;
+  margin: 34px 0 30px;
+  padding: 18px 22px 20px 44px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent 27px, rgba(198, 62, 40, .5) 27px 29px, transparent 29px), #FFFDF6 var(--grain) 0 0 / 320px;
+  box-shadow: 0 2px 0 #D9CBA9, 0 9px 10px -6px var(--shadow);
+}
+.example > p { margin-bottom: 12px; }
+.example ol { margin: 0 0 16px; padding-left: 1.3em; }
+.example li { margin-bottom: 9px; padding-left: 4px; }
+.example li::marker { color: var(--red-dark); font-weight: 700; }
+.eq { display: block; margin: 5px 0 3px; font-weight: 700; line-height: 1.55; overflow-wrap: anywhere; }
+.ex-play {
+  min-height: 44px;
+  padding: 7px 18px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--kraft) var(--grain) 0 0 / 320px;
+  box-shadow: 0 2px 0 var(--kraft-edge), 0 6px 7px -4px var(--shadow);
+  color: var(--ink);
+  font: 600 16.5px/1.3 var(--head);
+  cursor: pointer;
+}
+.ex-play:hover { filter: brightness(1.05); }
+.try { margin: 0 0 30px; }
+.try > .label { margin-bottom: 16px; }

@@ -1,0 +1,145 @@
+---
+title: The plus-sign form, as D-Wave writes it
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A program writes its energy as E′ = Σ h′s + Σ J′ss, and you set J′₁₂ = 3. Does the pair like to agree or to disagree? What is J₁₂ in the minus-sign form?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>There is a plus sign in front, so the number's own sign decides.</li><li>Agreeing adds (3)(+1) = +3 and disagreeing adds (3)(−1) = −3. Disagreeing is lower.</li><li>J₁₂ = −J′₁₂ = −3, and in the minus-sign form a negative J likes to disagree too ✔</li></ol><p><span class="gk">Answer</span> The pair likes to disagree, and J₁₂ = −3.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>A physics book gives h₁ = 2. What is h′₁, and which way does spin 1 like to point?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>h′₁ = −h₁ = −2.</li><li>In the plus-sign form, up adds (−2)(+1) = −2 and down adds (−2)(−1) = +2, so up is lower.</li><li>In the minus-sign form, up adds −(2)(+1) = −2 as well ✔</li></ol><p><span class="gk">Answer</span> h′₁ = −2, and spin 1 likes up in both forms.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>D-Wave's <a href="https://docs.dwavequantum.com/en/latest/ocean/api_ref_dimod/generated/dimod.utilities.ising_energy.html" rel="noopener" target="_blank">dimod documentation</a> works out the energy of the state s₁ = s₂ = −1 with h₁ = h₂ = 1, J₁₂ = 1 and an offset of 0.5, and gets −0.5. An offset is a plain number added to every energy. Check their answer with the plus-sign form.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Field part, h₁s₁ + h₂s₂ = (1)(−1) + (1)(−1) = −2.</li><li>Pair part, J₁₂s₁s₂ = (1)(−1)(−1) = +1.</li><li>Add the offset, E′ = −2 + 1 + 0.5 = −0.5 ✔</li></ol><p><span class="gk">Answer</span> −0.5, the same as the documentation.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A minus-sign model has J₁₂ = −1.5, J₂₃ = 2 and h₂ = −0.5, and every other J and h is 0. Write it in the plus-sign form and check both forms on the state (+1, +1, −1).
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Flip every number, J′₁₂ = 1.5, J′₂₃ = −2, h′₂ = 0.5.</li><li>Minus-sign form, E = −(−1.5)(+1)(+1) − (2)(+1)(−1) − (−0.5)(+1) = 1.5 + 2 + 0.5 = 4.</li><li>Plus-sign form, E′ = (0.5)(+1) + (1.5)(+1)(+1) + (−2)(+1)(−1) = 0.5 + 1.5 + 2 = 4 ✔</li></ol><p><span class="gk">Answer</span> J′₁₂ = 1.5, J′₂₃ = −2 and h′₂ = 0.5, and both forms give 4.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>A book writes E = −½ Σ<sub>i≠j</sub> J<sub>ij</sub>s<sub>i</sub>s<sub>j</sub> for a ring of 4 spins, where each spin is linked to its two neighbors with J = 1 (J₁₂ = J₂₃ = J₃₄ = J₁₄ = 1, and J₁₃ = J₂₄ = 0). How many terms of the i ≠ j sum are not zero? Find E for all up, then write the plus-sign i &lt; j form and check.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Each of the 4 links appears twice in the i ≠ j list, so 4 × 2 = 8 terms are not zero. The other 4 entries have J = 0.</li><li>With all spins up each of the 8 terms is (1)(+1)(+1) = 1, so the i ≠ j sum is 8.</li><li>E = −½ × 8 = −4, the same as the ring in <a href="maths-3.html">Lesson I3</a>.</li><li>Plus-sign form, J′ = −1 on each link, so E′ = Σ<sub>i&lt;j</sub> J′<sub>ij</sub>s<sub>i</sub>s<sub>j</sub> = 4 × (−1)(+1)(+1) = −4 ✔</li></ol><p><span class="gk">Answer</span> 8 terms are not zero, and E = E′ = −4.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Your friend reads "J = −1" in a paper and says the pair likes to disagree. Why might your friend be wrong, and how can they find out?
+        </p>
+<details><summary class="tag">Show solution</summary><p>A number alone doesn't say what it means. In the minus-sign form J = −1 likes to disagree, and in the plus-sign form it likes to agree. Look at the sign in front of the J sum in the paper's energy formula. If there is no formula, work out the energy of one pair with J = 1 and both spins up the way the paper does. An answer of −1 means the minus-sign form and +1 means the plus-sign form.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>E = −Σ<sub>i&lt;j</sub> J<sub>ij</sub>s<sub>i</sub>s<sub>j</sub> − Σ<sub>i</sub> h<sub>i</sub>s<sub>i</sub> and E′ = Σ<sub>i</sub> h′<sub>i</sub>s<sub>i</sub> + Σ<sub>i&lt;j</sub> J′<sub>ij</sub>s<sub>i</sub>s<sub>j</sub> are the same model when J′ = −J and h′ = −h.</li>
+<li>The sign of a number means nothing until you know the sign in front of its sum.</li>
+<li>Minus-sign form, J &gt; 0 likes to agree and h &gt; 0 likes up. Plus-sign form, J′ &lt; 0 likes to agree and h′ &lt; 0 likes up.</li>
+<li>A sum over every i ≠ j counts each pair twice, so it needs ½ in front.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Typing physics-book J and h values into D-Wave's software without flipping their signs. Every preference turns around.</li>
+<li>Flipping the J values and forgetting to flip the h values, or the other way round.</li>
+<li>Putting ½ in front of an i &lt; j sum, or leaving it out of an i ≠ j sum.</li>
+</ul>
+</aside>
+<h2 id="chapter-1-test">Chapter 1 test · Test yourself on the Ising model</h2>
+<p>These eight sums mix Lessons I1 to I5. Try each one on paper first, then open the solution. Energies are in energy units, and every formula keeps all of its signs.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Four pairs of spins come from two books. Book A uses the minus-sign form, E&nbsp;=&nbsp;−J&nbsp;s₁s₂, and lists (a) J&nbsp;=&nbsp;−0.5 and (b) J&nbsp;=&nbsp;4. Book B uses the plus-sign form, E′&nbsp;=&nbsp;+J′&nbsp;s₁s₂, and lists (c) J′&nbsp;=&nbsp;−2 and (d) J′&nbsp;=&nbsp;0.25. For each pair, find the energy when the spins agree and when they disagree. Which pairs like to agree?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>Agreeing spins have s₁s₂&nbsp;=&nbsp;+1 and disagreeing spins have s₁s₂&nbsp;=&nbsp;−1, the agree detector of <a href="maths-1.html">Lesson I1</a>.</li>
+<li>(a) E&nbsp;=&nbsp;−J&nbsp;s₁s₂&nbsp;= −(−0.5) ×&nbsp;s₁s₂&nbsp;=&nbsp;+0.5 ×&nbsp;s₁s₂. The minus sign in front meets the minus sign of J, and two minus signs make a plus. Agree gives +0.5 ×&nbsp;(+1)&nbsp;=&nbsp;+0.5, and disagree gives +0.5 ×&nbsp;(−1)&nbsp;=&nbsp;−0.5. Disagreeing is lower, so this pair likes to disagree.</li>
+<li>(b) E&nbsp;=&nbsp;−4 ×&nbsp;s₁s₂. Agree gives −4 ×&nbsp;(+1)&nbsp;=&nbsp;−4, and disagree gives −4 ×&nbsp;(−1)&nbsp;=&nbsp;+4. This pair likes to agree.</li>
+<li>(c) E′&nbsp;=&nbsp;+J′&nbsp;s₁s₂&nbsp;=&nbsp;−2 ×&nbsp;s₁s₂. There is no minus sign in front, so the sign of J′ passes straight through. Agree gives −2 ×&nbsp;(+1)&nbsp;=&nbsp;−2, and disagree gives −2 ×&nbsp;(−1)&nbsp;=&nbsp;+2. This pair likes to agree.</li>
+<li>(d) E′&nbsp;=&nbsp;+0.25 ×&nbsp;s₁s₂. Agree gives +0.25, and disagree gives −0.25. This pair likes to disagree.</li>
+<li>Each gap between the two energies is twice the size of the number, 1, 8, 4 and 0.5, as the pair gap of <a href="maths-1.html">Lesson I1</a> says.</li>
+</ol><p><span class="gk">Answer</span> Pairs (b) and (c) like to agree, and pairs (a) and (d) like to disagree. A negative number means "disagree" in Book A and "agree" in Book B, which is the meaning rule of <a href="maths-5.html">Lesson I5</a>. Pair (c) is the same pair as J&nbsp;=&nbsp;+2 in Book A.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>Three spins have no links, so every J&nbsp;=&nbsp;0, and the fields are h₁&nbsp;=&nbsp;2, h₂&nbsp;=&nbsp;−0.5 and h₃&nbsp;=&nbsp;0 in the minus-sign form. Find the lowest energy and every state that has it. How much does it cost to flip spin 1 from there?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>With every J&nbsp;=&nbsp;0, only the field parts are left. E&nbsp;= −h₁s₁ −&nbsp;h₂s₂ −&nbsp;h₃s₃&nbsp;= −2s₁ −&nbsp;(−0.5)s₂ −&nbsp;0 ×&nbsp;s₃&nbsp;= −2s₁ +&nbsp;0.5s₂.</li>
+<li>With no links, each spin chooses on its own, using the field energy E&nbsp;=&nbsp;−h&nbsp;s of <a href="maths-2.html">Lesson I2</a>. Spin 1 has h₁&nbsp;=&nbsp;2, which is above 0. Up gives −2 ×&nbsp;(+1)&nbsp;=&nbsp;−2 and down gives −2 ×&nbsp;(−1)&nbsp;=&nbsp;+2, so spin 1 points up.</li>
+<li>Spin 2 has h₂&nbsp;=&nbsp;−0.5, below 0. Its part +0.5s₂ is +0.5 ×&nbsp;(−1)&nbsp;=&nbsp;−0.5 when it points down and +0.5 when it points up, so spin 2 points down.</li>
+<li>Spin 3 has h₃&nbsp;=&nbsp;0, so its part is 0 whichever way it points. Its two directions tie.</li>
+<li>The lowest energy is −2 +&nbsp;(−0.5) +&nbsp;0&nbsp;=&nbsp;−2.5, and both ↑↓↑ and ↑↓↓ have it.</li>
+<li>Flipping spin 1 down changes its part from −2 to +2, a cost of +4. That is 2 ×&nbsp;h₁, the field gap of <a href="maths-2.html">Lesson I2</a>.</li>
+</ol><p><span class="gk">Answer</span> The lowest energy is −2.5, shared by ↑↓↑ and ↑↓↓. Flipping spin 1 from there costs 4. A spin with no links and h&nbsp;=&nbsp;0 has no preference, so it doubles the number of lowest states.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A triangle has J₁₂&nbsp;=&nbsp;3, J₁₃&nbsp;=&nbsp;1 and J₂₃&nbsp;=&nbsp;−2, and a field h₂&nbsp;=&nbsp;1 (the other fields are 0). A classmate expands E&nbsp;= −Σ<sub>i&lt;j</sub>&nbsp;J<sub>ij</sub>s<sub>i</sub>s<sub>j</sub> −&nbsp;Σ<sub>i</sub>&nbsp;h<sub>i</sub>s<sub>i</sub> as −J₁₂s₁s₂ +&nbsp;J₁₃s₁s₃ +&nbsp;J₂₃s₂s₃ −&nbsp;h₂s₂, with a minus sign on the first pair only. Find the right and the wrong energy of s&nbsp;= (+1,&nbsp;−1,&nbsp;−1). Which one is right, and how can the bonds tell you? Then find the real ground state.
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>The minus sign in front of a Σ reaches every term, as the minus-sign rule of <a href="maths-3.html">Lesson I3</a> says. So the right expansion is E&nbsp;= −J₁₂s₁s₂ −&nbsp;J₁₃s₁s₃ −&nbsp;J₂₃s₂s₃ −&nbsp;h₂s₂.</li>
+<li>For s&nbsp;= (+1,&nbsp;−1,&nbsp;−1) the products are s₁s₂&nbsp;=&nbsp;−1, s₁s₃&nbsp;=&nbsp;−1 and s₂s₃&nbsp;= (−1) ×&nbsp;(−1)&nbsp;=&nbsp;+1.</li>
+<li>Right, E&nbsp;=&nbsp;−3 ×&nbsp;(−1) −&nbsp;1 ×&nbsp;(−1) −&nbsp;(−2) ×&nbsp;(+1) −&nbsp;1 ×&nbsp;(−1)&nbsp;=&nbsp;3 +&nbsp;1 +&nbsp;2 +&nbsp;1&nbsp;=&nbsp;+7.</li>
+<li>Wrong, E&nbsp;=&nbsp;−3 ×&nbsp;(−1) +&nbsp;1 ×&nbsp;(−1) +&nbsp;(−2) ×&nbsp;(+1) −&nbsp;1 ×&nbsp;(−1)&nbsp;=&nbsp;3 −&nbsp;1 −&nbsp;2 +&nbsp;1&nbsp;=&nbsp;+1.</li>
+<li>Now read the bonds. J₁₂&nbsp;=&nbsp;3 &gt; 0 wants spins 1 and 2 to agree, and they don't. J₁₃&nbsp;=&nbsp;1 &gt; 0 wants spins 1 and 3 to agree, and they don't. J₂₃&nbsp;=&nbsp;−2 &lt; 0 wants spins 2 and 3 to disagree, and they agree. h₂&nbsp;=&nbsp;1 &gt; 0 wants spin 2 up, and it is down. Every part is at its worst, so the right energy is 3 +&nbsp;1 +&nbsp;2 +&nbsp;1&nbsp;=&nbsp;+7, the highest any state can have.</li>
+<li>Dropping the minus signs turned J₁₃ and J₂₃ around, so the wrong formula counted two broken bonds as happy ones.</li>
+<li>For the ground state, the bonds want 1 and 2 to agree, 1 and 3 to agree, and 2 and 3 to disagree. That loop has one "disagree" bond, an odd number, so by the odd-loop rule of <a href="maths-4.html">Lesson I4</a> it is frustrated and one bond must break. Breaking a bond costs twice its size, so break the weakest one, J₁₃&nbsp;=&nbsp;1. Keep the other two happy, and point spin 2 up for its field. That gives s&nbsp;= (+1,&nbsp;+1,&nbsp;−1).</li>
+<li>Check, E&nbsp;=&nbsp;−3 ×&nbsp;(+1)(+1) −&nbsp;1 ×&nbsp;(+1)(−1) −&nbsp;(−2) ×&nbsp;(+1)(−1) −&nbsp;1 ×&nbsp;(+1)&nbsp;=&nbsp;−3 +&nbsp;1 −&nbsp;2 −&nbsp;1&nbsp;=&nbsp;−5. Its flip-all partner (−1,&nbsp;−1,&nbsp;+1) has −3 +&nbsp;1 −&nbsp;2 +&nbsp;1&nbsp;=&nbsp;−3, higher, because spin 2 then goes against its field.</li>
+</ol><p><span class="gk">Answer</span> The right energy is +7 and the classmate's is +1. +7 is right, because every bond and the field are unhappy in this state. The real ground state is (+1,&nbsp;+1,&nbsp;−1), with E&nbsp;=&nbsp;−5. A minus sign in front of Σ belongs to every term.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Four spins sit in a chain, 1–2–3–4, with J₁₂&nbsp;=&nbsp;1, J₂₃&nbsp;=&nbsp;−2 and J₃₄&nbsp;=&nbsp;1.5. Spin 2 has a field h₂&nbsp;=&nbsp;0.5, spin 4 has h₄&nbsp;=&nbsp;−1, and the other fields are 0. Find the energy of s&nbsp;= (+1,&nbsp;+1,&nbsp;+1,&nbsp;−1). Use the flip rule to find the energy after spin 3 flips, and check it by recounting. Is the new state the ground state?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>The full Ising energy of <a href="maths-3.html">Lesson I3</a> keeps only the linked pairs and the fields that aren't 0. So E&nbsp;= −J₁₂s₁s₂ −&nbsp;J₂₃s₂s₃ −&nbsp;J₃₄s₃s₄ −&nbsp;h₂s₂ −&nbsp;h₄s₄.</li>
+<li>The pair parts are −J₁₂s₁s₂&nbsp;=&nbsp;−1 ×&nbsp;(+1)(+1)&nbsp;=&nbsp;−1, then −J₂₃s₂s₃&nbsp;= −(−2) ×&nbsp;(+1)(+1)&nbsp;=&nbsp;+2, then −J₃₄s₃s₄&nbsp;=&nbsp;−1.5 ×&nbsp;(+1)(−1)&nbsp;=&nbsp;+1.5.</li>
+<li>The field parts are −h₂s₂&nbsp;=&nbsp;−0.5 ×&nbsp;(+1)&nbsp;=&nbsp;−0.5 and −h₄s₄&nbsp;= −(−1) ×&nbsp;(−1)&nbsp;=&nbsp;−1.</li>
+<li>Add all five parts, E&nbsp;=&nbsp;−1 +&nbsp;2 +&nbsp;1.5 −&nbsp;0.5 −&nbsp;1&nbsp;=&nbsp;+1.</li>
+<li>The local field of spin 3 counts only its own field and its two neighbors, L₃&nbsp;= h₃ +&nbsp;J₂₃s₂ +&nbsp;J₃₄s₄&nbsp;=&nbsp;0 +&nbsp;(−2)(+1) +&nbsp;(1.5)(−1)&nbsp;=&nbsp;−2 −&nbsp;1.5&nbsp;=&nbsp;−3.5.</li>
+<li>The flip rule of <a href="maths-3.html">Lesson I3</a> gives ΔE₃&nbsp;= 2s₃L₃&nbsp;=&nbsp;2 ×&nbsp;(+1) ×&nbsp;(−3.5)&nbsp;=&nbsp;−7, using s₃&nbsp;=&nbsp;+1 from before the flip. So the new energy is 1 +&nbsp;(−7)&nbsp;=&nbsp;−6.</li>
+<li>Recount the new state, s&nbsp;= (+1,&nbsp;+1,&nbsp;−1,&nbsp;−1). The parts are −1 ×&nbsp;(+1)(+1)&nbsp;=&nbsp;−1, −(−2) ×&nbsp;(+1)(−1)&nbsp;=&nbsp;−2, −1.5 ×&nbsp;(−1)(−1)&nbsp;=&nbsp;−1.5, −0.5 ×&nbsp;(+1)&nbsp;=&nbsp;−0.5 and −(−1) ×&nbsp;(−1)&nbsp;=&nbsp;−1. They add to −6 ✔</li>
+<li>Each part is minus a number times something that is +1 or −1, so it can never go below minus the size of its number. Here all five parts sit at their lowest, so no state can go below −1 −&nbsp;2 −&nbsp;1.5 −&nbsp;0.5 −&nbsp;1&nbsp;=&nbsp;−6.</li>
+</ol><p><span class="gk">Answer</span> E&nbsp;=&nbsp;+1 at the start. Flipping spin 3 changes the energy by −7, to −6, and the recount agrees. −6 is the ground state, because every bond is happy (1 and 2 agree, 2 and 3 disagree, 3 and 4 agree) and both fields are obeyed (spin 2 up, spin 4 down).</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A computer checks every arrangement of 40 spins in exactly one day. A new computer is a million times faster. How many spins can the new one check completely in a day? If every h is 0, how many can it handle by using the flip-all symmetry?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>40 spins have <span class="m">2<sup>40</sup></span> arrangements, by the <span class="m">2<sup>N</sup></span> count of <a href="maths-4.html">Lesson I4</a>. So the old computer gets through <span class="m">2<sup>40</sup></span> arrangements in a day, and the new one gets through <span class="m">10<sup>6</sup></span> ×&nbsp;<span class="m">2<sup>40</sup></span>.</li>
+<li>Each extra spin doubles the list. Count how many doublings fit inside a million. <span class="m">2<sup>10</sup></span>&nbsp;=&nbsp;1,024, then <span class="m">2<sup>19</sup></span>&nbsp;=&nbsp;524,288 and <span class="m">2<sup>20</sup></span>&nbsp;=&nbsp;1,048,576. So <span class="m">2<sup>19</sup></span> is below <span class="m">10<sup>6</sup></span> and <span class="m">2<sup>20</sup></span> is above it.</li>
+<li>That means <span class="m">2<sup>40</sup></span> ×&nbsp;<span class="m">2<sup>19</sup></span>&nbsp;=&nbsp;<span class="m">2<sup>59</sup></span> arrangements fit in a day, and <span class="m">2<sup>60</sup></span> don't. The new computer handles 59 spins, only 19 more than the old one.</li>
+<li>With every h&nbsp;=&nbsp;0, flipping all the spins never changes E, because (−s<sub>i</sub>)(−s<sub>j</sub>)&nbsp;=&nbsp;s<sub>i</sub>s<sub>j</sub>. That is the flip-all symmetry of <a href="maths-4.html">Lesson I4</a>. Every arrangement has a partner with the same energy, so only the half with spin 1 up needs checking.</li>
+<li>For 60 spins that half is <span class="m">2<sup>60</sup></span> ÷&nbsp;2&nbsp;=&nbsp;<span class="m">2<sup>59</sup></span> arrangements, which fits. For 61 spins it is <span class="m">2<sup>60</sup></span>, which doesn't.</li>
+</ol><p><span class="gk">Answer</span> 59 spins, just 19 more, even though the computer is a million times faster. With the flip-all symmetry it can do 60. Each factor of about 1,000 in speed buys only 10 more spins, because <span class="m">2<sup>10</sup></span>&nbsp;=&nbsp;1,024, which is why checking every arrangement is hopeless for big problems.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A D-Wave problem file, written in the plus-sign form, lists h′₁&nbsp;=&nbsp;1.5, h′₂&nbsp;=&nbsp;−0.5 and J′₁₂&nbsp;=&nbsp;−1. (a) Find all four energies and the best state. (b) A colleague types the numbers into a physics program that uses the minus-sign form. They flip the sign of J′ but forget to flip the h′. Which state does the program call best, and what is that state's real energy? (c) What happens if they copy every number with no sign change at all?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>The plus-sign form with every sign is E′&nbsp;= h′₁s₁ +&nbsp;h′₂s₂ +&nbsp;J′₁₂s₁s₂&nbsp;=&nbsp;1.5s₁ −&nbsp;0.5s₂ −&nbsp;s₁s₂.</li>
+<li>↑↑ gives 1.5 −&nbsp;0.5 −&nbsp;1&nbsp;=&nbsp;0. ↑↓ gives 1.5 +&nbsp;0.5 +&nbsp;1&nbsp;=&nbsp;+3. ↓↑ gives −1.5 −&nbsp;0.5 +&nbsp;1&nbsp;=&nbsp;−1. ↓↓ gives −1.5 +&nbsp;0.5 −&nbsp;1&nbsp;=&nbsp;−2.</li>
+<li>The best is ↓↓ at −2. The meaning rule of <a href="maths-5.html">Lesson I5</a> tells the same story. J′₁₂ &lt; 0 likes to agree, h′₁ &gt; 0 pulls spin 1 down hard, and h′₂ &lt; 0 pulls spin 2 up gently, so spin 2 gives in and joins spin 1.</li>
+<li>The right copy uses the sign flip of <a href="maths-5.html">Lesson I5</a>, J₁₂&nbsp;= −J′₁₂&nbsp;=&nbsp;+1, h₁&nbsp;= −h′₁&nbsp;=&nbsp;−1.5 and h₂&nbsp;= −h′₂&nbsp;=&nbsp;+0.5. With those numbers the minus-sign program gives the same four energies.</li>
+<li>The colleague's copy is J₁₂&nbsp;=&nbsp;+1, h₁&nbsp;=&nbsp;+1.5 and h₂&nbsp;=&nbsp;−0.5. Their program computes E&nbsp;= −J₁₂s₁s₂ −&nbsp;h₁s₁ −&nbsp;h₂s₂&nbsp;= −s₁s₂ −&nbsp;1.5s₁ +&nbsp;0.5s₂, which gives ↑↑&nbsp;−2, ↑↓&nbsp;−1, ↓↑&nbsp;+3 and ↓↓&nbsp;0.</li>
+<li>So the program calls ↑↑ best. That is the right answer with every spin turned over, because every field now pulls the wrong way while the bond still wants the pair to agree. The real energy of ↑↑ is E′&nbsp;=&nbsp;0, which is 2 above the true best.</li>
+<li>With no sign change, J₁₂&nbsp;=&nbsp;−1, h₁&nbsp;=&nbsp;1.5 and h₂&nbsp;=&nbsp;−0.5 go into E&nbsp;= −J₁₂s₁s₂ −&nbsp;h₁s₁ −&nbsp;h₂s₂&nbsp;= +s₁s₂ −&nbsp;1.5s₁ +&nbsp;0.5s₂. That is exactly −E′ for every state (0, −3, +1 and +2 for ↑↑, ↑↓, ↓↑ and ↓↓), so the program picks ↑↓, whose real energy is +3, the worst state of all.</li>
+</ol><p><span class="gk">Answer</span> (a) ↑↑&nbsp;0, ↑↓&nbsp;+3, ↓↑&nbsp;−1 and ↓↓&nbsp;−2, so ↓↓ is best. (b) The program picks ↑↑, the mirror image of the right answer, whose real energy is 0. (c) Copying with no sign change turns every energy into its negative, so the program hunts for the worst state, ↑↓ at +3. When you switch forms, flip every J and every h.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Four spins sit in a ring, 1–2–3–4 and back to 1, with J₁₂&nbsp;= J₂₃&nbsp;= J₃₄&nbsp;=&nbsp;1 and J₁₄&nbsp;=&nbsp;−1, and no fields. This loop has an even number of links. Can all four bonds be happy at once? Find the lowest energy, and how many of the 16 arrangements share it.
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>Every part is −J<sub>ij</sub>s<sub>i</sub>s<sub>j</sub>. A bond with J&nbsp;=&nbsp;1 gives −1 when its spins agree, which makes it happy, and +1 when they disagree. Bond 1–4 gives −(−1)s₁s₄&nbsp;= +s₁s₄, which is −1 when its spins disagree (happy) and +1 when they agree. So every happy bond gives −1 and every unhappy bond gives +1.</li>
+<li>Try to make all four happy. Start with spin 1 up. Bond 1–2 wants agreement, so spin 2 is up, and in the same way spins 3 and 4 are up. Bond 1–4 wants disagreement, so spin 1 should be down. It is up, so we are stuck.</li>
+<li>Walk round the loop, as the odd-loop rule of <a href="maths-4.html">Lesson I4</a> does, to see why. A happy "agree" bond keeps the direction, and a happy "disagree" bond flips it. This ring has 1 "disagree" bond, so making every bond happy means 1 flip, and one flip brings you back to spin 1 pointing the wrong way.</li>
+<li>Any real arrangement makes an even number of flips round the loop, because it must arrive back at spin 1 pointing the way it started. Each unhappy bond changes the count by one, since an unhappy "agree" bond adds a flip and an unhappy "disagree" bond takes one away. Getting from 1, which is odd, to an even number takes an odd number of changes, so 1 or 3 bonds are always unhappy.</li>
+<li>The lowest energy has 1 unhappy bond, E&nbsp;=&nbsp;3 ×&nbsp;(−1) +&nbsp;1 ×&nbsp;(+1)&nbsp;=&nbsp;−2. All up is one such state, E&nbsp;=&nbsp;−1 −&nbsp;1 −&nbsp;1 +&nbsp;(+1)&nbsp;=&nbsp;−2, with only bond 1–4 unhappy.</li>
+<li>To count them, choose the unhappy bond (4 ways) and choose spin 1 up or down (2 ways). Going round the ring then fixes the other spins. That gives 4 ×&nbsp;2&nbsp;=&nbsp;8 arrangements.</li>
+<li>The other 8 of the <span class="m">2<sup>4</sup></span>&nbsp;=&nbsp;16 arrangements have 3 unhappy bonds and E&nbsp;=&nbsp;−1 +&nbsp;3&nbsp;=&nbsp;+2. Check, 8 +&nbsp;8&nbsp;=&nbsp;16 ✔</li>
+</ol><p><span class="gk">Answer</span> No. One "disagree" bond makes the loop frustrated, even though it has 4 links. The lowest energy is −2, shared by 8 of the 16 arrangements. What makes a loop frustrated is an odd number of "disagree" bonds, like the 3 in the triangle of <a href="maths-4.html">Lesson I4</a> and the 1 here.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Your own code uses the plus-sign form, E′&nbsp;= Σ<sub>i</sub>&nbsp;h′<sub>i</sub>s<sub>i</sub> +&nbsp;Σ<sub>i&lt;j</sub>&nbsp;J′<sub>ij</sub>s<sub>i</sub>s<sub>j</sub>. Work out the flip rule in this form, using the plus-sign local field L′<sub>i</sub>&nbsp;=&nbsp;h′<sub>i</sub> +&nbsp;Σ<sub>j≠i</sub>&nbsp;J′<sub>ij</sub>s<sub>j</sub>. Which way does a spin like to point compared with L′<sub>i</sub>? Test your rule on spin 1 of sum 6's problem in the state ↑↑. What goes wrong if you paste in the minus-sign flip rule ΔE<sub>i</sub>&nbsp;=&nbsp;2s<sub>i</sub>L<sub>i</sub> with primed numbers?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>As the flip rule of <a href="maths-3.html">Lesson I3</a> does, collect every term of E′ that contains s<sub>i</sub>. They are h′<sub>i</sub>s<sub>i</sub> and one J′<sub>ij</sub>s<sub>i</sub>s<sub>j</sub> for each partner j, and together they make +s<sub>i</sub>(h′<sub>i</sub> +&nbsp;Σ<sub>j≠i</sub>&nbsp;J′<sub>ij</sub>s<sub>j</sub>)&nbsp;=&nbsp;+s<sub>i</sub>L′<sub>i</sub>. In the minus-sign form the same collection was −s<sub>i</sub>L<sub>i</sub>.</li>
+<li>Flipping spin i turns s<sub>i</sub> into −s<sub>i</sub> and leaves every other term alone, so the collection becomes −s<sub>i</sub>L′<sub>i</sub>.</li>
+<li>ΔE′<sub>i</sub>&nbsp;= (after) −&nbsp;(before)&nbsp;= (−s<sub>i</sub>L′<sub>i</sub>) −&nbsp;(+s<sub>i</sub>L′<sub>i</sub>)&nbsp;=&nbsp;−2s<sub>i</sub>L′<sub>i</sub>. This rule has a minus sign in front, and the flip rule of <a href="maths-3.html">Lesson I3</a> has none.</li>
+<li>The two rules must agree, because a flip changes the energy by the same amount however we write it. With the sign flip of <a href="maths-5.html">Lesson I5</a>, L′<sub>i</sub>&nbsp;=&nbsp;−h<sub>i</sub> +&nbsp;Σ<sub>j≠i</sub>(−J<sub>ij</sub>)s<sub>j</sub>&nbsp;=&nbsp;−L<sub>i</sub>, so −2s<sub>i</sub>L′<sub>i</sub>&nbsp;=&nbsp;−2s<sub>i</sub> ×&nbsp;(−L<sub>i</sub>)&nbsp;=&nbsp;+2s<sub>i</sub>L<sub>i</sub> ✔</li>
+<li>A flip lowers the energy when ΔE′<sub>i</sub> is below 0, which happens when s<sub>i</sub> and L′<sub>i</sub> have the same sign. So a spin is happiest pointing opposite to L′<sub>i</sub>. In the minus-sign form it is happiest pointing along L<sub>i</sub>.</li>
+<li>Test it. In ↑↑, L′₁&nbsp;= h′₁ +&nbsp;J′₁₂s₂&nbsp;=&nbsp;1.5 +&nbsp;(−1)(+1)&nbsp;=&nbsp;0.5, and s₁&nbsp;=&nbsp;+1, so ΔE′₁&nbsp;=&nbsp;−2 ×&nbsp;(+1) ×&nbsp;0.5&nbsp;=&nbsp;−1. Sum 6 found E′(↑↑)&nbsp;=&nbsp;0 and E′(↓↑)&nbsp;=&nbsp;−1, a change of −1 ✔</li>
+<li>The pasted rule 2s<sub>i</sub>L′<sub>i</sub> gives +1 here, the wrong sign. It gets every flip backwards, so a program that only makes the flips it thinks have ΔE below 0 would only ever climb.</li>
+</ol><p><span class="gk">Answer</span> ΔE′<sub>i</sub>&nbsp;=&nbsp;−2s<sub>i</sub>L′<sub>i</sub>, and a spin likes to point opposite to its plus-sign local field. For spin 1 in ↑↑, ΔE′₁&nbsp;=&nbsp;−1. Pasting the minus-sign flip rule into plus-sign code flips the sign of every ΔE.</p>
+</details></li>
+</ol>

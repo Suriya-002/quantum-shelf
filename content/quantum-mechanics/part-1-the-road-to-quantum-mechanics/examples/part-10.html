@@ -1,0 +1,46 @@
+---
+title: The average energy on an energy ladder
+drawings: blackbody/kit blackbody/l10
+---
+
+<h2>Worked example 1 · Rungs exactly kT apart</h2>
+<p class="given"><span class="gk">Given</span> a ladder whose rungs are exactly kT apart, so s = kT. <span class="gk">Find</span> the chances of the first rungs and the average energy ⟨E⟩.</p>
+<figure data-drawing="fig-L10-e1" id="fig-L10-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A ladder with rungs 1 kT apart and bars for each rung. The bars shrink by 0.368 per rung, are labeled with the chances 0.632, 0.233 and 0.086, and a gold line marks the average at 0.582 kT, below the green kT line."><g id="L10e1-g"></g></svg><div class="live"><b id="L10e1-r1"></b> <span id="L10e1-r2"></span> </div>
+<ol class="script" hidden><li><b>A ladder whose rungs are exactly kT apart.</b> So s = kT. Follow the working below, one line at a time.</li><li><b>r = e to the power −1 = 0.368.</b> Each rung’s weight is 0.368 times the weight of the rung below.</li><li><b>The chances are 0.632, 0.233, 0.086, 0.031 and so on.</b> They are the weights times 1 − r = 0.632, so they add to 1.</li><li><b>⟨E⟩ = kT × 0.368 ÷ 0.632 = 0.582 kT.</b> The gold line is the average. It sits below the first rung, and below kT.</li><li><b>Check kT ÷ (e − 1) = kT ÷ 1.718 = 0.582 kT ✔</b> Rungs as big as kT already cut the average by 42%.</li></ol>
+</figure>
+<ol class="work" id="L10-ex1-w">
+<li>r = e<sup>−s/kT</sup> = e<sup>−1</sup> = 0.368.</li>
+<li>From (6), P<sub>n</sub> = (1 − r) × rⁿ. So P₀ = 1 − 0.368 = 0.632, P₁ = 0.632 × 0.368 = 0.233, and P₂ = 0.233 × 0.368 = 0.086.</li>
+<li>From (10), ⟨E⟩ = s × r ÷ (1 − r) = kT × 0.368 ÷ 0.632 = 0.582 kT.</li>
+<li>Check with the final formula (11), ⟨E⟩ = kT ÷ (e¹ − 1) = kT ÷ 1.718 = 0.582 kT ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> P₀ = 0.632, P₁ = 0.233, P₂ = 0.086, and ⟨E⟩ = 0.582 kT. Rungs only as big as kT already cut the average by 42%, compared with the kT of tiny rungs.</p>
+<h2>Worked example 2 · An infrared wave in a warm room</h2>
+<p class="given"><span class="gk">Given</span> an infrared light wave of frequency 30 THz in a box at 300 K, room temperature. In Lesson 13 we'll find that a wave's rungs are s = hf apart, with h = 6.626 × 10⁻³⁴ J·s. Use that here. <span class="gk">Find</span> the wave's average energy ⟨E⟩ in joules.</p>
+<figure data-drawing="fig-L10-e2" id="fig-L10-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="The wave's ladder has its first rung 4.8 kT up. A stack of blocks, each the size of a typical heat kick, kT, needs 4.8 blocks to reach it. The average energy line sits just above the bottom rung, and a bar shows it is only 4 percent of kT."><g id="L10e2-g"></g></svg><div class="live"><b id="L10e2-r1"></b> <span id="L10e2-r2"></span> </div>
+<ol class="script" hidden><li><b>A 30 THz infrared wave in a box at 300 K.</b> How big are its rungs compared with a typical heat kick of about kT? Follow the working below.</li><li><b>s = hf = 1.99 × 10⁻²⁰ J.</b> That is the height of the first rung.</li><li><b>kT = 4.14 × 10⁻²¹ J.</b> That is the size of a typical heat kick, the orange block.</li><li><b>s ÷ kT = 4.80.</b> The first rung is 4.8 kT up, a very hard climb for kicks of about kT.</li><li><b>e to the power 4.80 = 121.5, so the bottom of (11) is 120.5.</b> A big number on the bottom makes the average small.</li><li><b>⟨E⟩ = 1.99 × 10⁻²⁰ ÷ 120.5 = 1.65 × 10⁻²² J.</b> The gold line sits just above the bottom rung.</li><li><b>⟨E⟩ ÷ kT = 0.040.</b> This wave gets only 4% of kT.</li></ol>
+</figure>
+<ol class="work" id="L10-ex2-w">
+<li>s = hf = 6.626 × 10⁻³⁴ × 3.0 × 10¹³ = 1.99 × 10⁻²⁰ J.</li>
+<li>kT = 1.381 × 10⁻²³ × 300 = 4.14 × 10⁻²¹ J.</li>
+<li>s ÷ kT = 1.99 × 10⁻²⁰ ÷ (4.14 × 10⁻²¹) = 4.80. The first rung is 4.8 kT up.</li>
+<li>e<sup>4.80</sup> = 121.5, so e<sup>s/kT</sup> − 1 = 120.5.</li>
+<li>From (11), ⟨E⟩ = 1.99 × 10⁻²⁰ ÷ 120.5 = 1.65 × 10⁻²² J.</li>
+<li>Compared with kT, 1.65 × 10⁻²² ÷ (4.14 × 10⁻²¹) = 0.040.</li>
+</ol>
+<p class="answer"><b>Answer</b> ⟨E⟩ = 1.65 × 10⁻²² J, which is 0.040 kT. This wave gets only 4% of the kT it would get if its rungs were tiny.</p>
+<h2>Worked example 3 · How often does it hold nothing?</h2>
+<p class="given"><span class="gk">Given</span> the same 30 THz wave at 300 K, so s ÷ kT = 4.80. <span class="gk">Find</span> the chance that it sits on the bottom rung, holding no energy at all.</p>
+<figure data-drawing="fig-L10-e3" id="fig-L10-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A grid of 1,000 moments fills in. In 992 of them the wave is on the bottom rung, and in 8 of them, shown orange, it is on rung 1."><g id="L10e3-g"></g></svg><div class="live"><b id="L10e3-r1"></b> <span id="L10e3-r2"></span> </div>
+<ol class="script" hidden><li><b>The same 30 THz wave at 300 K, so s ÷ kT = 4.80.</b> How often does it sit on the bottom rung, holding no energy?</li><li><b>From (6) with n = 0, P₀ = (1 − r) × r⁰ = 1 − r.</b> Any number to the power 0 is 1 (Toolkit A2).</li><li><b>r = e to the power −4.80 = 0.00823.</b> A climb of 4.80 kT is very hard for heat kicks to make.</li><li><b>P₀ = 1 − 0.00823 = 0.9918, so 99.2%.</b> Out of 1,000 moments, about 992 find the wave on rung 0. Watch the squares fill.</li><li><b>P₁ = 0.9918 × 0.00823 = 0.0082, under 1%.</b> The 8 orange squares are the moments on rung 1. Rung 2 almost never happens.</li></ol>
+</figure>
+<ol class="work" id="L10-ex3-w">
+<li>Put n = 0 into (6). P₀ = (1 − r) × r⁰ = 1 − r, because r⁰ = 1.</li>
+<li>r = e<sup>−s/kT</sup> = e<sup>−4.80</sup> = 0.00823.</li>
+<li>P₀ = 1 − 0.00823 = 0.9918, which is 99.2%.</li>
+<li>The chance of rung 1 is P₁ = (1 − r) × r = 0.9918 × 0.00823 = 0.0082, under 1%.</li>
+</ol>
+<p class="answer"><b>Answer</b> 99.2% of the time the wave holds no energy at all. It is on rung 1 about 0.8% of the time, and almost never higher.</p>

@@ -1,0 +1,48 @@
+---
+title: What is a blackbody?
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Change 1,000 °C into kelvin, and 300 K into °C.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>From (1), K = °C + 273.15, so 1,000 °C = 1,000 + 273.15 = 1,273.15 K.</li><li>Turned around, °C = K − 273.15, so 300 K = 300 − 273.15 = 26.85 °C.</li></ol><p><span class="gk">Answer</span> About 1,273 K and about 27 °C.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>A surface absorbs 40% of the light that falls on it. What fraction does it reflect? What fraction of the blackbody glow B does it give out when it is hot?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>a = 0.4, so from (2) the fraction reflected is 1 − a = 1 − 0.4 = 0.6.</li><li>From (3), e = a × B = 0.4 × B.</li></ol><p><span class="gk">Answer</span> It reflects 60% of the light, and it glows with 40% of the blackbody glow.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>The inside walls of a box absorb 50% of the light at each bounce. What fraction of the light that enters the hole is still bouncing after 10 bounces? What fraction does the hole absorb?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>1 − a = 1 − 0.5 = 0.5.</li><li>From (4), the fraction left is 0.5<sup>10</sup> = 1 ÷ 2<sup>10</sup> = 1 ÷ 1,024 = 0.00098.</li><li>The hole absorbs 1 − 0.00098 = 0.99902 of the light.</li></ol><p><span class="gk">Answer</span> About 0.098% is left, so the hole absorbs about 99.9% of the light falling on it.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A hot plate gives out 30% of the blackbody glow at its temperature. What fraction of the light falling on it does it reflect?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>From (3), e = a × B, and here e = 0.3 × B. So a = 0.3.</li><li>From (2), the fraction reflected is 1 − a = 1 − 0.3 = 0.7.</li></ol><p><span class="gk">Answer</span> It reflects 70% of the light that falls on it.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>The walls of a box absorb only 20% of the light at each bounce. How many bounces does it take before less than 1% of the light is still bouncing?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>1 − a = 1 − 0.2 = 0.8, so after N bounces 0.8<sup>N</sup> is left. We need 0.8<sup>N</sup> to be smaller than 0.01.</li><li>Multiply 0.8 by itself and keep going. 0.8<sup>10</sup> = 0.1074, so 10 bounces is not enough.</li><li>0.8<sup>20</sup> = (0.8<sup>10</sup>)<sup>2</sup> = 0.1074 × 0.1074 = 0.0115 (<a href="toolkit-2.html">Toolkit A2</a>, rule (6), a power of a power). That is still just above 0.01.</li><li>0.8<sup>21</sup> = 0.0115 × 0.8 = 0.0092, which is below 0.01.</li></ol><p><span class="gk">Answer</span> 21 bounces.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>The inside of a box is painted gray, yet its small hole looks blacker than the blackest paint. Why?
+        </p>
+<details><summary class="tag">Show solution</summary><p>Light that enters the hole bounces around inside many times before it can find the hole again. At every bounce the gray paint absorbs part of it, so after many bounces almost nothing is left to come back out, (1 − a)<sup>N</sup> is tiny. Black paint gets only one chance to absorb the light, and it always reflects a little.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>Temperatures are in kelvin. K = °C + 273.15.</li>
+<li>A surface absorbs the fraction a of the light falling on it and reflects 1 − a.</li>
+<li>Kirchhoff's rule, e = a × B. Good absorbers are good glowers.</li>
+<li>A blackbody absorbs everything (a = 1) and glows with B, the most any surface can at its temperature.</li>
+<li>A hollow box with a small hole is almost a perfect blackbody, because (1 − a)<sup>N</sup> gets tiny. Its glow depends only on temperature.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Thinking a hot blackbody looks black. It glows, and at high temperature it glows white.</li>
+<li>Using a instead of 1 − a in (1 − a)<sup>N</sup>. The light still bouncing is the part that was not absorbed.</li>
+<li>Forgetting to change °C into kelvin before using a temperature in a formula.</li>
+</ul>
+</aside>

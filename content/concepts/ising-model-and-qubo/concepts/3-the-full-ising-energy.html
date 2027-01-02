@@ -1,0 +1,29 @@
+---
+title: The full Ising energy
+mark: I3
+stamp: Lesson I3
+group: Chapter 1 · The Ising model
+drawings: ising/kit ising/i3
+---
+
+<p class="lede">This one formula is the Ising model, and every later lesson builds on it. Lesson I4 hunts for its lowest value, and Chapter 2 rewrites it with 0s and 1s. The second line, the flip rule, is what search programs use to decide which spin to flip next (<a href="concepts-10.html">Lesson Q4</a>).</p>
+<p class="label">The idea in plain words</p>
+<p>Lessons I1 and I2 found the energy of one pair of spins and of one spin in a field. A real magnet has many spins, and so does a real problem written for a quantum annealer. Some pairs are linked and some are not, and each spin may feel its own field.</p>
+<p>The total energy works like a shopping bill. Each linked pair adds one line to the bill, and each spin adds one line for its field. Add up every line and you have the energy of the whole arrangement. Every line carries its own minus sign, so a pair that does what its coupling wants takes energy away, and a pair that fights it adds energy.</p>
+<p>When one spin flips, only the lines that mention that spin change. The rest of the bill stays exactly the same. That gives a shortcut for the change in energy, called the flip rule. Flip the spins in the picture below and watch which lines change.</p>
+<figure data-drawing="fig-I3-m" id="fig-I3-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 280" role="img" aria-label="Four spins on a square with one diagonal. Each linked pair has a coupling J and two spins have a field h. On the right, the energy bill lists every pair and every field with its sign, and bars walk the running total left or right to the final energy.">
+        <g id="I3m-g"></g>
+      </svg><div class="ctrl">
+<button id="I3m-f1" type="button">Flip spin 1</button>
+<button id="I3m-f2" type="button">Flip spin 2</button>
+<button id="I3m-f3" type="button">Flip spin 3</button>
+<button id="I3m-f4" type="button">Flip spin 4</button>
+<button id="I3m-up" type="button">All up</button>
+</div><div class="live"><b id="I3m-r1"></b> <span id="I3m-r2"></span> </div>
+<ol class="script" hidden><li>Four spins on a square with one diagonal. Each linked pair has a coupling J and two spins have a field h. On the right, the energy bill lists every pair and every field with its sign, and bars walk the running total left or right to the final energy.</li><li><b>All up. E = −2 + 1 − 1 − 1 + 0 + 1 − 0.5 + 0 + 1 + 0 = −1.5</b> The lowest energy this network can reach is −5.5. Flip the spins and try to find it.</li><li><b>State ↑↓↑↑. E = 2 + 1 − 1 + 1 + 0 + 1 − 0.5 + 0 + 1 + 0 = 4.5</b> Flipping spin 2 could change only the 4 lines that hold s₂ (gold). E went from −1.5 to 4.5, up by 6.</li><li><b>All up. E = −2 + 1 − 1 − 1 + 0 + 1 − 0.5 + 0 + 1 + 0 = −1.5</b> Flipping spin 2 could change only the 4 lines that hold s₂ (gold). E went from 4.5 to −1.5, down by 6.</li><li><b>State ↑↑↑↓. E = −2 + 1 + 1 − 1 + 0 − 1 − 0.5 + 0 + 1 + 0 = −1.5</b> Flipping spin 4 could change only the 4 lines that hold s₄ (gold). E stayed at −1.5.</li><li><b>All up. E = −2 + 1 − 1 − 1 + 0 + 1 − 0.5 + 0 + 1 + 0 = −1.5</b> Flipping spin 4 could change only the 4 lines that hold s₄ (gold). E stayed at −1.5.</li><li><b>State ↑↑↓↑. E = −2 − 1 − 1 + 1 + 0 − 1 − 0.5 + 0 − 1 + 0 = −5.5</b> Flipping spin 3 could change only the 4 lines that hold s₃ (gold). E went from −1.5 to −5.5, down by 4. That is the lowest energy of all 16 arrangements.</li></ol>
+<figcaption><strong>What to watch.</strong> Each line of the bill is one part of the energy, written with its sign. The bar beside it moves the running total left when the part is below zero (green) and right when it is above zero (orange). A bond is green when its pair does what its J wants and orange dashed when it doesn't. The pair 2, 4 has J = 0, so it is not linked and its line is 0.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Why not just add up the whole energy again after every flip?</p>
+<p>You can, and you get the same answer. But N spins can have up to N(N − 1)/2 pairs, which is 499,500 pair lines for 1,000 spins. The flip rule needs only spin i's own field and its neighbors, at most 999 of them. Search programs make millions of flips, so the shortcut saves a lot of time.</p>
+</aside>

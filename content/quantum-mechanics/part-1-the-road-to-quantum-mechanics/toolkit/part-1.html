@@ -1,0 +1,202 @@
+---
+title: How do we write huge and tiny numbers?
+mark: A1
+stamp: Toolkit A1
+drawings: blackbody/kit blackbody/a1
+---
+
+<p class="lede">This doc works with numbers from 10⁻³⁴ (Planck's constant, in J·s) up to 10²⁶ (the Sun's power, in watts). Written out with all their zeros they are impossible to read. Powers of ten make them short, and they turn multiplying two such numbers into adding two small ones. You will also learn to write any number as a number between 1 and 10 times a power of ten.</p>
+<p class="label">The idea in plain words</p>
+<p>Light travels 300,000,000 meters every second. Green light's wave is 0.000 000 5 meters long. Counting all those zeros is slow, and one slip makes a number ten times too big or ten times too small.</p>
+<p>So instead of writing the zeros, we count them. 100,000,000 is eight tens multiplied together, so we write it as 10⁸, and 300,000,000 becomes 3 × 10⁸. Tiny numbers get a minus sign in the power, so 0.000 000 5 becomes 5 × 10⁻⁷. Slide the power in the picture below and watch the decimal point hop one place at a time.</p>
+<figure data-drawing="fig-A1-m" id="fig-A1-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 246" role="img" aria-label="A row of digit boxes shows ten to the power n written out. As the power n changes, the decimal point hops one box to the right for each step up and one box to the left for each step down. A number line below marks n and names every third power, from nano to tera.">
+        <g id="A1m-g"></g>
+      </svg><div class="ctrl">
+<label for="A1m-n">Power</label>
+<input id="A1m-n" max="12" min="-9" step="1" type="range" value="3"/>
+<output for="A1m-n" id="A1m-no">n = 3</output>
+</div><div class="live"><b id="A1m-r1"></b> <span id="A1m-r2"></span> </div>
+<ol class="script" hidden><li>A row of digit boxes shows ten to the power n written out. <b>10³ = 1,000, a 1 followed by 3 zeros.</b> 10³ is kilo (k). 1 km is about a 12-minute walk.</li><li>The 1 stays in its box. Each step up in the power moves the decimal point one box to the right and adds a zero. <b>10⁶ = 1,000,000, a 1 followed by 6 zeros.</b> 10⁶ is mega (M). FM radio is broadcast at about 100 MHz, which is 10⁸ Hz.</li><li><b>10⁹ = 1,000,000,000, a 1 followed by 9 zeros.</b> 10⁹ is giga (G). A microwave oven’s waves wiggle 2.45 × 10⁹ times a second, which is 2.45 GHz.</li><li>Each step down moves it one box to the left. <b>10⁰ = 1, with no tens multiplied in at all.</b> As a length, 10⁰ m is 1 m, about one long step.</li><li><b>10⁻³ = 0.001, which is 1 ÷ 1,000.</b> 10⁻³ is milli (m). 1 mm is about the size of a grain of sand.</li><li>The power is just a count of hops. <b>10⁻⁹ = 0.000 000 001, which is 1 ÷ 1,000,000,000.</b> 10⁻⁹ is nano (n). 1 nm is about the width of a few atoms, and green light’s wave is about 500 nm long.</li></ol>
+<figcaption><strong>What to watch.</strong> The 1 stays in its box. Each step up in the power moves the decimal point one box to the right and adds a zero. Each step down moves it one box to the left. The power is just a count of hops.</figcaption></figure>
+<p class="label">You need first</p>
+<p>Only school maths. You need to know how to multiply, and what ones, tens, hundreds and thousands mean in a number.</p>
+<h2 class="heads">Deriving the rules for powers of ten</h2>
+<p class="label">By the end you can show</p>
+<div class="slip big"><span>10<sup><i>m</i></sup> × 10<sup><i>n</i></sup> = 10<sup><i>m</i> + <i>n</i></sup>&nbsp;&nbsp;&nbsp;&nbsp; 10<sup><i>m</i></sup> ÷ 10<sup><i>n</i></sup> = 10<sup><i>m</i> − <i>n</i></sup></span></div>
+<div class="slip odd big"><span>10<sup>0</sup> = 1&nbsp;&nbsp;&nbsp;&nbsp; 10<sup>−<i>n</i></sup> = <span class="fr"><span>1</span><span>10<sup><i>n</i></sup></span></span></span></div>
+<p class="label">On the board</p>
+<p>We start from plain multiplying. Every step makes one small move.</p>
+<h2>Step 1 · A power counts the tens</h2>
+<p>10 × 10 = 100, and 10 × 10 × 10 = 1,000. Writing out all the tens is long, so we write how many there are as a small raised number, called the power. 10³ means three tens multiplied together. Each ten we multiply in puts one more zero after the 1, so the power also counts the zeros.</p>
+<div class="slip" id="r-1"><span>10<sup><i>n</i></sup> = 10 × 10 × … × 10&nbsp;&nbsp; (<i>n</i> tens)</span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> 10⁶ = 10 × 10 × 10 × 10 × 10 × 10 = 1,000,000, a 1 followed by 6 zeros. And 10¹ = 10, a single ten.</p>
+<figure data-drawing="fig-A1-s1" id="fig-A1-s1"><p class="fig-tag">Picture for step 1</p>
+<svg viewBox="0 0 680 202" role="img" aria-label="Starting from 1, a times-ten tile is added four times. Each tile adds one zero to the number, giving 10, 100, 1,000 and 10,000."><g id="A1s1-g"></g></svg><div class="live"><b id="A1s1-r1"></b> <span id="A1s1-r2"></span> </div>
+<ol class="script" hidden><li><b>Start with 1.</b> Now multiply by 10, again and again.</li><li><b>1 × 10 = 10.</b> One ten multiplied in, one zero after the 1. That is 10¹.</li><li><b>× 10 again gives 100.</b> Two tens, two zeros. That is 10².</li><li><b>× 10 again gives 1,000.</b> Three tens, three zeros. That is 10³.</li><li><b>× 10 again gives 10,000.</b> Four tens, four zeros. The power counts the tens, and it also counts the zeros.</li></ol>
+</figure>
+<h2>Step 2 · Multiplying adds the powers</h2>
+<p>Take 10² × 10³ and write out the tens, (10 × 10) × (10 × 10 × 10). Multiplying just puts all the tens in one row, so count them. There are 2 + 3 = 5 tens, which is 10⁵.</p>
+<p class="chk"><b>Check with numbers.</b> 100 × 1,000 = 100,000, and 100,000 is a 1 followed by 5 zeros, which is 10⁵ ✔</p>
+<p>The same counting works for any powers m and n. First m tens, then n more tens, makes m + n tens.</p>
+<div class="slip odd" id="r-2"><span>10<sup><i>m</i></sup> × 10<sup><i>n</i></sup> = 10<sup><i>m</i> + <i>n</i></sup></span><b>(2)</b></div>
+<figure data-drawing="fig-A1-s2" id="fig-A1-s2"><p class="fig-tag">Picture for step 2</p>
+<svg viewBox="0 0 680 205" role="img" aria-label="Two tens and three tens slide together into one row of five tens, which are counted one to five, showing ten squared times ten cubed equals ten to the fifth."><g id="A1s2-g"></g></svg><div class="live"><b id="A1s2-r1"></b> <span id="A1s2-r2"></span> </div>
+<ol class="script" hidden><li><b>10² is two tens multiplied, and 10³ is three tens multiplied.</b> What is 10² × 10³?</li><li><b>Multiplying puts all the tens in one row.</b> Nothing is lost and nothing is added, they just line up.</li><li><b>Count them. 2 + 3 = 5 tens.</b> So the powers add.</li><li><b>10² × 10³ = 10⁵ = 100,000.</b> Check, 100 × 1,000 = 100,000 ✔</li></ol>
+</figure>
+<h2>Step 3 · Dividing subtracts the powers</h2>
+<p>Take 10⁵ ÷ 10². Write it as a fraction, with five tens on top and two tens on the bottom. A ten on top and a ten on the bottom cancel each other, because 10 ÷ 10 = 1. Two pairs cancel, and three tens are left on top. So 10⁵ ÷ 10² = 10³.</p>
+<p class="chk"><b>Check with numbers.</b> 100,000 ÷ 100 = 1,000, which is 10³ ✔</p>
+<p>In general, the n tens on the bottom cancel n of the m tens on top, and m − n tens are left.</p>
+<div class="slip" id="r-3"><span>10<sup><i>m</i></sup> ÷ 10<sup><i>n</i></sup> = 10<sup><i>m</i> − <i>n</i></sup></span><b>(3)</b></div>
+<figure data-drawing="fig-A1-s3" id="fig-A1-s3"><p class="fig-tag">Picture for steps 3 and 5</p>
+<svg viewBox="0 0 680 230" role="img" aria-label="A fraction with tens on top and on the bottom. Each pair of a top ten and a bottom ten is crossed out and removed. With five tens over two, three tens are left on top. With two tens over five, three tens are left on the bottom."><g id="A1s3-g"></g></svg><div class="ctrl"><span class="grp"><button aria-pressed="true" id="A1s3-b0" type="button">10⁵ ÷ 10²</button><button aria-pressed="false" id="A1s3-b1" type="button">10² ÷ 10⁵</button></span></div><div class="live"><b id="A1s3-r1"></b> <span id="A1s3-r2"></span> </div>
+<ol class="script" hidden><li>A fraction with tens on top and on the bottom.</li><li><b>In 10⁵ ÷ 10², two pairs of tens cancel and three tens are left on top.</b> Each 10 ÷ 10 is 1. So 10⁵ ÷ 10² = 10³ = 1,000, and the powers give 5 − 2 = 3.</li><li><b>In 10² ÷ 10⁵, two pairs of tens cancel and three tens are left on the bottom.</b> So 10² ÷ 10⁵ = 1 ÷ 10³ = 0.001. The powers give 2 − 5 = −3, so 10⁻³ = 1 ÷ 10³.</li></ol>
+</figure>
+<h2>Step 4 · Ten to the power zero is 1</h2>
+<p>Any number divided by itself is 1, so 10³ ÷ 10³ = 1. Rule (3) says 10³ ÷ 10³ = 10<sup>3 − 3</sup> = 10⁰. Both are the same division, so they must give the same answer.</p>
+<div class="slip odd" id="r-4"><span>10<sup>0</sup> = 1</span><b>(4)</b></div>
+<p>In plain words, multiplying in zero tens leaves just the 1 we started with.</p>
+<h2>Step 5 · Negative powers are fractions</h2>
+<p>Now let the bottom have more tens. In 10² ÷ 10⁵, two pairs cancel and three tens are left on the bottom (press <b>10² ÷ 10⁵</b> in the picture above). So the answer is 1 ÷ (10 × 10 × 10) = 1 ÷ 1,000 = 0.001. Rule (3) says the same division is 10<sup>2 − 5</sup> = 10⁻³. So 10⁻³ means 1 ÷ 10³. For any n, 10⁰ ÷ 10ⁿ = 1 ÷ 10ⁿ (because 10⁰ = 1), and rule (3) gives 10<sup>0 − <i>n</i></sup> = 10<sup>−<i>n</i></sup>.</p>
+<div class="slip" id="r-5"><span>10<sup>−<i>n</i></sup> = <span class="fr"><span>1</span><span>10<sup><i>n</i></sup></span></span></span><b>(5)</b></div>
+<p>A minus sign in the power tells you to divide by the tens instead of multiplying by them, so 10⁻³ is a small positive number. Each step down the powers divides by 10 once more, as the staircase shows.</p>
+<figure data-drawing="fig-A1-s5" id="fig-A1-s5"><p class="fig-tag">Picture for steps 4 and 5</p>
+<svg viewBox="0 0 680 232" role="img" aria-label="A staircase going down from ten cubed to ten to the minus three. Each step down divides by ten, giving 1,000, 100, 10, 1, 0.1, 0.01 and 0.001."><g id="A1s5-g"></g></svg><div class="live"><b id="A1s5-r1"></b> <span id="A1s5-r2"></span> </div>
+<ol class="script" hidden><li><b>10³ = 1,000.</b> Each step down the stairs divides by 10.</li><li><b>10² = 100.</b> 1,000 ÷ 10 = 100, and the power went down by 1.</li><li><b>10¹ = 10.</b> 100 ÷ 10 = 10.</li><li><b>10⁰ = 1.</b> 10 ÷ 10 = 1. So ten to the power zero must be 1.</li><li><b>10⁻¹ = 0.1.</b> 1 ÷ 10 = 0.1. Past zero, each step gives a smaller fraction.</li><li><b>10⁻² = 0.01.</b> 0.1 ÷ 10 = 0.01, which is 1 ÷ 100.</li><li><b>10⁻³ = 0.001.</b> 0.01 ÷ 10 = 0.001, which is 1 ÷ 1,000. So 10⁻³ = 1 ÷ 10³.</li></ol>
+</figure>
+<h2>Step 6 · Write any number as a number from 1 to 10 times a power of ten</h2>
+<p>300,000,000 is 3 × 100,000,000, which is 3 × 10⁸. To do this for any number, move the decimal point until exactly one digit that isn't zero sits in front of it, and count the hops. Each hop to the left divides the number by 10, so a big number needs a positive power to make up for it. Each hop to the right multiplies by 10, so a tiny number needs a negative power.</p>
+<div class="slip odd" id="r-6"><span>number = <i>a</i> × 10<sup><i>n</i></sup>,&nbsp;&nbsp; with 1 ≤ <i>a</i> &lt; 10</span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> 0.000 000 5 needs 7 hops to the right to become 5, so 0.000 000 5 = 5 × 10⁻⁷. Worked example 1 does this hop by hop.</p>
+<h2>Step 7 · Multiplying and dividing numbers written this way</h2>
+<p>When you multiply, the order doesn't matter, so put the front numbers together and the powers together. Multiply the fronts as usual, and add the powers using rule (2).</p>
+<div class="slip" id="r-7"><span>(<i>a</i> × 10<sup><i>m</i></sup>) × (<i>b</i> × 10<sup><i>n</i></sup>) = (<i>a</i> × <i>b</i>) × 10<sup><i>m</i> + <i>n</i></sup></span><b>(7)</b></div>
+<p>Dividing works the same way with rule (3). Divide the fronts, and subtract the powers.</p>
+<div class="slip odd" id="r-8"><span>(<i>a</i> × 10<sup><i>m</i></sup>) ÷ (<i>b</i> × 10<sup><i>n</i></sup>) = (<i>a</i> ÷ <i>b</i>) × 10<sup><i>m</i> − <i>n</i></sup></span><b>(8)</b></div>
+<p>If the new front is 10 or more, move one ten into the power, as in 12 × 10³ = 1.2 × 10⁴. If it is less than 1, borrow one ten from the power, as in 0.6 × 10¹⁵ = 6 × 10¹⁴.</p>
+<p class="chk"><b>Check with numbers.</b> (2 × 10³) × (4 × 10²) = 8 × 10⁵, and the long way gives 2,000 × 400 = 800,000 ✔</p>
+<p class="chk"><b>Check with a minus power.</b> 10³ ÷ 10⁻² = 10<sup>3 − (−2)</sup> = 10⁵, because taking away −2 is the same as adding 2. The long way gives 1,000 ÷ 0.01 = 100,000 ✔</p>
+<h2>Step 8 · Short names for some powers of ten</h2>
+<p>Every third power has a short name that goes in front of a unit. Kilo means 10³, mega 10⁶, giga 10⁹ and tera 10¹². Going down, milli means 10⁻³, micro 10⁻⁶ and nano 10⁻⁹. So 150 MHz is 150 × 10⁶ Hz = 1.5 × 10⁸ Hz, and 500 nm is 500 × 10⁻⁹ m = 5 × 10⁻⁷ m. The table in the result box lists them all.</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip big"><span>10<sup><i>m</i></sup> × 10<sup><i>n</i></sup> = 10<sup><i>m</i> + <i>n</i></sup>,&nbsp;&nbsp; 10<sup><i>m</i></sup> ÷ 10<sup><i>n</i></sup> = 10<sup><i>m</i> − <i>n</i></sup></span></div>
+<div class="slip odd big"><span>10<sup>0</sup> = 1,&nbsp;&nbsp; 10<sup>−<i>n</i></sup> = <span class="fr"><span>1</span><span>10<sup><i>n</i></sup></span></span>,&nbsp;&nbsp; number = <i>a</i> × 10<sup><i>n</i></sup> with 1 ≤ <i>a</i> &lt; 10</span></div>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>n</i></td><td>the power, how many tens are multiplied (a minus power means divide by them)</td><td>none, it is a count</td></tr>
+<tr><td><i>m</i></td><td>a second power, used in the multiplying and dividing rules</td><td>none, it is a count</td></tr>
+<tr><td><i>a</i></td><td>the front number in scientific notation, from 1 up to (but not including) 10</td><td>the unit of the quantity, such as m/s</td></tr>
+<tr><td><i>b</i></td><td>a second front number, in rules (7) and (8)</td><td>the unit of its quantity</td></tr>
+</tbody>
+</table></div>
+<p>These are the short names for powers of ten.</p>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Name</th><th>Means</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>nano, n</td><td>10⁻⁹</td><td>green light's wave is about 500 nm long</td></tr>
+<tr><td>micro, µ</td><td>10⁻⁶</td><td>a small bacterium is about 1 µm long</td></tr>
+<tr><td>milli, m</td><td>10⁻³</td><td>a grain of sand is about 1 mm across</td></tr>
+<tr><td>kilo, k</td><td>10³</td><td>1 km is about a 12-minute walk</td></tr>
+<tr><td>mega, M</td><td>10⁶</td><td>FM radio is broadcast at about 100 MHz</td></tr>
+<tr><td>giga, G</td><td>10⁹</td><td>a microwave oven runs at 2.45 GHz</td></tr>
+<tr><td>tera, T</td><td>10¹²</td><td>light you can see wiggles at about 430 to 750 THz</td></tr>
+</tbody>
+</table></div>
+</aside>
+<h2 class="heads">Worked examples</h2>
+<h2>Worked example 1 · Two numbers with too many zeros</h2>
+<p class="given"><span class="gk">Given</span> the speed of light, 300,000,000 m/s, and the length of a wave of green light, 0.000 000 5 m. <span class="gk">Find</span> both numbers written as a number from 1 to 10 times a power of ten.</p>
+<figure data-drawing="fig-A1-e1" id="fig-A1-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 246" role="img" aria-label="The digits of 300,000,000 sit in boxes, and the decimal point hops 8 boxes to the left until only the 3 is in front. Below, the digits of 0.0000005 sit in boxes, and the decimal point hops 7 boxes to the right until the 5 is in front."><g id="A1e1-g"></g></svg><div class="live"><b id="A1e1-r1"></b> <span id="A1e1-r2"></span> </div>
+<ol class="script" hidden><li><b>Two numbers with too many zeros.</b> The speed of light, 300,000,000 m/s, and green light’s wave, 0.000 000 5 m.</li><li><b>Move the point left until only the 3 is in front.</b> It takes 8 hops. Each hop left divides by 10.</li><li><b>So 300,000,000 = 3 × 10⁸.</b> We divided by 10 eight times, so we multiply by 10⁸ to get the same number back.</li><li><b>Move the point right until the 5 is in front.</b> It takes 7 hops. Each hop right multiplies by 10.</li><li><b>So 0.000 000 5 = 5 × 10⁻⁷.</b> We multiplied by 10 seven times, so we divide by 10⁷ to get it back, and that is × 10⁻⁷.</li></ol>
+</figure>
+<ol class="work" id="A1-ex1-w">
+<li>In 300,000,000 the decimal point sits at the very end. Move it left until only the 3 is in front of it. That takes 8 hops.</li>
+<li>Each hop left divides by 10, so we divided by 10⁸. Multiply by 10⁸ to get the same number back, so 300,000,000 = 3 × 10⁸ m/s.</li>
+<li>In 0.000 000 5, move the decimal point right until the 5 is in front of it. That takes 7 hops.</li>
+<li>Each hop right multiplies by 10, so we multiplied by 10⁷. Divide by 10⁷ to get the same number back, so 0.000 000 5 = 5 ÷ 10⁷ = 5 × 10⁻⁷ m.</li>
+</ol>
+<p class="answer"><b>Answer</b> The speed of light is 3 × 10⁸ m/s, and green light's wave is 5 × 10⁻⁷ m long.</p>
+<h2>Worked example 2 · How far does light go in 2 microseconds?</h2>
+<p class="given"><span class="gk">Given</span> light moves 3 × 10⁸ m every second, and a flash lasts 2 microseconds, which is 2 × 10⁻⁶ s. <span class="gk">Find</span> how far light travels in that time, using distance = speed × time.</p>
+<figure data-drawing="fig-A1-e2" id="fig-A1-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 262" role="img" aria-label="The fronts 3 and 2 are multiplied to give 6. The powers are added on a number line by walking 8 steps up and 6 steps back, ending at 2. The answer 600 meters is shown as six football fields of 100 meters."><g id="A1e2-g"></g></svg><div class="live"><b id="A1e2-r1"></b> <span id="A1e2-r2"></span> </div>
+<ol class="script" hidden><li><b>Light moves 3 × 10⁸ m each second.</b> How far does it go in 2 microseconds, which is 2 × 10⁻⁶ s?</li><li><b>Distance = speed × time.</b> So the distance is (3 × 10⁸) × (2 × 10⁻⁶).</li><li><b>Fronts together, powers together.</b> You can multiply in any order, so (3 × 2) × (10⁸ × 10⁻⁶).</li><li><b>The fronts give 3 × 2 = 6.</b> Multiply the plain numbers as usual.</li><li><b>The powers add, 8 + (−6) = 2.</b> Walk 8 steps up, then 6 steps back down. You end at 2, so 10⁸ × 10⁻⁶ = 10².</li><li><b>6 × 10² = 600 m.</b> In two millionths of a second, light crosses about six football fields.</li></ol>
+</figure>
+<ol class="work" id="A1-ex2-w">
+<li>Distance = speed × time = (3 × 10⁸) × (2 × 10⁻⁶).</li>
+<li>Put the fronts together and the powers together, (3 × 2) × (10⁸ × 10⁻⁶).</li>
+<li>The fronts give 3 × 2 = 6.</li>
+<li>The powers add, 8 + (−6) = 2, so 10⁸ × 10⁻⁶ = 10².</li>
+<li>Together that is 6 × 10² = 600 m. Check the long way, 300,000,000 × 0.000 002 = 600 ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> 600 m. In two millionths of a second, light crosses about six football fields.</p>
+<h2>Worked example 3 · How fast does green light wiggle?</h2>
+<p class="given"><span class="gk">Given</span> green light has a wave 5 × 10⁻⁷ m long, and light's speed is c = 3 × 10⁸ m/s. Lesson 3 shows that the number of waves passing each second is f = c ÷ λ. <span class="gk">Find</span> f.</p>
+<figure data-drawing="fig-A1-e3" id="fig-A1-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 262" role="img" aria-label="The fronts 3 and 5 are divided to give 0.6. The powers are subtracted on a number line, starting at 8 and stepping up 7 because taking away minus 7 adds 7, ending at 15. Then one ten is borrowed to turn 0.6 times ten to the 15 into 6 times ten to the 14."><g id="A1e3-g"></g></svg><div class="live"><b id="A1e3-r1"></b> <span id="A1e3-r2"></span> </div>
+<ol class="script" hidden><li><b>Green light has λ = 5 × 10⁻⁷ m, and c = 3 × 10⁸ m/s.</b> Find its frequency, f = c ÷ λ.</li><li><b>f = (3 × 10⁸) ÷ (5 × 10⁻⁷)</b> Divide the speed by the length of one wave.</li><li><b>Split it into fronts and powers.</b> That gives (3 ÷ 5) × (10⁸ ÷ 10⁻⁷).</li><li><b>The fronts give 3 ÷ 5 = 0.6.</b> Divide the plain numbers as usual.</li><li><b>The powers subtract, 8 − (−7) = 15.</b> Taking away −7 is the same as adding 7, so start at 8 and step up 7 to reach 15.</li><li><b>0.6 × 10¹⁵ = 6 × 10¹⁴ Hz.</b> The front is below 1, so make it 6 (× 10) and take one off the power (÷ 10). That is 600 THz.</li></ol>
+</figure>
+<ol class="work" id="A1-ex3-w">
+<li>f = c ÷ λ = (3 × 10⁸) ÷ (5 × 10⁻⁷).</li>
+<li>Split it into fronts and powers, (3 ÷ 5) × (10⁸ ÷ 10⁻⁷).</li>
+<li>The fronts give 3 ÷ 5 = 0.6.</li>
+<li>The powers subtract, 8 − (−7) = 8 + 7 = 15, so 10⁸ ÷ 10⁻⁷ = 10¹⁵.</li>
+<li>Together that is 0.6 × 10¹⁵. The front is less than 1, so borrow a ten. 0.6 = 6 × 10⁻¹, and 6 × 10⁻¹ × 10¹⁵ = 6 × 10¹⁴ Hz.</li>
+</ol>
+<p class="answer"><b>Answer</b> f = 6 × 10¹⁴ Hz, which is 600 × 10¹² Hz = 600 THz. Green light wiggles six hundred trillion times every second.</p>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Is 10⁻³ a negative number?</p>
+<p>No. It is 0.001, a small positive number. The minus sign belongs to the count of tens. It means we divide by three tens instead of multiplying by them.</p>
+</aside>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Why keep the front number between 1 and 10?</p>
+<p>So every number has exactly one way to be written. Then you can compare sizes at a glance. When both fronts are between 1 and 10, the number with the bigger power is always the bigger number, so 2 × 10⁸ is bigger than 9 × 10⁷.</p>
+</aside>
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Write 4,500,000 as a number from 1 to 10 times a power of ten.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Move the decimal point left until only the 4 is in front of it, giving 4.500000.</li><li>That took 6 hops, so multiply back by 10⁶.</li></ol><p><span class="gk">Answer</span> 4,500,000 = 4.5 × 10⁶.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>Write 0.000 32 as a number from 1 to 10 times a power of ten.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Move the decimal point right until the 3 is in front of it, giving 3.2.</li><li>That took 4 hops to the right, so divide back by 10⁴, which is × 10⁻⁴.</li><li>Check, 3.2 ÷ 10,000 = 0.00032 ✔</li></ol><p><span class="gk">Answer</span> 0.000 32 = 3.2 × 10⁻⁴.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Work out (4 × 10⁵) × (3 × 10⁻²).
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Fronts together and powers together, (4 × 3) × (10⁵ × 10⁻²).</li><li>The fronts give 12. The powers add, 5 + (−2) = 3, giving 10³.</li><li>So the answer is 12 × 10³. The front is 10 or more, so move one ten into the power, 12 = 1.2 × 10¹, giving 1.2 × 10⁴.</li><li>Check the long way, 400,000 × 0.03 = 12,000 ✔</li></ol><p><span class="gk">Answer</span> 1.2 × 10⁴, which is 12,000.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Work out (8 × 10³) ÷ (2 × 10⁻⁵).
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Split into fronts and powers, (8 ÷ 2) × (10³ ÷ 10⁻⁵).</li><li>The fronts give 4. The powers subtract, 3 − (−5) = 3 + 5 = 8, giving 10⁸.</li><li>Check the long way, 8,000 ÷ 0.00002 = 400,000,000 ✔</li></ol><p><span class="gk">Answer</span> 4 × 10⁸.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Planck's constant is h = 6.626 × 10⁻³⁴ J·s. Multiply it by the frequency of orange light, f = 5 × 10¹⁴ Hz, and write the answer as a number from 1 to 10 times a power of ten. (Lesson 13 shows that this is the size of the energy step of that light.)
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Fronts together and powers together, (6.626 × 5) × (10⁻³⁴ × 10¹⁴).</li><li>The fronts give 6.626 × 5 = 33.13.</li><li>The powers add, −34 + 14 = −20, giving 10⁻²⁰.</li><li>So h × f = 33.13 × 10⁻²⁰. The front is 10 or more, so move one ten into the power, 33.13 = 3.313 × 10¹, giving 3.313 × 10⁻¹⁹.</li></ol><p><span class="gk">Answer</span> h × f = 3.313 × 10⁻¹⁹ J.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Why is 10⁰ equal to 1 and not 0?
+        </p>
+<details><summary class="tag">Show solution</summary><p>Any number divided by itself is 1, so 10³ ÷ 10³ = 1. The dividing rule turns the same division into 10<sup>3 − 3</sup> = 10⁰, so 10⁰ must be 1. The staircase says it too. One step down from 10¹ = 10 divides by 10 and gives 1. To reach 0 you would have to multiply by 0 somewhere, and powers of ten never do that.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>The power counts the tens, so 10ⁿ is a 1 followed by n zeros.</li>
+<li>Multiplying adds the powers, and dividing subtracts them.</li>
+<li>10⁰ = 1, and 10⁻ⁿ = 1 ÷ 10ⁿ, a small positive number.</li>
+<li>Write any number as a × 10ⁿ with a from 1 up to (but not including) 10. Each hop of the decimal point changes the power by 1.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Multiplying the powers instead of adding them. 10² × 10³ is 10⁵, not 10⁶.</li>
+<li>Thinking 10⁻³ is below zero. It is 0.001.</li>
+<li>Forgetting to fix the front. 12 × 10³ should be written 1.2 × 10⁴.</li>
+</ul>
+</aside>

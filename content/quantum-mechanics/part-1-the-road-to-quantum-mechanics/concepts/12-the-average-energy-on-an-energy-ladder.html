@@ -1,0 +1,31 @@
+---
+title: The average energy on an energy ladder
+mark: 10
+stamp: Lesson 10
+group: Blackbody radiation, chapter 3 · How heat shares out energy
+drawings: blackbody/kit blackbody/l10
+---
+
+<p class="lede">Every light wave in the oven behaves like a ball on this ladder. Its average energy ⟨E⟩ is the missing piece of the master formula u(f) = g(f) × ⟨E⟩ from Lesson 7. Make the rungs tiny and you get the classical answer (Lesson 11). Make them hf apart and you get Planck's answer (Lesson 14).</p>
+<p class="label">The idea in plain words</p>
+<p>Picture a ladder whose rungs are all the same distance s apart. A ball sits on one of the rungs. The ball is a light wave, and the rung it sits on is how much energy the wave holds right now. On rung 0 it holds nothing, on rung 1 it holds s, on rung 2 it holds 2s, and it can never sit between two rungs.</p>
+<p>Heat keeps kicking the ball, up one rung or down one rung. A typical heat kick brings about kT of energy. Going down is easy. Going up costs energy, so it succeeds only now and then, and the higher rungs get visited less and less often. Boltzmann's rule from Lesson 9 tells us exactly how often.</p>
+<p>Once we know how often the ball sits on each rung, we can find its average energy, the same way you average test marks. That average is what this lesson derives.</p>
+<figure data-drawing="fig-L10-m" id="fig-L10-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 290" role="img" aria-label="An energy ladder with rungs s apart. A ball hops up and down the rungs as heat kicks it. Violet bars beside each rung show how often the ball should be there, small ticks show how often it really was, and a gold line marks the average energy. A slider changes the rung spacing.">
+        <g id="L10m-g"></g>
+      </svg><div class="ctrl">
+<label for="L10m-s">Rung spacing s</label>
+<input id="L10m-s" max="4" min="0.2" step="0.1" type="range" value="1"/>
+<output for="L10m-s" id="L10m-so">s = 1.0 kT</output>
+</div><div class="live"><b id="L10m-r1"></b> <span id="L10m-r2"></span> </div>
+<ol class="script" hidden><li>An energy ladder with rungs s apart. A ball hops up and down the rungs as heat kicks it. <b>Step s = 1.0 kT, so the average energy is ⟨E⟩ = 0.58 kT.</b> The ball sits on the bottom rung 63% of the time. Its running average so far is still settling.</li><li>Heat kicks the ball up or down one rung at a time. Going down always works. Going up works only now and then, and more rarely when the rungs are far apart. <b>Step s = 1.0 kT, so the average energy is ⟨E⟩ = 0.58 kT.</b> The ball sits on the bottom rung 63% of the time. Its running average so far is 0.16 kT.</li><li>The violet bars show the chance of each rung from Boltzmann's rule, and the small violet ticks show how often the ball has really been there so far. <b>Step s = 0.3 kT, so the average energy is ⟨E⟩ = 0.86 kT.</b> The ball sits on the bottom rung 26% of the time. Its running average so far is still settling.</li><li>Drag the spacing and watch the gold average line move. <b>Step s = 2.5 kT, so the average energy is ⟨E⟩ = 0.22 kT.</b> The ball sits on the bottom rung 92% of the time. Its running average so far is still settling.</li><li><b>Step s = 0.6 kT, so the average energy is ⟨E⟩ = 0.73 kT.</b> The ball sits on the bottom rung 45% of the time. Its running average so far is still settling.</li></ol>
+<figcaption><strong>What to watch.</strong> Heat kicks the ball up or down one rung at a time. Going down always works. Going up works only now and then, and more rarely when the rungs are far apart. The violet bars show the chance of each rung from Boltzmann's rule, and the small violet ticks show how often the ball has really been there so far. Drag the spacing and watch the gold average line move.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Why is each rung counted only once?</p>
+<p>Each rung is one way for the wave to hold that much energy, and Boltzmann's rule gives the chance of each way. If some energy could be held in two different ways, that rung would count twice. A single wave has exactly one way to hold n × s, so each rung counts once.</p>
+</aside>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">If the rungs are farther apart, each rung holds more energy. So why does the average go down?</p>
+<p>Because climbing gets much harder. With s = kT the average is 0.582 kT, with s = 2kT it is 0.313 kT, and with s = 5kT it is only 0.034 kT. The ball spends more and more of its time on the bottom rung, holding nothing, and that drags the average down.</p>
+</aside>

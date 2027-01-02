@@ -1,0 +1,48 @@
+---
+title: Frustration, and why the lowest energy is hard to find
+drawings: ising/kit ising/i4
+---
+
+<h2>Worked example 1 · Every energy of the frustrated triangle</h2>
+<p class="given"><span class="gk">Given</span> three spins on a triangle with J₁₂ = J₁₃ = J₂₃ = −1 and no fields. <span class="gk">Find</span> the energy of all 8 arrangements, and the ground state.</p>
+<figure data-drawing="fig-I4-e1" id="fig-I4-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 262" role="img" aria-label="The antiferromagnetic triangle shown in each of its 8 arrangements in turn. An energy ladder on the right fills its plus 3 level with all up and all down, and its minus 1 level with the other 6 arrangements."><g id="I4e1-g"></g></svg><div class="live"><b id="I4e1-r1"></b> <span id="I4e1-r2"></span> </div>
+<ol class="script" hidden><li><b>A triangle with every J = −1 and no fields.</b> Every bond wants its two spins to disagree. Follow the working below, one line at a time.</li><li><b>E = s₁s₂ + s₁s₃ + s₂s₃.</b> The minus sign in front and the minus sign of J = −1 cancel, so a pair that agrees adds +1 and a pair that disagrees adds −1.</li><li><b>↑↑↑ gives E = 1 + 1 + 1 = +3.</b> All three pairs agree, so all three bonds are unhappy.</li><li><b>↓↓↓ gives E = +3 too.</b> It is ↑↑↑ with every spin flipped, and with no fields that leaves E the same.</li><li><b>↑↑↓ gives E = 1 − 1 − 1 = −1.</b> Spins 1 and 2 agree (+1), and spin 3 disagrees with both (−1 − 1).</li><li><b>The other five also give E = −1.</b> Each has one odd spin out, so exactly one pair agrees.</li><li><b>2 + 6 = 8 = 2³ ✔</b> The ground state energy is −1, shared by 6 arrangements. None makes all three bonds happy.</li></ol>
+</figure>
+<ol class="work" id="I4-ex1-w">
+<li>With every J = −1 and no fields, (4) gives E = s₁s₂ + s₁s₃ + s₂s₃. A pair that agrees adds +1 and a pair that disagrees adds −1.</li>
+<li>↑↑↑ is (+1, +1, +1). E = 1 + 1 + 1 = +3. All three bonds are unhappy.</li>
+<li>↓↓↓ is ↑↑↑ with every spin flipped, so by (3) E = +3 too. Directly, (−1)(−1) + (−1)(−1) + (−1)(−1) = 1 + 1 + 1 = 3 ✔</li>
+<li>↑↑↓ is (+1, +1, −1). E = (+1)(+1) + (+1)(−1) + (+1)(−1) = 1 − 1 − 1 = −1. Bond 1–2 is unhappy and the other two are happy.</li>
+<li>In each of the other five, ↑↓↑, ↓↑↑, ↑↓↓, ↓↑↓ and ↓↓↑, one spin is the odd one out. So each has one agreeing pair and E = −1.</li>
+<li>Count them. 2 arrangements at +3 and 6 at −1 make 8 = 2³ ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> ↑↑↑ and ↓↓↓ have E = +3, and the other 6 arrangements have E = −1. The ground state energy is −1, shared by 6 arrangements, and none of them makes all three bonds happy.</p>
+<h2>Worked example 2 · A square is not frustrated</h2>
+<p class="given"><span class="gk">Given</span> four spins on a square, linked 1–2, 2–3, 3–4 and 4–1, with every J = −1 and no fields. <span class="gk">Find</span> the energy of ↑↓↑↓ and of ↓↑↓↑, and decide whether the square is frustrated.</p>
+<figure data-drawing="fig-I4-e2" id="fig-I4-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 262" role="img" aria-label="Four spins on a square with every J equal to minus 1. In the alternating states all four bonds are green and the energy is minus 4. A walk round the square flips the direction 4 times and comes back to up with no clash."><g id="I4e2-g"></g></svg><div class="live"><b id="I4e2-r1"></b> <span id="I4e2-r2"></span> </div>
+<ol class="script" hidden><li><b>Four spins on a square, every J = −1, no fields.</b> Follow the working below, one line at a time.</li><li><b>E = s₁s₂ + s₂s₃ + s₃s₄ + s₄s₁.</b> Each pair that agrees adds +1 and each pair that disagrees adds −1.</li><li><b>↑↓↑↓ gives E = −1 − 1 − 1 − 1 = −4.</b> Every neighbor pair disagrees, so all four bonds are happy.</li><li><b>↓↑↓↑ gives E = −4 too.</b> It is ↑↓↑↓ with every spin flipped, and there are no fields.</li><li><b>Each bond adds at least −1, so −4 is the floor.</b> Nothing can go lower than −4, so these two are the ground states.</li><li><b>Walk round. 4 flips bring you back to up ✔</b> Up, down, up, down, and back to up. The loop is even, so nothing clashes and the square is not frustrated.</li></ol>
+</figure>
+<ol class="work" id="I4-ex2-w">
+<li>Each of the four bonds has J = −1, so by the same move as (4), E = s₁s₂ + s₂s₃ + s₃s₄ + s₄s₁.</li>
+<li>↑↓↑↓ is (+1, −1, +1, −1). Every neighbor pair disagrees, so E = −1 − 1 − 1 − 1 = −4.</li>
+<li>↓↑↓↑ is ↑↓↑↓ with every spin flipped, so by (3) E = −4 too.</li>
+<li>Each bond adds at least −1, so four bonds add at least −4. Nothing can go lower, so these two are the ground states.</li>
+<li>Walk round with (6). Four happy bonds mean 4 flips, and (−1)⁴ = +1 brings you back to where you started ✔ Nothing clashes.</li>
+</ol>
+<p class="answer"><b>Answer</b> ↑↓↑↓ and ↓↑↓↑ both have E = −4, with all 4 bonds happy, so the square is not frustrated. The loop of 4 is even. The triangle's trouble came from its odd loop of 3.</p>
+<h2>Worked example 3 · Checking every arrangement of 50 and of 100 spins</h2>
+<p class="given"><span class="gk">Given</span> a computer that checks 10⁹ arrangements every second. The universe is about 13.8 billion years old, 1.38 × 10¹⁰ years. <span class="gk">Find</span> how long it takes to check every arrangement of 50 spins, and of 100 spins.</p>
+<figure data-drawing="fig-I4-e3" id="fig-I4-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="Time to check every arrangement plotted against the number of spins, with each small tick up the side ten times longer than the one below. The line climbs past one second, one day, one year and the age of the universe. 50 spins take 13 days and 100 spins take 4 times 10 to the 13 years."><g id="I4e3-g"></g></svg><div class="live"><b id="I4e3-r1"></b> <span id="I4e3-r2"></span> </div>
+<ol class="script" hidden><li><b>Time to check every arrangement, at 10⁹ a second.</b> Each small tick up the side is 10 times longer than the one below it. Follow the working below, one line at a time.</li><li><b>50 spins have 2⁵⁰ = 1.126 × 10¹⁵ ≈ 1.13 × 10¹⁵ arrangements.</b> Fifty twos make five groups of ten, and each group is 1,024 = 1.024 × 10³. So 2⁵⁰ = 1.024⁵ × 10¹⁵.</li><li><b>1.13 × 10¹⁵ ÷ 10⁹ = 1.13 × 10⁶ s, which is 13 days.</b> Dividing by 10⁹ takes 9 off the power, 10¹⁵⁻⁹ = 10⁶. A day is 86,400 s, and the gold dot sits between one day and one year.</li><li><b>100 spins have 2¹⁰⁰ = 1.268 × 10³⁰ ≈ 1.27 × 10³⁰ arrangements.</b> 2¹⁰⁰ = 2⁵⁰ × 2⁵⁰ = (1.126 × 1.126) × 10¹⁵⁺¹⁵. Doubling the spins squared the count.</li><li><b>1.27 × 10²¹ s, which is 4.0 × 10¹³ years.</b> A year is 3.16 × 10⁷ s, and 1.27 × 10²¹ ÷ (3.16 × 10⁷) = 0.402 × 10¹⁴ = 4.0 × 10¹³. The dot is far above the age of the universe.</li><li><b>4.0 × 10¹³ ÷ (1.38 × 10¹⁰) = 2,900 ages of the universe.</b> The universe is about 13.8 billion years old. Checking 100 spins one by one would take about 2,900 times that long.</li></ol>
+</figure>
+<ol class="work" id="I4-ex3-w">
+<li>50 spins have 2⁵⁰ arrangements. Fifty twos make 5 groups of ten twos, and each group is 2¹⁰ = 1,024. So 2⁵⁰ = 1,024 × 1,024 × 1,024 × 1,024 × 1,024. Each 1,024 is 1.024 × 10³, so 2⁵⁰ = 1.024⁵ × 10¹⁵. Multiplying by 1.024 five times gives 1.024, 1.049, 1.074, 1.100, 1.126, so 2⁵⁰ = 1.126 × 10¹⁵ ≈ 1.13 × 10¹⁵.</li>
+<li>With (9) the time is 1.13 × 10¹⁵ ÷ 10⁹ = 1.13 × 10¹⁵⁻⁹ = 1.13 × 10⁶ seconds. A day is 24 × 60 × 60 = 86,400 seconds, so that is 1.13 × 10⁶ ÷ 86,400 = 13 days.</li>
+<li>100 spins have 2¹⁰⁰ = 2⁵⁰ × 2⁵⁰ = (1.126 × 10¹⁵) × (1.126 × 10¹⁵) = (1.126 × 1.126) × 10¹⁵⁺¹⁵ = 1.268 × 10³⁰ ≈ 1.27 × 10³⁰ arrangements.</li>
+<li>The time is 1.27 × 10³⁰ ÷ 10⁹ = 1.27 × 10³⁰⁻⁹ = 1.27 × 10²¹ seconds. A year is 365.25 × 86,400 = 3.16 × 10⁷ seconds, so that is 1.27 × 10²¹ ÷ (3.16 × 10⁷) = (1.27 ÷ 3.16) × 10²¹⁻⁷ = 0.402 × 10¹⁴ = 4.0 × 10¹³ years.</li>
+<li>Compare with the age of the universe. 4.0 × 10¹³ ÷ (1.38 × 10¹⁰) = (4.0 ÷ 1.38) × 10¹³⁻¹⁰ = 2.9 × 10³ = 2,900.</li>
+</ol>
+<p class="answer"><b>Answer</b> 50 spins take 13 days. 100 spins take 4.0 × 10¹³ years, about 2,900 times the age of the universe. Doubling the number of spins squared the number of arrangements, which is why checking them all is hopeless for real problems.</p>

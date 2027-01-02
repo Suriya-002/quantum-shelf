@@ -1,0 +1,222 @@
+---
+title: Circles, balls and thin shells
+mark: A4
+stamp: Toolkit A4
+drawings: blackbody/kit blackbody/a4
+---
+
+<p class="lede">Lesson 6 counts light waves by measuring one eighth of a ball and a thin shell. Lesson 11 uses the area of an ellipse, and Lesson 17 uses Archimedes' hat-box idea to find how fast light leaks out of a hole. All of them come from one number, π.</p>
+<p class="label">The idea in plain words</p>
+<p>Everything round comes from one number, π (pi). It says how many times longer the distance around a circle is than the distance across it. Cut a pizza into many thin slices and lay them head to toe, and you get a rectangle whose area is easy to work out. Slide the number of slices in the picture below and watch the rectangle get straighter.</p>
+<p>A ball works the same way in 3D. Its skin can be unwrapped onto a can that just holds it, and its inside can be cut into thin pyramids that all meet at the center. An orange peel is a thin shell, and its volume is its area times its thickness.</p>
+<figure data-drawing="fig-A4-m" id="fig-A4-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 290" role="img" aria-label="A circle of radius r is cut into equal slices. The slices move into a row, pointing up and down in turn, and make a shape about pi r wide and r tall. More slices make it a better rectangle.">
+        <g id="A4m-g"></g>
+      </svg><div class="ctrl">
+<label for="A4m-n">Slices</label>
+<input id="A4m-n" max="40" min="4" step="2" type="range" value="12"/>
+<output for="A4m-n" id="A4m-no">12 slices</output>
+</div><div class="live"><b id="A4m-r1"></b> <span id="A4m-r2"></span> </div>
+<ol class="script" hidden><li>A circle of radius r is cut into equal slices. <b>A circle of radius r, cut into 12 equal slices.</b> Half the slices point up and half point down, so half the crust ends up on top and half on the bottom.</li><li>The crust of the pizza is the circle's circumference. Laid head to toe, half of the crust runs along the top of the row and half along the bottom, so the row is half the circumference wide. <b>Lay the slices head to toe, pointing up and down in turn.</b> Half the slices point up and half point down, so half the crust ends up on top and half on the bottom.</li><li>Its height is the radius. <b>12 slices make a shape 0.989 × πr wide and 0.966 × r tall.</b> So its area is close to πr × r = πr². With more slices both numbers get closer to 1.</li><li>Add slices and the wavy edges flatten out into a true rectangle. <b>40 slices make a shape 0.999 × πr wide and 0.997 × r tall.</b> So its area is close to πr × r = πr². With more slices both numbers get closer to 1.</li></ol>
+<figcaption><strong>What to watch.</strong> The crust of the pizza is the circle's circumference. Laid head to toe, half of the crust runs along the top of the row and half along the bottom, so the row is half the circumference wide. Its height is the radius. Add slices and the wavy edges flatten out into a true rectangle.</figcaption></figure>
+<p class="label">You need first</p>
+<ul>
+<li><a href="toolkit-3.html">Toolkit A3</a> · Pythagoras, a² + b² = c², and the idea that a bigger copy of a shape has all its sides grown by the same factor</li>
+<li>School maths · the area of a rectangle (length × width) and the volume of a box (length × width × height)</li>
+</ul>
+<h2 class="heads">Deriving the circle and ball formulas</h2>
+<p class="label">By the end you can show</p>
+<div class="slip odd big"><span><i>C</i> = 2<i>πr</i>,&nbsp;&nbsp; <i>A</i> = <i>πr</i><sup>2</sup><br/><i>S</i> = 4<i>πr</i><sup>2</sup>,&nbsp;&nbsp; <i>V</i> = <span class="fr"><span>4</span><span>3</span></span><i>πr</i><sup>3</sup></span></div>
+<div class="slip"><span>and also&nbsp; ellipse area = <i>πab</i><br/>one eighth of a ball = <span class="fr"><span><i>πr</i><sup>3</sup></span><span>6</span></span><br/>thin shell ≈ 4<i>πr</i><sup>2</sup> × <i>t</i></span></div>
+<p class="label">On the board</p>
+<p>We start from π, the area of a rectangle, the volume of a box, and Pythagoras from Toolkit A3. Every step makes one small move.</p>
+<h2 class="heads">Part A · The circle</h2>
+<h2>Step 1 · What π means</h2>
+<p>Roll a wheel along the ground for exactly one turn. It travels the distance around its own edge, which we call the circumference C. Measure it against the distance across the wheel, the diameter d = 2r. For every circle, big or small, C is a little more than 3 diameters. That number is called π, and π = 3.14159… Its digits go on forever.</p>
+<div class="slip" id="r-1"><span><i>C</i> = <i>π</i> × <i>d</i> = 2<i>πr</i></span><b>(1)</b></div>
+<figure data-drawing="fig-A4-s1" id="fig-A4-s1"><p class="fig-tag">Picture for step 1</p>
+<svg viewBox="0 0 680 230" role="img" aria-label="A wheel rolls one full turn and paints its edge onto the ground. The painted line is 3.14 diameters long."><g id="A4s1-g"></g></svg><div class="live"><b id="A4s1-r1"></b> <span id="A4s1-r2"></span> </div>
+<ol class="script" hidden><li>A wheel rolls one full turn and paints its edge onto the ground.</li><li><b>The wheel rolls one full turn and paints its edge onto the ground.</b> For every circle, the distance around ÷ the distance across = 3.14159…, called π. So C = π × d = 2πr.</li><li><b>The painted line is 3.14 diameters long.</b> For every circle, the distance around ÷ the distance across = 3.14159…, called π. So C = π × d = 2πr.</li></ol>
+</figure>
+<h2>Step 2 · Cut the circle into slices</h2>
+<p>Cut a circle into many equal slices, like a pizza. Each slice is almost a thin triangle. Its two straight sides are radii, r long, and its curved edge is a small piece of the crust. All the curved edges together make the whole crust, 2πr.</p>
+<h2>Step 3 · Lay the slices head to toe</h2>
+<p>Point the slices up and down in turn and push them together, as in the main picture. Half of the crust ends up along the top and half along the bottom, so the row is half the crust wide, πr. It is r tall. The more slices you use, the closer the row comes to a true rectangle, and the area of a rectangle is width × height.</p>
+<div class="slip odd big" id="r-2"><span><i>A</i> = <i>πr</i> × <i>r</i> = <i>πr</i><sup>2</sup></span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> A circle of radius 1 m has area 3.14 m², a little more than three squares of 1 m × 1 m. That fits, since it sits inside a 2 m × 2 m square of area 4 m².</p>
+<h2 class="heads">Part B · The ellipse</h2>
+<h2>Step 4 · Stretch a circle</h2>
+<p>An ellipse is a stretched circle, like a squashed hoop. Start with a circle of radius 1, whose area is π × 1 × 1 = π. Stretch it sideways so that its half-width becomes a, and stretch it upward so that its half-height becomes b. Cover the circle with tiny squares first. Stretching sideways makes every tiny square a times wider, so it makes the area a times bigger. Stretching upward makes the area b times bigger again.</p>
+<div class="slip" id="r-3"><span>ellipse area = <i>π</i> × <i>a</i> × <i>b</i></span><b>(3)</b></div>
+<figure data-drawing="fig-A4-s4" id="fig-A4-s4"><p class="fig-tag">Picture for step 4</p>
+<svg viewBox="0 0 680 280" role="img" aria-label="A circle of radius 1 covered with tiny squares is stretched sideways by a and upward by b into an ellipse. Every tiny square becomes a times b bigger, so the area becomes pi times a times b."><g id="A4s4-g"></g></svg><div class="ctrl"><span class="opt"><label for="A4s4-a">Stretch a</label><input id="A4s4-a" max="2.8" min="0.5" step="0.1" type="range" value="2"/><output for="A4s4-a" id="A4s4-ao">2</output></span><span class="opt"><label for="A4s4-b">Stretch b</label><input id="A4s4-b" max="1.8" min="0.5" step="0.1" type="range" value="1.5"/><output for="A4s4-b" id="A4s4-bo">1.5</output></span></div><div class="live"><b id="A4s4-r1"></b> <span id="A4s4-r2"></span> </div>
+<ol class="script" hidden><li>A circle of radius 1 covered with tiny squares is stretched sideways by a and upward by b into an ellipse.</li><li><b>Stretch sideways by a = 2 and upward by b = 1.</b> Every tiny square becomes 2 × 1 = 2 times bigger, so the area is π × 2 × 1 = 6.28.</li><li>Every tiny square becomes a times b bigger, so the area becomes pi times a times b. <b>Stretch sideways by a = 2 and upward by b = 1.5.</b> Every tiny square becomes 2 × 1.5 = 3 times bigger, so the area is π × 2 × 1.5 = 9.42.</li><li><b>Stretch sideways by a = 0.7 and upward by b = 1.5.</b> Every tiny square becomes 0.7 × 1.5 = 1.05 times bigger, so the area is π × 0.7 × 1.5 = 3.30.</li></ol>
+</figure>
+<p class="chk"><b>Check with numbers.</b> If a = b = r, the ellipse is just a circle of radius r, and (3) gives πr², the same as (2) ✔</p>
+<h2 class="heads">Part C · The skin of a ball, Archimedes' hat box</h2>
+<h2>Step 5 · Put the ball in a hat box</h2>
+<p>Picture a ball of radius r inside a can (a round hat box) that just holds it. The can has radius r too, and its height is the ball's full height, 2r. Archimedes found that the ball's skin has exactly the same area as the side of this can. Steps 6 to 8 show why.</p>
+<h2>Step 6 · Cut a thin band</h2>
+<p>Slice the ball and the can with two flat cuts, close together, a small height h apart, at some height z above the center. From the can you get a thin ring of label, 2πr around and h wide. From the ball you get a thin band of skin, like a ring of orange peel. The band's radius is ρ (the Greek letter rho), smaller than r unless the cut is at the middle, so the band is only 2πρ around.</p>
+<div class="slip odd" id="r-4"><span>can ring = 2<i>πr</i> × <i>h</i><br/>band = 2<i>πρ</i> × (slanted width <i>w</i>)</span><b>(4)</b></div>
+<h2>Step 7 · The band is shorter around but wider</h2>
+<p>The band's skin is tilted, so its slanted width w is more than h. To see by how much, look at the ball from the side. Draw the big right triangle from the center to the band, with long side r, side across ρ and side up z. The ball's skin always meets its radius at a square corner, because the ball looks the same all round its center, so the skin can't lean either way. So the tiny triangle on the skin, with long side w and side up h, is the big triangle turned by a square corner and shrunk. Turned a square corner, the side across, ρ, points up, so h matches ρ and w matches r. Matching shapes have their sides in the same ratio, so w ÷ h = r ÷ ρ.</p>
+<div class="slip" id="r-5"><span><i>w</i> = <i>h</i> × <span class="fr"><span><i>r</i></span><span><i>ρ</i></span></span><br/>band = 2<i>πρ</i> × <i>h</i> × <span class="fr"><span><i>r</i></span><span><i>ρ</i></span></span> = 2<i>πr</i> × <i>h</i></span><b>(5)</b></div>
+<p>The ρ on top and the ρ below cancel. The band is shorter around by the factor ρ ÷ r and wider by the factor r ÷ ρ, and the two cancel exactly. So every band has the same area as its ring of can label, wherever you cut.</p>
+<figure data-drawing="fig-A4-s7" id="fig-A4-s7"><p class="fig-tag">Picture for steps 6 and 7</p>
+<svg viewBox="0 0 680 300" role="img" aria-label="A ball inside a can that just holds it. A slider moves a thin band up and down. A side view shows that the band is shorter around by the factor rho over r and tilted wider by the factor r over rho, so its area matches the can's ring."><g id="A4s7-g"></g></svg><div class="ctrl"><label for="A4s7-z">Height of the band</label><input id="A4s7-z" max="0.9" min="-0.9" step="0.05" type="range" value="0.5"/><output for="A4s7-z" id="A4s7-zo">z = 0.50 r</output></div><div class="live"><b id="A4s7-r1"></b> <span id="A4s7-r2"></span> </div>
+<ol class="script" hidden><li>A ball inside a can that just holds it. <b>At height z = 0.90 r, the band is 0.436 times as long around as the can’s ring, and 2.294 times as wide.</b> 0.436 × 2.294 = 1.00, so the band and the ring have the same area, 2πr × h.</li><li><b>At height z = 0.10 r, the band is 0.995 times as long around as the can’s ring, and 1.005 times as wide.</b> 0.995 × 1.005 = 1.00, so the band and the ring have the same area, 2πr × h.</li></ol>
+</figure>
+<h2>Step 8 · Add up all the bands</h2>
+<p>Cut the whole ball into thin bands from bottom to top. Their heights h add up to the ball's full height, 2r. Each band matches its ring of can label, so the whole skin matches the whole side of the can, a rectangle 2πr long and 2r tall when unrolled.</p>
+<div class="slip odd big" id="r-6"><span><i>S</i> = 2<i>πr</i> × 2<i>r</i> = 4<i>πr</i><sup>2</sup></span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> A ball of radius 1 m has a skin of 12.57 m², exactly four times the area of a circle of the same radius.</p>
+<h2 class="heads">Part D · The volume of a ball</h2>
+<h2>Step 9 · Three pyramids fill a cube</h2>
+<p>Pick one top corner of a cube with side s. Join that corner to the three faces that don't touch it. This cuts the cube into 3 pyramids. Each has one face of the cube, s × s, as its base, and its tip is s above that base. The 3 pyramids are copies of each other, so each is a third of the cube, s³ ÷ 3 = ⅓ × s² × s.</p>
+<div class="slip" id="r-7"><span>pyramid volume = <span class="fr"><span>1</span><span>3</span></span> × base area × height</span><b>(7)</b></div>
+<figure data-drawing="fig-A4-s9" id="fig-A4-s9"><p class="fig-tag">Picture for step 9</p>
+<svg viewBox="0 0 680 280" role="img" aria-label="A cube splits into three pyramids that share one top corner. Pulled apart, the three pyramids are copies of each other, so each is a third of the cube."><g id="A4s9-g"></g></svg><div class="live"><b id="A4s9-r1"></b> <span id="A4s9-r2"></span> </div>
+<ol class="script" hidden><li><b>A cube with side s.</b> Its volume is s × s × s = s³.</li><li><b>It splits into 3 pyramids that share one top corner.</b> Each pyramid’s base is one face of the cube, and its tip (violet dot) is s above that base.</li><li><b>The 3 pyramids are copies of each other, turned different ways.</b> So each one is a third of the cube, s³ ÷ 3.</li><li><b>A pyramid’s volume = ⅓ × base area × height.</b> Here ⅓ × s² × s = s³ ÷ 3, which matches.</li></ol>
+</figure>
+<p>The rule (7) works for every pyramid and every cone. Think of a pyramid as a stack of very thin cards. Pushing the cards sideways, like a leaning deck, doesn't change how much card there is, so the tip can move anywhere at the same height and the volume stays the same. Stretch a pyramid upward by any factor, as in step 4. Every card thickens by that factor, so the volume grows in step with the height, and (7) still holds for a tall, thin pyramid. Finally, a base of any shape is many tiny squares, each the base of a thin pyramid with the same tip. Adding those thin pyramids gives ⅓ × (the whole base area) × height.</p>
+<h2>Step 10 · A ball is many thin pyramids</h2>
+<p>Cover the ball's skin with tiny patches, and join every patch to the center. This cuts the ball into many thin pyramids, all with their tips at the center. Each one has height r, from the center out to the skin, and their bases together cover the whole skin, 4πr² from (6).</p>
+<figure data-drawing="fig-A4-s10" id="fig-A4-s10"><p class="fig-tag">Picture for steps 10 and 11</p>
+<svg viewBox="0 0 680 280" role="img" aria-label="A ball, seen cut through its middle, is divided into thin pieces that all meet at the center. Each piece is a thin pyramid of height r whose base is a small patch of the skin."><g id="A4s10-g"></g></svg><div class="ctrl"><label for="A4s10-n">Pieces</label><input id="A4s10-n" max="48" min="8" step="4" type="range" value="24"/><output for="A4s10-n" id="A4s10-no">24 pieces</output></div><div class="live"><b id="A4s10-r1"></b> <span id="A4s10-r2"></span> </div>
+<ol class="script" hidden><li>A ball, seen cut through its middle, is divided into thin pieces that all meet at the center. <b>The ball is cut into 8 thin pieces that all meet at the center.</b> In 3D each piece is a thin pyramid, with its tip at the center, height r, and a tiny patch of skin as its base.</li><li>Each piece is a thin pyramid of height r whose base is a small patch of the skin. <b>The ball is cut into 24 thin pieces that all meet at the center.</b> In 3D each piece is a thin pyramid, with its tip at the center, height r, and a tiny patch of skin as its base.</li><li><b>The ball is cut into 48 thin pieces that all meet at the center.</b> In 3D each piece is a thin pyramid, with its tip at the center, height r, and a tiny patch of skin as its base.</li></ol>
+</figure>
+<h2>Step 11 · Add up the pyramids</h2>
+<p>Every pyramid has volume ⅓ × (its base) × r by (7). Adding them up, the bases add to the whole skin.</p>
+<div class="slip odd big" id="r-8"><span><i>V</i> = <span class="fr"><span>1</span><span>3</span></span> × 4<i>πr</i><sup>2</sup> × <i>r</i> = <span class="fr"><span>4</span><span>3</span></span><i>πr</i><sup>3</sup></span><b>(8)</b></div>
+<p class="chk"><b>Check with numbers.</b> A ball of radius 1 m holds 4.19 m³. The smallest box that holds it is a cube 2 m on each side, 8 m³, so the ball fills a bit more than half of it.</p>
+<h2 class="heads">Part E · One eighth of a ball, a thin shell, and equal bands</h2>
+<h2>Step 12 · One eighth of a ball</h2>
+<p>Cut a ball through its center three times, at right angles, like cutting an orange into 8 equal pieces. Put the center at the corner where the x, y and z directions start. One of the 8 pieces is the one where x, y and z are all positive.</p>
+<div class="slip" id="r-9"><span>one eighth = <span class="fr"><span>1</span><span>8</span></span> × <span class="fr"><span>4</span><span>3</span></span><i>πr</i><sup>3</sup> = <span class="fr"><span><i>πr</i><sup>3</sup></span><span>6</span></span></span><b>(9)</b></div>
+<figure data-drawing="fig-A4-s12" id="fig-A4-s12"><p class="fig-tag">Picture for step 12</p>
+<svg viewBox="0 0 680 280" role="img" aria-label="A slowly turning ball is cut by three great circles into 8 equal pieces. The piece where x, y and z are all positive is colored."><g id="A4s12-g"></g></svg><div class="live"><b id="A4s12-r1"></b> <span id="A4s12-r2"></span> </div>
+<ol class="script" hidden><li><b>A ball of radius r.</b> Its volume is (4/3)πr³.</li><li><b>Cut it in half, from top to bottom.</b> 2 equal pieces.</li><li><b>Cut again from top to bottom, at a right angle to the first cut.</b> 4 equal pieces, like orange wedges.</li><li><b>Cut once more, round the middle.</b> 8 equal pieces.</li><li><b>Keep the piece where x, y and z are all positive.</b> Its volume is (4/3)πr³ ÷ 8 = πr³/6.</li></ol>
+</figure>
+<h2>Step 13 · A thin shell, like an orange peel</h2>
+<p>Take a hollow ball whose wall has a small thickness t, like the peel of an orange. Imagine cutting the peel into small pieces and laying them flat. You get a thin sheet whose area is the skin, 4πr², and whose thickness is t. A flat sheet's volume is its area times its thickness.</p>
+<div class="slip odd big" id="r-10"><span>shell volume ≈ 4<i>πr</i><sup>2</sup> × <i>t</i></span><b>(10)</b></div>
+<p>The ≈ sign means "very nearly equal". The outer skin of the peel is a little bigger than the inner skin, so (10) is a tiny bit off, and it gets better the thinner the shell. Worked example 3 measures how good it is.</p>
+<figure data-drawing="fig-A4-s13" id="fig-A4-s13"><p class="fig-tag">Picture for step 13</p>
+<svg viewBox="0 0 680 230" role="img" aria-label="A thin ring, the slice of a shell, is cut open and straightened into a strip 2 pi r long and t thick, so its area is very nearly 2 pi r times t."><g id="A4s13-g"></g></svg><div class="live"><b id="A4s13-r1"></b> <span id="A4s13-r2"></span> </div>
+<ol class="script" hidden><li>A thin ring, the slice of a shell, is cut open and straightened into a strip 2 pi r long and t thick, so its area is very nearly 2 pi r times t.</li><li><b>Cut a thin ring and straighten it out.</b> So its area is very nearly 2πr × t. A thin shell does the same in 3D, with the skin area 4πr² in place of the length 2πr.</li><li><b>Straightened out, the ring is a strip 2πr long and t thick.</b> So its area is very nearly 2πr × t. A thin shell does the same in 3D, with the skin area 4πr² in place of the length 2πr.</li></ol>
+</figure>
+<p>The picture shows a slice through the shell, which is a thin ring. In 3D the same flattening turns the whole peel into a sheet of area 4πr² in place of the strip's length 2πr.</p>
+<h2>Step 14 · Equal heights, equal areas</h2>
+<p>Step 7 found something more. A band of height h on a ball always has area 2πr × h, whether it sits near the middle or near the top. Now picture lots of arrows from the center pointing in every direction equally, with no direction favored. Their tips land evenly over the skin, so the share of tips in a band depends only on the band's height. That means the up part of a random direction is spread evenly. Between −1 and 1, every height is equally likely. For arrows pointing upward, the up part is spread evenly between 0 and 1, so its average is halfway, ½. Lesson 17 uses exactly this.</p>
+<div class="slip" id="r-11"><span>band area = 2<i>πr</i> × (height of the band)</span><b>(11)</b></div>
+<figure data-drawing="fig-A4-s14" id="fig-A4-s14"><p class="fig-tag">Picture for step 14</p>
+<svg viewBox="0 0 680 280" role="img" aria-label="Arrows point in random directions and their tips are shown as dots on a ball. A bar chart counts how many tips fall in each band of equal height, and the bars come out about equal."><g id="A4s14-g"></g></svg><div class="ctrl"><button id="A4s14-reset" type="button">Start again</button></div><div class="live"><b id="A4s14-r1"></b> <span id="A4s14-r2"></span> </div>
+<ol class="script" hidden><li>Arrows point in random directions and their tips are shown as dots on a ball. <b>0 arrows pointing every which way, with their tips shown as dots.</b> Each band of equal height catches about the same number of dots.</li><li><b>105 arrows pointing every which way, with their tips shown as dots.</b> Each band of equal height catches about a tenth of them, about 11 each, so every height between −1 and 1 is equally likely.</li><li>A bar chart counts how many tips fall in each band of equal height, and the bars come out about equal. <b>279 arrows pointing every which way, with their tips shown as dots.</b> Each band of equal height catches about a tenth of them, about 28 each, so every height between −1 and 1 is equally likely.</li><li><b>600 arrows pointing every which way, with their tips shown as dots.</b> Each band of equal height catches about a tenth of them, about 60 each, so every height between −1 and 1 is equally likely.</li></ol>
+</figure>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip odd big"><span><i>C</i> = 2<i>πr</i>,&nbsp;&nbsp; <i>A</i> = <i>πr</i><sup>2</sup><br/><i>S</i> = 4<i>πr</i><sup>2</sup>,&nbsp;&nbsp; <i>V</i> = <span class="fr"><span>4</span><span>3</span></span><i>πr</i><sup>3</sup></span></div>
+<div class="slip"><span>ellipse = <i>πab</i>,&nbsp;&nbsp; one eighth = <span class="fr"><span><i>πr</i><sup>3</sup></span><span>6</span></span><br/>thin shell ≈ 4<i>πr</i><sup>2</sup> × <i>t</i><br/>band of height <i>h</i> = 2<i>πr</i> × <i>h</i></span></div>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>π</i></td><td>distance around a circle ÷ distance across, 3.14159…</td><td>none</td></tr>
+<tr><td><i>r</i></td><td>radius, from the center to the edge</td><td>m</td></tr>
+<tr><td><i>d</i></td><td>diameter, the distance across, 2r</td><td>m</td></tr>
+<tr><td><i>C</i>, <i>A</i></td><td>circumference and area of a circle</td><td>m, m²</td></tr>
+<tr><td><i>a</i>, <i>b</i></td><td>half-width and half-height of an ellipse</td><td>m</td></tr>
+<tr><td><i>S</i>, <i>V</i></td><td>skin area and volume of a ball</td><td>m², m³</td></tr>
+<tr><td><i>t</i></td><td>thickness of a thin shell</td><td>m</td></tr>
+<tr><td><i>h</i></td><td>height of a thin band</td><td>m</td></tr>
+</tbody>
+</table></div>
+</aside>
+<h2 class="heads">Worked examples</h2>
+<h2>Worked example 1 · A circle of radius 10 cm</h2>
+<p class="given"><span class="gk">Given</span> a circle of radius 10 cm. <span class="gk">Find</span> its circumference and its area.</p>
+<figure data-drawing="fig-A4-e1" id="fig-A4-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 280" role="img" aria-label="A circle of radius 10 centimeters unrolls its edge into a line 62.83 centimeters long, fills with about 314 little squares of 1 square centimeter, and is cut into slices that make a rectangle 31.42 by 10 centimeters."><g id="A4e1-g"></g></svg><div class="live"><b id="A4e1-r1"></b> <span id="A4e1-r2"></span> </div>
+<ol class="script" hidden><li><b>A circle of radius 10 cm.</b> Find the distance around it and the area inside it.</li><li><b>C = 2πr = 2 × 3.14159 × 10 = 62.83 cm.</b> Rolled out flat, the edge is 62.83 cm long, 3.14 times the 20 cm diameter.</li><li><b>A = πr² = 3.14159 × 10 × 10 = 314.16 cm².</b> About 314 little squares of 1 cm × 1 cm fit inside.</li><li><b>Check, 31.42 cm × 10 cm = 314.2 cm² ✔</b> Half the crust, πr = 31.42 cm, makes the long side, and r = 10 cm the short side.</li></ol>
+</figure>
+<ol class="work" id="A4-ex1-w">
+<li>C = 2πr = 2 × 3.14159 × 10 = 62.83 cm.</li>
+<li>A = πr² = 3.14159 × 10 × 10 = 314.16 cm².</li>
+<li>Check with the pizza rectangle. It is πr = 3.14159 × 10 = 31.42 cm wide and 10 cm tall, so its area is 31.42 × 10 = 314.2 cm² ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> C = 62.8 cm and A = 314 cm². About 314 little squares of 1 cm × 1 cm fit inside.</p>
+<h2>Worked example 2 · A ball of radius 3 cm</h2>
+<p class="given"><span class="gk">Given</span> a ball of radius 3 cm. <span class="gk">Find</span> its skin area, its volume, and the volume of one eighth of it.</p>
+<figure data-drawing="fig-A4-e2" id="fig-A4-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 280" role="img" aria-label="A ball of radius 3 centimeters. Its skin matches the side of a can, unrolled to 18.85 by 6 centimeters, 113.1 square centimeters. Its volume is a third of 113.1 times 3, 113.1 cubic centimeters, and one eighth of it is 14.14 cubic centimeters."><g id="A4e2-g"></g></svg><div class="live"><b id="A4e2-r1"></b> <span id="A4e2-r2"></span> </div>
+<ol class="script" hidden><li><b>A ball of radius 3 cm.</b> Find its skin, its volume, and one eighth of its volume.</li><li><b>Skin, S = 4πr² = 113.1 cm².</b> It matches the side of the can that holds the ball, 2πr × 2r = 18.85 × 6 = 113.1 cm².</li><li><b>Volume, V = (4/3)πr³ = 113.1 cm³.</b> The thin pyramids have height 3 cm and bases adding to 113.1 cm², so V = ⅓ × 113.1 × 3.</li><li><b>One eighth, πr³ ÷ 6 = 14.14 cm³.</b> Three cuts through the center make 8 equal pieces, and 113.1 ÷ 8 = 14.14 ✔</li><li><b>S and V are the same number only because r = 3.</b> V = S × r ÷ 3, and here r ÷ 3 = 1. The units still differ, cm² against cm³.</li></ol>
+</figure>
+<ol class="work" id="A4-ex2-w">
+<li>Skin, S = 4πr² = 4 × 3.14159 × 9 = 113.1 cm². This is the side of the can around it, 2πr × 2r = 18.85 × 6 = 113.1 cm².</li>
+<li>Volume, V = (4/3)πr³ = 4 × 3.14159 × 27 ÷ 3 = 113.1 cm³.</li>
+<li>One eighth, πr³ ÷ 6 = 3.14159 × 27 ÷ 6 = 14.14 cm³, and 113.1 ÷ 8 = 14.14 cm³ too ✔</li>
+<li>S and V came out as the same number only because r = 3. From (8), V = S × r ÷ 3, and here r ÷ 3 = 1. Their units differ, cm² against cm³.</li>
+</ol>
+<p class="answer"><b>Answer</b> Skin 113 cm², volume 113 cm³, and one eighth 14.1 cm³.</p>
+<h2>Worked example 3 · How good is the thin-shell rule?</h2>
+<p class="given"><span class="gk">Given</span> a hollow ball of radius 10 cm with a wall 0.1 cm thick. <span class="gk">Find</span> the wall's volume by rule (10) and exactly, and compare.</p>
+<figure data-drawing="fig-A4-e3" id="fig-A4-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 280" role="img" aria-label="A thin shell of radius 10 centimeters. The thin-shell rule gives 125.66 cubic centimeters, and the exact volume, big ball minus small ball, is 126.92, about 1 percent more. For a wall 10 times thinner the two agree to 0.1 percent."><g id="A4e3-g"></g></svg><div class="live"><b id="A4e3-r1"></b> <span id="A4e3-r2"></span> </div>
+<ol class="script" hidden><li><b>A hollow ball, radius 10 cm, with a wall 0.1 cm thick.</b> The wall is drawn much thicker than it really is, so you can see it.</li><li><b>By rule (10), 4πr² × t = 125.66 cm³.</b> Flatten the wall into a sheet with area 4π × 10² = 1,256.6 cm² and thickness 0.1 cm.</li><li><b>Exactly, big ball minus small ball = 126.92 cm³.</b> (4/3)π × (10.1³ − 10³) = (4/3)π × 30.301.</li><li><b>They differ by 1.26 cm³, which is 1.0%.</b> The outer skin is a little bigger than the inner one, so the rule comes out a little low.</li><li><b>With t = 0.01 cm, 12.566 against 12.579, only 0.1% apart.</b> The thinner the shell, the better the rule.</li></ol>
+</figure>
+<ol class="work" id="A4-ex3-w">
+<li>By rule (10), 4πr² × t = 4 × 3.14159 × 100 × 0.1 = 125.66 cm³.</li>
+<li>Exactly, the big ball (r = 10.1) minus the small ball (r = 10) is (4/3)π × (10.1³ − 10³) = (4/3)π × (1,030.301 − 1,000) = (4/3)π × 30.301 = 126.92 cm³.</li>
+<li>They differ by 126.92 − 125.66 = 1.26 cm³, which is 1.26 ÷ 126.92 = 1.0% of the exact value.</li>
+<li>Make the wall 10 times thinner, t = 0.01 cm. The rule gives 12.566 cm³ and the exact value is 12.579 cm³, only 0.1% apart.</li>
+</ol>
+<p class="answer"><b>Answer</b> The rule gives 125.7 cm³ and the exact value is 126.9 cm³, about 1% apart. The thinner the shell, the better the rule. Lesson 6 uses it for shells far thinner than these.</p>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Is π exactly 22/7, or 3.14?</p>
+<p>Neither one is exact. 22/7 = 3.142857… and 3.14 are handy shortcuts. The true π = 3.14159265… has digits that go on forever without repeating. For sums in this doc, 3.14159 is far more accurate than we ever need.</p>
+</aside>
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A bicycle wheel has radius 35 cm. How far does the bike move in one turn of the wheel?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>In one turn the bike moves one circumference.</li><li>C = 2πr = 2 × 3.14159 × 35 = 219.9 cm.</li></ol><p><span class="gk">Answer</span> About 220 cm, which is 2.2 m.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>Find the area of a round pond of radius 5 m.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>A = πr² = 3.14159 × 5 × 5 = 3.14159 × 25 = 78.54 m².</li></ol><p><span class="gk">Answer</span> 78.5 m².</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>An oval rug is an ellipse 6 m wide and 4 m long. Find its area.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Rule (3) uses the half-width and the half-height, so a = 6 ÷ 2 = 3 m and b = 4 ÷ 2 = 2 m.</li><li>Area = π × a × b = 3.14159 × 3 × 2 = 18.85 m².</li></ol><p><span class="gk">Answer</span> 18.85 m².</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>The Earth is very nearly a ball of radius 6,371 km. Find the area of its surface.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>S = 4πr² = 4 × 3.14159 × 6,371 × 6,371.</li><li>6,371 × 6,371 = 40,589,641, and 4 × 3.14159 × 40,589,641 = 510,064,000.</li></ol><p><span class="gk">Answer</span> About 5.10 × 10⁸ km², which is 510 million square kilometers.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Show that a ball fills the same share of the smallest cube that holds it, whatever its size, and find that share. Then compare one eighth of a ball of radius R with a cube of side R.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>A ball of radius r just fits in a cube of side 2r, whose volume is (2r)³ = 8r³.</li><li>Share = (4/3)πr³ ÷ 8r³. The r³ cancels, so the share doesn't depend on the size. It is 4π ÷ 24 = π ÷ 6 = 0.5236.</li><li>One eighth of a ball of radius R is πR³ ÷ 6 by (9). A cube of side R holds R³. The share is again π ÷ 6.</li></ol><p><span class="gk">Answer</span> π ÷ 6, which is 52.4%, in both cases. Lesson 6 meets this same π ÷ 6 when it counts waves.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Why does the pizza row get closer to a true rectangle when you use more slices?
+        </p>
+<details><summary class="tag">Show solution</summary><p>Thinner slices have shorter curved edges, and a very short piece of a circle is almost straight. So the bumps along the top and bottom flatten out. The slanted sides of the slices also stand more upright, so the two ends of the row become nearly straight up and down. The row's width gets closer to πr and its height stays r.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>π = distance around ÷ distance across = 3.14159…, so C = 2πr.</li>
+<li>Pizza slices laid head to toe give A = πr² for a circle. An ellipse with half-widths a and b has area πab.</li>
+<li>A ball's skin is 4πr², the side of the can that holds it, and its volume is (4/3)πr³.</li>
+<li>One eighth of a ball is πr³ ÷ 6, and a thin shell holds about 4πr² × t.</li>
+<li>Bands of equal height on a ball have equal area.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Using the diameter where the radius belongs. The area is πr², with r half of the diameter.</li>
+<li>Forgetting to square the radius for an area, or to cube it for a volume.</li>
+<li>Putting full widths into the ellipse rule. a and b are half-widths.</li>
+</ul>
+</aside>

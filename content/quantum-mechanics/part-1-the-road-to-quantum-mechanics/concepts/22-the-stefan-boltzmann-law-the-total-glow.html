@@ -1,0 +1,26 @@
+---
+title: The Stefan–Boltzmann law, the total glow
+mark: 17
+stamp: Lesson 17
+group: Blackbody radiation, chapter 6 · What Planck's law predicts
+drawings: blackbody/kit blackbody/l17
+---
+
+<p class="lede">Lesson 2 told us that experiments found the total glow of a hot body grows as the fourth power of its temperature, with σ ≈ 5.67 × 10⁻⁸. Here Planck's law gives both the fourth power and the exact number. Lesson 18 then turns the number around to find h and k.</p>
+<p class="label">The idea in plain words</p>
+<p>The total energy in the box is all the slices of the spectrum added together, which is the area under Planck's curve. Heat the box and the curve gets taller and wider at the same time, so its area grows very fast. We will find that it grows as T⁴, and we will work out the exact number in front.</p>
+<p>Then we ask how much of that energy leaks out of a small hole each second. Think of a crowd leaving a hall through a door. Only the people walking toward the door get out, and those walking at a slant cross more slowly. The same two effects give light leaving a hole a factor of c ÷ 4.</p>
+<figure data-drawing="fig-L17-m" id="fig-L17-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 290" role="img" aria-label="On the left, Planck's curve with its area shaded, for a temperature set by a slider. On the right, the total energy against temperature, a curve that rises as the fourth power of the temperature, with a dot at the current temperature.">
+        <g id="L17m-g"></g>
+      </svg><div class="ctrl">
+<label for="L17m-T">Temperature</label>
+<input id="L17m-T" max="6000" min="2000" step="100" type="range" value="4000"/>
+<output for="L17m-T" id="L17m-To">4,000 K</output>
+</div><div class="live"><b id="L17m-r1"></b> <span id="L17m-r2"></span> </div>
+<ol class="script" hidden><li>On the left, Planck's curve with its area shaded, for a temperature set by a slider. On the right, the total energy against temperature, a curve that rises as the fourth power of the temperature, with a dot at the current temperature. <b>At 2,000 K the box holds U = aT⁴ = 0.0121 J in every m³.</b> A hole lets out σT⁴ = 9.07 × 10⁵ W from every m². At half this temperature it would be only one sixteenth as much.</li><li>As the temperature rises, the curve on the left grows taller and stretches to higher frequencies, and the dashed outline shows the 6,000 K curve for scale. <b>At 3,000 K the box holds U = aT⁴ = 0.0613 J in every m³.</b> A hole lets out σT⁴ = 4.59 × 10⁶ W from every m². At half this temperature it would be only one sixteenth as much.</li><li>The shaded area is the total energy. <b>At 4,000 K the box holds U = aT⁴ = 0.194 J in every m³.</b> A hole lets out σT⁴ = 1.45 × 10⁷ W from every m². At half this temperature it would be only one sixteenth as much.</li><li>On the right, that total climbs steeply, as T⁴. <b>At 6,000 K the box holds U = aT⁴ = 0.981 J in every m³.</b> A hole lets out σT⁴ = 7.35 × 10⁷ W from every m². At half this temperature it would be only one sixteenth as much.</li></ol>
+<figcaption><strong>What to watch.</strong> As the temperature rises, the curve on the left grows taller and stretches to higher frequencies, and the dashed outline shows the 6,000 K curve for scale. The shaded area is the total energy. On the right, that total climbs steeply, as T⁴.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Where does the π⁵ come from?</p>
+<p>One π comes from counting the waves in the box, the 8π in the wave count of Lesson 6, which came from the volume of a ball. The other four come from Euler's sum, 1 + 1/16 + 1/81 + … = π⁴ ÷ 90. Multiply them and you get π⁵.</p>
+</aside>

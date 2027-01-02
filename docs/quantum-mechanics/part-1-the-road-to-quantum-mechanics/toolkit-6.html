@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endless sums that add up · Part 1, the road to quantum mechanics · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum mechanics</a><span aria-hidden="true">›</span><a href="index.html">Part 1, the road to quantum mechanics</a><span aria-hidden="true">›</span><span>Maths you need first</span></nav><p class="title">Part 1, the road to quantum mechanics</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Math toolkit</p><ol><li><a href="toolkit-1.html"><i>A1</i>How do we write huge and tiny numbers?</a></li><li><a href="toolkit-2.html"><i>A2</i>How do powers work?</a></li><li><a href="toolkit-3.html"><i>A3</i>Right triangles, sine and cosine</a></li><li><a href="toolkit-4.html"><i>A4</i>Circles, balls and thin shells</a></li><li><a href="toolkit-5.html"><i>A5</i>The number e</a></li><li><a href="toolkit-6.html" aria-current="true"><i>A6</i>Endless sums that add up</a></li><li><a href="toolkit-7.html"><i>A7</i>Chance and averages</a></li><li><a href="toolkit-8.html"><i>A8</i>Slope by nudging</a></li><li><a href="toolkit-9.html"><i>A9</i>Area by strips</a></li><li><a href="toolkit-10.html"><i>A10</i>Euler's sum, 1 + 1/16 + 1/81 + … = π⁴/90</a></li><li><a href="toolkit-11.html"><i></i>The people behind the toolkit</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html" aria-current="page"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Toolkit A6</span>
+<p class="kicker">Maths you need first</p>
+<h1>Endless sums that add up</h1>
+<p class="lede">Both hold for any r between 0 and 1. Lesson 10 adds up an endless ladder of energies with exactly these two sums to find the average energy of a wave, and Lesson 17 uses the sum that starts at r, (7), to find the total glow of a hot body.</p>
+<p class="label">The idea in plain words</p>
+<p>Eat half a chocolate bar. Then eat half of what is left, then half of what is left again, and keep going. You can keep eating forever, but you will never eat more than one bar. So the endless sum ½ + ¼ + ⅛ + … has a total that stays below 1 and gets as close to 1 as you like. We say it adds up to 1.</p>
+<p>Any endless sum where each term is the same fraction r of the one before behaves like this, as long as r is less than 1. One small trick, multiplying the sum by r and taking it away, finds the total in two lines. A second sum, where the terms are also counted 1, 2, 3, … times, falls to the same trick.</p>
+<figure data-scene="drawing" data-drawing="fig-A6-m" id="fig-A6-m"><p class="fig-tag">Animation · the main idea</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="On the left, a square fills up piece by piece. Each piece takes the fraction 1 minus r of what is left, so the pieces fill the whole square. On the right, a bar adds up 1, r, r squared and so on, closing in on 1 divided by 1 minus r."><g id="A6m-g"></g></svg></div></div></div></div><div class="ctrl">
+<label for="A6m-r">Ratio r</label>
+<input id="A6m-r" max="0.9" min="0.1" step="0.05" type="range" value="0.5"/>
+<output for="A6m-r" id="A6m-ro">r = 0.5</output>
+</div><div class="live"><b id="A6m-r1"></b> <span id="A6m-r2">Each square piece is the part 1 − r of what is left, so the pieces fill the square. That means (1 − r) × (1 + r + r² + …) = 1.</span> </div>
+<ol class="script" hidden><li>On the left, a square fills up piece by piece.</li><li>Each piece takes the fraction 1 minus r of what is left, so the pieces fill the whole square. On the right, a bar adds up 1, r, r squared and so on, closing in on 1 divided by 1 minus r. <b>With r = 0.5 the sum creeps up to 1 ÷ (1 − 0.5) = 2.</b> Each square piece is the part 1 − r of what is left, so the pieces fill the square. That means (1 − r) × (1 + r + r² + …) = 1.</li><li>Each piece of the square is (1 − r) times the matching piece of the bar. The square fills up completely, so the bar must end at 1 ÷ (1 − r). <b>With r = 0.2 the sum creeps up to 1 ÷ (1 − 0.2) = 1.25.</b> Each square piece is the part 1 − r of what is left, so the pieces fill the square. That means (1 − r) × (1 + r + r² + …) = 1.</li><li><b>With r = 0.7 the sum creeps up to 1 ÷ (1 − 0.7) = 3.333.</b> Each square piece is the part 1 − r of what is left, so the pieces fill the square. That means (1 − r) × (1 + r + r² + …) = 1.</li><li>Drag r toward 0.9 and the bar gets much longer, because the terms shrink slowly. <b>With r = 0.9 the sum creeps up to 1 ÷ (1 − 0.9) = 10.</b> Each square piece is the part 1 − r of what is left, so the pieces fill the square. That means (1 − r) × (1 + r + r² + …) = 1.</li></ol>
+<figcaption><strong>What to watch.</strong> Each piece of the square is (1 − r) times the matching piece of the bar. The square fills up completely, so the bar must end at 1 ÷ (1 − r). Drag r toward 0.9 and the bar gets much longer, because the terms shrink slowly.</figcaption></figure>
+<p class="label">You need first</p>
+<ul>
+<li><a href="toolkit-2.html">Toolkit A2</a> · how powers work, especially r × r<sup>n</sup> = r<sup>n+1</sup>, and that r<sup>n</sup> shrinks toward 0 when r is between 0 and 1</li>
+</ul>
+<h2 class="heads">Deriving the two endless sums</h2>
+<p class="label">By the end you can show</p>
+<div class="slip odd big"><span>1 + <i>r</i> + <i>r</i>² + <i>r</i>³ + … = <span class="fr"><span>1</span><span>1 − <i>r</i></span></span></span></div>
+<div class="slip big"><span><i>r</i> + 2<i>r</i>² + 3<i>r</i>³ + … = <span class="fr"><span><i>r</i></span><span>(1 − <i>r</i>)²</span></span></span></div>
+<p class="label">On the board</p>
+<p>We start from the chocolate bar and the power rules of Toolkit A2. Throughout, r is a number between 0 and 1.</p>
+<h2 class="heads">Part A · The first endless sum</h2>
+<h2 id="step-1"><i>Step 1</i><span>The chocolate bar</span></h2>
+<p>The pieces you eat are ½, then ¼, then ⅛, and so on. Each piece is half of the one before. Together they never pass one whole bar, and they get as close to it as you like.</p>
+<div class="slip" id="r-1"><span><span class="fr"><span>1</span><span>2</span></span> + <span class="fr"><span>1</span><span>4</span></span> + <span class="fr"><span>1</span><span>8</span></span> + <span class="fr"><span>1</span><span>16</span></span> + … = 1</span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> The first four pieces give 0.5 + 0.25 + 0.125 + 0.0625 = 0.9375. The bit still left is 0.0625, exactly the last piece. Adding 1 to both sides of (1) gives 1 + ½ + ¼ + … = 2.</p>
+<h2 id="step-2"><i>Step 2</i><span>Give the sum a name</span></h2>
+<p>Now let each term be r times the one before, for any r between 0 and 1. Call the whole endless sum S. The letter r is for ratio, the fraction we multiply by each time.</p>
+<div class="slip odd" id="r-2"><span><i>S</i> = 1 + <i>r</i> + <i>r</i>² + <i>r</i>³ + <i>r</i>⁴ + …</span><b>(2)</b></div>
+<h2 id="step-3"><i>Step 3</i><span>Multiply every term by r</span></h2>
+<p>Multiplying a sum by r means multiplying each term by r. Each power goes up by one (Toolkit A2), so 1 becomes r, r becomes r², and so on.</p>
+<div class="slip" id="r-3"><span><i>r</i><i>S</i> = <i>r</i> + <i>r</i>² + <i>r</i>³ + <i>r</i>⁴ + …</span><b>(3)</b></div>
+<h2 id="step-4"><i>Step 4</i><span>Take (3) away from (2)</span></h2>
+<p>Line up the two sums. Every term from r onward appears in both, so it cancels when we subtract. Only the 1 at the front of (2) is left over.</p>
+<div class="slip odd" id="r-4"><span><i>S</i> − <i>r</i><i>S</i> = 1</span><b>(4)</b></div>
+<figure data-scene="drawing" data-drawing="fig-A6-s4" id="fig-A6-s4"><p class="fig-tag">Picture for step 4</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 230" role="img" aria-label="The sum S drawn as a row of boxes 1, r, r squared and so on. Below it, r times S is the same boxes shifted one place to the right. Matching boxes cancel, leaving only the box 1."><g id="A6s4-g"></g></svg></div></div></div></div><div class="live"><b id="A6s4-r1"></b> <span id="A6s4-r2"></span> </div>
+<ol class="script" hidden><li><b>Here is S = 1 + r + r² + r³ + … written as boxes.</b> With r = ½ the boxes are worth 1, 0.5, 0.25, 0.125 and so on.</li><li><b>Multiply every box by r. Each power goes up by one.</b> So rS = r + r² + r³ + … sits one box to the right, under the matching powers.</li><li><b>Take the bottom row away from the top row.</b> Every box from r onward is in both rows and cancels. Only the 1 is left, so S − rS = 1.</li><li><b>So S × (1 − r) = 1, which gives S = 1 ÷ (1 − r).</b> With r = ½, S = 1 ÷ ½ = 2.</li></ol>
+</figure>
+<h2 id="step-5"><i>Step 5</i><span>Get S by itself</span></h2>
+<p>S − rS is S lots of 1 take away S lots of r, which is S × (1 − r). Then divide both sides by (1 − r).</p>
+<div class="slip"><span><i>S</i> × (1 − <i>r</i>) = 1</span></div>
+<div class="slip odd big" id="r-5"><span><i>S</i> = 1 + <i>r</i> + <i>r</i>² + … = <span class="fr"><span>1</span><span>1 − <i>r</i></span></span></span><b>(5)</b></div>
+<p class="chk"><b>Check with numbers.</b> r = ½ gives S = 1 ÷ (1 − ½) = 1 ÷ ½ = 2, the same as the chocolate bar plus the extra 1.</p>
+<h2 id="step-6"><i>Step 6</i><span>What "endless" really means</span></h2>
+<p>Stop after N terms and call that total S<sub>N</sub>. Do the same trick. This time the bottom row has one term that the top row doesn't, the term r<sup>N</sup> at its end, so S<sub>N</sub> − rS<sub>N</sub> = 1 − r<sup>N</sup>. Dividing by (1 − r) gives the total of the first N terms.</p>
+<div class="slip" id="r-6"><span><i>S</i><sub><i>N</i></sub> = 1 + <i>r</i> + … + <i>r</i><sup><i>N</i>−1</sup> = <span class="fr"><span>1 − <i>r</i><sup><i>N</i></sup></span><span>1 − <i>r</i></span></span></span><b>(6)</b></div>
+<p>When r is between 0 and 1, r<sup>N</sup> shrinks toward 0 as N grows (Toolkit A2). So S<sub>N</sub> gets as close to 1 ÷ (1 − r) as we like. That is all an endless sum means. The totals close in on one number.</p>
+<figure data-scene="drawing" data-drawing="fig-A6-s6" id="fig-A6-s6"><p class="fig-tag">Picture for steps 6 and 7</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="The running total after 1, 2, 3 and more terms, drawn as dots. For r equal to 0.5 or 0.9 the dots level off at 2 or 10. For r equal to 1 or 2 the dots climb without end."><g id="A6s6-g"></g></svg></div></div></div></div><div class="ctrl"><span class="grp"><button aria-pressed="true" id="A6s6-b0" type="button">r = 0.5</button><button aria-pressed="false" id="A6s6-b1" type="button">r = 0.9</button><button aria-pressed="false" id="A6s6-b2" type="button">r = 1</button><button aria-pressed="false" id="A6s6-b3" type="button">r = 2</button></span></div><div class="live"><b id="A6s6-r1"></b> <span id="A6s6-r2"></span> </div>
+<ol class="script" hidden><li>The running total after 1, 2, 3 and more terms, drawn as dots.</li><li><b>With r = 0.5 the totals level off at 2.</b> The first N terms add to (1 − 0.5ᴺ) ÷ 0.5, and 0.5ᴺ shrinks to almost nothing.</li><li><b>With r = 0.9 the totals creep up to 10.</b> 0.9ᴺ shrinks slowly, so it takes many terms to get close to 10.</li><li><b>With r = 1 the totals are 1, 2, 3, … and never level off.</b> The formula would divide by 1 − 1 = 0, which makes no sense.</li><li><b>With r = 2 the totals are 1, 3, 7, 15, … and explode.</b> The formula would give 1 ÷ (1 − 2) = −1, which is nonsense. The trick only works when r is between 0 and 1.</li></ol>
+</figure>
+<h2 id="step-7"><i>Step 7</i><span>Why r must be less than 1</span></h2>
+<p>Try r = 2. The sum is 1 + 2 + 4 + 8 + …, which grows forever. The formula would say 1 ÷ (1 − 2) = −1, which is nonsense. Try r = 1. The sum is 1 + 1 + 1 + …, and the formula would divide by 0. The trick only works when the terms shrink toward 0, which needs r between 0 and 1.</p>
+<h2 id="step-8"><i>Step 8</i><span>A sum that starts at r</span></h2>
+<p>Sometimes the sum starts at r instead of 1. Take r out of every term, then use (5).</p>
+<div class="slip odd"><span><i>r</i> + <i>r</i>² + <i>r</i>³ + … = <i>r</i> × (1 + <i>r</i> + <i>r</i>² + …)</span></div>
+<div class="slip" id="r-7"><span>= <span class="fr"><span><i>r</i></span><span>1 − <i>r</i></span></span></span><b>(7)</b></div>
+<p class="chk"><b>Check with numbers.</b> r = ½ gives ½ ÷ ½ = 1, which is (1), the chocolate bar.</p>
+<h2 class="heads">Part B · The second endless sum</h2>
+<h2 id="step-9"><i>Step 9</i><span>A sum with counting numbers</span></h2>
+<p>Now each power of r is counted as many times as its own number. So r appears once, r² twice, r³ three times, and so on. Call this sum Q.</p>
+<div class="slip odd" id="r-8"><span><i>Q</i> = <i>r</i> + 2<i>r</i>² + 3<i>r</i>³ + 4<i>r</i>⁴ + …</span><b>(8)</b></div>
+<h2 id="step-10"><i>Step 10</i><span>Stack the terms like a staircase</span></h2>
+<p>Write r, r², r³, … in rows, each row starting one step further right. Read down any column and you find r once, r² twice, r³ three times. So the whole staircase adds up to Q. Now add it across the rows instead. Row 1 is r + r² + r³ + …, row 2 is r² + r³ + …, row 3 is r³ + …, and each row is a sum that starts at a power of r.</p>
+<div class="slip"><span><i>Q</i> = (<i>r</i> + <i>r</i>² + <i>r</i>³ + …) + (<i>r</i>² + <i>r</i>³ + …)</span></div>
+<div class="slip odd"><span>+ (<i>r</i>³ + <i>r</i>⁴ + …) + …</span></div>
+<p>Take each row's first term out and use (5). Row 1 is r × (1 + r + r² + …) = r ÷ (1 − r). Row 2 is r² × (1 + r + r² + …) = r² ÷ (1 − r). Row 3 is r³ ÷ (1 − r), and so on.</p>
+<div class="slip"><span><i>Q</i> = <span class="fr"><span><i>r</i></span><span>1 − <i>r</i></span></span> + <span class="fr"><span><i>r</i>²</span><span>1 − <i>r</i></span></span> + <span class="fr"><span><i>r</i>³</span><span>1 − <i>r</i></span></span> + …</span></div>
+<p>Every term has (1 − r) underneath, so take 1 ÷ (1 − r) out.</p>
+<div class="slip odd" id="r-9"><span>= <span class="fr"><span>1</span><span>1 − <i>r</i></span></span> × (<i>r</i> + <i>r</i>² + <i>r</i>³ + …)</span><b>(9)</b></div>
+<figure data-scene="drawing" data-drawing="fig-A6-s10" id="fig-A6-s10"><p class="fig-tag">Picture for step 10</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 280" role="img" aria-label="Tiles labeled r, r squared, r cubed and so on, stacked as a staircase. Column k holds k copies of r to the k, adding to Q. Each row is an endless sum starting at a power of r, adding to that power divided by 1 minus r."><g id="A6s10-g"></g></svg></div></div></div></div><div class="live"><b id="A6s10-r1"></b> <span id="A6s10-r2"></span> </div>
+<ol class="script" hidden><li><b>Stack the tiles so that column k holds k copies of rᵏ.</b> Adding down the columns gives Q = r + 2r² + 3r³ + …</li><li><b>Now add the same tiles across the rows instead.</b> Row 1 is r + r² + r³ + …, row 2 starts at r², row 3 at r³, and so on.</li><li><b>Each row is an endless sum that starts at a power of r.</b> Take out each row’s first term and use (5). Row 1 adds to r ÷ (1 − r), row 2 to r² ÷ (1 − r), row 3 to r³ ÷ (1 − r), and so on.</li><li><b>Add the rows. Q = (r + r² + r³ + …) ÷ (1 − r).</b> The bracket is r ÷ (1 − r) by (7) once more, so Q = r ÷ (1 − r)².</li></ol>
+</figure>
+<h2 id="step-11"><i>Step 11</i><span>Use (7) once more</span></h2>
+<p>The bracket in (9) is the sum that starts at r, which is r ÷ (1 − r) by (7). Put it in, and the two (1 − r)'s underneath multiply.</p>
+<div class="slip big" id="r-10"><span><i>Q</i> = <span class="fr"><span>1</span><span>1 − <i>r</i></span></span> × <span class="fr"><span><i>r</i></span><span>1 − <i>r</i></span></span> = <span class="fr"><span><i>r</i></span><span>(1 − <i>r</i>)²</span></span></span><b>(10)</b></div>
+<h2 id="step-12"><i>Step 12</i><span>Check it a second way</span></h2>
+<p>Use the shift trick on Q. Multiplying by r gives rQ = r² + 2r³ + 3r⁴ + … Subtract this from (8), lining up equal powers. Column by column, r stays as it is, 2r² − r² = r², 3r³ − 2r³ = r³, and so on. So Q − rQ = r + r² + r³ + …, which is r ÷ (1 − r) by (7).</p>
+<div class="slip odd"><span><i>Q</i> × (1 − <i>r</i>) = <span class="fr"><span><i>r</i></span><span>1 − <i>r</i></span></span></span></div>
+<p>Divide both sides by (1 − r).</p>
+<div class="slip"><span><i>Q</i> = <span class="fr"><span><i>r</i></span><span>(1 − <i>r</i>)²</span></span> ✔</span></div>
+<p class="chk"><b>Check with numbers.</b> r = ½ gives Q = ½ ÷ (1 − ½)² = ½ ÷ ¼ = 2. Adding terms, 0.5 + 0.5 + 0.375 + 0.25 + 0.156 + … creeps up toward 2.</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip odd big"><span><i>S</i> = 1 + <i>r</i> + <i>r</i>² + … = <span class="fr"><span>1</span><span>1 − <i>r</i></span></span></span></div>
+<div class="slip big"><span><i>r</i> + <i>r</i>² + <i>r</i>³ + … = <span class="fr"><span><i>r</i></span><span>1 − <i>r</i></span></span></span></div>
+<div class="slip odd big"><span><i>Q</i> = <i>r</i> + 2<i>r</i>² + … = <span class="fr"><span><i>r</i></span><span>(1 − <i>r</i>)²</span></span></span></div>
+<p>All three need r between 0 and 1. The first N terms of S add to (1 − r<sup>N</sup>) ÷ (1 − r).</p>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>r</i></td><td>the ratio, the fraction each term is of the one before, between 0 and 1</td><td>none</td></tr>
+<tr><td><i>S</i></td><td>the endless sum 1 + r + r² + r³ + …</td><td>none</td></tr>
+<tr><td><i>Q</i></td><td>the endless sum r + 2r² + 3r³ + …</td><td>none</td></tr>
+<tr><td><i>S</i><sub><i>N</i></sub></td><td>the total of the first N terms of S</td><td>none</td></tr>
+<tr><td><i>N</i></td><td>how many terms we have added, a whole number</td><td>none</td></tr>
+</tbody>
+</table></div>
+</aside>
+<h2 class="heads">Worked examples</h2>
+<h2 id="example-1"><i>Worked example 1</i><span>Both sums with r = ½</span></h2>
+<p class="given"><span class="gk">Given</span> r = ½. <span class="gk">Find</span> S = 1 + r + r² + … and Q = r + 2r² + 3r³ + …, and check both by adding terms.</p>
+<figure data-scene="drawing" data-drawing="fig-A6-e1" id="fig-A6-e1"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 250" role="img" aria-label="Two bars build up piece by piece. The top bar adds 1, 0.5, 0.25 and so on. The bottom bar adds 0.5, 0.5, 0.375, 0.25 and so on. Both close in on the dashed line at 2."><g id="A6e1-g"></g></svg></div></div></div></div><div class="live"><b id="A6e1-r1"></b> <span id="A6e1-r2"></span> </div>
+<ol class="script" hidden><li><b>Take r = ½.</b> Find S = 1 + r + r² + … and Q = r + 2r² + 3r³ + … Follow the working below.</li><li><b>S = 1 ÷ (1 − ½) = 1 ÷ ½ = 2.</b> So the S bar should end at the dashed line at 2.</li><li><b>Adding gives 1.9375 after 5 terms and 1.998 after 10.</b> It closes in on 2, just as the formula says.</li><li><b>Q = ½ ÷ (1 − ½)² = ½ ÷ ¼ = 2.</b> The Q bar should end at 2 as well.</li><li><b>Adding gives 1.781 after 5 terms and 1.988 after 10.</b> Q creeps up more slowly than S, but it closes in on 2 too.</li></ol>
+</figure>
+<ol class="work" id="A6-ex1-w">
+<li>S = 1 ÷ (1 − r) = 1 ÷ (1 − ½) = 1 ÷ ½ = 2.</li>
+<li>Check by adding. 1 + 0.5 + 0.25 + 0.125 + 0.0625 = 1.9375 after 5 terms, and 10 terms give 1.998.</li>
+<li>Q = r ÷ (1 − r)² = ½ ÷ (1 − ½)² = ½ ÷ ¼ = 2.</li>
+<li>Check by adding. 0.5 + 0.5 + 0.375 + 0.25 + 0.15625 = 1.781 after 5 terms, and 10 terms give 1.988.</li>
+</ol>
+<p class="answer"><b>Answer</b> S = 2 and Q = 2. Adding terms closes in on both, with Q creeping up more slowly.</p>
+<h2 id="example-2"><i>Worked example 2</i><span>A slow sum, r = 0.9</span></h2>
+<p class="given"><span class="gk">Given</span> r = 0.9. <span class="gk">Find</span> S, and how many terms it takes for the running total to pass 9.9.</p>
+<figure data-scene="drawing" data-drawing="fig-A6-e2" id="fig-A6-e2"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 260" role="img" aria-label="Dots show the running total after each term for r equal to 0.9. They climb toward 10, slowing down. The 43rd total sits just below the dashed line at 9.9 and the 44th just above it."><g id="A6e2-g"></g></svg></div></div></div></div><div class="live"><b id="A6e2-r1"></b> <span id="A6e2-r2"></span> </div>
+<ol class="script" hidden><li><b>Take r = 0.9.</b> Find S, and how many terms it takes for the total to pass 9.9.</li><li><b>S = 1 ÷ (1 − 0.9) = 1 ÷ 0.1 = 10.</b> The totals will close in on the dashed line at 10.</li><li><b>The first N terms add to 10 × (1 − 0.9ᴺ).</b> After 10 terms the total is 6.51, after 20 terms 8.78.</li><li><b>To pass 9.9 we need 0.9ᴺ below 0.01.</b> 10 × (1 − 0.9ᴺ) &gt; 9.9 means 1 − 0.9ᴺ &gt; 0.99, so 0.9ᴺ &lt; 0.01.</li><li><b>0.9⁴³ = 0.0108 is too big, but 0.9⁴⁴ = 0.0097 is small enough.</b> Term 43 brings the total to 9.892, term 44 to 9.903. <b>So it takes 44 terms.</b> When r is close to 1 the terms shrink slowly, so the total creeps up slowly.</li></ol>
+</figure>
+<ol class="work" id="A6-ex2-w">
+<li>S = 1 ÷ (1 − 0.9) = 1 ÷ 0.1 = 10.</li>
+<li>By (6), the first N terms add to (1 − 0.9<sup>N</sup>) ÷ 0.1 = 10 × (1 − 0.9<sup>N</sup>).</li>
+<li>To pass 9.9 we need 10 × (1 − 0.9<sup>N</sup>) &gt; 9.9, so 1 − 0.9<sup>N</sup> &gt; 0.99, so 0.9<sup>N</sup> &lt; 0.01.</li>
+<li>Try N = 43 and N = 44. 0.9<sup>43</sup> = 0.0108 is too big, and 0.9<sup>44</sup> = 0.0097 is small enough.</li>
+<li>So it takes 44 terms, and the total is then 9.903. Because 0.9 is close to 1, the terms shrink slowly.</li>
+</ol>
+<p class="answer"><b>Answer</b> S = 10, and the running total first passes 9.9 at the 44th term.</p>
+<h2 id="example-3"><i>Worked example 3</i><span>The ratio r = e<sup>−1</sup></span></h2>
+<p class="given"><span class="gk">Given</span> r = e<sup>−1</sup>, the number from Toolkit A5. <span class="gk">Find</span> S, Q and Q ÷ S, and write 1 ÷ (e<sup>x</sup> − 1) as an endless sum.</p>
+<figure data-scene="drawing" data-drawing="fig-A6-e3" id="fig-A6-e3"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 260" role="img" aria-label="Bars on the left show the terms of S for r equal to 0.368, adding to 1.582. Bars on the right show the terms of Q, adding to 0.921. Their ratio is 0.582."><g id="A6e3-g"></g></svg></div></div></div></div><div class="live"><b id="A6e3-r1"></b> <span id="A6e3-r2"></span> </div>
+<ol class="script" hidden><li><b>Take r = e⁻¹, the number from Toolkit A5.</b> Find S, Q and Q ÷ S.</li><li><b>r = e⁻¹ = 1 ÷ 2.71828 = 0.3679.</b> Each term is about 37% of the one before.</li><li><b>S = 1 ÷ (1 − 0.3679) = 1 ÷ 0.6321 = 1.582.</b> The bars 1, 0.368, 0.135, 0.050, … add up to 1.582.</li><li><b>Q = 0.3679 ÷ 0.6321² = 0.3679 ÷ 0.3996 = 0.921.</b> The bars 0.368, 0.271, 0.149, 0.073, … add up to 0.921.</li><li><b>Q ÷ S = 0.921 ÷ 1.582 = 0.582, the same as r ÷ (1 − r).</b> Lesson 10 uses this ratio. When a ladder step is kT, the average energy is 0.582 of a step.</li><li><b>With r = e⁻ˣ, r + r² + r³ + … = e⁻ˣ ÷ (1 − e⁻ˣ) = 1 ÷ (eˣ − 1).</b> Here x = 1, so 0.368 + 0.135 + 0.050 + … = 1 ÷ (e − 1) = 0.582 again. Lesson 17 uses this.</li></ol>
+</figure>
+<ol class="work" id="A6-ex3-w">
+<li>r = e<sup>−1</sup> = 1 ÷ 2.71828 = 0.3679 (Toolkit A5).</li>
+<li>S = 1 ÷ (1 − 0.3679) = 1 ÷ 0.6321 = 1.582.</li>
+<li>Q = r ÷ (1 − r)² = 0.3679 ÷ 0.6321² = 0.3679 ÷ 0.3996 = 0.9207.</li>
+<li>Q ÷ S = 0.9207 ÷ 1.582 = 0.582. This is the same as r ÷ (1 − r) = 0.3679 ÷ 0.6321 = 0.582.</li>
+<li>With r = e<sup>−x</sup>, (7) gives e<sup>−x</sup> + e<sup>−2x</sup> + e<sup>−3x</sup> + … = e<sup>−x</sup> ÷ (1 − e<sup>−x</sup>). Multiply top and bottom by e<sup>x</sup> to get 1 ÷ (e<sup>x</sup> − 1). For x = 1 this is 1 ÷ 1.718 = 0.582 again.</li>
+</ol>
+<p class="answer"><b>Answer</b> S = 1.582, Q = 0.921 and Q ÷ S = 0.582. Also 1 ÷ (e<sup>x</sup> − 1) = e<sup>−x</sup> + e<sup>−2x</sup> + e<sup>−3x</sup> + … Lesson 10 uses the ratio 0.582, and Lesson 17 uses the endless sum.</p>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">How can endlessly many numbers add up to an ordinary number?</p>
+<p>Because the pieces shrink fast enough. Each new piece fills only part of the gap that is left, like the chocolate bar, so the total can never jump past the end. Endlessly many pieces fit into a finite space when they keep getting smaller in the same ratio.</p>
+</aside>
+<h2 id="practice-sums">Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Find 1 + ⅓ + 1/9 + 1/27 + …
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Each term is ⅓ of the one before, so r = ⅓, and the sum starts at 1.</li><li>By (5), S = 1 ÷ (1 − ⅓) = 1 ÷ ⅔ = 3/2.</li></ol><p><span class="gk">Answer</span> 3/2 = 1.5.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>Find 0.2 + 0.04 + 0.008 + …
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Each term is 0.2 of the one before, so r = 0.2, and the sum starts at r.</li><li>By (7), the total is r ÷ (1 − r) = 0.2 ÷ 0.8 = 0.25.</li></ol><p><span class="gk">Answer</span> 0.25.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Write 0.999… (nines forever) as an endless sum, and find its value.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>0.999… = 0.9 + 0.09 + 0.009 + … = 0.9 × (1 + 0.1 + 0.01 + …).</li><li>The bracket has r = 0.1, so by (5) it is 1 ÷ (1 − 0.1) = 1 ÷ 0.9.</li><li>So 0.999… = 0.9 ÷ 0.9 = 1.</li></ol><p><span class="gk">Answer</span> Exactly 1.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Find Q = r + 2r² + 3r³ + … for r = ⅓, and check it with the first four terms.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>By (10), Q = r ÷ (1 − r)² = ⅓ ÷ (⅔)² = ⅓ ÷ 4/9 = 9/12 = 0.75.</li><li>The first four terms give 1/3 + 2/9 + 3/27 + 4/81 = 0.3333 + 0.2222 + 0.1111 + 0.0494 = 0.716, already close.</li></ol><p><span class="gk">Answer</span> Q = 0.75.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>A ball is dropped from 1 m. Each bounce takes it back up to 60% of the height before. How far does it travel, down and up, before it stops?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>First it falls 1 m.</li><li>Then it goes up 0.6 m and down 0.6 m, then up and down 0.36 m, and so on. Each bounce height is 0.6 of the one before.</li><li>The bounce heights add to 0.6 + 0.36 + … = r ÷ (1 − r) with r = 0.6, which is 0.6 ÷ 0.4 = 1.5 m, by (7).</li><li>Each height is travelled twice, up and down, so that's 2 × 1.5 = 3 m.</li><li>Total = 1 + 3 = 4 m.</li></ol><p><span class="gk">Answer</span> 4 m.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Why can't we use S = 1 ÷ (1 − r) for r = 1? What does the sum 1 + 1 + 1 + … do?
+        </p>
+<details><summary class="tag">Show solution</summary><p>With r = 1 every term is 1, so the totals go 1, 2, 3, 4, … and never close in on anything. The shift trick breaks too. S − rS would be S − S = 0, not 1, and the formula would ask us to divide by 1 − 1 = 0, which can't be done. The formula needs the terms to shrink, which needs r below 1.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>For r between 0 and 1, 1 + r + r² + … = 1 ÷ (1 − r).</li>
+<li>If the sum starts at r, it is r ÷ (1 − r).</li>
+<li>r + 2r² + 3r³ + … = r ÷ (1 − r)².</li>
+<li>The first N terms of 1 + r + r² + … add to (1 − r<sup>N</sup>) ÷ (1 − r).</li>
+<li>The trick is to multiply by r, line the sums up, and subtract.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Using the formulas when r is 1 or more. Those sums never settle.</li>
+<li>Mixing up whether the sum starts at 1 or at r. Starting at r gives r ÷ (1 − r), not 1 ÷ (1 − r).</li>
+<li>Forgetting to square (1 − r) in Q.</li>
+</ul>
+</aside>
+<div class="pager"><a class="btn slab" href="toolkit-5.html">Toolkit A5: The number e</a><a class="btn go slab" href="toolkit-7.html">Toolkit A7: Chance and averages <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results" data-spy><p>Results so far</p><ul><li><a href="toolkit-6.html#r-1"><span><span class="fr"><span>1</span><span>2</span></span> + <span class="fr"><span>1</span><span>4</span></span> + <span class="fr"><span>1</span><span>8</span></span> + <span class="fr"><span>1</span><span>16</span></span> + … = 1</span><i>(1)</i></a></li><li><a href="toolkit-6.html#r-2"><span><i>S</i> = 1 + <i>r</i> + <i>r</i>² + <i>r</i>³ + <i>r</i>⁴ + …</span><i>(2)</i></a></li><li><a href="toolkit-6.html#r-3"><span><i>r</i><i>S</i> = <i>r</i> + <i>r</i>² + <i>r</i>³ + <i>r</i>⁴ + …</span><i>(3)</i></a></li><li><a href="toolkit-6.html#r-4"><span><i>S</i> − <i>r</i><i>S</i> = 1</span><i>(4)</i></a></li><li><a href="toolkit-6.html#r-5"><span><i>S</i> = 1 + <i>r</i> + <i>r</i>² + … = <span class="fr"><span>1</span><span>1 − <i>r</i></span></span></span><i>(5)</i></a></li><li><a href="toolkit-6.html#r-6"><span><i>S</i><sub><i>N</i></sub> = 1 + <i>r</i> + … + <i>r</i><sup><i>N</i>−1</sup> = <span class="fr"><span>1 − <i>r</i><sup><i>N</i></sup></span><span>1 − <i>r</i></span></span></span><i>(6)</i></a></li><li><a href="toolkit-6.html#r-7"><span>= <span class="fr"><span><i>r</i></span><span>1 − <i>r</i></span></span></span><i>(7)</i></a></li><li><a href="toolkit-6.html#r-8"><span><i>Q</i> = <i>r</i> + 2<i>r</i>² + 3<i>r</i>³ + 4<i>r</i>⁴ + …</span><i>(8)</i></a></li><li><a href="toolkit-6.html#r-9"><span>= <span class="fr"><span>1</span><span>1 − <i>r</i></span></span> × (<i>r</i> + <i>r</i>² + <i>r</i>³ + …)</span><i>(9)</i></a></li><li><a href="toolkit-6.html#r-10"><span><i>Q</i> = <span class="fr"><span>1</span><span>1 − <i>r</i></span></span> × <span class="fr"><span><i>r</i></span><span>1 − <i>r</i></span></span> = <span class="fr"><span><i>r</i></span><span>(1 − <i>r</i>)²</span></span></span><i>(10)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+<script src="../../theme/scenes/drawing.js?v=79687939"></script>
+<script src="../../theme/drawings/blackbody/kit.js?v=7ba28200"></script>
+<script src="../../theme/drawings/blackbody/a6.js?v=ff62190f"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+---
+title: Each coordinate is an average
+lesson: What X, Y and Z mean: each coordinate is an average of readings
+drawings: bloch
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip odd big"><span><i>x</i> = 2 Re(<i>α</i>*<i>β</i>),&nbsp;&nbsp; <i>y</i> = 2 Im(<i>α</i>*<i>β</i>),&nbsp;&nbsp; <i>z</i> = |<i>α</i>|<sup>2</sup> − |<i>β</i>|<sup>2</sup></span></div>
+<div class="slip"><span><i>P</i>(+ along X) = <span class="fr"><span>1 + <i>x</i></span><span>2</span></span>,&nbsp;&nbsp;&nbsp; <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> + <i>z</i><sup>2</sup> = 1</span></div>
+<p class="label">On the board</p>
+<p>We count each reading as +1 or −1, take averages, and work each one out from α and β. Every step makes one small move.</p>
+<h2>Step 1 · An average of ±1 readings</h2>
+<p>If a reading gives +1 with chance P(+) and −1 with chance P(−), its average over many copies is +1 × P(+) + (−1) × P(−). We write the average along an axis with angle brackets, so ⟨Z⟩ is the average along Z.</p>
+<div class="slip" id="r-1"><span>average = <i>P</i>(+) − <i>P</i>(−),&nbsp;&nbsp;&nbsp; ⟨Z⟩ = <i>P</i>(0) − <i>P</i>(1) = |<i>α</i>|<sup>2</sup> − |<i>β</i>|<sup>2</sup> = <i>z</i></span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> θ = 60°: P(0) = 0.75 and P(1) = 0.25, so ⟨Z⟩ = 0.5 = cos 60° ✔ In 1,000 readings, about 750 × (+1) + 250 × (−1) = 500, and 500 ÷ 1,000 = 0.5.</p>
+<h2>Step 2 · Reading along X is H, then a plain reading</h2>
+<p>After H, the new number for 0 is (α + β) ÷ √2 and the new number for 1 is (α − β) ÷ √2. A plain reading then gives +1 or −1 with these chances:</p>
+<div class="slip odd" id="r-2"><span><i>P</i>(+ along X) = <span class="fr"><span>|<i>α</i> + <i>β</i>|<sup>2</sup></span><span>2</span></span>,&nbsp;&nbsp; <i>P</i>(− along X) = <span class="fr"><span>|<i>α</i> − <i>β</i>|<sup>2</sup></span><span>2</span></span></span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> |+⟩: |0.7071 + 0.7071|² ÷ 2 = 2 ÷ 2 = 1, so |+⟩ reads +1 along X every time ✔</p>
+<figure data-drawing="fig-t7s2" id="fig-t7s2"><p class="fig-tag">Picture for step 2</p>
+<svg aria-label="The H gate turns the sphere half a turn about the axis halfway between X and Z. That carries the end of the X axis to the top, so a state at plus X is carried to the north pole and reads 0, counted as plus 1. A state at height 0.5 on the X side is carried to height 0.866." role="img" viewbox="0 0 680 280"><g id="t7s2-g"></g></svg><div class="live"><b id="t7s2-r1">The state |+⟩ at the end of the X axis.</b> <span id="t7s2-r2">Reading along X starts with the H gate.</span> </div>
+<ol class="script" hidden><li><b id="t7s2-r1" data-words="The state |+⟩ at the end of the X axis.">The state |+⟩ at the end of the X axis.</b> <span id="t7s2-r2" data-words="Reading along X starts with the H gate.">Reading along X starts with the H gate.</span></li><li><b id="t7s2-r1" data-words="H turns the sphere half a turn about the gold axis, halfway between X and Z.">H turns the sphere half a turn about the gold axis, halfway between X and Z.</b> <span id="t7s2-r2" data-words="The end of the X axis is carried to the top, so |+⟩ becomes |0⟩.">The end of the X axis is carried to the top, so |+⟩ becomes |0⟩.</span></li><li><b id="t7s2-r1" data-words="A plain reading now gives 0 every time, counted as +1.">A plain reading now gives 0 every time, counted as +1.</b> <span id="t7s2-r2" data-words="So |+⟩ reads +1 along X every time: its x is 1.">So |+⟩ reads +1 along X every time: its x is 1.</span></li><li><b id="t7s2-r1" data-words="Another state, at (0.866, 0, 0.5), is carried to height 0.866.">Another state, at (0.866, 0, 0.5), is carried to height 0.866.</b> <span id="t7s2-r2" data-words="Its x before H became its height after H, so the plain reading gives +1 with chance (1 + x) ÷ 2 = 0.933.">Its x before H became its height after H, so the plain reading gives +1 with chance (1 + x) ÷ 2 = 0.933.</span></li></ol>
+</figure>
+<h2>Step 3 · Multiply out |α + β|²</h2>
+<p>Use z*z = |z|² with z = α + β. The flip of a sum is the sum of the flips, and the flip of α*β is αβ*. A number plus its flip is twice its real part, since (a + bi) + (a − bi) = 2a. We write Re for the real part.</p>
+<div class="slip"><span>|<i>α</i> + <i>β</i>|<sup>2</sup> = (<i>α</i>* + <i>β</i>*)(<i>α</i> + <i>β</i>) = |<i>α</i>|<sup>2</sup> + |<i>β</i>|<sup>2</sup> + <i>α</i>*<i>β</i> + <i>αβ</i>*</span></div>
+<div class="slip odd" id="r-3"><span>|<i>α</i> + <i>β</i>|<sup>2</sup> = 1 + 2 Re(<i>α</i>*<i>β</i>),&nbsp;&nbsp; |<i>α</i> − <i>β</i>|<sup>2</sup> = 1 − 2 Re(<i>α</i>*<i>β</i>)</span><b>(3)</b></div>
+<p class="chk"><b>Check with numbers.</b> α = 0.6, β = 0.8: |1.4|² = 1.96 and 1 + 2 × 0.48 = 1.96 ✔ |−0.2|² = 0.04 and 1 − 0.96 = 0.04 ✔</p>
+<h2>Step 4 · The average along X</h2>
+<p>Put (2) and (3) into (1).</p>
+<div class="slip" id="r-4"><span>⟨X⟩ = <span class="fr"><span>1 + 2 Re(<i>α</i>*<i>β</i>)</span><span>2</span></span> − <span class="fr"><span>1 − 2 Re(<i>α</i>*<i>β</i>)</span><span>2</span></span> = 2 Re(<i>α</i>*<i>β</i>)</span><b>(4)</b></div>
+<p class="chk"><b>Check with numbers.</b> 0.6|0⟩ + 0.8|1⟩: ⟨X⟩ = 2 × 0.48 = 0.96, the x of its point (0.96, 0, −0.28) ✔</p>
+<h2>Step 5 · The same as sin θ cos φ</h2>
+<p>In the standard form, α*β = cos(θ/2) sin(θ/2) e<sup>iφ</sup>. The imaginary part of e<sup>iθ/2</sup> × e<sup>iθ/2</sup> = e<sup>iθ</sup>, multiplied out as in the last topic's step 3, gives 2 sin(θ/2) cos(θ/2) = sin θ. So 2α*β = sin θ e<sup>iφ</sup> = sin θ cos φ + i sin θ sin φ.</p>
+<div class="slip odd" id="r-5"><span>⟨X⟩ = 2 Re(<i>α</i>*<i>β</i>) = sin <i>θ</i> cos <i>φ</i> = <i>x</i></span><b>(5)</b></div>
+<p class="chk"><b>Check with numbers.</b> θ = 60°, φ = 0°: sin 60° × 1 = 0.866. Directly: 2 × 0.866 × 0.5 = 0.866 ✔</p>
+<h2>Step 6 · Reading along Y</h2>
+<p>S† first multiplies β by −i, so the X average of the new state is 2 Re(α* × (−iβ)) = 2 Re(−i α*β). For w = a + bi, −i w = b − ai, whose real part is b, the imaginary part of w. We write Im for the imaginary part.</p>
+<div class="slip" id="r-6"><span>⟨Y⟩ = 2 Im(<i>α</i>*<i>β</i>) = sin <i>θ</i> sin <i>φ</i> = <i>y</i></span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> |+<i>i</i>⟩: α*β = 0.7071 × 0.7071<i>i</i> = 0.5<i>i</i>, so ⟨Y⟩ = 2 × 0.5 = 1. It reads +1 along Y every time ✔</p>
+<h2>Step 7 · The chance of +1 along an axis</h2>
+<p>Along any of the three axes, P(+) + P(−) = 1 and P(+) − P(−) is the coordinate. Adding and halving, as in the last topic, gives:</p>
+<div class="slip odd" id="r-7"><span><i>P</i>(+ along X) = <span class="fr"><span>1 + <i>x</i></span><span>2</span></span>,&nbsp;&nbsp; <i>P</i>(+ along Y) = <span class="fr"><span>1 + <i>y</i></span><span>2</span></span>,&nbsp;&nbsp; <i>P</i>(+ along Z) = <span class="fr"><span>1 + <i>z</i></span><span>2</span></span></span><b>(7)</b></div>
+<p class="chk"><b>Check with numbers.</b> θ = 60°, φ = 0°: x = 0.866, so P(+ along X) = 1.866 ÷ 2 = 0.933, the value the line topic found after H ✔</p>
+<h2>Step 8 · The three averages are on the sphere</h2>
+<p>(Re w)² + (Im w)² = |w|², and |α*β| = |α| |β|. So ⟨X⟩² + ⟨Y⟩² = 4|α|²|β|². Add ⟨Z⟩² and use |α|² + |β|² = 1.</p>
+<div class="slip"><span>⟨X⟩<sup>2</sup> + ⟨Y⟩<sup>2</sup> + ⟨Z⟩<sup>2</sup> = 4|<i>α</i>|<sup>2</sup>|<i>β</i>|<sup>2</sup> + |<i>α</i>|<sup>4</sup> − 2|<i>α</i>|<sup>2</sup>|<i>β</i>|<sup>2</sup> + |<i>β</i>|<sup>4</sup></span></div>
+<div class="slip odd" id="r-8"><span>⟨X⟩<sup>2</sup> + ⟨Y⟩<sup>2</sup> + ⟨Z⟩<sup>2</sup> = (|<i>α</i>|<sup>2</sup> + |<i>β</i>|<sup>2</sup>)<sup>2</sup> = 1</span><b>(8)</b></div>
+<p class="chk"><b>Check with numbers.</b> 0.6|0⟩ + 0.8|1⟩: 0.96² + 0² + (−0.28)² = 0.9216 + 0.0784 = 1 ✔</p>
+<h2>Step 9 · The six named states are certain readings</h2>
+<p>A coordinate of +1 means the reading along that axis gives +1 every time, and −1 means −1 every time. So each opposite pair of named states is one axis's two certain results.</p>
+<div class="slip" id="r-9"><span>Z: |0⟩ → +1, |1⟩ → −1;&nbsp;&nbsp; X: |+⟩ → +1, |−⟩ → −1;&nbsp;&nbsp; Y: |+<i>i</i>⟩ → +1, |−<i>i</i>⟩ → −1</span><b>(9)</b></div>
+<p class="chk"><b>Check with numbers.</b> |−⟩: α*β = 0.7071 × (−0.7071) = −0.5, so ⟨X⟩ = −1 ✔ |−<i>i</i>⟩: α*β = −0.5<i>i</i>, so ⟨Y⟩ = −1 ✔</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result"><p class="label">Result</p>
+<div class="slip odd big"><span>(<i>x</i>, <i>y</i>, <i>z</i>) = (⟨X⟩, ⟨Y⟩, ⟨Z⟩) = (2 Re <i>α</i>*<i>β</i>, 2 Im <i>α</i>*<i>β</i>, |<i>α</i>|² − |<i>β</i>|²)</span></div>
+<p>Each coordinate of a state's point is the average of ±1 readings along that axis: Z is the plain reading, X is H then a reading, and Y is S† then H then a reading. The chance of +1 along an axis is (1 + coordinate) ÷ 2, and the three averages squared always add up to 1.</p>
+<p class="label">Rules to cite</p>
+<ul>
+<li>(1) Average · <span class="m">⟨·⟩ = <i>P</i>(+) − <i>P</i>(−)</span></li>
+<li>(4) and (5) Along X · <span class="m">⟨X⟩ = 2 Re(<i>α</i>*<i>β</i>) = sin <i>θ</i> cos <i>φ</i></span></li>
+<li>(6) Along Y · <span class="m">⟨Y⟩ = 2 Im(<i>α</i>*<i>β</i>) = sin <i>θ</i> sin <i>φ</i></span></li>
+<li>(7) Chance of +1 · <span class="m">(1 + coordinate) ÷ 2</span></li>
+<li>(8) On the sphere · <span class="m">⟨X⟩² + ⟨Y⟩² + ⟨Z⟩² = 1</span></li>
+</ul>
+</aside>

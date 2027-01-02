@@ -1,0 +1,39 @@
+---
+title: Where quantum computers help, and the myths
+mark: 2
+stamp: Step 2 of 49
+group: Part 1 · The big picture
+room: qc101/fig-2
+---
+
+<p class="core"><b class="label">Core idea</b>Quantum computers are expected to win big on a few kinds of problems: simulating molecules and materials, and breaking some of today's encryption. They give a smaller gain on searching. They aren't faster at everyday jobs, and they don't work by trying every answer at once.</p>
+<div class="prose">
+<p><strong>Simulating nature.</strong> Molecules and materials follow quantum rules, so a machine that follows the same rules is a natural way to imitate them. This was the original reason to build quantum computers, and it could matter for chemistry, batteries, fertilizers and medicines.</p>
+<p><strong>Factoring.</strong> In 1994 Peter Shor showed that a large enough, error-free quantum computer could find the prime factors of huge numbers fast. Much of today's internet encryption, such as RSA, relies on this being slow. The best known ordinary methods take time that grows almost exponentially with the size of the number, while Shor's algorithm takes time that grows only like a small power of it.</p>
+<p><strong>Searching.</strong> Grover's algorithm finds a marked item among N unsorted items in about √N steps instead of about N. That's a square-root speedup: real, but much smaller than Shor's. For optimization and machine learning, useful speedups are still being researched and aren't proven.</p>
+<p>Now the myths. A quantum computer does <em>not</em> read out every answer at once: measuring gives one random answer. It will <em>not</em> replace ordinary computers, which stay faster and cheaper for almost everything. It's <em>not</em> expected to solve the hardest puzzle-type problems quickly. And it's <em>not</em> breaking encryption today: that needs a large machine that corrects its own errors, which nobody has yet built.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">If Grover is only a square-root speedup, why does anyone care?</p><p>For a million items, √N is a thousand, which is a big saving on paper. In practice the extra cost of correcting errors on a quantum computer may eat much of that gain, and researchers argue about where the break-even point lies.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is my encrypted data at risk now?</p><p>Not from today's machines. The worry is that someone could record encrypted data now and decrypt it years later, which is called "harvest now, decrypt later". That's why the US standards agency NIST published its first post-quantum encryption standards in August 2024, and companies have started switching.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Is it proven that quantum computers are faster at factoring?</p><p>No. Shor's algorithm is far faster than the best <em>known</em> ordinary method, but nobody has proved that no faster ordinary method exists. Proven gaps do exist for "black box" problems (steps <a href="concepts-35.html">41</a> to <a href="concepts-38.html">44</a>), where you count how many questions an algorithm has to ask.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>To find one marked item among a million, guessing takes 500,000 tries on average, while Grover's algorithm needs about 785 rounds. A 2025 estimate by Craig Gidney put breaking 2,048-bit RSA at under a million noisy qubits running for under a week, far beyond any machine that exists today.</p></aside>
+<figure data-drawing="fig-2" data-scene="room" id="fig-2"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="view" data-label="Pairs of 3D bars for list sizes from 10 to a million. The red bar in each pair is the average number of guesses an ordinary search needs, the blue bar is the number of rounds Grover's algorithm needs. Heights use a log scale." id="f2-s"></div></div></div></div></div><div class="ctrl">
+
+
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>Start with small lists.</li><li>N = 10: guessing needs about 5 tries, Grover about 2 rounds.</li><li>N = 100: guessing needs about 50 tries, Grover about 8 rounds.</li><li>N = 1,000: guessing needs about 500 tries, Grover about 25 rounds.</li><li>N = 10,000: guessing needs about 5,000 tries, Grover about 79 rounds.</li><li>N = 100,000: guessing needs about 50,000 tries, Grover about 248 rounds.</li><li>N = 1,000,000: guessing needs about 500,000 tries, Grover about 785 rounds.</li><li>Each wall line is ten times the one below. The gap between red and blue keeps widening.</li><li>Worked example: a list of one million items.</li><li>Guessing finds the marked item halfway through on average: 1,000,000 ÷ 2 = 500,000 tries.</li><li>Grover needs about 0.785 × √1,000,000 = 0.785 × 1,000 ≈ 785 rounds.</li><li>That is about 640 times fewer steps, but each quantum round costs far more time than one guess.</li></ol><p class="drag-hint">Drag the scene to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> Each pair of bars is one list size, from 10 items up to a million. Red is ordinary guessing, about N ÷ 2 tries on average. Blue is Grover's algorithm, about 0.785 × √N rounds. The heights use a log scale, so each line on the back wall is ten times the one below it, and the gap between red and blue keeps widening as the list grows.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Search a list of N = 1,000,000 items for the one that's marked.</p>
+<ol>
+<li>Ordinary guessing finds it, on average, halfway through: <span class="eq">1,000,000 ÷ 2 = 500,000 tries</span></li>
+<li>Grover's algorithm needs about 0.785 × √N rounds. The square root of a million is 1,000, so <span class="eq">0.785 × 1,000 ≈ 785 rounds</span></li>
+<li>That's about 640 times fewer steps. The catch: every quantum round costs far more time than one ordinary guess, which is why a square-root speedup only pays off for very large problems.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>For a list of 10,000 items, about how many tries does guessing need on average, and about how many rounds does Grover need?</p><details><summary class="tag">Show answer</summary><p>Guessing: 10,000 ÷ 2 = 5,000. Grover: √10,000 = 100, and 0.785 × 100 ≈ 79 rounds.</p></details></li>
+<li><p>True or false: a quantum computer gives you every answer of a search at once.</p><details><summary class="tag">Show answer</summary><p>False. A measurement gives one answer. Grover's algorithm works by making the marked answer very likely before you measure.</p></details></li>
+</ol>
+</div>

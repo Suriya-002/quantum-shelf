@@ -1,0 +1,122 @@
+---
+title: Deriving the plus-sign form from the minus-sign form
+lesson: The plus-sign form, as D-Wave writes it
+drawings: ising/kit ising/i5
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip odd big"><span><i>E</i>′(<i>s</i>) = <span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i></span></span><i>h</i>′<sub><i>i</i></sub><i>s</i><sub><i>i</i></sub> + <span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i>&lt;<i>j</i></span></span><i>J</i>′<sub><i>ij</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub></span></div>
+<div class="slip"><span>= <i>E</i>(<i>s</i>) = −<span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i>&lt;<i>j</i></span></span><i>J</i><sub><i>ij</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub> − <span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i></span></span><i>h</i><sub><i>i</i></sub><i>s</i><sub><i>i</i></sub></span></div>
+<div class="slip odd"><span>for every state, when &nbsp;<i>J</i>′<sub><i>ij</i></sub> = −<i>J</i><sub><i>ij</i></sub> &nbsp;and&nbsp; <i>h</i>′<sub><i>i</i></sub> = −<i>h</i><sub><i>i</i></sub></span></div>
+<p class="label">On the board</p>
+<p>We start from the minus-sign energy of Lesson I3 and two facts about signs from school. Every step makes one small move, and every step gets a check with numbers.</p>
+<h2>Step 1 · Taking away is the same as adding a negative</h2>
+<p>Taking away 5 and adding −5 land you on the same number. On a number line both moves walk 5 steps to the left.</p>
+<div class="slip" id="r-1"><span><i>a</i> − <i>b</i> = <i>a</i> + (−<i>b</i>)</span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> 7 − 5 = 2 and 7 + (−5) = 2 ✔</p>
+<h2>Step 2 · A minus sign in front of a product can sit on any one factor</h2>
+<p>The numbers we multiply together are called factors. A minus sign in front of a product means "multiply the whole answer by −1". That flips the sign of the answer once. It makes no difference which factor takes the flip, because the answer comes out the same.</p>
+<div class="slip odd" id="r-2"><span>−(<i>a</i> × <i>b</i>) = (−<i>a</i>) × <i>b</i></span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> −(2 × 3) = −6 and (−2) × 3 = −6 ✔ With a negative factor, −(2 × (−1)) = −(−2) = 2 and (−2) × (−1) = 2 ✔</p>
+<h2>Step 3 · Start from the minus-sign form</h2>
+<p>This is the energy from Lesson I3. Σ means "add up over every…". Under the first Σ, i &lt; j means every pair of spins once. The minus sign in front of the J sum makes agreeing pairs low when J is positive (Lesson I1). The minus sign in front of the h sum makes a spin low when it points the way a positive h pulls it, which is up (Lesson I2).</p>
+<div class="slip" id="r-3"><span><i>E</i>(<i>s</i>) = −<span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i>&lt;<i>j</i></span></span><i>J</i><sub><i>ij</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub> − <span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i></span></span><i>h</i><sub><i>i</i></sub><i>s</i><sub><i>i</i></sub></span><b>(3)</b></div>
+<p class="chk"><b>Check with numbers.</b> Two spins with J₁₂ = 1 and no fields. Agreeing gives −(1)(+1)(+1) = −1 and disagreeing gives −(1)(+1)(−1) = +1, so agreeing is lower ✔</p>
+<h2>Step 4 · Take the minus sign inside the sum</h2>
+<p>The minus sign in front of the J sum takes away the whole sum. Taking away a total is the same as taking away each of its parts, one at a time. With 3 spins the pairs are (1, 2), (1, 3), (2, 3), so we can write it out in full.</p>
+<div class="slip odd"><span>−(<i>J</i><sub>12</sub><i>s</i><sub>1</sub><i>s</i><sub>2</sub> + <i>J</i><sub>13</sub><i>s</i><sub>1</sub><i>s</i><sub>3</sub> + <i>J</i><sub>23</sub><i>s</i><sub>2</sub><i>s</i><sub>3</sub>)</span></div>
+<div class="slip" id="r-4"><span>= −<i>J</i><sub>12</sub><i>s</i><sub>1</sub><i>s</i><sub>2</sub> − <i>J</i><sub>13</sub><i>s</i><sub>1</sub><i>s</i><sub>3</sub> − <i>J</i><sub>23</sub><i>s</i><sub>2</sub><i>s</i><sub>3</sub></span><b>(4)</b></div>
+<p>For any number of spins, the same move reads like this.</p>
+<div class="slip odd" id="r-5"><span>−<span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i>&lt;<i>j</i></span></span><i>J</i><sub><i>ij</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub> = <span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i>&lt;<i>j</i></span></span><span class="br">(</span>−<i>J</i><sub><i>ij</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub><span class="br">)</span></span><b>(5)</b></div>
+<p class="chk"><b>Check with numbers.</b> −(2 + 3) = −5 and (−2) + (−3) = −5 ✔</p>
+<h2>Step 5 · Move each minus sign onto its J</h2>
+<p>Each pair's term now has its own minus sign in front. By (2) that minus sign can sit on the number J instead. Watch it hop in the picture.</p>
+<div class="slip" id="r-6"><span>−<i>J</i><sub><i>ij</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub> = (−<i>J</i><sub><i>ij</i></sub>)<i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub></span><b>(6)</b></div>
+<figure data-drawing="fig-I5-s5" id="fig-I5-s5"><p class="fig-tag">Picture for steps 5 and 6</p>
+<svg viewBox="0 0 680 230" role="img" aria-label="The term minus J12 s1 s2 with J12 equal to 2. The minus sign hops into a bracket around J12, the bracket is named J prime 12, which is minus 2, and a check on two states shows both ways give the same numbers."><g id="I5s5-g"></g></svg><div class="live"><b id="I5s5-r1"></b> <span id="I5s5-r2"></span> </div>
+<ol class="script" hidden><li><b>One pair’s term in the minus-sign form, with J₁₂ = 2.</b> The minus sign stands in front, outside the number J₁₂.</li><li><b>The minus sign hops onto J₁₂.</b> By rule (2), −(a × b) = (−a) × b, so the minus sign can sit on any one factor.</li><li><b>The bracket gets its own name, J′₁₂.</b> J′₁₂ = −J₁₂ = −2, so the term is now J′₁₂s₁s₂ with nothing in front.</li><li><b>Check on two states.</b> Both ways give −2 for ↑↑ and +2 for ↑↓ ✔ The value never changed.</li></ol>
+</figure>
+<p class="chk"><b>Check with numbers.</b> J₁₂ = 2 with both spins up gives −(2)(+1)(+1) = −2 and (−2)(+1)(+1) = −2 ✔</p>
+<h2>Step 6 · Give the new number its own name</h2>
+<p>We call the number in the bracket J′<sub>ij</sub>, said "J prime i j". The little mark ′ says it belongs to the plus-sign form. It keeps the size of J and has the opposite sign.</p>
+<div class="slip odd" id="r-7"><span><i>J</i>′<sub><i>ij</i></sub> = −<i>J</i><sub><i>ij</i></sub></span><b>(7)</b></div>
+<p>Put this name into (6).</p>
+<div class="slip" id="r-8"><span>−<i>J</i><sub><i>ij</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub> = <i>J</i>′<sub><i>ij</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub></span><b>(8)</b></div>
+<p class="chk"><b>Check with numbers.</b> J₁₂ = 2 gives J′₁₂ = −2, and J₁₂ = −1.5 gives J′₁₂ = 1.5. In state ↑↓ with J₁₂ = 2, −(2)(+1)(−1) = +2 and (−2)(+1)(−1) = +2 ✔</p>
+<h2>Step 7 · The same moves for the fields</h2>
+<p>The h sum has a minus sign in front too. Take it inside the sum as in step 4, move it onto each h as in step 5, and name the result h′<sub>i</sub> as in step 6.</p>
+<div class="slip odd" id="r-9"><span>−<span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i></span></span><i>h</i><sub><i>i</i></sub><i>s</i><sub><i>i</i></sub> = <span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i></span></span>(−<i>h</i><sub><i>i</i></sub>)<i>s</i><sub><i>i</i></sub> = <span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i></span></span><i>h</i>′<sub><i>i</i></sub><i>s</i><sub><i>i</i></sub></span><b>(9)</b></div>
+<div class="slip" id="r-10"><span><i>h</i>′<sub><i>i</i></sub> = −<i>h</i><sub><i>i</i></sub></span><b>(10)</b></div>
+<p class="chk"><b>Check with numbers.</b> h₁ = 0.5 with spin 1 up gives −(0.5)(+1) = −0.5, and h′₁ = −0.5 gives (−0.5)(+1) = −0.5 ✔</p>
+<h2>Step 8 · Put the pieces back together</h2>
+<p>Put (5) with (8) in place of the pair part of (3), and (9) in place of its field part. Adding gives the same total in any order, so we write the field sum first, the way D-Wave does. We call the result E′(s) to show it is written with the primed numbers.</p>
+<div class="slip odd big" id="r-11"><span><i>E</i>′(<i>s</i>) = <span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i></span></span><i>h</i>′<sub><i>i</i></sub><i>s</i><sub><i>i</i></sub> + <span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i>&lt;<i>j</i></span></span><i>J</i>′<sub><i>ij</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub></span><b>(11)</b></div>
+<p>Every move from (3) to (11) kept the value the same, so the two energies agree for every state.</p>
+<div class="slip" id="r-12"><span><i>E</i>′(<i>s</i>) = <i>E</i>(<i>s</i>) &nbsp;for every state <i>s</i></span><b>(12)</b></div>
+<div class="slip odd"><span>when &nbsp;<i>J</i>′<sub><i>ij</i></sub> = −<i>J</i><sub><i>ij</i></sub> &nbsp;and&nbsp; <i>h</i>′<sub><i>i</i></sub> = −<i>h</i><sub><i>i</i></sub></span></div>
+<p class="chk"><b>Check with numbers.</b> Take J₁₂ = 1, h₁ = 2, h₂ = 0 in state (−1, +1). Minus-sign form, E = −(1)(−1)(+1) − (2)(−1) − (0)(+1) = 1 + 2 = 3. Plus-sign form with J′₁₂ = −1, h′₁ = −2, h′₂ = 0 gives E′ = (−2)(−1) + (0)(+1) + (−1)(−1)(+1) = 2 + 1 = 3 ✔</p>
+<h2>Step 9 · What each sign means in each form</h2>
+<p>In the plus-sign form nothing stands in front of the sums, so each number's own sign is in charge. An agreeing pair adds J′<sub>ij</sub> × (+1) = J′<sub>ij</sub>, which is low when J′<sub>ij</sub> is negative. A spin pointing up adds h′<sub>i</sub> × (+1) = h′<sub>i</sub>, which is low when h′<sub>i</sub> is negative. So every meaning keeps its place in the table, and only the sign flips.</p>
+<ul>
+<li>A pair that likes to agree has J &gt; 0 in the minus-sign form and J′ &lt; 0 in the plus-sign form.</li>
+<li>A pair that likes to disagree has J &lt; 0 in the minus-sign form and J′ &gt; 0 in the plus-sign form.</li>
+<li>A spin that likes up has h &gt; 0 in the minus-sign form and h′ &lt; 0 in the plus-sign form.</li>
+<li>A spin that likes down has h &lt; 0 in the minus-sign form and h′ &gt; 0 in the plus-sign form.</li>
+</ul>
+<div class="slip" id="r-13"><span>in the plus-sign form, &nbsp;<i>J</i>′<sub><i>ij</i></sub> &lt; 0 &nbsp;means&nbsp; "likes to agree"</span><b>(13)</b></div>
+<div class="slip odd"><span>and &nbsp;<i>h</i>′<sub><i>i</i></sub> &lt; 0 &nbsp;means&nbsp; "likes up"</span></div>
+<figure data-drawing="fig-I5-s9" id="fig-I5-s9"><p class="fig-tag">Picture for step 9</p>
+<svg viewBox="0 0 680 250" role="img" aria-label="A table of four meanings, likes to agree, likes to disagree, likes up and likes down. The minus-sign column shows J greater than 0, J less than 0, h greater than 0 and h less than 0. One row at a time, each sign is flipped into the plus-sign column, with the term that shows why."><g id="I5s9-g"></g></svg><div class="live"><b id="I5s9-r1"></b> <span id="I5s9-r2"></span> </div>
+<ol class="script" hidden><li><b>The minus-sign column, from Lessons I1 and I2.</b> J &gt; 0 likes to agree and h &gt; 0 likes up, because of the minus signs in front of the sums.</li><li><b>Likes to agree. J &gt; 0 becomes J′ &lt; 0.</b> In the plus-sign form an agreeing pair adds J′ × (+1) = J′, which is low only when J′ is negative.</li><li><b>Likes to disagree. J &lt; 0 becomes J′ &gt; 0.</b> A disagreeing pair adds J′ × (−1) = −J′, which is low only when J′ is positive.</li><li><b>Likes up. h &gt; 0 becomes h′ &lt; 0.</b> A spin pointing up adds h′ × (+1) = h′, which is low only when h′ is negative.</li><li><b>Likes down. h &lt; 0 becomes h′ &gt; 0.</b> A spin pointing down adds h′ × (−1) = −h′, which is low only when h′ is positive.</li><li><b>Same meanings, opposite signs.</b> Each row keeps its meaning, and only the sign of the number flips, because J′ = −J and h′ = −h.</li></ol>
+</figure>
+<p class="chk"><b>Check with numbers.</b> J′₁₂ = −2 gives an agreeing pair (−2)(+1) = −2 and a disagreeing pair (−2)(−1) = +2. Agreeing is lower, so this negative J′ likes to agree ✔</p>
+<h2>Step 10 · What D-Wave's own pages say</h2>
+<p>D-Wave's page <a href="https://docs.dwavequantum.com/en/latest/quantum_research/qubo_ising.html" rel="noopener" target="_blank">QUBOs and Ising Models</a> writes the energy with plus signs. It names the numbers h and J with no prime, because on its pages the plus-sign form is the only one. Its pair sum runs over every j bigger than i, which is the same list of pairs as i &lt; j.</p>
+<div class="slip"><span>D-Wave writes &nbsp;E(<b>s</b>) = <span class="op"><span class="hi"><i>N</i></span><span class="s">Σ</span><span class="lo"><i>i</i>=1</span></span><i>h</i><sub><i>i</i></sub><i>s</i><sub><i>i</i></sub> + <span class="op"><span class="hi"><i>N</i></span><span class="s">Σ</span><span class="lo"><i>i</i>=1</span></span><span class="op"><span class="hi"><i>N</i></span><span class="s">Σ</span><span class="lo"><i>j</i>=<i>i</i>+1</span></span><i>J</i><sub><i>i</i>,<i>j</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub></span></div>
+<p>D-Wave's list of <a href="https://docs.dwavequantum.com/en/latest/shared/parameters.html" rel="noopener" target="_blank">solver settings</a> says "J &lt; 0: Ferromagnetic coupling; coupled qubits tend to be in the same state, (1,1) or (−1,−1)." A qubit is the part of D-Wave's chip that plays one spin, and ferromagnetic is the physics word for "likes to agree". D-Wave calls each h a bias. For the fields it says "returned states of the problem's variables tend toward the opposite sign of their biases", so an h of −1 makes +1 more likely. Their J and h are what this page calls J′ and h′, so both sentences match (13).</p>
+<p class="chk"><b>Check with numbers.</b> In D-Wave's form put J = 1 (our J′₁₂ = 1) with both spins up, (1)(+1)(+1) = +1, and with the spins opposite, (1)(+1)(−1) = −1. Opposite is lower, so a positive J likes to disagree there, which matches their line "J &gt; 0: Antiferromagnetic coupling" ✔</p>
+<h2>Step 11 · How to tell which form a book or program uses</h2>
+<p>Books and programs write a plain J in both forms, so look at the sign in front of the J sum. A minus sign there means the minus-sign form, so their J is our J, and a positive J likes to agree. A plus sign there, or a J sum written first with no sign at all, means the plus-sign form, so their J is our J′, and a negative J′ likes to agree. If you can't find the formula, test the program with one pair. Give it J = 1, no fields, and both spins up. The minus-sign form gives −1 and the plus-sign form gives +1.</p>
+<div class="slip odd" id="r-14"><span>−Σ <i>J s s</i> &nbsp;means&nbsp; our <i>J</i>, &nbsp;<i>J</i> &gt; 0 likes to agree</span><b>(14)</b></div>
+<div class="slip"><span>+Σ <i>J s s</i> &nbsp;means&nbsp; our <i>J</i>′, &nbsp;<i>J</i>′ &lt; 0 likes to agree</span></div>
+<figure data-drawing="fig-I5-s11" id="fig-I5-s11"><p class="fig-tag">Picture for step 11</p>
+<svg viewBox="0 0 680 236" role="img" aria-label="Three cards. A physics book's formula with the minus sign in front of the J sum circled. D-Wave's formula with the plus sign in front of the J sum circled. A test with one pair, J equal to 1 and both spins up, which gives minus 1 in the minus-sign form and plus 1 in the plus-sign form."><g id="I5s11-g"></g></svg><div class="live"><b id="I5s11-r1"></b> <span id="I5s11-r2"></span> </div>
+<ol class="script" hidden><li><b>A physics book has a minus sign in front of the J sum.</b> So it is the minus-sign form. Its J is our J, and a positive J likes to agree.</li><li><b>D-Wave’s pages have a plus sign in front of the J sum.</b> So it is the plus-sign form. Its J is our J′, and a negative J′ likes to agree.</li><li><b>No formula in sight? Test one pair.</b> With J = 1 and both spins up, the minus-sign form gives −1 and the plus-sign form gives +1. dimod returns 1.0, so dimod uses the plus-sign form.</li></ol>
+</figure>
+<p class="chk"><b>Check with numbers.</b> D-Wave's Python library dimod has a function <code>ising_energy</code>. Asked for both spins up with J₁₂ = 1 and no fields, <code>dimod.ising_energy({1: 1, 2: 1}, {}, {(1, 2):1})</code> returns 1.0. That is +1, so dimod uses the plus-sign form ✔</p>
+<h2>Step 12 · The counting-twice trap</h2>
+<p>Some books add over every i ≠ j instead of every i &lt; j. The sign ≠ means "is not equal to", so i ≠ j takes every i and every j that differ. That list has each pair twice, once as (1, 2) and again as (2, 1). The two copies are equal, because J₂₁ = J₁₂ and s₂s₁ = s₁s₂. So the i ≠ j sum is exactly twice the i &lt; j sum.</p>
+<div class="slip odd" id="r-15"><span><span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i>≠<i>j</i></span></span><i>J</i><sub><i>ij</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub> = 2 <span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i>&lt;<i>j</i></span></span><i>J</i><sub><i>ij</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub></span><b>(15)</b></div>
+<p>Those books put ½ in front to undo the doubling. Multiply both sides of (15) by −½. On the right, −½ × 2 = −1.</p>
+<div class="slip" id="r-16"><span>−<span class="fr"><span>1</span><span>2</span></span><span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i>≠<i>j</i></span></span><i>J</i><sub><i>ij</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub> = −<span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i>&lt;<i>j</i></span></span><i>J</i><sub><i>ij</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub></span><b>(16)</b></div>
+<p>The same holds in the plus-sign form with J′ and a plus sign. Programs can fall into this trap too. If you give dimod the same pair twice, as (1, 2) and as (2, 1), it adds the two numbers, so that pair counts twice.</p>
+<figure data-drawing="fig-I5-s12" id="fig-I5-s12"><p class="fig-tag">Picture for step 12</p>
+<svg viewBox="0 0 680 262" role="img" aria-label="A 3 by 3 grid of boxes, one for each choice of i and j from 1 to 3. The diagonal boxes, where i equals j, are crossed out. The three boxes above the diagonal are the pairs with i less than j, and the three below are mirror copies of them, so the i not equal to j list counts every pair twice."><g id="I5s12-g"></g></svg><div class="live"><b id="I5s12-r1"></b> <span id="I5s12-r2"></span> </div>
+<ol class="script" hidden><li><b>With 3 spins, i and j can each be 1, 2 or 3.</b> That makes 3 × 3 = 9 boxes, one for each choice of i and j.</li><li><b>Cross out the diagonal, where i = j.</b> A spin is never paired with itself, so the boxes (1, 1), (2, 2), (3, 3) hold no pair.</li><li><b>The boxes above the diagonal have i &lt; j.</b> These are the 3 pairs (1, 2), (1, 3), (2, 3), each once. This is the list for the i &lt; j sum.</li><li><b>The boxes below are mirror copies.</b> The box (2, 1) holds J₂₁s₂s₁, which equals J₁₂s₁s₂ because J₂₁ = J₁₂ and s₂s₁ = s₁s₂. Same color, same term.</li><li><b>So the i ≠ j list counts every pair twice.</b> The i ≠ j sum has 6 terms, twice the 3 of the i &lt; j sum, so ½ of the i ≠ j sum equals the i &lt; j sum.</li></ol>
+</figure>
+<p class="chk"><b>Check with numbers.</b> With 3 spins the i ≠ j list has 3 × 2 = 6 entries and the i &lt; j list has 3. 6 = 2 × 3 ✔ Worked example 3 does the whole sum with numbers.</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip big"><span><i>E</i>′(<i>s</i>) = <span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i></span></span><i>h</i>′<sub><i>i</i></sub><i>s</i><sub><i>i</i></sub> + <span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i>&lt;<i>j</i></span></span><i>J</i>′<sub><i>ij</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub> = <i>E</i>(<i>s</i>)</span></div>
+<div class="slip odd"><span><i>J</i>′<sub><i>ij</i></sub> = −<i>J</i><sub><i>ij</i></sub>,&nbsp;&nbsp; <i>h</i>′<sub><i>i</i></sub> = −<i>h</i><sub><i>i</i></sub></span></div>
+<p><b>(11), (12) The plus-sign form.</b> It gives the same energy as the minus-sign form (3) for every state, so both forms have the same best state.</p>
+<p><b>(7), (10) The sign flip.</b> Each primed number has the same size as its unprimed partner and the opposite sign.</p>
+<p><b>(13) The meaning rule.</b> In the plus-sign form J′ &lt; 0 likes to agree and h′ &lt; 0 likes up. In the minus-sign form J &gt; 0 likes to agree and h &gt; 0 likes up.</p>
+<p><b>(14) The sign test.</b> Look at the sign in front of the J sum, or test one pair with J = 1 and both spins up, which gives −1 in the minus-sign form and +1 in the plus-sign form.</p>
+<p><b>(16) The counting-twice rule.</b> A sum over every i ≠ j counts each pair twice, so −½Σ<sub>i≠j</sub> J<sub>ij</sub>s<sub>i</sub>s<sub>j</sub> equals −Σ<sub>i&lt;j</sub> J<sub>ij</sub>s<sub>i</sub>s<sub>j</sub>.</p>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>E</i>(<i>s</i>)</td><td>energy of the state s, minus-sign form</td><td>energy units</td></tr>
+<tr><td><i>E</i>′(<i>s</i>)</td><td>the same energy, written in the plus-sign form</td><td>energy units</td></tr>
+<tr><td><i>s</i><sub><i>i</i></sub></td><td>spin i, +1 for up and −1 for down</td><td>none</td></tr>
+<tr><td><i>J</i><sub><i>ij</i></sub></td><td>coupling of spins i and j in the minus-sign form, &gt; 0 likes to agree</td><td>energy units</td></tr>
+<tr><td><i>J</i>′<sub><i>ij</i></sub></td><td>coupling in the plus-sign form, equal to −J<sub>ij</sub>, &lt; 0 likes to agree</td><td>energy units</td></tr>
+<tr><td><i>h</i><sub><i>i</i></sub></td><td>field on spin i in the minus-sign form, &gt; 0 likes up</td><td>energy units</td></tr>
+<tr><td><i>h</i>′<sub><i>i</i></sub></td><td>field in the plus-sign form, equal to −h<sub>i</sub>, &lt; 0 likes up</td><td>energy units</td></tr>
+<tr><td>Σ<sub><i>i</i>&lt;<i>j</i></sub></td><td>add over every pair once</td><td>none</td></tr>
+<tr><td>Σ<sub><i>i</i>≠<i>j</i></sub></td><td>add over every i and j that differ, so each pair twice</td><td>none</td></tr>
+</tbody>
+</table></div>
+</aside>

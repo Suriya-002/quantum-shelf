@@ -1,0 +1,47 @@
+---
+title: Planck's average energy
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A wave's rung is exactly as tall as one heat kick, hf = kT. What share of kT does it get on average?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>x = hf ÷ kT = 1.</li><li>Share = x ÷ (e<sup>x</sup> − 1) = 1 ÷ (2.718 − 1) = 1 ÷ 1.718 = 0.582.</li></ol><p><span class="gk">Answer</span> 0.582, about 58% of kT.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>Find x and the average energy of a 10 THz wave in a box at 300 K.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>hf = 6.626 × 10⁻³⁴ × 1.0 × 10¹³ = 6.626 × 10⁻²¹ J, and kT = 4.143 × 10⁻²¹ J.</li><li>x = 6.626 × 10⁻²¹ ÷ (4.143 × 10⁻²¹) = 1.60.</li><li>e<sup>1.60</sup> = 4.953, so e<sup>x</sup> − 1 = 3.953, and the share is 1.60 ÷ 3.953 = 0.405.</li><li>⟨E⟩ = 0.405 × 4.143 × 10⁻²¹ = 1.68 × 10⁻²¹ J.</li></ol><p><span class="gk">Answer</span> x = 1.60 and ⟨E⟩ = 1.68 × 10⁻²¹ J, a share of 0.405.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>For x = 0.05, first estimate the share using e<sup>x</sup> ≈ 1 + x. Then work it out exactly. How far off was the estimate?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>With e<sup>x</sup> − 1 ≈ x, the share is about x ÷ x = 1.</li><li>Exactly, e<sup>0.05</sup> = 1.05127, so e<sup>x</sup> − 1 = 0.05127.</li><li>Share = 0.05 ÷ 0.05127 = 0.975.</li><li>The estimate is 1 − 0.975 = 0.025 too high.</li></ol><p><span class="gk">Answer</span> The estimate gives 1 and the exact share is 0.975, so the estimate is about 2.5% high.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>For x = 10, estimate the share with the tall-rung rule x·e<sup>−x</sup>. Then work it out exactly.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>e<sup>−10</sup> = 0.0000454, so the estimate is 10 × 0.0000454 = 0.000454.</li><li>Exactly, e<sup>10</sup> = 22,026, so e<sup>x</sup> − 1 = 22,025 and the share is 10 ÷ 22,025 = 0.000454.</li></ol><p><span class="gk">Answer</span> Both give 0.000454. For tall rungs the rule is excellent.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>At 300 K, which frequency gets exactly half of kT? Show your guesses.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Half of kT means e<sup>x</sup> = 1 + 2x (<a href="maths-14.html#step-8">Step 8</a>).</li><li>x = 1.25 gives e<sup>x</sup> = 3.490 against 3.500, just too small. x = 1.26 gives 3.525 against 3.520, just too big. Then x = 1.256 gives 3.5113 against 3.512, just too small, and x = 1.257 gives 3.5149 against 3.514, just too big. So x = 1.256.</li><li>hf = 1.256 × kT, so f = 1.256 × kT ÷ h = 1.256 × 4.143 × 10⁻²¹ ÷ (6.626 × 10⁻³⁴) = 7.85 × 10¹² Hz.</li></ol><p><span class="gk">Answer</span> About 7.85 THz, in the far infrared.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>A wave's rungs don't change when the box gets hotter. So why does heating the box wake up high-frequency waves?
+        </p>
+<details><summary class="tag">Show solution</summary><p>The rung height hf stays the same, but the heat kicks, kT, grow with temperature. So x = hf ÷ kT gets smaller. Bigger kicks lift the wave to its upper rungs more often, and its share x ÷ (e<sup>x</sup> − 1) climbs toward 1. Example 3 shows a 30 THz wave going from 4% of kT at 300 K to 78% at 3,000 K.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>Planck's average energy, ⟨E⟩ = hf ÷ (e<sup>hf/kT</sup> − 1), is the ladder average with rungs hf apart.</li>
+<li>x = hf ÷ kT is the rung height measured in heat kicks.</li>
+<li>The share of kT is x ÷ (e<sup>x</sup> − 1). It is about 1 for small x, about x·e<sup>−x</sup> for big x, and ½ at x = 1.256.</li>
+<li>The half-share frequency, 1.256 × kT ÷ h, grows in step with T, so hotter boxes wake up higher frequencies.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Dropping the −1 in e<sup>x</sup> − 1. It matters a lot when x is small.</li>
+<li>Turning x upside down. It is hf ÷ kT, rung over kick.</li>
+<li>Leaving the frequency in THz. Change it to Hz first, since 1 THz = 10¹² Hz.</li>
+</ul>
+</aside>

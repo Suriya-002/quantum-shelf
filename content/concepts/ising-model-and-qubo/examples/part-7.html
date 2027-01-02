@@ -1,0 +1,52 @@
+---
+title: Turning Ising into QUBO, and back
+drawings: ising/kit ising/q2
+---
+
+<h2>Worked example 1 · One friendly pair</h2>
+<p class="given"><span class="gk">Given</span> two spins with J<sub>12</sub> = 1 and no fields, E = −1 × s<sub>1</sub>s<sub>2</sub>. <span class="gk">Find</span> the QUBO table and C, and check all four arrangements.</p>
+<figure data-drawing="fig-Q2-e1" id="fig-Q2-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="Two spins joined by a coupling of 1. The QUBO table fills in with minus 4 in the pair box and 2 in each diagonal box, and C equals minus 1. Then the four arrangements are checked one row at a time."><g id="Q2e1-g"></g></svg><div class="live"><b id="Q2e1-r1"></b> <span id="Q2e1-r2"></span> </div>
+<ol class="script" hidden><li><b>Two spins with J₁₂ = 1 and no fields.</b> The energy is E = −1 × s₁s₂. Follow the working below, one line at a time.</li><li><b>Pair rule (9) gives Q₁₂ = −4 × 1 = −4.</b> The pair box is negative, so switching both bits on lowers the QUBO energy.</li><li><b>Single rule (10) gives Q₁₁ = Q₂₂ = 2.</b> Each spin is in one pair, so each bit collects one 2J = 2. There are no fields to add.</li><li><b>Shift (11) gives C = 0 − 1 = −1.</b> C is the plain number left over. It is the same for every arrangement.</li><li><b>↑↑ ↔ 11 gives E Ising = −1.</b> All three boxes count, so E QUBO = 2 + 2 − 4 = 0, and 0 + (−1) = −1 ✔</li><li><b>↑↓ ↔ 10 gives E Ising = +1.</b> Only box Q₁₁ counts, so E QUBO = 2, and 2 − 1 = 1 ✔</li><li><b>↓↑ ↔ 01 gives E Ising = +1.</b> Only box Q₂₂ counts, so E QUBO = 2, and 2 − 1 = 1 ✔</li><li><b>↓↓ ↔ 00 gives E Ising = −1.</b> No box counts, so E QUBO = 0, and 0 − 1 = −1 ✔ All four rows match.</li></ol>
+</figure>
+<ol class="work" id="Q2-ex1-w">
+<li>Pair rule (9), Q<sub>12</sub> = −4J<sub>12</sub> = −4 × 1 = −4.</li>
+<li>Single rule (10), Q<sub>11</sub> = −2h<sub>1</sub> + 2J<sub>12</sub> = 0 + 2 = 2, and Q<sub>22</sub> = 2 the same way.</li>
+<li>Shift (11), C = (h<sub>1</sub> + h<sub>2</sub>) − J<sub>12</sub> = 0 − 1 = −1.</li>
+<li>↑↑ ↔ 11. E<sub>Ising</sub> = −1 × (+1)(+1) = −1. E<sub>QUBO</sub> = 2 + 2 − 4 = 0, and 0 + C = −1 ✔</li>
+<li>↑↓ ↔ 10. E<sub>Ising</sub> = −1 × (+1)(−1) = +1. E<sub>QUBO</sub> = 2, and 2 − 1 = 1 ✔</li>
+<li>↓↑ ↔ 01. E<sub>Ising</sub> = −1 × (−1)(+1) = +1. E<sub>QUBO</sub> = 2, and 2 − 1 = 1 ✔</li>
+<li>↓↓ ↔ 00. E<sub>Ising</sub> = −1 × (−1)(−1) = −1. E<sub>QUBO</sub> = 0, and 0 − 1 = −1 ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> Q<sub>11</sub> = Q<sub>22</sub> = 2, Q<sub>12</sub> = −4 and C = −1. The two agreeing arrangements ↑↑ and ↓↓ are lowest in both forms. In bits they are 11 and 00, each with E<sub>QUBO</sub> = 0.</p>
+<h2>Worked example 2 · The QUBO from Lesson Q1, back to spins</h2>
+<p class="given"><span class="gk">Given</span> the QUBO of Lesson Q1 with Q<sub>11</sub> = −1, Q<sub>22</sub> = −1 and Q<sub>12</sub> = 2. Its best answers switch on exactly one bit. <span class="gk">Find</span> J<sub>12</sub>, h<sub>1</sub>, h<sub>2</sub> and C′ in the minus-sign form, and check two arrangements.</p>
+<figure data-drawing="fig-Q2-e2" id="fig-Q2-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A QUBO table with minus 1, 2 and minus 1 turns into two spins with a coupling of minus one half, no fields and C prime of minus one half. The arrangements 10 and 11 are then checked."><g id="Q2e2-g"></g></svg><div class="live"><b id="Q2e2-r1"></b> <span id="Q2e2-r2"></span> </div>
+<ol class="script" hidden><li><b>The QUBO from Lesson Q1.</b> Its best answers are 10 and 01, exactly one bit on. What does it look like with spins?</li><li><b>Read the table, Q₁₁ = −1, Q₂₂ = −1 and Q₁₂ = 2.</b> The box below the diagonal stays empty, since each pair is stored once.</li><li><b>Pair rule back (16) gives J₁₂ = −2 ÷ 4 = −0.5.</b> A negative J in the minus-sign form means the pair likes to disagree.</li><li><b>Single rule back (17) gives h₁ = h₂ = 0.</b> h₁ = −(−1) ÷ 2 − ¼ × 2 = 0.5 − 0.5 = 0, and the same for h₂.</li><li><b>Shift back (18) gives C′ = −0.5.</b> C′ = ½ × (−1 − 1) + ¼ × 2 = −1 + 0.5 = −0.5.</li><li><b>Check 10 ↔ ↑↓.</b> E QUBO = −1, and E Ising + C′ = −0.5 + (−0.5) = −1 ✔ The pair disagrees, so its bond is happy.</li><li><b>Check 11 ↔ ↑↑.</b> E QUBO = −1 − 1 + 2 = 0, and E Ising + C′ = 0.5 − 0.5 = 0 ✔</li></ol>
+</figure>
+<ol class="work" id="Q2-ex2-w">
+<li>Read the table. Q<sub>11</sub> = −1, Q<sub>22</sub> = −1 and Q<sub>12</sub> = 2.</li>
+<li>Pair rule back (16), J<sub>12</sub> = −Q<sub>12</sub> ÷ 4 = −2 ÷ 4 = −0.5. A negative J means the pair likes to disagree.</li>
+<li>Single rule back (17), h<sub>1</sub> = −Q<sub>11</sub> ÷ 2 − ¼Q<sub>12</sub> = 0.5 − 0.5 = 0, and h<sub>2</sub> = 0 the same way.</li>
+<li>Shift back (18), C′ = ½(Q<sub>11</sub> + Q<sub>22</sub>) + ¼Q<sub>12</sub> = ½ × (−2) + 0.5 = −0.5.</li>
+<li>Check 10 ↔ ↑↓. E<sub>QUBO</sub> = −1. E<sub>Ising</sub> = −(−0.5) × (+1)(−1) = −0.5, and −0.5 + C′ = −1 ✔</li>
+<li>Check 11 ↔ ↑↑. E<sub>QUBO</sub> = −1 − 1 + 2 = 0. E<sub>Ising</sub> = −(−0.5) × (+1)(+1) = +0.5, and 0.5 − 0.5 = 0 ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> J<sub>12</sub> = −0.5, h<sub>1</sub> = h<sub>2</sub> = 0 and C′ = −0.5. "Switch on exactly one bit" in bits is "make the two spins disagree" in spins, an antiferromagnetic pair.</p>
+<h2>Worked example 3 · Three spins with fields</h2>
+<p class="given"><span class="gk">Given</span> a triangle of spins with J<sub>12</sub> = 1, J<sub>13</sub> = −1, J<sub>23</sub> = 2, and fields h<sub>1</sub> = 1, h<sub>2</sub> = −0.5, h<sub>3</sub> = 0. <span class="gk">Find</span> the QUBO table and C, and check the arrangement (+1, −1, +1).</p>
+<figure data-drawing="fig-Q2-e3" id="fig-Q2-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A triangle of three spins with couplings 1, minus 1 and 2 and fields 1, minus one half and 0. The QUBO table fills in box by box, each diagonal box collecting from the two links of its spin. Then the arrangement up, down, up is checked in both forms."><g id="Q2e3-g"></g></svg><div class="live"><b id="Q2e3-r1"></b> <span id="Q2e3-r2"></span> </div>
+<ol class="script" hidden><li><b>A triangle of three spins with fields.</b> J₁₂ = 1, J₁₃ = −1, J₂₃ = 2, h₁ = 1, h₂ = −0.5 and h₃ = 0.</li><li><b>Pair rule (9) fills the boxes above the diagonal.</b> Q₁₂ = −4, Q₁₃ = +4 and Q₂₃ = −8. A negative J gives a positive box.</li><li><b>Spin 1 collects from pairs (1, 2) and (1, 3).</b> Q₁₁ = −2 × 1 + 2 × (1 + (−1)) = −2. Its two couplings cancel.</li><li><b>Spin 2 collects from pairs (1, 2) and (2, 3).</b> Q₂₂ = −2 × (−0.5) + 2 × (1 + 2) = 1 + 6 = 7.</li><li><b>Spin 3 collects from pairs (1, 3) and (2, 3).</b> Q₃₃ = −2 × 0 + 2 × (−1 + 2) = 2.</li><li><b>Shift (11) gives C = −1.5.</b> C = (1 − 0.5 + 0) − (1 − 1 + 2) = 0.5 − 2 = −1.5.</li><li><b>The Ising energy of (+1, −1, +1) is 2.5.</b> All three bonds are unhappy here, so the pairs give +4, and the fields give −1.5.</li><li><b>The QUBO energy plus C is 2.5 too ✔</b> Only Q₁₁, Q₃₃ and Q₁₃ have both bits on, so E QUBO = −2 + 2 + 4 = 4, and 4 − 1.5 = 2.5.</li></ol>
+</figure>
+<ol class="work" id="Q2-ex3-w">
+<li>Pair rule (9), Q<sub>12</sub> = −4 × 1 = −4, Q<sub>13</sub> = −4 × (−1) = +4 and Q<sub>23</sub> = −4 × 2 = −8.</li>
+<li>Spin 1 is in pairs (1, 2) and (1, 3), so Q<sub>11</sub> = −2 × 1 + 2 × (1 + (−1)) = −2 + 0 = −2.</li>
+<li>Spin 2 is in pairs (1, 2) and (2, 3), so Q<sub>22</sub> = −2 × (−0.5) + 2 × (1 + 2) = 1 + 6 = 7.</li>
+<li>Spin 3 is in pairs (1, 3) and (2, 3), so Q<sub>33</sub> = −2 × 0 + 2 × (−1 + 2) = 0 + 2 = 2.</li>
+<li>Shift (11), C = (1 − 0.5 + 0) − (1 − 1 + 2) = 0.5 − 2 = −1.5.</li>
+<li>Ising energy of (+1, −1, +1). The pairs give −[(1)(−1) + (−1)(+1) + (2)(−1)] = −(−4) = +4. The fields give −[1 + 0.5 + 0] = −1.5. So E<sub>Ising</sub> = 4 − 1.5 = 2.5.</li>
+<li>The bits are x = (1, 0, 1). The boxes whose row and column bits are both 1 are Q<sub>11</sub>, Q<sub>33</sub> and Q<sub>13</sub>, so E<sub>QUBO</sub> = −2 + 2 + 4 = 4, and 4 + C = 4 − 1.5 = 2.5 ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> Q<sub>11</sub> = −2, Q<sub>22</sub> = 7, Q<sub>33</sub> = 2, Q<sub>12</sub> = −4, Q<sub>13</sub> = 4, Q<sub>23</sub> = −8 and C = −1.5. Both forms give 2.5 for (+1, −1, +1). Spin 2 has the biggest diagonal box because both of its links are positive, giving 2 × (1 + 2) = 6, and its negative field adds 1 more.</p>

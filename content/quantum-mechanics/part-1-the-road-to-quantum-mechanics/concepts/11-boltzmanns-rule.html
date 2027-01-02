@@ -1,0 +1,31 @@
+---
+title: Boltzmann's rule
+mark: 9
+stamp: Lesson 9
+group: Blackbody radiation, chapter 3 · How heat shares out energy
+drawings: blackbody/kit blackbody/l9
+---
+
+<p class="lede">Something that shares heat with its surroundings doesn't sit at one energy. It hops between many states, and Boltzmann's rule says how likely each one is. Every extra kT of energy makes a state e = 2.718 times less likely. Lesson 10 uses this rule to find the average energy of a light wave, the missing piece of Planck's law.</p>
+<p class="label">The idea in plain words</p>
+<p>Think of the air above you. Gravity pulls every molecule down, and heat kicks them back up. The result is a balance, with lots of molecules near the ground and fewer and fewer higher up. That's why mountain air is thin.</p>
+<p>Working out how fast the air thins gives a neat answer. The crowd of molecules at height h falls off as e<sup>−mgh/kT</sup>, where mgh is the energy needed to lift one molecule to that height. So places that cost more energy are less crowded, in a very particular way.</p>
+<p>A second argument then shows that the same rule holds for every kind of energy. That is Boltzmann's rule. In the picture, molecules leap up like popcorn and fall back. The bars count how many sit at each height, and they follow a curve. Drag the temperature and watch hotter air reach higher.</p>
+<figure data-drawing="fig-L9-m" id="fig-L9-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 300" role="img" aria-label="Molecules leap up from the ground and fall back under gravity. Bars beside them count how many are at each height, and they follow a falling curve. A temperature slider makes the leaps higher, so the crowd thins out more slowly with height.">
+        <g id="L9m-g"></g>
+      </svg><div class="ctrl">
+<label for="L9m-T">Temperature</label>
+<input id="L9m-T" max="600" min="100" step="10" type="range" value="300"/>
+<output for="L9m-T" id="L9m-To">300 K</output>
+</div><div class="live"><b id="L9m-r1"></b> <span id="L9m-r2">The bars count the molecules at each height. They follow the dashed curve from <a href="maths-9.html#step-5">step 5</a>, which falls by the same fraction for each step up. Hotter air is kicked higher, so it thins out more slowly.</span> </div>
+<ol class="script" hidden><li>Molecules leap up from the ground and fall back under gravity. <b>T = 300 K. Air made of nitrogen would thin by a factor e every kT ÷ mg = 9.1 km.</b> The bars count the molecules at each height. They follow the dashed curve from step 5, which falls by the same fraction for each step up. Hotter air is kicked higher, so it thins out more slowly.</li><li>Each molecule flies up with a random kick from the warm ground and falls back. Low heights are always crowded and high ones are sparse. <b>T = 300 K. Air made of nitrogen would thin by a factor e every kT ÷ mg = 9.1 km.</b> The bars count the molecules at each height. They follow the dashed curve from step 5, which falls by the same fraction for each step up. Hotter air is kicked higher, so it thins out more slowly.</li><li>The dashed line marks the height where the crowd has thinned by a factor e = 2.718, and it rises in step with the temperature. <b>T = 600 K. Air made of nitrogen would thin by a factor e every kT ÷ mg = 18.2 km.</b> The bars count the molecules at each height. They follow the dashed curve from step 5, which falls by the same fraction for each step up. Hotter air is kicked higher, so it thins out more slowly.</li><li><b>T = 150 K. Air made of nitrogen would thin by a factor e every kT ÷ mg = 4.5 km.</b> The bars count the molecules at each height. They follow the dashed curve from step 5, which falls by the same fraction for each step up. Hotter air is kicked higher, so it thins out more slowly.</li></ol>
+<figcaption><strong>What to watch.</strong> Each molecule flies up with a random kick from the warm ground and falls back. Low heights are always crowded and high ones are sparse. The dashed line marks the height where the crowd has thinned by a factor e = 2.718, and it rises in step with the temperature.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">If high energies are so rare, do they ever happen?</p>
+<p>Yes, just rarely for each molecule. A chance of 1 in 22,000 is small for one molecule, but a cubic meter of air holds 2.45 × 10²⁵ molecules. So at any moment a huge number of them are in such rare high-energy states.</p>
+</aside>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Is real air at one temperature?</p>
+<p>No. In the lower atmosphere it cools by about 6.5 °C for every kilometer you climb. That's why the one-temperature model in example 1 is a little off. Boltzmann's rule itself still holds at each height, with that height's own temperature.</p>
+</aside>

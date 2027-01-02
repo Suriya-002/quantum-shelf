@@ -1,0 +1,31 @@
+---
+title: Finding the lowest energy
+mark: Q4
+stamp: Lesson Q4
+group: Chapter 2 · QUBO
+drawings: ising/kit ising/q4
+---
+
+<p class="lede">Every problem in this course ends with the same job, find the arrangement with the lowest energy. Lesson I4 showed that checking all 2ᴺ arrangements is hopeless for big N. This lesson builds the two simplest ways a computer searches instead. Greedy flipping only ever goes downhill, so it can get stuck. Simulated annealing sometimes climbs, with a chance that comes straight from Boltzmann's rule, and that lets it escape.</p>
+<p class="label">The idea in plain words</p>
+<p>Picture every arrangement of the spins as a spot on a hilly map, with the energy as the height of the ground. Two spots are next door when they differ by one flipped spin. You stand somewhere on the map in thick fog, and you want the lowest valley. You can only feel the ground at your feet.</p>
+<p>The simple plan is to always step downhill. That works until you reach a small hollow, where every step goes up. You stop there, even if a far deeper valley lies just over the next ridge. We call that hollow a trap.</p>
+<p>A better plan copies a blacksmith. To make metal soft and even, a smith heats it red hot and lets it cool slowly, which is called annealing. While the metal is hot its atoms jiggle around and can climb out of bad spots. As it cools they settle into a neat, low-energy pattern. Our search does the same. It sometimes accepts a step uphill, more often while it is hot, and we cool it a little after every step. The picture below runs this search on 8 spins. Press <b>Cool slowly</b>, then try <b>Freeze at once</b> and compare.</p>
+<figure data-drawing="fig-Q4-m" id="fig-Q4-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 300" role="img" aria-label="Eight spins in two diamond-shaped groups joined in a ring. Each bond is marked plus one or minus one. Each try picks one spin and shows its energy change, then the spin flips or stays. A chart on the right traces the energy after every try. A dashed line marks the lowest possible energy, minus 8, and the temperature is drawn below.">
+        <g id="Q4m-g"></g>
+      </svg><div class="ctrl">
+<label for="Q4m-T">Temperature T</label>
+<input id="Q4m-T" max="4" min="0" step="0.05" type="range" value="3"/>
+<output for="Q4m-T" id="Q4m-To">3.00</output>
+<button id="Q4m-cool" type="button">Cool slowly</button>
+<button id="Q4m-freeze" type="button">Freeze at once</button>
+<button id="Q4m-reset" type="button">Reset</button>
+<span class="grp"><button aria-pressed="true" id="Q4m-slow" type="button">Slow</button><button aria-pressed="false" id="Q4m-fast" type="button">Fast</button></span>
+</div><div class="live"><b id="Q4m-r1"></b> <span id="Q4m-r2"></span> </div>
+<ol class="script" hidden><li>Eight spins in two diamond-shaped groups joined in a ring. Each bond is marked plus one or minus one.</li><li>The gold ring marks the spin being tried, with its ΔE beside it. <b>Spin 8, ΔE = −6, downhill, so it is always accepted.</b> Energy now +6. The lowest possible is −8, found by checking all 256 arrangements. Accepted 0 of 0 tries.</li><li><b>Spin 2, ΔE = −2, downhill, so it is always accepted.</b> Energy now −8, the lowest possible. The lowest possible is −8, found by checking all 256 arrangements. Accepted 3 of 3 tries.</li><li><b>Spin 5, ΔE = +6, uphill. Chance e<sup>−6/3.00</sup> = 0.135, roll 0.08, so accepted.</b> Energy now −8, the lowest possible. The lowest possible is −8, found by checking all 256 arrangements. Accepted 3 of 4 tries.</li><li><b>Spin 8, ΔE = +6, uphill. Chance e<sup>−6/3.00</sup> = 0.135, roll 0.62, so refused.</b> Energy now −2. The lowest possible is −8, found by checking all 256 arrangements. Accepted 4 of 5 tries.</li><li>Cooling slowly over 300 tries lands on −8 about 24 runs in 25. <b>Cooling slowly, try 71 of 300. T is multiplied by 0.9887 after every try, now T = 1.34.</b> Energy now −8, the lowest possible. The lowest possible is −8, found by checking all 256 arrangements. Accepted 33 of 71 tries.</li><li><b>Cooling slowly, try 141 of 300. T is multiplied by 0.9887 after every try, now T = 0.60.</b> Energy now −8, the lowest possible. The lowest possible is −8, found by checking all 256 arrangements. Accepted 37 of 141 tries.</li><li><b>Cooling done at T = 0.10. The search settled at −8, the lowest possible.</b> Energy now −8, the lowest possible. The lowest possible is −8, found by checking all 256 arrangements. Accepted 37 of 300 tries.</li></ol>
+<figcaption><strong>What to watch.</strong> Blue arrows point up and gray arrows point down. A bond marked +1 likes its two spins to agree, and one marked −1 likes them to disagree. Green bonds are happy and orange dashed bonds are not. The gold ring marks the spin being tried, with its ΔE beside it. Downhill tries are always taken. An uphill try is taken only when a random roll lands below its chance e<sup>−ΔE/T</sup>. Cooling slowly over 300 tries lands on −8 about 24 runs in 25. Freezing at once is greedy flipping with the spin picked at random, and about 1 run in 4 gets stuck at −4 (1 in 3 after Reset).</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Why call T a temperature when nothing is hot?</p>
+<p>In a real magnet, heat jiggles the spins. Boltzmann's rule with kT says how often they climb to higher energy. The search copies that rule, so its knob plays the part of kT. Energies on this page are plain energy units, so T is measured in those units too. A hot search climbs often, and a cold one hardly ever.</p>
+</aside>

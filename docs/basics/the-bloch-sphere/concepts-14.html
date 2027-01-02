@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Words used on this page · The Bloch sphere · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+</head>
+<body data-root="../../" data-lesson="The Bloch sphere, Words used on this page" data-path="basics/the-bloch-sphere/concepts-14.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Basics</a><span aria-hidden="true">›</span><a href="index.html">The Bloch sphere</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">The Bloch sphere</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li><a href="concepts-1.html"><i>1</i>What a qubit's state is</a></li><li><a href="concepts-2.html"><i>2</i>What a phase is, and why it matters</a></li><li><a href="concepts-3.html"><i>3</i>Why a number line is not enough, and why a circle is not either</a></li><li><a href="concepts-4.html"><i>4</i>Why two numbers describe any qubit</a></li><li><a href="concepts-5.html"><i>5</i>From two angles to a point on a sphere</a></li><li><a href="concepts-6.html"><i>6</i>What the north pole, the south pole and the height mean</a></li><li><a href="concepts-7.html"><i>7</i>What X, Y and Z mean: each coordinate is an average of readings</a></li><li><a href="concepts-8.html"><i>8</i>The circles: what slicing the sphere means</a></li><li><a href="concepts-9.html"><i>9</i>Every gate on one qubit is a turn of the sphere</a></li><li><a href="concepts-10.html"><i>10</i>What a reading does on the sphere</a></li><li><a href="concepts-11.html"><i>11</i>Inside the sphere: what a shorter arrow means</a></li><li><a href="concepts-12.html"><i>12</i>What the sphere cannot show: two qubits</a></li><li><a href="concepts-13.html"><i>13</i>How a real qubit moves on the sphere</a></li><li class="heads">Reference</li><li><a href="concepts-14.html" aria-current="true"><i></i>Words used on this page</a></li><li><a href="concepts-15.html"><i></i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Reference</span>
+<p class="kicker">Concepts</p>
+<h1>Words used on this page</h1>
+<dl class="gloss">
+<div><dt>Amplitude</dt><dd>The name other books use for α and β, the complex numbers in front of |0⟩ and |1⟩ (<a href="concepts-1.html">the state</a>).</dd></div>
+<div><dt>Arrow</dt><dd>The line from the center of the sphere to a state's point. Length 1 for a pure state, shorter for a mixed state (<a href="concepts-5.html">the sphere</a>, <a href="concepts-11.html">inside</a>).</dd></div>
+<div><dt>Average along an axis, ⟨X⟩, ⟨Y⟩, ⟨Z⟩</dt><dd>The chance of +1 minus the chance of −1 for a reading along that axis. These three averages are the point's coordinates (<a href="concepts-7.html">the axes</a>).</dd></div>
+<div><dt>Bloch sphere</dt><dd>The sphere of radius 1 whose surface points are the states of one qubit, with |0⟩ at the north pole and |1⟩ at the south pole. It is named after the physicist Felix Bloch.</dd></div>
+<div><dt>CNOT</dt><dd>A gate on two qubits that flips qubit 2 when qubit 1 is 1. It swaps the numbers of 10 and 11 (<a href="concepts-12.html">limits</a>).</dd></div>
+<div><dt>Complex number</dt><dd>A number a + bi, where i · i = −1. It has a size √(a² + b²) and an angle (<a href="concepts-1.html">the state</a>).</dd></div>
+<div><dt>Concurrence</dt><dd>For two qubits in one state, the number 2|ad − bc|. It is 0 for a product state and 1 for (|00⟩ + |11⟩) ÷ √2 (<a href="concepts-12.html">limits</a>).</dd></div>
+<div><dt>Density matrix, ρ</dt><dd>The 2 × 2 table ½(I + xX + yY + zZ) that stores any point on or inside the sphere (<a href="concepts-11.html">inside</a>).</dd></div>
+<div><dt>Detuning, Δ</dt><dd>How far a pulse's frequency is from the qubit frequency, as an angle per second. It tilts the turning axis out of the equator (<a href="concepts-13.html">hardware</a>).</dd></div>
+<div><dt>Entangled</dt><dd>A state of two qubits that does not split into two one-qubit states, so ad ≠ bc. Each qubit on its own then has its point inside its sphere (<a href="concepts-12.html">limits</a>).</dd></div>
+<div><dt>Equator</dt><dd>The circle at height 0. It holds every state that reads 0 and 1 with chance 50/50 (<a href="concepts-8.html">the circles</a>).</dd></div>
+<div><dt>Gate</dt><dd>An operation on qubits, written as a unitary matrix. On one qubit it is a turn of the sphere about an axis by an angle (<a href="concepts-9.html">gates</a>).</dd></div>
+<div><dt>Global phase</dt><dd>An angle added to both numbers of a state at once. No reading can see it, so it does not move the point (<a href="concepts-2.html">phase</a>).</dd></div>
+<div><dt>H gate</dt><dd>The gate that makes the new numbers (α + β) ÷ √2 and (α − β) ÷ √2. On the sphere it is a half turn about the axis halfway between X and Z (<a href="concepts-2.html">phase</a>, <a href="concepts-9.html">gates</a>).</dd></div>
+<div><dt>Mixed state</dt><dd>A qubit that is in one of several pure states with known chances. Its point is the weighted average of their points, inside the sphere (<a href="concepts-11.html">inside</a>).</dd></div>
+<div><dt>Overlap</dt><dd>For two states, α<sub>χ</sub>*α<sub>ψ</sub> + β<sub>χ</sub>*β<sub>ψ</sub>. Its size squared is the chance that one state is found as the other. Opposite points have overlap 0 (<a href="concepts-6.html">poles</a>).</dd></div>
+<div><dt>Phase, φ</dt><dd>The angle of the number for 1 minus the angle of the number for 0, also called the relative phase. It is the angle around the Z axis (<a href="concepts-2.html">phase</a>).</dd></div>
+<div><dt>Product state</dt><dd>A state of two qubits in which each qubit has a state of its own, so ad = bc (<a href="concepts-12.html">limits</a>).</dd></div>
+<div><dt>Pure state</dt><dd>A state written with two numbers. Its point is on the surface of the sphere (<a href="concepts-11.html">inside</a>).</dd></div>
+<div><dt>Purity</dt><dd>Tr(ρ²) = (1 + |r|²) ÷ 2. It is 1 on the surface and 0.5 at the center (<a href="concepts-11.html">inside</a>).</dd></div>
+<div><dt>Qubit frequency, f</dt><dd>(E₁ − E₀) ÷ h, the rate at which a qubit left alone turns about the Z axis, a few GHz in superconducting machines (<a href="concepts-13.html">hardware</a>).</dd></div>
+<div><dt>Rabi frequency, Ω</dt><dd>The rate at which a pulse on the qubit frequency turns the arrow, set by the pulse's strength (<a href="concepts-13.html">hardware</a>).</dd></div>
+<div><dt>Reading</dt><dd>A measurement along a direction. It gives +1 or −1, and then the arrow points to that end of the direction (<a href="concepts-10.html">measurement</a>).</dd></div>
+<div><dt>T1</dt><dd>The time over which energy loss pulls the arrow toward |0⟩ (<a href="concepts-11.html">inside</a>).</dd></div>
+<div><dt>T2</dt><dd>The time over which phase loss shrinks the part of the arrow across the Z axis (<a href="concepts-11.html">inside</a>).</dd></div>
+<div><dt>θ (theta)</dt><dd>The angle of the point down from the north pole. It sets the split of the chances: P(0) = cos²(θ/2) (<a href="concepts-4.html">two numbers</a>, <a href="concepts-6.html">poles</a>).</dd></div>
+<div><dt>Turning frame</dt><dd>A description from a frame that turns about Z at the qubit frequency. In it a qubit left alone stands still. The other pictures on this page are drawn in it (<a href="concepts-13.html">hardware</a>).</dd></div>
+<div><dt>Unitary</dt><dd>A matrix whose columns each have size 1 and overlap 0. Only these keep the chances adding to 1, so only these can be gates (<a href="concepts-9.html">gates</a>).</dd></div>
+<div><dt>Virtual Z gate</dt><dd>A turn about Z made by shifting the phase of all later pulses instead of sending a pulse (<a href="concepts-13.html">hardware</a>).</dd></div>
+<div><dt>|+⟩, |−⟩, |+i⟩, |−i⟩</dt><dd>The states (|0⟩ + |1⟩) ÷ √2, (|0⟩ − |1⟩) ÷ √2, (|0⟩ + i|1⟩) ÷ √2 and (|0⟩ − i|1⟩) ÷ √2, at the ends of the X and Y axes (<a href="concepts-2.html">phase</a>, <a href="concepts-5.html">the sphere</a>).</dd></div>
+</dl>
+<div class="pager"><a class="btn slab" href="concepts-13.html">How a real qubit moves on the sphere</a><a class="btn go slab" href="concepts-15.html">Sources <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+</body>
+</html>

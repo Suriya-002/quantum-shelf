@@ -1,0 +1,79 @@
+---
+title: Each gate's matrix, axis and angle
+lesson: Every gate on one qubit is a turn of the sphere
+drawings: bloch
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip big"><span><i>R</i><sub><b>n</b></sub>(<i>λ</i>) = cos<span class="br">(</span><span class="fr"><span><i>λ</i></span><span>2</span></span><span class="br">)</span><i>I</i> − <i>i</i> sin<span class="br">(</span><span class="fr"><span><i>λ</i></span><span>2</span></span><span class="br">)</span>(<i>n</i><sub>x</sub>X + <i>n</i><sub>y</sub>Y + <i>n</i><sub>z</sub>Z)</span></div>
+<div class="slip odd"><span>S, T, Z, Rz: &nbsp;<i>φ</i> → <i>φ</i> + angle&nbsp;&nbsp;&nbsp; X: (<i>x</i>, <i>y</i>, <i>z</i>) → (<i>x</i>, −<i>y</i>, −<i>z</i>)&nbsp;&nbsp;&nbsp; H: (<i>x</i>, <i>y</i>, <i>z</i>) → (<i>z</i>, −<i>y</i>, <i>x</i>)</span></div>
+<p class="label">On the board</p>
+<p>We multiply each gate's matrix by a column and see where the point goes. Every step makes one small move.</p>
+<h2>Step 1 · A gate is a matrix</h2>
+<p>The new column is the gate's matrix times the old column, using the row-times-column rule.</p>
+<div class="slip" id="r-1"><span>[<i>α</i>′, <i>β</i>′]<sup>T</sup> = <i>M</i> [<i>α</i>, <i>β</i>]<sup>T</sup></span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> X = [0, 1; 1, 0] on [0.6, 0.8]<sup>T</sup>: [0 × 0.6 + 1 × 0.8, 1 × 0.6 + 0 × 0.8]<sup>T</sup> = [0.8, 0.6]<sup>T</sup>. X swaps the two numbers ✔</p>
+<h2>Step 2 · Gates keep the chances adding to 1</h2>
+<p>For the new numbers to be a state for every old state, each column of the matrix must have size 1 and the two columns must have overlap 0. A matrix like that is called unitary. It also keeps the size of every overlap between two states, so it keeps every angle between points of the sphere.</p>
+<div class="slip odd" id="r-2"><span>columns of size 1 with overlap 0&nbsp; ⟺ &nbsp;unitary</span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> H's columns are [0.7071, 0.7071]<sup>T</sup> and [0.7071, −0.7071]<sup>T</sup>: sizes 0.5 + 0.5 = 1 each, overlap 0.5 − 0.5 = 0 ✔</p>
+<h2>Step 3 · Phase gates add to φ</h2>
+<p>A matrix [1, 0; 0, e<sup>iλ</sup>] leaves α alone and multiplies β by e<sup>iλ</sup>. By rule (8) of the first topic, that adds λ to the angle of β, so φ becomes φ + λ while θ stays the same. On the sphere it is a turn by λ about the Z axis.</p>
+<div class="slip" id="r-3"><span>Z = [1, 0; 0, −1],&nbsp; S = [1, 0; 0, <i>i</i>],&nbsp; T = [1, 0; 0, e<sup><i>i</i>45°</sup>]:&nbsp;&nbsp; <i>φ</i> → <i>φ</i> + 180°, 90°, 45°</span><b>(3)</b></div>
+<p class="chk"><b>Check with numbers.</b> S|+⟩ = [0.7071, <i>i</i> × 0.7071]<sup>T</sup> = |+<i>i</i>⟩: φ went from 0° to 90° ✔ And −1 = e<sup>i180°</sup>, so Z adds 180° ✔</p>
+<h2>Step 4 · Rz, the same turn with a global phase</h2>
+<p>Rz(λ) splits the phase evenly between the two numbers. Taking e<sup>−iλ/2</sup> out of both entries shows it is [1, 0; 0, e<sup>iλ</sup>] times a global phase, so it turns the sphere the same way.</p>
+<div class="slip odd" id="r-4"><span>Rz(<i>λ</i>) = [e<sup>−<i>iλ</i>/2</sup>, 0; 0, e<sup><i>iλ</i>/2</sup>] = e<sup>−<i>iλ</i>/2</sup>[1, 0; 0, e<sup><i>iλ</i></sup>]</span><b>(4)</b></div>
+<p class="chk"><b>Check with numbers.</b> Rz(90°) = e<sup>−i45°</sup> × S. So Rz(90°) and S are the same turn, a quarter turn about Z ✔</p>
+<h2>Step 5 · X is a half turn about the X axis</h2>
+<p>X swaps the numbers. Applied to the standard form it gives e<sup>iφ</sup> sin(θ/2)|0⟩ + cos(θ/2)|1⟩. Take out the global phase e<sup>iφ</sup>: sin(θ/2)|0⟩ + e<sup>−iφ</sup> cos(θ/2)|1⟩. That is θ′ = 180° − θ and φ′ = −φ, so by the sphere topic the point becomes (x, −y, −z). x stays and y and z flip: a half turn about X.</p>
+<div class="slip" id="r-5"><span>X: (<i>x</i>, <i>y</i>, <i>z</i>) → (<i>x</i>, −<i>y</i>, −<i>z</i>)</span><b>(5)</b></div>
+<p class="chk"><b>Check with numbers.</b> X|0⟩ = |1⟩: (0, 0, 1) → (0, 0, −1) ✔ X|+⟩ = |+⟩: (1, 0, 0) stays, since it is on the axis ✔</p>
+<figure data-drawing="fig-t9s5" id="fig-t9s5"><p class="fig-tag">Picture for step 5</p>
+<svg aria-label="Four points on the sphere, the states 0, 1, plus i and a general state, turn together half a turn about the X axis. 0 and 1 swap places, plus i goes to minus i, and points on the X axis stay where they are." role="img" viewbox="0 0 680 280"><g id="t9s5-g"></g></svg><div class="live"><b id="t9s5-r1">Four states before X.</b> <span id="t9s5-r2">The gold dashed line is the X axis, the axis of the turn.</span> </div>
+<ol class="script" hidden><li><b id="t9s5-r1" data-words="Four states before X.">Four states before X.</b> <span id="t9s5-r2" data-words="The gold dashed line is the X axis, the axis of the turn.">The gold dashed line is the X axis, the axis of the turn.</span></li><li><b id="t9s5-r1" data-words="X turns every point half a turn about the X axis.">X turns every point half a turn about the X axis.</b> <span id="t9s5-r2" data-words="Each point moves on a circle around the X axis, the cut across X through that point.">Each point moves on a circle around the X axis, the cut across X through that point.</span></li><li><b id="t9s5-r1" data-words="After X: x stays, y and z flip.">After X: x stays, y and z flip.</b> <span id="t9s5-r2" data-words="|0⟩ and |1⟩ swap, |+i⟩ goes to |−i⟩, and ψ at (0.75, 0.433, 0.5) goes to (0.75, −0.433, −0.5).">|0⟩ and |1⟩ swap, |+i⟩ goes to |−i⟩, and ψ at (0.75, 0.433, 0.5) goes to (0.75, −0.433, −0.5).</span></li></ol>
+</figure>
+<h2>Step 6 · Y is a half turn about the Y axis</h2>
+<p>Y = [0, −i; i, 0] gives [−iβ, iα]<sup>T</sup>. Worked out the same way as step 5, the point becomes (−x, y, −z): y stays and x and z flip, a half turn about Y.</p>
+<div class="slip odd" id="r-6"><span>Y: (<i>x</i>, <i>y</i>, <i>z</i>) → (−<i>x</i>, <i>y</i>, −<i>z</i>)</span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> Y|+⟩ = [−0.7071<i>i</i>, 0.7071<i>i</i>]<sup>T</sup> = −<i>i</i> × [0.7071, −0.7071]<sup>T</sup> = −<i>i</i>|−⟩, which is |−⟩: (1, 0, 0) → (−1, 0, 0) ✔</p>
+<h2>Step 7 · H is a half turn about the axis halfway between X and Z</h2>
+<p>H gives α′ = (α + β) ÷ √2 and β′ = (α − β) ÷ √2. Use the averages of the axes topic, writing w for α*β. Then α′*β′ = (|α|² − |β|² − w + w*) ÷ 2. Since w* − w has no real part, 2 Re(α′*β′) = z, and 2 Im(α′*β′) = −2 Im w = −y. And |α′|² − |β′|² = (|α + β|² − |α − β|²) ÷ 2 = 2 Re w = x.</p>
+<div class="slip" id="r-7"><span>H: (<i>x</i>, <i>y</i>, <i>z</i>) → (<i>z</i>, −<i>y</i>, <i>x</i>)</span><b>(7)</b></div>
+<p>x and z swap and y flips. That is a half turn about the axis n = (1, 0, 1) ÷ √2: a half turn maps v to 2(n · v)n − v, and with n · v = (x + z) ÷ √2 this gives (z, −y, x).</p>
+<p class="chk"><b>Check with numbers.</b> H|0⟩ = |+⟩: (0, 0, 1) → (1, 0, 0) ✔ H|+<i>i</i>⟩: (0, 1, 0) → (0, −1, 0), which is |−<i>i</i>⟩ ✔</p>
+<figure data-drawing="fig-t9s7" id="fig-t9s7"><p class="fig-tag">Picture for step 7</p>
+<svg aria-label="Four points, the states 0, plus, plus i and 1, turn together half a turn about the gold axis halfway between X and Z. 0 and plus swap places, 1 goes to minus, and plus i goes to minus i." role="img" viewbox="0 0 680 280"><g id="t9s7-g"></g></svg><div class="live"><b id="t9s7-r1">Four states before H.</b> <span id="t9s7-r2">The gold dashed line is H's axis, halfway between X and Z.</span> </div>
+<ol class="script" hidden><li><b id="t9s7-r1" data-words="Four states before H.">Four states before H.</b> <span id="t9s7-r2" data-words="The gold dashed line is H's axis, halfway between X and Z.">The gold dashed line is H's axis, halfway between X and Z.</span></li><li><b id="t9s7-r1" data-words="H turns every point half a turn about its gold axis.">H turns every point half a turn about its gold axis.</b> <span id="t9s7-r2" data-words="Points circle that axis. |0⟩ and |+⟩ trade places along one circle.">Points circle that axis. |0⟩ and |+⟩ trade places along one circle.</span></li><li><b id="t9s7-r1" data-words="After H: x and z swap, and y flips.">After H: x and z swap, and y flips.</b> <span id="t9s7-r2" data-words="This is why reading along X can be done with H and a plain reading: H swaps the X and Z directions.">This is why reading along X can be done with H and a plain reading: H swaps the X and Z directions.</span></li></ol>
+</figure>
+<h2>Step 8 · A turn about any axis</h2>
+<p>A turn about the direction n by the angle λ has the matrix below, where I is [1, 0; 0, 1] and X, Y, Z are the three matrices above. This page takes the formula as given. Putting in n = X, Y or Z gives the three named turns.</p>
+<div class="slip odd" id="r-8"><span><i>R</i><sub><b>n</b></sub>(<i>λ</i>) = cos(<i>λ</i>/2) <i>I</i> − <i>i</i> sin(<i>λ</i>/2)(<i>n</i><sub>x</sub>X + <i>n</i><sub>y</sub>Y + <i>n</i><sub>z</sub>Z)</span><b>(8)</b></div>
+<div class="slip"><span>Rx(<i>λ</i>) = [cos(<i>λ</i>/2), −<i>i</i> sin(<i>λ</i>/2); −<i>i</i> sin(<i>λ</i>/2), cos(<i>λ</i>/2)],&nbsp;&nbsp; Ry(<i>λ</i>) = [cos(<i>λ</i>/2), −sin(<i>λ</i>/2); sin(<i>λ</i>/2), cos(<i>λ</i>/2)]</span></div>
+<p class="chk"><b>Check with numbers.</b> Ry(90°)|0⟩ = [cos 45°, sin 45°]<sup>T</sup> = |+⟩: a quarter turn about Y carries the top to the end of X ✔ For n = Z, (8) gives [cos(λ/2) − i sin(λ/2), 0; 0, cos(λ/2) + i sin(λ/2)], which is (4) ✔</p>
+<h2>Step 9 · The named gates are turns, up to a global phase</h2>
+<p>Put λ = 180° into (8): cos 90° = 0 and sin 90° = 1, so R<sub>n</sub>(180°) = −i(n<sub>x</sub>X + n<sub>y</sub>Y + n<sub>z</sub>Z). So each named gate is a turn times a global phase.</p>
+<div class="slip odd" id="r-9"><span>X = <i>i</i> Rx(180°),&nbsp; Y = <i>i</i> Ry(180°),&nbsp; Z = <i>i</i> Rz(180°),&nbsp; H = <i>i R</i><sub><b>n</b></sub>(180°) with <b>n</b> = (1, 0, 1) ÷ √2</span><b>(9)</b></div>
+<p class="chk"><b>Check with numbers.</b> For H: (X + Z) ÷ √2 = [1, 1; 1, −1] ÷ √2 = H, and −i × H times i is H ✔ S = e<sup>i45°</sup> Rz(90°) and T = e<sup>i22.5°</sup> Rz(45°) ✔</p>
+<h2>Step 10 · A full turn multiplies by −1</h2>
+<p>Put λ = 360° into (8): cos 180° = −1 and sin 180° = 0. Every state is multiplied by −1, a global phase, so every point is back where it started.</p>
+<div class="slip" id="r-10"><span><i>R</i><sub><b>n</b></sub>(360°) = −<i>I</i></span><b>(10)</b></div>
+<p class="chk"><b>Check with numbers.</b> Rz(360°) = [e<sup>−i180°</sup>, 0; 0, e<sup>i180°</sup>] = [−1, 0; 0, −1] ✔</p>
+<h2>Step 11 · The reading along the axis stays the same</h2>
+<p>A turn about n keeps every point's reach along n, r · n, because the turn moves points around n. By the circles topic, the chance for a reading along n is (1 + r · n) ÷ 2, so a gate never changes the chances for a reading along its own axis.</p>
+<div class="slip odd" id="r-11"><span>turn about <b>n</b>: &nbsp;<b>r</b> · <b>n</b> stays,&nbsp; <i>P</i>(+ along <b>n</b>) stays</span><b>(11)</b></div>
+<p class="chk"><b>Check with numbers.</b> S, T and Z turn about Z, so they never change P(0). S|+⟩ = |+<i>i</i>⟩: P(0) is 0.5 before and after ✔</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result"><p class="label">Result</p>
+<div class="slip big"><span><i>R</i><sub><b>n</b></sub>(<i>λ</i>) = cos(<i>λ</i>/2)<i>I</i> − <i>i</i> sin(<i>λ</i>/2)(<b>n</b> · (X, Y, Z))</span></div>
+<p>Every one-qubit gate is a unitary matrix, and on the sphere it is a turn about an axis by an angle. Z, S and T add 180°, 90° and 45° to φ. X and Y are half turns about their axes, and H is a half turn about the axis halfway between X and Z. A full turn is −1, a global phase.</p>
+<p class="label">Rules to cite</p>
+<ul>
+<li>(3) Phase gates · <span class="m">[1, 0; 0, e<sup><i>iλ</i></sup>]: <i>φ</i> → <i>φ</i> + <i>λ</i></span></li>
+<li>(5) and (6) X and Y · <span class="m">(<i>x</i>, −<i>y</i>, −<i>z</i>) and (−<i>x</i>, <i>y</i>, −<i>z</i>)</span></li>
+<li>(7) H · <span class="m">(<i>z</i>, −<i>y</i>, <i>x</i>), half turn about (1, 0, 1) ÷ √2</span></li>
+<li>(8) Any turn · <span class="m"><i>R</i><sub><b>n</b></sub>(<i>λ</i>) = cos(<i>λ</i>/2)<i>I</i> − <i>i</i> sin(<i>λ</i>/2)(<b>n</b> · (X, Y, Z))</span></li>
+<li>(10) Full turn · <span class="m"><i>R</i><sub><b>n</b></sub>(360°) = −<i>I</i></span></li>
+<li>(11) Axis reading kept · <span class="m"><i>P</i>(+ along <b>n</b>) unchanged</span></li>
+</ul>
+</aside>

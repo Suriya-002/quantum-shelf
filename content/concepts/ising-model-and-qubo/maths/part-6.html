@@ -1,0 +1,107 @@
+---
+title: Deriving E(x) = Σ Q<sub>ii</sub>x<sub>i</sub> + Σ Q<sub>ij</sub>x<sub>i</sub>x<sub>j</sub> = x<sup>T</sup>Qx
+lesson: Bits, and the QUBO energy
+drawings: ising/kit ising/q1
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip big"><span><i>E</i>(<i>x</i>) = <span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i></span></span><i>Q</i><sub><i>ii</i></sub><i>x</i><sub><i>i</i></sub> + <span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i>&lt;<i>j</i></span></span><i>Q</i><sub><i>ij</i></sub><i>x</i><sub><i>i</i></sub><i>x</i><sub><i>j</i></sub> = <i>x</i><sup>T</sup><i>Qx</i></span></div>
+<div class="slip odd"><span><i>x</i><sub><i>i</i></sub> = 0 or 1, &nbsp;<i>x</i><sub><i>i</i></sub>² = <i>x</i><sub><i>i</i></sub>, &nbsp;<i>Q</i> an upper triangle</span></div>
+<p class="label">On the board</p>
+<p>We start from bits and two facts about multiplying 0 and 1. Every step makes one small move, and every step gets a check with numbers.</p>
+<h2>Step 1 · A bit is 0 or 1</h2>
+<p>A bit is a switch with two settings. We write off as 0 and on as 1. We name the bits x₁, x₂, x₃ and so on, and a whole row of them, x = (x₁, x₂, x₃), is called a pattern. For short we write the pattern (1, 0, 1) as 101, with x₁ first.</p>
+<div class="slip" id="r-1"><span><i>x</i><sub><i>i</i></sub> = 0 &nbsp;or&nbsp; 1</span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> 3 bits have 2 × 2 × 2 = 8 patterns, 000, 100, 010, 001, 110, 101, 011, 111. Each new bit doubles the list, as in <a href="maths-4.html">Lesson I4</a> ✔</p>
+<h2>Step 2 · Squaring a bit changes nothing</h2>
+<p>Multiply a bit by itself. 0 × 0 = 0 and 1 × 1 = 1, so either way you get the bit back. This is true only for 0 and 1, which makes it a special rule for bits.</p>
+<div class="slip odd" id="r-2"><span><i>x</i><sub><i>i</i></sub>² = <i>x</i><sub><i>i</i></sub></span><b>(2)</b></div>
+<figure data-drawing="fig-Q1-s2" id="fig-Q1-s2"><p class="fig-tag">Picture for step 2</p>
+<svg viewBox="0 0 680 220" role="img" aria-label="Four rows. A bit that is 0 squares to 0 and a bit that is 1 squares to 1, so both give themselves back. A spin of minus 1 squares to plus 1, and the number 2 squares to 4, so neither gives itself back."><g id="Q1s2-g"></g></svg><div class="live"><b id="Q1s2-r1"></b> <span id="Q1s2-r2"></span> </div>
+<ol class="script" hidden><li><b>A bit that is off, x = 0.</b> 0 × 0 = 0, so x² = x ✔</li><li><b>A bit that is on, x = 1.</b> 1 × 1 = 1, so x² = x ✔ Both bit values square to themselves.</li><li><b>Compare a spin that is down, s = −1.</b> (−1) × (−1) = +1. A spin always squares to 1, so a down spin does not give itself back. That is the spin rule s² = 1 from Lesson I1.</li><li><b>Compare an ordinary number, 2.</b> 2 × 2 = 4, which is far from 2. The rule x² = x works only for 0 and 1, so it is a rule just for bits.</li></ol>
+</figure>
+<p class="chk"><b>Check with numbers.</b> x = 1 gives 1² = 1 ✔ and x = 0 gives 0² = 0 ✔ A spin is different. (−1)² = +1, so s² = 1 for spins (<a href="maths-1.html">Lesson I1</a>). And 2² = 4, so the rule fails for other numbers.</p>
+<h2>Step 3 · A product of two bits is a both-on detector</h2>
+<p>Multiply two bits. If either one is 0, the product is 0, because 0 times anything is 0. Only 1 × 1 gives 1. So x<sub>i</sub>x<sub>j</sub> answers the question "are both on?" with 1 for yes and 0 for no. It works like two switches on one wire, where the lamp lights only when both are closed.</p>
+<div class="slip" id="r-3"><span><i>x</i><sub><i>i</i></sub><i>x</i><sub><i>j</i></sub> = 1 &nbsp;only when&nbsp; <i>x</i><sub><i>i</i></sub> = 1 and <i>x</i><sub><i>j</i></sub> = 1</span><b>(3)</b></div>
+<div class="slip odd"><span><i>x</i><sub><i>i</i></sub><i>x</i><sub><i>j</i></sub> = 0 &nbsp;otherwise</span></div>
+<figure data-drawing="fig-Q1-s3" id="fig-Q1-s3"><p class="fig-tag">Picture for step 3</p>
+<svg viewBox="0 0 680 220" role="img" aria-label="A battery, two switches in a row and a lamp on one loop of wire. The switches go through the patterns 00, 10, 01 and 11. The lamp lights only for 11, when both switches are closed, just as the product of the two bits is 1 only then."><g id="Q1s3-g"></g></svg><div class="live"><b id="Q1s3-r1"></b> <span id="Q1s3-r2"></span> </div>
+<ol class="script" hidden><li><b>00, both switches open.</b> x₁x₂ = 0 × 0 = 0. The lamp stays dark.</li><li><b>10, only switch 1 closed.</b> x₁x₂ = 1 × 0 = 0. The gap at switch 2 still stops the current.</li><li><b>01, only switch 2 closed.</b> x₁x₂ = 0 × 1 = 0. The gap at switch 1 stops the current.</li><li><b>11, both switches closed.</b> x₁x₂ = 1 × 1 = 1. Only now does the lamp light, so the product is a both-on detector.</li></ol>
+</figure>
+<p class="chk"><b>Check with numbers.</b> x = 110 gives x₁x₂ = 1 × 1 = 1 and x₁x₃ = 1 × 0 = 0 ✔</p>
+<h2>Step 4 · A cost for each bit that is on</h2>
+<p>Give each bit its own cost Q<sub>ii</sub>. The two equal letters say the cost belongs to bit i alone. Multiply the cost by the bit. When the bit is 1 we pay Q<sub>ii</sub>, and when it is 0 we pay Q<sub>ii</sub> × 0 = 0. Then add over every bit.</p>
+<div class="slip" id="r-4"><span>single part = <span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i></span></span><i>Q</i><sub><i>ii</i></sub><i>x</i><sub><i>i</i></sub></span><b>(4)</b></div>
+<p class="chk"><b>Check with numbers.</b> With Q₁₁ = −2, Q₂₂ = −1, Q₃₃ = −3 and x = 101, (−2)(1) + (−1)(0) + (−3)(1) = −5. A negative cost is a reward, so switching those bits on lowers the energy.</p>
+<h2>Step 5 · A cost for each pair that is both on</h2>
+<p>Give each pair its own cost Q<sub>ij</sub>, with i &lt; j so each pair is written once, as in Lesson I3. Multiply it by x<sub>i</sub>x<sub>j</sub>, the both-on detector from (3). So a pair cost is paid only when both of its bits are 1.</p>
+<div class="slip odd" id="r-5"><span>pair part = <span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i>&lt;<i>j</i></span></span><i>Q</i><sub><i>ij</i></sub><i>x</i><sub><i>i</i></sub><i>x</i><sub><i>j</i></sub></span><b>(5)</b></div>
+<p class="chk"><b>Check with numbers.</b> With Q₁₂ = 3, Q₁₃ = 1, Q₂₃ = 2 and x = 101, (3)(1)(0) + (1)(1)(1) + (2)(0)(1) = 1. Only the pair (1, 3) is both on.</p>
+<h2>Step 6 · Add the two parts</h2>
+<p>The energy is the single part plus the pair part. Both sums have a plus sign in front, so each number's own sign decides what it does. A negative Q lowers the energy whenever it is counted, and a positive Q raises it. There is no hidden minus sign anywhere in a QUBO.</p>
+<div class="slip big" id="r-6"><span><i>E</i>(<i>x</i>) = <span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i></span></span><i>Q</i><sub><i>ii</i></sub><i>x</i><sub><i>i</i></sub> + <span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i>&lt;<i>j</i></span></span><i>Q</i><sub><i>ij</i></sub><i>x</i><sub><i>i</i></sub><i>x</i><sub><i>j</i></sub></span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> x = 101 gives E = −5 + 1 = −4 ✔</p>
+<h2>Step 7 · Write all the costs in one table, Q</h2>
+<p>Put the single cost Q<sub>ii</sub> in row i, column i. These boxes run down the diagonal from the top left to the bottom right. Put each pair cost Q<sub>ij</sub> (with i &lt; j) in row i, column j, which is above the diagonal. Fill the boxes below the diagonal with 0, because each pair already has its box above. A table with only zeros below the diagonal is called an upper triangle.</p>
+<div class="slip odd" id="r-7"><span><i>Q</i> = <span class="m" style="display:inline-grid;grid-template-columns:repeat(3,auto);gap:0 0.9em;padding:0.05em 0.55em;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:8px;vertical-align:middle;line-height:1.45"><span><i>Q</i><sub>11</sub></span><span><i>Q</i><sub>12</sub></span><span><i>Q</i><sub>13</sub></span><span>0</span><span><i>Q</i><sub>22</sub></span><span><i>Q</i><sub>23</sub></span><span>0</span><span>0</span><span><i>Q</i><sub>33</sub></span></span></span><b>(7)</b></div>
+<p>With the numbers we have been using, the table is this.</p>
+<div class="slip"><span><i>Q</i> = <span class="m" style="display:inline-grid;grid-template-columns:repeat(3,auto);gap:0 0.9em;padding:0.05em 0.55em;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:8px;vertical-align:middle;line-height:1.45;text-align:right"><span>−2</span><span>3</span><span>1</span><span>0</span><span>−1</span><span>2</span><span>0</span><span>0</span><span>−3</span></span></span></div>
+<p>D-Wave's page <a href="https://docs.dwavequantum.com/en/latest/quantum_research/qubo_ising.html" rel="noopener" target="_blank">QUBOs and Ising Models</a> sets up a QUBO with "an N × N upper-triangular matrix of real weights". A matrix is a table of numbers, and real weights are ordinary numbers, so this is our table Q. The page then minimizes f(x) = Σ<sub>i</sub> Q<sub>i,i</sub>x<sub>i</sub> + Σ<sub>i&lt;j</sub> Q<sub>i,j</sub>x<sub>i</sub>x<sub>j</sub>. That is (6), with plus signs in front of both sums.</p>
+<p class="chk"><b>Check with numbers.</b> 3 bits give 3 diagonal boxes and 3 boxes above them, one for each of the 3 pairs. That makes 3 + 3 = 6 costs, and the other 3 boxes hold 0 ✔</p>
+<h2>Step 8 · What x<sup>T</sup>Qx means</h2>
+<p>Books and programs often write the energy as x<sup>T</sup>Qx. Read it as a recipe. Visit every box of the table, multiply the number in the box by the bit of its row and by the bit of its column, and add up all the boxes. The two Σ signs mean "for every row i, and for every column j", so every box is visited once. The little T, short for transpose, turns the column of bits x into a row. The row x<sup>T</sup> on the left picks the rows of Q and the column x on the right picks its columns, which is why the same bits sit down the side and along the top.</p>
+<div class="slip odd" id="r-8"><span><i>x</i><sup>T</sup><i>Qx</i> = <span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i></span></span><span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>j</i></span></span><i>x</i><sub><i>i</i></sub><i>Q</i><sub><i>ij</i></sub><i>x</i><sub><i>j</i></sub></span><b>(8)</b></div>
+<p class="chk"><b>Check with numbers.</b> 3 bits give 3 × 3 = 9 boxes, so the double sum has 9 terms ✔</p>
+<h2>Step 9 · Only boxes whose row bit and column bit are both 1 count</h2>
+<p>The term x<sub>i</sub>Q<sub>ij</sub>x<sub>j</sub> is Q<sub>ij</sub> times x<sub>i</sub>x<sub>j</sub>. By (3), x<sub>i</sub>x<sub>j</sub> is 1 only when both bits are 1. So a box counts only when the bit of its row and the bit of its column are both 1, and every other box adds 0. To find the energy, cross out every row and every column whose bit is 0, and add up what is left.</p>
+<div class="slip" id="r-9"><span><i>x</i><sup>T</sup><i>Qx</i> = sum of the boxes that count</span><b>(9)</b></div>
+<div class="slip odd"><span>box (<i>i</i>, <i>j</i>) counts when &nbsp;<i>x</i><sub><i>i</i></sub> = 1 and <i>x</i><sub><i>j</i></sub> = 1</span></div>
+<figure data-drawing="fig-Q1-s9" id="fig-Q1-s9"><p class="fig-tag">Picture for step 9</p>
+<svg viewBox="0 0 680 260" role="img" aria-label="The table Q with the pattern 1, 1, 0 along the top and down the side. Row 3 and column 3 have the bit 0, so they are crossed out. The boxes left are Q11, Q12, the 0 below the diagonal, and Q22, and their sum is the energy."><g id="Q1s9-g"></g></svg><div class="live"><b id="Q1s9-r1"></b> <span id="Q1s9-r2"></span> </div>
+<ol class="script" hidden><li><b>The pattern x = 110 along the top and down the side.</b> The rows carry the bits x₁, x₂, x₃, and so do the columns.</li><li><b>Each box multiplies its number by its row bit and its column bit.</b> Box (1, 2) gives x₁ × Q₁₂ × x₂ = 1 × Q₁₂ × 1 = Q₁₂.</li><li><b>x₃ = 0, so every box in row 3 is multiplied by 0.</b> Cross out row 3. Whatever its boxes hold, they add 0.</li><li><b>x₃ = 0, so every box in column 3 is multiplied by 0 too.</b> Cross out column 3 as well.</li><li><b>The boxes left are the ones that count.</b> xᵀQx = Q₁₁ + Q₁₂ + 0 + Q₂₂, the boxes whose row bit and column bit are both 1.</li></ol>
+</figure>
+<p class="chk"><b>Check with numbers.</b> For x = 110 the boxes left are (1, 1), (1, 2), (2, 1), (2, 2), so x<sup>T</sup>Qx = Q₁₁ + Q₁₂ + 0 + Q₂₂. With the numbers above that is −2 + 3 + 0 − 1 = 0, which matches E(110) = −2 − 1 + 3 = 0 from (6) ✔</p>
+<h2>Step 10 · The diagonal boxes give the single costs</h2>
+<p>A diagonal box has the same bit on its row and on its column, so it gives x<sub>i</sub>Q<sub>ii</sub>x<sub>i</sub> = Q<sub>ii</sub>x<sub>i</sub>². By (2), x<sub>i</sub>² = x<sub>i</sub>, so the box gives Q<sub>ii</sub>x<sub>i</sub>, the single cost of (4).</p>
+<div class="slip" id="r-10"><span><i>x</i><sub><i>i</i></sub><i>Q</i><sub><i>ii</i></sub><i>x</i><sub><i>i</i></sub> = <i>Q</i><sub><i>ii</i></sub><i>x</i><sub><i>i</i></sub>² = <i>Q</i><sub><i>ii</i></sub><i>x</i><sub><i>i</i></sub></span><b>(10)</b></div>
+<p class="chk"><b>Check with numbers.</b> Box (3, 3) with x₃ = 1 gives (1)(−3)(1) = −3, the same as Q₃₃x₃ = (−3)(1) = −3 ✔</p>
+<h2>Step 11 · The boxes above give the pair costs, and the boxes below give 0</h2>
+<p>A box above the diagonal gives x<sub>i</sub>Q<sub>ij</sub>x<sub>j</sub> = Q<sub>ij</sub>x<sub>i</sub>x<sub>j</sub>, because the order of multiplying doesn't change a product. That is a pair cost from (5). A box below the diagonal holds 0, so it adds 0 × x<sub>i</sub> × x<sub>j</sub> = 0. Put the three kinds of box together.</p>
+<div class="slip odd" id="r-11"><span><i>x</i><sup>T</sup><i>Qx</i> = <span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i></span></span><i>Q</i><sub><i>ii</i></sub><i>x</i><sub><i>i</i></sub> + <span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i>&lt;<i>j</i></span></span><i>Q</i><sub><i>ij</i></sub><i>x</i><sub><i>i</i></sub><i>x</i><sub><i>j</i></sub> + 0 = <i>E</i>(<i>x</i>)</span><b>(11)</b></div>
+<p>So the table recipe (8) and the formula (6) always give the same energy.</p>
+<p class="chk"><b>Check with numbers.</b> x = 101 by boxes gives −2 + 1 + 0 − 3 = −4, and by (6) gives −2 − 3 + 1 = −4 ✔</p>
+<h2>Step 12 · The four words in the name QUBO</h2>
+<p>Each letter of QUBO names one feature of the problem.</p>
+<ul>
+<li><b>Quadratic.</b> The biggest product in the energy is two bits multiplied together, like x₁x₃. Quadratic means the highest power is 2, as in a square.</li>
+<li><b>Unconstrained.</b> Every pattern of bits is allowed. There are no extra rules such as "exactly one bit must be on". <a href="maths-8.html">Lesson Q3</a> builds such rules into the energy itself.</li>
+<li><b>Binary.</b> Every variable is a bit, 0 or 1.</li>
+<li><b>Optimization.</b> We look for the pattern with the lowest energy.</li>
+</ul>
+<div class="slip" id="r-12"><span>Q = Quadratic, &nbsp;U = Unconstrained</span><b>(12)</b></div>
+<div class="slip odd"><span>B = Binary, &nbsp;O = Optimization</span></div>
+<p class="chk"><b>Check with numbers.</b> E = 2x₁ − x₂ + 4x₁x₂ is a QUBO. E = x₁x₂x₃ is a product of three bits, so it isn't quadratic and isn't a QUBO ✔</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip big"><span><i>E</i>(<i>x</i>) = <span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i></span></span><i>Q</i><sub><i>ii</i></sub><i>x</i><sub><i>i</i></sub> + <span class="op"><span class="hi">&nbsp;</span><span class="s">Σ</span><span class="lo"><i>i</i>&lt;<i>j</i></span></span><i>Q</i><sub><i>ij</i></sub><i>x</i><sub><i>i</i></sub><i>x</i><sub><i>j</i></sub> = <i>x</i><sup>T</sup><i>Qx</i></span></div>
+<p><b>(2) The bit rule.</b> x<sub>i</sub>² = x<sub>i</sub>, because 0² = 0 and 1² = 1.</p>
+<p><b>(3) The both-on detector.</b> x<sub>i</sub>x<sub>j</sub> = 1 only when both bits are 1, and 0 otherwise.</p>
+<p><b>(6) The QUBO energy.</b> A cost Q<sub>ii</sub> for every bit that is on, plus a cost Q<sub>ij</sub> for every pair that is both on. Plus signs stand in front, so a negative Q lowers the energy.</p>
+<p><b>(7) The upper triangle.</b> Single costs on the diagonal, pair costs above it, zeros below it.</p>
+<p><b>(9), (11) The box-picking rule.</b> x<sup>T</sup>Qx adds the boxes whose row bit and column bit are both 1, and that always equals (6).</p>
+<p><b>(12) The name.</b> QUBO stands for quadratic unconstrained binary optimization.</p>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>x</i><sub><i>i</i></sub></td><td>bit i, 0 for off and 1 for on</td><td>none</td></tr>
+<tr><td><i>x</i></td><td>the pattern of all the bits, (x₁, x₂, …), written for short as 101 and so on</td><td>none</td></tr>
+<tr><td><i>Q</i><sub><i>ii</i></sub></td><td>cost of bit i when it is on (negative means a reward)</td><td>energy units</td></tr>
+<tr><td><i>Q</i><sub><i>ij</i></sub></td><td>cost of the pair i, j when both are on, with i &lt; j</td><td>energy units</td></tr>
+<tr><td><i>Q</i></td><td>the table of all the costs, an upper triangle</td><td>energy units</td></tr>
+<tr><td><i>E</i>(<i>x</i>)</td><td>energy of the pattern x, the number to make as small as possible</td><td>energy units</td></tr>
+<tr><td><i>x</i><sup>T</sup><i>Qx</i></td><td>short name for (8), the sum of the boxes that count</td><td>energy units</td></tr>
+</tbody>
+</table></div>
+</aside>

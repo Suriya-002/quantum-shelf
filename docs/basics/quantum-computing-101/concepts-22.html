@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What entanglement can and can't do · Quantum Computing 101 · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+<link rel="stylesheet" href="../../theme/room.css?v=02fbff07">
+</head>
+<body data-root="../../" data-lesson="Quantum Computing 101, Step 28: What entanglement can and can't do" data-path="basics/quantum-computing-101/concepts-22.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Basics</a><span aria-hidden="true">›</span><a href="index.html">Quantum Computing 101</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Quantum Computing 101</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · The big picture</li><li><a href="concepts-1.html"><i>0</i>The whole machine at a glance</a></li><li><a href="concepts-2.html"><i>1</i>Bits, and problems too big for them</a></li><li><a href="concepts-3.html"><i>2</i>Where quantum computers help, and the myths</a></li><li><a href="concepts-4.html"><i>3</i>A short history</a></li><li class="heads">Part 2 · <a href="tools.html">The maths you need, gently</a></li><li class="heads">Part 3 · One qubit</li><li><a href="concepts-5.html"><i>11</i>What a qubit is</a></li><li><a href="concepts-6.html"><i>12</i>Measurement and the Born rule</a></li><li><a href="concepts-7.html"><i>13</i>Global phase and relative phase</a></li><li><a href="concepts-8.html"><i>14</i>The Bloch sphere</a></li><li><a href="concepts-9.html"><i>15</i>Measuring in other bases</a></li><li class="heads">Part 4 · Gates on one qubit</li><li><a href="concepts-10.html"><i>16</i>What a gate is</a></li><li><a href="concepts-11.html"><i>17</i>The Pauli gates X, Y and Z</a></li><li><a href="concepts-12.html"><i>18</i>The Hadamard gate</a></li><li><a href="concepts-13.html"><i>19</i>The S and T gates</a></li><li><a href="concepts-14.html"><i>20</i>Rotations by any angle: RX, RY, RZ and U</a></li><li><a href="concepts-15.html"><i>21</i>Chaining gates</a></li><li class="heads">Part 5 · Many qubits</li><li><a href="concepts-16.html"><i>22</i>n qubits need 2ⁿ numbers</a></li><li><a href="concepts-17.html"><i>23</i>Writing multi-qubit states, and qubit order</a></li><li><a href="concepts-18.html"><i>24</i>Product states and entangled states</a></li><li><a href="concepts-19.html"><i>25</i>Two-qubit gates: CNOT, CZ, SWAP and controlled-U</a></li><li><a href="concepts-20.html"><i>26</i>Three-qubit gates: Toffoli, Fredkin and a reversible AND</a></li><li><a href="concepts-21.html"><i>27</i>The Bell states</a></li><li><a href="concepts-22.html" aria-current="true"><i>28</i>What entanglement can and can't do</a></li><li class="heads">Part 6 · The rules that make it work</li><li><a href="concepts-23.html"><i>29</i>Interference</a></li><li><a href="concepts-24.html"><i>30</i>Phase kickback</a></li><li><a href="concepts-25.html"><i>31</i>No-cloning</a></li><li><a href="concepts-26.html"><i>32</i>Why superposition alone isn't a speedup</a></li><li><a href="concepts-27.html"><i>33</i>Reversibility, ancillas and uncomputing</a></li><li class="heads">Part 7 · Circuits</li><li><a href="concepts-28.html"><i>34</i>Reading a circuit diagram</a></li><li><a href="concepts-29.html"><i>35</i>Universal gate sets</a></li><li><a href="concepts-30.html"><i>36</i>Width, depth, native gates and transpiling</a></li><li><a href="concepts-31.html"><i>37</i>Mid-circuit measurement, reset and feed-forward</a></li><li class="heads">Part 8 · First protocols</li><li><a href="concepts-32.html"><i>38</i>Superdense coding</a></li><li><a href="concepts-33.html"><i>39</i>Teleportation</a></li><li><a href="concepts-34.html"><i>40</i>BB84 quantum key distribution</a></li><li class="heads">Part 9 · First algorithms</li><li><a href="concepts-35.html"><i>41</i>Oracles</a></li><li><a href="concepts-36.html"><i>42</i>Deutsch's algorithm</a></li><li><a href="concepts-37.html"><i>43</i>The Deutsch–Jozsa algorithm</a></li><li><a href="concepts-38.html"><i>44</i>The Bernstein–Vazirani algorithm</a></li><li class="heads">Part 10 · Real machines</li><li><a href="concepts-39.html"><i>45</i>The kinds of hardware</a></li><li><a href="concepts-40.html"><i>46</i>Noise: T1, T2 and gate errors</a></li><li><a href="concepts-41.html"><i>47</i>NISQ and fault tolerance</a></li><li><a href="concepts-42.html"><i>48</i>The Qiskit workflow: Sampler and Estimator</a></li><li><a href="concepts-43.html"><i>49</i>Reading results</a></li><li class="heads">After the steps</li><li><a href="concepts-44.html"><i>→</i>Where this leads</a></li><li><a href="concepts-45.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-46.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-47.html"><i>↗</i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 28 of 49</span>
+<p class="kicker">Concepts</p>
+<h1>What entanglement can and can't do</h1>
+<p class="core"><b class="label">Core idea</b>Entangled qubits produce correlations that no pre-arranged plan can match, and Bell tests such as CHSH prove it: entanglement scores up to 2.83 where any plan tops out at 2. But entanglement can't send a message: each side's own results look like fair coin flips whatever the other side does.</p>
+<div class="prose">
+<p>Give Alice and Bob one qubit each of a Bell pair and send them far apart. In each round, Alice picks one of two measurement directions, a or a', and Bob picks one of two, b or b'. Each gets a result, +1 or −1. Over many rounds they work out how often their results agree for each combination. Agreement is summed up as a <strong>correlation</strong> E, from +1 (always agree) to −1 (always disagree).</p>
+<p>The <strong>CHSH test</strong> combines four correlations: S = E(a, b) + E(a, b') + E(a', b) − E(a', b'). If the qubits carried pre-arranged answers for every possible question, S could never be bigger than 2. With a Bell pair and well-chosen directions, quantum mechanics predicts S = 2√2 ≈ 2.83, and experiments find it. The pre-arranged-answers picture is ruled out. That's what the 2022 Nobel prize recognized.</p>
+<p>Here's the limit: Alice's own results are 50–50 no matter which direction Bob picks, or whether he measures at all. The correlation only appears when the two lists are brought together, which takes an ordinary message. So entanglement can't be used to signal faster than light. It's a resource that protocols use up: once measured, a Bell pair is spent.</p>
+<p>More than two qubits can share entanglement. The <strong>GHZ state</strong> (|000⟩ + |111⟩) ÷ √2 links three qubits: all three always agree, and measuring any one settles the other two.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why can't pre-arranged answers beat 2?</p><p>Suppose every round carries fixed answers a, a', b, b', each +1 or −1. Then S = a(b + b') + a'(b − b'). Either b and b' are equal, so b − b' = 0 and b + b' = ±2, or they differ, so b + b' = 0 and b − b' = ±2. Either way each round gives ±2, and the average can't exceed 2.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Doesn't the instant correlation break relativity?</p><p>No. Nothing that either side controls shows up on the other side's results alone. Relativity forbids sending information faster than light, and entanglement doesn't send any.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Were early Bell tests watertight?</p><p>Early experiments had loopholes, such as detectors that missed many particles. In 2015 three groups, in Delft, Vienna and at NIST, closed the main loopholes at the same time, and the quantum predictions held.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>With the best directions, each of the four correlations is ±0.707, so S = 4 × 0.707 = 2√2 ≈ 2.83. No quantum state can score higher; that ceiling is called Tsirelson's bound.</p></aside>
+<figure data-drawing="fig-28" data-scene="room" id="fig-28"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="fig-row two">
+<div class="view" data-label="Alice's Bloch sphere with her two measurement directions, a along Z and a' along X." id="f28-a"></div>
+<div class="view" data-label="Bob's Bloch sphere with his two measurement directions, b and b', at 45 degrees between Z and X." id="f28-b"></div>
+</div><div class="fig-row two bars">
+<div class="view" data-label="3D bars for the four measured correlations." id="f28-e"></div>
+<div class="view" data-label="3D bars comparing the measured score S with the limit of 2 for pre-arranged answers." id="f28-s"></div>
+</div></div></div></div></div><div class="ctrl">
+
+<button data-act="run" type="button">Run 400 rounds</button><button data-act="clear" type="button">Clear</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>Each round, Alice and Bob each pick a direction at random and measure.</li><li>Round 1: Alice measured along a′ and got −1; Bob measured along b′ and got +1.</li><li>Round 2: Alice measured along a and got −1; Bob measured along b′ and got −1.</li><li>Round 3: Alice measured along a and got +1; Bob measured along b and got +1.</li><li>Now 400 rounds quickly. After 403 rounds: S ≈ 2.7, above the limit of 2. Alice got +1 in 51% of her rounds, whatever Bob chose.</li><li>Worked example: the CHSH score with the best directions.</li><li>Quantum mechanics gives E(a,b) = E(a,b′) = E(a′,b) = 0.707 and E(a′,b′) = −0.707.</li><li>S = 0.707 + 0.707 + 0.707 − (−0.707) = 2.83.</li><li>2.83 is bigger than 2, which no pre-arranged plan can reach.</li></ol><p class="drag-hint">Drag any panel to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> Each round, Alice and Bob each pick a direction at random (lit in purple) and measure their half of a Bell pair. The four correlation bars settle near +0.71, +0.71, +0.71 and −0.71. The score bar climbs to about 2.83, past the limit of 2 for any pre-arranged plan, while Alice's own results stay at about 50% +1 and 50% −1.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Work out the CHSH score with the best directions.</p>
+<ol>
+<li>Quantum mechanics gives E(a, b) = E(a, b') = E(a', b) = 0.707 and E(a', b') = −0.707.</li>
+<li>Add them with the CHSH signs: <span class="eq">S = 0.707 + 0.707 + 0.707 − (−0.707) = 2.83</span></li>
+<li>2.83 is bigger than 2, which no set of pre-arranged answers can reach.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>Alice and Bob share a Bell pair. Bob measures first. What are Alice's chances of +1?</p><details><summary class="tag">Show answer</summary><p>50%, whatever Bob did. That's why no message gets through.</p></details></li>
+<li><p>Three qubits are in the GHZ state and q0 reads 1. What will q1 and q2 read?</p><details><summary class="tag">Show answer</summary><p>Both 1. The only parts of the state are |000⟩ and |111⟩.</p></details></li>
+</ol>
+</div>
+<div class="recap">
+<p class="label">Let me get this straight</p>
+<ol>
+<li>n qubits need 2<sup>n</sup> amplitudes, but a measurement gives only n bits.</li>
+<li>Qiskit writes qubit 0 on the right: |q2 q1 q0⟩. The bit string is also the amplitude's position.</li>
+<li>Product states split into one state per qubit; entangled states don't, and their arrows shrink.</li>
+<li>CNOT, CZ and SWAP act on two qubits; with a control in superposition they create entanglement.</li>
+<li>Toffoli computes AND reversibly, so quantum computers can run any classical logic.</li>
+<li>H then CNOT makes a Bell pair: random results that always agree.</li>
+<li>Entanglement beats any pre-arranged plan (CHSH: 2.83 against 2) but can't send messages.</li>
+</ol>
+</div>
+<div class="pager"><a class="btn slab" href="concepts-21.html">Step 27: The Bell states</a><a class="btn go slab" href="concepts-23.html">Step 29: Interference <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+<script src="../../theme/scenes/room.js?v=e849ef6f"></script>
+<script src="../../theme/drawings/qc101/kit.js?v=f339a227"></script>
+<script src="../../theme/drawings/qc101/fig-28.js?v=582196c3"></script>
+</body>
+</html>

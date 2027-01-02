@@ -1,0 +1,108 @@
+---
+title: Deriving E = −J s₁ s₂
+lesson: Spins, and why the energy has a minus sign
+drawings: ising/kit ising/i1
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip big"><span><i>E</i> = −<i>J</i> <i>s</i><sub>1</sub> <i>s</i><sub>2</sub>&nbsp;&nbsp;&nbsp;where each <i>s</i> is +1 or −1</span></div>
+<p class="label">On the board</p>
+<p>We start from the sign rules for multiplying and from one everyday fact, that things settle into their lowest energy. Every step makes one small move.</p>
+<h2>Step 1 · A spin points up or down</h2>
+<p>A spin is a tiny magnet that may point only up or down, with nothing in between. We give it the letter s and a number. Up is +1 and down is −1. Arrows help too, ↑ for up and ↓ for down. With two spins we number them, s₁ for spin 1 and s₂ for spin 2.</p>
+<div class="slip" id="r-1"><span><i>s</i> = +1&nbsp; (up, ↑)&nbsp;&nbsp;&nbsp; or &nbsp;&nbsp;&nbsp;<i>s</i> = −1&nbsp; (down, ↓)</span><b>(1)</b></div>
+<h2>Step 2 · Recall the sign rules</h2>
+<p>We are going to multiply spins, so here are the sign rules from school. Think of multiplying by −1 as turning around. Turn around once and you face backward. Turn around twice and you face forward again, so (−1) × (−1) = +1.</p>
+<div class="slip odd"><span>(+1) × (+1) = +1,&nbsp;&nbsp;&nbsp; (−1) × (−1) = +1</span></div>
+<div class="slip" id="r-2"><span>(+1) × (−1) = −1,&nbsp;&nbsp;&nbsp; (−1) × (+1) = −1</span><b>(2)</b></div>
+<figure data-drawing="fig-I1-s2" id="fig-I1-s2"><p class="fig-tag">Picture for steps 2 and 3</p>
+<svg viewBox="0 0 680 236" role="img" aria-label="A two by two table of s1 times s2. Each box is filled in turn, up times up is plus 1, down times down is plus 1, up times down is minus 1, down times up is minus 1. Then the boxes are colored, same direction gives plus 1 and different directions give minus 1."><g id="I1s2-g"></g></svg><div class="live"><b id="I1s2-r1"></b> <span id="I1s2-r2"></span> </div>
+<ol class="script" hidden><li><b>Two spins, and four ways to set them.</b> Each box will hold s₁ × s₂ for its row and its column.</li><li><b>(+1) × (+1) = +1</b> Plus times plus is plus. Both spins point up.</li><li><b>(−1) × (−1) = +1</b> Multiplying by −1 means turning around. Turn around twice and you face the way you started.</li><li><b>(+1) × (−1) = −1</b> One turn-around is left over, so the answer is −1.</li><li><b>(−1) × (+1) = −1</b> The order doesn’t matter. There is still one turn-around, so the answer is still −1.</li><li><b>Same direction gives +1. Opposite directions give −1.</b> So the product of two spins is a same-or-different detector.</li></ol>
+</figure>
+<h2>Step 3 · The product tells same from different</h2>
+<p>From now on, two letters written side by side are multiplied, so s₁s₂ means s₁ × s₂. Look at the four answers in (2). When both spins point the same way, the product is +1. When they point opposite ways, it is −1. So the one number s₁s₂ works like a detector that says same or different. We say the spins agree when they point the same way, and disagree when they point opposite ways.</p>
+<div class="slip odd"><span><i>s</i><sub>1</sub><i>s</i><sub>2</sub> = +1&nbsp; when they agree</span></div>
+<div class="slip" id="r-3"><span><i>s</i><sub>1</sub><i>s</i><sub>2</sub> = −1&nbsp; when they disagree</span><b>(3)</b></div>
+<p class="chk"><b>Check with numbers.</b> ↑↓ gives (+1) × (−1) = −1, and the spins do point opposite ways. ↓↓ gives (−1) × (−1) = +1, and they do point the same way ✔</p>
+<h2>Step 4 · A spin times itself is 1</h2>
+<p>Multiply a spin by itself. A spin always agrees with itself, so by (3) the answer is +1, whether it points up or down. We write s × s as s² and say "s squared". This small fact tidies up long formulas in later lessons.</p>
+<div class="slip odd" id="r-4"><span><i>s</i><sup>2</sup> = <i>s</i> × <i>s</i> = 1</span><b>(4)</b></div>
+<p class="chk"><b>Check with numbers.</b> (+1)² = (+1) × (+1) = 1 and (−1)² = (−1) × (−1) = 1 ✔</p>
+<h2>Step 5 · Say what a friendly pair wants</h2>
+<p>Now we want an energy for the pair. On this page energies are plain numbers in energy units, because the Ising model is a model. We say how strongly a pair cares about agreeing with a number J, called the coupling. Start with a pair that likes to agree, so J is a positive number, like J = 1. Things settle into their lowest energy, so for this friendly pair, agreeing must come out lower than disagreeing.</p>
+<div class="slip" id="r-5"><span>when <i>J</i> &gt; 0,&nbsp;&nbsp;&nbsp; <i>E</i>(agree) &lt; <i>E</i>(disagree)</span><b>(5)</b></div>
+<p>Here E(agree) means the energy when the spins agree. The sign &lt; means "is less than" and &gt; means "is more than", so J &gt; 0 says that J is a positive number.</p>
+<h2>Step 6 · First try, with no minus sign</h2>
+<p>The simplest guess is the coupling times the detector, with nothing in front. Let's test it on both kinds of pair before we trust it.</p>
+<div class="slip odd" id="r-6"><span>first try&nbsp;&nbsp;&nbsp; <i>E</i> = +<i>J</i> <i>s</i><sub>1</sub><i>s</i><sub>2</sub></span><b>(6)</b></div>
+<p>If the spins agree, s₁s₂ = +1, so E = +J × (+1) = +J. If they disagree, s₁s₂ = −1, so E = +J × (−1) = −J. With J above 0, +J is the bigger of the two numbers. So the agreeing pair comes out HIGH and the disagreeing pair comes out LOW.</p>
+<p class="chk"><b>Check with numbers.</b> With J = 1, ↑↑ gives E = (+1) × (+1) = +1 and ↑↓ gives E = (+1) × (−1) = −1. The agreeing pair is the higher one. That is the wrong way round for a bond that likes to agree, and it breaks (5) ✘</p>
+<h2>Step 7 · Put a minus sign in front</h2>
+<p>A minus sign in front of a number swaps high and low, because −(+1) = −1 and −(−1) = +1. That is exactly the repair we need. So we put one minus sign in front of the whole formula.</p>
+<div class="slip big" id="r-7"><span><i>E</i> = −<i>J</i> <i>s</i><sub>1</sub><i>s</i><sub>2</sub></span><b>(7)</b></div>
+<p>Now agreeing gives E = −J × (+1) = −J, and disagreeing gives E = −J × (−1) = +J. With J above 0, −J is the smaller number, so agreeing is low, just as (5) asks. The minus sign makes agreeing pairs low.</p>
+<p class="chk"><b>Check with numbers.</b> With J = 1, ↑↑ gives E = −1 × (+1) = −1 and ↑↓ gives E = −1 × (−1) = +1. The agreeing pair is now the lower one ✔</p>
+<figure data-drawing="fig-I1-s7" id="fig-I1-s7"><p class="fig-tag">Picture for steps 6 and 7</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="Two energy ladders side by side for J = 1. Without the minus sign, agreeing sits at plus 1 on top and disagreeing at minus 1 at the bottom, the wrong order. Putting a minus sign in front swaps them, so with the minus sign agreeing sits at minus 1 at the bottom, 2J below disagreeing, the right order."><g id="I1s7-g"></g></svg><div class="live"><b id="I1s7-r1"></b> <span id="I1s7-r2"></span> </div>
+<ol class="script" hidden><li><b>Two energy ladders, both with J = 1.</b> The left one uses E = +J s₁s₂, with no minus sign. The right one puts a minus sign in front.</li><li><b>Without the minus sign, agreeing gives E = +1 × (+1) = +1.</b> That puts the agreeing pair at the top of the ladder.</li><li><b>Disagreeing gives E = +1 × (−1) = −1.</b> So the pair would rather disagree. That is the wrong order for a bond that likes to agree ✘</li><li><b>A minus sign in front swaps high and low.</b> −(+1) = −1 and −(−1) = +1, so the two rungs trade places.</li><li><b>With the minus sign, agreeing gives −1 and disagreeing gives +1 ✔</b> Agreeing is now the bottom rung, 2J = 2 below disagreeing.</li></ol>
+</figure>
+<h2>Step 8 · Fill in all four states</h2>
+<p>Each spin has 2 choices, so a pair has 2 × 2 = 4 states. Put each state into (7).</p>
+<div class="table-box"><table>
+<thead><tr><th scope="col">State</th><th scope="col">s₁</th><th scope="col">s₂</th><th scope="col">s₁s₂</th><th scope="col">E = −J s₁s₂</th></tr></thead>
+<tbody>
+<tr><th scope="row">↑↑ agree</th><td class="mth">+1</td><td class="mth">+1</td><td class="mth">+1</td><td class="mth">−<i>J</i> × (+1) = −<i>J</i></td></tr>
+<tr><th scope="row">↑↓ disagree</th><td class="mth">+1</td><td class="mth">−1</td><td class="mth">−1</td><td class="mth">−<i>J</i> × (−1) = +<i>J</i></td></tr>
+<tr><th scope="row">↓↑ disagree</th><td class="mth">−1</td><td class="mth">+1</td><td class="mth">−1</td><td class="mth">−<i>J</i> × (−1) = +<i>J</i></td></tr>
+<tr><th scope="row">↓↓ agree</th><td class="mth">−1</td><td class="mth">−1</td><td class="mth">+1</td><td class="mth">−<i>J</i> × (+1) = −<i>J</i></td></tr>
+</tbody>
+</table></div>
+<p>The two agreeing states share the energy −J, and the two disagreeing states share +J. Flipping both spins never changes s₁s₂, because (−1) × (−1) gives the same +1 as (+1) × (+1).</p>
+<p class="chk"><b>Check with numbers.</b> With J = 1, ↓↓ gives −1 × (−1) × (−1) = −1, the same as ↑↑, and ↓↑ gives −1 × (−1) × (+1) = +1, the same as ↑↓ ✔</p>
+<h2>Step 9 · The gap is 2J</h2>
+<p>How much higher is disagreeing? Take the low energy away from the high one. Taking away a minus number is the same as adding it, so +J − (−J) = J + J.</p>
+<div class="slip odd" id="r-8"><span><i>E</i>(disagree) − <i>E</i>(agree) = (+<i>J</i>) − (−<i>J</i>) = 2<i>J</i></span><b>(8)</b></div>
+<p class="chk"><b>Check with numbers.</b> With J = 1 the gap is (+1) − (−1) = 2, and 2J = 2 × 1 = 2 ✔</p>
+<h2>Step 10 · A negative J flips the preference</h2>
+<p>J is just a number, and nothing stops it from being negative. Look at (7) again. If J is below 0, then −J is above 0. So agreeing gets E = −J, which is now a positive number, and disagreeing gets E = +J, now a negative number. The rungs swap places, and the pair would rather disagree.</p>
+<div class="slip"><span>when <i>J</i> &lt; 0,&nbsp;&nbsp; <i>E</i>(agree) = −<i>J</i> &gt; 0</span></div>
+<div class="slip odd" id="r-9"><span>and&nbsp;&nbsp; <i>E</i>(disagree) = +<i>J</i> &lt; 0</span><b>(9)</b></div>
+<p class="chk"><b>Check with numbers.</b> With J = −2, agreeing gives −(−2) × (+1) = +2 and disagreeing gives −(−2) × (−1) = −2. Disagreeing is the lower one ✔</p>
+<figure data-drawing="fig-I1-s10" id="fig-I1-s10"><p class="fig-tag">Picture for step 10</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A graph of energy against the coupling J from minus 3 to 3. The agree line is E = minus J and falls to the right. The disagree line is E = plus J and rises to the right. They cross at J = 0. A marker visits J = 1, where agreeing is lower, J = minus 2, where disagreeing is lower, and J = 0, where both are 0."><g id="I1s10-g"></g></svg><div class="live"><b id="I1s10-r1"></b> <span id="I1s10-r2"></span> </div>
+<ol class="script" hidden><li><b>J = 1 · agreeing gives −J = −1 and disagreeing gives +J = +1.</b> J is above 0, so the agree line is the lower one. The pair likes to agree.</li><li><b>J = −2 · agreeing gives −J = +2 and disagreeing gives +J = −2.</b> J is below 0, so the lines have swapped. The disagree line is lower, and the pair likes to disagree.</li><li><b>J = 0 · agreeing and disagreeing both give 0.</b> The lines cross at J = 0. The spins aren’t connected, so the pair has no preference.</li><li><b>Sweep J from −3 to 3.</b> Left of 0 the disagree line is lower, and right of 0 the agree line is lower. The minus sign in front never moved. Only the sign of J changed.</li></ol>
+</figure>
+<h2>Step 11 · Keep the two signs apart</h2>
+<p>The energy now holds two different signs, and they do different jobs. The minus sign in front of the formula is part of the rule. It never changes, and it is the reason "J above 0" means "likes to agree". The sign of the number J is chosen by the problem you are describing.</p>
+<p>A positive J makes a pair that likes to agree, called ferromagnetic (ferrum is Latin for iron, the best-known magnetic metal). A negative J makes a pair that likes to disagree, called antiferromagnetic. J = 0 means the two spins are not connected at all.</p>
+<div class="slip"><span><i>J</i> &gt; 0&nbsp; likes to agree (ferromagnetic)</span></div>
+<div class="slip odd" id="r-10"><span><i>J</i> &lt; 0&nbsp; likes to disagree (antiferromagnetic)</span><b>(10)</b></div>
+<p class="chk"><b>Check with numbers.</b> J = 3 gives agreeing pairs −3 and disagreeing pairs +3, so the pair likes to agree. J = −3 gives agreeing pairs +3 and disagreeing pairs −3, so it likes to disagree. The minus sign in front was the same both times ✔</p>
+<figure data-drawing="fig-I1-s11" id="fig-I1-s11"><p class="fig-tag">Picture for step 11</p>
+<svg viewBox="0 0 680 250" role="img" aria-label="The formula E = minus J s1 s2 with its two signs pointed out. The minus sign in front is labeled fixed, part of the rule. The sign inside J is labeled chosen by the problem. Then J = plus 2 gives minus J = minus 2, agreeing low, and J = minus 2 gives minus J = plus 2, agreeing high."><g id="I1s11-g"></g></svg><div class="live"><b id="I1s11-r1"></b> <span id="I1s11-r2"></span> </div>
+<ol class="script" hidden><li><b>The pair energy has two signs in it.</b> One is the minus sign in front. The other hides inside the number J.</li><li><b>The minus sign in front is part of the rule.</b> It is always there, whatever the problem. It is what makes J &gt; 0 mean likes to agree.</li><li><b>The sign of J is chosen by the problem.</b> A problem that wants a pair to agree uses a positive J. A problem that wants it to disagree uses a negative J.</li><li><b>J = +2 · −J = −(+2) = −2, so agreeing is low.</b> The rule’s minus sign meets J’s plus sign and gives −2 for agreeing pairs.</li><li><b>J = −2 · −J = −(−2) = +2, so agreeing is high.</b> Now two minus signs meet and make a plus. The rule didn’t change, only the number J did.</li></ol>
+</figure>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip odd big"><span><i>E</i> = −<i>J</i> <i>s</i><sub>1</sub> <i>s</i><sub>2</sub></span></div>
+<p>Each spin is +1 or −1, so s² = 1, and s₁s₂ is +1 when the spins agree and −1 when they disagree. With J &gt; 0, agreeing gives −J (low) and disagreeing gives +J (high), a gap of 2J. J &gt; 0 means the pair likes to agree (ferromagnetic), and J &lt; 0 means it likes to disagree (antiferromagnetic). The minus sign in front is fixed, and the sign of J belongs to the problem.</p>
+<p class="label">Rules to cite</p>
+<ul style="margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-family: var(--display); font-size: 0.96rem; line-height: 1.45;">
+<li>(1) Spin values · <span class="m"><i>s</i> = +1</span> up, <span class="m"><i>s</i> = −1</span> down</li>
+<li>(3) Agree detector · <span class="m"><i>s</i><sub>1</sub><i>s</i><sub>2</sub> = +1</span> if they agree, <span class="m">−1</span> if they disagree</li>
+<li>(4) Square rule · <span class="m"><i>s</i><sup>2</sup> = 1</span></li>
+<li>(7) Pair energy · <span class="m"><i>E</i> = −<i>J</i> <i>s</i><sub>1</sub><i>s</i><sub>2</sub></span></li>
+<li>(8) Pair gap · <span class="m"><i>E</i>(disagree) − <i>E</i>(agree) = 2<i>J</i></span></li>
+<li>(9) and (10) Sign of J · <span class="m"><i>J</i> &gt; 0</span> likes to agree, <span class="m"><i>J</i> &lt; 0</span> likes to disagree</li>
+</ul>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>s</i>, <i>s</i><sub>1</sub>, <i>s</i><sub>2</sub></td><td>a spin, +1 for up (↑) and −1 for down (↓)</td><td>none</td></tr>
+<tr><td><i>s</i><sub>1</sub><i>s</i><sub>2</sub></td><td>s₁ × s₂, +1 when the spins agree and −1 when they disagree</td><td>none</td></tr>
+<tr><td><i>J</i></td><td>coupling, how strongly the pair cares about agreeing; its sign says which way</td><td>energy units</td></tr>
+<tr><td><i>E</i></td><td>energy of the pair</td><td>energy units</td></tr>
+</tbody>
+</table></div>
+</aside>

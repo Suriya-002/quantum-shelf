@@ -1,0 +1,36 @@
+---
+title: Spins, and why the energy has a minus sign
+mark: I1
+stamp: Lesson I1
+group: Chapter 1 · The Ising model
+drawings: ising/kit ising/i1
+---
+
+<div class="partline">
+<p class="label">Chapter 1</p>
+<h2>The Ising model</h2>
+<p>Picture a row of tiny magnets, each allowed to point only up or down, with one rule that gives the energy of every arrangement. This chapter builds that rule a piece at a time and shows where each of its minus signs comes from. It ends with the plus-sign way of writing the same rule, the form D-Wave's software uses, so you can read either.</p>
+</div>
+<p class="lede">This pair energy is the building block of the whole page. A big Ising model is many pairs like this one added up (<a href="concepts-3.html">Lesson I3</a>). The minus sign in front is the one every physics book writes, and this lesson shows exactly what job it does. Once you see it, the plus signs in D-Wave's software (<a href="concepts-5.html">Lesson I5</a>) hold no surprises either.</p>
+<p class="label">The idea in plain words</p>
+<p>Put two fridge magnets near each other. Turned one way they snap together, and turned the other way they push apart. Inside a piece of iron, every atom behaves like a tiny magnet, and neighboring atoms would rather point the same way.</p>
+<p>The Ising model keeps only the simplest part of this picture. Each tiny magnet, called a spin, may point only up or down, like a light switch that is either on or off. A pair of spins has a low energy when it sits the way it likes and a high energy when it doesn't. Left alone, things settle into their lowest energy, the way a ball rolls to the bottom of a bowl.</p>
+<p>We want one short formula that gives the energy of a pair in each of its four arrangements, which we call its states. It needs exactly one minus sign, and this lesson shows why. In the picture below, flip either spin and watch the energy jump between −J and +J. Here J is a number called the coupling, and it says how strongly the pair cares about agreeing. Then drag J below zero and watch the pair change its mind.</p>
+<figure data-drawing="fig-I1-m" id="fig-I1-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="Two spins joined by a bond, with buttons to flip each spin and a slider for the coupling J from minus 3 to 3. The energy E = minus J times s1 times s2 is worked out under the spins and marked with a gold dot on an energy scale. The bond turns green when the pair is in the arrangement it prefers."><g id="I1m-g"></g></svg><div class="ctrl">
+<button id="I1m-f1" type="button">Flip spin 1</button>
+<button id="I1m-f2" type="button">Flip spin 2</button>
+<label for="I1m-J">Coupling J</label>
+<input id="I1m-J" max="3" min="-3" step="0.5" type="range" value="1"/>
+<output for="I1m-J" id="I1m-Jo">1</output>
+</div><div class="live"><b id="I1m-r1"></b> <span id="I1m-r2"></span> </div>
+<ol class="script" hidden><li>Two spins joined by a bond, with buttons to flip each spin and a slider for the coupling J from minus 3 to 3. <b>The spins agree, so s₁s₂ = +1 and E = −1 × (+1) = −1.</b> J = 1 is above 0, so this pair likes to agree. Agreeing is its low state, 2 below disagreeing.</li><li><b>The spins disagree, so s₁s₂ = −1 and E = −1 × (−1) = +1.</b> J = 1 is above 0, so this pair likes to agree. Disagreeing is its high state, 2 above agreeing.</li><li><b>The spins agree, so s₁s₂ = +1 and E = −1 × (+1) = −1.</b> J = 1 is above 0, so this pair likes to agree. Agreeing is its low state, 2 below disagreeing.</li><li>Drag J below 0 and the rungs swap places, so disagreeing becomes the green rung. <b>The spins agree, so s₁s₂ = +1 and E = −(−2) × (+1) = +2.</b> J = −2 is below 0, so this pair likes to disagree. Agreeing is now its high state, 4 above disagreeing.</li><li><b>The spins disagree, so s₁s₂ = −1 and E = −(−2) × (−1) = −2.</b> J = −2 is below 0, so this pair likes to disagree. Disagreeing is now its low state, 4 below agreeing.</li><li><b>The spins disagree, so s₁s₂ = −1 and E = −0 × (−1) = 0.</b> J = 0 means the two spins are not connected. Every state has E = 0.</li></ol>
+<figcaption><strong>What to watch.</strong> The gold dot on the energy scale is the pair's energy right now. The green rung is the arrangement the pair prefers. While J is above 0, agreeing is the green rung. Drag J below 0 and the rungs swap places, so disagreeing becomes the green rung.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">D-Wave's software writes the energy with a plus sign. Is that a different model?</p>
+<p>It is the same model with the sign of every number flipped. D-Wave's documentation and many optimization papers write the pair energy as E′ = +J′ s₁s₂, and the field part of <a href="concepts-2.html">Lesson I2</a> as +h′s. To keep every energy the same, their numbers are J′ = −J and h′ = −h. So in their form a negative J′ means "likes to agree". The rule "J &gt; 0 means likes to agree" is true only in the minus-sign form used on this page. Before you read any J, look for the sign in front of it. <a href="concepts-5.html">Lesson I5</a> puts the two forms side by side.</p>
+</aside>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Can a real atom's magnet only point up or down?</p>
+<p>A real atom's tiny magnet can point many ways. The Ising model keeps just two directions because that is the simplest rule that still shows neighbors lining up. In some crystals the tiny magnets really are held along one line, so up or down is close to the truth there. For the optimization problems later on this page, two choices per spin is exactly what we want, like yes or no.</p>
+</aside>

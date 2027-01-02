@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bits, and problems too big for them · Quantum Computing 101 · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+<link rel="stylesheet" href="../../theme/room.css?v=02fbff07">
+</head>
+<body data-root="../../" data-lesson="Quantum Computing 101, Step 1: Bits" data-path="basics/quantum-computing-101/concepts-2.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Basics</a><span aria-hidden="true">›</span><a href="index.html">Quantum Computing 101</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Quantum Computing 101</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · The big picture</li><li><a href="concepts-1.html"><i>0</i>The whole machine at a glance</a></li><li><a href="concepts-2.html" aria-current="true"><i>1</i>Bits, and problems too big for them</a></li><li><a href="concepts-3.html"><i>2</i>Where quantum computers help, and the myths</a></li><li><a href="concepts-4.html"><i>3</i>A short history</a></li><li class="heads">Part 2 · <a href="tools.html">The maths you need, gently</a></li><li class="heads">Part 3 · One qubit</li><li><a href="concepts-5.html"><i>11</i>What a qubit is</a></li><li><a href="concepts-6.html"><i>12</i>Measurement and the Born rule</a></li><li><a href="concepts-7.html"><i>13</i>Global phase and relative phase</a></li><li><a href="concepts-8.html"><i>14</i>The Bloch sphere</a></li><li><a href="concepts-9.html"><i>15</i>Measuring in other bases</a></li><li class="heads">Part 4 · Gates on one qubit</li><li><a href="concepts-10.html"><i>16</i>What a gate is</a></li><li><a href="concepts-11.html"><i>17</i>The Pauli gates X, Y and Z</a></li><li><a href="concepts-12.html"><i>18</i>The Hadamard gate</a></li><li><a href="concepts-13.html"><i>19</i>The S and T gates</a></li><li><a href="concepts-14.html"><i>20</i>Rotations by any angle: RX, RY, RZ and U</a></li><li><a href="concepts-15.html"><i>21</i>Chaining gates</a></li><li class="heads">Part 5 · Many qubits</li><li><a href="concepts-16.html"><i>22</i>n qubits need 2ⁿ numbers</a></li><li><a href="concepts-17.html"><i>23</i>Writing multi-qubit states, and qubit order</a></li><li><a href="concepts-18.html"><i>24</i>Product states and entangled states</a></li><li><a href="concepts-19.html"><i>25</i>Two-qubit gates: CNOT, CZ, SWAP and controlled-U</a></li><li><a href="concepts-20.html"><i>26</i>Three-qubit gates: Toffoli, Fredkin and a reversible AND</a></li><li><a href="concepts-21.html"><i>27</i>The Bell states</a></li><li><a href="concepts-22.html"><i>28</i>What entanglement can and can't do</a></li><li class="heads">Part 6 · The rules that make it work</li><li><a href="concepts-23.html"><i>29</i>Interference</a></li><li><a href="concepts-24.html"><i>30</i>Phase kickback</a></li><li><a href="concepts-25.html"><i>31</i>No-cloning</a></li><li><a href="concepts-26.html"><i>32</i>Why superposition alone isn't a speedup</a></li><li><a href="concepts-27.html"><i>33</i>Reversibility, ancillas and uncomputing</a></li><li class="heads">Part 7 · Circuits</li><li><a href="concepts-28.html"><i>34</i>Reading a circuit diagram</a></li><li><a href="concepts-29.html"><i>35</i>Universal gate sets</a></li><li><a href="concepts-30.html"><i>36</i>Width, depth, native gates and transpiling</a></li><li><a href="concepts-31.html"><i>37</i>Mid-circuit measurement, reset and feed-forward</a></li><li class="heads">Part 8 · First protocols</li><li><a href="concepts-32.html"><i>38</i>Superdense coding</a></li><li><a href="concepts-33.html"><i>39</i>Teleportation</a></li><li><a href="concepts-34.html"><i>40</i>BB84 quantum key distribution</a></li><li class="heads">Part 9 · First algorithms</li><li><a href="concepts-35.html"><i>41</i>Oracles</a></li><li><a href="concepts-36.html"><i>42</i>Deutsch's algorithm</a></li><li><a href="concepts-37.html"><i>43</i>The Deutsch–Jozsa algorithm</a></li><li><a href="concepts-38.html"><i>44</i>The Bernstein–Vazirani algorithm</a></li><li class="heads">Part 10 · Real machines</li><li><a href="concepts-39.html"><i>45</i>The kinds of hardware</a></li><li><a href="concepts-40.html"><i>46</i>Noise: T1, T2 and gate errors</a></li><li><a href="concepts-41.html"><i>47</i>NISQ and fault tolerance</a></li><li><a href="concepts-42.html"><i>48</i>The Qiskit workflow: Sampler and Estimator</a></li><li><a href="concepts-43.html"><i>49</i>Reading results</a></li><li class="heads">After the steps</li><li><a href="concepts-44.html"><i>→</i>Where this leads</a></li><li><a href="concepts-45.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-46.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-47.html"><i>↗</i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 1 of 49</span>
+<p class="kicker">Concepts</p>
+<h1>Bits, and problems too big for them</h1>
+<p class="core"><b class="label">Core idea</b>A bit is a switch that's either 0 or 1. Every extra bit doubles the number of possible patterns, so the count explodes. Some problems need you to search through, or keep track of, so many patterns that no ordinary computer could ever finish.</p>
+<div class="prose">
+<p>Everything in an ordinary computer is stored as <strong>bits</strong>. A bit is like a light switch: off is 0 and on is 1. One bit has 2 possible values. Two bits have 4 patterns: 00, 01, 10 and 11. Three bits have 8. Every bit you add doubles the count, so n bits have 2 × 2 × … × 2 = 2<sup>n</sup> patterns. Eight bits, one byte, already have 256.</p>
+<p>Doubling grows faster than people expect. Ten bits give 1,024 patterns. Twenty bits give about a million. About 270 bits give more patterns than there are atoms in the whole observable universe. A computer can store those 270 bits easily, but it can only ever hold one of the patterns at a time.</p>
+<p>That's fine for most jobs, but some problems are built out of this explosion. To simulate a molecule exactly, you have to keep track of how all its electrons can be arranged together, and the number of arrangements doubles with every extra orbital. To break some kinds of encryption you'd have to find the two prime numbers that multiply to a huge number, and the best known ordinary methods slow down enormously as the number grows. To find the best route through many cities you face more possible routes than you could ever list.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Isn't my computer fast enough to try every pattern?</p><p>Only for small numbers of bits. A computer that checks a billion patterns per second would need about 585 years to try every pattern of 64 bits, and every extra bit doubles that time.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">So does a quantum computer try every pattern at once?</p><p>Not in any way you can read out. A set of qubits can be in a mix of many patterns, but measuring gives you only one of them, picked at random. The skill is arranging for the right answer to become very likely before you measure (steps <a href="concepts-23.html">29</a> and <a href="concepts-26.html">32</a>).</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Are all hard problems easy for a quantum computer?</p><p>No. For the hardest search-style problems, the ones computer scientists call NP-complete, nobody expects a quantum computer to give more than a modest speedup. The big expected gains are for a few problems with special structure, such as factoring and simulating nature.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>2<sup>64</sup> is about 18 billion billion. At a billion checks per second, trying them all takes about 18 billion seconds, which is roughly 585 years.</p></aside>
+<figure data-drawing="fig-1" data-scene="room" id="fig-1"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="view" data-label="A row of 3D cubes, one per bit, showing 0 or 1, and behind them a row of bars showing how many patterns 1, 2, 3 and more bits can make. The tallest bar is always the newest one." id="f1-s"></div></div></div></div></div><div class="ctrl">
+
+<button data-act="add" type="button">Add a bit</button><button data-act="rem" type="button">Remove a bit</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>A row of 3D cubes, one per bit, showing 0 or 1, and behind them a row of bars showing how many patterns 1, 2, 3 and more bits can make.</li><li>1 bit can make 2 to the power 1 = 2 patterns. Pattern 2 of 2:  1</li><li>2 bits can make 2 to the power 2 = 4 patterns. Pattern 4 of 4:  11</li><li>3 bits can make 2 to the power 3 = 8 patterns. Pattern 8 of 8:  111</li><li>4 bits can make 2 to the power 4 = 16 patterns. Pattern 16 of 16:  1111</li><li>5 bits can make 2 to the power 5 = 32 patterns.</li><li>6 bits can make 2 to the power 6 = 64 patterns.</li><li>7 bits can make 2 to the power 7 = 128 patterns.</li><li>8 bits can make 2 to the power 8 = 256 patterns.</li><li>9 bits can make 2 to the power 9 = 512 patterns.</li><li>10 bits can make 2 to the power 10 = 1,024 patterns.</li><li>Each extra bit doubles the count. Ten bits already make 1,024 patterns, but a computer holds only one at a time.</li><li>Worked example: every pattern of 3 bits.</li><li>Counting in binary… Pattern 8 of 8:  111</li><li>That was 8 patterns: 2 × 2 × 2 = 8.</li><li>Now add a fourth bit.</li><li>Every old pattern now appears twice, with the new bit at 0 and at 1: 8 × 2 = 16. Pattern 16 of 16:  1111</li></ol><p class="drag-hint">Drag the scene to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> The cubes in front are the bits; gold means 1. For small numbers of bits they count through every pattern. The bars behind show how many patterns each number of bits allows, scaled so the newest bar always fits. Every time a bit is added, the new bar is twice the last one, and the older bars shrink towards nothing beside it.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>List every pattern of 3 bits, then see what one more bit does.</p>
+<ol>
+<li>Count in binary from 0: <span class="eq">000, 001, 010, 011, 100, 101, 110, 111</span> That's 8 patterns, and 2 × 2 × 2 = 8.</li>
+<li>Add a fourth bit. Every old pattern now appears twice, once with the new bit at 0 and once with it at 1, so there are <span class="eq">8 × 2 = 16 patterns</span></li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>How many patterns can 5 bits make?</p><details><summary class="tag">Show answer</summary><p>2 × 2 × 2 × 2 × 2 = 32.</p></details></li>
+<li><p>Ten bits make 1,024 patterns. How many do eleven bits make?</p><details><summary class="tag">Show answer</summary><p>Twice as many: 2,048.</p></details></li>
+</ol>
+</div>
+<div class="pager"><a class="btn slab" href="concepts-1.html">The whole machine at a glance</a><a class="btn go slab" href="concepts-3.html">Step 2: Where quantum computers help <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+<script src="../../theme/scenes/room.js?v=e849ef6f"></script>
+<script src="../../theme/drawings/qc101/kit.js?v=f339a227"></script>
+<script src="../../theme/drawings/qc101/fig-1.js?v=79d2cc41"></script>
+</body>
+</html>

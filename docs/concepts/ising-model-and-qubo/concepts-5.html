@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The plus-sign form, as D-Wave writes it · Ising model and QUBO · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+</head>
+<body data-root="../../" data-lesson="Ising model and QUBO, Lesson I5: The plus-sign form" data-path="concepts/ising-model-and-qubo/concepts-5.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Concepts</a><span aria-hidden="true">›</span><a href="index.html">Ising model and QUBO</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Ising model and QUBO</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Chapter 1 · The Ising model</li><li><a href="concepts-1.html"><i>I1</i>Spins, and why the energy has a minus sign</a></li><li><a href="concepts-2.html"><i>I2</i>A spin in a field</a></li><li><a href="concepts-3.html"><i>I3</i>The full Ising energy</a></li><li><a href="concepts-4.html"><i>I4</i>Frustration, and why the lowest energy is hard to find</a></li><li><a href="concepts-5.html" aria-current="true"><i>I5</i>The plus-sign form, as D-Wave writes it</a></li><li><a href="concepts-6.html"><i></i>A row that never switches, and a sheet that does</a></li><li class="heads">Chapter 2 · QUBO</li><li><a href="concepts-7.html"><i>Q1</i>Bits, and the QUBO energy</a></li><li><a href="concepts-8.html"><i>Q2</i>Turning Ising into QUBO, and back</a></li><li><a href="concepts-9.html"><i>Q3</i>Writing real problems as QUBO and Ising</a></li><li><a href="concepts-10.html"><i>Q4</i>Finding the lowest energy</a></li><li><a href="concepts-11.html"><i></i>From magnets to machines that hunt for low energy</a></li><li class="heads">After the course</li><li><a href="concepts-12.html"><i></i>Where this goes next</a></li><li class="heads">Reference</li><li><a href="concepts-13.html"><i></i>How the story unfolded</a></li><li><a href="concepts-14.html"><i></i>Words used in this course</a></li><li><a href="concepts-15.html"><i></i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson I5</span>
+<p class="kicker">Concepts</p>
+<h1>The plus-sign form, as D-Wave writes it</h1>
+<p class="lede">D-Wave's software and most optimization papers write the Ising energy with plus signs. Physics books, and Lessons I1 to I4, write it with minus signs. This lesson shows that the two are one model with every J and h flipped. In the plus-sign form a negative J′ means "likes to agree" and a negative h′ means "likes up", and after this lesson a negative number can't fool you again.</p>
+<p class="label">The idea in plain words</p>
+<p>Two bank statements can show the same withdrawal in two ways. One has a column headed "Money taken out" and writes 500 in it. The other has one column headed "Change" and writes −500. Both say your money went down by 500. The minus sign just moved from the heading into the number.</p>
+<p>The Ising energy comes in the same two styles. The physics style keeps a minus sign in front of each sum, so a pair that likes to agree gets a positive J. The plus-sign style, which D-Wave uses, has nothing in front of its sums, so the minus sign has to live inside the number. There a pair that likes to agree gets a negative number. We write the plus-sign numbers with a small mark, J′ and h′ (say "J prime" and "h prime"), so the two styles can never be mixed up.</p>
+<p>So a negative number means opposite things in the two styles, and that is the whole puzzle. In the picture below, move the sliders of the minus-sign form. The plus-sign numbers flip the other way, and every energy in the table stays exactly the same.</p>
+<figure data-scene="drawing" data-drawing="fig-I5-m" id="fig-I5-m"><p class="fig-tag">Animation · the main idea</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 300" role="img" aria-label="Two control panels side by side for a pair of spins. The left panel is the minus-sign form with J, h1 and h2. The right panel is the plus-sign form, whose J prime, h1 prime and h2 prime always have the opposite sign while their colors, which show what each number means, stay the same. A table below lists all four states and shows that both forms give the same energy for each one."><g id="I5m-g"></g></svg></div></div></div></div><div class="ctrl">
+<span class="opt"><label for="I5m-J">J₁₂</label><input id="I5m-J" max="3" min="-3" step="0.5" type="range" value="1"/><output for="I5m-J" id="I5m-Jo">1</output></span>
+<span class="opt"><label for="I5m-h1">h₁</label><input id="I5m-h1" max="2" min="-2" step="0.25" type="range" value="0.5"/><output for="I5m-h1" id="I5m-h1o">0.5</output></span>
+<span class="opt"><label for="I5m-h2">h₂</label><input id="I5m-h2" max="2" min="-2" step="0.25" type="range" value="0"/><output for="I5m-h2" id="I5m-h2o">0</output></span>
+<span class="grp"><button id="I5m-s1" type="button">Flip spin 1</button><button id="I5m-s2" type="button">Flip spin 2</button></span>
+</div><div class="live"><b id="I5m-r1"></b> <span id="I5m-r2"></span> </div>
+<ol class="script" hidden><li>Two control panels side by side for a pair of spins. <b>State ↑↑. Minus-sign form, E = −(1)(+1)(+1) − (0.5)(+1) − (0)(+1) = −1.5</b> Plus-sign form, E′ = (−0.5)(+1) + (0)(+1) + (−1)(+1)(+1) = −1.5, the same ✔ The lowest state is ↑↑ in both forms.</li><li>Each bar on the right points the opposite way from the bar beside it on the left, yet the two have the same color, because the color shows what the number means. <b>State ↑↑. Minus-sign form, E = −(−2)(+1)(+1) − (0.5)(+1) − (0)(+1) = 1.5</b> Plus-sign form, E′ = (−0.5)(+1) + (0)(+1) + (2)(+1)(+1) = 1.5, the same ✔ The lowest state is ↑↓ in both forms.</li><li><b>State ↑↑. Minus-sign form, E = −(−2)(+1)(+1) − (−1)(+1) − (0)(+1) = 3</b> Plus-sign form, E′ = (1)(+1) + (0)(+1) + (2)(+1)(+1) = 3, the same ✔ The lowest state is ↓↑ in both forms.</li><li><b>State ↑↑. Minus-sign form, E = −(−2)(+1)(+1) − (−1)(+1) − (1)(+1) = 2</b> Plus-sign form, E′ = (1)(+1) + (−1)(+1) + (2)(+1)(+1) = 2, the same ✔ The lowest state is ↓↑ in both forms.</li><li><b>State ↑↓. Minus-sign form, E = −(−2)(+1)(−1) − (−1)(+1) − (1)(−1) = 0</b> Plus-sign form, E′ = (1)(+1) + (−1)(−1) + (2)(+1)(−1) = 0, the same ✔ The lowest state is ↓↑ in both forms.</li></ol>
+<figcaption><strong>What to watch.</strong> Each bar on the right points the opposite way from the bar beside it on the left, yet the two have the same color, because the color shows what the number means. Green likes to agree, orange likes to disagree, blue likes up and violet likes down. Every column of the table gives the same energy in both forms. Flip the spins to see the sum for any state in the line below the picture.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Does the plus-sign form change which state is best?</p>
+<p>No. <a href="maths-5.html#step-8">Step 8</a> showed that E′(s) = E(s) for every state, so the lowest state is the same state in both forms. The danger is typing physics-book numbers into a plus-sign program without flipping them. Then the program works with −E in place of E, and its "best" state is the one with the highest energy, the worst answer of all.</p>
+</aside>
+<div class="pager"><a class="btn slab" href="concepts-4.html">Lesson I4: Frustration</a><a class="btn go slab" href="concepts-6.html">A row that never switches <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+<script src="../../theme/scenes/drawing.js?v=79687939"></script>
+<script src="../../theme/drawings/ising/kit.js?v=611c98ef"></script>
+<script src="../../theme/drawings/ising/i5.js?v=fa447e7c"></script>
+</body>
+</html>

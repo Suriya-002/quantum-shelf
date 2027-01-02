@@ -1,0 +1,47 @@
+---
+title: Spins, and why the energy has a minus sign
+drawings: ising/kit ising/i1
+---
+
+<h2>Worked example 1 · A friendly pair, J = 1</h2>
+<p class="given"><span class="gk">Given</span> a pair of spins with J = 1, both pointing up. <span class="gk">Find</span> its energy before and after flipping spin 2, and the gap between the two.</p>
+<figure data-drawing="fig-I1-e1" id="fig-I1-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="Two spins with J = 1. Both up gives s1 s2 = plus 1 and E = minus 1, marked low on an energy scale. Spin 2 flips down, s1 s2 = minus 1 and E = plus 1, marked high. A bracket shows the gap of 2, which is 2J."><g id="I1e1-g"></g></svg><div class="live"><b id="I1e1-r1"></b> <span id="I1e1-r2"></span> </div>
+<ol class="script" hidden><li><b>A pair with J = 1, both spins up.</b> Find the energy before and after one flip, and the gap. Follow the working below, one line at a time.</li><li><b>Both up, s₁s₂ = (+1) × (+1) = +1.</b> Both spins point the same way, so they agree.</li><li><b>E = −J s₁s₂ = −1 × (+1) = −1.</b> The minus sign puts this agreeing pair low, at −1 (gold dot).</li><li><b>Flip spin 2 down, so s₁s₂ = (+1) × (−1) = −1.</b> Now the spins point opposite ways, so they disagree.</li><li><b>E = −1 × (−1) = +1.</b> The disagreeing pair sits high, at +1.</li><li><b>Gap = (+1) − (−1) = 2 = 2J ✔</b> Flipping one spin of this friendly pair costs 2 energy units.</li></ol>
+</figure>
+<ol class="work" id="I1-ex1-w">
+<li>Both up means s₁ = +1 and s₂ = +1, so s₁s₂ = (+1) × (+1) = +1.</li>
+<li>Put it into (7), E = −J s₁s₂ = −1 × (+1) = −1.</li>
+<li>Flip spin 2 down, so s₂ = −1 and s₁s₂ = (+1) × (−1) = −1.</li>
+<li>Now E = −1 × (−1) = +1.</li>
+<li>The gap is (+1) − (−1) = 2, and rule (8) gives 2J = 2 × 1 = 2 ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> Both up, E = −1. With one spin flipped, E = +1. The gap is 2, which is 2J. The minus sign puts the agreeing pair at the bottom, where a friendly pair belongs.</p>
+<h2>Worked example 2 · An unfriendly pair, J = −2</h2>
+<p class="given"><span class="gk">Given</span> a pair of spins with J = −2. <span class="gk">Find</span> the energy when the spins agree and when they disagree, and which one the pair prefers.</p>
+<figure data-drawing="fig-I1-e2" id="fig-I1-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="Two spins with J = minus 2. Minus J is plus 2. Agreeing gives E = plus 2, high on the energy scale, with an orange dashed bond. Flipping spin 2 to disagree gives E = minus 2, low, with a green bond. A bracket shows the gap of 4."><g id="I1e2-g"></g></svg><div class="live"><b id="I1e2-r1"></b> <span id="I1e2-r2"></span> </div>
+<ol class="script" hidden><li><b>A pair with J = −2.</b> Find the energy when the spins agree and when they disagree, and which the pair prefers.</li><li><b>J = −2 is below 0, so −J = −(−2) = +2.</b> Two minus signs make a plus.</li><li><b>Agree, ↑↑ · E = −(−2) × (+1) = +2.</b> With a negative J, agreeing sits high. The bond is orange because the pair doesn’t like this state.</li><li><b>Disagree, ↑↓ · E = −(−2) × (−1) = −2.</b> Disagreeing sits low, and the bond turns green.</li><li><b>−2 is lower than +2, so the pair prefers to disagree.</b> A negative J is antiferromagnetic, rule (10).</li><li><b>Gap = (+2) − (−2) = 4.</b> That is 2 × 2, twice the size of J.</li></ol>
+</figure>
+<ol class="work" id="I1-ex2-w">
+<li>J = −2 is below 0, so −J = −(−2) = +2.</li>
+<li>Agree, ↑↑, has s₁s₂ = +1, so E = −J s₁s₂ = −(−2) × (+1) = +2.</li>
+<li>Disagree, ↑↓, has s₁s₂ = −1, so E = −(−2) × (−1) = −2.</li>
+<li>−2 is lower than +2, so this pair prefers to disagree. A negative J is antiferromagnetic, as rule (10) says.</li>
+<li>The gap is (+2) − (−2) = 4, which is 2 × 2, twice the size of J.</li>
+</ol>
+<p class="answer"><b>Answer</b> Agreeing gives +2 and disagreeing gives −2, so the pair prefers to disagree. The minus sign in front is still there. Only the sign of J changed, and that swapped the rungs.</p>
+<h2>Worked example 3 · All four states, J = 0.5</h2>
+<p class="given"><span class="gk">Given</span> a pair of spins with J = 0.5. <span class="gk">Find</span> the energy of each of the four states, and the lowest one.</p>
+<figure data-drawing="fig-I1-e3" id="fig-I1-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="The four states up up, up down, down up and down down, each with its product s1 s2 and its energy for J = 0.5. Up up and down down get minus 0.5 and sit on the low shelf, the other two get plus 0.5 and sit on the high shelf. Arcs link each state to the one with both spins flipped."><g id="I1e3-g"></g></svg><div class="live"><b id="I1e3-r1"></b> <span id="I1e3-r2"></span> </div>
+<ol class="script" hidden><li><b>A pair with J = 0.5, and its four states.</b> Find the energy of each one and the lowest.</li><li><b>↑↑ · s₁s₂ = (+1) × (+1) = +1, so E = −0.5 × (+1) = −0.5.</b> The spins agree, so this state sits on the low shelf.</li><li><b>↑↓ · s₁s₂ = (+1) × (−1) = −1, so E = −0.5 × (−1) = +0.5.</b> The spins disagree, so this state sits on the high shelf.</li><li><b>↓↑ · s₁s₂ = (−1) × (+1) = −1, so E = +0.5.</b> Another disagreeing state, also on the high shelf.</li><li><b>↓↓ · s₁s₂ = (−1) × (−1) = +1, so E = −0.5.</b> Both spins point down, and they still agree. Low shelf.</li><li><b>The lowest energy, −0.5, is shared by ↑↑ and ↓↓.</b> Flipping both spins turns (+1) × (+1) into (−1) × (−1). The product stays +1, so the energy can’t change.</li></ol>
+</figure>
+<ol class="work" id="I1-ex3-w">
+<li>↑↑ has s₁s₂ = (+1) × (+1) = +1, so E = −0.5 × (+1) = −0.5.</li>
+<li>↑↓ has s₁s₂ = (+1) × (−1) = −1, so E = −0.5 × (−1) = +0.5.</li>
+<li>↓↑ has s₁s₂ = (−1) × (+1) = −1, so E = +0.5.</li>
+<li>↓↓ has s₁s₂ = (−1) × (−1) = +1, so E = −0.5.</li>
+<li>The lowest energy, −0.5, is shared by ↑↑ and ↓↓. Flipping both spins turns (+1) × (+1) into (−1) × (−1), and the product stays +1, so the energy can't change.</li>
+</ol>
+<p class="answer"><b>Answer</b> ↑↑ and ↓↓ both have E = −0.5, and ↑↓ and ↓↑ both have E = +0.5. There are two lowest states, ↑↑ and ↓↓, because a coupling only sees whether the spins agree.</p>

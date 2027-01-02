@@ -1,0 +1,35 @@
+---
+title: Why the energy steps must be hf
+mark: 13
+stamp: Lesson 13
+group: Blackbody radiation, chapter 5 · Planck's quantum
+drawings: blackbody/kit blackbody/l13
+---
+
+<div class="partline">
+<p class="label">Chapter 5</p>
+<h2>Planck's quantum</h2>
+<p>The measurements force each wave's energy to come in steps of h × f. This chapter derives that, finds the average energy that follows from it, and puts the pieces together into Planck's law.</p>
+</div>
+<p class="lede">Lesson 12 showed that giving every wave kT leads to endless energy. Lesson 10 showed what happens if a wave's energy comes in steps of size s instead. This lesson finds what the step must be. A measured fact about the glow forces it to grow in step with the frequency, s = hf. This is Planck's big idea, and the rest of the doc follows from it.</p>
+<p class="label">The idea in plain words</p>
+<p>Give every wave its own staircase of energy. A wave can stand on the floor, or on the first stair, or the second, but never between stairs. Heat gives each wave kicks of about kT. If the stairs are tiny, the kicks carry the wave up easily and it holds about kT, as in classical physics. If the stairs are tall, the kicks rarely lift it even one stair, so it sits on the floor holding nothing.</p>
+<p>That is how high-frequency waves could hold less than kT and end the catastrophe. But how tall should each wave's stairs be? The measured glow answers that. Heat a box twice as hot and its whole glow curve stretches to twice the frequencies (Lesson 2). We'll show that this only works if a wave of twice the frequency has stairs twice as tall. So the stair height is proportional to frequency, s = hf. In the picture below, the wave on the right has taller stairs. Make them taller and watch it freeze.</p>
+<figure data-drawing="fig-L13-m" id="fig-L13-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 300" role="img" aria-label="Two energy ladders in the same box. The low-frequency wave on the left has tiny steps and its ball hops freely, holding nearly kT on average. The high-frequency wave on the right has tall steps, and its ball rarely leaves the floor.">
+        <g id="L13m-g"></g>
+      </svg><div class="ctrl">
+<label for="L13m-s">Right wave's step</label>
+<input id="L13m-s" max="6" min="0.2" step="0.1" type="range" value="3"/>
+<output for="L13m-s" id="L13m-so">3.0 kT</output>
+</div><div class="live"><b id="L13m-r1"></b> <span id="L13m-r2"></span> </div>
+<ol class="script" hidden><li>Two energy ladders in the same box. The low-frequency wave on the left has tiny steps and its ball hops freely, holding nearly kT on average. The high-frequency wave on the right has tall steps, and its ball rarely leaves the floor. <b>Left wave, step 0.2 kT, holds 0.90 kT on average. Right wave, step 3.0 kT, holds only 0.16 kT.</b> The right wave sits on the floor 95% of the time. Tall steps freeze a wave out.</li><li>Each ball gets random heat kicks. A kick can always drop it one rung, but lifting it one rung succeeds only sometimes, less often for taller rungs (Boltzmann's rule, Lesson 9). <b>Left wave, step 0.2 kT, holds 0.90 kT on average. Right wave, step 3.0 kT, holds only 0.16 kT.</b> The right wave sits on the floor 95% of the time. Tall steps freeze a wave out.</li><li>The gold lines show each wave's average energy, and the dashed line marks kT. <b>Left wave, step 0.2 kT, holds 0.90 kT on average. Right wave, step 1.0 kT, holds 0.58 kT.</b> The right wave sits on the floor 63% of the time.</li><li><b>Left wave, step 0.2 kT, holds 0.90 kT on average. Right wave, step 0.5 kT, holds 0.77 kT.</b> The right wave sits on the floor 39% of the time. Small steps let it hold nearly kT.</li><li><b>Left wave, step 0.2 kT, holds 0.90 kT on average. Right wave, step 2.0 kT, holds only 0.31 kT.</b> The right wave sits on the floor 86% of the time. Tall steps freeze a wave out.</li></ol>
+<figcaption><strong>What to watch.</strong> Each ball gets random heat kicks. A kick can always drop it one rung, but lifting it one rung succeeds only sometimes, less often for taller rungs (Boltzmann's rule, Lesson 9). The gold lines show each wave's average energy, and the dashed line marks kT.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Can you prove that taller steps always give a smaller average?</p>
+<p>Measure the step in units of kT and call it y, so the average is y ÷ (e<sup>y</sup> − 1) times kT. By the quotient rule (Toolkit A8), its slope is [(e<sup>y</sup> − 1) − y × e<sup>y</sup>] ÷ (e<sup>y</sup> − 1)². The bottom is a square, so it is positive. The top is e<sup>y</sup>(1 − y) − 1. Multiply out A5's series, e<sup>y</sup>(1 − y) = (1 + y + y²/2 + y³/6 + …)(1 − y) = 1 − y²/2 − y³/3 − y⁴/8 and so on. Each term after the 1 is yⁿ times 1/n! − 1/(n − 1)!, which is negative for every n from 2 up. So for y &gt; 0 every term after the 1 is negative, e<sup>y</sup>(1 − y) &lt; 1, and the top is negative. A negative slope everywhere means the average always falls as the step grows.</p>
+</aside>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Does s = hf mean that light comes in little packets?</p>
+<p>This lesson only needs the energy of each wave in the box to come in steps of hf. The bolder idea, that light itself travels as packets of energy hf called photons, came a little later and is the subject of a later doc in this series.</p>
+</aside>

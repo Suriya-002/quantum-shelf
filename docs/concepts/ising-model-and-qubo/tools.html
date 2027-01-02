@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maths you need first · Ising model and QUBO · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Concepts</a><span aria-hidden="true">›</span><a href="index.html">Ising model and QUBO</a><span aria-hidden="true">›</span><span>Maths you need first</span></nav><p class="title">Ising model and QUBO</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>For each lesson</p><ol><li><a href="#lesson-i1-spins-and-why-the-energy-has-a-minus-sign"><i></i>Lesson I1 · Spins, and why the energy has a minus sign</a></li><li><a href="#lesson-i2-a-spin-in-a-field"><i></i>Lesson I2 · A spin in a field</a></li><li><a href="#lesson-i3-the-full-ising-energy"><i></i>Lesson I3 · The full Ising energy</a></li><li><a href="#lesson-i4-frustration-and-why-the-lowest-energy-is-hard-to-find"><i></i>Lesson I4 · Frustration, and why the lowest energy is hard to find</a></li><li><a href="#lesson-i5-the-plus-sign-form-as-d-wave-writes-it"><i></i>Lesson I5 · The plus-sign form, as D-Wave writes it</a></li><li><a href="#lesson-q1-bits-and-the-qubo-energy"><i></i>Lesson Q1 · Bits, and the QUBO energy</a></li><li><a href="#lesson-q2-turning-ising-into-qubo-and-back"><i></i>Lesson Q2 · Turning Ising into QUBO, and back</a></li><li><a href="#lesson-q3-writing-real-problems-as-qubo-and-ising"><i></i>Lesson Q3 · Writing real problems as QUBO and Ising</a></li><li><a href="#lesson-q4-finding-the-lowest-energy"><i></i>Lesson Q4 · Finding the lowest energy</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html" aria-current="page"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">9 lessons</span>
+<p class="kicker">Before the maths</p>
+<h1>Maths you need first</h1>
+<p class="label">You need first</p>
+<h2 id="lesson-i1-spins-and-why-the-energy-has-a-minus-sign">Lesson I1 · Spins, and why the energy has a minus sign</h2>
+<p>Only school maths. You need to multiply signed numbers, as in (+1) × (−1) = −1 and (−1) × (−1) = +1. Step 2 on the board goes over these rules again.</p>
+<h2 id="lesson-i2-a-spin-in-a-field">Lesson I2 · A spin in a field</h2>
+<ul>
+<li><a href="maths-1.html">Lesson I1</a> · spins s = +1 or −1, and the pair energy E = −J s₁s₂ with its minus sign</li>
+</ul>
+<h2 id="lesson-i3-the-full-ising-energy">Lesson I3 · The full Ising energy</h2>
+<ul>
+<li><a href="maths-1.html">Lesson I1</a> · the energy of one pair, <span class="m">−<i>J s</i><sub>1</sub><i>s</i><sub>2</sub></span>, and multiplying signs</li>
+<li><a href="maths-2.html">Lesson I2</a> · the energy of one spin in a field, <span class="m">−<i>h s</i></span></li>
+</ul>
+<h2 id="lesson-i4-frustration-and-why-the-lowest-energy-is-hard-to-find">Lesson I4 · Frustration, and why the lowest energy is hard to find</h2>
+<ul>
+<li><a href="maths-3.html">Lesson I3</a> · the full energy <span class="m"><i>E</i> = −Σ<sub><i>i</i>&lt;<i>j</i></sub> <i>J</i><sub><i>ij</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub> − Σ<sub><i>i</i></sub> <i>h</i><sub><i>i</i></sub><i>s</i><sub><i>i</i></sub></span>, and happy and unhappy bonds</li>
+<li>Powers of 2 are built in this lesson by doubling.</li>
+<li>Big numbers like 1.13 × 10¹⁵, and the rules 10ᵃ × 10ᵇ = 10ᵃ⁺ᵇ and 10ᵃ ÷ 10ᵇ = 10ᵃ⁻ᵇ, from <a href="../../quantum-mechanics/part-1-the-road-to-quantum-mechanics/toolkit-1.html">doc 1, Toolkits A1 and A2</a></li>
+</ul>
+<h2 id="lesson-i5-the-plus-sign-form-as-d-wave-writes-it">Lesson I5 · The plus-sign form, as D-Wave writes it</h2>
+<ul>
+<li><a href="maths-3.html">Lesson I3</a> · the full Ising energy <span class="m"><i>E</i>(<i>s</i>) = −Σ<sub><i>i</i>&lt;<i>j</i></sub> <i>J</i><sub><i>ij</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub> − Σ<sub><i>i</i></sub> <i>h</i><sub><i>i</i></sub><i>s</i><sub><i>i</i></sub></span>, and the Σ sign</li>
+<li><a href="maths-1.html">Lesson I1</a> and <a href="maths-2.html">Lesson I2</a> · why each of those minus signs is there</li>
+</ul>
+<h2 id="lesson-q1-bits-and-the-qubo-energy">Lesson Q1 · Bits, and the QUBO energy</h2>
+<ul>
+<li><a href="maths-3.html">Lesson I3</a> · the Σ sign, and the list of pairs i &lt; j that counts each pair once</li>
+<li>Only school maths otherwise · 0 × anything = 0, and 1 × 1 = 1</li>
+</ul>
+<h2 id="lesson-q2-turning-ising-into-qubo-and-back">Lesson Q2 · Turning Ising into QUBO, and back</h2>
+<ul>
+<li><a href="maths-3.html">Lesson I3</a> · the full Ising energy <span class="m"><i>E</i> = −Σ<sub><i>i</i>&lt;<i>j</i></sub> <i>J</i><sub><i>ij</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub> − Σ<sub><i>i</i></sub> <i>h</i><sub><i>i</i></sub><i>s</i><sub><i>i</i></sub></span>, and what Σ means</li>
+<li><a href="maths-5.html">Lesson I5</a> · the plus-sign form, with <span class="m"><i>J</i>′ = −<i>J</i></span> and <span class="m"><i>h</i>′ = −<i>h</i></span></li>
+<li><a href="maths-6.html">Lesson Q1</a> · bits, <span class="m"><i>x</i>² = <i>x</i></span>, and the QUBO table <i>Q</i></li>
+</ul>
+<h2 id="lesson-q3-writing-real-problems-as-qubo-and-ising">Lesson Q3 · Writing real problems as QUBO and Ising</h2>
+<ul>
+<li><a href="maths-6.html">Lesson Q1</a> · bits, <span class="m"><i>x</i>² = <i>x</i></span>, and the QUBO energy</li>
+<li><a href="maths-7.html">Lesson Q2</a> · turning QUBO into Ising and back</li>
+<li><a href="maths-3.html">Lesson I3</a> · the minus-sign Ising energy <span class="m"><i>E</i> = −Σ<sub><i>i</i>&lt;<i>j</i></sub> <i>J</i><sub><i>ij</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub> − Σ<sub><i>i</i></sub> <i>h</i><sub><i>i</i></sub><i>s</i><sub><i>i</i></sub></span></li>
+<li><a href="maths-4.html">Lesson I4</a> · why an odd loop of "disagree" links can't all be happy</li>
+</ul>
+<h2 id="lesson-q4-finding-the-lowest-energy">Lesson Q4 · Finding the lowest energy</h2>
+<ul>
+<li><a href="maths-3.html">Lesson I3</a> · the energy E(s) = −Σ J<sub>ij</sub>s<sub>i</sub>s<sub>j</sub> − Σ h<sub>i</sub>s<sub>i</sub> and the flip rule ΔE<sub>i</sub> = 2s<sub>i</sub>L<sub>i</sub></li>
+<li><a href="maths-4.html">Lesson I4</a> · why the lowest energy is hard to find, with 2ᴺ arrangements to check</li>
+<li><a href="../../quantum-mechanics/part-1-the-road-to-quantum-mechanics/concepts-11.html">Doc 1, Lesson 9</a> · Boltzmann's rule, P ∝ e<sup>−E/kT</sup>, and the number e = 2.718 from doc 1's toolkit</li>
+</ul>
+<div class="pager"><a class="btn slab" href="index.html">All of Ising model and QUBO</a><a class="btn go slab" href="maths-1.html">The maths <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+</body>
+</html>

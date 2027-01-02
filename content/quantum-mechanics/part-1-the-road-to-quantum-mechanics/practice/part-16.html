@@ -1,0 +1,48 @@
+---
+title: Wien's law, where the peak sits
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A star's glow peaks at a wavelength of 290 nm. Find its surface temperature.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Wien's law, λ<sub>peak</sub> × T = 2.898 × 10⁻³ m·K, so T = 2.898 × 10⁻³ ÷ λ<sub>peak</sub>.</li><li>290 nm = 290 × 10⁻⁹ m = 2.90 × 10⁻⁷ m.</li><li>T = 2.898 × 10⁻³ ÷ (2.90 × 10⁻⁷) = 9,993 K.</li></ol><p><span class="gk">Answer</span> About 10,000 K, a hot blue-white star.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>A kitchen oven's walls are at 500 K. At what wavelength does their glow peak?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>λ<sub>peak</sub> = 2.898 × 10⁻³ ÷ 500 = 5.80 × 10⁻⁶ m.</li></ol><p><span class="gk">Answer</span> 5.80 µm, in the infrared, so the oven doesn't visibly glow.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A lamp filament is at 3,000 K. Find its peak frequency and its peak wavelength.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>f<sub>peak</sub> = 5.879 × 10¹⁰ × 3,000 = 1.76 × 10¹⁴ Hz = 176 THz.</li><li>λ<sub>peak</sub> = 2.898 × 10⁻³ ÷ 3,000 = 9.66 × 10⁻⁷ m = 966 nm.</li></ol><p><span class="gk">Answer</span> 176 THz and 966 nm. Both peaks are in the infrared, which is why such a lamp gives out mostly heat.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Use guess and improve on x = 3(1 − e⁻ˣ), starting from x = 2. Do two rounds.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Round 1, 3(1 − e⁻²) = 3(1 − 0.1353) = 3 × 0.8647 = 2.594.</li><li>Round 2, 3(1 − e<sup>−2.594</sup>) = 3(1 − 0.0747) = 3 × 0.9253 = 2.776.</li></ol><p><span class="gk">Answer</span> 2.594, then 2.776. The guesses climb toward 2.821, just as they fell toward it from 3.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Show that, at every temperature, the wavelength of the frequency peak (c ÷ f<sub>peak</sub>) is 1.760 times the wavelength peak λ<sub>peak</sub>. Check it with the Sun.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>c ÷ f<sub>peak</sub> = c ÷ (2.821 kT ÷ h) = hc ÷ (2.821 kT).</li><li>λ<sub>peak</sub> = hc ÷ (4.965 kT).</li><li>Divide the first by the second. hc and kT cancel, leaving 4.965 ÷ 2.821 = 1.760, with no T left in it.</li><li>For the Sun, 884 nm ÷ 502 nm = 1.761, the same to rounding.</li></ol><p><span class="gk">Answer</span> The ratio is 4.965 ÷ 2.821 = 1.760 at every temperature.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Some stars look blue and some look red. Which kind is hotter, and why?
+        </p>
+<details><summary class="tag">Show solution</summary><p>The blue ones. Wien's law says the peak wavelength times the temperature is fixed, so a hotter star has a shorter peak wavelength. Short wavelengths are the blue end of the rainbow, so hotter stars look blue and cooler stars look red.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>At a peak the slope is zero.</li>
+<li>Per frequency, the peak needs x = 3(1 − e⁻ˣ), so x = 2.821 and f<sub>peak</sub> = 2.821 kT ÷ h.</li>
+<li>Per wavelength, the peak needs x = 5(1 − e⁻ˣ), so x = 4.965 and λ<sub>peak</sub> × T = 2.898 × 10⁻³ m·K.</li>
+<li>Hotter bodies peak at shorter wavelengths, in exact proportion.</li>
+<li>The two peaks are different light, because slices of equal hertz and slices of equal nanometers don't match.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Mixing up the two numbers. 2.821 goes with frequency, 4.965 goes with wavelength.</li>
+<li>Forgetting to change nm or µm into m before using 2.898 × 10⁻³ m·K.</li>
+<li>Turning f<sub>peak</sub> into a wavelength with c ÷ f and expecting to get λ<sub>peak</sub>.</li>
+</ul>
+</aside>

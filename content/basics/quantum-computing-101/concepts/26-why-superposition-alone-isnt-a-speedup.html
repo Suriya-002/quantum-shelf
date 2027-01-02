@@ -1,0 +1,45 @@
+---
+title: Why superposition alone isn't a speedup
+mark: 32
+stamp: Step 32 of 49
+group: Part 6 · The rules that make it work
+room: qc101/fig-32
+---
+
+<p class="core"><b class="label">Core idea</b>Hadamards on n qubits make an even mix of all 2<sup>n</sup> inputs, and a function can then be applied to all of them in one go. But a measurement returns one random input, which you could have got by picking at random. Speedups only come when interference makes a useful answer likely.</p>
+<div class="prose">
+<p>Apply H to each of three qubits that start at 0, and every one of the 8 bit strings gets the same amplitude, 1 ÷ √8 ≈ 0.354, a chance of 12.5% each. With n qubits it's 2<sup>n</sup> strings at once. Feed that into a circuit that computes a function f, and the result holds f(x) for every x together. This is sometimes called <strong>quantum parallelism</strong>.</p>
+<p>Then comes the catch. Measuring gives one x, chosen at random, and its f(x). Everything else is gone. That's exactly what you'd get by picking one input at random and computing f on an ordinary computer. Measuring again gives another random x, so seeing all the answers takes about as many runs as trying them one by one.</p>
+<p>What works is asking a question about f as a whole, such as "is f constant or balanced?" or "what is f's hidden pattern?", whose answer interference can pile onto a few outcomes. Steps <a href="concepts-36.html">42</a> to <a href="concepts-38.html">44</a> show this, and so do the famous algorithms of Shor and Grover.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">So is "a quantum computer tries everything at once" wrong?</p><p>It's half right. The state does involve every input, but you can't read them all out. The real skill is getting the amplitudes to interfere so the answer you want is the one you measure.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why not measure many times and collect all the answers?</p><p>Each run gives a fresh random input, so collecting all 2<sup>n</sup> of them takes at least 2<sup>n</sup> runs, which is no better than an ordinary computer.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Is the even mix useless, then?</p><p>No. It's the usual starting point of algorithms. It's useless only if you measure it straight away.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>With 20 qubits, the even mix spreads over 1,048,576 strings, each with a chance of less than one in a million. One shot gives one of them.</p></aside>
+<figure data-drawing="fig-32" data-scene="room" id="fig-32"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="view" data-label="A Hadamard on each of three qubits, then a measurement." id="f32-c"></div><div class="fig-row three">
+<div class="view" data-label="Bloch sphere for q2." id="f32-q2"></div>
+<div class="view" data-label="Bloch sphere for q1." id="f32-q1"></div>
+<div class="view" data-label="Bloch sphere for q0." id="f32-q0"></div>
+</div><div class="fig-row two bars">
+<div class="view" data-label="3D probability bars for the eight strings." id="f32-bars"></div>
+<div class="view" data-label="3D histogram of measured results." id="f32-h"></div>
+</div></div></div></div></div><div class="ctrl">
+
+<button data-act="one" type="button">Run once</button><button data-act="many" type="button">Run 200 shots</button><button data-act="clear" type="button">Clear</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>A Hadamard on each of three qubits, then a measurement.</li><li>A Hadamard on each qubit… All eight strings now have the same chance, 12.5%.</li><li>Measured: 011, one string picked at random.</li><li>A Hadamard on each qubit… All eight strings now have the same chance, 12.5%.</li><li>Measured: 001, one string picked at random.</li><li>Now 200 more shots. After 202 shots the counts are roughly even: no better than random guessing.</li><li>Clearing the counts.</li><li>Worked example: H on three qubits, then measure.</li><li>A Hadamard on each qubit…</li><li>All eight strings now have the same chance, 12.5%.</li><li>Measured: 011, one string picked at random.</li><li>Each string had amplitude 0.707 × 0.707 × 0.707 ≈ 0.354, a chance of 1 ÷ 8 = 12.5%. One shot gives one of them.</li></ol><p class="drag-hint">Drag any panel to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> After the three Hadamards, all eight bars stand at 12.5%: every input at once. Measuring picks one string at random and every arrow snaps to a pole. Over many shots the histogram fills evenly, which is exactly what random guessing would give.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Apply H to three qubits and measure.</p>
+<ol>
+<li>Each of the 8 strings gets amplitude <span class="eq">0.707 × 0.707 × 0.707 = 1 ÷ √8 ≈ 0.354</span></li>
+<li>Its chance: <span class="eq">0.354² = 1 ÷ 8 = 12.5%</span></li>
+<li>One shot gives one string, such as 101. That's no more than an ordinary random number generator could do.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>With 4 qubits in an even mix, what's the chance of each string?</p><details><summary class="tag">Show answer</summary><p>1 ÷ 16 = 6.25%.</p></details></li>
+<li><p>What extra ingredient turns superposition into a speedup?</p><details><summary class="tag">Show answer</summary><p>Interference: gates that make the amplitudes of wrong answers cancel and those of the right answer add up before you measure.</p></details></li>
+</ol>
+</div>

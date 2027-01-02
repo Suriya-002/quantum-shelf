@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice, part 2 · Part 1, the road to quantum mechanics · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum mechanics</a><span aria-hidden="true">›</span><a href="index.html">Part 1, the road to quantum mechanics</a><span aria-hidden="true">›</span><span>Practice</span></nav><p class="title">Part 1, the road to quantum mechanics</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Practice, part 2</p><ol><li><a href="#practice-sums"><i></i>Practice sums</a></li><li><a href="#chapter-1-test"><i></i>Chapter 1 test · Test yourself on why hot things glow</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html" aria-current="page"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 2 of 19</span>
+<p class="kicker">Practice</p>
+<h1>What did the experiments measure?</h1>
+<h2 id="practice-sums">Practice sums</h2>
+<p>Try each one on paper first, then open the solution. Use b = 2.898 × 10<sup>−3</sup> m·K = 2,898 µm·K and σ = 5.67 × 10<sup>−8</sup> W/(m²·K<sup>4</sup>).</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A blackbody's glow, per slice of wavelength, peaks at 4.0 µm. Find its temperature.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>From (5), T = b ÷ λ<sub>peak</sub>.</li><li>T = 2,898 µm·K ÷ 4.0 µm = 724.5 K.</li></ol><p><span class="gk">Answer</span> About 725 K, a little below the Draper point, so it gives no visible glow.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>How many times stronger is the total glow of a blackbody at 3,000 K than at 1,000 K?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>From (6) the glow goes as T<sup>4</sup>, so the ratio is (3,000 ÷ 1,000)<sup>4</sup> = 3<sup>4</sup>.</li><li>3<sup>4</sup> = 3 × 3 × 3 × 3 = 81.</li></ol><p><span class="gk">Answer</span> 81 times.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Find the total glow per square meter of a blackbody at 1,000 K.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>1,000<sup>4</sup> = (10<sup>3</sup>)<sup>4</sup> = 10<sup>12</sup>.</li><li>σ × T<sup>4</sup> = 5.67 × 10<sup>−8</sup> × 10<sup>12</sup> = 5.67 × 10<sup>4</sup> W/m².</li></ol><p><span class="gk">Answer</span> 5.67 × 10<sup>4</sup> W, about 57 kilowatts, from every square meter.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A hot star's glow, per slice of wavelength, peaks at 290 nm, in the ultraviolet. Find its surface temperature.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>290 nm = 290 × 10<sup>−9</sup> m = 2.9 × 10<sup>−7</sup> m.</li><li>T = b ÷ λ<sub>peak</sub> = 2.898 × 10<sup>−3</sup> ÷ (2.9 × 10<sup>−7</sup>) = 9,993 K.</li></ol><p><span class="gk">Answer</span> About 10,000 K, which is why such stars look blue-white.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Per slice of frequency, the curve for 1,000 K peaks at 58.8 THz, where its height is H. Use the stretching rule to find where the curve for 1,500 K peaks, and how tall its peak is.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Going from 1,000 K to 1,500 K multiplies the temperature by 1.5.</li><li>The curve gets 1.5 times wider, so the peak moves to 1.5 × 58.8 = 88.2 THz.</li><li>It gets 1.5<sup>3</sup> = 1.5 × 1.5 × 1.5 = 3.375 times taller, so the peak height is 3.375 H.</li></ol><p><span class="gk">Answer</span> The peak is at 88.2 THz, with height 3.375 H, about 3.4 times as tall.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Why did experimenters measure the glow coming out of a small hole in a hot box, rather than the glow of a hot lump of metal?
+        </p>
+<details><summary class="tag">Show solution</summary><p>By Lesson 1, the hole is very nearly a perfect blackbody, so its glow depends only on the temperature. A lump of metal absorbs only part of the light that falls on it, so it glows less than a blackbody, by an amount that depends on the metal and its surface. Only the hole gives the one true curve that every blackbody shares.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>A spectrum is the energy in each slice of color, divided by the slice width.</li>
+<li>Every blackbody curve has the same shape, u(f, T) = T<sup>3</sup> × F(f ÷ T).</li>
+<li>So the peak frequency grows as T, and λ<sub>peak</sub> × T = 2.898 × 10<sup>−3</sup> m·K.</li>
+<li>The total glow is the area under the curve, and it grows as T<sup>4</sup>, σT<sup>4</sup> per square meter.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Thinking double the temperature means double the glow. It means 2<sup>4</sup> = 16 times the glow.</li>
+<li>Forgetting to change nm or µm into meters before using b = 2.898 × 10<sup>−3</sup> m·K.</li>
+<li>Expecting the frequency peak and the wavelength peak to be the same light.</li>
+</ul>
+</aside>
+<h2 id="chapter-1-test">Chapter 1 test · Test yourself on why hot things glow</h2>
+<p>These eight sums mix Lessons 1 and 2 with the toolkit. Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>The Draper point, where solids first glow a dull red, is 798 K. Change it to °C. A kitchen oven is set to 250 °C. Do its walls glow red?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>Turn <a href="maths-1.html">Lesson 1</a>'s rule (1) around, temperature in °C = temperature in K − 273.15. So 798 K = 798 − 273.15 = 525 °C.</li>
+<li>The oven is at 250 °C = 250 + 273.15 = 523 K.</li>
+<li>523 K is far below 798 K, so the walls don't glow red. They still glow, but only in the infrared, which you feel as heat and can't see.</li>
+</ol><p><span class="gk">Answer</span> 525 °C. The oven walls, at 523 K, are much too cool to glow red.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>Two teapots hold the same hot tea. One is polished silver and absorbs 5% of the light that falls on it. The other is matt black and absorbs 95%. Which one loses more heat by glowing, and how many times more?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>Kirchhoff's rule says a surface gives out e = a × B, where B is a blackbody's glow at the same temperature (<a href="maths-1.html">Lesson 1</a>, rule (3)).</li>
+<li>The tea is the same, so both pots are at the same temperature and share the same B. The silver pot gives out 0.05 B and the black pot 0.95 B.</li>
+<li>0.95 ÷ 0.05 = 19.</li>
+</ol><p><span class="gk">Answer</span> The black teapot, 19 times as much. Both pots also lose heat by warming the air around them, which this sum leaves out.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A cup of tea at 350 K glows like a blackbody. Find the wavelength where its glow, per slice of wavelength, peaks. How many times longer is that than red light, 0.7 µm?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>Wien's measured law (<a href="maths-2.html">Lesson 2</a>, rule (5)) says λ<sub>peak</sub> × T = b, so λ<sub>peak</sub> = b ÷ T.</li>
+<li>λ<sub>peak</sub> = 2.898 × 10⁻³ ÷ 350 = 8.28 × 10⁻⁶ m = 8.28 µm.</li>
+<li>8.28 ÷ 0.7 = 11.8.</li>
+</ol><p><span class="gk">Answer</span> 8.28 µm, about 12 times longer than red light. That is deep in the infrared, in the band that thermal cameras look at.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A small hot plate, 0.01 m² in area, is at 900 K. Treat it as a blackbody. How many watts does it give out as glow?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>The glow per square meter is σT⁴ (<a href="maths-2.html">Lesson 2</a>, rule (6)), with σ = 5.67 × 10⁻⁸ W/(m²·K⁴).</li>
+<li>900⁴ = 900 × 900 × 900 × 900 = 6.561 × 10¹¹.</li>
+<li>σT⁴ = 5.67 × 10⁻⁸ × 6.561 × 10¹¹ = 37.2 × 10³ = 37,200 W per m², multiplying the fronts and adding the powers (<a href="toolkit-1.html">Toolkit A1</a>, rule (7)).</li>
+<li>The plate has 0.01 m², so it gives out 37,200 × 0.01 = 372 W.</li>
+</ol><p><span class="gk">Answer</span> About 372 W.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A blackbody is heated from 1,000 K to 1,100 K, so it is 10% hotter. By what percent does its total glow grow? By what percent does its peak wavelength change?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>Total glow goes as T⁴ (<a href="maths-2.html">Lesson 2</a>, rule (6)), so it grows by 1.1⁴ = 1.1 × 1.1 × 1.1 × 1.1 = 1.4641 times, which is 46% more.</li>
+<li>λ<sub>peak</sub> = b ÷ T (rule (5)), so the peak wavelength changes by 1 ÷ 1.1 = 0.909 times, which is 9.1% shorter.</li>
+</ol><p><span class="gk">Answer</span> 46% more glow, and a peak wavelength 9.1% shorter. A small change in temperature makes a big change in the total glow.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Light enters the small hole of a hot box and bounces 6 times inside before it reaches the hole again. The hole absorbs 99.9% of the light that enters. What fraction a do the walls absorb at each bounce?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>The light left after 6 bounces is (1 − a)⁶ (<a href="maths-1.html">Lesson 1</a>, rule (4)). Only 0.1% comes back out, so (1 − a)⁶ = 0.001 = 10⁻³.</li>
+<li>Write the sixth power as a power of a power, (1 − a)⁶ = [(1 − a)²]³ (<a href="toolkit-2.html">Toolkit A2</a>, rule (6)). In the same way 10⁻³ = (10⁻¹)³.</li>
+<li>Two cubes of positive numbers are equal only when the numbers inside are equal, so (1 − a)² = 10⁻¹ = 0.1.</li>
+<li>So 1 − a = √0.1 = 0.316, and a = 1 − 0.316 = 0.684.</li>
+<li>Check, (√0.1)⁶ = (√0.1)² × (√0.1)² × (√0.1)² = 0.1 × 0.1 × 0.1 = 0.001 ✔</li>
+</ol><p><span class="gk">Answer</span> a ≈ 0.68, so walls that absorb about 68% at each bounce are enough to make the hole 99.9% black.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>A gray surface absorbs half the light that falls on it (a = 0.5) at every color. It is heated to 1,000 K. How much does it glow per square meter? At what temperature would a perfect blackbody glow just as much?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>A blackbody at 1,000 K glows σT⁴ = 5.67 × 10⁻⁸ × (10³)⁴ = 5.67 × 10⁻⁸ × 10¹² = 5.67 × 10⁴ = 56,700 W per m² (<a href="maths-2.html">Lesson 2</a>, rule (6)).</li>
+<li>Kirchhoff's rule (<a href="maths-1.html">Lesson 1</a>, rule (3)) gives the gray surface e = a × B = 0.5 × 56,700 = 28,350 W per m².</li>
+<li>A blackbody glows that much when σT⁴ = 0.5 × σ × 1,000⁴. Cancel σ from both sides, and T⁴ = 0.5 × 1,000⁴.</li>
+<li>So T = 1,000 × (the number that gives 0.5 when multiplied by itself 4 times). Take the square root twice, √0.5 = 0.7071 and √0.7071 = 0.8409.</li>
+<li>T = 1,000 × 0.841 = 841 K.</li>
+</ol><p><span class="gk">Answer</span> 28,350 W per m², the same as a blackbody at about 841 K. Halving a lowers the matching blackbody temperature by only 16%, because glow grows so fast with T.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>A blackbody absorbs all the light that falls on it. So how can a blackbody at 6,000 K look dazzling white?
+      </p>
+<details><summary class="tag">Show solution</summary><p>"Black" describes what the body does to light that falls on it, which is to reflect none. Its own glow is a separate thing, set only by its temperature (<a href="maths-1.html">Lesson 1</a>). At room temperature that glow is all in the infrared, so a blackbody looks black. At 6,000 K its glow is strong at every visible color, so it looks white. The Sun's surface, close to a blackbody at 5,772 K, is the everyday example.</p>
+<p><span class="gk">Answer</span> Absorbing all light only means it reflects nothing. A hot blackbody still glows, and at 6,000 K its own glow covers all the visible colors.</p>
+</details></li>
+</ol>
+<div class="pager"><a class="btn slab" href="examples-2.html">Worked examples</a><a class="btn go slab" href="maths-3.html">The maths, part 3 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 2</p><ul><li><a href="maths-2.html#r-1"><span>height = <span class="fr"><span>energy per second</span><span>slice width</span></span></span><i>(1)</i></a></li><li><a href="maths-2.html#r-2"><span><i>u</i>(<i>f</i>, <i>T</i>) = <i>T</i><sup>3</sup> × <i>F</i><span class="br">(</span><span class="fr"><span><i>f</i></span><span><i>T</i></span></span><span class="br">)</span></span><i>(2)</i></a></li><li><a href="maths-2.html#r-3"><span><i>u</i>(2<i>f</i>, 2<i>T</i>) = 8 × <i>u</i>(<i>f</i>, <i>T</i>)</span><i>(3)</i></a></li><li><a href="maths-2.html#r-4"><span><span class="fr"><span><i>f</i><sub>peak</sub></span><span><i>T</i></span></span> = the same at every <i>T</i></span><i>(4)</i></a></li><li><a href="maths-2.html#r-5"><span><i>λ</i><sub>peak</sub> × <i>T</i> = <i>b</i></span><i>(5)</i></a></li><li><a href="maths-2.html#r-6"><span>glow per m² = <i>σ</i> × <i>T</i><sup>4</sup></span><i>(6)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+</body>
+</html>

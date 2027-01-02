@@ -1,0 +1,35 @@
+---
+title: The circles: what slicing the sphere means
+mark: 8
+stamp: The circles
+drawings: bloch
+---
+
+<p class="lede">Cut the sphere with a flat cut and the edge of the cut is a circle. This topic shows what every point on such a circle has in common, what changes as you go around it, and why spinning a state in place changes nothing at all.</p>
+<p class="label">The idea in plain words</p>
+<p>Cut the sphere with a flat cut across the Z axis, at height z. The edge of the cut is a circle, and every point on it has the same height. The height is the Z average, so every state on that circle has the same chances of reading 0 and 1. What differs from point to point is the angle φ around the Z axis, which is the relative phase.</p>
+<p>So moving around a circle of constant height changes the relative phase and nothing else. A plain reading cannot see that change. A reading along X or along Y can. On the circle at height 0.5, one point reads +1 along X 93.3% of the time, the point across the circle reads +1 along X only 6.7% of the time, and the points in between give values in between.</p>
+<p>The circle at height 0 is the equator. It holds every 50/50 state: |+⟩, |+i⟩, |−⟩ and |−i⟩ at φ = 0°, 90°, 180° and 270°, and every phase between them. The half circles that run from the top to the bottom are the other kind of slice: on each of them φ stays fixed and the split of the chances changes.</p>
+<p>A cut across the X axis or the Y axis works the same way for that axis. Every point on a cut across X has the same X average, so the same chance of +1 along X. For a cut across any direction, every point on the circle has the same chances for a reading along that direction.</p>
+<p>Spinning in place is a different thing. Turning both numbers of a state by the same angle is a global phase. The gap between the two angles stays the same, θ and φ stay the same, and the point does not move. No reading can tell the difference, so the sphere does not show it.</p>
+<figure data-drawing="fig-t8m" id="fig-t8m"><p class="fig-tag">Animation · the main idea</p>
+<svg aria-label="A sphere cut by a flat cut, shown as a gold circle. A violet arrow runs around the circle. Bars show the chances of plus 1 along X, Y and Z. The bar for the axis the cut goes across stays still while the other two change. In spin mode, the point stays still while a small grid shows both numbers of the state turning together." role="img" viewbox="0 0 680 300"><g id="t8m-g"></g></svg><div class="ctrl"><span class="grp"><button aria-pressed="true" id="t8m-z" type="button">Cut across Z</button><button aria-pressed="false" id="t8m-x" type="button">Cut across X</button><button aria-pressed="false" id="t8m-y" type="button">Cut across Y</button><button aria-pressed="false" id="t8m-s" type="button">Spin in place</button></span><span class="opt"><label for="t8m-c">Cut at</label><input id="t8m-c" max="95" min="-95" step="5" type="range" value="50"/><output for="t8m-c" id="t8m-co">0.5</output></span></div><div class="live"><b id="t8m-r1"></b> <span id="t8m-r2"></span> </div>
+<ol class="script" hidden><li>A sphere cut by a flat cut, shown as a gold circle. <b id="t8m-r1" data-words="Cut across Z at height 0.5: every point has P(0) = 75%.">Cut across Z at height 0.5: every point has P(0) = 75%.</b> <span id="t8m-r2" data-words="Now φ = 26°: P(+ along X) = 88.9% and P(+ along Y) = 69%.">Now φ = 26°: P(+ along X) = 88.9% and P(+ along Y) = 69%.</span></li><li>The arrow runs around the gold circle. <b id="t8m-r1" data-words="Cut across Z at height 0.5: every point has P(0) = 75%.">Cut across Z at height 0.5: every point has P(0) = 75%.</b> <span id="t8m-r2" data-words="Now φ = 180°: P(+ along X) = 6.7% and P(+ along Y) = 49.6%.">Now φ = 180°: P(+ along X) = 6.7% and P(+ along Y) = 49.6%.</span></li><li>The bar for the axis the cut goes across never moves, and the other two bars rise and fall. <b id="t8m-r1" data-words="Cut across X at 0.5: every point has P(+ along X) = 75%.">Cut across X at 0.5: every point has P(+ along X) = 75%.</b> <span id="t8m-r2" data-words="Here P(0) = 33.8% and P(+ along Y) = 90.2%. These change as the point goes around.">Here P(0) = 33.8% and P(+ along Y) = 90.2%. These change as the point goes around.</span></li><li><b id="t8m-r1" data-words="Cut across Y at 0.5: every point has P(+ along Y) = 75%.">Cut across Y at 0.5: every point has P(+ along Y) = 75%.</b> <span id="t8m-r2" data-words="Here P(0) = 19.1% and P(+ along X) = 80.3%. These change as the point goes around.">Here P(0) = 19.1% and P(+ along X) = 80.3%. These change as the point goes around.</span></li><li>Press Spin in place: the point stops, and the small grid shows both numbers of the state turning together while every bar stays still. <b id="t8m-r1" data-words="Spinning in place: both numbers turned by 12°.">Spinning in place: both numbers turned by 12°.</b> <span id="t8m-r2" data-words="The gap between their angles stays the same, so the point and every bar stay still.">The gap between their angles stays the same, so the point and every bar stay still.</span></li></ol>
+<figcaption><strong>What to watch.</strong> The arrow runs around the gold circle. The bar for the axis the cut goes across never moves, and the other two bars rise and fall. Press Spin in place: the point stops, and the small grid shows both numbers of the state turning together while every bar stays still.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">If the phase does not change the plain reading, why does the point move when φ changes?</p>
+<p>Because the point is drawn at all three averages, not only the Z one. φ shares the reach sin θ between x and y, so changing φ changes the X and Y averages, and the point moves around its circle. Only the height, the Z average, stays the same.</p>
+</aside>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Is moving around a circle the same as applying a gate?</p>
+<p>Yes. The gates S, T, Z and Rz move a state around its circle of constant height, by 90°, 45°, 180° or any angle. The next topic shows that every gate on one qubit moves states around circles, each gate about its own axis.</p>
+</aside>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">What is the circle around a point, then?</p>
+<p>There are two things it can mean, and they are different. The circle through a point that goes around the vertical axis is the relative phase: moving along it moves the point and changes the X and Y readings. Spinning in place at one point is a global phase: the point stays where it is and nothing changes.</p>
+</aside>
+<aside class="edge"><p class="label">Edge case</p>
+<p class="q">What are the smallest circles?</p>
+<p>As c gets close to 1 or −1, the radius √(1 − c²) shrinks to 0 and the circle becomes a single point. For cuts across Z those points are |0⟩ and |1⟩, for cuts across X they are |+⟩ and |−⟩, and for cuts across Y they are |+i⟩ and |−i⟩.</p>
+</aside>
+<p class="bridge">Moving a state around a circle is what a gate does. <strong>Next: every gate on one qubit is a turn of the sphere about some axis.</strong></p>

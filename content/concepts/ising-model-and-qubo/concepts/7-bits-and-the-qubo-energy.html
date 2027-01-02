@@ -1,0 +1,30 @@
+---
+title: Bits, and the QUBO energy
+mark: Q1
+stamp: Lesson Q1
+group: Chapter 2 · QUBO
+drawings: ising/kit ising/q1
+---
+
+<div class="partline">
+<p class="label">Chapter 2</p>
+<h2>QUBO</h2>
+<p>QUBO is the same model written with 0s and 1s, the form most optimization software takes. This chapter converts between spins and bits in both directions and writes real problems in this form. It ends with how a computer hunts for the lowest energy.</p>
+</div>
+<p class="lede">Most optimization software, D-Wave's included, takes problems in this form, a table of numbers Q and a row of 0s and 1s. This lesson builds the formula from bits and shows what the short name x<sup>T</sup>Qx means. Lesson Q2 then turns any Ising model into one.</p>
+<p class="label">The idea in plain words</p>
+<p>Picture a snack counter. Every item you pick has its own price. Some pairs of items also change the bill when you pick both, like a combo deal that takes 2 off, or a rule that charges 3 extra for two drinks at once. Your bill is the price of each item you picked, plus the change for each pair you picked together.</p>
+<p>A QUBO is exactly that kind of bill. Each choice is a bit, 1 if you pick the item and 0 if you leave it. The prices sit in a table called Q. The single prices go down the diagonal, the line of boxes from the top left corner to the bottom right, and the pair changes go above it. A price can be negative, like cashback, and then picking that item lowers the bill. The job is to find the choice of bits with the lowest bill, which we call the energy.</p>
+<p>Press the bits in the picture below. Only the boxes of the table whose row bit and column bit are both 1 light up, and the energy is the sum of the lit boxes.</p>
+<figure data-drawing="fig-Q1-m" id="fig-Q1-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 300" role="img" aria-label="Three bits, each 0 or 1, label the rows and the columns of a 3 by 3 table Q with the single costs minus 2, minus 1 and minus 3 on the diagonal and the pair costs 3, 1 and 2 above it. The boxes whose row bit and column bit are both 1 light up, and their sum is the energy. A small chart on the right shows the energy of all 8 patterns, with the current one in gold."><g id="Q1m-g"></g></svg><div class="ctrl">
+<span class="grp"><button aria-pressed="true" id="Q1m-b1" type="button">x₁ = 1</button><button aria-pressed="false" id="Q1m-b2" type="button">x₂ = 0</button><button aria-pressed="true" id="Q1m-b3" type="button">x₃ = 1</button></span>
+</div><div class="live"><b id="Q1m-r1"></b> <span id="Q1m-r2"></span> </div>
+<ol class="script" hidden><li>Three bits, each 0 or 1, label the rows and the columns of a 3 by 3 table Q with the single costs minus 2, minus 1 and minus 3 on the diagonal and the pair costs 3, 1 and 2 above it. <b>x = (1, 0, 1). The lit boxes are Q₁₁ = −2, Q₁₃ = 1 and Q₃₃ = −3. The lit box below the diagonal holds 0.</b> E = −2 + 1 − 3 = −4. This is the lowest of all 8 patterns.</li><li><b>x = (0, 0, 0). No box is lit.</b> E = 0. Nothing is on, so nothing is paid. The lowest of all 8 patterns is 101, at −4.</li><li><b>x = (1, 0, 0). The lit box is Q₁₁ = −2.</b> E = −2. The lowest of all 8 patterns is 101, at −4.</li><li><b>x = (1, 1, 0). The lit boxes are Q₁₁ = −2, Q₁₂ = 3 and Q₂₂ = −1. The lit box below the diagonal holds 0.</b> E = −2 + 3 − 1 = 0. The lowest of all 8 patterns is 101, at −4.</li><li><b>x = (1, 1, 1). The lit boxes are Q₁₁ = −2, Q₁₂ = 3, Q₁₃ = 1, Q₂₂ = −1, Q₂₃ = 2 and Q₃₃ = −3. The lit boxes below the diagonal hold 0.</b> E = −2 + 3 + 1 − 1 + 2 − 3 = 0. The lowest of all 8 patterns is 101, at −4.</li><li><b>x = (0, 1, 1). The lit boxes are Q₂₂ = −1, Q₂₃ = 2 and Q₃₃ = −3. The lit box below the diagonal holds 0.</b> E = −1 + 2 − 3 = −2. The lowest of all 8 patterns is 101, at −4.</li><li><b>x = (0, 0, 1). The lit box is Q₃₃ = −3.</b> E = −3. The lowest of all 8 patterns is 101, at −4.</li><li><b>x = (0, 1, 0). The lit box is Q₂₂ = −1.</b> E = −1. The lowest of all 8 patterns is 101, at −4.</li></ol>
+<figcaption><strong>What to watch.</strong> A box counts only when the bit of its row and the bit of its column are both 1. Filled circles are bits that are 1 and hollow circles are bits that are 0. The boxes below the diagonal hold 0, because each pair is written once, above the diagonal. Press a bit to switch it.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Why call it energy when a shopping bill has no physics in it?</p>
+<p>It is just the score we want as small as possible. We keep the word energy because Lesson Q2 shows that these numbers come straight from an Ising model, where the score really is an energy.</p>
+<p class="q">What if my problem multiplies three bits, like x₁x₂x₃?</p>
+<p>Then it isn't quadratic, so as written it isn't a QUBO. Such terms can be rewritten with extra bits, which is beyond this page.</p>
+</aside>

@@ -1,0 +1,78 @@
+---
+title: Deriving the master formula, u(f) = g(f) × ⟨E⟩
+lesson: How much energy sits in each slice of frequency?
+drawings: blackbody/kit blackbody/l7
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip big"><span><i>u</i>(<i>f</i>) = <span class="fr"><span>8π<i>f</i><sup>2</sup></span><span><i>c</i><sup>3</sup></span></span> × ⟨<i>E</i>⟩</span></div>
+<div class="slip odd big"><span><i>U</i> = area under <i>u</i>(<i>f</i>)</span></div>
+<p class="label">On the board</p>
+<p>We start from Lesson 6's count of the waves in a thin slice of frequency, and the idea of an average from Toolkit A7.</p>
+<h2>Step 1 · Energy per cubic meter</h2>
+<p>A box twice as big holds twice as much light energy. To describe the light itself, and not the box, divide the energy by the volume V. Energy ÷ volume is called energy density, measured in joules per cubic meter (J/m³). People per square kilometer works the same way, telling you how crowded a place is whatever its size.</p>
+<div class="slip" id="r-1"><span>energy density = <span class="fr"><span>energy</span><span><i>V</i></span></span></span><b>(1)</b></div>
+<h2>Step 2 · Cut the frequencies into slices</h2>
+<p>The light in the box has every frequency, spread out like that long cake. Cut it into thin slices, each running from some frequency f to a slightly higher f + Δf. The width of a slice is Δf (say "delta f"). We want the energy in each slice.</p>
+<h2>Step 3 · Energy in a slice = number of waves × average energy</h2>
+<p>Each wave in the slice holds some energy. Some hold more and some hold less, and they keep trading. Toolkit A7 says the total of many things is how many there are times their average. We write the average energy of one wave as ⟨E⟩ (say "average E").</p>
+<div class="slip odd" id="r-2"><span>Δ<i>E</i> = Δ<i>N</i> × ⟨<i>E</i>⟩</span><b>(2)</b></div>
+<p>Here ΔE is the energy in the slice and ΔN is the number of waves in it.</p>
+<figure data-drawing="fig-L7-s3" id="fig-L7-s3"><p class="fig-tag">Picture for step 3</p>
+<svg viewBox="0 0 680 240" role="img" aria-label="Five jars hold 3, 7, 2, 5 and 3 coins. The coins are added up to 20, then shared out evenly to 4 in each jar, showing that the total is the number of jars times the average."><g id="L7s3-g"></g></svg><div class="live"><b id="L7s3-r1"></b> <span id="L7s3-r2"></span> </div>
+<ol class="script" hidden><li><b>Five jars hold different numbers of coins.</b> Think of each jar as a wave and each coin as a bit of energy.</li><li><b>Altogether there are 3 + 7 + 2 + 5 + 3 = 20 coins.</b> That’s the total energy of all the waves in the slice.</li><li><b>Share the coins out evenly, 20 ÷ 5 = 4 per jar.</b> 4 is the average, like ⟨E⟩ for the waves.</li><li><b>5 jars × 4 coins = 20, the same total.</b> So total energy = number of waves × average energy, which is ΔE = ΔN × ⟨E⟩.</li></ol>
+</figure>
+<h2>Step 4 · Count the waves in the slice</h2>
+<p>Lesson 6 already did this. A box of volume V holds this many waves between f and f + Δf.</p>
+<div class="slip" id="r-3"><span>Δ<i>N</i> = <span class="fr"><span>8π<i>f</i><sup>2</sup></span><span><i>c</i><sup>3</sup></span></span> × <i>V</i> × Δ<i>f</i></span><b>(3)</b></div>
+<h2>Step 5 · Put (3) into (2)</h2>
+<p>Replace ΔN in (2) with the right side of (3).</p>
+<div class="slip odd" id="r-4"><span>Δ<i>E</i> = <span class="fr"><span>8π<i>f</i><sup>2</sup></span><span><i>c</i><sup>3</sup></span></span> × <i>V</i> × Δ<i>f</i> × ⟨<i>E</i>⟩</span><b>(4)</b></div>
+<h2>Step 6 · Divide by the volume</h2>
+<p>Divide both sides of (4) by V, as step 1 said. The V on the right cancels.</p>
+<div class="slip" id="r-5"><span><span class="fr"><span>Δ<i>E</i></span><span><i>V</i></span></span> = <span class="fr"><span>8π<i>f</i><sup>2</sup></span><span><i>c</i><sup>3</sup></span></span> × ⟨<i>E</i>⟩ × Δ<i>f</i></span><b>(5)</b></div>
+<p>This is the energy per cubic meter that sits in the slice.</p>
+<h2>Step 7 · Divide by the slice width</h2>
+<p>A slice twice as wide holds twice the energy. If we drew bars of "energy in the slice", cutting thinner slices would make every bar shorter, and the picture would change with the way we cut. Dividing by the width fixes that. The bar height becomes energy per hertz, which stays the same however thin we cut. So divide both sides of (5) by Δf, and the Δf on the right cancels.</p>
+<div class="slip odd big" id="r-6"><span><i>u</i>(<i>f</i>) = <span class="fr"><span>Δ<i>E</i></span><span><i>V</i> × Δ<i>f</i></span></span> = <span class="fr"><span>8π<i>f</i><sup>2</sup></span><span><i>c</i><sup>3</sup></span></span> × ⟨<i>E</i>⟩</span><b>(6)</b></div>
+<p>u(f) is the energy per cubic meter per hertz, measured in J/(m³·Hz).</p>
+<figure data-drawing="fig-L7-s7" id="fig-L7-s7"><p class="fig-tag">Picture for step 7</p>
+<svg viewBox="0 0 680 260" role="img" aria-label="Two small bar charts of the same light, cut into 1, 2, 4 and 8 slices. On the left, bars show the energy in each slice and shrink as the slices get thinner. On the right, bars show energy divided by width and stay the same height."><g id="L7s7-g"></g></svg><div class="live"><b id="L7s7-r1"></b> <span id="L7s7-r2"></span> </div>
+<ol class="script" hidden><li><b>1 slice, 2 THz wide, holding 6 × 10⁻⁷ J per m³.</b> Left bar 6 × 10⁻⁷ J per m³. Right bar (6 × 10⁻⁷) ÷ (2 × 10¹²) = 3 × 10⁻¹⁹ J per m³ per Hz.</li><li><b>2 slices, each 1 THz wide, holding 3 × 10⁻⁷ J per m³.</b> Left bars 3 × 10⁻⁷ J per m³. Right bars (3 × 10⁻⁷) ÷ (1 × 10¹²) = 3 × 10⁻¹⁹ J per m³ per Hz.</li><li><b>4 slices, each 0.5 THz wide, holding 1.5 × 10⁻⁷ J per m³.</b> Left bars 1.5 × 10⁻⁷ J per m³. Right bars (1.5 × 10⁻⁷) ÷ (5 × 10¹¹) = 3 × 10⁻¹⁹, unchanged.</li><li><b>8 slices, each 0.25 THz wide, holding 0.75 × 10⁻⁷ J per m³.</b> Left bars 0.75 × 10⁻⁷ J per m³, right bars still 3 × 10⁻¹⁹. Only the right picture stays put, so that’s the one we draw.</li></ol>
+</figure>
+<h2>Step 8 · The master formula</h2>
+<p>Lesson 6 named 8πf² ÷ c³ the wave count g(f), the number of waves per cubic meter per hertz. So (6) says the energy per slice is the wave count times the average energy of one wave.</p>
+<div class="slip big" id="r-7"><span><i>u</i>(<i>f</i>) = <i>g</i>(<i>f</i>) × ⟨<i>E</i>⟩</span><b>(7)</b></div>
+<h2>Step 9 · The total energy is the area under the curve</h2>
+<p>To get all the energy in a cubic meter, add up every slice. By (6), a slice holds u(f) × Δf joules per cubic meter, and that is the area of its bar, height times width. Adding up the bars gives the area under the u(f) curve (Toolkit A9).</p>
+<div class="slip odd" id="r-8"><span><i>U</i> = <i>u</i>(<i>f</i><sub>1</sub>)Δ<i>f</i> + <i>u</i>(<i>f</i><sub>2</sub>)Δ<i>f</i> + … = <span class="op"><span class="hi">∞</span><span class="s">∫</span><span class="lo">0</span></span><i>u</i>(<i>f</i>) d<i>f</i></span><b>(8)</b></div>
+<p>U is the total energy density, in J/m³.</p>
+<figure data-drawing="fig-L7-s9" id="fig-L7-s9"><p class="fig-tag">Picture for step 9</p>
+<svg viewBox="0 0 680 290" role="img" aria-label="The room-temperature spectrum cut into 16 slices of 5 terahertz. The bars light up one by one while a running total adds up their areas to about 6.1 millionths of a joule per cubic meter."><g id="L7s9-g"></g></svg><div class="live"><b id="L7s9-r1"></b> <span id="L7s9-r2"></span> </div>
+<ol class="script" hidden><li>The room-temperature spectrum cut into 16 slices of 5 terahertz. <b>Added 0 of 16 slices.</b> Each bar’s area, height × width, is the energy per m³ in its slice. Total so far 0 J per m³.</li><li>The bars light up one by one while a running total adds up their areas to about 6.1 millionths of a joule per cubic meter. <b>Added 4 of 16 slices.</b> Each bar’s area, height × width, is the energy per m³ in its slice. Total so far 2.7 × 10⁻⁶ J per m³.</li><li><b>Added 8 of 16 slices.</b> Each bar’s area, height × width, is the energy per m³ in its slice. Total so far 5.5 × 10⁻⁶ J per m³.</li><li><b>All 16 slices added.</b> The area under the curve is about 6.1 × 10⁻⁶ J in every m³ of a box at room temperature.</li></ol>
+</figure>
+<h2>Step 10 · Check the units</h2>
+<ul>
+<li>g(f) is in waves per m³ per Hz, and ⟨E⟩ is in joules per wave. So g × ⟨E⟩ is in J/(m³·Hz), the unit of u ✔</li>
+<li>u is in J/(m³·Hz) and Δf is in Hz, so u × Δf is in J/m³, an energy density, as a slice's share should be ✔</li>
+</ul>
+<h2>Step 11 · What is left to find</h2>
+<p>The wave count is done. Everything else now hangs on ⟨E⟩, the average energy of one wave at temperature T. Lesson 8 shows what temperature measures, Lesson 9 finds the chance of each energy, and Lesson 10 turns those chances into ⟨E⟩.</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip big"><span><i>u</i>(<i>f</i>) = <span class="fr"><span>8π<i>f</i><sup>2</sup></span><span><i>c</i><sup>3</sup></span></span> × ⟨<i>E</i>⟩ = <i>g</i>(<i>f</i>) × ⟨<i>E</i>⟩</span></div>
+<div class="slip odd big"><span><span class="fr"><span>Δ<i>E</i></span><span><i>V</i></span></span> = <i>u</i>(<i>f</i>) × Δ<i>f</i>,&nbsp;&nbsp; <i>U</i> = <span class="op"><span class="hi">∞</span><span class="s">∫</span><span class="lo">0</span></span><i>u</i>(<i>f</i>) d<i>f</i></span></div>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>u</i>(<i>f</i>)</td><td>energy per cubic meter per hertz, at frequency f</td><td>J/(m³·Hz)</td></tr>
+<tr><td><i>g</i>(<i>f</i>)</td><td>wave count, 8πf² ÷ c³, waves per cubic meter per hertz</td><td>1/(m³·Hz)</td></tr>
+<tr><td>⟨<i>E</i>⟩</td><td>average energy of one wave</td><td>J</td></tr>
+<tr><td>Δ<i>f</i></td><td>width of a thin slice of frequency</td><td>Hz</td></tr>
+<tr><td>Δ<i>E</i></td><td>energy in one slice</td><td>J</td></tr>
+<tr><td><i>V</i></td><td>volume of the box</td><td>m³</td></tr>
+<tr><td><i>U</i></td><td>total energy per cubic meter, all frequencies</td><td>J/m³</td></tr>
+</tbody>
+</table></div>
+</aside>

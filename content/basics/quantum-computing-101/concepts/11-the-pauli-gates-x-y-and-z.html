@@ -1,0 +1,43 @@
+---
+title: The Pauli gates X, Y and Z
+mark: 17
+stamp: Step 17 of 49
+group: Part 4 · Gates on one qubit
+room: qc101/fig-17
+---
+
+<p class="core"><b class="label">Core idea</b>Three gates turn the Bloch sphere halfway round, one about each axis. X swaps 0 and 1, Z flips the sign of the 1 part, and Y does both at once.</p>
+<div class="prose">
+<p>The X gate is a half-turn, 180 degrees, about the X axis. It carries the north pole <span class="ket">|0⟩</span> down to the south pole <span class="ket">|1⟩</span>, and a second X carries it back. That's why X is called the quantum NOT gate. For any state it swaps the two amplitudes, so a|0⟩ + b|1⟩ becomes b|0⟩ + a|1⟩.</p>
+<p>The Z gate is a half-turn about the Z axis. The poles sit on that axis, so <span class="ket">|0⟩</span> and <span class="ket">|1⟩</span> don't move. Everything else swings round to the opposite side, and <span class="ket">|+⟩</span> lands on <span class="ket">|−⟩</span>. In amplitudes, Z leaves the 0 part alone and puts a minus sign on the 1 part: a|0⟩ + b|1⟩ becomes a|0⟩ − b|1⟩. That's why it's called the phase flip.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">If Z doesn't move 0 or 1, does it do anything you can see?</p><p>Not right away. Measuring in the usual 0 and 1 basis gives the same chances before and after a Z, because squaring an amplitude hides its sign. The change shows up as soon as another gate mixes the two parts, which is exactly how interference works (<a href="concepts-23.html">step 29</a>).</p></aside>
+<p>The Y gate is a half-turn about the Y axis. It takes <span class="ket">|0⟩</span> to <span class="ket">|1⟩</span> like X does, but it also adds the sign flip of Z, so it's the same as doing Z and then X, up to a factor of i that you can never measure.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why are they called Pauli gates?</p><p>Wolfgang Pauli wrote down these three 2-by-2 matrices in 1927 to describe the spin of an electron, long before anyone thought of quantum computers. Spin is itself a two-level system, so the same matrices fit a qubit exactly.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">What happens if you apply the same Pauli gate twice?</p><p>You get back where you started. Two half-turns about the same axis make a full turn, so X then X does nothing at all, and the same holds for Y and for Z.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Y turns |0⟩ into i|1⟩. Does that i matter?</p><p>Not when it multiplies the whole state, as it does here. A factor in front of everything is a global phase, and no measurement can detect it (<a href="concepts-7.html">step 13</a>), so i|1⟩ sits at the same south pole as |1⟩. It would matter if only one part of a superposition picked it up.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>On IBM's superconducting chips a Z gate takes no time at all. The control software shifts the timing reference of every later pulse, a trick called a virtual Z gate, while an X gate is a real microwave pulse lasting tens of nanoseconds.</p></aside>
+<figure data-drawing="fig-17" data-scene="room" id="fig-17"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="fig-row">
+<div class="view" data-label="A Bloch sphere with labelled X, Y and Z axes. The gold arrow is the qubit's state and turns about the axis of each gate you apply." id="f17-bloch"></div>
+<div class="readout" id="f17-ro"></div>
+</div></div></div></div></div><div class="ctrl">
+
+<button data-g="X" type="button">X</button><button data-g="Y" type="button">Y</button><button data-g="Z" type="button">Z</button>
+<button data-act="r0" type="button">Start at |0⟩</button><button data-act="rp" type="button">Start at |+⟩</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>Start at |0⟩, the north pole.</li><li>X is a half-turn about the X axis. It carries |0⟩ to |1⟩.</li><li>A second X turns it back to |0⟩.</li><li>Y is a half-turn about the Y axis. It also reaches |1⟩, by a different route.</li><li>Y again brings it home.</li><li>Now start at |+⟩, on the X axis.</li><li>Z is a half-turn about the Z axis. The poles stay put, but |+⟩ swings round to |−⟩.</li><li>Z again returns it to |+⟩.</li><li>Worked example: start at 0.6|0⟩ + 0.8|1⟩.</li><li>Apply X: the amplitudes swap to 0.8 and 0.6.</li><li>Apply Z: the 1 part turns negative. The chances stay the same, but the arrow moves to the other side.</li></ol><p class="drag-hint">Drag the sphere to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> Each gate draws its axis as a purple dashed line, and the gold arrow turns 180 degrees about it, leaving a purple arc along its path. X and Y both carry |0⟩ to |1⟩, by different routes. Z leaves the poles alone but swings |+⟩ round to |−⟩. The panel on the right shows the two amplitudes and the chances of reading 0 or 1.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Start with the state 0.6|0⟩ + 0.8|1⟩, which reads 0 with a chance of 0.6 × 0.6 = 36% and 1 with a chance of 0.8 × 0.8 = 64%.</p>
+<ol>
+<li>Apply X. It swaps the amplitudes, giving <span class="eq">0.8|0⟩ + 0.6|1⟩</span> Now 0 comes up 64% of the time and 1 comes up 36%.</li>
+<li>Apply Z. It flips the sign of the 1 part, giving <span class="eq">0.8|0⟩ − 0.6|1⟩</span> The chances stay at 64% and 36%, because (−0.6) × (−0.6) is still 0.36.</li>
+<li>On the sphere the Z step is still a real move. The arrow swings from the +X side to the −X side, which a later gate can turn into a different result.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>Start at |1⟩ and apply Y. Where does the arrow end up?</p><details><summary class="tag">Show answer</summary><p>At the north pole, |0⟩. Y gives −i|0⟩, and the −i in front is a global phase you can't measure.</p></details></li>
+<li><p>Start at |0⟩ and apply X, then Z, then X, then Z. Where are you?</p><details><summary class="tag">Show answer</summary><p>Back at |0⟩. X gives |1⟩, Z gives −|1⟩, X gives −|0⟩ and the last Z leaves −|0⟩ alone. The minus sign multiplies the whole state, so it changes nothing you can see.</p></details></li>
+</ol>
+</div>

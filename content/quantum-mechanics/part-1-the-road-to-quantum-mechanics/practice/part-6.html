@@ -1,0 +1,120 @@
+---
+title: How many waves fit in a box?
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution. Use c = 3.00 × 10⁸ m/s, 8π ÷ 3 = 8.378 and 8π = 25.13.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>The waves below some frequency fill one eighth of a ball of radius R = 10 on the dot grid. About how many dots is that, and how many waves?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Dots ≈ πR³ ÷ 6 = 3.14 × 10³ ÷ 6 = 3.14 × 1,000 ÷ 6 = 523.3, about 523 dots.</li><li>Each dot is 2 waves, so N ≈ 2 × 523.3 = 1,047.</li></ol><p><span class="gk">Answer</span> About 523 dots and 1,047 waves.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>A box has a volume of 1 m³. How many waves below 3 GHz fit in it?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>f ÷ c = 3 × 10⁹ ÷ (3.00 × 10⁸) = 10, so f³ ÷ c³ = 10³ = 1,000.</li><li>N = 8.378 × V × f³ ÷ c³ = 8.378 × 1 × 1,000 = 8,378.</li></ol><p><span class="gk">Answer</span> About 8,378 waves.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>One cube is 2 m on each side and another is 1 m. At the same frequency, how many times as many waves fit in the bigger cube? What if instead the frequency doubles in the same box?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>N is proportional to V, and V = L³. Doubling L multiplies V by 2³ = 8, so N is 8 times bigger.</li><li>N is also proportional to f³. Doubling f multiplies f³ by 2³ = 8, so again N is 8 times bigger.</li></ol><p><span class="gk">Answer</span> 8 times as many in both cases.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Find g(f) at f = 1 THz. Then find how many waves lie between 1 THz and 1.001 THz in a box of 1 m³.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>g = 8πf² ÷ c³ = 25.13 × (1.0 × 10¹²)² ÷ (2.70 × 10²⁵) = 25.13 × 10²⁴ ÷ (2.70 × 10²⁵) = 0.931 waves per m³ per Hz.</li><li>The slice is 0.001 THz = 1.0 × 10⁹ Hz wide, so ΔN = g × V × Δf = 0.931 × 1 × 1.0 × 10⁹ = 9.31 × 10⁸.</li></ol><p><span class="gk">Answer</span> g = 0.931 per m³ per Hz, and about 9.3 × 10⁸ waves in the slice.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>In a box of 1 m³, how many waves lie between 100 THz and 200 THz? Work it out with the cube rule (8) twice. Then explain why the thin-slice rule (12) with f = 100 THz and Δf = 100 THz gives the wrong answer.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>N(200 THz) − N(100 THz) = 8.378 × [(2 × 10¹⁴)³ − (1 × 10¹⁴)³] ÷ (2.70 × 10²⁵).</li><li>(2 × 10¹⁴)³ = 8 × 10⁴², and (1 × 10¹⁴)³ = 1 × 10⁴², so the bracket is 7 × 10⁴².</li><li>8.378 × 7 × 10⁴² ÷ (2.70 × 10²⁵) = 2.17 × 10¹⁸.</li><li>The thin-slice rule gives 25.13 × (1 × 10¹⁴)² × 1 × 1 × 10¹⁴ ÷ (2.70 × 10²⁵) = 9.31 × 10¹⁷, less than half.</li><li>Rule (12) dropped the rods and the corner of the growing cube, which is fine only when Δf is tiny compared with f. Here Δf equals f, so the rods and corner are big.</li></ol><p><span class="gk">Answer</span> About 2.2 × 10¹⁸ waves. The thin-slice rule needs Δf much smaller than f.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Why don't negative numbers, like n<sub>x</sub> = −2, give new waves to count?
+        </p>
+<details><summary class="tag">Show solution</summary><p>A pattern with −2 humps across is the same pattern as +2 humps, just turned upside down. Every hump that went up now goes down, and half a wiggle later they swap anyway. It is the same wave, so counting it again would count it twice. That's why only the positive eighth of the ball counts.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>Each wave pattern is a dot on a grid, and its frequency is set by the dot's distance from the corner.</li>
+<li>Counting many dots is the same as measuring volume, because each dot owns a 1 × 1 × 1 cube.</li>
+<li>The waves below f fill one eighth of a ball, doubled for two wiggles, N = (8π ÷ 3) V f³ ÷ c³.</li>
+<li>In a thin slice, g(f) = 8πf² ÷ c³ waves per m³ per Hz, which grows like f².</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Forgetting to double for the two wiggles of light.</li>
+<li>Using the whole ball instead of one eighth of it.</li>
+<li>Using the thin-slice rule when the slice isn't thin compared with f.</li>
+</ul>
+</aside>
+<h2 id="chapter-2-test">Chapter 2 test · Test yourself on waves in a box</h2>
+<p>These eight sums mix Lessons 3 to 6. Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A radio wave is 30 cm long. Find its frequency and the time for one wiggle.
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>Change to meters, λ = 0.30 m.</li>
+<li>f = c ÷ λ = 3.00 × 10⁸ ÷ 0.30 = 1.0 × 10⁹ Hz, which is 1 GHz (<a href="maths-3.html">Lesson 3</a>, rule (5)).</li>
+<li>The time for one wiggle is 1 ÷ f = 1 ÷ (1.0 × 10⁹) = 1.0 × 10⁻⁹ s (rule (7)), one nanosecond.</li>
+</ol><p><span class="gk">Answer</span> 1 GHz, and one wiggle takes 1 ns.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>A string 0.65 m long is tied at both ends. Its lowest note is 110 Hz. How fast do waves travel along it? What is its next note?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>The lowest note has n = 1. <a href="maths-4.html">Lesson 4</a>'s rule (5), with the string's own wave speed v in place of c, is f = n × v ÷ 2L.</li>
+<li>So 110 = v ÷ (2 × 0.65) = v ÷ 1.3. Multiply both sides by 1.3, and v = 110 × 1.3 = 143 m/s.</li>
+<li>The next note has n = 2, so f = 2 × 110 = 220 Hz.</li>
+</ol><p><span class="gk">Answer</span> 143 m/s, and the next note is 220 Hz.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Light is held between two metal plates. The longest light wave that fits is 4 cm long. How far apart are the plates? What frequency is that wave?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>The longest wave has the fewest humps, n = 1. <a href="maths-4.html">Lesson 4</a>'s rule (3) gives λ = 2L ÷ n = 2L.</li>
+<li>So 2L = 4 cm, and L = 2 cm.</li>
+<li>f = c ÷ λ = 3.00 × 10⁸ ÷ 0.04 = 7.5 × 10⁹ Hz = 7.5 GHz (<a href="maths-3.html">Lesson 3</a>, rule (5)).</li>
+<li>Check with Lesson 4's rule (5), f = 1 × c ÷ 2L = 3.00 × 10⁸ ÷ 0.04 = 7.5 GHz ✔</li>
+</ol><p><span class="gk">Answer</span> The plates are 2 cm apart, and the wave is 7.5 GHz.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>In a cube 1 m on each side, find the frequency of the pattern (2, 2, 2). Compare it with the pattern (1, 1, 1).
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li><a href="maths-5.html">Lesson 5</a>'s rule (11) is f = (c ÷ 2L) × √(n<sub>x</sub>² + n<sub>y</sub>² + n<sub>z</sub>²), with c ÷ 2L = 3.00 × 10⁸ ÷ 2 = 150 MHz.</li>
+<li>For (2, 2, 2), √(4 + 4 + 4) = √12 = 3.464, so f = 150 × 3.464 = 520 MHz.</li>
+<li>For (1, 1, 1), √(1 + 1 + 1) = √3 = 1.732, so f = 150 × 1.732 = 260 MHz.</li>
+<li>Doubling all three numbers puts a 4 in front of every square, and √(4 × 3) = 2 × √3. So the frequency doubles too.</li>
+</ol><p><span class="gk">Answer</span> 520 MHz, exactly twice the 260 MHz of (1, 1, 1).</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A flat square box 1 m on each side holds light. Which patterns (n<sub>x</sub>, n<sub>y</sub>), with both numbers 1 or more, have a frequency of exactly 750 MHz? What is their wavelength?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>In a flat box, f = (c ÷ 2L) × √(n<sub>x</sub>² + n<sub>y</sub>²) (<a href="maths-5.html">Lesson 5</a>, rule (7)), with c ÷ 2L = 150 MHz.</li>
+<li>750 ÷ 150 = 5, so √(n<sub>x</sub>² + n<sub>y</sub>²) = 5, and n<sub>x</sub>² + n<sub>y</sub>² = 25.</li>
+<li>Look for two squares, each 1 or more, that add to 25. Taking away 1, 4, 9 or 16 from 25 leaves 24, 21, 16 or 9, and only 16 and 9 are squares. So 9 + 16 = 25 is the only way.</li>
+<li>That gives the patterns (3, 4) and (4, 3).</li>
+<li>λ = 2L ÷ √(n<sub>x</sub>² + n<sub>y</sub>²) (rule (6)) = 2 ÷ 5 = 0.4 m. Check, c ÷ λ = 3.00 × 10⁸ ÷ 0.4 = 7.5 × 10⁸ Hz ✔</li>
+</ol><p><span class="gk">Answer</span> (3, 4) and (4, 3), with λ = 0.4 m.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>How many light waves with frequency below 6 GHz fit in a cube 0.5 m on each side?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li><a href="maths-6.html">Lesson 6</a>'s rule (8) is N = (8π ÷ 3) × V f³ ÷ c³.</li>
+<li>V = 0.5 × 0.5 × 0.5 = 0.125 m³. And f ÷ c = 6 × 10⁹ ÷ (3.00 × 10⁸) = 20 per meter, so f³ ÷ c³ = 20³ = 8,000.</li>
+<li>N = 8.378 × 0.125 × 8,000 = 8,378.</li>
+</ol><p><span class="gk">Answer</span> About 8,380 waves.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>In a box of 1 m³, how many waves lie between 300 THz and 300.1 THz? How many times as many is that as between 100 THz and 100.1 THz?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li><a href="maths-6.html">Lesson 6</a>'s rule (13) gives g(f) = 8πf² ÷ c³ waves per m³ per Hz.</li>
+<li>At 300 THz, g = 8π × (3 × 10¹⁴)² ÷ (3.00 × 10⁸)³ = 25.13 × 9 × 10²⁸ ÷ (2.7 × 10²⁵) = 8.38 × 10⁴.</li>
+<li>The slice is Δf = 0.1 THz = 10¹¹ Hz wide and the box holds 1 m³, so it has 8.38 × 10⁴ × 10¹¹ = 8.38 × 10¹⁵ waves (rule (12)).</li>
+<li>g grows as f², so at 100 THz it is (100 ÷ 300)² = 1/9 as big. The same width there holds 8.38 × 10¹⁵ ÷ 9 = 9.31 × 10¹⁴ waves.</li>
+</ol><p><span class="gk">Answer</span> 8.38 × 10¹⁵ waves, 9 times as many as in the same width at 100 THz.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>In Lesson 4 the frequencies that fit between two walls are evenly spaced. Work out the frequencies of the patterns (1, 1, 1), (1, 1, 2) and (1, 2, 2) in a cube 1 m on each side. Are they evenly spaced? What does that tell you?
+      </p>
+<details><summary class="tag">Show solution</summary><ol>
+<li>With c ÷ 2L = 150 MHz (<a href="maths-5.html">Lesson 5</a>, rule (11)), the frequencies are 150 × √3 = 259.8 MHz, 150 × √6 = 367.4 MHz and 150 × √9 = 450.0 MHz.</li>
+<li>The gaps are 367.4 − 259.8 = 107.6 MHz and 450.0 − 367.4 = 82.6 MHz. They aren't equal, and the second one is smaller.</li>
+<li>The sums of squares, n<sub>x</sub>² + n<sub>y</sub>² + n<sub>z</sub>² = 3, 6, 9, go up in equal steps, but their square roots, 1.732, 2.449 and 3, go up in shrinking steps. Higher up, more and more patterns fit into each band of frequency. That's why <a href="maths-6.html">Lesson 6</a> stops listing patterns one by one and counts them with the volume of an eighth of a ball.</li>
+</ol><p><span class="gk">Answer</span> 259.8, 367.4 and 450.0 MHz, with gaps of 107.6 and 82.6 MHz, so they are not evenly spaced. Equal steps in n<sub>x</sub>² + n<sub>y</sub>² + n<sub>z</sub>² (3, 6, 9) give shrinking steps in the square root, and more patterns fit into each higher band. That crowding is why the count grows as f³.</p>
+</details></li>
+</ol>

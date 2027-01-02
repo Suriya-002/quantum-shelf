@@ -1,0 +1,98 @@
+---
+title: Deriving the flip-all symmetry, the odd-loop rule and the 2ᴺ count
+lesson: Frustration, and why the lowest energy is hard to find
+drawings: ising/kit ising/i4
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip odd big"><span><i>E</i>(−<i>s</i>) = <i>E</i>(<i>s</i>)&nbsp; when every <i>h</i><sub><i>i</i></sub> = 0</span></div>
+<div class="slip big"><span>number of arrangements = 2<sup><i>N</i></sup></span></div>
+<div class="slip odd"><span><i>E</i><sub>lowest</sub> = −1 (6 of 8 states),&nbsp; <i>E</i><sub>highest</sub> = +3</span></div>
+<p class="label">On the board</p>
+<p>We start from the full energy E = −Σ Jᵢⱼsᵢsⱼ − Σ hᵢsᵢ of Lesson I3, and from (−1) × (−1) = +1. Every step makes one small move.</p>
+<h2 class="heads">Part A · The ground state and its partner</h2>
+<h2>Step 1 · The lowest energy has a name</h2>
+<p>Of all the arrangements of the spins, the one with the lowest energy is called the ground state. It is where the spins settle when nothing can go any lower, like a marble at the bottom of a bowl. Lowest means most negative, so −5 is lower than −2. Several arrangements can tie for lowest, and then each of them is a ground state.</p>
+<div class="slip" id="r-1"><span>ground state = the arrangement <i>s</i> with the smallest <i>E</i>(<i>s</i>)</span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> The 3-spin chain of Lesson I3 (J₁₂ = J₂₃ = 1) has 8 arrangements. ↑↑↑ and ↓↓↓ have E = −2, ↑↓↑ and ↓↑↓ have E = +2, and the other 4 have E = 0. So the chain has two ground states, ↑↑↑ and ↓↓↓, both at −2.</p>
+<h2>Step 2 · Flip every spin at once</h2>
+<p>Turn every spin over, so each <span class="m"><i>s</i><sub><i>i</i></sub></span> becomes <span class="m">−<i>s</i><sub><i>i</i></sub></span>. We write −s for this new state. Look at one pair. Two minus signs make a plus, so the product of the pair stays the same.</p>
+<div class="slip odd" id="r-2"><span>(−<i>s</i><sub><i>i</i></sub>)(−<i>s</i><sub><i>j</i></sub>) = <i>s</i><sub><i>i</i></sub> <i>s</i><sub><i>j</i></sub></span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> s₁ = +1 and s₂ = −1 give s₁s₂ = −1. Flipped, they are −1 and +1, and (−1)(+1) = −1, the same.</p>
+<h2>Step 3 · With no fields, flipping all leaves E the same</h2>
+<p>If every <span class="m"><i>h</i><sub><i>i</i></sub> = 0</span>, the energy has only pair parts <span class="m">−<i>J</i><sub><i>ij</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub></span>, and by (2) none of them change. So the whole energy stays the same.</p>
+<div class="slip"><span><i>E</i>(−<i>s</i>) = −<span class="op"><span class="s">Σ</span><span class="lo"><i>i</i>&lt;<i>j</i></span></span><i>J</i><sub><i>ij</i></sub>(−<i>s</i><sub><i>i</i></sub>)(−<i>s</i><sub><i>j</i></sub>)</span></div>
+<div class="slip odd"><span>= −<span class="op"><span class="s">Σ</span><span class="lo"><i>i</i>&lt;<i>j</i></span></span><i>J</i><sub><i>ij</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub> = <i>E</i>(<i>s</i>)&nbsp;&nbsp; (with every <i>h</i><sub><i>i</i></sub> = 0)</span></div>
+<div class="slip" id="r-3"><span><i>E</i>(−<i>s</i>) = <i>E</i>(<i>s</i>)&nbsp; when every <i>h</i><sub><i>i</i></sub> = 0</span><b>(3)</b></div>
+<p>We call this the flip-all symmetry. A symmetry is a change that leaves something the same. So ground states come in pairs. If s is a ground state, so is −s. A field breaks this, because its part changes sign when the spin does, −hᵢ(−sᵢ) = +hᵢsᵢ.</p>
+<figure data-drawing="fig-I4-s3" id="fig-I4-s3"><p class="fig-tag">Picture for steps 2 and 3</p>
+<svg viewBox="0 0 680 250" role="img" aria-label="A chain of three spins up, down, down, and below it the same chain with every spin flipped. The product on each bond is the same in both rows and both energies are 0. Then a field on spin 1 is switched on and the two energies split to minus 1 and plus 1."><g id="I4s3-g"></g></svg><div class="live"><b id="I4s3-r1"></b> <span id="I4s3-r2"></span> </div>
+<ol class="script" hidden><li><b>The chain from Lesson I3, in the state ↑↓↓.</b> The products are s₁s₂ = −1 and s₂s₃ = +1, so E = −(−1) − (+1) = 0.</li><li><b>Flip every spin. ↑↓↓ becomes ↓↑↑.</b> Every s becomes −s. Watch what happens to the two pair products.</li><li><b>Each product is the same in both rows.</b> (−sᵢ)(−sⱼ) = sᵢsⱼ, so every pair part −Jᵢⱼsᵢsⱼ is unchanged and both energies are 0.</li><li><b>Now switch on a field h₁ = 1 on spin 1.</b> The field part −h₁s₁ is −1 for ↑↓↓ and +1 for ↓↑↑, so the two energies split to −1 and +1.</li></ol>
+</figure>
+<p class="chk"><b>Check with numbers.</b> In the chain, E(↑↓↓) = −(+1)(−1) − (−1)(−1) = 1 − 1 = 0, and flipped, E(↓↑↑) = −(−1)(+1) − (+1)(+1) = 1 − 1 = 0 ✔. Switch on a field h₁ = 1 and the two split. E(↑↓↓) = 0 − (1)(+1) = −1, while E(↓↑↑) = 0 − (1)(−1) = +1.</p>
+<h2 class="heads">Part B · Frustration</h2>
+<h2>Step 4 · A triangle where every bond wants to disagree</h2>
+<p>Take 3 spins on a triangle with J₁₂ = J₁₃ = J₂₃ = −1 and no fields. A negative J means the pair likes to disagree. A network whose couplings all want to disagree is called antiferromagnetic. Each pair part is <span class="m">−(−1)<i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub> = +<i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub></span>, because the minus sign in front and the minus sign of J cancel.</p>
+<div class="slip odd" id="r-4"><span><i>E</i> = <i>s</i><sub>1</sub><i>s</i><sub>2</sub> + <i>s</i><sub>1</sub><i>s</i><sub>3</sub> + <i>s</i><sub>2</sub><i>s</i><sub>3</sub></span><b>(4)</b></div>
+<p>So a pair that agrees adds +1 (an unhappy bond), and a pair that disagrees adds −1 (a happy bond).</p>
+<p class="chk"><b>Check with numbers.</b> ↑↑↑ gives E = (+1)(+1) + (+1)(+1) + (+1)(+1) = 1 + 1 + 1 = 3. Every pair agrees, so every bond is unhappy.</p>
+<h2>Step 5 · All 8 energies</h2>
+<p>List every arrangement. If all three spins agree, every pair agrees. Otherwise exactly one spin is the odd one out. The other two agree with each other, and the odd one disagrees with both of them.</p>
+<div class="slip"><span>↑↑↑ and ↓↓↓&nbsp;&nbsp; <i>E</i> = 1 + 1 + 1 = +3</span></div>
+<div class="slip odd" id="r-5"><span>the other 6&nbsp;&nbsp; <i>E</i> = 1 − 1 − 1 = −1</span><b>(5)</b></div>
+<p>So the ground state energy is −1, shared by 6 arrangements. No arrangement reaches −3, which would need all three bonds happy.</p>
+<p class="chk"><b>Check with numbers.</b> ↑↓↑ gives (+1)(−1) + (+1)(+1) + (−1)(+1) = −1 + 1 − 1 = −1 ✔. Counting, 2 + 6 = 8 arrangements.</p>
+<h2>Step 6 · Why one bond is always unhappy</h2>
+<p>Say spin 1 points up. Walk round the triangle, from spin 1 to spin 2 to spin 3 and back to spin 1. For a bond to be happy, the next spin must point the other way, so each happy bond flips the direction. Three happy bonds would mean three flips. Flip once and you point down, twice and you point up, three times and you point down again. But you are back at spin 1, which points up. It can't point both ways, so at least one of the three bonds must be unhappy.</p>
+<p>Write d for a direction, +1 for up and −1 for down. Each flip multiplies it by −1, so after k flips the direction is (−1)ᵏ times the one you started with. Here (−1)ᵏ means k copies of −1 multiplied together.</p>
+<div class="slip" id="r-6"><span><i>d</i><sub>after</sub> = (−1)<sup><i>k</i></sup> × <i>d</i><sub>start</sub></span><b>(6)</b></div>
+<div class="slip odd"><span>3 flips give (−1)<sup>3</sup> = −1</span></div>
+<p>The same walk works for any loop with an odd number of bonds that all want to disagree. A loop with an even number, like a square, is fine, because an even number of flips brings you back to where you started.</p>
+<figure data-drawing="fig-I4-s6" id="fig-I4-s6"><p class="fig-tag">Picture for step 6</p>
+<svg viewBox="0 0 680 256" role="img" aria-label="A walk round a triangle whose bonds all want to disagree. Starting up at spin 1, each happy bond flips the direction, and after 3 flips the walk arrives back at spin 1 needing down while spin 1 is up. On a square, 4 flips bring the walk back to up, with no clash."><g id="I4s6-g"></g></svg><div class="live"><b id="I4s6-r1"></b> <span id="I4s6-r2"></span> </div>
+<ol class="script" hidden><li><b>Every bond wants its two spins to disagree.</b> Start at spin 1 pointing up, and try to make every bond happy as you walk round.</li><li><b>Bond 1–2 is happy only if spin 2 points down. 1 flip.</b> Each happy bond flips the direction.</li><li><b>Bond 2–3 is happy only if spin 3 points up. 2 flips.</b> Spin 3 must disagree with spin 2, which is down.</li><li><b>Back at spin 1, bond 3–1 needs it down. But it is up ✗</b> 3 flips, and (−1)³ = −1. Spin 1 can't point both ways, so one of the three bonds must stay unhappy.</li><li><b>Now the square. 4 flips bring you back to up ✔</b> Up, down, up, down, and the bond 4–1 needs spin 1 up, which it is. (−1)⁴ = +1, so every bond is happy. <b>Odd loop, a clash. Even loop, no clash.</b> A loop of bonds that all want to disagree can make them all happy only when it has an even number of bonds.</li></ol>
+</figure>
+<p class="chk"><b>Check with numbers.</b> (−1)³ = (−1) × (−1) × (−1) = −1, so 3 flips turn up into down. (−1)⁴ = (−1) × (−1) × (−1) × (−1) = (+1) × (+1) = +1, so 4 flips bring up back to up.</p>
+<h2>Step 7 · Name it, frustration</h2>
+<p>When no arrangement can make every bond happy, we say the spins are frustrated. Frustration makes ties, because there are many ways to choose which bond to break. In the triangle, any of the 3 bonds can be the broken one. For each choice, its two spins agree and the third spin points the other way, which can be done with the pair up or with the pair down.</p>
+<div class="slip" id="r-7"><span>ground states = 3 bonds × 2 ways = 6</span><b>(7)</b></div>
+<p class="chk"><b>Check with numbers.</b> ↑↑↓ and ↓↓↑ break bond 1–2. ↑↓↑ and ↓↑↓ break bond 1–3. ↓↑↑ and ↑↓↓ break bond 2–3. That is 3 × 2 = 6 arrangements, the same 6 found in step 5 ✔</p>
+<p>Big frustrated networks have huge numbers of near ties, with low valleys separated by hills. That is what makes their lowest energy hard to find (<a href="maths-9.html">Lesson Q4</a>).</p>
+<h2 class="heads">Part C · How many arrangements are there?</h2>
+<h2>Step 8 · Each new spin doubles the list</h2>
+<p>One spin has 2 arrangements, ↑ and ↓. Add a second spin. Each old arrangement can now be followed by ↑ or by ↓, so the list doubles to 4. A third spin doubles it again, to 8.</p>
+<div class="slip odd"><span>1 spin 2,&nbsp;&nbsp; 2 spins 2 × 2 = 4,&nbsp;&nbsp; 3 spins 2 × 2 × 2 = 8</span></div>
+<p>We write N twos multiplied together, 2 × 2 × … × 2, as 2ᴺ, which we read "2 to the power N".</p>
+<div class="slip"><span>2 × 2 × … × 2 (<i>N</i> twos) = 2<sup><i>N</i></sup></span></div>
+<div class="slip odd" id="r-8"><span>number of arrangements = 2<sup><i>N</i></sup></span><b>(8)</b></div>
+<figure data-drawing="fig-I4-s8" id="fig-I4-s8"><p class="fig-tag">Picture for step 8</p>
+<svg viewBox="0 0 680 262" role="img" aria-label="A tree of arrangements. One spin gives 2 branches, up and down. Each branch splits in two for the second spin, giving 4, then 8 for the third spin and 16 for the fourth."><g id="I4s8-g"></g></svg><div class="live"><b id="I4s8-r1"></b> <span id="I4s8-r2"></span> </div>
+<ol class="script" hidden><li><b>Start with no spins, one empty list.</b> Each spin we add can point up or down.</li><li><b>Spin 1 can point up or down, so there are 2 arrangements.</b> Up is the upper branch, down the lower one.</li><li><b>Each of those 2 can be followed by ↑ or ↓ for spin 2, so 2 × 2 = 4.</b> Every old arrangement splits into two new ones.</li><li><b>Spin 3 doubles the list again, 2 × 2 × 2 = 8.</b> These 8 are the 8 states of the triangle, ↑↑↑ at the top and ↓↓↓ at the bottom.</li><li><b>Spin 4 doubles it to 16, which is 2⁴.</b> N spins give 2 × 2 × … × 2 with N twos, which is 2ᴺ arrangements.</li></ol>
+</figure>
+<p class="chk"><b>Check with numbers.</b> 2⁴ = 2 × 2 × 2 × 2 = 16, and 2¹⁰ = 1,024. So every 10 extra spins multiply the list by 1,024, a bit more than a thousand.</p>
+<h2>Step 9 · How long would checking every one take?</h2>
+<p>The surest way to find the ground state is to work out the energy of every arrangement and keep the lowest. Suppose a fast computer checks a billion arrangements, 10⁹ of them, every second. Then the time is the number of arrangements divided by 10⁹.</p>
+<div class="slip" id="r-9"><span>time in seconds = 2<sup><i>N</i></sup> ÷ 10<sup>9</sup></span><b>(9)</b></div>
+<p class="chk"><b>Check with numbers.</b> 30 spins have 2³⁰ = 1.07 × 10⁹ arrangements, which takes about 1 second. 40 spins have 2⁴⁰ = 1.10 × 10¹², which takes 1.10 × 10¹² ÷ 10⁹ = 1,100 seconds, about 18 minutes.</p>
+<p>Each extra spin doubles the time. Worked example 3 goes on to 50 and 100 spins.</p>
+<h2>Step 10 · Hard in general</h2>
+<p>Clever methods can skip most of the list for some networks. But in 1982 the mathematician F. Barahona proved that finding the ground state of an Ising model is NP-hard in general. He showed it even for spins on a flat grid that also feel fields, and for spins on a grid in three dimensions. His paper is in the Journal of Physics A, volume 15, page 3241.</p>
+<p>NP-hard is a label from computer science, and in plain words it means this. The problem belongs to a huge family of very hard puzzles, such as finding the shortest route through many cities. No one has found a method that solves every puzzle in that family quickly, and a quick method for the Ising ground state would give a quick method for all of them. That is why special search methods (<a href="maths-9.html">Lesson Q4</a>) and special machines, like quantum annealers, exist.</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip big"><span><i>E</i>(−<i>s</i>) = <i>E</i>(<i>s</i>)&nbsp; when every <i>h</i><sub><i>i</i></sub> = 0</span></div>
+<div class="slip odd big"><span>number of arrangements = 2<sup><i>N</i></sup></span></div>
+<p>(1) The ground state is the arrangement with the lowest energy. (3) The flip-all symmetry makes ground states come in pairs when there are no fields. (5) The antiferromagnetic triangle's lowest energy is −1, shared by 6 of its 8 states, and its highest is +3. (6) The odd-loop rule says a loop with an odd number of bonds that all want to disagree always keeps one bond unhappy. (8) The doubling rule gives 2ᴺ arrangements, and (9) checking them all at a billion a second takes 2ᴺ ÷ 10⁹ seconds.</p>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td>ground state</td><td>the arrangement with the lowest energy (there can be ties)</td><td>none</td></tr>
+<tr><td>−<i>s</i></td><td>the state s with every spin flipped</td><td>none</td></tr>
+<tr><td><i>J</i> = −1</td><td>a bond that likes to disagree. All bonds like this make a network antiferromagnetic</td><td>energy units</td></tr>
+<tr><td>frustrated</td><td>no arrangement can make every bond happy</td><td>none</td></tr>
+<tr><td>2<sup><i>N</i></sup></td><td>N twos multiplied together, the number of arrangements of N spins</td><td>none</td></tr>
+<tr><td>NP-hard</td><td>in the family of hardest puzzles, with no known method that is always quick</td><td>none</td></tr>
+</tbody>
+</table></div>
+</aside>

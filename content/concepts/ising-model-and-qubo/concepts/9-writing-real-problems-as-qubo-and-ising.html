@@ -1,0 +1,26 @@
+---
+title: Writing real problems as QUBO and Ising
+mark: Q3
+stamp: Lesson Q3
+group: Chapter 2 · QUBO
+drawings: ising/kit ising/q3
+---
+
+<p class="lede">A solver can do only one thing. It finds the arrangement with the lowest energy. To use it on a real task, you write the task as an energy whose lowest point is the answer. This lesson builds three such energies from scratch, one in each part, and every sign in them is derived on the board.</p>
+<p class="label">The idea in plain words</p>
+<p>A solver is like a ball let go on a hilly field. It rolls to the lowest point it can find. Your job is to shape the field so that its lowest point is the answer you want.</p>
+<p>Three tools do most of the shaping. The first is a fine for breaking a rule, called a penalty. The second is the agree detector s<sub>i</sub>s<sub>j</sub> from Lesson I1, which tells whether two dots are on the same team. The third is a square. A square is never below zero, and it is zero only when the number inside it is zero.</p>
+<p>In the picture below, split the five dots into two teams. A link between dots on different teams is called cut. Try to cut as many links as you can, and watch the Ising energy fall as you do.</p>
+<figure data-drawing="fig-Q3-m" id="fig-Q3-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 300" role="img" aria-label="A network of five dots joined by seven links. Each dot is a spin on the up team or the down team. Links between the two teams are cut and drawn in green, the others are orange dashes. A table lists each link's s i s j, and below it the sum and the cut size from the formula.">
+        <g id="Q3m-g"></g>
+      </svg><div class="ctrl">
+<span class="grp"><button aria-pressed="false" id="Q3m-d1" type="button">Dot 1</button><button aria-pressed="false" id="Q3m-d2" type="button">Dot 2</button><button aria-pressed="false" id="Q3m-d3" type="button">Dot 3</button><button aria-pressed="false" id="Q3m-d4" type="button">Dot 4</button><button aria-pressed="false" id="Q3m-d5" type="button">Dot 5</button></span>
+<span class="grp"><button id="Q3m-best" type="button">Best cut</button><button id="Q3m-same" type="button">All on one team</button></span>
+</div><div class="live"><b id="Q3m-r1"></b> <span id="Q3m-r2"></span> </div>
+<ol class="script" hidden><li>A network of five dots joined by seven links. <b>Cut size 0 of 7 links, and Σ sᵢsⱼ = 7.</b> (m − Σ sᵢsⱼ) ÷ 2 = (7 − 7) ÷ 2 = 0 ✔ All the dots are on one team, so no link is cut.</li><li><b>Cut size 3 of 7 links, and Σ sᵢsⱼ = 1.</b> (m − Σ sᵢsⱼ) ÷ 2 = (7 − 1) ÷ 2 = 3 ✔ The best cut here is 6.</li><li><b>Cut size 4 of 7 links, and Σ sᵢsⱼ = −1.</b> (m − Σ sᵢsⱼ) ÷ 2 = (7 − (−1)) ÷ 2 = 4 ✔ The best cut here is 6.</li><li><b>Cut size 6 of 7 links, and Σ sᵢsⱼ = −5.</b> (m − Σ sᵢsⱼ) ÷ 2 = (7 − (−5)) ÷ 2 = 6 ✔ This is the best cut for this network.</li></ol>
+<figcaption><strong>What to watch.</strong> Each dot button moves that dot to the other team. A cut link has s<sub>i</sub>s<sub>j</sub> = −1 and turns green. Every extra cut link lowers Σs<sub>i</sub>s<sub>j</sub> by 2, so the biggest cut is the lowest energy of an Ising model with J = −1 on every link.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Why not make λ huge, just to be safe?</p>
+<p>A huge λ does keep the rule, but it squashes everything else. A D-Wave quantum computer, for example, divides every h and J by one common number so that the biggest one fits its allowed range, and it can set those numbers only so precisely. If the fines are a thousand times bigger than the costs, the differences between the costs shrink to almost nothing after that division and can get lost. So pick λ a little above the most you could save by breaking the rule.</p>
+</aside>

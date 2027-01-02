@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What X, Y and Z mean: each coordinate is an average of readings · The Bloch sphere · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+</head>
+<body data-root="../../" data-lesson="The Bloch sphere, What X" data-path="basics/the-bloch-sphere/concepts-7.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Basics</a><span aria-hidden="true">›</span><a href="index.html">The Bloch sphere</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">The Bloch sphere</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li><a href="concepts-1.html"><i>1</i>What a qubit's state is</a></li><li><a href="concepts-2.html"><i>2</i>What a phase is, and why it matters</a></li><li><a href="concepts-3.html"><i>3</i>Why a number line is not enough, and why a circle is not either</a></li><li><a href="concepts-4.html"><i>4</i>Why two numbers describe any qubit</a></li><li><a href="concepts-5.html"><i>5</i>From two angles to a point on a sphere</a></li><li><a href="concepts-6.html"><i>6</i>What the north pole, the south pole and the height mean</a></li><li><a href="concepts-7.html" aria-current="true"><i>7</i>What X, Y and Z mean: each coordinate is an average of readings</a></li><li><a href="concepts-8.html"><i>8</i>The circles: what slicing the sphere means</a></li><li><a href="concepts-9.html"><i>9</i>Every gate on one qubit is a turn of the sphere</a></li><li><a href="concepts-10.html"><i>10</i>What a reading does on the sphere</a></li><li><a href="concepts-11.html"><i>11</i>Inside the sphere: what a shorter arrow means</a></li><li><a href="concepts-12.html"><i>12</i>What the sphere cannot show: two qubits</a></li><li><a href="concepts-13.html"><i>13</i>How a real qubit moves on the sphere</a></li><li class="heads">Reference</li><li><a href="concepts-14.html"><i></i>Words used on this page</a></li><li><a href="concepts-15.html"><i></i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">The axes</span>
+<p class="kicker">Concepts</p>
+<h1>What X, Y and Z mean: each coordinate is an average of readings</h1>
+<p class="lede">Each coordinate of a state's point is something you can measure: the average result of reading the qubit along that axis, over many copies. This topic defines reading along X and along Y, derives each average from the two numbers of the state, and shows that the three averages always put the point on the sphere.</p>
+<p class="label">The idea in plain words</p>
+<p>Reading along Z is the plain reading, with one way of counting: the result 0 counts as +1 and the result 1 counts as −1. Read many copies of the same state and average the ±1 results. That average is P(0) − P(1), which the last topic showed is the height z.</p>
+<p>Reading along X means: apply the H gate, then do a plain reading, counting 0 as +1 and 1 as −1. The average of those results over many copies is the x coordinate. Reading along Y means: apply S†, then H, then a plain reading, counted the same way. Its average is the y coordinate.</p>
+<p>So the three coordinates of a point are three averages that can be measured, one for each axis. |+⟩ reads +1 every time along X, so its x is 1, and it sits at the end of the X axis. |+i⟩ reads +1 every time along Y, so it sits at the end of the Y axis. The chance of +1 along any of the three axes is (1 + that coordinate) ÷ 2.</p>
+<p>For every state, the three averages squared add up to exactly 1. This is the precise reason the picture is a sphere: each state is drawn at its three averages, and those always lie at distance 1 from the center.</p>
+<figure data-scene="drawing" data-drawing="fig-t7m" id="fig-t7m"><p class="fig-tag">Animation · the main idea</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg aria-label="Many copies of one state are read, one at a time, along Z, X and Y in turn. Each reading gives plus 1 or minus 1. Three rows keep the running averages, which settle on the three coordinates. On the sphere, a gold dot built from the three averages moves toward the tip of the violet arrow." role="img" viewbox="0 0 680 300"><g id="t7m-g"></g></svg></div></div></div></div><div class="ctrl"><button id="t7m-next" type="button">Next state</button><button id="t7m-reset" type="button">Start again</button></div><div class="live"><b id="t7m-r1"></b> <span id="t7m-r2"></span> </div>
+<ol class="script" hidden><li>Many copies of one state are read, one at a time, along Z, X and Y in turn. <b id="t7m-r1" data-words="No readings yet.">No readings yet.</b> <span id="t7m-r2" data-words="Each copy is read along one axis, in the order Z, X, Y.">Each copy is read along one axis, in the order Z, X, Y.</span></li><li>Each row counts the readings along one axis, with +1 for a 0 and −1 for a 1 after that axis's gates. <b id="t7m-r1" data-words="3 readings of 0.866|0⟩ + 0.5i|1⟩, taken along Z, X and Y in turn.">3 readings of 0.866|0⟩ + 0.5i|1⟩, taken along Z, X and Y in turn.</b> <span id="t7m-r2" data-words="Averages so far (−1, 1, 1). The true point is (0, 0.866, 0.5), marked by the white line in each row.">Averages so far (−1, 1, 1). The true point is (0, 0.866, 0.5), marked by the white line in each row.</span></li><li>The bar shows the average so far, from −1 on the left to +1 on the right. <b id="t7m-r1" data-words="12 readings of 0.866|0⟩ + 0.5i|1⟩, taken along Z, X and Y in turn.">12 readings of 0.866|0⟩ + 0.5i|1⟩, taken along Z, X and Y in turn.</b> <span id="t7m-r2" data-words="Averages so far (−0.5, 1, 1). The true point is (0, 0.866, 0.5), marked by the white line in each row.">Averages so far (−0.5, 1, 1). The true point is (0, 0.866, 0.5), marked by the white line in each row.</span></li><li>The gold dot on the sphere is drawn at the three averages. Early on it jumps around, and as the readings pile up it settles on the tip of the violet arrow. <b id="t7m-r1" data-words="49 readings of 0.866|0⟩ + 0.5i|1⟩, taken along Z, X and Y in turn.">49 readings of 0.866|0⟩ + 0.5i|1⟩, taken along Z, X and Y in turn.</b> <span id="t7m-r2" data-words="Averages so far (0, 1, 0.65). The true point is (0, 0.866, 0.5), marked by the white line in each row.">Averages so far (0, 1, 0.65). The true point is (0, 0.866, 0.5), marked by the white line in each row.</span></li><li><b id="t7m-r1" data-words="204 readings of 0.866|0⟩ + 0.5i|1⟩, taken along Z, X and Y in turn.">204 readings of 0.866|0⟩ + 0.5i|1⟩, taken along Z, X and Y in turn.</b> <span id="t7m-r2" data-words="Averages so far (−0.09, 0.88, 0.53). The true point is (0, 0.866, 0.5), marked by the white line in each row.">Averages so far (−0.09, 0.88, 0.53). The true point is (0, 0.866, 0.5), marked by the white line in each row.</span></li><li><b id="t7m-r1" data-words="19 readings of |+⟩, taken along Z, X and Y in turn.">19 readings of |+⟩, taken along Z, X and Y in turn.</b> <span id="t7m-r2" data-words="Averages so far (1, 0, −0.14). The true point is (1, 0, 0), marked by the white line in each row.">Averages so far (1, 0, −0.14). The true point is (1, 0, 0), marked by the white line in each row.</span></li></ol>
+<figcaption><strong>What to watch.</strong> Each row counts the readings along one axis, with +1 for a 0 and −1 for a 1 after that axis's gates. The bar shows the average so far, from −1 on the left to +1 on the right. The gold dot on the sphere is drawn at the three averages. Early on it jumps around, and as the readings pile up it settles on the tip of the violet arrow.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Why count a 0 as +1 and a 1 as −1?</p>
+<p>So that the average lands on the coordinate. With this counting the average runs from −1 to +1, the same range as a coordinate of a point on a sphere of radius 1. Counting 0 as 0 and 1 as 1 would give an average equal to the chance of 1, which runs from 0 to 1 the other way.</p>
+</aside>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Does a quantum computer have three different ways to read a qubit?</p>
+<p>Most of them have one, the plain reading along Z. Reading along X or Y is that same reading with gates in front: H for X, and S† then H for Y. The gates turn the axis you want onto the Z axis, which the gates topic shows directly.</p>
+</aside>
+<aside class="edge"><p class="label">Edge case</p>
+<p class="q">Can one copy be read along all three axes at once?</p>
+<p>No. One copy gives one ±1 result along one axis, and the reading changes the state, as the measurement topic shows. The three averages come from many copies, some read along X, some along Y and some along Z, which is what the animation does.</p>
+</aside>
+<p class="bridge">Height gives the Z average, and the angle around the Z axis shares the rest between X and Y. <strong>Next: the circles you get by slicing the sphere, and what moving around one of them does.</strong></p>
+<div class="pager"><a class="btn slab" href="concepts-6.html">What the north pole</a><a class="btn go slab" href="concepts-8.html">The circles <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+<script src="../../theme/scenes/drawing.js?v=79687939"></script>
+<script src="../../theme/drawings/bloch.js?v=60382144"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+---
+title: Deriving ⟨E⟩ = s ÷ (e<sup>s/kT</sup> − 1)
+lesson: The average energy on an energy ladder
+drawings: blackbody/kit blackbody/l10
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip big"><span>⟨<i>E</i>⟩ = <span class="fr"><span><i>s</i></span><span>e<sup><i>s</i>/<i>kT</i></sup> − 1</span></span></span></div>
+<p class="label">On the board</p>
+<p>We start from Boltzmann's rule (Lesson 9) and the two endless sums (Toolkit A6). Part A finds how often the ball sits on each rung. Part B averages its energy. Part C checks both ends.</p>
+<h2 class="heads">Part A · How often is the ball on each rung?</h2>
+<h2>Step 1 · Write down the ladder</h2>
+<p>The ball can sit on rung 0, rung 1, rung 2 and so on. Rung n is n steps up, and each step is s, so its energy is n × s.</p>
+<div class="slip" id="r-1"><span><i>E</i><sub><i>n</i></sub> = <i>n</i> × <i>s</i>,&nbsp;&nbsp; where <i>n</i> = 0, 1, 2, 3, …</span><b>(1)</b></div>
+<h2>Step 2 · Use Boltzmann's rule</h2>
+<p>Boltzmann's rule says the chance of a state with energy E is proportional to e<sup>−E/kT</sup>. Put in the energy of rung n from (1). We write P<sub>n</sub> for the chance that the ball is on rung n.</p>
+<div class="slip odd" id="r-2"><span><i>P</i><sub><i>n</i></sub> ∝ e<sup>−<i>ns</i>/<i>kT</i></sup></span><b>(2)</b></div>
+<h2>Step 3 · Give the repeating part a short name</h2>
+<p>The same piece, e<sup>−s/kT</sup>, is hiding in every rung. By the power-of-a-power rule (Toolkit A2), multiplying it by itself n times gives e<sup>−ns/kT</sup>. So we give that piece a short name, r.</p>
+<div class="slip" id="r-3"><span>e<sup>−<i>ns</i>/<i>kT</i></sup> = <span class="br">(</span>e<sup>−<i>s</i>/<i>kT</i></sup><span class="br">)</span><sup><i>n</i></sup> = <i>r</i><sup><i>n</i></sup>,&nbsp;&nbsp; where <i>r</i> = e<sup>−<i>s</i>/<i>kT</i></sup></span><b>(3)</b></div>
+<p class="chk"><b>Check with numbers.</b> s and kT are both positive energies, so r is a number between 0 and 1. If s = kT, then r = e⁻¹ = 0.368. So each rung is 0.368 times as likely as the rung below it.</p>
+<h2>Step 4 · Turn ∝ into =</h2>
+<p>The sign ∝ means "equals a fixed number times" (Toolkit A7). Call that fixed number C. We don't know C yet, but we will find it in the next two steps.</p>
+<div class="slip odd" id="r-4"><span><i>P</i><sub><i>n</i></sub> = <i>C</i> × <i>r</i><sup><i>n</i></sup></span><b>(4)</b></div>
+<h2>Step 5 · All the chances add up to 1</h2>
+<p>The ball is always on some rung, so the chances of all the rungs add up to 1. Put each chance from (4) into that sum. Every term has a C in it, so take C out in front.</p>
+<div class="slip"><span><i>P</i><sub>0</sub> + <i>P</i><sub>1</sub> + <i>P</i><sub>2</sub> + … = 1</span></div>
+<div class="slip odd"><span><i>C</i> + <i>C</i><i>r</i> + <i>C</i><i>r</i>² + <i>C</i><i>r</i>³ + … = 1</span></div>
+<div class="slip" id="r-5"><span><i>C</i> × (1 + <i>r</i> + <i>r</i>² + <i>r</i>³ + …) = 1</span><b>(5)</b></div>
+<h2>Step 6 · Use the first endless sum</h2>
+<p>The bracket is the first endless sum of Toolkit A6. Because r is less than 1, it adds up to 1 ÷ (1 − r). Then multiply both sides by (1 − r) to get C by itself, and put C back into (4).</p>
+<div class="slip odd"><span><i>C</i> × <span class="fr"><span>1</span><span>1 − <i>r</i></span></span> = 1,&nbsp;&nbsp; so&nbsp;&nbsp; <i>C</i> = 1 − <i>r</i></span></div>
+<div class="slip" id="r-6"><span><i>P</i><sub><i>n</i></sub> = (1 − <i>r</i>) × <i>r</i><sup><i>n</i></sup></span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> With s = kT, the chances of rungs 0, 1, 2, 3 are 0.632, 0.233, 0.086 and 0.031, and the higher rungs have the rest. Together they make 1.</p>
+<figure data-drawing="fig-L10-s6" id="fig-L10-s6"><p class="fig-tag">Picture for steps 3 to 6</p>
+<svg viewBox="0 0 680 286" role="img" aria-label="Bars for rungs 0 to 5 with heights 1, 0.368, 0.135 and so on. The bars stack into a column 1.58 tall, then everything shrinks by the factor 0.632 so the column is exactly 1 tall."><g id="L10s6-g"></g></svg><div class="live"><b id="L10s6-r1"></b> <span id="L10s6-r2"></span> </div>
+<ol class="script" hidden><li><b>Boltzmann’s rule gives each rung a weight rⁿ.</b> With s = kT, r = 0.368, so the weights are 1, 0.368, 0.135, 0.050 and so on.</li><li><b>Each weight is r = 0.368 times the one below it.</b> Going up one rung always costs the same factor, 0.368.</li><li><b>The weights add up to 1 ÷ (1 − r) = 1.58.</b> That is the first endless sum from Toolkit A6. The column on the right stacks all the bars.</li><li><b>Divide each weight by 1.58, which is the same as multiplying by 1 − r = 0.632.</b> Now the chances are 0.632, 0.233, 0.086, 0.031 and so on, and the column is exactly 1 tall.</li></ol>
+</figure>
+<h2 class="heads">Part B · The average energy</h2>
+<h2>Step 7 · Average = energy × chance, added up</h2>
+<p>To average test marks, multiply each mark by the fraction of students who got it, then add (Toolkit A7). Energy works the same way. Multiply each rung's energy by its chance, then add.</p>
+<div class="slip odd" id="r-7"><span>⟨<i>E</i>⟩ = <i>E</i><sub>0</sub><i>P</i><sub>0</sub> + <i>E</i><sub>1</sub><i>P</i><sub>1</sub> + <i>E</i><sub>2</sub><i>P</i><sub>2</sub> + …</span><b>(7)</b></div>
+<p>A good way to picture an average is a balance. Put each chance as a weight on a beam, at that rung's energy. The average is the point where the beam balances.</p>
+<figure data-drawing="fig-L10-s7" id="fig-L10-s7"><p class="fig-tag">Picture for step 7</p>
+<svg viewBox="0 0 680 280" role="img" aria-label="A beam marked 0, s, 2s and so on carries weights equal to each rung's chance. Energy times chance is added up to 0.582, and the support slides to 0.582 s, where the beam balances."><g id="L10s7-g"></g></svg><div class="live"><b id="L10s7-r1"></b> <span id="L10s7-r2"></span> </div>
+<ol class="script" hidden><li><b>Put each rung’s chance on a beam, at that rung’s energy.</b> With s = kT there is a big weight at 0 (chance 0.632) and smaller ones at s, 2s, 3s and so on. Balanced on 1.5 s, the beam tips left.</li><li><b>Multiply each energy by its chance.</b> 0 × 0.632 = 0, 1 × 0.233 = 0.233, 2 × 0.086 = 0.171, 3 × 0.031 = 0.094 and so on, in units of s.</li><li><b>Adding them gives 0.233 + 0.171 + 0.094 + 0.046 + … = 0.582.</b> That sum is the average, ⟨E⟩ = 0.582 s.</li><li><b>The beam balances at 0.582 s.</b> The average energy is the balance point of the chances, ⟨E⟩ = 0.582 kT.</li></ol>
+</figure>
+<h2>Step 8 · Put in each energy and its chance</h2>
+<p>Put E<sub>n</sub> = n × s from (1) and P<sub>n</sub> = (1 − r) rⁿ from (6) into (7). Rung 0 has energy 0, so its term is 0.</p>
+<div class="slip"><span>⟨<i>E</i>⟩ = 0 + <i>s</i>(1 − <i>r</i>)<i>r</i> + 2<i>s</i>(1 − <i>r</i>)<i>r</i>² + 3<i>s</i>(1 − <i>r</i>)<i>r</i>³ + …</span></div>
+<h2>Step 9 · Take out the common part</h2>
+<p>Every term has s × (1 − r) in it. Take it out in front, the way you take out a common factor in 2 × 3 + 2 × 5 = 2 × (3 + 5).</p>
+<div class="slip odd" id="r-8"><span>⟨<i>E</i>⟩ = <i>s</i>(1 − <i>r</i>) × (<i>r</i> + 2<i>r</i>² + 3<i>r</i>³ + …)</span><b>(8)</b></div>
+<h2>Step 10 · Use the second endless sum</h2>
+<p>The new bracket is the second endless sum of Toolkit A6, r + 2r² + 3r³ + … = r ÷ (1 − r)².</p>
+<div class="slip" id="r-9"><span>⟨<i>E</i>⟩ = <i>s</i>(1 − <i>r</i>) × <span class="fr"><span><i>r</i></span><span>(1 − <i>r</i>)²</span></span></span><b>(9)</b></div>
+<h2>Step 11 · Cancel one (1 − r)</h2>
+<p>(1 − r)² means (1 − r) × (1 − r). One of them cancels with the (1 − r) in front, the way 3 × 5 ÷ (3 × 3) = 5 ÷ 3.</p>
+<div class="slip odd" id="r-10"><span>⟨<i>E</i>⟩ = <span class="fr"><span><i>s</i> × <i>r</i></span><span>1 − <i>r</i></span></span></span><b>(10)</b></div>
+<p class="chk"><b>Check with numbers.</b> With s = kT, ⟨E⟩ = kT × 0.368 ÷ 0.632 = 0.582 kT. The beam in the picture above balanced at exactly this point.</p>
+<h2>Step 12 · Put r back</h2>
+<p>Now replace r with e<sup>−s/kT</sup>, from (3).</p>
+<div class="slip"><span>⟨<i>E</i>⟩ = <span class="fr"><span><i>s</i> × e<sup>−<i>s</i>/<i>kT</i></sup></span><span>1 − e<sup>−<i>s</i>/<i>kT</i></sup></span></span></span></div>
+<h2>Step 13 · Tidy it up</h2>
+<p>Multiply the top and the bottom by e<sup>s/kT</sup>. That doesn't change the value, because multiplying top and bottom by the same number is like multiplying by 1. On top, e<sup>−s/kT</sup> × e<sup>s/kT</sup> = e⁰ = 1 (Toolkit A2), which leaves just s. On the bottom, (1 − e<sup>−s/kT</sup>) × e<sup>s/kT</sup> = e<sup>s/kT</sup> − 1.</p>
+<div class="slip odd big" id="r-11"><span>⟨<i>E</i>⟩ = <span class="fr"><span><i>s</i></span><span>e<sup><i>s</i>/<i>kT</i></sup> − 1</span></span></span><b>(11)</b></div>
+<h2 class="heads">Part C · Check both ends</h2>
+<h2>Step 14 · Tiny rungs give kT</h2>
+<p>Suppose s is much smaller than kT. Then s/kT is a tiny number, and for a tiny x, eˣ ≈ 1 + x (Toolkit A5). So the bottom of (11) is about s ÷ kT. Dividing by a fraction is multiplying by it turned upside down, so s ÷ (s/kT) = s × kT/s = kT.</p>
+<div class="slip" id="r-12"><span>e<sup><i>s</i>/<i>kT</i></sup> − 1 ≈ <span class="fr"><span><i>s</i></span><span><i>kT</i></span></span>,&nbsp;&nbsp; so&nbsp;&nbsp; ⟨<i>E</i>⟩ ≈ <i>s</i> ÷ <span class="fr"><span><i>s</i></span><span><i>kT</i></span></span> = <i>kT</i></span><b>(12)</b></div>
+<figure data-drawing="fig-L10-s14" id="fig-L10-s14"><p class="fig-tag">Picture for steps 14 and 15</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A graph of the average energy against the rung spacing. The exact curve starts at 1 kT for tiny rungs and falls toward zero for big rungs. A green line shows the tiny-rung rule and an orange curve shows the big-rung rule."><g id="L10s14-g"></g></svg><div class="ctrl"><label for="L10s14-x">Rung spacing s</label><input id="L10s14-x" max="6" min="0.05" step="0.05" type="range" value="0.5"/><output for="L10s14-x" id="L10s14-xo">0.50 kT</output></div><div class="live"><b id="L10s14-r1"></b> <span id="L10s14-r2"></span> </div>
+<ol class="script" hidden><li>A graph of the average energy against the rung spacing. The exact curve starts at 1 kT for tiny rungs and falls toward zero for big rungs. <b>For s = 0.10 kT the exact average is 0.951 kT.</b> The tiny-rung rule says 1 kT, which is off by 5.2%.</li><li>A green line shows the tiny-rung rule and an orange curve shows the big-rung rule. <b>For s = 0.50 kT the exact average is 0.771 kT.</b> The tiny-rung rule says 1 kT, which is off by 30%.</li><li><b>For s = 1.50 kT the exact average is 0.431 kT.</b> Here neither rule is close, so use the exact formula.</li><li><b>For s = 3.00 kT the exact average is 0.157 kT.</b> The big-rung rule says 0.149 kT, which is off by 5.0%.</li><li><b>For s = 5.00 kT the exact average is 0.0339 kT.</b> The big-rung rule says 0.0337 kT, which is off by 0.67%.</li></ol>
+</figure>
+<h2>Step 15 · Big rungs give almost nothing</h2>
+<p>Now suppose s is much bigger than kT. Then e<sup>s/kT</sup> is a huge number, and taking away 1 hardly changes it. So ⟨E⟩ ≈ s ÷ e<sup>s/kT</sup>, which is s × e<sup>−s/kT</sup>. That is very small. The ball almost never leaves the bottom rung.</p>
+<div class="slip odd" id="r-13"><span>⟨<i>E</i>⟩ ≈ <i>s</i> × e<sup>−<i>s</i>/<i>kT</i></sup></span><b>(13)</b></div>
+<p class="chk"><b>Check with numbers.</b> s = 10 kT gives ⟨E⟩ ≈ 10 × e⁻¹⁰ kT = 0.00045 kT. The exact formula (11) gives 0.00045 kT too.</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip odd big"><span>⟨<i>E</i>⟩ = <span class="fr"><span><i>s</i></span><span>e<sup><i>s</i>/<i>kT</i></sup> − 1</span></span>,&nbsp;&nbsp; <i>P</i><sub><i>n</i></sub> = (1 − <i>r</i>) <i>r</i><sup><i>n</i></sup>,&nbsp;&nbsp; <i>r</i> = e<sup>−<i>s</i>/<i>kT</i></sup></span></div>
+<p>Tiny rungs (s much smaller than kT) give ⟨E⟩ ≈ kT. Big rungs (s much bigger than kT) give ⟨E⟩ ≈ s e<sup>−s/kT</sup>, almost nothing.</p>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td>⟨<i>E</i>⟩</td><td>average energy of one wave</td><td>J</td></tr>
+<tr><td><i>s</i></td><td>energy step between neighboring rungs</td><td>J</td></tr>
+<tr><td><i>n</i></td><td>rung number, 0, 1, 2, …</td><td>none</td></tr>
+<tr><td><i>P</i><sub><i>n</i></sub></td><td>chance that the wave is on rung n</td><td>none</td></tr>
+<tr><td><i>r</i></td><td>e<sup>−s/kT</sup>, how much less likely each rung is than the one below</td><td>none</td></tr>
+<tr><td><i>k</i></td><td>Boltzmann's constant, 1.381 × 10⁻²³</td><td>J/K</td></tr>
+<tr><td><i>T</i></td><td>temperature</td><td>K</td></tr>
+</tbody>
+</table></div>
+</aside>

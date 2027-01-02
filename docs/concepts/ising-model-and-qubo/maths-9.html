@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The maths, part 9 · Ising model and QUBO · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Concepts</a><span aria-hidden="true">›</span><a href="index.html">Ising model and QUBO</a><span aria-hidden="true">›</span><span>The maths</span></nav><p class="title">Ising model and QUBO</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Steps in part 9</p><ol><li class="heads">Part A · A map of every arrangement</li><li><a href="#step-1"><i>1</i>Every arrangement is a place</a></li><li><a href="#step-2"><i>2</i>Neighbors are one flip apart</a></li><li><a href="#step-3"><i>3</i>The height of one step</a></li><li class="heads">Part B · Greedy flipping, and why it gets stuck</li><li><a href="#step-4"><i>4</i>The greedy rule</a></li><li><a href="#step-5"><i>5</i>Greedy always stops</a></li><li><a href="#step-6"><i>6</i>Where it stops is a local minimum</a></li><li class="heads">Part C · Letting the search climb</li><li><a href="#step-7"><i>7</i>Allow some steps uphill</a></li><li><a href="#step-8"><i>8</i>Borrow Boltzmann's rule</a></li><li><a href="#step-9"><i>9</i>A steady crowd needs equal traffic</a></li><li><a href="#step-10"><i>10</i>Always accept a step down</a></li><li><a href="#step-11"><i>11</i>Put Boltzmann's rule into (11)</a></li><li><a href="#step-12"><i>12</i>The whole rule</a></li><li><a href="#step-13"><i>13</i>Saying yes with a chance</a></li><li><a href="#step-14"><i>14</i>What the knob T does</a></li><li class="heads">Part D · Cooling slowly, and running again</li><li><a href="#step-15"><i>15</i>Where the search spends its time</a></li><li><a href="#step-16"><i>16</i>Why cool slowly</a></li><li><a href="#step-17"><i>17</i>The recipe, simulated annealing</a></li><li><a href="#step-18"><i>18</i>No promise, so run again</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html" aria-current="page"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 9 of 9</span>
+<p class="kicker">The maths · Finding the lowest energy</p>
+<h1>Deriving the greedy rule and the annealing rule</h1>
+<p class="label">By the end you can show</p>
+<div class="slip odd big"><span>Δ<i>E<sub>i</sub></i> = 2<i>s<sub>i</sub></i><i>L<sub>i</sub></i> &lt; 0&nbsp; ⇒ &nbsp;flip spin <i>i</i></span></div>
+<div class="slip big"><span><i>P</i><sub>accept</sub> = e<sup>−Δ<i>E</i>/<i>T</i></sup>&nbsp; for a climb, Δ<i>E</i> &gt; 0</span></div>
+<p class="label">On the board</p>
+<p>We start from the energy and the flip rule of Lesson I3, and from Boltzmann's rule in doc 1, Lesson 9. Every step makes one small move.</p>
+<h2 class="heads">Part A · A map of every arrangement</h2>
+<h2 id="step-1"><i>Step 1</i><span>Every arrangement is a place</span></h2>
+<p>Write the spins as a list, s = (s₁, s₂, …, s<sub>N</sub>), each +1 (up) or −1 (down). One such list is one arrangement. Give each arrangement a height equal to its energy from Lesson I3.</p>
+<div class="slip" id="r-1"><span><i>E</i>(<i>s</i>) = − <span class="op"><span class="s">Σ</span><span class="lo"><i>i</i>&lt;<i>j</i></span></span> <i>J<sub>ij</sub></i> <i>s<sub>i</sub></i> <i>s<sub>j</sub></i> − <span class="op"><span class="s">Σ</span><span class="lo"><i>i</i></span></span> <i>h<sub>i</sub></i> <i>s<sub>i</sub></i></span><b>(1)</b></div>
+<p>The first minus sign makes a happy bond lower the energy. With J &gt; 0 a pair that agrees has J s<sub>i</sub>s<sub>j</sub> = +J, and the minus turns it into −J. The second minus sign does the same for a spin that points along its field.</p>
+<p class="chk"><b>Check with numbers.</b> A chain of 3 spins with J₁₂ = J₂₃ = 1 and no fields, in the arrangement ↑↓↑. E = −(1)(+1)(−1) − (1)(−1)(+1) = +1 + 1 = +2. Both bonds disagree, which makes both unhappy. This place sits high.</p>
+<h2 id="step-2"><i>Step 2</i><span>Neighbors are one flip apart</span></h2>
+<p>Flipping one spin moves you to a next-door place. With N spins there are N different spins to flip, so every place has N neighbors. Lesson I4 counted the places by doubling.</p>
+<div class="slip odd" id="r-2"><span>places = 2<sup><i>N</i></sup>,&nbsp;&nbsp; neighbors of each place = <i>N</i></span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> 3 spins give 2³ = 8 places, each with 3 neighbors. Each link joins two places, so counting from both ends counts it twice. There are 8 × 3 ÷ 2 = 12 links.</p>
+<figure data-scene="drawing" data-drawing="fig-Q4-s2" id="fig-Q4-s2"><p class="fig-tag">Picture for step 2</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 280" role="img" aria-label="The 8 arrangements of a chain of 3 spins drawn as places at heights equal to their energies, from plus 2 down to minus 2. Lines join places one flip apart. The neighbors of up-down-up are shown first, then all 12 links, then the two lowest valleys."><g id="Q4s2-g"></g></svg></div></div></div></div><div class="live"><b id="Q4s2-r1"></b> <span id="Q4s2-r2"></span> </div>
+<ol class="script" hidden><li><b>The 8 arrangements of the chain, each at the height of its energy.</b> Two sit at +2 and two sit at −2. The other four sit at 0.</li><li><b>↑↓↑ has 3 neighbors, one for each spin you can flip.</b> Every one of its steps goes down. Flip 2 is the steepest, ΔE = −4.</li><li><b>From ↑↑↓ at 0, flip 1 climbs by 2. Flip 3 drops by 2.</b> Flip 2 leads to ↑↓↓, which is also at 0, so ΔE = 0 there.</li><li><b>All 12 links. Every place has exactly 3 neighbors.</b> 8 places × 3 neighbors ÷ 2 = 12 links, since each link has two ends.</li><li><b>The two lowest places, ↑↑↑ and ↓↓↓, are the ground states.</b> On this small map every downhill walk ends in one of them, so greedy can’t get trapped here.</li></ol>
+</figure>
+<h2 id="step-3"><i>Step 3</i><span>The height of one step</span></h2>
+<p>The change in height when spin i flips is the new energy minus the old one. We write it ΔE<sub>i</sub>, read "delta E", where Δ means "change in".</p>
+<div class="slip" id="r-3"><span>Δ<i>E<sub>i</sub></i> = <i>E</i>(after the flip) − <i>E</i>(before the flip)</span><b>(3)</b></div>
+<p>Pick out every part of (1) that contains s<sub>i</sub>. They are −h<sub>i</sub>s<sub>i</sub> and one −J<sub>ij</sub>s<sub>i</sub>s<sub>j</sub> for every partner j. Take out the common factor −s<sub>i</sub>. What is left in the bracket is the local field L<sub>i</sub> of Lesson I3, the total pull on spin i.</p>
+<div class="slip odd" id="r-4"><span>parts with <i>s<sub>i</sub></i> = −<i>s<sub>i</sub></i> <span class="br">(</span><i>h<sub>i</sub></i> + <span class="op"><span class="s">Σ</span><span class="lo"><i>j</i>≠<i>i</i></span></span> <i>J<sub>ij</sub></i> <i>s<sub>j</sub></i><span class="br">)</span> = −<i>s<sub>i</sub></i> <i>L<sub>i</sub></i></span><b>(4)</b></div>
+<p>A flip turns s<sub>i</sub> into −s<sub>i</sub>, so this part becomes +s<sub>i</sub>L<sub>i</sub>. Nothing else in (1) changes. Subtract the old part from the new part.</p>
+<div class="slip" id="r-5"><span>Δ<i>E<sub>i</sub></i> = (+<i>s<sub>i</sub>L<sub>i</sub></i>) − (−<i>s<sub>i</sub>L<sub>i</sub></i>) = 2 <i>s<sub>i</sub></i> <i>L<sub>i</sub></i></span><b>(5)</b></div>
+<p>Here s<sub>i</sub> is the spin's value before the flip. The sign of ΔE gives the direction. A minus sign means the step goes downhill, a plus sign means uphill.</p>
+<p class="chk"><b>Check with numbers.</b> In ↑↓↑, spin 2 has L₂ = J₁₂s₁ + J₂₃s₃ = 1 + 1 = 2, so ΔE₂ = 2 × (−1) × 2 = −4. Recount directly. E(↑↑↑) − E(↑↓↑) = −2 − (+2) = −4 ✔</p>
+<h2 class="heads">Part B · Greedy flipping, and why it gets stuck</h2>
+<h2 id="step-4"><i>Step 4</i><span>The greedy rule</span></h2>
+<p>Greedy means always grabbing whatever is best right now. Work out ΔE<sub>i</sub> for every spin. If some are below 0, flip one of them. We take the steepest one, with the most negative ΔE. On a tie we take the lower-numbered spin. Repeat. Stop when no ΔE is below 0.</p>
+<div class="slip odd" id="r-6"><span>flip spin <i>i</i> only when Δ<i>E<sub>i</sub></i> = 2<i>s<sub>i</sub></i><i>L<sub>i</sub></i> &lt; 0</span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> From ↑↓↑ the steps are ΔE₁ = −2, ΔE₂ = −4 and ΔE₃ = −2. The steepest is spin 2, which leads to ↑↑↑ at −2. Worked example 1 does every line.</p>
+<h2 id="step-5"><i>Step 5</i><span>Greedy always stops</span></h2>
+<p>Every flip it makes has ΔE below 0, so the energy only ever goes down.</p>
+<div class="slip" id="r-7"><span><i>E</i><sub>new</sub> = <i>E</i><sub>old</sub> + Δ<i>E<sub>i</sub></i> &lt; <i>E</i><sub>old</sub>&nbsp;&nbsp; because Δ<i>E<sub>i</sub></i> &lt; 0</span><b>(7)</b></div>
+<p>So the search never comes back to a place it has visited, because that place is higher. There are only 2ᴺ places, so after at most 2ᴺ − 1 flips it must stop.</p>
+<p class="chk"><b>Check with numbers.</b> On the chain, +2 + (−4) = −2. From ↑↑↑ the steps are +2, +4 and +2, all above 0, so greedy stops after one flip.</p>
+<h2 id="step-6"><i>Step 6</i><span>Where it stops is a local minimum</span></h2>
+<p>Greedy stops at a place where no single flip goes down.</p>
+<div class="slip odd" id="r-8"><span>Δ<i>E<sub>i</sub></i> ≥ 0&nbsp;&nbsp; for every spin <i>i</i></span><b>(8)</b></div>
+<p>We call such a place a local minimum, a place that no neighbor is lower than. The ground state of Lesson I4 is the lowest place of all, so it is a local minimum too. A local minimum that is higher than the ground state is a trap. Greedy can't climb out of a trap, because every way out goes up first.</p>
+<p class="chk"><b>Check with numbers.</b> Worked example 2 has two spins with J₁₂ = 2 and h₁ = h₂ = −1.5. At ↑↑ the energy is 1 and both flips have ΔE = +1. The ground state ↓↓ sits at −5, yet greedy stays at 1.</p>
+<figure data-scene="drawing" data-drawing="fig-Q4-s6" id="fig-Q4-s6"><p class="fig-tag">Picture for step 6</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 290" role="img" aria-label="Greedy flipping on the 8-spin network of the main picture. It makes three flips, and the energy falls from 6 to minus 4. There every spin has an energy change of plus 2, so it stops, while the lowest possible energy is minus 8."><g id="Q4s6-g"></g></svg></div></div></div></div><div class="live"><b id="Q4s6-r1"></b> <span id="Q4s6-r2"></span> </div>
+<ol class="script" hidden><li><b>Start at ↑↓↓↓↓↓↓↑ with E = +6.</b> Each spin shows its ΔE. Four of them are −6, the steepest way down. Spin 1 is the lowest-numbered of those.</li><li><b>Flip spin 1, ΔE = −6. Now E = 0.</b> Six spins now have ΔE = −2. The tie goes to the lowest-numbered, spin 2.</li><li><b>Flip spin 2, ΔE = −2. Now E = −2.</b> Three spins still have ΔE = −2. Spin 6 is the lowest-numbered, so it goes first.</li><li><b>Flip spin 6, ΔE = −2. Now E = −4.</b> The energy fell 6 + 2 + 2 = 10 in three flips.</li><li><b>Every spin now has ΔE = +2. No step goes down, so greedy stops.</b> This place is a local minimum. Four bonds are unhappy, the orange dashed ones. <b>The lowest possible is −8, at ↑↑↑↓↓↓↓↓, but every way there climbs first.</b> Greedy is trapped 4 above the ground state. Only a step uphill can get it out.</li></ol>
+</figure>
+<h2 class="heads">Part C · Letting the search climb</h2>
+<h2 id="step-7"><i>Step 7</i><span>Allow some steps uphill</span></h2>
+<p>To leave a trap the search must sometimes accept ΔE above 0. It should take a small climb often and a big climb rarely. We add a knob T, called the temperature, measured in the same energy units as E. A hotter search should climb more often. So we want a chance of accepting each step, written P<sub>accept</sub>, with these properties.</p>
+<div class="slip"><span><i>P</i><sub>accept</sub> = 1 when Δ<i>E</i> ≤ 0,&nbsp;&nbsp; smaller for bigger Δ<i>E</i>,&nbsp;&nbsp; bigger for bigger <i>T</i></span></div>
+<p>A chance is a number from 0 to 1. A chance of 0.25 means 25 times in 100 tries.</p>
+<h2 id="step-8"><i>Step 8</i><span>Borrow Boltzmann's rule</span></h2>
+<p>Doc 1, Lesson 9 found how often something that shares heat visits each of its states. In one plain sentence, a state that is ΔE higher in energy than another is visited e<sup>−ΔE/T</sup> times as often. Doc 1 wrote kT, which is an energy. On this page energies are plain energy units, so we measure T in those same units and write T where doc 1 wrote kT.</p>
+<div class="slip odd" id="r-9"><span><span class="fr"><span>visits to <i>B</i></span><span>visits to <i>A</i></span></span> = e<sup>−(<i>E<sub>B</sub></i> − <i>E<sub>A</sub></i>)/<i>T</i></sup> = e<sup>−Δ<i>E</i>/<i>T</i></sup></span><b>(9)</b></div>
+<p>The minus sign in the power matters. For a higher state ΔE is above 0, so the power is below 0 and e<sup>−ΔE/T</sup> is less than 1. Higher states are visited less.</p>
+<p class="chk"><b>Check with numbers.</b> ΔE = 1 and T = 1 give e<sup>−1</sup> = 1 ÷ 2.718 = 0.368. For every 1,000 visits to A there are 368 visits to B.</p>
+<h2 id="step-9"><i>Step 9</i><span>A steady crowd needs equal traffic</span></h2>
+<p>Imagine running the search on a big crowd of copies at once. Think about two neighbor places, A low and B higher by ΔE. Say n<sub>A</sub> copies sit at A and n<sub>B</sub> at B. Each try picks one spin out of N at random, so a copy at A proposes the flip to B with chance 1 ÷ N. A copy at B proposes the same flip back with the same chance 1 ÷ N. Write p<sub>up</sub> for the chance a climb is accepted and p<sub>down</sub> for a drop. If more copies climbed than dropped each round, the crowd at B would keep growing. For the crowds to stay the same size, the traffic both ways must match.</p>
+<div class="slip"><span><i>n<sub>A</sub></i> × <span class="fr"><span>1</span><span><i>N</i></span></span> × <i>p</i><sub>up</sub> = <i>n<sub>B</sub></i> × <span class="fr"><span>1</span><span><i>N</i></span></span> × <i>p</i><sub>down</sub></span></div>
+<p>Multiply both sides by N. The picking chance cancels.</p>
+<div class="slip odd" id="r-10"><span><i>n<sub>A</sub></i> × <i>p</i><sub>up</sub> = <i>n<sub>B</sub></i> × <i>p</i><sub>down</sub></span><b>(10)</b></div>
+<p>With many places we ask every pair of neighbors to balance like this. Then no place can fill up or empty out.</p>
+<p class="chk"><b>Check with numbers.</b> With n<sub>A</sub> = 1,000 and n<sub>B</sub> = 368 and every drop accepted, the right side is 368 × 1 = 368. So the left side needs p<sub>up</sub> = 368 ÷ 1,000 = 0.368.</p>
+<figure data-scene="drawing" data-drawing="fig-Q4-s9" id="fig-Q4-s9"><p class="fig-tag">Picture for steps 9 to 11</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="Two platforms at temperature 1, with B one energy unit above A. A holds 1,000 copies and B holds 368. Copies climb from A with chance 0.368 and drop from B with chance 1, so 368 go each way every round and the crowds stay steady."><g id="Q4s9-g"></g></svg></div></div></div></div><div class="live"><b id="Q4s9-r1"></b> <span id="Q4s9-r2"></span> </div>
+<ol class="script" hidden><li><b>Two neighbor places at T = 1. A is low, and B is higher by ΔE = 1.</b> Boltzmann’s rule says B is visited 0.368 times as often as A.</li><li><b>A steady crowd of copies, 1,000 at A and 368 at B.</b> That is the ratio 368 ÷ 1,000 = 0.368 from Boltzmann’s rule.</li><li><b>Every drop from B is accepted, so 368 × 1 = 368 copies drop each round.</b> A step down is always taken, p<sub>down</sub> = 1.</li><li><b>For a steady crowd, 368 copies must climb each round, so 1,000 × p<sub>up</sub> = 368.</b> So p<sub>up</sub> = 368 ÷ 1,000 = 0.368.</li><li><b>Both flows are 368, and p<sub>up</sub> = 0.368 = e<sup>−1</sup> = e<sup>−ΔE/T</sup>.</b> Equal traffic both ways keeps both crowds the same size, round after round.</li></ol>
+</figure>
+<h2 id="step-10"><i>Step 10</i><span>Always accept a step down</span></h2>
+<p>A step down is what we want, so we never refuse it. The biggest a chance can be is 1, so p<sub>down</sub> = 1. Put that into (10), then divide both sides by n<sub>A</sub>.</p>
+<div class="slip" id="r-11"><span><i>p</i><sub>up</sub> = <span class="fr"><span><i>n<sub>B</sub></i></span><span><i>n<sub>A</sub></i></span></span></span><b>(11)</b></div>
+<p class="chk"><b>Check with numbers.</b> 368 ÷ 1,000 = 0.368, the same as in step 9.</p>
+<h2 id="step-11"><i>Step 11</i><span>Put Boltzmann's rule into (11)</span></h2>
+<p>We want the search to visit places the way heat does, by Boltzmann's rule. So we ask the steady crowd to have n<sub>B</sub> ÷ n<sub>A</sub> equal to the ratio of visits in (9). Replace n<sub>B</sub> ÷ n<sub>A</sub> in (11) with e<sup>−ΔE/T</sup>.</p>
+<div class="slip odd big" id="r-12"><span><i>p</i><sub>up</sub> = e<sup>−Δ<i>E</i>/<i>T</i></sup></span><b>(12)</b></div>
+<p class="chk"><b>Check with numbers.</b> ΔE = 1 and T = 1. Climbs per round 1,000 × 0.368 = 368. Drops per round 368 × 1 = 368. Equal, so the crowds stay steady ✔</p>
+<h2 id="step-12"><i>Step 12</i><span>The whole rule</span></h2>
+<p>Join steps 10 and 11. This accept-or-refuse rule is often called the Metropolis rule.</p>
+<div class="slip" id="r-13"><span><i>P</i><sub>accept</sub> = 1 &nbsp;when Δ<i>E</i> ≤ 0,&nbsp;&nbsp;&nbsp; <i>P</i><sub>accept</sub> = e<sup>−Δ<i>E</i>/<i>T</i></sup> &nbsp;when Δ<i>E</i> &gt; 0</span><b>(13)</b></div>
+<p>At ΔE = 0 the second line gives e⁰ = 1 too, so the two lines meet. Without the minus sign, e<sup>+ΔE/T</sup> would be bigger than 1 for every climb, which can't be a chance.</p>
+<p class="chk"><b>Check with numbers.</b> At T = 1 a climb of 1 has e<sup>−1</sup> = 0.368 and a climb of 2 has e<sup>−2</sup> = 0.135. At T = 0.25 the same climbs have e<sup>−4</sup> = 0.018 and e<sup>−8</sup> = 0.000335.</p>
+<figure data-scene="drawing" data-drawing="fig-Q4-s12" id="fig-Q4-s12"><p class="fig-tag">Picture for step 12</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="The chance of accepting a step plotted against its energy change for the temperatures 1 and 0.25. Both curves are flat at 1 for steps down, then fall for steps up, the cold one far faster. A slider moves a marker along the energy change."><g id="Q4s12-g"></g></svg></div></div></div></div><div class="ctrl"><label for="Q4s12-d">Step ΔE</label><input id="Q4s12-d" max="6" min="-2" step="0.5" type="range" value="1"/><output for="Q4s12-d" id="Q4s12-do">+1</output></div><div class="live"><b id="Q4s12-r1"></b> <span id="Q4s12-r2"></span> </div>
+<ol class="script" hidden><li>The chance of accepting a step plotted against its energy change for the temperatures 1 and 0.25. <b>A climb of ΔE = +1.</b> At T = 1 the chance is e<sup>−1</sup> = 0.368. At T = 0.25 it is e<sup>−1/0.25</sup> = e<sup>−4</sup> = 0.018.</li><li><b>A climb of ΔE = +2.</b> At T = 1 the chance is e<sup>−2</sup> = 0.135. At T = 0.25 it is e<sup>−2/0.25</sup> = e<sup>−8</sup> = 0.000335.</li><li><b>A climb of ΔE = +4.</b> At T = 1 the chance is e<sup>−4</sup> = 0.018. At T = 0.25 it is e<sup>−4/0.25</sup> = e<sup>−16</sup> = 1.13 × 10⁻⁷.</li><li><b>A level step, ΔE = 0.</b> At every temperature the chance is 1, so it is always accepted.</li><li><b>A step down, ΔE = −1.</b> At every temperature the chance is 1, so it is always accepted.</li></ol>
+</figure>
+<h2 id="step-13"><i>Step 13</i><span>Saying yes with a chance</span></h2>
+<p>A computer can make a random number r anywhere from 0 to 1, with every part of that range equally likely. To say yes with chance P, it accepts when r lands below P.</p>
+<div class="slip odd" id="r-14"><span>accept the step when <i>r</i> &lt; <i>P</i><sub>accept</sub></span><b>(14)</b></div>
+<p>The numbers below P fill a stretch of length P out of the whole length 1. So the roll lands there P of the time.</p>
+<p class="chk"><b>Check with numbers.</b> With P = 0.368, the picture drops 100 random numbers and 37 of them land below 0.368, close to 36.8.</p>
+<figure data-scene="drawing" data-drawing="fig-Q4-s13" id="fig-Q4-s13"><p class="fig-tag">Picture for step 13</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 210" role="img" aria-label="A line from 0 to 1 with the stretch from 0 to 0.368 shaded as the yes zone. Random numbers drop onto the line in growing batches up to 100, and the count in the yes zone reaches 37."><g id="Q4s13-g"></g></svg></div></div></div></div><div class="live"><b id="Q4s13-r1"></b> <span id="Q4s13-r2"></span> </div>
+<ol class="script" hidden><li><b>The yes zone runs from 0 to 0.368.</b> It is 0.368 of the whole line, so a random roll lands in it 0.368 of the time.</li><li><b>10 rolls, and 4 land in the yes zone.</b> Few rolls give a rough count. 4 of 10 is 0.4.</li><li><b>50 rolls, and 21 land in the yes zone.</b> 21 of 50 is 0.42. The count wobbles.</li><li><b>100 rolls, and 37 land in the yes zone.</b> 37 of 100 is 0.37, close to 0.368. More rolls get closer.</li></ol>
+</figure>
+<h2 id="step-14"><i>Step 14</i><span>What the knob T does</span></h2>
+<p>Look at the power −ΔE/T for a climb. When T is huge the power is close to 0, and e⁰ = 1, so almost every climb is accepted and the search wanders anywhere. When T is tiny the power is a huge negative number, so the chance is almost 0 and only steps down are taken. That is greedy flipping again.</p>
+<div class="slip" id="r-15"><span>big <i>T</i> ⇒ e<sup>−Δ<i>E</i>/<i>T</i></sup> → 1,&nbsp;&nbsp;&nbsp; small <i>T</i> ⇒ e<sup>−Δ<i>E</i>/<i>T</i></sup> → 0</span><b>(15)</b></div>
+<p class="chk"><b>Check with numbers.</b> A climb of ΔE = 2 at T = 100 has e<sup>−0.02</sup> = 0.980. At T = 0.1 it has e<sup>−20</sup> = 2.06 × 10⁻⁹, about 2 tries in a billion.</p>
+<h2 class="heads">Part D · Cooling slowly, and running again</h2>
+<h2 id="step-15"><i>Step 15</i><span>Where the search spends its time</span></h2>
+<p>Run the search at one T for a long time. By Boltzmann's rule each arrangement is visited in proportion to e<sup>−E/T</sup>. Let g(E) be how many arrangements share the energy E. Then a whole energy level gets g(E) × e<sup>−E/T</sup>, and dividing by the total Z of these makes the shares add up to 1.</p>
+<div class="slip odd" id="r-16"><span>share of level <i>E</i> = <span class="fr"><span><i>g</i>(<i>E</i>) e<sup>−<i>E</i>/<i>T</i></sup></span><span><i>Z</i></span></span>,&nbsp;&nbsp; <i>Z</i> = <span class="op"><span class="s">Σ</span><span class="lo">levels</span></span> <i>g</i>(<i>E</i>) e<sup>−<i>E</i>/<i>T</i></sup></span><b>(16)</b></div>
+<p>Note the minus sign again. A low E like −5 gives e<sup>+5/T</sup>, which is a big number. So low levels win more and more as T drops.</p>
+<p class="chk"><b>Check with numbers.</b> The trap of <a href="examples-9.html#example-2">worked example 2</a> at T = 1. ↓↓ at −5 gets e⁵ = 148.41, ↑↑ at 1 gets e⁻¹ = 0.37, and the two places at 2 get 0.135 each, so 0.27. Z = 149.05, and ↓↓ holds 148.41 ÷ 149.05 = 0.996 of the time. At T = 5 the same sum gives 2.718 ÷ 4.878 = 0.557.</p>
+<figure data-scene="drawing" data-drawing="fig-Q4-s15" id="fig-Q4-s15"><p class="fig-tag">Picture for step 15</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="Bars show what share of the time the search spends at each energy level of the 8-spin network, at the temperature set by the slider. When hot the bars spread over many levels. When cold almost all the time is spent at the lowest level, minus 8."><g id="Q4s15-g"></g></svg></div></div></div></div><div class="ctrl"><label for="Q4s15-T">Temperature T</label><input id="Q4s15-T" max="5" min="0.25" step="0.05" type="range" value="1"/><output for="Q4s15-T" id="Q4s15-To">1.00</output></div><div class="live"><b id="Q4s15-r1"></b> <span id="Q4s15-r2"></span> </div>
+<ol class="script" hidden><li>Bars show what share of the time the search spends at each energy level of the 8-spin network, at the temperature set by the slider. <b>At T = 1.00 the lowest level, E = −8, holds 51.2% of the time.</b> Only 2 of the 256 arrangements sit at −8, yet at this temperature they hold about half the time or more.</li><li><b>At T = 2.00 the lowest level, E = −8, holds 13.8% of the time.</b> Warm, so the time spreads over many levels. The 34 arrangements at −4 and the 72 at −2 outnumber the 2 at −8.</li><li><b>At T = 5.00 the lowest level, E = −8, holds 3.1% of the time.</b> Warm, so the time spreads over many levels. The 34 arrangements at −4 and the 72 at −2 outnumber the 2 at −8.</li><li><b>At T = 0.50 the lowest level, E = −8, holds 92.7% of the time.</b> Cold, so nearly all the time is spent at −8. Low levels win more and more as T drops.</li><li><b>At T = 0.25 the lowest level, E = −8, holds 99.9% of the time.</b> Cold, so nearly all the time is spent at −8. Low levels win more and more as T drops.</li></ol>
+</figure>
+<h2 id="step-16"><i>Step 16</i><span>Why cool slowly</span></h2>
+<p>If something happens with chance P on each try, it takes about 1 ÷ P tries on average. A dice shows a six 1 time in 6, so you need about 6 rolls. A climb of ΔE has P = e<sup>−ΔE/T</sup>, so the wait is 1 ÷ e<sup>−ΔE/T</sup>. Dividing by e to a power is the same as multiplying by e to minus that power.</p>
+<div class="slip" id="r-17"><span>tries to make one climb ≈ <span class="fr"><span>1</span><span>e<sup>−Δ<i>E</i>/<i>T</i></sup></span></span> = e<sup>+Δ<i>E</i>/<i>T</i></sup></span><b>(17)</b></div>
+<p>So a cold search waits a very long time to leave a trap. Cool too fast and the search freezes in the first hollow it meets. Cool slowly and it has time to climb out of shallow hollows while it is warm, and step 15 says that once it is cold it spends nearly all its time in the deepest one.</p>
+<p class="chk"><b>Check with numbers.</b> Every trap of <a href="concepts-10.html#fig-Q4-m">the main picture</a> needs a climb of ΔE = 2 to get out. At T = 1 a climb of 2 is accepted about once in e² = 7.4 tries of it. At T = 0.25 it is about once in e⁸ = 2,981 tries. A climb of 1 takes about e¹ = 2.7 tries at T = 1 and e⁴ = 54.6 tries at T = 0.25.</p>
+<h2 id="step-17"><i>Step 17</i><span>The recipe, simulated annealing</span></h2>
+<p>Start hot. Pick a random spin, work out ΔE with (5), and accept or refuse with (13) and (14). After every try, lower T a little by multiplying it by a number just below 1. Stop when T is cold. The main picture multiplies by 0.9887.</p>
+<div class="slip odd" id="r-18"><span><i>T</i><sub>new</sub> = 0.9887 × <i>T</i><sub>old</sub></span><b>(18)</b></div>
+<p>The method and its name come from a 1983 paper by Kirkpatrick, Gelatt and Vecchi, <a href="https://doi.org/10.1126/science.220.4598.671" rel="noopener" target="_blank">"Optimization by simulated annealing"</a> (Science 220, 671).</p>
+<p class="chk"><b>Check with numbers.</b> After 300 tries T has been multiplied by 0.9887 three hundred times. A calculator gives 0.9887³⁰⁰ = 0.0331, so T goes from 3 to 3 × 0.0331 = 0.099, about 0.10.</p>
+<h2 id="step-18"><i>Step 18</i><span>No promise, so run again</span></h2>
+<p>Nothing promises the ground state in a fixed number of tries. So run the search several times from fresh random starts and keep the lowest energy found. Say one run misses the ground state with chance q. Separate runs miss on their own. <a href="../../quantum-mechanics/part-1-the-road-to-quantum-mechanics/toolkit-7.html">Doc 1, Toolkit A7</a> gives the "and" rule of chances, which says that for things that don't affect each other you multiply the chances. So all k runs miss with chance q × q × … × q.</p>
+<div class="slip" id="r-19"><span>chance that all <i>k</i> runs miss = <i>q</i><sup><i>k</i></sup></span><b>(19)</b></div>
+<p class="chk"><b>Check with numbers.</b> Greedy on the 8-spin network, started from each of its 256 arrangements, ends at −8 from 210 of them and is trapped at −4 from 46. So q = 46 ÷ 256 = 0.180. Two greedy runs both miss with chance 0.180² = 0.032, and three with 0.0058.</p>
+<figure data-scene="drawing" data-drawing="fig-Q4-s18" id="fig-Q4-s18"><p class="fig-tag">Picture for step 18</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 260" role="img" aria-label="Left, bars show where greedy flipping ends when started from each of the 256 arrangements, 210 at minus 8 and 46 trapped at minus 4. Right, the chance that every run misses the lowest energy shrinks fast as runs are added, down to 0.0058 for three runs."><g id="Q4s18-g"></g></svg></div></div></div></div><div class="live"><b id="Q4s18-r1"></b> <span id="Q4s18-r2"></span> </div>
+<ol class="script" hidden><li><b>Greedy from all 256 starts ends at −8 from 210 and at −4 from 46.</b> So one run misses the ground state with chance 46 ÷ 256 = 0.180.</li><li><b>One run misses with chance q = 46 ÷ 256 = 0.180.</b> That is about 18 runs in 100.</li><li><b>Two runs both miss with chance 0.180² = 0.032.</b> Runs miss on their own, so the chances multiply. About 3 in 100.</li><li><b>Three runs all miss with chance 0.180³ = 0.0058.</b> About 6 in 1,000. Keep the lowest energy found, and a few runs almost always find −8.</li></ol>
+</figure>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip odd big"><span>Δ<i>E<sub>i</sub></i> = 2<i>s<sub>i</sub></i><i>L<sub>i</sub></i>,&nbsp;&nbsp; <i>P</i><sub>accept</sub> = e<sup>−Δ<i>E</i>/<i>T</i></sup> for Δ<i>E</i> &gt; 0</span></div>
+<p>The rules by name and equation number.</p>
+<ul style="margin:0; padding-left:1.2em; display:grid; gap:4px; line-height:1.55;">
+<li>Flip rule (5), ΔE<sub>i</sub> = 2s<sub>i</sub>L<sub>i</sub>, with the local field (4), L<sub>i</sub> = h<sub>i</sub> + Σ<sub>j≠i</sub> J<sub>ij</sub>s<sub>j</sub>.</li>
+<li>Greedy rule (6), flip only when ΔE<sub>i</sub> &lt; 0. It stops at a local minimum (8), where every ΔE<sub>i</sub> ≥ 0, which may be a trap.</li>
+<li>Boltzmann's rule (9) with equal traffic (10) gives the uphill chance (12), p<sub>up</sub> = e<sup>−ΔE/T</sup>.</li>
+<li>Metropolis rule (13), accept every ΔE ≤ 0 and a climb with chance e<sup>−ΔE/T</sup>, decided by the roll rule (14), r &lt; P<sub>accept</sub>.</li>
+<li>Level shares (16), waiting time e<sup>+ΔE/T</sup> tries (17), cooling T<sub>new</sub> = 0.9887 × T<sub>old</sub> (18), and restarts, all k runs miss with chance q<sup>k</sup> (19).</li>
+</ul>
+<p>A quantum annealer runs a related search that uses quantum effects in place of heat, explained in <a href="../../machines/quantum-annealing/index.html">How quantum annealing works</a>, which writes the energy in the plus-sign form of <a href="maths-5.html">Lesson I5</a>.</p>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>s<sub>i</sub></i></td><td>spin i before the flip, +1 up or −1 down</td><td>none</td></tr>
+<tr><td><i>L<sub>i</sub></i></td><td>local field, the total pull on spin i</td><td>energy units</td></tr>
+<tr><td>Δ<i>E<sub>i</sub></i></td><td>change in energy when spin i flips, below 0 is downhill</td><td>energy units</td></tr>
+<tr><td><i>T</i></td><td>temperature, the knob that sets how often the search climbs</td><td>energy units</td></tr>
+<tr><td><i>P</i><sub>accept</sub></td><td>chance that a proposed flip is taken</td><td>none</td></tr>
+<tr><td><i>r</i></td><td>random number from 0 to 1</td><td>none</td></tr>
+<tr><td><i>n<sub>A</sub></i>, <i>n<sub>B</sub></i></td><td>copies of the search sitting at places A and B</td><td>none</td></tr>
+<tr><td><i>g</i>(<i>E</i>), <i>Z</i></td><td>arrangements with energy E, and the total that makes shares add to 1</td><td>none</td></tr>
+<tr><td><i>q</i>, <i>k</i></td><td>chance one run misses the ground state, and the number of runs</td><td>none</td></tr>
+</tbody>
+</table></div>
+</aside>
+<div class="pager"><a class="btn slab" href="tools.html">Maths you need first</a><a class="btn go slab" href="examples-9.html">Worked examples <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results" data-spy><p>Results so far</p><ul><li><a href="maths-9.html#r-1"><span><i>E</i>(<i>s</i>) = − <span class="op"><span class="s">Σ</span><span class="lo"><i>i</i>&lt;<i>j</i></span></span> <i>J<sub>ij</sub></i> <i>s<sub>i</sub></i> <i>s<sub>j</sub></i> − <span class="op"><span class="s">Σ</span><span class="lo"><i>i</i></span></span> <i>h<sub>i</sub></i> <i>s<sub>i</sub></i></span><i>(1)</i></a></li><li><a href="maths-9.html#r-2"><span>places = 2<sup><i>N</i></sup>,&nbsp;&nbsp; neighbors of each place = <i>N</i></span><i>(2)</i></a></li><li><a href="maths-9.html#r-3"><span>Δ<i>E<sub>i</sub></i> = <i>E</i>(after the flip) − <i>E</i>(before the flip)</span><i>(3)</i></a></li><li><a href="maths-9.html#r-4"><span>parts with <i>s<sub>i</sub></i> = −<i>s<sub>i</sub></i> <span class="br">(</span><i>h<sub>i</sub></i> + <span class="op"><span class="s">Σ</span><span class="lo"><i>j</i>≠<i>i</i></span></span> <i>J<sub>ij</sub></i> <i>s<sub>j</sub></i><span class="br">)</span> = −<i>s<sub>i</sub></i> <i>L<sub>i</sub></i></span><i>(4)</i></a></li><li><a href="maths-9.html#r-5"><span>Δ<i>E<sub>i</sub></i> = (+<i>s<sub>i</sub>L<sub>i</sub></i>) − (−<i>s<sub>i</sub>L<sub>i</sub></i>) = 2 <i>s<sub>i</sub></i> <i>L<sub>i</sub></i></span><i>(5)</i></a></li><li><a href="maths-9.html#r-6"><span>flip spin <i>i</i> only when Δ<i>E<sub>i</sub></i> = 2<i>s<sub>i</sub></i><i>L<sub>i</sub></i> &lt; 0</span><i>(6)</i></a></li><li><a href="maths-9.html#r-7"><span><i>E</i><sub>new</sub> = <i>E</i><sub>old</sub> + Δ<i>E<sub>i</sub></i> &lt; <i>E</i><sub>old</sub>&nbsp;&nbsp; because Δ<i>E<sub>i</sub></i> &lt; 0</span><i>(7)</i></a></li><li><a href="maths-9.html#r-8"><span>Δ<i>E<sub>i</sub></i> ≥ 0&nbsp;&nbsp; for every spin <i>i</i></span><i>(8)</i></a></li><li><a href="maths-9.html#r-9"><span><span class="fr"><span>visits to <i>B</i></span><span>visits to <i>A</i></span></span> = e<sup>−(<i>E<sub>B</sub></i> − <i>E<sub>A</sub></i>)/<i>T</i></sup> = e<sup>−Δ<i>E</i>/<i>T</i></sup></span><i>(9)</i></a></li><li><a href="maths-9.html#r-10"><span><i>n<sub>A</sub></i> × <i>p</i><sub>up</sub> = <i>n<sub>B</sub></i> × <i>p</i><sub>down</sub></span><i>(10)</i></a></li><li><a href="maths-9.html#r-11"><span><i>p</i><sub>up</sub> = <span class="fr"><span><i>n<sub>B</sub></i></span><span><i>n<sub>A</sub></i></span></span></span><i>(11)</i></a></li><li><a href="maths-9.html#r-12"><span><i>p</i><sub>up</sub> = e<sup>−Δ<i>E</i>/<i>T</i></sup></span><i>(12)</i></a></li><li><a href="maths-9.html#r-13"><span><i>P</i><sub>accept</sub> = 1 &nbsp;when Δ<i>E</i> ≤ 0,&nbsp;&nbsp;&nbsp; <i>P</i><sub>accept</sub> = e<sup>−Δ<i>E</i>/<i>T</i></sup> &nbsp;when Δ<i>E</i> &gt; 0</span><i>(13)</i></a></li><li><a href="maths-9.html#r-14"><span>accept the step when <i>r</i> &lt; <i>P</i><sub>accept</sub></span><i>(14)</i></a></li><li><a href="maths-9.html#r-15"><span>big <i>T</i> ⇒ e<sup>−Δ<i>E</i>/<i>T</i></sup> → 1,&nbsp;&nbsp;&nbsp; small <i>T</i> ⇒ e<sup>−Δ<i>E</i>/<i>T</i></sup> → 0</span><i>(15)</i></a></li><li><a href="maths-9.html#r-16"><span>share of level <i>E</i> = <span class="fr"><span><i>g</i>(<i>E</i>) e<sup>−<i>E</i>/<i>T</i></sup></span><span><i>Z</i></span></span>,&nbsp;&nbsp; <i>Z</i> = <span class="op"><span class="s">Σ</span><span class="lo">levels</span></span> <i>g</i>(<i>E</i>) e<sup>−<i>E</i>/<i>T</i></sup></span><i>(16)</i></a></li><li><a href="maths-9.html#r-17"><span>tries to make one climb ≈ <span class="fr"><span>1</span><span>e<sup>−Δ<i>E</i>/<i>T</i></sup></span></span> = e<sup>+Δ<i>E</i>/<i>T</i></sup></span><i>(17)</i></a></li><li><a href="maths-9.html#r-18"><span><i>T</i><sub>new</sub> = 0.9887 × <i>T</i><sub>old</sub></span><i>(18)</i></a></li><li><a href="maths-9.html#r-19"><span>chance that all <i>k</i> runs miss = <i>q</i><sup><i>k</i></sup></span><i>(19)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+<script src="../../theme/scenes/drawing.js?v=79687939"></script>
+<script src="../../theme/drawings/ising/kit.js?v=611c98ef"></script>
+<script src="../../theme/drawings/ising/q4.js?v=8058ece0"></script>
+</body>
+</html>

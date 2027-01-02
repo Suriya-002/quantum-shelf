@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice, part 15 · Part 1, the road to quantum mechanics · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum mechanics</a><span aria-hidden="true">›</span><a href="index.html">Part 1, the road to quantum mechanics</a><span aria-hidden="true">›</span><span>Practice</span></nav><p class="title">Part 1, the road to quantum mechanics</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Practice, part 15</p><ol><li><a href="#practice-sums"><i></i>Practice sums</a></li><li><a href="#chapter-5-test"><i></i>Chapter 5 test · Test yourself on Planck's quantum</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html" aria-current="page"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 15 of 19</span>
+<p class="kicker">Practice</p>
+<h1>Planck's law</h1>
+<h2 id="practice-sums">Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A 300 THz wave sits in a box at 3,000 K. Find x, and say which simple formula is close to Planck's law there.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>hf = 6.626 × 10⁻³⁴ × 3.00 × 10¹⁴ = 1.988 × 10⁻¹⁹ J.</li><li>kT = 1.381 × 10⁻²³ × 3,000 = 4.143 × 10⁻²⁰ J.</li><li>x = 1.988 × 10⁻¹⁹ ÷ (4.143 × 10⁻²⁰) = 4.80, which is big.</li></ol><p><span class="gk">Answer</span> x = 4.80, so Wien's formula is close (0.8% low). Rayleigh–Jeans would be 25 times too high.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>At 300 K and 1 THz, Lesson 14 found ⟨E⟩ = 3.82 × 10⁻²¹ J. Find the wave count g = 8πf² ÷ c³ there, and then u.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>g = 8 × 3.1416 × (1.0 × 10¹²)² ÷ (3.00 × 10⁸)³ = 2.513 × 10²⁵ ÷ (2.70 × 10²⁵) = 0.931 waves per m³ per Hz.</li><li>u = g × ⟨E⟩ = 0.931 × 3.82 × 10⁻²¹ = 3.56 × 10⁻²¹ J per m³ per Hz.</li></ol><p><span class="gk">Answer</span> g = 0.931 and u = 3.56 × 10⁻²¹ J per m³ per Hz.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Use Rayleigh–Jeans to estimate u at 0.1 THz and 300 K. How far off is it from Planck's law?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>u ≈ 8πf²kT ÷ c³ = 8 × 3.1416 × (1.0 × 10¹¹)² × 4.143 × 10⁻²¹ ÷ (3.00 × 10⁸)³ = 3.86 × 10⁻²³ J per m³ per Hz.</li><li>x = hf ÷ kT = 6.626 × 10⁻²³ ÷ (4.143 × 10⁻²¹) = 0.016.</li><li>Rayleigh–Jeans ÷ Planck = (e<sup>x</sup> − 1) ÷ x = 0.016129 ÷ 0.016 = 1.008.</li></ol><p><span class="gk">Answer</span> 3.86 × 10⁻²³ J per m³ per Hz, only 0.8% too high. At such low frequency Rayleigh–Jeans is excellent.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>At the Sun's surface, 5,772 K, which frequency has x = 1? Is that light visible?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>x = 1 means hf = kT, so f = kT ÷ h = 7.971 × 10⁻²⁰ ÷ (6.626 × 10⁻³⁴) = 1.203 × 10¹⁴ Hz, about 120 THz.</li><li>Its wavelength is λ = c ÷ f = 3.00 × 10⁸ ÷ (1.203 × 10¹⁴) = 2.49 × 10⁻⁶ m = 2.49 µm.</li></ol><p><span class="gk">Answer</span> 120 THz, a wavelength of 2.49 µm. That is infrared, so it is not visible.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Use the stretching rule and Example 1 to find u at 300 THz and 3,000 K without redoing the whole sum. Then check it with (4).
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Both f and T are 10 times bigger than in Example 1, so f ÷ T and x are unchanged (x = 4.80).</li><li>By (8), u = (fixed number) × T³ × (shape of x). Only T³ changes, by 10³ = 1,000.</li><li>So u = 1,000 × 1.38 × 10⁻¹⁹ = 1.38 × 10⁻¹⁶ J per m³ per Hz.</li><li>Check with (4). 8πhf³ ÷ c³ = 8 × 3.1416 × 6.626 × 10⁻³⁴ × (3.00 × 10¹⁴)³ ÷ (3.00 × 10⁸)³ = 1.665 × 10⁻¹⁴, and 1.665 × 10⁻¹⁴ ÷ 120.5 = 1.38 × 10⁻¹⁶ ✔</li></ol><p><span class="gk">Answer</span> 1.38 × 10⁻¹⁶ J per m³ per Hz, exactly 1,000 times Example 1.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>The Rayleigh–Jeans law gave a box an endless amount of energy (Lesson 12). Why doesn't Planck's law?
+        </p>
+<details><summary class="tag">Show solution</summary><p>At high frequency Planck's law becomes Wien's formula, (8πhf³ ÷ c³) e<sup>−hf/kT</sup>. The f³ keeps growing, but e<sup>−hf/kT</sup> shrinks much faster, dividing by 2.718 for every extra kT ÷ h of frequency. So the curve falls back to zero and the area under it is a finite number. Lesson 17 works that number out.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>Planck's law, u(f) = 8πhf³ ÷ [c³(e<sup>hf/kT</sup> − 1)], is (waves per slice) × (Planck's average energy).</li>
+<li>At low frequency it becomes Rayleigh–Jeans, 8πf²kT ÷ c³.</li>
+<li>At high frequency it becomes Wien's formula, (8πhf³ ÷ c³) e<sup>−hf/kT</sup>, which falls to zero, so the total energy stays finite.</li>
+<li>Written with x = hf ÷ kT, it is T³ times a shape of f ÷ T, the measured stretching rule.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Writing f² on top. The extra f from hf makes it f³.</li>
+<li>Using Rayleigh–Jeans or Wien away from their own end.</li>
+<li>Forgetting to change THz into Hz before putting in numbers.</li>
+</ul>
+</aside>
+<h2 id="chapter-5-test">Chapter 5 test · Test yourself on Planck's quantum</h2>
+<p>These sums mix Lessons 13, 14 and 15. Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Ultraviolet light has f = 1.0 × 10¹⁵ Hz. Find its step hf, and how many kT that is in a room at 300 K.
+      </p>
+<details><summary class="tag">Show solution</summary><ol><li>hf = 6.626 × 10⁻³⁴ × 1.0 × 10¹⁵ = 6.63 × 10⁻¹⁹ J (<a href="maths-13.html">Lesson 13</a>).</li><li>kT = 1.381 × 10⁻²³ × 300 = 4.14 × 10⁻²¹ J, so hf ÷ kT = 6.63 × 10⁻¹⁹ ÷ (4.14 × 10⁻²¹) = 160.</li><li>By Boltzmann's rule (<a href="maths-9.html">Lesson 9</a>), the first rung is e<sup>−160</sup>, about 3 × 10⁻⁷⁰, times as likely as the floor. This wave is frozen out.</li></ol><p><span class="gk">Answer</span> hf = 6.63 × 10⁻¹⁹ J, which is 160 kT.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>A 6 THz wave sits in a box at 300 K. Find x = hf ÷ kT, the share of kT it gets, and its average energy.
+      </p>
+<details><summary class="tag">Show solution</summary><ol><li>hf = 6.626 × 10⁻³⁴ × 6 × 10¹² = 3.98 × 10⁻²¹ J.</li><li>x = 3.98 × 10⁻²¹ ÷ (4.143 × 10⁻²¹) = 0.960.</li><li>The share (<a href="maths-14.html">Lesson 14</a>) is x ÷ (eˣ − 1) = 0.960 ÷ (2.612 − 1) = 0.960 ÷ 1.612 = 0.596.</li><li>⟨E⟩ = 0.596 × 4.143 × 10⁻²¹ = 2.47 × 10⁻²¹ J.</li></ol><p><span class="gk">Answer</span> x = 0.960, a share of 0.596, and ⟨E⟩ = 2.47 × 10⁻²¹ J.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A 10 THz wave sits in a box at 1,000 K. Show that it has the same x as Lesson 14's Example 3 (30 THz at 3,000 K). Then use that example's share, 0.779, to find its average energy.
+      </p>
+<details><summary class="tag">Show solution</summary><ol><li>Here x = hf ÷ kT = 6.626 × 10⁻³⁴ × 1 × 10¹³ ÷ (1.381 × 10⁻²³ × 1,000) = 6.626 × 10⁻²¹ ÷ (1.381 × 10⁻²⁰) = 0.480.</li><li>In Example 3 both f and T were 3 times bigger, so f ÷ T, and with it x, is the same 0.480.</li><li>The same x gives the same share, 0.779 (<a href="maths-14.html">Lesson 14</a>).</li><li>⟨E⟩ = 0.779 × kT = 0.779 × 1.381 × 10⁻²⁰ = 1.08 × 10⁻²⁰ J.</li></ol><p><span class="gk">Answer</span> ⟨E⟩ = 1.08 × 10⁻²⁰ J. That is a third of Example 3's 3.23 × 10⁻²⁰ J, because kT is a third as big.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>In a box at 6,000 K, a little hotter than the Sun's surface, which frequency gets exactly half of kT? What wavelength is that?
+      </p>
+<details><summary class="tag">Show solution</summary><ol><li>The share is ½ when x = 1.256 (<a href="maths-14.html">Lesson 14</a>).</li><li>kT = 1.381 × 10⁻²³ × 6,000 = 8.29 × 10⁻²⁰ J.</li><li>From x = hf ÷ kT, f = 1.256 × kT ÷ h = 1.256 × 8.29 × 10⁻²⁰ ÷ (6.626 × 10⁻³⁴) = 1.57 × 10¹⁴ Hz, which is 157 THz.</li><li>λ = c ÷ f = 3.00 × 10⁸ ÷ (1.57 × 10¹⁴) = 1.91 × 10⁻⁶ m (<a href="maths-3.html">Lesson 3</a>).</li></ol><p><span class="gk">Answer</span> 157 THz, which is infrared light 1.91 µm long.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Planck's law gives u = 3.56 × 10⁻²¹ J/(m³·Hz) at 1 THz and 300 K. Use the stretching rule to find u at 2 THz and 600 K. Then check it by working out Planck's law directly.
+      </p>
+<details><summary class="tag">Show solution</summary><ol><li>Doubling both f and T leaves x unchanged, and u = (8πk³ ÷ h²c³) × T³ × x³ ÷ (eˣ − 1) (<a href="maths-15.html">Lesson 15</a>). So u grows by 2³ = 8.</li><li>Using four figures, 3.556 × 10⁻²¹, gives u = 8 × 3.556 × 10⁻²¹ = 2.845 × 10⁻²⁰ J/(m³·Hz).</li><li>Direct check. x = 6.626 × 10⁻³⁴ × 2 × 10¹² ÷ (1.381 × 10⁻²³ × 600) = 0.160, the same as at 1 THz and 300 K.</li><li>⟨E⟩ = kT × x ÷ (eˣ − 1) = 8.286 × 10⁻²¹ × 0.9221 = 7.641 × 10⁻²¹ J, and g = 8πf² ÷ c³ = 3.723 waves per m³ per Hz.</li><li>u = g × ⟨E⟩ = 3.723 × 7.641 × 10⁻²¹ = 2.845 × 10⁻²⁰ J/(m³·Hz) ✔</li></ol><p><span class="gk">Answer</span> u = 2.845 × 10⁻²⁰ J/(m³·Hz), 8 times the value at 1 THz and 300 K.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>At the Sun's surface, 5,772 K, how many times bigger is u at 300 THz than at 30 THz? Compare that with what the Rayleigh–Jeans law would say.
+      </p>
+<details><summary class="tag">Show solution</summary><ol><li>Planck's law (<a href="maths-15.html">Lesson 15</a>) has u growing as f³ ÷ (eˣ − 1), so the ratio is (300 ÷ 30)³ × (e<sup>x₁</sup> − 1) ÷ (e<sup>x₂</sup> − 1), with x₁ at 30 THz and x₂ at 300 THz.</li><li>kT = 1.381 × 10⁻²³ × 5,772 = 7.971 × 10⁻²⁰ J. At 30 THz, hf = 1.988 × 10⁻²⁰ J, so x₁ = 0.249. At 300 THz, x₂ = 2.49.</li><li>e<sup>0.249</sup> − 1 = 0.283, and e<sup>2.49</sup> − 1 = 11.1.</li><li>Ratio = 1,000 × 0.283 ÷ 11.1 = 25.5.</li><li>The Rayleigh–Jeans law has u growing as f² (<a href="maths-12.html">Lesson 12</a>), so it would say 10² = 100.</li></ol><p><span class="gk">Answer</span> Planck's law says 25.5 times, and Rayleigh–Jeans says 100 times. At 300 THz each wave gets only about 22% of kT, which holds back the growth.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>The Rayleigh–Jeans law always comes out too high. Below what frequency is it within 10% of Planck's law in a box at 300 K? Try values of x.
+      </p>
+<details><summary class="tag">Show solution</summary><ol><li>Both laws use the same wave count, so Rayleigh–Jeans ÷ Planck = kT ÷ ⟨E⟩ = (eˣ − 1) ÷ x (<a href="maths-12.html">Lessons 12</a> and <a href="maths-14.html">14</a>).</li><li>We want (eˣ − 1) ÷ x = 1.10. Try x = 0.2, which gives (1.2214 − 1) ÷ 0.2 = 1.107, a bit too much. Try x = 0.18, which gives 1.0957, a bit too little. Try x = 0.1877, which gives 1.1000.</li><li>f = x × kT ÷ h = 0.1877 × 4.143 × 10⁻²¹ ÷ (6.626 × 10⁻³⁴) = 1.17 × 10¹² Hz.</li></ol><p><span class="gk">Answer</span> Below about 1.17 THz, where x is less than 0.188, Rayleigh–Jeans is within 10% of Planck's law at 300 K.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>A friend says, “Planck just cut off the high frequencies.” What did Planck actually change, and why does his law still agree with Rayleigh–Jeans at low frequency?
+      </p>
+<details><summary class="tag">Show solution</summary><p>Planck kept every wave and the same count of waves (<a href="maths-6.html">Lesson 6</a>). He changed only how energy can sit in a wave, in steps of hf (<a href="maths-13.html">Lesson 13</a>). At low frequency the steps are tiny next to kT, so the ladder behaves like smooth classical energy and each wave gets about kT, just as Rayleigh–Jeans says (<a href="maths-14.html">Lesson 14</a>). At high frequency the first step is many kT tall, so heat almost never lifts the wave off its floor, and its average energy falls toward zero. Nothing is cut off by hand. The fall comes out of the ladder by itself.</p>
+</details></li>
+</ol>
+<div class="pager"><a class="btn slab" href="examples-15.html">Worked examples</a><a class="btn go slab" href="maths-16.html">The maths, part 16 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 15</p><ul><li><a href="maths-15.html#r-1"><span><i>u</i>(<i>f</i>) = <span class="fr"><span>8π<i>f</i>²</span><span><i>c</i>³</span></span> × ⟨<i>E</i>⟩</span><i>(1)</i></a></li><li><a href="maths-15.html#r-2"><span>⟨<i>E</i>⟩ = <span class="fr"><span><i>hf</i></span><span>e<sup><i>hf</i>/<i>kT</i></sup> − 1</span></span></span><i>(2)</i></a></li><li><a href="maths-15.html#r-3"><span><i>u</i>(<i>f</i>) = <span class="fr"><span>8π<i>f</i>²</span><span><i>c</i>³</span></span> × <span class="fr"><span><i>hf</i></span><span>e<sup><i>hf</i>/<i>kT</i></sup> − 1</span></span></span><i>(3)</i></a></li><li><a href="maths-15.html#r-4"><span><i>u</i>(<i>f</i>) = <span class="fr"><span>8π<i>h</i><i>f</i>³</span><span><i>c</i>³ <span class="br">(</span>e<sup><i>hf</i>/<i>kT</i></sup> − 1<span class="br">)</span></span></span></span><i>(4)</i></a></li><li><a href="maths-15.html#r-5"><span><i>u</i> ≈ <span class="fr"><span>8π<i>h</i><i>f</i>³</span><span><i>c</i>³</span></span> × <span class="fr"><span><i>kT</i></span><span><i>hf</i></span></span> = <span class="fr"><span>8π<i>f</i>²<i>kT</i></span><span><i>c</i>³</span></span></span><i>(5)</i></a></li><li><a href="maths-15.html#r-6"><span><i>u</i> ≈ <span class="fr"><span>8π<i>h</i><i>f</i>³</span><span><i>c</i>³</span></span> e<sup>−<i>hf</i>/<i>kT</i></sup></span><i>(6)</i></a></li><li><a href="maths-15.html#r-7"><span><i>f</i> = <span class="fr"><span><i>kT</i></span><span><i>h</i></span></span> × <i>x</i></span><i>(7)</i></a></li><li><a href="maths-15.html#r-8"><span><i>u</i> = <span class="fr"><span>8π<i>k</i>³</span><span><i>h</i>²<i>c</i>³</span></span> × <i>T</i>³ × <span class="fr"><span><i>x</i>³</span><span>e<sup><i>x</i></sup> − 1</span></span></span><i>(8)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+</body>
+</html>

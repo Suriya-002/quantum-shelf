@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked examples, part 7 · Part 1, the road to quantum mechanics · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum mechanics</a><span aria-hidden="true">›</span><a href="index.html">Part 1, the road to quantum mechanics</a><span aria-hidden="true">›</span><span>Worked examples</span></nav><p class="title">Part 1, the road to quantum mechanics</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Examples in part 7</p><ol><li><a href="#example-1"><i>1</i>The energy per slice at 30 THz</a></li><li><a href="#example-2"><i>2</i>The energy in one slice</a></li><li><a href="#example-3"><i>3</i>Twice the frequency</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html" aria-current="page"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 7 of 19</span>
+<p class="kicker">Worked examples</p>
+<h1>How much energy sits in each slice of frequency?</h1>
+<h2 id="example-1"><i>Worked example 1</i><span>The energy per slice at 30 THz</span></h2>
+<p class="given"><span class="gk">Given</span> light at 30 THz (infrared), and suppose every wave holds ⟨E⟩ = 4.14 × 10⁻²¹ J. <span class="gk">Find</span> u at 30 THz.</p>
+<figure data-scene="drawing" data-drawing="fig-L7-e1" id="fig-L7-e1"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="On the left, the wave count curve with a marker at 30 terahertz, where it reads 838. On the right, a block of 838 dots, one per wave, each of which then takes a gold coin of energy."><g id="L7e1-g"></g></svg></div></div></div></div><div class="live"><b id="L7e1-r1"></b> <span id="L7e1-r2"></span> </div>
+<ol class="script" hidden><li><b>Light at 30 THz, with 4.14 × 10⁻²¹ J in each wave.</b> The master formula needs two numbers, the wave count and the energy per wave.</li><li><b>f² = (3.0 × 10¹³)² = 9.0 × 10²⁶.</b> Square the 3 to get 9, and double the power 13 to get 26.</li><li><b>g = 25.13 × 9.0 × 10²⁶ ÷ (2.70 × 10²⁵) = 838.</b> So every cubic meter holds 838 waves for each hertz of frequency here, one dot each.</li><li><b>u = 838 × 4.14 × 10⁻²¹ = 3.47 × 10⁻¹⁸ J per m³ per Hz.</b> Each of the 838 waves brings its 4.14 × 10⁻²¹ J, the gold coin on each dot.</li></ol>
+</figure>
+<ol class="work" id="L7-ex1-w">
+<li>f² = (3.0 × 10¹³)² = 9.0 × 10²⁶.</li>
+<li>The wave count is g = 8πf² ÷ c³ = 25.13 × 9.0 × 10²⁶ ÷ (2.70 × 10²⁵) = 838 waves per m³ per Hz.</li>
+<li>u = g × ⟨E⟩ = 838 × 4.14 × 10⁻²¹ = 3.47 × 10⁻¹⁸ J per m³ per Hz.</li>
+</ol>
+<p class="answer"><b>Answer</b> u = 3.47 × 10⁻¹⁸ J/(m³·Hz). Each cubic meter holds 838 waves for every hertz of frequency here, and each one carries 4.14 × 10⁻²¹ J.</p>
+<h2 id="example-2"><i>Worked example 2</i><span>The energy in one slice</span></h2>
+<p class="given"><span class="gk">Given</span> the light of example 1, in a box of 1 m³. <span class="gk">Find</span> the energy in a slice 1 THz wide centered on 30 THz, which runs from 29.5 to 30.5 THz.</p>
+<figure data-scene="drawing" data-drawing="fig-L7-e2" id="fig-L7-e2"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="On the left, the curve u of f for waves that each hold the same energy, with a thin slice at 30 terahertz. A zoom on the right shows the slice as a bar whose area, height times width, is the energy in it."><g id="L7e2-g"></g></svg></div></div></div></div><div class="live"><b id="L7e2-r1"></b> <span id="L7e2-r2"></span> </div>
+<ol class="script" hidden><li><b>A 1 THz slice of the light from example 1, in a box of 1 m³.</b> At 30 THz, u = 3.47 × 10⁻¹⁸ J per m³ per Hz.</li><li><b>The slice is 1 THz = 1.0 × 10¹² Hz wide, and V = 1 m³.</b> It runs from 29.5 to 30.5 THz, the gold strip. The zoom on the right blows it up.</li><li><b>u × Δf = 3.47 × 10⁻¹⁸ × 1.0 × 10¹² = 3.47 × 10⁻⁶ J per m³.</b> Over this thin slice the curve is almost flat, so the energy is the bar’s height × width.</li><li><b>Multiply by V = 1 m³ to get 3.47 × 10⁻⁶ J.</b> The box holds exactly one cubic meter, so the joules per m³ are the joules in the box.</li><li><b>Check, 8.38 × 10¹⁴ waves × 4.14 × 10⁻²¹ J = 3.47 × 10⁻⁶ J ✔</b> Counting the waves and giving each its energy gives the same answer.</li></ol>
+</figure>
+<ol class="work" id="L7-ex2-w">
+<li>The slice is Δf = 1 THz = 1.0 × 10¹² Hz wide, and the box holds V = 1 m³.</li>
+<li>Energy per m³ in the slice = u × Δf = 3.47 × 10⁻¹⁸ × 1.0 × 10¹² = 3.47 × 10⁻⁶ J/m³.</li>
+<li>Multiply by V = 1 m³ to get 3.47 × 10⁻⁶ J.</li>
+<li>Check by counting waves. The slice holds g × V × Δf = 838 × 1 × 1.0 × 10¹² = 8.38 × 10¹⁴ waves, and 8.38 × 10¹⁴ × 4.14 × 10⁻²¹ J = 3.47 × 10⁻⁶ J ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> 3.47 × 10⁻⁶ J, about three and a half millionths of a joule, shared among 838 trillion waves.</p>
+<h2 id="example-3"><i>Worked example 3</i><span>Twice the frequency</span></h2>
+<p class="given"><span class="gk">Given</span> two slices of the same width, one at 30 THz and one at 60 THz. <span class="gk">Find</span> how many times as many waves the 60 THz slice holds.</p>
+<figure data-scene="drawing" data-drawing="fig-L7-e3" id="fig-L7-e3"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 280" role="img" aria-label="The wave count curve with two equal-width bars at 30 and 60 terahertz. The taller bar at 60 terahertz is split into four pieces, each as tall as the bar at 30 terahertz."><g id="L7e3-g"></g></svg></div></div></div></div><div class="live"><b id="L7e3-r1"></b> <span id="L7e3-r2"></span> </div>
+<ol class="script" hidden><li><b>Two slices of the same width, at 30 THz and at 60 THz.</b> The number of waves in a slice is set by the wave count g(f).</li><li><b>In g(60 THz) ÷ g(30 THz), the 8π and the c³ cancel.</b> Both bars have the same width, so only their heights matter.</li><li><b>60² ÷ 30² = 3,600 ÷ 900 = 4.</b> The 60 THz bar splits into exactly 4 pieces as tall as the 30 THz bar.</li><li><b>Check, g(60 THz) = 3,351 and 3,351 ÷ 838 = 4.0 ✔</b> Twice the frequency gives 2² = 4 times the waves per slice.</li></ol>
+</figure>
+<ol class="work" id="L7-ex3-w">
+<li>Divide the two wave counts. In g(60 THz) ÷ g(30 THz) = (8π × 60² ÷ c³) ÷ (8π × 30² ÷ c³), the 8π and the c³ cancel.</li>
+<li>What is left is 60² ÷ 30² = 3,600 ÷ 900 = 4.</li>
+<li>Check with numbers. g(60 THz) = 25.13 × 3.6 × 10²⁷ ÷ (2.70 × 10²⁵) = 3,351, and 3,351 ÷ 838 = 4.0 ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> 4 times as many waves. Doubling the frequency gives 2² = 4 times the waves per slice, because the wave count grows like f².</p>
+<div class="pager"><a class="btn slab" href="maths-7.html">The maths</a><a class="btn go slab" href="practice-7.html">Practice <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 7</p><ul><li><a href="maths-7.html#r-1"><span>energy density = <span class="fr"><span>energy</span><span><i>V</i></span></span></span><i>(1)</i></a></li><li><a href="maths-7.html#r-2"><span>Δ<i>E</i> = Δ<i>N</i> × ⟨<i>E</i>⟩</span><i>(2)</i></a></li><li><a href="maths-7.html#r-3"><span>Δ<i>N</i> = <span class="fr"><span>8π<i>f</i><sup>2</sup></span><span><i>c</i><sup>3</sup></span></span> × <i>V</i> × Δ<i>f</i></span><i>(3)</i></a></li><li><a href="maths-7.html#r-4"><span>Δ<i>E</i> = <span class="fr"><span>8π<i>f</i><sup>2</sup></span><span><i>c</i><sup>3</sup></span></span> × <i>V</i> × Δ<i>f</i> × ⟨<i>E</i>⟩</span><i>(4)</i></a></li><li><a href="maths-7.html#r-5"><span><span class="fr"><span>Δ<i>E</i></span><span><i>V</i></span></span> = <span class="fr"><span>8π<i>f</i><sup>2</sup></span><span><i>c</i><sup>3</sup></span></span> × ⟨<i>E</i>⟩ × Δ<i>f</i></span><i>(5)</i></a></li><li><a href="maths-7.html#r-6"><span><i>u</i>(<i>f</i>) = <span class="fr"><span>Δ<i>E</i></span><span><i>V</i> × Δ<i>f</i></span></span> = <span class="fr"><span>8π<i>f</i><sup>2</sup></span><span><i>c</i><sup>3</sup></span></span> × ⟨<i>E</i>⟩</span><i>(6)</i></a></li><li><a href="maths-7.html#r-7"><span><i>u</i>(<i>f</i>) = <i>g</i>(<i>f</i>) × ⟨<i>E</i>⟩</span><i>(7)</i></a></li><li><a href="maths-7.html#r-8"><span><i>U</i> = <i>u</i>(<i>f</i><sub>1</sub>)Δ<i>f</i> + <i>u</i>(<i>f</i><sub>2</sub>)Δ<i>f</i> + … = <span class="op"><span class="hi">∞</span><span class="s">∫</span><span class="lo">0</span></span><i>u</i>(<i>f</i>) d<i>f</i></span><i>(8)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+<script src="../../theme/scenes/drawing.js?v=79687939"></script>
+<script src="../../theme/drawings/blackbody/kit.js?v=7ba28200"></script>
+<script src="../../theme/drawings/blackbody/l7.js?v=4e595258"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+---
+title: Inside the sphere: what a shorter arrow means
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Find the point of a mix of 50% |+⟩ and 50% |−⟩.</p>
+<details><summary class="tag">Show solution</summary><ol><li>r = 0.5 × (1, 0, 0) + 0.5 × (−1, 0, 0) = (0, 0, 0).</li></ol><p><span class="gk">Answer</span> The center, the same as half |0⟩ and half |1⟩.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A qubit is |0⟩ with chance 0.6 and |1⟩ with chance 0.4. Find its point, P(0) and its purity.</p>
+<details><summary class="tag">Show solution</summary><ol><li>r = 0.6 × (0, 0, 1) + 0.4 × (0, 0, −1) = (0, 0, 0.2).</li><li>P(0) = (1 + 0.2) ÷ 2 = 0.6.</li><li>Purity = (1 + 0.04) ÷ 2 = 0.52.</li></ol><p><span class="gk">Answer</span> (0, 0, 0.2), P(0) = 0.6, purity 0.52.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>A qubit is |0⟩ with chance 0.5 and |+i⟩ with chance 0.5. Find its point, its length and P(+ along Y).</p>
+<details><summary class="tag">Show solution</summary><ol><li>r = 0.5 × (0, 0, 1) + 0.5 × (0, 1, 0) = (0, 0.5, 0.5).</li><li>Length √(0.25 + 0.25) = 0.7071.</li><li>P(+ along Y) = (1 + 0.5) ÷ 2 = 0.75. Purity = (1 + 0.5) ÷ 2 = 0.75.</li></ol><p><span class="gk">Answer</span> (0, 0.5, 0.5), length 0.7071, P(+ along Y) = 75%.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>The axes topic's last sum found the averages (0.706, 0, 0). Give one mix that has this point.</p>
+<details><summary class="tag">Show solution</summary><p>Mix |+⟩ with chance p and |−⟩ with chance 1 − p. By (2), x = p − (1 − p) = 2p − 1, so 2p − 1 = 0.706 and p = 0.853. A mix of 85.3% |+⟩ and 14.7% |−⟩ has the point (0.706, 0, 0). By <a href="maths-11.html#step-5">step 5</a>, any other mix with that point would give the same readings.</p>
+</details></li>
+</ol>
+<aside class="remember"><p class="label">Remember</p>
+<ul>
+<li>A mixed state is pure states with chances. Its point is the weighted average of their points, inside the sphere.</li>
+<li>P(+ along n) = (1 + r · n) ÷ 2 for every arrow, short or full.</li>
+<li>Length 1 is pure, length 0 is completely unpredictable. Purity = (1 + |r|²) ÷ 2, from 1 down to 0.5.</li>
+<li>T1 pulls the arrow toward |0⟩, T2 shrinks it toward the Z axis, and one qubit of an entangled pair sits at the center.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Treating "50/50 along Z" as one state. |+⟩ and the center both read 50/50 along Z and differ along X.</li>
+<li>Expecting a gate to undo noise. Gates keep the arrow's length.</li>
+</ul></aside>

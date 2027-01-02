@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The maths, part 8 · Ising model and QUBO · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Concepts</a><span aria-hidden="true">›</span><a href="index.html">Ising model and QUBO</a><span aria-hidden="true">›</span><span>The maths</span></nav><p class="title">Ising model and QUBO</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Steps in part 8</p><ol><li class="heads">Part A · A rule becomes a penalty</li><li><a href="#step-1"><i>1</i>Write the rule with bits</a></li><li><a href="#step-2"><i>2</i>A square is never negative</a></li><li><a href="#step-3"><i>3</i>Multiply out the square with a grid</a></li><li><a href="#step-4"><i>4</i>Use x² = x</a></li><li><a href="#step-5"><i>5</i>Check all 8 patterns</a></li><li><a href="#step-6"><i>6</i>Add the penalty with a weight λ</a></li><li class="heads">Part B · Max-Cut, the biggest split of a network</li><li><a href="#step-7"><i>7</i>Teams as spins</a></li><li><a href="#step-8"><i>8</i>A counter for one link</a></li><li><a href="#step-9"><i>9</i>Add over all links</a></li><li><a href="#step-10"><i>10</i>The biggest cut is the lowest energy</a></li><li class="heads">Part C · Number partitioning, a fair split</li><li><a href="#step-11"><i>11</i>The difference of the two sums</a></li><li><a href="#step-12"><i>12</i>Square the difference</a></li><li><a href="#step-13"><i>13</i>Square a sum with a grid</a></li><li><a href="#step-14"><i>14</i>Read off J and the plain number</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html" aria-current="page"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 8 of 9</span>
+<p class="kicker">The maths · Writing real problems as QUBO and Ising</p>
+<h1>Deriving three problem energies</h1>
+<p class="label">By the end you can show</p>
+<div class="slip big"><span><i>P</i> = (<i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> − 1)² = 1 − <i>x</i><sub>1</sub> − <i>x</i><sub>2</sub> − <i>x</i><sub>3</sub> + 2<i>x</i><sub>1</sub><i>x</i><sub>2</sub> + 2<i>x</i><sub>1</sub><i>x</i><sub>3</sub> + 2<i>x</i><sub>2</sub><i>x</i><sub>3</sub></span></div>
+<div class="slip odd big"><span>cut = <span class="fr"><span><i>m</i> − <span class="op"><span class="s">Σ</span><span class="lo">links</span></span><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub></span><span>2</span></span>,&nbsp;&nbsp; so Max-Cut has <i>J</i><sub><i>ij</i></sub> = −1 on every link</span></div>
+<div class="slip big"><span><i>E</i> = <span class="br">(</span><span class="op"><span class="s">Σ</span><span class="lo"><i>i</i></span></span><i>a</i><sub><i>i</i></sub><i>s</i><sub><i>i</i></sub><span class="br">)</span>² = <span class="op"><span class="s">Σ</span><span class="lo"><i>i</i></span></span><i>a</i><sub><i>i</i></sub>² + 2<span class="op"><span class="s">Σ</span><span class="lo"><i>i</i>&lt;<i>j</i></span></span><i>a</i><sub><i>i</i></sub><i>a</i><sub><i>j</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub>,&nbsp;&nbsp; so <i>J</i><sub><i>ij</i></sub> = −2<i>a</i><sub><i>i</i></sub><i>a</i><sub><i>j</i></sub></span></div>
+<p class="label">On the board</p>
+<p>We start from bits with x² = x (Lesson Q1), spins with s² = 1 (Lesson I1), and the minus-sign Ising energy (Lesson I3). Every step makes one small move.</p>
+<h2 class="heads">Part A · A rule becomes a penalty</h2>
+<h2 id="step-1"><i>Step 1</i><span>Write the rule with bits</span></h2>
+<p>At lunch you must pick exactly one of three dishes. Give each dish a bit, x<sub>i</sub> = 1 if you pick it and 0 if you don't. Adding the bits counts how many dishes you picked, so the rule says the count is 1.</p>
+<div class="slip" id="r-1"><span><i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> = 1</span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> Dish 2 alone is x = (0, 1, 0), and 0 + 1 + 0 = 1 ✔. Dishes 1 and 3 together are (1, 0, 1), and 1 + 0 + 1 = 2, which breaks the rule.</p>
+<p>A QUBO is "unconstrained" (Lesson Q1). It allows every pattern of bits and has no place to write a rule. So we must turn the rule into energy, a fine that is paid whenever the rule is broken.</p>
+<h2 id="step-2"><i>Step 2</i><span>A square is never negative</span></h2>
+<p>(−2)² = 4, 0² = 0 and 3² = 9. Squaring makes every number zero or positive, and only 0 squares to 0. So take 1 away from the count and square what is left. The result is 0 when the count is exactly 1, and more than 0 for any other count.</p>
+<div class="slip odd" id="r-2"><span><i>P</i> = (<i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> − 1)²</span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> Picking two dishes gives (2 − 1)² = 1. Picking none gives (0 − 1)² = 1. Picking all three gives (3 − 1)² = 4. Picking one gives (1 − 1)² = 0.</p>
+<h2 id="step-3"><i>Step 3</i><span>Multiply out the square with a grid</span></h2>
+<p>Squaring means multiplying the bracket by itself. Put its four pieces x<sub>1</sub>, x<sub>2</sub>, x<sub>3</sub> and −1 down the side and along the top. The 16 boxes come in three kinds. The four on the diagonal are each piece times itself. Each pair of different bits shows up in two boxes, one on each side of the diagonal. Each bit meets the −1 in two boxes as well.</p>
+<div class="slip" id="r-3"><span><i>P</i> = <i>x</i><sub>1</sub>² + <i>x</i><sub>2</sub>² + <i>x</i><sub>3</sub>² + 1 + 2<i>x</i><sub>1</sub><i>x</i><sub>2</sub> + 2<i>x</i><sub>1</sub><i>x</i><sub>3</sub> + 2<i>x</i><sub>2</sub><i>x</i><sub>3</sub> − 2<i>x</i><sub>1</sub> − 2<i>x</i><sub>2</sub> − 2<i>x</i><sub>3</sub></span><b>(3)</b></div>
+<p class="chk"><b>Check with numbers.</b> Take x = (1, 1, 0). The square is (1 + 1 + 0 − 1)² = 1. The right side of (3) is 1 + 1 + 0 + 1 + 2 + 0 + 0 − 2 − 2 − 0 = 1 ✔.</p>
+<figure data-scene="drawing" data-drawing="fig-Q3-s3" id="fig-Q3-s3"><p class="fig-tag">Picture for step 3</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 250" role="img" aria-label="A four by four multiplication grid with x 1, x 2, x 3 and minus 1 along the top and down the side. First the diagonal boxes light up, then the pairs of bits, each in two boxes, then the boxes with minus 1, each bit in two boxes. A panel adds them up."><g id="Q3s3-g"></g></svg></div></div></div></div><div class="live"><b id="Q3s3-r1">Square (x₁ + x₂ + x₃ − 1) in a grid.</b> <span id="Q3s3-r2">Each box holds the piece at its side times the piece on top, 16 boxes in all.</span> </div>
+<ol class="script" hidden><li><b>Square (x₁ + x₂ + x₃ − 1) in a grid.</b> Each box holds the piece at its side times the piece on top, 16 boxes in all.</li><li><b>The diagonal boxes are each piece times itself.</b> x₁ × x₁ = x₁², and (−1) × (−1) = +1.</li><li><b>Each pair of different bits fills two boxes.</b> x₁x₂ sits above the diagonal and x₂x₁ below it, the same thing, so the pairs give 2x₁x₂ + 2x₁x₃ + 2x₂x₃.</li><li><b>Each bit meets the −1 in two boxes.</b> x₁ × (−1) = −x₁, twice, so these boxes give −2x₁ − 2x₂ − 2x₃.</li><li><b>Add all 16 boxes.</b> P = x₁² + x₂² + x₃² + 1 + 2x₁x₂ + 2x₁x₃ + 2x₂x₃ − 2x₁ − 2x₂ − 2x₃, which is (3).</li></ol>
+</figure>
+<h2 id="step-4"><i>Step 4</i><span>Use x² = x</span></h2>
+<p>A bit is 0 or 1, and 0² = 0 and 1² = 1, so x<sub>i</sub>² = x<sub>i</sub> (Lesson Q1). Replace each x<sub>i</sub>² in (3) with x<sub>i</sub>. Then each bit has x<sub>i</sub> − 2x<sub>i</sub> = −x<sub>i</sub>.</p>
+<div class="slip odd big" id="r-4"><span><i>P</i> = 1 − <i>x</i><sub>1</sub> − <i>x</i><sub>2</sub> − <i>x</i><sub>3</sub> + 2<i>x</i><sub>1</sub><i>x</i><sub>2</sub> + 2<i>x</i><sub>1</sub><i>x</i><sub>3</sub> + 2<i>x</i><sub>2</sub><i>x</i><sub>3</sub></span><b>(4)</b></div>
+<p class="chk"><b>Check with numbers.</b> x = (1, 1, 0) gives 1 − 1 − 1 − 0 + 2 + 0 + 0 = 1, the same as before ✔.</p>
+<p>This is a QUBO. Its diagonal boxes are −1, its pair boxes are +2, and it has a plain number +1. The minus signs on the single bits reward picking something, and the plus signs on the pairs fine picking two.</p>
+<h2 id="step-5"><i>Step 5</i><span>Check all 8 patterns</span></h2>
+<p>Three bits have 2 × 2 × 2 = 8 patterns. Put each into (4), and compare with (count − 1)² from (2).</p>
+<ul>
+<li>000 gives 1, and (0 − 1)² = 1 ✔</li>
+<li>100, 010 and 001 give 1 − 1 = 0, and (1 − 1)² = 0 ✔</li>
+<li>110, 101 and 011 give 1 − 2 + 2 = 1, and (2 − 1)² = 1 ✔</li>
+<li>111 gives 1 − 3 + 6 = 4, and (3 − 1)² = 4 ✔</li>
+</ul>
+<figure data-scene="drawing" data-drawing="fig-Q3-s5" id="fig-Q3-s5"><p class="fig-tag">Picture for step 5</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 250" role="img" aria-label="Eight bars, one for each pattern of three bits. The three patterns with exactly one bit on have no bar. Patterns with none or two bits on have a bar of 1, and all three on has a bar of 4."><g id="Q3s5-g"></g></svg></div></div></div></div><div class="live"><b id="Q3s5-r1"></b> <span id="Q3s5-r2"></span> </div>
+<ol class="script" hidden><li><b>The 8 patterns of three bits, and how many are on.</b> A filled dot is a bit that is 1, a hollow dot a bit that is 0.</li><li><b>Each bar is P = (count − 1)².</b> No bits on gives 1, one gives 0, two give 1, and all three give 4.</li><li><b>Only the three patterns with exactly one bit on have P = 0.</b> They keep the rule, so they pay no fine. Every other pattern pays at least 1.</li><li><b>The expanded QUBO (4) gives the same bars.</b> 111 gives 1 − 3 + 6 = 4 ✔ and 110 gives 1 − 2 + 2 = 1 ✔, the same as (count − 1)².</li></ol>
+</figure>
+<h2 id="step-6"><i>Step 6</i><span>Add the penalty with a weight λ</span></h2>
+<p>Each dish has a cost, and we want the cheapest one. Add the penalty to the cost with a weight λ in front. λ is the Greek letter lambda, and it is just a number we choose to say how big the fine is.</p>
+<div class="slip" id="r-5"><span><i>E</i> = (cost of what you pick) + <i>λ</i> × <i>P</i></span><b>(5)</b></div>
+<p>λ must be big enough. If the fine is smaller than what you save by breaking the rule, the lowest energy breaks the rule. A safe choice is a λ bigger than the most you could ever save by breaking it.</p>
+<p class="chk"><b>Check with numbers.</b> Take costs 2, 1 and 3. The best fair pick is dish 2 alone, with E = 1. Picking nothing costs 0 + λ × 1 = λ. With λ = 0.5 that is 0.5, lower than 1, so the solver picks nothing and breaks the rule. With λ = 5 it is 5, higher than 1, so the rule holds. Here any λ above 1 works, and Worked example 1 uses λ = 5.</p>
+<h2 class="heads">Part B · Max-Cut, the biggest split of a network</h2>
+<h2 id="step-7"><i>Step 7</i><span>Teams as spins</span></h2>
+<p>Max-Cut asks you to split the dots of a network into two teams so that as many links as possible join dots on different teams. Such a link is called cut. Give each dot a spin, s<sub>i</sub> = +1 for the up team and −1 for the down team. Then the agree detector of Lesson I1 reads each link.</p>
+<div class="slip odd"><span><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub> = +1 when <i>i</i> and <i>j</i> are on the same team,&nbsp;&nbsp; −1 when the link is cut</span></div>
+<p class="chk"><b>Check with numbers.</b> Same team gives (+1)(+1) = +1 or (−1)(−1) = +1. Different teams give (+1)(−1) = −1 or (−1)(+1) = −1 ✔.</p>
+<h2 id="step-8"><i>Step 8</i><span>A counter for one link</span></h2>
+<p>We want a number that is 1 for a cut link and 0 for an uncut one. Start from 1 − s<sub>i</sub>s<sub>j</sub>. A cut link gives 1 − (−1) = 2, and an uncut link gives 1 − 1 = 0. Halve it, and it counts 1 or 0.</p>
+<div class="slip" id="r-6"><span>(1 if the link is cut, 0 if not) = <span class="fr"><span>1 − <i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub></span><span>2</span></span></span><b>(6)</b></div>
+<figure data-scene="drawing" data-drawing="fig-Q3-s8" id="fig-Q3-s8"><p class="fig-tag">Picture for step 8</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 230" role="img" aria-label="Two dots joined by a link go through the four ways to put them on teams. For each, s i s j and the counter one minus s i s j over two are shown. The counter is 1 only when the two dots are on different teams."><g id="Q3s8-g"></g></svg></div></div></div></div><div class="live"><b id="Q3s8-r1"></b> <span id="Q3s8-r2"></span> </div>
+<ol class="script" hidden><li><b>Both dots on the up team.</b> sᵢsⱼ = (+1)(+1) = +1, so the counter is (1 − 1) ÷ 2 = 0. The link is not cut.</li><li><b>Dot i up, dot j down.</b> sᵢsⱼ = (+1)(−1) = −1, so the counter is (1 − (−1)) ÷ 2 = 1. The link is cut.</li><li><b>Dot i down, dot j up.</b> sᵢsⱼ = (−1)(+1) = −1, so the counter is 1 again. The link is cut.</li><li><b>Both dots on the down team.</b> sᵢsⱼ = (−1)(−1) = +1, so the counter is 0. The link is not cut.</li><li><b>The counter is 1 only for a cut link.</b> Same team gives 0 and different teams give 1, which is (6). Adding it over every link counts the cut links.</li></ol>
+</figure>
+<h2 id="step-9"><i>Step 9</i><span>Add over all links</span></h2>
+<p>The cut size is the counter added over every link. Every counter has the same bottom, 2, so add the tops and keep the 2. The 1s add up to m, the number of links, and the s<sub>i</sub>s<sub>j</sub> parts add up to Σs<sub>i</sub>s<sub>j</sub>.</p>
+<div class="slip odd" id="r-7"><span>cut = <span class="op"><span class="s">Σ</span><span class="lo">links</span></span><span class="fr"><span>1 − <i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub></span><span>2</span></span> = <span class="fr"><span><i>m</i> − <span class="op"><span class="s">Σ</span><span class="lo">links</span></span><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub></span><span>2</span></span></span><b>(7)</b></div>
+<p class="chk"><b>Check with numbers.</b> In <a href="concepts-9.html#fig-Q3-m">the main picture</a> press <b>Best cut</b>. Six of the 7 links are cut and one is not, so Σs<sub>i</sub>s<sub>j</sub> = 6 × (−1) + 1 × (+1) = −5, and (7 − (−5)) ÷ 2 = 12 ÷ 2 = 6 ✔.</p>
+<h2 id="step-10"><i>Step 10</i><span>The biggest cut is the lowest energy</span></h2>
+<p>In (7) m is fixed, and Σs<sub>i</sub>s<sub>j</sub> has a minus sign in front. So the cut is biggest exactly when Σs<sub>i</sub>s<sub>j</sub> is smallest. Make that sum the energy to lower. To tie it to the cut, multiply both sides of (7) by 2, 2 × cut = m − Σs<sub>i</sub>s<sub>j</sub>. Add Σs<sub>i</sub>s<sub>j</sub> to both sides and take 2 × cut from both sides, Σs<sub>i</sub>s<sub>j</sub> = m − 2 × cut.</p>
+<div class="slip" id="r-8"><span><i>E</i> = <span class="op"><span class="s">Σ</span><span class="lo">links</span></span><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub> = <i>m</i> − 2 × cut</span><b>(8)</b></div>
+<p>Now match it with the minus-sign form E = −Σ J<sub>ij</sub>s<sub>i</sub>s<sub>j</sub> − Σ h<sub>i</sub>s<sub>i</sub>. Each link needs −J<sub>ij</sub> = +1, so J<sub>ij</sub> = −1, and there are no fields.</p>
+<div class="slip odd big" id="r-9"><span><i>J</i><sub><i>ij</i></sub> = −1 on every link,&nbsp;&nbsp; <i>h</i><sub><i>i</i></sub> = 0</span><b>(9)</b></div>
+<p>J = −1 means "likes to disagree", which is exactly "put the two ends on different teams". In the plus-sign form of Lesson I5 the same model has J′ = +1. Andrew Lucas counts a cut link with the same (1 − s<sub>u</sub>s<sub>v</sub>) ÷ 2 in his equation (9), in his 2014 paper "Ising formulations of many NP problems", and he notes that a negative weight in front makes the lowest energy cut as many links as possible.</p>
+<p class="chk"><b>Check with numbers.</b> For the best cut of <a href="concepts-9.html#fig-Q3-m">the main picture</a>, (8) gives E = 7 − 2 × 6 = −5, the same as Σs<sub>i</sub>s<sub>j</sub> = −5 ✔. A triangle can never have all 3 links cut, because going round it you would change team 3 times and could not end on the team you started from. That is the odd loop of Lesson I4.</p>
+<h2 class="heads">Part C · Number partitioning, a fair split</h2>
+<h2 id="step-11"><i>Step 11</i><span>The difference of the two sums</span></h2>
+<p>You have bags of sweets weighing a<sub>1</sub>, a<sub>2</sub>, … and want to share them between two children so both get the same weight. Give each bag a spin, +1 for the left pan of a balance and −1 for the right pan. Then a<sub>i</sub>s<sub>i</sub> is +a<sub>i</sub> for a bag on the left and −a<sub>i</sub> for a bag on the right. Adding them gives the left total minus the right total.</p>
+<div class="slip" id="r-10"><span><i>D</i> = (left total) − (right total) = <span class="op"><span class="s">Σ</span><span class="lo"><i>i</i></span></span><i>a</i><sub><i>i</i></sub><i>s</i><sub><i>i</i></sub></span><b>(10)</b></div>
+<p class="chk"><b>Check with numbers.</b> Bags 4, 3, 2 and 1 with s = (+1, +1, −1, −1) give D = 4 + 3 − 2 − 1 = 4. The left pan holds 7 and the right pan 3, and 7 − 3 = 4 ✔.</p>
+<figure data-scene="drawing" data-drawing="fig-Q3-s11" id="fig-Q3-s11"><p class="fig-tag">Picture for steps 11 and 12</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 250" role="img" aria-label="A balance with four weights of 4, 3, 2 and 1. With 4 and 3 on the left and 2 and 1 on the right, it tips by D equals 4. With 4 and 1 on the left and 3 and 2 on the right, it is level and D equals 0."><g id="Q3s11-g"></g></svg></div></div></div></div><div class="live"><b id="Q3s11-r1"></b> <span id="Q3s11-r2"></span> </div>
+<ol class="script" hidden><li><b>Four bags weighing 4, 3, 2 and 1.</b> Each bag gets a spin. +1 puts it in the left pan and −1 in the right pan.</li><li><b>Put 4 and 3 on the left, 2 and 1 on the right.</b> s = (+1, +1, −1, −1), so D = Σaᵢsᵢ = 4 + 3 − 2 − 1 = 4. The left pan is 4 heavier.</li><li><b>Square the difference.</b> D² = 16. Tipping the other way by 4 gives (−4)² = 16 too, so the square fines both directions.</li><li><b>Now put 4 and 1 on the left, 3 and 2 on the right.</b> s = (+1, −1, −1, +1), so D = 4 − 3 − 2 + 1 = 0 and D² = 0. The balance is level, a fair split.</li></ol>
+</figure>
+<h2 id="step-12"><i>Step 12</i><span>Square the difference</span></h2>
+<p>A fair split has D = 0. We can't just make D as low as possible, because D can be negative, and the lowest D puts every bag on the right. The square fixes this, since tipping either way gives a positive D², and only a level balance gives 0.</p>
+<div class="slip odd" id="r-11"><span><i>E</i> = <i>D</i>² = <span class="br">(</span><span class="op"><span class="s">Σ</span><span class="lo"><i>i</i></span></span><i>a</i><sub><i>i</i></sub><i>s</i><sub><i>i</i></sub><span class="br">)</span>²</span><b>(11)</b></div>
+<p class="chk"><b>Check with numbers.</b> For bags 4, 3, 2 and 1, all on the right gives D = −10 and D² = 100, the worst. The split 4 and 3 against 2 and 1 gives D = 4 and D² = 16. The split 4 and 1 against 3 and 2 gives D = 0 and D² = 0, the best.</p>
+<h2 id="step-13"><i>Step 13</i><span>Square a sum with a grid</span></h2>
+<p>Put a<sub>1</sub>s<sub>1</sub>, a<sub>2</sub>s<sub>2</sub>, a<sub>3</sub>s<sub>3</sub> and a<sub>4</sub>s<sub>4</sub> along the top and down the side. A diagonal box holds a<sub>i</sub>²s<sub>i</sub>², and s<sub>i</sub>² = 1 because (+1)² = (−1)² = 1, so it is just a<sub>i</sub>². Every other box pairs two different bags, and each pair shows up twice, once above the diagonal and once below.</p>
+<div class="slip big" id="r-12"><span><i>E</i> = <span class="op"><span class="s">Σ</span><span class="lo"><i>i</i></span></span><i>a</i><sub><i>i</i></sub>² + 2<span class="op"><span class="s">Σ</span><span class="lo"><i>i</i>&lt;<i>j</i></span></span><i>a</i><sub><i>i</i></sub><i>a</i><sub><i>j</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub></span><b>(12)</b></div>
+<p class="chk"><b>Check with numbers.</b> Take two bags, a = (3, 2), with s = (+1, −1). Then D² = (3 − 2)² = 1. The grid gives 9 + 4 + 2 × 3 × 2 × (−1) = 13 − 12 = 1 ✔.</p>
+<figure data-scene="drawing" data-drawing="fig-Q3-s13" id="fig-Q3-s13"><p class="fig-tag">Picture for step 13</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 250" role="img" aria-label="A four by four grid with a 1 s 1 to a 4 s 4 along the top and down the side. The diagonal boxes become a i squared because s squared is 1. Each pair of different bags lights up in two boxes, one on each side of the diagonal."><g id="Q3s13-g"></g></svg></div></div></div></div><div class="live"><b id="Q3s13-r1">Square (a₁s₁ + a₂s₂ + a₃s₃ + a₄s₄) in a grid.</b> <span id="Q3s13-r2">Each box holds the piece at its side times the piece on top.</span> </div>
+<ol class="script" hidden><li><b>Square (a₁s₁ + a₂s₂ + a₃s₃ + a₄s₄) in a grid.</b> Each box holds the piece at its side times the piece on top.</li><li><b>The diagonal boxes hold aᵢ²sᵢ², which is just aᵢ².</b> Since sᵢ = +1 or −1, sᵢ² = 1. So the diagonal adds up to a₁² + a₂² + a₃² + a₄², with no spins left.</li><li><b>Each pair of different bags fills two boxes.</b> a₁a₂s₁s₂ sits above the diagonal and again below it. There are 6 pairs, each counted twice.</li><li><b>Add all 16 boxes.</b> E = Σaᵢ² + 2Σ aᵢaⱼsᵢsⱼ over the pairs i &lt; j, which is (12).</li></ol>
+</figure>
+<h2 id="step-14"><i>Step 14</i><span>Read off J and the plain number</span></h2>
+<p>Match (12) with the minus-sign form −Σ J<sub>ij</sub>s<sub>i</sub>s<sub>j</sub> − Σ h<sub>i</sub>s<sub>i</sub> plus a plain number. The pair part needs −J<sub>ij</sub> = 2a<sub>i</sub>a<sub>j</sub>, so multiply both sides by −1. There is no single-spin part, and Σa<sub>i</sub>² has no spins, so it is the plain number.</p>
+<div class="slip odd big" id="r-13"><span><i>J</i><sub><i>ij</i></sub> = −2<i>a</i><sub><i>i</i></sub><i>a</i><sub><i>j</i></sub>,&nbsp;&nbsp; <i>h</i><sub><i>i</i></sub> = 0,&nbsp;&nbsp; plain number <span class="op"><span class="s">Σ</span><span class="lo"><i>i</i></span></span><i>a</i><sub><i>i</i></sub>²</span><b>(13)</b></div>
+<p>Every J is negative, so every pair of bags likes to disagree. The model pushes big bags apart onto different pans. E = 0 means a perfect split, and E can never be below 0, because it is a square. Lucas writes the same energy as H = A(Σn<sub>i</sub>s<sub>i</sub>)² in his equation (6), and notes that a ground state with H = 0 is a solution.</p>
+<p class="chk"><b>Check with numbers.</b> Bags 4, 3, 2 and 1 with s = (+1, −1, −1, +1). Σa<sub>i</sub>² = 16 + 9 + 4 + 1 = 30. The six pairs give a<sub>i</sub>a<sub>j</sub>s<sub>i</sub>s<sub>j</sub> = −12, −8, +4, +6, −3 and −2, which add to −15. So E = 30 + 2 × (−15) = 0, and D = 4 − 3 − 2 + 1 = 0 ✔.</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<p>Exactly-one penalty, (2) and (4), with weight λ in (5)</p>
+<div class="slip odd big"><span><i>P</i> = (<i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> − 1)² = 1 − Σ<i>x</i><sub><i>i</i></sub> + 2Σ<sub><i>i</i>&lt;<i>j</i></sub><i>x</i><sub><i>i</i></sub><i>x</i><sub><i>j</i></sub>,&nbsp;&nbsp; <i>E</i> = cost + <i>λP</i></span></div>
+<p>P is 0 when exactly one bit is on and at least 1 otherwise. λ must be bigger than the most you could save by breaking the rule.</p>
+<p>Cut counter (6), cut size (7), Max-Cut energy (8) and couplings (9)</p>
+<div class="slip big"><span>cut = <span class="fr"><span><i>m</i> − Σ<i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub></span><span>2</span></span>,&nbsp;&nbsp; <i>E</i> = Σ<sub>links</sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub>,&nbsp;&nbsp; <i>J</i><sub><i>ij</i></sub> = −1,&nbsp; <i>h</i><sub><i>i</i></sub> = 0</span></div>
+<p>Partition difference (10), energy (11) and (12), couplings (13)</p>
+<div class="slip odd big"><span><i>E</i> = (Σ<i>a</i><sub><i>i</i></sub><i>s</i><sub><i>i</i></sub>)² = Σ<i>a</i><sub><i>i</i></sub>² + 2Σ<sub><i>i</i>&lt;<i>j</i></sub><i>a</i><sub><i>i</i></sub><i>a</i><sub><i>j</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub>,&nbsp;&nbsp; <i>J</i><sub><i>ij</i></sub> = −2<i>a</i><sub><i>i</i></sub><i>a</i><sub><i>j</i></sub></span></div>
+<p>All J and h here are in the minus-sign form. For the plus-sign form flip every sign, J′ = −J (Lesson I5), and for a QUBO use Lesson Q2.</p>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>x</i><sub><i>i</i></sub></td><td>bit i, 1 if item i is picked and 0 if not</td><td>none</td></tr>
+<tr><td><i>P</i></td><td>penalty, 0 when the rule holds</td><td>none</td></tr>
+<tr><td><i>λ</i></td><td>penalty weight, the size of the fine</td><td>energy units</td></tr>
+<tr><td><i>s</i><sub><i>i</i></sub></td><td>spin i, the team or pan of dot or bag i (+1 or −1)</td><td>none</td></tr>
+<tr><td><i>m</i></td><td>number of links in the network</td><td>none</td></tr>
+<tr><td><i>a</i><sub><i>i</i></sub></td><td>the number (weight) of bag i</td><td>any, the same for all</td></tr>
+<tr><td><i>D</i></td><td>left total minus right total</td><td>same as a</td></tr>
+<tr><td><i>J</i><sub><i>ij</i></sub>, <i>h</i><sub><i>i</i></sub></td><td>couplings and fields, minus-sign form</td><td>energy units</td></tr>
+</tbody>
+</table></div>
+</aside>
+<div class="pager"><a class="btn slab" href="tools.html">Maths you need first</a><a class="btn go slab" href="examples-8.html">Worked examples <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results" data-spy><p>Results so far</p><ul><li><a href="maths-8.html#r-1"><span><i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> = 1</span><i>(1)</i></a></li><li><a href="maths-8.html#r-2"><span><i>P</i> = (<i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> − 1)²</span><i>(2)</i></a></li><li><a href="maths-8.html#r-3"><span><i>P</i> = <i>x</i><sub>1</sub>² + <i>x</i><sub>2</sub>² + <i>x</i><sub>3</sub>² + 1 + 2<i>x</i><sub>1</sub><i>x</i><sub>2</sub> + 2<i>x</i><sub>1</sub><i>x</i><sub>3</sub> + 2<i>x</i><sub>2</sub><i>x</i><sub>3</sub> − 2<i>x</i><sub>1</sub> − 2<i>x</i><sub>2</sub> − 2<i>x</i><sub>3</sub></span><i>(3)</i></a></li><li><a href="maths-8.html#r-4"><span><i>P</i> = 1 − <i>x</i><sub>1</sub> − <i>x</i><sub>2</sub> − <i>x</i><sub>3</sub> + 2<i>x</i><sub>1</sub><i>x</i><sub>2</sub> + 2<i>x</i><sub>1</sub><i>x</i><sub>3</sub> + 2<i>x</i><sub>2</sub><i>x</i><sub>3</sub></span><i>(4)</i></a></li><li><a href="maths-8.html#r-5"><span><i>E</i> = (cost of what you pick) + <i>λ</i> × <i>P</i></span><i>(5)</i></a></li><li><a href="maths-8.html#r-6"><span>(1 if the link is cut, 0 if not) = <span class="fr"><span>1 − <i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub></span><span>2</span></span></span><i>(6)</i></a></li><li><a href="maths-8.html#r-7"><span>cut = <span class="op"><span class="s">Σ</span><span class="lo">links</span></span><span class="fr"><span>1 − <i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub></span><span>2</span></span> = <span class="fr"><span><i>m</i> − <span class="op"><span class="s">Σ</span><span class="lo">links</span></span><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub></span><span>2</span></span></span><i>(7)</i></a></li><li><a href="maths-8.html#r-8"><span><i>E</i> = <span class="op"><span class="s">Σ</span><span class="lo">links</span></span><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub> = <i>m</i> − 2 × cut</span><i>(8)</i></a></li><li><a href="maths-8.html#r-9"><span><i>J</i><sub><i>ij</i></sub> = −1 on every link,&nbsp;&nbsp; <i>h</i><sub><i>i</i></sub> = 0</span><i>(9)</i></a></li><li><a href="maths-8.html#r-10"><span><i>D</i> = (left total) − (right total) = <span class="op"><span class="s">Σ</span><span class="lo"><i>i</i></span></span><i>a</i><sub><i>i</i></sub><i>s</i><sub><i>i</i></sub></span><i>(10)</i></a></li><li><a href="maths-8.html#r-11"><span><i>E</i> = <i>D</i>² = <span class="br">(</span><span class="op"><span class="s">Σ</span><span class="lo"><i>i</i></span></span><i>a</i><sub><i>i</i></sub><i>s</i><sub><i>i</i></sub><span class="br">)</span>²</span><i>(11)</i></a></li><li><a href="maths-8.html#r-12"><span><i>E</i> = <span class="op"><span class="s">Σ</span><span class="lo"><i>i</i></span></span><i>a</i><sub><i>i</i></sub>² + 2<span class="op"><span class="s">Σ</span><span class="lo"><i>i</i>&lt;<i>j</i></span></span><i>a</i><sub><i>i</i></sub><i>a</i><sub><i>j</i></sub><i>s</i><sub><i>i</i></sub><i>s</i><sub><i>j</i></sub></span><i>(12)</i></a></li><li><a href="maths-8.html#r-13"><span><i>J</i><sub><i>ij</i></sub> = −2<i>a</i><sub><i>i</i></sub><i>a</i><sub><i>j</i></sub>,&nbsp;&nbsp; <i>h</i><sub><i>i</i></sub> = 0,&nbsp;&nbsp; plain number <span class="op"><span class="s">Σ</span><span class="lo"><i>i</i></span></span><i>a</i><sub><i>i</i></sub>²</span><i>(13)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+<script src="../../theme/scenes/drawing.js?v=79687939"></script>
+<script src="../../theme/drawings/ising/kit.js?v=611c98ef"></script>
+<script src="../../theme/drawings/ising/q3.js?v=03edc31c"></script>
+</body>
+</html>

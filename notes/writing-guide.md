@@ -190,6 +190,8 @@ drawings: superconducting/kit superconducting/l1
 ---
 ```
 
+Where the tools are too many for one page, there is a `toolkit/` folder with one file for each tool, and `tools.html` is the page in front of them.
+
 `mark` stands in front of the title in the list beside the page, `stamp` is what the stamp on the sheet says, and `group` is the heading above it in the list. `drawings` names the scripts in `theme/drawings/` that the page needs.
 
 A drawing in such a file is a `<figure data-drawing="fig-L1-m">`. It holds the picture as SVG, the sliders and buttons under it if there are any, and a hidden list with one line for each stop, which is what the reader sees under the arrows. The script of the drawing knows how to move on by a little time and how to draw itself. Its films stand at the end of the script:
@@ -206,3 +208,27 @@ A drawing in such a file is a `<figure data-drawing="fig-L1-m">`. It holds the p
 - There have to be as many lines in the hidden list as there are stops.
 
 The colours, the letters and the dark edges of these drawings are in `theme/machines.css`.
+
+## The drawings in 3D
+
+Quantum Computing 101 has its own kind of drawing, `<figure data-scene="room" data-drawing="fig-12">`. What it is made of:
+
+- `theme/drawings/qc101/kit.js` draws spheres, bars, planes and circuits, and holds the clock
+- `theme/drawings/qc101/fig-12.js` holds the drawing of step 12 as a list of moves, and its film at the end
+- `theme/scenes/room.js` ties the arrows, the buttons and the sliders to that clock
+- `theme/room.css` has the colours, and the slip of paper for the numbers
+
+The film of such a drawing looks like this:
+
+```
+QC.films['fig-12'] = { seed: '14',
+  steps: [[[10,10]],[[11,24]],[[25,28],[32,38]], ... ,[[68,524,6],[526,526]], ... ],
+  chapters: [[0,6,"",0],[6,4,"[data-ex]",6]], talks: {} };
+```
+
+- `steps` has one entry for each stop. It lists the stretches of pictures that play on the way to it, so that a pause in the middle of a step can be left out. A third number of 6 shows only every sixth picture, for a step that would take too long.
+- `chapters` are the cases that a button chooses: the first stop, how many stops, the button, and the stop the button goes to. The steps are counted from 1 in each chapter. The last chapter is always the worked example.
+- `talks` are lines that count along while a step plays, such as "After 40 shots".
+- `seed` is the number that chance starts from.
+
+A button that is not a case, such as "Run 40 shots", plays at once. The next press of an arrow goes back to the steps.

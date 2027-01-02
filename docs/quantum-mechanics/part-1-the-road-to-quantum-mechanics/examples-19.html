@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked examples, part 19 · Part 1, the road to quantum mechanics · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum mechanics</a><span aria-hidden="true">›</span><a href="index.html">Part 1, the road to quantum mechanics</a><span aria-hidden="true">›</span><span>Worked examples</span></nav><p class="title">Part 1, the road to quantum mechanics</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Examples in part 19</p><ol><li><a href="#example-1"><i>1</i>How much of a light bulb's glow can you see?</a></li><li><a href="#example-2"><i>2</i>The glow of the microwave sky</a></li><li><a href="#example-3"><i>3</i>Taking the Sun's temperature from far away</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html" aria-current="page"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 19 of 19</span>
+<p class="kicker">Worked examples</p>
+<h1>Real blackbodies, from the Sun to the sky's leftover glow</h1>
+<h2 id="example-1"><i>Worked example 1</i><span>How much of a light bulb's glow can you see?</span></h2>
+<p class="given"><span class="gk">Given</span> the filament of an ordinary 60 W light bulb at about 2,800 K. <span class="gk">Find</span> where its glow peaks, and what share of its glow lands in the visible band from 400 to 700 nm. Use three strips 100 nm wide.</p>
+<figure data-scene="drawing" data-drawing="fig-L19-e1" id="fig-L19-e1"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="The glow curve of a filament at 2,800 kelvin against wavelength from 0 to 2,500 nanometers, peaking at 1.04 micrometers. Three strips under the curve in the visible band from 400 to 700 nanometers are compared with the whole area under the curve."><g id="L19e1-g"></g></svg></div></div></div></div><div class="live"><b id="L19e1-r1"></b> <span id="L19e1-r2"></span> </div>
+<ol class="script" hidden><li><b>A bulb filament at about 2,800 K.</b> The curve shows how much it glows at each wavelength. The rainbow marks what eyes can see.</li><li><b>Peak at 1.04 µm, in the infrared.</b> λpeak = 2.898 × 10⁻³ ÷ 2,800 = 1.035 × 10⁻⁶ m, well to the right of the rainbow.</li><li><b>The height of the curve is the glow per m² for each nm of wavelength.</b> It is 2πhc² ÷ λ⁵ ÷ (eˣ − 1), Lesson 16’s curve times c ÷ 4. Lesson 17’s c ÷ 4 argument works for each slice separately.</li><li><b>At 550 nm, x = 9.347 and eˣ ≈ 11,460.</b> hc = 6.626 × 10⁻³⁴ × 3.00 × 10⁸ = 1.9878 × 10⁻²⁵, and x = 1.9878 × 10⁻²⁵ ÷ (5.5 × 10⁻⁷ × 1.381 × 10⁻²³ × 2,800) = 9.347.</li><li><b>At 450, 550 and 650 nm the heights are 222, 650 and 1,187 W/m² per nm.</b> 2πhc² ÷ λ⁵ = 7.445 × 10¹⁵, and 7.445 × 10¹⁵ ÷ 11,460 = 6.50 × 10¹¹ W/m² per meter, which is 650 per nm. The others work the same way.</li><li><b>Three strips give 205,900 W/m² of visible glow.</b> Each strip is height × 100 nm, and (222 + 650 + 1,187) × 100 = 205,900.</li><li><b>All the glow is σT⁴ = 3.485 × 10⁶ W/m².</b> That is the area under the whole curve, from Lesson 17.</li><li><b>Visible share = 205,900 ÷ 3,485,000 ≈ 6%.</b> The other 94% is infrared heat, which is why old bulbs waste so much power.</li></ol>
+</figure>
+<ol class="work" id="L19-ex1-w">
+<li>By Wien's law, λ<sub>peak</sub> = b ÷ T = 2.898 × 10⁻³ ÷ 2,800 = 1.035 × 10⁻⁶ m, about 1.04 µm. That is infrared, just past red.</li>
+<li>The height of the curve is the glow per m² for each meter of wavelength. Lesson 17's c ÷ 4 argument works for each slice separately, so the height is Lesson 16's curve times c ÷ 4. That gives 2πhc² ÷ λ⁵ ÷ (e<sup>x</sup> − 1), with x = hc ÷ (λkT).</li>
+<li>At 550 nm, first hc = 6.626 × 10⁻³⁴ × 3.00 × 10⁸ = 1.9878 × 10⁻²⁵. So x = 1.9878 × 10⁻²⁵ ÷ (5.5 × 10⁻⁷ × 1.381 × 10⁻²³ × 2,800) = 9.347, and e<sup>9.347</sup> ≈ 11,460.</li>
+<li>Next, 2πhc² ÷ λ⁵ = 2 × 3.1416 × 6.626 × 10⁻³⁴ × 9.00 × 10¹⁶ ÷ (5.5 × 10⁻⁷)⁵ = 7.445 × 10¹⁵. So the height is 7.445 × 10¹⁵ ÷ 11,460 = 6.50 × 10¹¹ W/m² per meter, which is 650 W/m² per nm. The same way, 450 nm gives 222 and 650 nm gives 1,187.</li>
+<li>Three strips, each 100 nm wide, give the visible glow, (222 + 650 + 1,187) × 100 = 205,900 W/m².</li>
+<li>All the glow together is σT⁴ = 5.670 × 10⁻⁸ × 2,800⁴ = 3.485 × 10⁶ W/m².</li>
+<li>Visible share = 205,900 ÷ 3,485,000 = 0.059, about 6%.</li>
+</ol>
+<p class="answer"><b>Answer</b> The glow peaks at about 1.04 µm, in the infrared, and only about 6% of it is visible light. The other 94% leaves as invisible infrared heat, which is why old bulbs feel so hot and waste so much power.</p>
+<h2 id="example-2"><i>Worked example 2</i><span>The glow of the microwave sky</span></h2>
+<p class="given"><span class="gk">Given</span> the microwave sky is a blackbody at T = 2.72548 K. <span class="gk">Find</span> its peak wavelength, its peak frequency, and the energy its glow puts in each cubic meter of space.</p>
+<figure data-scene="drawing" data-drawing="fig-L19-e2" id="fig-L19-e2"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 270" role="img" aria-label="Two views of the microwave sky's glow curve, per wavelength peaking at 1.06 millimeters and per frequency peaking at 160 gigahertz, followed by its energy per cubic meter compared with the glow in a room."><g id="L19e2-g"></g></svg></div></div></div></div><div class="live"><b id="L19e2-r1"></b> <span id="L19e2-r2"></span> </div>
+<ol class="script" hidden><li><b>The microwave sky, a blackbody at 2.72548 K.</b> The left curve counts its glow per wavelength, the right one per frequency.</li><li><b>λpeak = 1.063 × 10⁻³ m, about 1.06 mm.</b> The left curve peaks here, by λpeak = b ÷ T.</li><li><b>fpeak = 1.602 × 10¹¹ Hz, which is 160 GHz.</b> The violet mark shows c ÷ 160 GHz = 1.87 mm on the left curve. Equal slices of frequency are not equal slices of wavelength, so the two peaks differ.</li><li><b>T⁴ = 2.72548⁴ = 55.18 K⁴.</b> Multiply 2.72548 by itself four times.</li><li><b>U = aT⁴ = 4.17 × 10⁻¹⁴ J in each cubic meter.</b> This is Lesson 17’s total, with a = 7.566 × 10⁻¹⁶ J/(m³·K⁴).</li><li><b>About 150 million times less than the glow in a room.</b> A room at 300 K holds 6.13 × 10⁻⁶ J/m³, which is (300 ÷ 2.72548)⁴ = 1.47 × 10⁸ times more.</li></ol>
+</figure>
+<ol class="work" id="L19-ex2-w">
+<li>By Wien's law per wavelength, λ<sub>peak</sub> = 2.898 × 10⁻³ ÷ 2.72548 = 1.063 × 10⁻³ m, about 1.06 mm.</li>
+<li>Per frequency, f<sub>peak</sub> = 5.879 × 10¹⁰ × 2.72548 = 1.602 × 10¹¹ Hz, which is 160 GHz. (Its wavelength, c ÷ f = 1.87 mm, is not the same as the peak in <a href="maths-19.html#step-1">step 1</a>, as Lesson 16 explained.)</li>
+<li>For the energy we need T⁴ = 2.72548⁴ = 55.18 K⁴.</li>
+<li>By Lesson 17, U = aT⁴ = 7.566 × 10⁻¹⁶ × 55.18 = 4.17 × 10⁻¹⁴ J in each cubic meter.</li>
+<li>Compare a room at 300 K, where aT⁴ = 6.13 × 10⁻⁶ J/m³. That is (300 ÷ 2.72548)⁴ = 1.47 × 10⁸ times more, about 150 million times.</li>
+</ol>
+<p class="answer"><b>Answer</b> The sky's glow peaks at 1.06 mm (or 160 GHz when counted per frequency), and it holds 4.17 × 10⁻¹⁴ J in each cubic meter, about 150 million times less than the glow inside a room.</p>
+<h2 id="example-3"><i>Worked example 3</i><span>Taking the Sun's temperature from far away</span></h2>
+<p class="given"><span class="gk">Given</span> the Sun's luminosity L = 3.828 × 10²⁶ W and radius R = 6.957 × 10⁸ m. <span class="gk">Find</span> its surface temperature, and check it with Wien's law.</p>
+<figure data-scene="drawing" data-drawing="fig-L19-e3" id="fig-L19-e3"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 282" role="img" aria-label="The Sun drawn as a glowing ball with its radius marked. A tape on the right fills in its surface area, its glow per square meter, T to the fourth, one square root, then a second square root giving 5,772 kelvin, and finally the peak wavelength of 502 nanometers."><g id="L19e3-g"></g></svg></div></div></div></div><div class="live"><b id="L19e3-r1"></b> <span id="L19e3-r2"></span> </div>
+<ol class="script" hidden><li><b>The Sun, with power L = 3.828 × 10²⁶ W and radius R = 6.957 × 10⁸ m.</b> Nobody can put a thermometer on it, but these two numbers are enough.</li><li><b>Area 4πR² = 6.082 × 10¹⁸ m².</b> 4π = 12.566 and R² = 4.840 × 10¹⁷, so the area is 12.566 × 4.840 × 10¹⁷.</li><li><b>Glow per m² = 3.828 × 10²⁶ ÷ (6.082 × 10¹⁸) = 6.294 × 10⁷ W/m².</b> Share the total power equally over every square meter.</li><li><b>T⁴ = 6.294 × 10⁷ ÷ (5.670 × 10⁻⁸) = 1.110 × 10¹⁵ K⁴.</b> Each square meter gives out σT⁴, so divide by σ to get T⁴.</li><li><b>Two square roots, 3.332 × 10⁷ and then 5,772 K.</b> A fourth root is a square root taken twice.</li><li><b>Check λpeak = 2.898 × 10⁻³ ÷ 5,772 = 502 nm.</b> Blue-green light, the same peak Lesson 16 found for 5,772 K.</li></ol>
+</figure>
+<ol class="work" id="L19-ex3-w">
+<li>Area of the Sun's surface, 4πR² = 4π × (6.957 × 10⁸)² = 12.566 × 4.840 × 10¹⁷ = 6.082 × 10¹⁸ m².</li>
+<li>Glow per square meter, L ÷ area = 3.828 × 10²⁶ ÷ (6.082 × 10¹⁸) = 6.294 × 10⁷ W/m².</li>
+<li>That glow is σT⁴, so T⁴ = 6.294 × 10⁷ ÷ (5.670 × 10⁻⁸) = 1.110 × 10¹⁵ K⁴.</li>
+<li>Take the fourth root as two square roots. √(1.110 × 10¹⁵) = 3.332 × 10⁷, and √(3.332 × 10⁷) = 5,772 K.</li>
+<li>Check with the color. λ<sub>peak</sub> = b ÷ T = 2.898 × 10⁻³ ÷ 5,772 = 5.02 × 10⁻⁷ m = 502 nm, blue-green light, as Lesson 16 found.</li>
+</ol>
+<p class="answer"><b>Answer</b> The Sun's surface is at about 5,772 K, and its glow peaks at 502 nm. Two numbers measured from Earth were enough.</p>
+<div class="pager"><a class="btn slab" href="maths-19.html">The maths</a><a class="btn go slab" href="practice-19.html">Practice <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 19</p><ul><li><a href="maths-19.html#r-1"><span>glow per m² = <i>σ</i><i>T</i>⁴</span><i>(1)</i></a></li><li><a href="maths-19.html#r-2"><span><i>ε</i> = the fraction it absorbs</span><i>(2)</i></a></li><li><a href="maths-19.html#r-3"><span><i>P</i> = <i>ε</i> × <i>σ</i><i>T</i>⁴</span><i>(3)</i></a></li><li><a href="maths-19.html#r-4"><span><i>T</i> = <span class="fr"><span><i>b</i></span><span><i>λ</i><sub>peak</sub></span></span></span><i>(4)</i></a></li><li><a href="maths-19.html#r-5"><span><i>L</i> = 4π<i>R</i>² × <i>σ</i><i>T</i>⁴</span><i>(5)</i></a></li><li><a href="maths-19.html#r-6"><span><i>T</i>⁴ = <span class="fr"><span><i>L</i></span><span>4π<i>R</i>² × <i>σ</i></span></span></span><i>(6)</i></a></li><li><a href="maths-19.html#r-7"><span><i>T</i> = <span class="br">(</span><span class="fr"><span><i>L</i></span><span>4π<i>R</i>² × <i>σ</i></span></span><span class="br">)</span><sup>1/4</sup></span><i>(7)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+<script src="../../theme/scenes/drawing.js?v=79687939"></script>
+<script src="../../theme/drawings/blackbody/kit.js?v=7ba28200"></script>
+<script src="../../theme/drawings/blackbody/l19.js?v=ec2fced1"></script>
+</body>
+</html>

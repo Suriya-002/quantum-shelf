@@ -1,0 +1,78 @@
+---
+title: Deriving h and k from b and a
+lesson: Finding h and k from two measurements
+drawings: blackbody/kit blackbody/l18
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip big"><span><span class="fr"><span><i>h</i></span><span><i>k</i></span></span> = <span class="fr"><span>4.965 × <i>b</i></span><span><i>c</i></span></span></span></div>
+<div class="slip odd big"><span><i>k</i> = <span class="fr"><span>15<i>c</i>³</span><span>8π⁵</span></span> × <i>a</i> × <span class="br">(</span><span class="fr"><span><i>h</i></span><span><i>k</i></span></span><span class="br">)</span><sup>3</sup></span></div>
+<div class="slip big"><span><i>h</i> = <i>k</i> × <span class="fr"><span><i>h</i></span><span><i>k</i></span></span></span></div>
+<p class="label">On the board</p>
+<p>We start from the two results of Lessons 16 and 17. Every step makes one small move.</p>
+<h2 class="heads">Part A · The two clues</h2>
+<h2>Step 1 · Clue 1, the peak</h2>
+<p>Lesson 16 showed that the glow curve peaks where λ<sub>peak</sub> × T equals a fixed number b, and found what b is made of.</p>
+<div class="slip" id="r-1"><span><i>b</i> = <span class="fr"><span><i>h</i> × <i>c</i></span><span>4.965 × <i>k</i></span></span></span><b>(1)</b></div>
+<p>b can be measured with a thermometer, a prism and a detector. It comes out about 2.9 × 10⁻³ m·K.</p>
+<h2>Step 2 · Clue 2, the total glow</h2>
+<p>Lesson 17 showed that the total energy in each cubic meter of a hot box is U = aT⁴, and found what a is made of.</p>
+<div class="slip odd" id="r-2"><span><i>a</i> = <span class="fr"><span>8π⁵ × <i>k</i>⁴</span><span>15 × <i>h</i>³ × <i>c</i>³</span></span></span><b>(2)</b></div>
+<p>a can be measured by catching all the glow that comes out of a small hole in a hot box.</p>
+<h2>Step 3 · One clue is not enough</h2>
+<p>Clue 1 only fixes the ratio h ÷ k. Double h and double k, and b doesn't change at all, because the two doubles cancel in h ÷ k. So the peak alone allows a whole line of answers, just like 3 and 1, 6 and 2, 30 and 10 in the story. Clue 2 allows a different line. The answer is where they cross.</p>
+<figure data-drawing="fig-L18-s3" id="fig-L18-s3"><p class="fig-tag">Picture for step 3</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A map of possible pairs of h and k. A dot slides along the blue line of pairs that give the measured peak, then along the gold curve of pairs that give the measured total glow. Finally the crossing point is marked."><g id="L18s3-g"></g></svg><div class="live"><b id="L18s3-r1"></b> <span id="L18s3-r2"></span> </div>
+<ol class="script" hidden><li><b>Every point on this map is a possible pair of values for h and k.</b> We want the one pair that matches both measurements.</li><li><b>Every pair on the blue line gives the measured peak.</b> Here h = 5.57 × 10⁻³⁴ and k = 1.160 × 10⁻²³, and h ÷ k stays 4.80 × 10⁻¹¹ all along the line.</li><li><b>Every pair on the gold curve gives the measured total glow.</b> Here h = 5.38 × 10⁻³⁴ and k = 1.180 × 10⁻²³, and the mix k⁴ ÷ h³ stays the same all along the curve.</li><li><b>Only the crossing point matches both clues.</b> h = 6.63 × 10⁻³⁴ J·s and k = 1.381 × 10⁻²³ J/K. Steps 4 to 8 find this point with algebra.</li></ol>
+</figure>
+<h2 class="heads">Part B · Solve the two clues</h2>
+<h2>Step 4 · Get h ÷ k from clue 1</h2>
+<p>Start from (1). Multiply both sides by 4.965 × k, so the bottom of the fraction goes away.</p>
+<div class="slip"><span>4.965 × <i>b</i> × <i>k</i> = <i>h</i> × <i>c</i></span></div>
+<p>Now divide both sides by c, and then by k.</p>
+<div class="slip odd" id="r-3"><span><span class="fr"><span><i>h</i></span><span><i>k</i></span></span> = <span class="fr"><span>4.965 × <i>b</i></span><span><i>c</i></span></span></span><b>(3)</b></div>
+<p class="chk"><b>Check with numbers.</b> With b = 2.898 × 10⁻³ m·K and c = 2.998 × 10⁸ m/s, h ÷ k = 4.965 × 2.898 × 10⁻³ ÷ (2.998 × 10⁸) = 4.799 × 10⁻¹¹ K·s.</p>
+<h2>Step 5 · Split k⁴ ÷ h³ into pieces</h2>
+<p>Clue 2 has k⁴ on top and h³ underneath. Write out the factors, as in <a href="toolkit-2.html">Toolkit A2</a>, four k's on top and three h's underneath. Pair each h with one k. That makes three copies of k ÷ h, with one k left over.</p>
+<div class="slip"><span><span class="fr"><span><i>k</i>⁴</span><span><i>h</i>³</span></span> = <span class="fr"><span><i>k</i> × <i>k</i> × <i>k</i> × <i>k</i></span><span><i>h</i> × <i>h</i> × <i>h</i></span></span></span></div>
+<div class="slip odd" id="r-4"><span>= <i>k</i> × <span class="fr"><span><i>k</i></span><span><i>h</i></span></span> × <span class="fr"><span><i>k</i></span><span><i>h</i></span></span> × <span class="fr"><span><i>k</i></span><span><i>h</i></span></span> = <i>k</i> × <span class="br">(</span><span class="fr"><span><i>k</i></span><span><i>h</i></span></span><span class="br">)</span><sup>3</sup></span><b>(4)</b></div>
+<figure data-drawing="fig-L18-s5" id="fig-L18-s5"><p class="fig-tag">Picture for step 5</p>
+<svg viewBox="0 0 680 230" role="img" aria-label="Four k blocks sit over three h blocks. Each h pairs up with one k to make three copies of k over h, and one k is left over, so k to the fourth over h cubed equals k times k over h, cubed."><g id="L18s5-g"></g></svg><div class="live"><b id="L18s5-r1"></b> <span id="L18s5-r2"></span> </div>
+<ol class="script" hidden><li><b>k⁴ ÷ h³ means four k’s on top and three h’s underneath.</b> Everything on top is multiplied together, and so is everything underneath.</li><li><b>Pair each h with one k.</b> That makes three little fractions k ÷ h, and one k is left over with nothing under it.</li><li><b>Three copies of k ÷ h make (k ÷ h)³.</b> So k⁴ ÷ h³ = k × (k ÷ h)³, which is equation (4).</li></ol>
+</figure>
+<h2>Step 6 · Put (4) into (2)</h2>
+<p>In (2), the k⁴ ÷ h³ part is the piece we just split. The rest, 8π⁵ ÷ 15c³, is just a fixed number, so it can sit in front.</p>
+<div class="slip" id="r-5"><span><i>a</i> = <span class="fr"><span>8π⁵</span><span>15<i>c</i>³</span></span> × <i>k</i> × <span class="br">(</span><span class="fr"><span><i>k</i></span><span><i>h</i></span></span><span class="br">)</span><sup>3</sup></span><b>(5)</b></div>
+<h2>Step 7 · Get k by itself</h2>
+<p>Multiply both sides of (5) by 15c³ ÷ 8π⁵. On the right side this cancels the fixed number in front.</p>
+<div class="slip odd"><span><span class="fr"><span>15<i>c</i>³</span><span>8π⁵</span></span> × <i>a</i> = <i>k</i> × <span class="br">(</span><span class="fr"><span><i>k</i></span><span><i>h</i></span></span><span class="br">)</span><sup>3</sup></span></div>
+<p>Now divide both sides by (k ÷ h)³. Dividing by a fraction is the same as multiplying by it turned upside down, the pizza rule of <a href="maths-4.html">Lesson 4</a>. Turned upside down, (k ÷ h)³ becomes (h ÷ k)³.</p>
+<div class="slip" id="r-6"><span><i>k</i> = <span class="fr"><span>15<i>c</i>³</span><span>8π⁵</span></span> × <i>a</i> × <span class="br">(</span><span class="fr"><span><i>h</i></span><span><i>k</i></span></span><span class="br">)</span><sup>3</sup></span><b>(6)</b></div>
+<p>Every number on the right side is known. a is measured, c is the speed of light, and h ÷ k comes from (3).</p>
+<h2>Step 8 · Get h</h2>
+<p>Now we know k, and (3) gives h ÷ k. Multiply them, and the two k's cancel.</p>
+<div class="slip odd" id="r-7"><span><i>h</i> = <i>k</i> × <span class="fr"><span><i>h</i></span><span><i>k</i></span></span></span><b>(7)</b></div>
+<h2>Step 9 · Check the units</h2>
+<ul>
+<li>In (3), b is in m·K and c is in m/s, so h ÷ k is in (m·K) ÷ (m/s) = K·s.</li>
+<li>In (6), a is in J/(m³·K⁴), c³ is in m³/s³ and (h ÷ k)³ is in K³·s³. Multiply them and everything cancels except J/K, the unit of k.</li>
+<li>In (7), J/K × K·s = J·s, the unit of h. ✔</li>
+</ul>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip odd big"><span><span class="fr"><span><i>h</i></span><span><i>k</i></span></span> = <span class="fr"><span>4.965 <i>b</i></span><span><i>c</i></span></span></span></div>
+<div class="slip big"><span><i>k</i> = <span class="fr"><span>15<i>c</i>³</span><span>8π⁵</span></span> <i>a</i> <span class="br">(</span><span class="fr"><span><i>h</i></span><span><i>k</i></span></span><span class="br">)</span><sup>3</sup></span></div>
+<div class="slip odd big"><span><i>h</i> = <i>k</i> × <span class="fr"><span><i>h</i></span><span><i>k</i></span></span></span></div>
+<p>With today's measurements this gives h = 6.626 × 10⁻³⁴ J·s and k = 1.381 × 10⁻²³ J/K.</p>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>h</i></td><td>Planck's constant, the size of the energy steps per hertz</td><td>J·s</td></tr>
+<tr><td><i>k</i></td><td>Boltzmann's constant, turns kelvin into joules</td><td>J/K</td></tr>
+<tr><td><i>b</i></td><td>the peak clue, λ<sub>peak</sub> × T (Lesson 16)</td><td>m·K</td></tr>
+<tr><td><i>a</i></td><td>the total-glow clue, U = aT⁴ (Lesson 17)</td><td>J/(m³·K⁴)</td></tr>
+<tr><td><i>c</i></td><td>speed of light</td><td>m/s</td></tr>
+</tbody>
+</table></div>
+</aside>

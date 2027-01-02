@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Rayleigh–Jeans law and the ultraviolet catastrophe · Part 1, the road to quantum mechanics · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+</head>
+<body data-root="../../" data-lesson="Part 1, the road to quantum mechanics, Lesson 12: The Rayleigh–Jeans law and the ultraviolet catastrophe" data-path="quantum-mechanics/part-1-the-road-to-quantum-mechanics/concepts-15.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum mechanics</a><span aria-hidden="true">›</span><a href="index.html">Part 1, the road to quantum mechanics</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Part 1, the road to quantum mechanics</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Blackbody radiation, chapter 1 · Why do hot things glow?</li><li><a href="concepts-1.html"><i>1</i>What is a blackbody?</a></li><li><a href="concepts-2.html"><i>2</i>What did the experiments measure?</a></li><li><a href="concepts-3.html"><i></i>Learning to measure the glow</a></li><li class="heads">Blackbody radiation, chapter 2 · Waves in a box</li><li><a href="concepts-4.html"><i>3</i>How fast does a wave move?</a></li><li><a href="concepts-5.html"><i>4</i>Which waves fit between two walls?</a></li><li><a href="concepts-6.html"><i>5</i>Which waves fit in a real box?</a></li><li><a href="concepts-7.html"><i>6</i>How many waves fit in a box?</a></li><li><a href="concepts-8.html"><i></i>From Maxwell's waves to counting them</a></li><li class="heads">Blackbody radiation, chapter 3 · How heat shares out energy</li><li><a href="concepts-9.html"><i>7</i>How much energy sits in each slice of frequency?</a></li><li><a href="concepts-10.html"><i>8</i>What does temperature measure?</a></li><li><a href="concepts-11.html"><i>9</i>Boltzmann's rule</a></li><li><a href="concepts-12.html"><i>10</i>The average energy on an energy ladder</a></li><li><a href="concepts-13.html"><i></i>How heat turned into counting</a></li><li class="heads">Blackbody radiation, chapter 4 · The classical answer, and why it fails</li><li><a href="concepts-14.html"><i>11</i>Why classical physics gives every wave kT</a></li><li><a href="concepts-15.html" aria-current="true"><i>12</i>The Rayleigh–Jeans law and the ultraviolet catastrophe</a></li><li><a href="concepts-16.html"><i></i>A catastrophe that arrived late</a></li><li class="heads">Blackbody radiation, chapter 5 · Planck's quantum</li><li><a href="concepts-17.html"><i>13</i>Why the energy steps must be hf</a></li><li><a href="concepts-18.html"><i>14</i>Planck's average energy</a></li><li><a href="concepts-19.html"><i>15</i>Planck's law</a></li><li><a href="concepts-20.html"><i></i>Planck's act of desperation</a></li><li class="heads">Blackbody radiation, chapter 6 · What Planck's law predicts</li><li><a href="concepts-21.html"><i>16</i>Wien's law, where the peak sits</a></li><li><a href="concepts-22.html"><i>17</i>The Stefan–Boltzmann law, the total glow</a></li><li><a href="concepts-23.html"><i>18</i>Finding h and k from two measurements</a></li><li><a href="concepts-24.html"><i>19</i>Real blackbodies, from the Sun to the sky's leftover glow</a></li><li><a href="concepts-25.html"><i></i>From an oven to the whole sky</a></li><li class="heads">Blackbody radiation, after the course</li><li><a href="concepts-26.html"><i></i>What Planck started</a></li><li class="heads">Blackbody radiation, reference</li><li><a href="concepts-27.html"><i></i>The numbers used in this course</a></li><li><a href="concepts-28.html"><i></i>How the story unfolded</a></li><li><a href="concepts-29.html"><i></i>Words used in this course</a></li><li><a href="concepts-30.html"><i></i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Lesson 12</span>
+<p class="kicker">Concepts</p>
+<h1>The Rayleigh–Jeans law and the ultraviolet catastrophe</h1>
+<p class="lede">This is what classical physics predicts for the glow inside a hot box. It matches the measurements at low frequencies and fails badly at high ones, because the total energy U grows without limit as we add higher frequencies. That failure is what forced Planck to invent energy steps in Chapter 5.</p>
+<p class="label">The idea in plain words</p>
+<p>Lesson 7 found that the energy in a slice of frequency is (the number of waves in the slice) × (the average energy of one wave). Classical physics gives every wave the same average energy, kT. But higher slices hold more and more waves, because the count grows like f². So the energy per slice keeps growing as the frequency goes up, and it never stops growing.</p>
+<p>Think of a school that gives every student the same lunch. If every new floor of the school has more students than the one below, and the floors never end, the kitchen would need endless food. A hot box would need endless energy in the same way. A real oven holds a small, fixed amount, so the classical answer must be wrong somewhere. Slide the top frequency in the picture and watch the two totals.</p>
+<figure data-scene="drawing" data-drawing="fig-L12-m" id="fig-L12-m"><p class="fig-tag">Animation · the main idea</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg viewBox="0 0 680 300" role="img" aria-label="Energy per frequency slice against frequency inside a hot box. The measured glow rises and falls in a hump. The classical Rayleigh–Jeans curve rises forever and runs off the top. Shaded areas up to a chosen top frequency show the total energy each one predicts.">
+        <g id="L12m-g"></g>
+      </svg></div></div></div></div><div class="ctrl">
+<span class="opt"><label for="L12m-T">Temperature</label><input id="L12m-T" max="2500" min="400" step="50" type="range" value="1000"/><output for="L12m-T" id="L12m-To">1,000 K</output></span>
+<span class="opt"><label for="L12m-f">Top frequency</label><input id="L12m-f" max="400" min="10" step="5" type="range" value="250"/><output for="L12m-f" id="L12m-fo">250 THz</output></span>
+</div><div class="live"><b id="L12m-r1"></b> <span id="L12m-r2"></span> </div>
+<ol class="script" hidden><li>Energy per frequency slice against frequency inside a hot box. <b>Up to 10 THz at 1,000 K, the classical total is 4.3 × 10⁻⁶ J/m³ and the real total is 3.6 × 10⁻⁶ J/m³.</b> The real total levels off at aT⁴ = 7.57 × 10⁻⁴ J/m³. The classical total grows like the top frequency cubed and never stops.</li><li>The blue hump is the glow that is really measured. The orange curve is the classical prediction. Shaded areas are the totals up to the dashed line. <b>Up to 100 THz at 1,000 K, the classical total is 0.0043 J/m³ and the real total is 5.5 × 10⁻⁴ J/m³.</b> The real total levels off at aT⁴ = 7.57 × 10⁻⁴ J/m³. The classical total grows like the top frequency cubed and never stops.</li><li><b>Up to 200 THz at 1,000 K, the classical total is 0.034 J/m³ and the real total is 7.5 × 10⁻⁴ J/m³.</b> The real total levels off at aT⁴ = 7.57 × 10⁻⁴ J/m³. The classical total grows like the top frequency cubed and never stops.</li><li>As the line moves right, the blue area stops growing, while the orange area grows faster and faster. <b>Up to 400 THz at 1,000 K, the classical total is 0.27 J/m³ and the real total is 7.6 × 10⁻⁴ J/m³.</b> The real total levels off at aT⁴ = 7.57 × 10⁻⁴ J/m³. The classical total grows like the top frequency cubed and never stops.</li><li><b>Up to 400 THz at 2,000 K, the classical total is 0.55 J/m³ and the real total is 0.012 J/m³.</b> The real total levels off at aT⁴ = 0.0121 J/m³. The classical total grows like the top frequency cubed and never stops.</li></ol>
+<figcaption><strong>What to watch.</strong> The blue hump is the glow that is really measured. The orange curve is the classical prediction. Shaded areas are the totals up to the dashed line. As the line moves right, the blue area stops growing, while the orange area grows faster and faster.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">Why is it called the ultraviolet catastrophe?</p>
+<p>Ultraviolet means beyond violet, past the high-frequency end of visible light. The name points at the high-frequency end, where the total runs away. The law already fails much lower, in the infrared for a 300 K box and in the visible for the Sun.</p>
+</aside>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">The measured curve also rises like f² at first. Isn't that the same as the classical law?</p>
+<p>At low frequency, yes. Every wave there holds almost exactly kT, so both curves rise together like f². The difference appears higher up, where real waves hold less and less while the classical law keeps giving each one the full kT.</p>
+</aside>
+<div class="pager"><a class="btn slab" href="concepts-14.html">Lesson 11: Why classical physics gives every wave kT</a><a class="btn go slab" href="concepts-16.html">A catastrophe that arrived late <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+<script src="../../theme/scenes/drawing.js?v=79687939"></script>
+<script src="../../theme/drawings/blackbody/kit.js?v=7ba28200"></script>
+<script src="../../theme/drawings/blackbody/l12.js?v=16fa9467"></script>
+</body>
+</html>

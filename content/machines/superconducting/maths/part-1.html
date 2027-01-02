@@ -19,7 +19,7 @@ drawings: superconducting/kit superconducting/l1
 <div class="slip odd" id="r-2"><span>typical heat kick ≈ <i>kT</i></span><b>(2)</b></div>
 <p class="chk"><b>Check with numbers.</b> At 300 K, kT = 1.381 × 10⁻²³ × 300 = 4.14 × 10⁻²¹ J. At 0.01 K it is 300 ÷ 0.01 = 30,000 times smaller, 1.38 × 10⁻²⁵ J.</p>
 <h2>Step 3 · A qubit is two rungs, a step hf apart</h2>
-<p>A qubit is a tiny electrical circuit with a ladder of energies, and we use its bottom two rungs. The bottom rung means 0 and the next rung means 1. To climb from 0 to 1 the qubit must take in one packet of energy hf, where f is the qubit's frequency and h is Planck's constant, h = 6.626 × 10⁻³⁴ J·s (doc 1, Lesson 13). A frequency counts wiggles per second. One gigahertz, 1 GHz, is a billion wiggles per second, 10⁹ Hz.</p>
+<p>A qubit is a tiny electrical circuit with a ladder of energies, and we use its bottom two rungs. The bottom rung means 0 and the next rung means 1. To climb from 0 to 1 the qubit must take in one packet of energy hf, where f is the qubit's frequency and h is Planck's constant, h = 6.626 × 10⁻³⁴ J·s (<a href="../../quantum-mechanics/part-1-the-road-to-quantum-mechanics/concepts-17.html">doc 1, Lesson 13</a>). A frequency counts wiggles per second. One gigahertz, 1 GHz, is a billion wiggles per second, 10⁹ Hz.</p>
 <div class="slip" id="r-3"><span>step = <i>hf</i></span><b>(3)</b></div>
 <p class="chk"><b>Check with numbers.</b> A 5 GHz qubit has f = 5 × 10⁹ Hz, so hf = 6.626 × 10⁻³⁴ × 5 × 10⁹. The front numbers give 6.626 × 5 = 33.13 and the powers give 10⁻³⁴⁺⁹ = 10⁻²⁵, so hf = 33.13 × 10⁻²⁵ = 3.31 × 10⁻²⁴ J.</p>
 <h2>Step 4 · Compare the kick with the step</h2>
@@ -28,7 +28,7 @@ drawings: superconducting/kit superconducting/l1
 <p class="chk"><b>Check with numbers.</b> For 5 GHz at 300 K, x = 3.31 × 10⁻²⁴ ÷ 4.14 × 10⁻²¹ = 0.0008. Turned upside down, 1 ÷ 0.0008 = 1,250, so each kick is about 1,250 times the step.</p>
 <h2 class="heads">Part B · Boltzmann's rule for the two rungs</h2>
 <h2>Step 5 · Recall Boltzmann's rule</h2>
-<p>Doc 1, Lesson 9 showed that heat shares out energy in a fixed way. In plain words, the chance of finding something in a state that costs an extra energy E falls by the factor e<sup>−E/kT</sup>. The sign ∝ means "goes up and down in step with", and e = 2.718… is the number from doc 1, Toolkit A5. A minus sign in the power means "one over", so e<sup>−E/kT</sup> = 1 ÷ e<sup>E/kT</sup>. We write P for a chance.</p>
+<p><a href="../../quantum-mechanics/part-1-the-road-to-quantum-mechanics/concepts-11.html">Doc 1, Lesson 9</a> showed that heat shares out energy in a fixed way. In plain words, the chance of finding something in a state that costs an extra energy E falls by the factor e<sup>−E/kT</sup>. The sign ∝ means "goes up and down in step with", and e = 2.718… is the number from doc 1, Toolkit A5. A minus sign in the power means "one over", so e<sup>−E/kT</sup> = 1 ÷ e<sup>E/kT</sup>. We write P for a chance.</p>
 <div class="slip" id="r-5"><span><i>P</i> ∝ e<sup>−<i>E</i>/<i>kT</i></sup></span><b>(5)</b></div>
 <p class="chk"><b>Check with numbers.</b> A state that costs one whole kick extra, E = kT, gets the factor e<sup>−1</sup> = 1 ÷ 2.718 = 0.37. It turns up about a third as often ✔</p>
 <h2>Step 6 · Write it for the two rungs</h2>
@@ -86,7 +86,7 @@ drawings: superconducting/kit superconducting/l1
 <p class="chk"><b>Check with numbers.</b> 1 ÷ 0.091 = 11, and 1 ÷ (3.8 × 10⁻¹¹) = 2.6 × 10¹⁰, which is 26 billion ✔</p>
 <h2 class="heads">Part E · Heat photons in the wires</h2>
 <h2>Step 13 · Microwaves in the wires carry heat too</h2>
-<p>The pulses that control the qubit travel down wires as microwaves, the same kind of waves a microwave oven uses. A warm wire is full of faint random microwaves too, a hiss made by its jiggling electrons, in the same way that a hot coal glows. Doc 1, Lesson 14 found the average energy held by a wave of frequency f at temperature T. The angle brackets ⟨ ⟩ mean "on average".</p>
+<p>The pulses that control the qubit travel down wires as microwaves, the same kind of waves a microwave oven uses. A warm wire is full of faint random microwaves too, a hiss made by its jiggling electrons, in the same way that a hot coal glows. <a href="../../quantum-mechanics/part-1-the-road-to-quantum-mechanics/concepts-18.html">Doc 1, Lesson 14</a> found the average energy held by a wave of frequency f at temperature T. The angle brackets ⟨ ⟩ mean "on average".</p>
 <div class="slip" id="r-12"><span>⟨<i>E</i>⟩ = <span class="fr"><span><i>hf</i></span><span>e<sup><i>hf</i>/<i>kT</i></sup> − 1</span></span></span><b>(12)</b></div>
 <p class="chk"><b>Check with numbers.</b> At 300 K, hf ÷ kT = 0.0008, so ⟨E⟩ = hf ÷ (1.0008 − 1) = hf ÷ 0.0008 = 1,250 × hf. A warm wire holds 1,250 steps' worth of energy at the qubit's frequency ✔</p>
 <h2>Step 14 · Count the photons</h2>

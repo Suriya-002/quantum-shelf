@@ -1,0 +1,187 @@
+---
+title: Chance and averages
+mark: A7
+stamp: Toolkit A7
+drawings: blackbody/kit blackbody/a7
+---
+
+<p class="lede">Heat shares out energy by chance. Lesson 9 finds the chance of each energy, and Lesson 10 averages the energy over all those chances. This lesson builds the four tools they use. Chances add up to 1, two things at once follow the "and" rule, averages are weighted by chance, and "proportional to" means a fixed number times.</p>
+<p class="label">The idea in plain words</p>
+<p>Toss a coin and you can't say how it will land. Toss it a thousand times, though, and almost exactly half the tosses come up heads. A chance is that kind of long-run fraction.</p>
+<p>Once we know how often each result turns up, we can find the average result, the same way a teacher finds the class average from a pile of marks. Atoms in a hot oven trade energy by chance, millions of times every second, so averages are how physics talks about them. Watch the die below. One roll tells you nothing, but thousands of rolls settle into a pattern you can predict.</p>
+<figure data-drawing="fig-A7-m" id="fig-A7-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 280" role="img" aria-label="A die is rolled again and again. A bar chart shows the fraction of rolls for each face, settling near one sixth each. A second chart shows the running average of all the rolls settling near 3.5.">
+        <g id="A7m-g"></g>
+      </svg><div class="ctrl">
+<span class="grp"><button aria-pressed="false" id="A7m-b0" type="button">Slow</button><button aria-pressed="true" id="A7m-b1" type="button">Fast</button></span>
+<button id="A7m-reset" type="button">Start over</button>
+</div><div class="live"><b id="A7m-r1"></b> <span id="A7m-r2"></span> </div>
+<ol class="script" hidden><li>A die is rolled again and again. <b>No rolls yet.</b> Each face should come up about 1/6 of the time, and the average should head for 3.5.</li><li>Early on the bars jump around and the average swings wildly. <b>After 12 rolls, the six faces came up 0, 3, 3, 3, 3, 0 times.</b> Running average 3.50. Still jumping around, because there are only a few rolls.</li><li><b>After 600 rolls, the six faces came up 107, 85, 107, 101, 117, 83 times.</b> Running average 3.48. Each face is close to 1/6 = 0.167 of the rolls, and the average is close to 3.5.</li><li>After a few hundred rolls every bar sits close to the 1/6 line and the average hugs 3.5. <b>After 3,000 rolls, the six faces came up 523, 509, 446, 507, 536, 479 times.</b> Running average 3.49. Each face is close to 1/6 = 0.167 of the rolls, and the average is close to 3.5.</li></ol>
+<figcaption><strong>What to watch.</strong> Early on the bars jump around and the average swings wildly. After a few hundred rolls every bar sits close to the 1/6 line and the average hugs 3.5. Press Slow to see single rolls, and Start over to try again.</figcaption></figure>
+<p class="label">You need first</p>
+<p>Only school maths, meaning fractions, adding and multiplying.</p>
+<h2 class="heads">Deriving the rules of chance and the weighted average</h2>
+<p class="label">By the end you can show</p>
+<div class="slip odd big"><span>⟨<i>x</i>⟩ = <i>x</i><sub>1</sub><i>P</i><sub>1</sub> + <i>x</i><sub>2</sub><i>P</i><sub>2</sub> + <i>x</i><sub>3</sub><i>P</i><sub>3</sub> + …</span></div>
+<div class="slip"><span><i>P</i>(<i>A</i> and <i>B</i>) = <i>P</i>(<i>A</i>) × <i>P</i>(<i>B</i>)&nbsp;&nbsp;&nbsp; and &nbsp;&nbsp;&nbsp;<i>P</i><sub>1</sub> + <i>P</i><sub>2</sub> + <i>P</i><sub>3</sub> + … = 1</span></div>
+<p class="label">On the board</p>
+<p>We start from counting and from the ordinary average, total ÷ count. Every step makes one small move.</p>
+<h2 class="heads">Part A · What is a chance?</h2>
+<h2>Step 1 · Count the ways</h2>
+<p>A fair die has 6 faces, and each is just as likely as the others. Only 1 of the 6 faces is a four, so the chance of a four is 1 out of 6. We write chance with the letter P, for probability.</p>
+<div class="slip" id="r-1"><span><i>P</i> = <span class="fr"><span>number of ways it can happen</span><span>number of equally likely ways</span></span></span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> An even number can happen 3 ways (2, 4 or 6), so its chance is 3/6 = 1/2.</p>
+<h2>Step 2 · A chance is a long-run fraction</h2>
+<p>Roll the die 6,000 times and about 1,000 of the rolls are fours. The fraction of rolls that gave a four creeps toward 1/6 as the number of rolls grows. The animation above shows this happening.</p>
+<div class="slip odd" id="r-2"><span><i>P</i> ≈ <span class="fr"><span>number of times it happened</span><span>number of tries</span></span>&nbsp;&nbsp; (for many tries)</span><b>(2)</b></div>
+<h2>Step 3 · All the chances add up to 1</h2>
+<p>Every roll gives some face, so the counts of ones, twos, threes, fours, fives and sixes add up to the total number of rolls. Divide both sides by the number of rolls. Each count turns into a fraction, and the total turns into 1. Write P₁ for the chance of result 1, P₂ for the chance of result 2, and so on.</p>
+<div class="slip" id="r-3"><span><i>P</i><sub>1</sub> + <i>P</i><sub>2</sub> + <i>P</i><sub>3</sub> + … = 1</span><b>(3)</b></div>
+<p class="chk"><b>Check with numbers.</b> For a die, 1/6 + 1/6 + 1/6 + 1/6 + 1/6 + 1/6 = 6/6 = 1.</p>
+<h2 class="heads">Part B · Averages</h2>
+<h2>Step 4 · The plain average</h2>
+<p>Ten students write a test marked out of 10. Their marks are 6, 8, 8, 9, 6, 8, 10, 8, 9 and 8. The plain average is the total divided by how many there are.</p>
+<div class="slip odd" id="r-4"><span>average = <span class="fr"><span>6 + 8 + 8 + 9 + 6 + 8 + 10 + 8 + 9 + 8</span><span>10</span></span> = <span class="fr"><span>80</span><span>10</span></span> = 8</span><b>(4)</b></div>
+<h2>Step 5 · Group the equal marks</h2>
+<p>Adding 8 five times is the same as 8 × 5. So sort the marks into piles first. There are two 6s, five 8s, two 9s and one 10.</p>
+<div class="slip" id="r-5"><span>average = <span class="fr"><span>6 × 2 + 8 × 5 + 9 × 2 + 10 × 1</span><span>10</span></span></span><b>(5)</b></div>
+<figure data-drawing="fig-A7-s5" id="fig-A7-s5"><p class="fig-tag">Picture for steps 5 and 6</p>
+<svg viewBox="0 0 680 262" role="img" aria-label="Ten tokens with marks slide into piles over a number line from 5 to 10. The piles are labeled 6 times 2, 8 times 5, 9 times 2 and 10 times 1, then with the fractions of the class, and a balance point appears under 8."><g id="A7s5-g"></g></svg><div class="live"><b id="A7s5-r1"></b> <span id="A7s5-r2"></span> </div>
+<ol class="script" hidden><li><b>Ten students’ marks.</b> Plain average = (6 + 8 + 8 + 9 + 6 + 8 + 10 + 8 + 9 + 8) ÷ 10 = 80 ÷ 10 = 8.</li><li><b>Sort the equal marks into piles.</b> Two 6s, five 8s, two 9s and one 10.</li><li><b>Total = 6 × 2 + 8 × 5 + 9 × 2 + 10 × 1 = 80.</b> Adding 8 five times is the same as 8 × 5, so the piles give the same total.</li><li><b>Average = 6 × 2/10 + 8 × 5/10 + 9 × 2/10 + 10 × 1/10 = 8.</b> Each mark counts as much as the fraction of the class that got it. The piles balance at 8.</li></ol>
+</figure>
+<h2>Step 6 · Split the division into pieces</h2>
+<p>Dividing the whole top by 10 is the same as dividing each piece by 10. So each mark gets multiplied by a fraction.</p>
+<div class="slip odd"><span>average = 6 × <span class="fr"><span>2</span><span>10</span></span> + 8 × <span class="fr"><span>5</span><span>10</span></span> + 9 × <span class="fr"><span>2</span><span>10</span></span> + 10 × <span class="fr"><span>1</span><span>10</span></span></span></div>
+<p>Look at those fractions. 2/10 is the fraction of the class that got a 6, which is the chance that a student picked at random got a 6. The same holds for 5/10, 2/10 and 1/10. So each mark counts as much as its chance. We write the average of x as ⟨x⟩, with angle brackets that mean "the average of". The big Greek letter Σ (sigma, the Greek S, for sum) means "add up one term for every possible value". Here x₁ = 6, x₂ = 8, x₃ = 9 and x₄ = 10, with chances P₁ = 2/10, P₂ = 5/10, P₃ = 2/10 and P₄ = 1/10.</p>
+<div class="slip" id="r-6"><span>⟨<i>x</i>⟩ = <i>x</i><sub>1</sub><i>P</i><sub>1</sub> + <i>x</i><sub>2</sub><i>P</i><sub>2</sub> + <i>x</i><sub>3</sub><i>P</i><sub>3</sub> + … = <span class="op"><span class="s">Σ</span></span><i>x</i><sub><i>i</i></sub><i>P</i><sub><i>i</i></sub></span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> 6 × 0.2 + 8 × 0.5 + 9 × 0.2 + 10 × 0.1 = 1.2 + 4 + 1.8 + 1 = 8, the same as the plain average. This is called the weighted average, because each value is weighted by its chance.</p>
+<h2 class="heads">Part C · Two things at once</h2>
+<h2>Step 7 · The "and" rule</h2>
+<p>Toss a coin and roll a die together. The coin can land 2 ways and the die 6 ways, and each coin way can pair with each die way. That makes 2 × 6 = 12 equally likely pairs. Only 1 pair is heads with a six, so its chance is 1/12. And 1/12 is exactly 1/2 × 1/6.</p>
+<figure data-drawing="fig-A7-s7" id="fig-A7-s7"><p class="fig-tag">Picture for step 7</p>
+<svg viewBox="0 0 680 262" role="img" aria-label="A grid of 12 cells pairs heads or tails with the die faces 1 to 6. The heads row is half the grid, the six column is a sixth of it, and the single cell where they cross is one twelfth."><g id="A7s7-g"></g></svg><div class="live"><b id="A7s7-r1"></b> <span id="A7s7-r2"></span> </div>
+<ol class="script" hidden><li><b>A coin and a die together give 2 × 6 = 12 pairs.</b> Each pair is just as likely as any other.</li><li><b>Heads is 6 of the 12 pairs, so P(heads) = 1/2.</b> The heads row is half of the grid.</li><li><b>A six is 2 of the 12 pairs, so P(six) = 1/6.</b> The six column is one sixth of the grid.</li><li><b>Heads and six is 1 pair out of 12, so its chance is 1/12.</b> And 1/2 × 1/6 = 1/12. When two things don’t affect each other, their chances multiply.</li></ol>
+</figure>
+<p>The same counting works for any two things that don't affect each other. The ways for "A and B" are (ways for A) × (ways for B), and all the ways are (all ways for A) × (all ways for B). Dividing, the chance splits into two chances multiplied.</p>
+<div class="slip odd" id="r-7"><span><i>P</i>(<i>A</i> and <i>B</i>) = <span class="fr"><span>ways for <i>A</i> × ways for <i>B</i></span><span>all ways for <i>A</i> × all ways for <i>B</i></span></span> = <i>P</i>(<i>A</i>) × <i>P</i>(<i>B</i>)</span><b>(7)</b></div>
+<p>Two things that don't affect each other are called independent. The rule only works for them.</p>
+<h2 class="heads">Part D · "Proportional to"</h2>
+<h2>Step 8 · What ∝ means</h2>
+<p>Sometimes we only know how likely things are compared with each other. Say a small thing can have energy 0, 1 or 2 joules (the joule, J, is the unit of energy), and each step down in energy is twice as likely as the step above. Then the chances are in the ratio 4 : 2 : 1. We say the chances are proportional to 4, 2 and 1, written P ∝ 4, 2, 1. The sign ∝ means "equals some fixed number C times".</p>
+<div class="slip" id="r-8"><span><i>P</i><sub>1</sub> = 4<i>C</i>,&nbsp;&nbsp; <i>P</i><sub>2</sub> = 2<i>C</i>,&nbsp;&nbsp; <i>P</i><sub>3</sub> = 1<i>C</i></span><b>(8)</b></div>
+<h2>Step 9 · Find C from "the chances add to 1"</h2>
+<p>Put (8) into (3). The chances must add to 1, so 4C + 2C + C = 1. That is 7C = 1. Divide both sides by 7.</p>
+<div class="slip odd" id="r-9"><span><i>C</i> = <span class="fr"><span>1</span><span>7</span></span>,&nbsp;&nbsp; so &nbsp;&nbsp;<i>P</i> = <span class="fr"><span>4</span><span>7</span></span>, <span class="fr"><span>2</span><span>7</span></span>, <span class="fr"><span>1</span><span>7</span></span></span><b>(9)</b></div>
+<p>The same works for any weights w. The fixed number is 1 divided by the sum of all the weights.</p>
+<div class="slip" id="r-10"><span><i>P</i> = <i>C</i> × <i>w</i>,&nbsp;&nbsp; where &nbsp;<i>C</i> = <span class="fr"><span>1</span><span><i>w</i><sub>1</sub> + <i>w</i><sub>2</sub> + <i>w</i><sub>3</sub> + …</span></span></span><b>(10)</b></div>
+<figure data-drawing="fig-A7-s9" id="fig-A7-s9"><p class="fig-tag">Picture for step 9</p>
+<svg viewBox="0 0 680 262" role="img" aria-label="Three bars with weights 4, 2 and 1 stack into a column of 7. Dividing every piece by 7 turns the column into exactly 1, and the bars become the chances 4/7, 2/7 and 1/7."><g id="A7s9-g"></g></svg><div class="live"><b id="A7s9-r1"></b> <span id="A7s9-r2"></span> </div>
+<ol class="script" hidden><li><b>Weights 4, 2 and 1 for the energies 0, 1 and 2 J.</b> They give the ratio of the chances, but they add up to 7, not 1.</li><li><b>Stack the weights, and they make 4 + 2 + 1 = 7.</b> Chances must stack up to exactly 1.</li><li><b>Divide every piece by 7.</b> Now the stack is 4/7 + 2/7 + 1/7 = 7/7 = 1, so C = 1/7.</li><li><b>The chances are 4/7, 2/7 and 1/7.</b> In decimals 0.571, 0.286 and 0.143, still in the ratio 4 : 2 : 1.</li></ol>
+</figure>
+<p class="hence">Hence derived ✔</p>
+<aside class="result">
+<p class="label">Result</p>
+<div class="slip odd big"><span><i>P</i> = <span class="fr"><span>ways it happens</span><span>all equally likely ways</span></span>,&nbsp;&nbsp; <i>P</i><sub>1</sub> + <i>P</i><sub>2</sub> + … = 1</span></div>
+<div class="slip big"><span><i>P</i>(<i>A</i> and <i>B</i>) = <i>P</i>(<i>A</i>) × <i>P</i>(<i>B</i>)</span></div>
+<div class="slip odd big"><span>⟨<i>x</i>⟩ = <span class="op"><span class="s">Σ</span></span><i>x</i><sub><i>i</i></sub><i>P</i><sub><i>i</i></sub>,&nbsp;&nbsp; <i>P</i> = <i>C</i> × <i>w</i> with <i>C</i> = <span class="fr"><span>1</span><span><i>w</i><sub>1</sub> + <i>w</i><sub>2</sub> + …</span></span></span></div>
+<p>The "and" rule is for independent things only, ones that don't affect each other.</p>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td><i>P</i></td><td>chance, also called probability, a number from 0 to 1</td><td>none</td></tr>
+<tr><td><i>x</i><sub><i>i</i></sub></td><td>one of the possible values (a mark, a score, an energy)</td><td>same as x</td></tr>
+<tr><td>⟨<i>x</i>⟩</td><td>the average of x</td><td>same as x</td></tr>
+<tr><td>Σ</td><td>add up one term for every possible value</td><td>none</td></tr>
+<tr><td>∝</td><td>proportional to, meaning a fixed number C times</td><td>none</td></tr>
+<tr><td><i>w</i></td><td>weights that give the chances compared with each other</td><td>none</td></tr>
+</tbody>
+</table></div>
+</aside>
+<h2 class="heads">Worked examples</h2>
+<h2>Worked example 1 · The average score of a die</h2>
+<p class="given"><span class="gk">Given</span> a fair die with faces 1 to 6. <span class="gk">Find</span> the average score per roll.</p>
+<figure data-drawing="fig-A7-e1" id="fig-A7-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 262" role="img" aria-label="Six die faces stand over a number line from 1 to 6, each with an equal chance bar of one sixth. The pieces 1/6 to 6/6 add to 21 sixths, and a balance point appears at 3.5."><g id="A7e1-g"></g></svg><div class="live"><b id="A7e1-r1"></b> <span id="A7e1-r2"></span> </div>
+<ol class="script" hidden><li><b>A fair die has six faces.</b> Each face is equally likely. What is the average score?</li><li><b>Each face has chance 1/6.</b> Six equal chances, and 6 × 1/6 = 1.</li><li><b>Each score times its chance.</b> 1 × 1/6, 2 × 1/6, 3 × 1/6, 4 × 1/6, 5 × 1/6 and 6 × 1/6, all added up.</li><li><b>Take out the 1/6, giving (1 + 2 + 3 + 4 + 5 + 6) × 1/6 = 21 × 1/6.</b> The six scores add up to 21.</li><li><b>21 ÷ 6 = 3.5</b> Six equal bars balance exactly halfway, at 3.5.</li></ol>
+</figure>
+<ol class="work" id="A7-ex1-w">
+<li>Each of the 6 faces has chance P = 1/6, and the six chances add to 1.</li>
+<li>Use (6) and add up each score times its chance, ⟨x⟩ = 1 × 1/6 + 2 × 1/6 + 3 × 1/6 + 4 × 1/6 + 5 × 1/6 + 6 × 1/6.</li>
+<li>Take out the common 1/6, so ⟨x⟩ = (1 + 2 + 3 + 4 + 5 + 6) × 1/6 = 21 × 1/6.</li>
+<li>21 ÷ 6 = 3.5.</li>
+</ol>
+<p class="answer"><b>Answer</b> 3.5. No single roll ever shows 3.5, but over many rolls the scores average out to 3.5, the balance point of six equal bars.</p>
+<h2>Worked example 2 · Chances in the ratio 4 : 2 : 1</h2>
+<p class="given"><span class="gk">Given</span> a small thing whose energy can be 0, 1 or 2 J, with chances proportional to 4, 2 and 1. <span class="gk">Find</span> the three chances and the average energy.</p>
+<figure data-drawing="fig-A7-e2" id="fig-A7-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 262" role="img" aria-label="An energy ladder with rungs at 0, 1 and 2 joules has a chance bar beside each rung. The weights 4, 2 and 1 become the chances 4/7, 2/7 and 1/7, and the average energy appears as a line at 0.571 joules."><g id="A7e2-g"></g></svg><div class="live"><b id="A7e2-r1"></b> <span id="A7e2-r2"></span> </div>
+<ol class="script" hidden><li><b>Energies 0, 1 and 2 J, with chances in the ratio 4 : 2 : 1.</b> Find the chances and the average energy.</li><li><b>The chances are 4C, 2C and C.</b> Proportional means a fixed number C times.</li><li><b>4C + 2C + C = 7C = 1, so C = 1/7.</b> The chances must add up to 1.</li><li><b>The chances are 4/7, 2/7 and 1/7.</b> That’s 0.571, 0.286 and 0.143, and they stack up to exactly 1.</li><li><b>⟨E⟩ = 0 × 4/7 + 1 × 2/7 + 2 × 1/7 = 4/7 J</b> Each energy times its chance, all added up.</li><li><b>4/7 = 0.571 J</b> The average sits below the middle energy 1 J, because 0 J is the most likely.</li></ol>
+</figure>
+<ol class="work" id="A7-ex2-w">
+<li>Proportional means a fixed number C times, so the chances are 4C, 2C and C.</li>
+<li>The chances add to 1, so 4C + 2C + C = 7C = 1, and C = 1/7.</li>
+<li>So the chances are 4/7, 2/7 and 1/7, which are 0.571, 0.286 and 0.143.</li>
+<li>The average energy by (6) is ⟨E⟩ = 0 × 4/7 + 1 × 2/7 + 2 × 1/7 = 0 + 2/7 + 2/7 = 4/7 J.</li>
+<li>4/7 = 0.571 J.</li>
+</ol>
+<p class="answer"><b>Answer</b> The chances are 4/7, 2/7 and 1/7, and the average energy is 4/7 J ≈ 0.571 J. It sits below the middle energy 1 J, because 0 J is the most likely energy. Lesson 10 uses exactly this pattern with an endless ladder.</p>
+<h2>Worked example 3 · Two coins and a die</h2>
+<p class="given"><span class="gk">Given</span> two coins and one die, all thrown together. <span class="gk">Find</span> the chance of two heads and a six.</p>
+<figure data-drawing="fig-A7-e3" id="fig-A7-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 262" role="img" aria-label="A grid of 24 cells pairs the four coin results with the six die faces. Heads on the first coin keeps half the grid, heads on the second keeps half of that, and a six keeps one sixth of that, leaving a single cell, one twenty-fourth."><g id="A7e3-g"></g></svg><div class="live"><b id="A7e3-r1"></b> <span id="A7e3-r2"></span> </div>
+<ol class="script" hidden><li><b>Two coins and a die, thrown together.</b> Find the chance of heads, heads and a six.</li><li><b>Heads is 1/2 on each coin, and a six is 1/6.</b> None of the three affects the others.</li><li><b>Multiply, 1/2 × 1/2 × 1/6.</b> Heads on the first coin keeps half the grid, heads on the second keeps half of that, and a six keeps a sixth of that.</li><li><b>1/2 × 1/2 × 1/6 = 1/24</b> About 0.042, a little over 4 in every 100 throws.</li><li><b>Check by counting, 2 × 2 × 6 = 24 results.</b> Only heads, heads, six works, so the chance is 1/24 ✔</li></ol>
+</figure>
+<ol class="work" id="A7-ex3-w">
+<li>Heads has chance 1/2 on the first coin and 1/2 on the second, and a six has chance 1/6.</li>
+<li>None of the three affects the others, so use the "and" rule (7) twice and multiply, 1/2 × 1/2 × 1/6.</li>
+<li>1/2 × 1/2 × 1/6 = 1/24, which is about 0.042.</li>
+<li>Check by counting all the results. There are 2 × 2 × 6 = 24 equally likely ones, and only heads, heads, six works. So 1/24 ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> 1/24 ≈ 0.042, a little over 4 in every 100 throws.</p>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">How can the average of a die be 3.5 when no face shows 3.5?</p>
+<p>An average doesn't have to be a value you can actually get. Think of the bar chart as a see-saw with weights on it. The average is the point where it balances. For six equal bars at 1 to 6, that point is exactly halfway, at 3.5. In the same way, Lesson 10's average energy usually falls between two rungs of the energy ladder.</p>
+</aside>
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>A bag holds 3 red marbles and 5 blue marbles. You pick one without looking. What is the chance it is red?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>There are 3 + 5 = 8 marbles, all equally likely.</li><li>3 of them are red, so by (1), P = 3/8.</li></ol><p><span class="gk">Answer</span> 3/8 = 0.375.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>A spinner has 4 equal parts marked 1, 2, 3 and 4. What is its average score?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Each part has chance 1/4.</li><li>⟨x⟩ = 1 × 1/4 + 2 × 1/4 + 3 × 1/4 + 4 × 1/4 = (1 + 2 + 3 + 4) × 1/4 = 10 ÷ 4.</li></ol><p><span class="gk">Answer</span> 2.5.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>In a class of 10, five students scored 6, three scored 8 and two scored 10. Find the class average as a weighted average.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>The chances (fractions of the class) are 5/10 = 0.5, 3/10 = 0.3 and 2/10 = 0.2. They add to 1 ✔</li><li>⟨x⟩ = 6 × 0.5 + 8 × 0.3 + 10 × 0.2 = 3 + 2.4 + 2 = 7.4.</li><li>Check with the plain average, (5 × 6 + 3 × 8 + 2 × 10) ÷ 10 = (30 + 24 + 20) ÷ 10 = 74 ÷ 10 = 7.4 ✔</li></ol><p><span class="gk">Answer</span> 7.4.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A small thing can have energy 0, 1 or 2 J, with chances proportional to 9, 3 and 1. Find the chances and the average energy.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>The chances are 9C, 3C and C, and they add to 1, so 13C = 1 and C = 1/13.</li><li>So the chances are 9/13 = 0.692, 3/13 = 0.231 and 1/13 = 0.077.</li><li>⟨E⟩ = 0 × 9/13 + 1 × 3/13 + 2 × 1/13 = 5/13 J.</li></ol><p><span class="gk">Answer</span> 9/13, 3/13 and 1/13, and ⟨E⟩ = 5/13 J ≈ 0.385 J.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>You roll two dice. Find the chance that neither shows a six, and then the chance that at least one shows a six.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>One die shows no six with chance 5/6.</li><li>The two dice don't affect each other, so by the "and" rule, neither shows a six with chance 5/6 × 5/6 = 25/36.</li><li>Either neither die shows a six, or at least one does. These two chances add to 1, so at least one six has chance 1 − 25/36 = 11/36.</li></ol><p><span class="gk">Answer</span> 25/36 ≈ 0.694 for no six, and 11/36 ≈ 0.306 for at least one six.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>A bag holds one red and one blue marble. You take one out, keep it, then take the other. Is the chance of "red first, then blue" equal to 1/2 × 1/2?
+        </p>
+<details><summary class="tag">Show solution</summary><p>No. Red first has chance 1/2. But once the red marble is out, the second pick is certain to be blue, chance 1, not 1/2. So the chance is 1/2 × 1 = 1/2. The second pick depends on the first, so the two picks are not independent, and the "and" rule with 1/2 × 1/2 doesn't apply.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>A chance is (ways it happens) ÷ (all equally likely ways), and all the chances add to 1.</li>
+<li>For two things that don't affect each other, multiply the chances.</li>
+<li>The average is each value times its chance, all added up, ⟨x⟩ = Σ xᵢPᵢ.</li>
+<li>P ∝ w means P = C × w, and C = 1 ÷ (the sum of all the weights).</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Multiplying the chances of things that do affect each other, like two marbles taken out one after the other.</li>
+<li>Averaging with weights that don't add to 1. Always divide by the sum of the weights first.</li>
+<li>Adding chances for "A and B". For things that don't affect each other, "and" means multiply.</li>
+</ul>
+</aside>

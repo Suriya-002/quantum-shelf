@@ -1,0 +1,47 @@
+---
+title: The Stefan–Boltzmann law, the total glow
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Find the total energy of the light in each m³ of a box at 1,000 K.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>U = aT⁴ = 7.566 × 10⁻¹⁶ × 1,000⁴.</li><li>1,000⁴ = (10³)⁴ = 10¹².</li><li>U = 7.566 × 10⁻¹⁶ × 10¹² = 7.566 × 10⁻⁴ J/m³.</li></ol><p><span class="gk">Answer</span> 7.57 × 10⁻⁴ J in each m³, less than a thousandth of a joule.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>A furnace's peephole is at 1,500 K. How much power comes out of each m² of the hole?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>1,500⁴ = 5.0625 × 10¹² K⁴.</li><li>σT⁴ = 5.670 × 10⁻⁸ × 5.0625 × 10¹² = 2.870 × 10⁵ W/m².</li></ol><p><span class="gk">Answer</span> 2.87 × 10⁵ W per m², which is 287 kW per m².</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>How many times more power per m² does a lamp filament at 3,000 K give out than a stove ring at 1,000 K?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Power per m² is σT⁴, so the ratio is (3,000 ÷ 1,000)⁴.</li><li>3⁴ = 3 × 3 × 3 × 3 = 81. The σ cancels, so we don't even need its value.</li></ol><p><span class="gk">Answer</span> 81 times as much.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>A furnace at 2,000 K has a peephole of area 1 cm². How much power shines out of it?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>2,000⁴ = 1.6 × 10¹³ K⁴, so σT⁴ = 5.670 × 10⁻⁸ × 1.6 × 10¹³ = 9.07 × 10⁵ W/m².</li><li>1 cm² = (0.01 m)² = 1 × 10⁻⁴ m².</li><li>Power = 9.07 × 10⁵ × 10⁻⁴ = 90.7 W.</li></ol><p><span class="gk">Answer</span> About 91 W, like a bright old light bulb.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>At what temperature does a blackbody give out 1,000 W from each m²?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>σT⁴ = 1,000, so T⁴ = 1,000 ÷ (5.670 × 10⁻⁸) = 1.764 × 10¹⁰.</li><li>The fourth root is the square root of the square root. √(1.764 × 10¹⁰) = 1.328 × 10⁵.</li><li>√(1.328 × 10⁵) = 364.4.</li></ol><p><span class="gk">Answer</span> About 364 K, which is 91 °C.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>The area ∫ x³ ÷ (eˣ − 1) dx has no T in it. Why does that alone tell us the total glow grows as T⁴, before we know the area is 6.494?
+        </p>
+<details><summary class="tag">Show solution</summary><p>Changing the ruler from hertz to x pulled every bit of the temperature out to the front as T⁴. What stayed behind is a fixed number that is the same at every temperature. So the total is always (fixed number) × T⁴, whatever that fixed number is. Finding it is 6.494 only tells us the size of the constant in front.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>The total energy is the area under Planck's curve, and changing the ruler to x pulls out T⁴.</li>
+<li>The area that is left is the pure number π⁴ ÷ 15 = 6.494.</li>
+<li>U = aT⁴ with a = 7.566 × 10⁻¹⁶ J/(m³·K⁴).</li>
+<li>A hole lets out U × c ÷ 4 per second from each m², so σ = ac ÷ 4 = 5.670 × 10⁻⁸ W/(m²·K⁴).</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Forgetting the fourth power. Doubling T gives 16 times the glow, not 2 times.</li>
+<li>Using c in place of c ÷ 4 for the light leaving a hole.</li>
+<li>Using degrees Celsius. T must be in kelvin, so add 273 first.</li>
+</ul>
+</aside>

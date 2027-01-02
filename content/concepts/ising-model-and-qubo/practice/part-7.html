@@ -1,0 +1,48 @@
+---
+title: Turning Ising into QUBO, and back
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Turn the spins (+1, −1, −1, +1) into bits, and the bits 0110 into spins.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Use (2), x = (s + 1) ÷ 2. +1 gives 1 and −1 gives 0, so the bits are 1001.</li><li>Use (1), s = 2x − 1. 0 gives −1 and 1 gives +1, so the spins are (−1, +1, +1, −1).</li></ol><p><span class="gk">Answer</span> 1001, and (−1, +1, +1, −1).</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>One spin in a field h = 2, so E = −2s. Write it as a QUBO with its C, and check both arrangements.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>There are no pairs, so (10) gives Q<sub>11</sub> = −2h = −4 and (11) gives C = h = 2.</li><li>Up ↔ 1. E<sub>Ising</sub> = −2 × (+1) = −2, and E<sub>QUBO</sub> + C = −4 + 2 = −2 ✔</li><li>Down ↔ 0. E<sub>Ising</sub> = −2 × (−1) = +2, and E<sub>QUBO</sub> + C = 0 + 2 = 2 ✔</li></ol><p><span class="gk">Answer</span> Q<sub>11</sub> = −4 and C = 2.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Two spins with J<sub>12</sub> = −2, h<sub>1</sub> = 1 and h<sub>2</sub> = 0. Find the QUBO table and C, and check the arrangement ↓↑.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>(9) gives Q<sub>12</sub> = −4 × (−2) = 8.</li><li>(10) gives Q<sub>11</sub> = −2 × 1 + 2 × (−2) = −6 and Q<sub>22</sub> = 0 + 2 × (−2) = −4.</li><li>(11) gives C = (1 + 0) − (−2) = 3.</li><li>↓↑ ↔ 01. E<sub>Ising</sub> = −(−2)(−1)(+1) − 1 × (−1) − 0 = −2 + 1 = −1.</li><li>E<sub>QUBO</sub>(01) = Q<sub>22</sub> = −4, and −4 + 3 = −1 ✔</li></ol><p><span class="gk">Answer</span> Q<sub>11</sub> = −6, Q<sub>22</sub> = −4, Q<sub>12</sub> = 8 and C = 3.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Turn the QUBO with Q<sub>11</sub> = 3, Q<sub>22</sub> = −1 and Q<sub>12</sub> = −4 into the minus-sign Ising form, and check the bits 10.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>(16) gives J<sub>12</sub> = −(−4) ÷ 4 = 1.</li><li>(17) gives h<sub>1</sub> = −3 ÷ 2 − ¼ × (−4) = −1.5 + 1 = −0.5 and h<sub>2</sub> = −(−1) ÷ 2 + 1 = 0.5 + 1 = 1.5.</li><li>(18) gives C′ = ½ × (3 − 1) + ¼ × (−4) = 1 − 1 = 0.</li><li>Bits 10 ↔ ↑↓. E<sub>QUBO</sub> = Q<sub>11</sub> = 3.</li><li>E<sub>Ising</sub> = −1 × (+1)(−1) − (−0.5)(+1) − 1.5 × (−1) = 1 + 0.5 + 1.5 = 3, and 3 + C′ = 3 ✔</li></ol><p><span class="gk">Answer</span> J<sub>12</sub> = 1, h<sub>1</sub> = −0.5, h<sub>2</sub> = 1.5 and C′ = 0.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>A D-Wave-style problem in the plus-sign form has h′ = (0.5, −1) and J′<sub>12</sub> = 2. Convert it to a QUBO with (19) to (21), check all four arrangements, and then get the same table through the minus-sign route.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>(19) gives Q<sub>12</sub> = 4 × 2 = 8.</li><li>(20) gives Q<sub>11</sub> = 2 × 0.5 − 2 × 2 = −3 and Q<sub>22</sub> = 2 × (−1) − 2 × 2 = −6.</li><li>(21) gives C = 2 − (0.5 − 1) = 2.5.</li><li>↑↑ ↔ 11. E′ = 0.5 − 1 + 2 = 1.5, and E<sub>QUBO</sub> + C = (−3 − 6 + 8) + 2.5 = 1.5 ✔</li><li>↓↓ ↔ 00. E′ = −0.5 + 1 + 2 = 2.5, and 0 + 2.5 = 2.5 ✔</li><li>↑↓ ↔ 10. E′ = 0.5 + 1 − 2 = −0.5, and −3 + 2.5 = −0.5 ✔</li><li>↓↑ ↔ 01. E′ = −0.5 − 1 − 2 = −3.5, and −6 + 2.5 = −3.5 ✔, the lowest of the four.</li><li>Minus-sign route. J<sub>12</sub> = −2 and h = (−0.5, 1), so (9) gives Q<sub>12</sub> = 8, (10) gives Q<sub>11</sub> = 1 − 4 = −3 and Q<sub>22</sub> = −2 − 4 = −6, and (11) gives C = 0.5 − (−2) = 2.5. The same ✔</li></ol><p><span class="gk">Answer</span> Q<sub>11</sub> = −3, Q<sub>22</sub> = −6, Q<sub>12</sub> = 8 and C = 2.5. The lowest arrangement is ↓↑ ↔ 01, with E′ = −3.5.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Use (12) and (18) to show that C′ = −C for any model. Then say why adding C never changes which arrangement is best.
+        </p>
+<details><summary class="tag">Show solution</summary><p>(12) says E<sub>Ising</sub> = E<sub>QUBO</sub> + C, and (18) says E<sub>QUBO</sub> = E<sub>Ising</sub> + C′. Put the second into the first to get E<sub>Ising</sub> = E<sub>Ising</sub> + C′ + C. Take E<sub>Ising</sub> away from both sides, and 0 = C′ + C, so C′ = −C. Adding the same C to every arrangement moves all the energies up or down together, like lifting a whole staircase by one step. The lowest stair stays the lowest.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>Up ↔ 1 and down ↔ 0, so s = 2x − 1 and x = (s + 1) ÷ 2.</li>
+<li>Minus-sign Ising to QUBO gives Q<sub>ij</sub> = −4J<sub>ij</sub>, Q<sub>ii</sub> = −2h<sub>i</sub> + 2Σ<sub>j≠i</sub>J<sub>ij</sub> and C = Σh<sub>i</sub> − ΣJ<sub>ij</sub>.</li>
+<li>Each bit collects a 2J from every pair it belongs to, whether its partner's number is bigger or smaller.</li>
+<li>C shifts every energy by the same amount. The way back gives C′ = −C.</li>
+<li>In the plus-sign form the pair rule is Q<sub>ij</sub> = 4J′<sub>ij</sub>, which is what dimod uses.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Multiplying out (2x<sub>i</sub> − 1)(2x<sub>j</sub> − 1) and then forgetting the −J in front. It flips all four signs.</li>
+<li>Giving the 2J of a pair to only the first spin. Both spins of the pair get one.</li>
+<li>Using the minus-sign rules on numbers from D-Wave's plus-sign form. There, use (19) to (21), or first flip every J′ and h′.</li>
+</ul>
+</aside>

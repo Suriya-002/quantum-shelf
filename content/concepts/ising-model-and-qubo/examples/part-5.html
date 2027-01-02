@@ -1,0 +1,52 @@
+---
+title: The plus-sign form, as D-Wave writes it
+drawings: ising/kit ising/i5
+---
+
+<h2>Worked example 1 · One pair, worked out in both forms</h2>
+<p class="given"><span class="gk">Given</span> a pair of spins with J₁₂ = 2, h₁ = −1 and h₂ = 0 in the minus-sign form, in the state (+1, −1). <span class="gk">Find</span> E in the minus-sign form, then E′ in the plus-sign form, and check that they match.</p>
+<figure data-drawing="fig-I5-e1" id="fig-I5-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 280" role="img" aria-label="Spin 1 up and spin 2 down, joined by a bond. On the left a bar for the minus-sign form stacks a pair piece of 2 and a field piece of 1 to reach 3. On the right a bar for the plus-sign form stacks a field piece of 1 and a pair piece of 2, also reaching 3."><g id="I5e1-g"></g></svg><div class="live"><b id="I5e1-r1"></b> <span id="I5e1-r2"></span> </div>
+<ol class="script" hidden><li><b>Spin 1 is up and spin 2 is down, with J₁₂ = 2, h₁ = −1, h₂ = 0.</b> J₁₂ &gt; 0 wants the pair to agree, and h₁ &lt; 0 wants spin 1 down. This state goes against both.</li><li><b>Pair term, −(2)(+1)(−1) = +2.</b> The pair disagrees while J₁₂ &gt; 0 wants it to agree, so the bond costs +2 (orange dashes).</li><li><b>Field terms, −(−1)(+1) − (0)(−1) = +1.</b> Spin 1 points up while h₁ &lt; 0 pulls it down, so it costs +1. Spin 2 feels no field.</li><li><b>Minus-sign form, E = 2 + 1 = 3.</b> Stack the two pieces, 2 + 1 = 3.</li><li><b>Flip each number, J′₁₂ = −2, h′₁ = 1, h′₂ = 0.</b> Each primed number is the old number times −1.</li><li><b>Plus-sign form, E′ = 1 + 0 + 2 = 3.</b> Field piece (1)(+1) = 1, then pair piece (−2)(+1)(−1) = +2.</li><li><b>Both forms give 3 ✔</b> The pieces come in a different order, and each one is the same size, so the two bars are equally tall.</li></ol>
+</figure>
+<ol class="work" id="I5-ex1-w">
+<li>Pair term, −J₁₂s₁s₂ = −(2)(+1)(−1) = +2. The pair disagrees while J₁₂ &gt; 0 wants it to agree, so it costs +2.</li>
+<li>Field terms, −h₁s₁ − h₂s₂ = −(−1)(+1) − (0)(−1) = +1 + 0 = +1. Spin 1 points up while h₁ &lt; 0 pulls it down, so it costs +1.</li>
+<li>Add the parts, E = 2 + 1 = 3.</li>
+<li>Flip each number for the plus-sign form, J′₁₂ = −2, h′₁ = +1, h′₂ = 0.</li>
+<li>E′ = h′₁s₁ + h′₂s₂ + J′₁₂s₁s₂ = (1)(+1) + (0)(−1) + (−2)(+1)(−1) = 1 + 0 + 2 = 3.</li>
+<li>Both forms give 3 ✔ The pieces are written in a different order, and each piece is the same size.</li>
+</ol>
+<p class="answer"><b>Answer</b> E = E′ = 3. In both forms the pair part is +2 and the field part is +1.</p>
+<h2>Worked example 2 · Reading a problem written for D-Wave</h2>
+<p class="given"><span class="gk">Given</span> a problem typed into D-Wave's software in the plus-sign form, with h′₁ = −0.5, h′₂ = 0.25 and J′₁₂ = −1. <span class="gk">Find</span> the energy of all 4 states, the best state, and the same problem in the minus-sign form.</p>
+<figure data-drawing="fig-I5-e2" id="fig-I5-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 280" role="img" aria-label="On the left, the two spins of the current state. On the right, an energy ladder where each of the four states takes its place, up up at minus 1.25, up down at 0.25, down up at 1.75 and down down at minus 0.75. Up up is marked as the lowest."><g id="I5e2-g"></g></svg><div class="live"><b id="I5e2-r1"></b> <span id="I5e2-r2"></span> </div>
+<ol class="script" hidden><li><b>A D-Wave-style problem, h′₁ = −0.5, h′₂ = 0.25, J′₁₂ = −1.</b> D-Wave uses the plus-sign form, so each number’s own sign tells what it wants.</li><li><b>Read the signs.</b> Plus signs in front, so J′ &lt; 0 likes to agree and h′₁ &lt; 0 likes up. h′₂ &gt; 0 likes down a little.</li><li><b>↑↑ gives −0.5 + 0.25 − 1 = −1.25.</b> The pair agrees, which J′ likes, and spin 1 is up, which h′₁ likes. Only h′₂ is unhappy.</li><li><b>↑↓ gives −0.5 − 0.25 + 1 = 0.25.</b> Now the pair disagrees, so the pair term turns from −1 into +1.</li><li><b>↓↑ gives 0.5 + 0.25 + 1 = 1.75.</b> Everything goes against its wish, so this is the highest rung.</li><li><b>↓↓ gives 0.5 − 0.25 − 1 = −0.75.</b> The pair agrees again, and spin 1 points down against h′₁.</li><li><b>The lowest is ↑↑ at −1.25.</b> The pair agrees and spin 1 points up. Spin 2 gives up its small wish to point down.</li><li><b>The same problem in the minus-sign form.</b> Flip every number, J₁₂ = 1, h₁ = 0.5, h₂ = −0.25. Then E(↑↑) = −1 − 0.5 + 0.25 = −1.25 ✔</li></ol>
+</figure>
+<ol class="work" id="I5-ex2-w">
+<li>Read the signs. The form has plus signs in front, so J′₁₂ = −1 means the pair likes to agree. h′₁ = −0.5 means spin 1 likes up, and h′₂ = 0.25 means spin 2 likes down a little.</li>
+<li>↑↑ gives E′ = (−0.5)(+1) + (0.25)(+1) + (−1)(+1)(+1) = −0.5 + 0.25 − 1 = −1.25.</li>
+<li>↑↓ gives E′ = (−0.5)(+1) + (0.25)(−1) + (−1)(+1)(−1) = −0.5 − 0.25 + 1 = 0.25.</li>
+<li>↓↑ gives E′ = (−0.5)(−1) + (0.25)(+1) + (−1)(−1)(+1) = 0.5 + 0.25 + 1 = 1.75.</li>
+<li>↓↓ gives E′ = (−0.5)(−1) + (0.25)(−1) + (−1)(−1)(−1) = 0.5 − 0.25 − 1 = −0.75.</li>
+<li>The lowest is ↑↑ at −1.25. The pair agrees and spin 1 points up, and spin 2 gives up its small wish to point down.</li>
+<li>For the minus-sign form flip every number, J₁₂ = 1, h₁ = 0.5, h₂ = −0.25. Check ↑↑, E = −(1)(+1)(+1) − (0.5)(+1) − (−0.25)(+1) = −1 − 0.5 + 0.25 = −1.25 ✔</li>
+</ol>
+<p class="answer"><b>Answer</b> ↑↑ −1.25, ↑↓ 0.25, ↓↑ 1.75 and ↓↓ −0.75, so ↑↑ is best. In the minus-sign form the same problem is J₁₂ = 1 with h₁ = 0.5 and h₂ = −0.25.</p>
+<h2>Worked example 3 · The counting-twice trap, with numbers</h2>
+<p class="given"><span class="gk">Given</span> a book that writes E = −½ Σ<sub>i≠j</sub> J<sub>ij</sub>s<sub>i</sub>s<sub>j</sub> − Σ<sub>i</sub> h<sub>i</sub>s<sub>i</sub>, and the triangle from <a href="examples-3.html#example-2">Lesson I3, worked example 2</a>. It has J₁₂ = 2, J₁₃ = −1, J₂₃ = 1, h₁ = 0.5, h₂ = h₃ = 0, in the state (+1, −1, +1). <span class="gk">Find</span> E with the book's formula, check it against the i &lt; j form, and see what happens if the ½ is forgotten.</p>
+<figure data-drawing="fig-I5-e3" id="fig-I5-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 280" role="img" aria-label="A 3 by 3 grid with the spins up, down, up along the top and down the side. The six boxes off the diagonal fill in with minus 2, minus 2, minus 1, minus 1, minus 1, minus 1. A counter adds them to minus 8, halves it with the minus one half to plus 4, and checks it against the three boxes above the diagonal."><g id="I5e3-g"></g></svg><div class="live"><b id="I5e3-r1"></b> <span id="I5e3-r2"></span> </div>
+<ol class="script" hidden><li><b>The triangle of Lesson I3 in the state (+1, −1, +1).</b> The book adds over every i ≠ j and puts −½ in front.</li><li><b>List every i ≠ j, six boxes.</b> The diagonal boxes have i = j and are crossed out. The other six are the i ≠ j list.</li><li><b>Work out each box’s term, J times its two spins.</b> (1, 2) and (2, 1) give (2)(+1)(−1) = −2. The other four give −1 each.</li><li><b>Add all six, −8.</b> −2 − 2 − 1 − 1 − 1 − 1 = −8.</li><li><b>Multiply by −½, +4.</b> −½ × (−8) = +4, the pair part of the energy.</li><li><b>The i &lt; j form uses the 3 boxes above the diagonal.</b> Its sum is −2 − 1 − 1 = −4, and −(−4) = +4 ✔ The same pair part.</li><li><b>Add the field part, E = 3.5.</b> −h₁s₁ = −(0.5)(+1) = −0.5, so E = 4 − 0.5 = 3.5, as in Lesson I3.</li><li><b>Forgetting the ½ gives 7.5, which is wrong.</b> −(−8) − 0.5 = 7.5. Every pair was counted twice, so the ½ is needed.</li></ol>
+</figure>
+<ol class="work" id="I5-ex3-w">
+<li>List every i ≠ j. There are six, (1, 2), (2, 1), (1, 3), (3, 1), (2, 3), (3, 2).</li>
+<li>Work out J<sub>ij</sub>s<sub>i</sub>s<sub>j</sub> for each. (1, 2) and (2, 1) give (2)(+1)(−1) = −2. (1, 3) and (3, 1) give (−1)(+1)(+1) = −1. (2, 3) and (3, 2) give (1)(−1)(+1) = −1.</li>
+<li>Add all six, −2 − 2 − 1 − 1 − 1 − 1 = −8.</li>
+<li>Multiply by −½, so −½ × (−8) = +4.</li>
+<li>The i &lt; j form uses only (1, 2), (1, 3), (2, 3). Its sum is −2 − 1 − 1 = −4, and −(−4) = +4 ✔ the same.</li>
+<li>Add the field part, −h₁s₁ = −(0.5)(+1) = −0.5, so E = 4 − 0.5 = 3.5, as in Lesson I3.</li>
+<li>Forgetting the ½ gives −(−8) − 0.5 = 7.5, which is wrong, because every pair was counted twice.</li>
+</ol>
+<p class="answer"><b>Answer</b> E = 3.5 by both formulas, and the pair part is +4 in both. Without the ½ the pair part would be 8 and E would be 7.5, which is wrong.</p>

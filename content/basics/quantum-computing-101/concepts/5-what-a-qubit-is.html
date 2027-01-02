@@ -1,0 +1,47 @@
+---
+title: What a qubit is
+mark: 11
+stamp: Step 11 of 49
+group: Part 3 · One qubit
+before: Part 2 · <a href="tools.html">The maths you need, gently</a>
+room: qc101/fig-11
+---
+
+<div class="partline" id="part-3">
+<p class="eyebrow">Part 3 · One qubit</p>
+<h2>The qubit, and what reading it does</h2>
+<p class="lede">One qubit already shows most of what's strange about quantum computing: amplitudes instead of plain chances, a phase you can't see directly, and a measurement that changes what it measures. From here on every qubit is drawn as an arrow in a 3D sphere.</p>
+</div>
+<p class="core"><b class="label">Core idea</b>A qubit is anything with two basic quantum states, |0⟩ and |1⟩, that can also be in a superposition a|0⟩ + b|1⟩. Drawn in 3D, it's an arrow in a sphere: pointing up is 0, pointing down is 1, and every other direction is a superposition.</p>
+<div class="prose">
+<p>Many physical things can be qubits, as long as they have two states you can tell apart and control: the spin of an electron (up or down), the polarization of a photon (horizontal or vertical), the two lowest energy levels of a tiny superconducting circuit, or two energy levels of a single atom or ion.</p>
+<p>An ordinary bit is always 0 or 1. A qubit can be in a <strong>superposition</strong> a|0⟩ + b|1⟩, with amplitudes a and b. It's tempting to think the qubit is secretly 0 or 1 and you don't know which, like a coin under a cup. That picture is wrong. The superposition is a definite state of its own, and its amplitudes carry signs and phases that a hidden coin doesn't have. Those signs let amplitudes cancel each other out, which is the source of quantum speedups (<a href="concepts-23.html">step 29</a>).</p>
+<p>Reading the qubit gives 0 with chance |a|² and 1 with chance |b|². In the 3D picture, the arrow's tilt down from the north pole sets those chances: straight up is always 0, straight down is always 1, and anywhere on the equator is 50–50. The direction around the equator is the phase, which <a href="concepts-7.html">step 13</a> explains.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">So is a qubit 0 and 1 at the same time?</p><p>That's a popular phrase, but it misleads. The qubit is in one state, a|0⟩ + b|1⟩, which has amplitudes for both outcomes. A measurement gives one outcome, at random, with chances set by the amplitudes.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">How much information is in one qubit?</p><p>Describing its state takes two angles, which can be any numbers. But a measurement only ever gives you one bit. A theorem by Alexander Holevo (1973) says n qubits can deliver at most n bits of readable information, or 2n if the receiver also shares entanglement with the sender (<a href="concepts-32.html">step 38</a>).</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Does a superposition last forever?</p><p>Not on real hardware. Heat and stray signals slowly push the arrow around and shrink it, so the qubit drifts towards 0 or towards a plain coin flip. That's noise, covered in <a href="concepts-40.html">step 46</a>.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Tilt the arrow 60° down from the north pole and the qubit reads 0 with a 75% chance and 1 with a 25% chance. At 90°, on the equator, it's 50% each.</p></aside>
+<figure data-drawing="fig-11" data-scene="room" id="fig-11"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="fig-row">
+<div class="view" data-label="A Bloch sphere with labelled X, Y and Z axes and a gold arrow for the qubit. A slider tilts the arrow from the north pole, |0⟩, to the south pole, |1⟩." id="f11-s"></div>
+<div class="readout" id="f11-ro"></div>
+</div></div></div></div></div><div class="ctrl">
+
+<label for="f11-th">Tilt</label><input id="f11-th" max="180" min="0" step="1" type="range" value="0"/><output id="f11-out">0°</output>
+<button data-act="0" type="button">|0⟩</button><button data-act="p" type="button">|+⟩</button><button data-act="1" type="button">|1⟩</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>Straight up is |0⟩: it always reads 0.</li><li>Tilt 60°: chance of 0 is 75%, chance of 1 is 25%. A superposition.</li><li>Tilt 90°: chance of 0 is 50%, chance of 1 is 50%. On the equator it is a fair coin.</li><li>Tilt 140°: chance of 0 is 12%, chance of 1 is 88%.</li><li>Straight down is |1⟩: it always reads 1.</li><li>Worked example: tilt the arrow 60° from the north pole.</li><li>Half of 60° is 30°. The amplitudes are cos 30° ≈ 0.866 and sin 30° = 0.5.</li><li>Square them: 0.866² ≈ 0.75 and 0.5² = 0.25. So 0 comes up 75% of the time.</li></ol><p class="drag-hint">Drag the sphere to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> The gold arrow is the qubit. Up, along the blue Z axis, is |0⟩; down is |1⟩. As the arrow tilts from top to bottom through the X side, the panel shows the two amplitudes and the chances of reading 0 and 1 changing smoothly. Every point in between is a superposition.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Tilt the arrow 60° from the north pole towards the X axis.</p>
+<ol>
+<li>For a tilt θ in this direction, the amplitudes are cos(θ ÷ 2) and sin(θ ÷ 2). Half of 60° is 30°: <span class="eq">a = cos 30° ≈ 0.866 &nbsp; b = sin 30° = 0.5</span></li>
+<li>Square them for the chances: <span class="eq">0.866² ≈ 0.75 and 0.5² = 0.25</span> So 0 comes up 75% of the time and 1 comes up 25%.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>What are the chances for a tilt of 120°?</p><details><summary class="tag">Show answer</summary><p>Half of 120° is 60°. cos 60° = 0.5 and sin 60° ≈ 0.866, so 25% for 0 and 75% for 1.</p></details></li>
+<li><p>Where on the sphere is a state that reads 0 and 1 equally often?</p><details><summary class="tag">Show answer</summary><p>Anywhere on the equator. Which point on the equator depends on the phase.</p></details></li>
+</ol>
+</div>

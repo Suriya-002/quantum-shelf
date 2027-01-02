@@ -1,0 +1,59 @@
+---
+title: Counting to two, and the standard form
+lesson: Why two numbers describe any qubit
+drawings: bloch
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip big"><span>|<i>ψ</i>⟩ = cos<span class="br">(</span><span class="fr"><span><i>θ</i></span><span>2</span></span><span class="br">)</span>|0⟩ + e<sup><i>iφ</i></sup> sin<span class="br">(</span><span class="fr"><span><i>θ</i></span><span>2</span></span><span class="br">)</span>|1⟩</span></div>
+<div class="slip odd"><span>0° ≤ <i>θ</i> ≤ 180°,&nbsp;&nbsp; 0° ≤ <i>φ</i> &lt; 360°&nbsp;&nbsp;&nbsp;&nbsp; 4 − 1 − 1 = 2</span></div>
+<p class="label">On the board</p>
+<p>We start from the four ordinary numbers in a state and remove the two that are not free. Every step makes one small move.</p>
+<h2>Step 1 · Four ordinary numbers</h2>
+<p>Write each complex number with its real part and its imaginary part.</p>
+<div class="slip" id="r-1"><span><i>α</i> = <i>a</i><sub>1</sub> + <i>a</i><sub>2</sub><i>i</i>,&nbsp;&nbsp; <i>β</i> = <i>b</i><sub>1</sub> + <i>b</i><sub>2</sub><i>i</i></span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> 0.6|0⟩ + 0.8<i>i</i>|1⟩ has a₁ = 0.6, a₂ = 0, b₁ = 0 and b₂ = 0.8 ✔</p>
+<h2>Step 2 · The chances add up to 1</h2>
+<p>By the size rule, |α|² = a₁² + a₂² and |β|² = b₁² + b₂². The chance rule says the two add up to 1. That is one equation tying the four numbers together, so only three are free.</p>
+<div class="slip odd" id="r-2"><span><i>a</i><sub>1</sub><sup>2</sup> + <i>a</i><sub>2</sub><sup>2</sup> + <i>b</i><sub>1</sub><sup>2</sup> + <i>b</i><sub>2</sub><sup>2</sup> = 1</span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> 0.36 + 0 + 0 + 0.64 = 1 ✔</p>
+<h2>Step 3 · Take out the global phase</h2>
+<p>Let γ be the angle of α. Multiply both numbers by e<sup>−iγ</sup>. By rule (8) of the first topic, this turns α back by γ, onto the real direction, and keeps its size. By rule (10) of the second topic, the state is unchanged.</p>
+<div class="slip" id="r-3"><span>e<sup>−<i>iγ</i></sup><i>α</i> = e<sup>−<i>iγ</i></sup> |<i>α</i>| e<sup><i>iγ</i></sup> = |<i>α</i>|</span><b>(3)</b></div>
+<p class="chk"><b>Check with numbers.</b> α = 0.6<i>i</i> has γ = 90°. e<sup>−i90°</sup> = −<i>i</i>, and −<i>i</i> × 0.6<i>i</i> = −0.6<i>i</i>² = 0.6 ✔</p>
+<h2>Step 4 · The number for 1 keeps the gap</h2>
+<p>The same turn acts on β = |β| e<sup>iδ</sup>. Angles add, so its new angle is δ − γ, which is the relative phase φ.</p>
+<div class="slip odd" id="r-4"><span>e<sup>−<i>iγ</i></sup><i>β</i> = |<i>β</i>| e<sup><i>i</i>(<i>δ</i> − <i>γ</i>)</sup> = |<i>β</i>| e<sup><i>iφ</i></sup></span><b>(4)</b></div>
+<p class="chk"><b>Check with numbers.</b> β = −0.8 has δ = 180°. −<i>i</i> × (−0.8) = 0.8<i>i</i>, at 90°, and 180° − 90° = 90° ✔</p>
+<h2>Step 5 · The two sizes are one angle</h2>
+<p>Now the state is |α| |0⟩ + |β| e<sup>iφ</sup>|1⟩. The sizes are not negative and |α|² + |β|² = 1, so the point (|α|, |β|) lies on the quarter of the circle of radius 1 between the across and up directions. The point on that quarter at angle u is (cos u, sin u), with u from 0° to 90°.</p>
+<div class="slip" id="r-5"><span>|<i>α</i>| = cos <i>u</i>,&nbsp;&nbsp; |<i>β</i>| = sin <i>u</i>,&nbsp;&nbsp; 0° ≤ <i>u</i> ≤ 90°</span><b>(5)</b></div>
+<p class="chk"><b>Check with numbers.</b> |α| = 0.6 gives u = arccos 0.6 = 53.13°, and sin 53.13° = 0.8 = |β| ✔</p>
+<figure data-drawing="fig-t4s5" id="fig-t4s5"><p class="fig-tag">Picture for steps 5 and 6</p>
+<svg aria-label="On the left, a quarter circle holds the two sizes as the point 0.6, 0.8 at the angle u of 53.13 degrees. On the right, a half circle from the top to the bottom holds theta, twice u, at 106.26 degrees. As u runs from 0 to 90 degrees, theta runs from 0 to 180 degrees, from the top to the bottom." role="img" viewbox="0 0 680 260"><g id="t4s5-g"></g></svg><div class="live"><b id="t4s5-r1"></b> <span id="t4s5-r2"></span> </div>
+<ol class="script" hidden><li><b id="t4s5-r1" data-words="The two sizes are the point (0.6, 0.8) on a quarter circle.">The two sizes are the point (0.6, 0.8) on a quarter circle.</b> <span id="t4s5-r2" data-words="Across is the size for 0 and up is the size for 1. Both are never negative, so only this quarter is used.">Across is the size for 0 and up is the size for 1. Both are never negative, so only this quarter is used.</span></li><li><b id="t4s5-r1" data-words="The point sits at the angle u = 53.13°.">The point sits at the angle u = 53.13°.</b> <span id="t4s5-r2" data-words="cos u = 0.6 and sin u = 0.8, so u = arccos 0.6 = 53.13°.">cos u = 0.6 and sin u = 0.8, so u = arccos 0.6 = 53.13°.</span></li><li><b id="t4s5-r1" data-words="Double it: θ = 2u = 106.26°, measured down from the top.">Double it: θ = 2u = 106.26°, measured down from the top.</b> <span id="t4s5-r2" data-words="On the half circle, θ goes from the top, |0⟩, to the bottom, |1⟩.">On the half circle, θ goes from the top, |0⟩, to the bottom, |1⟩.</span></li><li><b id="t4s5-r1" data-words="Run u from 0° to 90°: θ runs from 0° to 180°.">Run u from 0° to 90°: θ runs from 0° to 180°.</b> <span id="t4s5-r2" data-words="u = 0° is |0⟩, u = 45° is an even split, and u = 90° is |1⟩, at θ = 180°.">u = 0° is |0⟩, u = 45° is an even split, and u = 90° is |1⟩, at θ = 180°.</span></li></ol>
+</figure>
+<h2>Step 6 · Call it θ/2</h2>
+<p>The last topic drew each state at twice its angle, so that every state gets one point. So we name the doubled angle θ = 2u, which runs from 0° to 180°, and write u = θ/2. Putting (5) into the state gives the standard form.</p>
+<div class="slip odd big" id="r-6"><span>|<i>ψ</i>⟩ = cos<span class="br">(</span><span class="fr"><span><i>θ</i></span><span>2</span></span><span class="br">)</span>|0⟩ + e<sup><i>iφ</i></sup> sin<span class="br">(</span><span class="fr"><span><i>θ</i></span><span>2</span></span><span class="br">)</span>|1⟩</span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> |+⟩ has θ = 90° and φ = 0°: cos 45° = 0.7071 and e<sup>i0°</sup> sin 45° = 0.7071 ✔ |1⟩ has θ = 180°: cos 90° = 0 and sin 90° = 1 ✔</p>
+<h2>Step 7 · The recipe for any state</h2>
+<p>Steps 3 to 6 give a recipe. θ comes from the size of the number for 0, and φ is the gap between the two angles. If the gap comes out negative, add 360°.</p>
+<div class="slip" id="r-7"><span><i>θ</i> = 2 arccos |<i>α</i>|,&nbsp;&nbsp;&nbsp; <i>φ</i> = (angle of <i>β</i>) − (angle of <i>α</i>)</span><b>(7)</b></div>
+<p class="chk"><b>Check with numbers.</b> 0.6<i>i</i>|0⟩ − 0.8|1⟩: θ = 2 × arccos 0.6 = 106.26°, and φ = 180° − 90° = 90° ✔</p>
+<h2>Step 8 · No phase at the two ends</h2>
+<p>At θ = 0, sin 0 = 0 and the state is |0⟩ for every φ. At θ = 180°, cos 90° = 0 and the state is e<sup>iφ</sup>|1⟩, which is |1⟩ with a global phase. So at the two ends φ makes no difference, and by habit we set φ = 0 there.</p>
+<div class="slip odd" id="r-8"><span><i>θ</i> = 0: |0⟩;&nbsp;&nbsp;&nbsp; <i>θ</i> = 180°: |1⟩;&nbsp;&nbsp;&nbsp; any <i>φ</i></span><b>(8)</b></div>
+<p class="chk"><b>Check with numbers.</b> θ = 180°, φ = 90° gives 0|0⟩ + <i>i</i>|1⟩ = <i>i</i>|1⟩, which reads 1 every time, the same as |1⟩ ✔</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result"><p class="label">Result</p>
+<div class="slip big"><span>|<i>ψ</i>⟩ = cos(<i>θ</i>/2)|0⟩ + e<sup><i>iφ</i></sup> sin(<i>θ</i>/2)|1⟩,&nbsp;&nbsp; <i>θ</i> = 2 arccos|<i>α</i>|,&nbsp; <i>φ</i> = angle of <i>β</i> − angle of <i>α</i></span></div>
+<p>A state has four ordinary numbers. The chance rule fixes one and the global phase removes another, so two angles describe every state: θ for the split of the chances and φ for the relative phase.</p>
+<p class="label">Rules to cite</p>
+<ul>
+<li>(2) Chances add to 1 · <span class="m"><i>a</i>₁² + <i>a</i>₂² + <i>b</i>₁² + <i>b</i>₂² = 1</span></li>
+<li>(3) and (4) Taking out the global phase · <span class="m">multiply both by e<sup>−<i>iγ</i></sup></span></li>
+<li>(6) Standard form · <span class="m">cos(<i>θ</i>/2)|0⟩ + e<sup><i>iφ</i></sup> sin(<i>θ</i>/2)|1⟩</span></li>
+<li>(7) Recipe · <span class="m"><i>θ</i> = 2 arccos|<i>α</i>|, <i>φ</i> = gap of the angles</span></li>
+</ul>
+</aside>

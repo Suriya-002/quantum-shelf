@@ -1,0 +1,32 @@
+---
+title: What a qubit's state is
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Find the chances for the state 0.8|0⟩ + 0.6|1⟩.</p>
+<details><summary class="tag">Show solution</summary><ol><li>P(0) = 0.8² = 0.64.</li><li>P(1) = 0.6² = 0.36.</li><li>Check: 0.64 + 0.36 = 1 ✔</li></ol><p><span class="gk">Answer</span> 64% for 0 and 36% for 1.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>The number for 1 is −0.7071i. Find its size, its angle, and the chance of reading 1.</p>
+<details><summary class="tag">Show solution</summary><ol><li>a = 0 and b = −0.7071, so the size is √(0 + 0.5) = 0.7071.</li><li>cos φ = 0 and sin φ = −1, so the arrow points straight down: φ = 270°.</li><li>P(1) = 0.7071² = 0.5.</li></ol><p><span class="gk">Answer</span> Size 0.7071, angle 270°, chance 50%.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Is 0.5|0⟩ + 0.5|1⟩ a state? If not, find the state with the same two numbers in the same ratio that is.</p>
+<details><summary class="tag">Show solution</summary><ol><li>0.5² + 0.5² = 0.25 + 0.25 = 0.5, not 1, so the pair is not normalized and is not a state.</li><li>Divide both numbers by √0.5 = 0.7071: 0.5 ÷ 0.7071 = 0.7071.</li><li>Check: 0.7071² + 0.7071² = 0.5 + 0.5 = 1 ✔</li></ol><p><span class="gk">Answer</span> No. The state is 0.7071|0⟩ + 0.7071|1⟩.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Multiply 0.6 + 0.8i by i. What happens to its size and to its angle?</p>
+<details><summary class="tag">Show solution</summary><ol><li>By (3), i × (0.6 + 0.8i) = 0.6i + 0.8i² = −0.8 + 0.6i.</li><li>Size: √(0.64 + 0.36) = 1, the same as before.</li><li>i = e<sup>i90°</sup>, so by (8) the angle grows by 90°. 0.6 + 0.8i is at 53.13°, and −0.8 + 0.6i is at 143.13° ✔</li></ol><p><span class="gk">Answer</span> −0.8 + 0.6i: the size stays 1 and the angle turns by 90°.</p>
+</details></li>
+</ol>
+<aside class="remember"><p class="label">Remember</p>
+<ul>
+<li>A qubit's state is two complex numbers, α for 0 and β for 1, written α|0⟩ + β|1⟩ or as the column [α, β]<sup>T</sup>.</li>
+<li>A complex number a + bi has a size √(a² + b²) and an angle, its phase, and it can be written r e<sup>iφ</sup>.</li>
+<li>P(0) = |α|² and P(1) = |β|², and the two add up to 1.</li>
+<li>Multiplying complex numbers multiplies their sizes and adds their angles.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Squaring the number instead of its size. (0.8i)² = −0.64 is not a chance. The chance is |0.8i|² = 0.64.</li>
+<li>Adding sizes instead of sizes squared when checking a state.</li>
+</ul></aside>

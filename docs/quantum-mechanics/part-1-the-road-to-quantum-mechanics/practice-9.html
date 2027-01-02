@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice, part 9 · Part 1, the road to quantum mechanics · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Quantum mechanics</a><span aria-hidden="true">›</span><a href="index.html">Part 1, the road to quantum mechanics</a><span aria-hidden="true">›</span><span>Practice</span></nav><p class="title">Part 1, the road to quantum mechanics</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Practice, part 9</p><ol><li><a href="#practice-sums"><i></i>Practice sums</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html"><i>4</i>Worked examples</a><a href="practice-1.html" aria-current="page"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 9 of 19</span>
+<p class="kicker">Practice</p>
+<h1>Boltzmann's rule</h1>
+<h2 id="practice-sums">Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>How likely is a state with E = 2kT, compared with a state with E = 0?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Ratio = e<sup>−E/kT</sup> = e<sup>−2kT/kT</sup> = e⁻².</li><li>e⁻² = 1 ÷ e² = 1 ÷ 7.389 = 0.135.</li></ol><p><span class="gk">Answer</span> 0.135, about 1 in 7.4.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>At 300 K, kT = 4.14 × 10⁻²¹ J. A state has E = 8.28 × 10⁻²¹ J. Find E ÷ kT, and compare the state's chance with a state of energy 0.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>E ÷ kT = 8.28 × 10⁻²¹ ÷ (4.14 × 10⁻²¹) = 2.00. The powers of ten cancel.</li><li>Ratio = e⁻² = 0.135.</li></ol><p><span class="gk">Answer</span> E ÷ kT = 2, and the state is 0.135 times as likely.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Denver is 1,609 m above sea level. Use the one-temperature model at 288 K, where kT ÷ mg = 8.72 km. What fraction of the sea-level crowd of molecules does Denver's air have?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>By (5), n ÷ n(0) = e<sup>−h/(kT/mg)</sup>.</li><li>h ÷ (kT/mg) = 1.609 km ÷ 8.72 km = 0.1845.</li><li>e<sup>−0.1845</sup> = 0.831.</li></ol><p><span class="gk">Answer</span> About 0.83, so Denver's air holds about 83% as many molecules per m³ as air at sea level.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>State A has energy 0, and state B has energy 5 × 10⁻²¹ J. At 300 K, which state is more likely, and by how many times?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>E ÷ kT = 5 × 10⁻²¹ ÷ (4.14 × 10⁻²¹) = 1.208.</li><li>P(B) ÷ P(A) = e<sup>−1.208</sup> = 0.299.</li><li>1 ÷ 0.299 = 3.3.</li></ol><p><span class="gk">Answer</span> State A, the lower one. It is about 3.3 times as likely as B.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>A chance rule w has w(E₁) × w(E₂) = w(E₁ + E₂), and w(1) = 0.5 with energy in some unit. Find w(0), w(3) and w(½). Then find β in w(E) = e<sup>−βE</sup>.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Put E₁ = 0 and E₂ = 1. Then w(0) × w(1) = w(1), so w(0) = 1.</li><li>w(3) = w(1) × w(1) × w(1) = 0.5³ = 0.125.</li><li>w(½) × w(½) = w(1) = 0.5, so w(½) = √0.5 = 0.707.</li><li>w(1) = e<sup>−β</sup> = 0.5. Since e<sup>0.693</sup> = 2, e<sup>−0.693</sup> = 0.5, so β = 0.693.</li></ol><p><span class="gk">Answer</span> w(0) = 1, w(3) = 0.125, w(½) = 0.707 and β = 0.693.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Why must higher energies be less likely? What would go wrong if r = w(1) were bigger than 1?
+        </p>
+<details><summary class="tag">Show solution</summary><p>If r were bigger than 1, every extra unit of energy would make a state more likely. There is no top to the list of energies, so higher and higher energies would keep winning, and the chances could never add up to 1. The small thing would keep pulling more and more energy out of its surroundings, and heat would flow into it forever. That never happens, so r must be less than 1.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>Air loses the same fraction of its crowd for every step up, so n(h) = n(0) e<sup>−mgh/kT</sup>.</li>
+<li>Chances multiply while energies add, and only e<sup>−βE</sup> behaves that way.</li>
+<li>Boltzmann's rule P ∝ e<sup>−E/kT</sup>. Each extra kT makes a state 2.718 times less likely.</li>
+<li>Compare two states with the ratio e<sup>−(E₂ − E₁)/kT</sup>, where C cancels.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Writing e<sup>+E/kT</sup>. Higher energy must be less likely, so the power is negative.</li>
+<li>Using degrees Celsius in kT. Always use kelvin.</li>
+<li>Mixing units. E and kT must both be in joules, so that E ÷ kT has no unit.</li>
+</ul>
+</aside>
+<div class="pager"><a class="btn slab" href="examples-9.html">Worked examples</a><a class="btn go slab" href="maths-10.html">The maths, part 10 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 9</p><ul><li><a href="maths-9.html#r-1"><span>weight of the layer = <i>n</i> <i>A</i> Δ<i>h</i> × <i>m</i> <i>g</i></span><i>(1)</i></a></li><li><a href="maths-9.html#r-2"><span>Δ<i>P</i> = <i>n</i> <i>m</i> <i>g</i> Δ<i>h</i></span><i>(2)</i></a></li><li><a href="maths-9.html#r-3"><span>Δ<i>P</i> = <i>k</i> <i>T</i> Δ<i>n</i></span><i>(3)</i></a></li><li><a href="maths-9.html#r-4"><span>Δ<i>n</i> = <span class="fr"><span><i>m</i> <i>g</i> Δ<i>h</i></span><span><i>k</i> <i>T</i></span></span> × <i>n</i></span><i>(4)</i></a></li><li><a href="maths-9.html#r-5"><span><i>n</i>(<i>h</i>) = <i>n</i>(0) × e<sup>−<i>m</i><i>g</i><i>h</i>/<i>kT</i></sup></span><i>(5)</i></a></li><li><a href="maths-9.html#r-6"><span><i>E</i> = <i>m</i> <i>g</i> <i>h</i></span><i>(6)</i></a></li><li><a href="maths-9.html#r-7"><span><i>P</i> ∝ e<sup>−<i>E</i>/<i>kT</i></sup>,&nbsp;&nbsp; with <i>E</i> = <i>m</i><i>g</i><i>h</i></span><i>(7)</i></a></li><li><a href="maths-9.html#r-8"><span><i>P</i>(a state) = <i>C</i> × <i>w</i>(<i>E</i>)</span><i>(8)</i></a></li><li><a href="maths-9.html#r-9"><span><i>P</i>(A and B) = <i>C</i><sub>A</sub> <i>w</i>(<i>E</i><sub>1</sub>) × <i>C</i><sub>B</sub> <i>w</i>(<i>E</i><sub>2</sub>)</span><i>(9)</i></a></li><li><a href="maths-9.html#r-10"><span><i>w</i>(<i>E</i><sub>1</sub>) × <i>w</i>(<i>E</i><sub>2</sub>) = <i>w</i>(<i>E</i><sub>1</sub> + <i>E</i><sub>2</sub>)</span><i>(10)</i></a></li><li><a href="maths-9.html#r-11"><span><i>w</i>(<i>E</i>) = <i>r</i><sup><i>E</i></sup></span><i>(11)</i></a></li><li><a href="maths-9.html#r-12"><span><i>w</i>(<i>E</i>) = e<sup>−β<i>E</i></sup></span><i>(12)</i></a></li><li><a href="maths-9.html#r-13"><span>β = <span class="fr"><span>1</span><span><i>k</i> <i>T</i></span></span></span><i>(13)</i></a></li><li><a href="maths-9.html#r-14"><span><i>P</i> ∝ e<sup>−<i>E</i>/<i>kT</i></sup></span><i>(14)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+</body>
+</html>

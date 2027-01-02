@@ -1,0 +1,66 @@
+---
+title: The Qiskit workflow: Sampler and Estimator
+mark: 48
+stamp: Step 48 of 49
+group: Part 10 · Real machines
+room: qc101/fig-48
+---
+
+<p class="core"><b class="label">Core idea</b>Running a program follows four steps: build the circuit, transpile it for the chosen machine, run it with a primitive, and process the results. The Sampler primitive returns counts of bit strings; the Estimator returns average values of quantities such as Z on a qubit.</p>
+<div class="prose">
+<p>IBM describes the workflow in four steps, which it calls Qiskit patterns. <strong>Map</strong> the problem to a circuit. <strong>Optimize</strong> it for a particular backend with the transpiler (<a href="concepts-30.html">step 36</a>). <strong>Execute</strong> it with a primitive. <strong>Post-process</strong> the results back into an answer.</p>
+<p>There are two primitives. The <strong>Sampler</strong> takes circuits with measurements and a number of shots, and returns the counts of each bit string: use it when you want actual outcomes, such as the answers of a search. The <strong>Estimator</strong> takes a circuit without measurements plus an <strong>observable</strong>, such as Z on qubit 0 or ZZ on two qubits, and returns its average value and an error bar: use it when you want a number, such as the energy of a molecule in chemistry.</p>
+<p>Here's the Bell circuit from <a href="concepts-21.html">step 27</a>, run with both primitives on a simulator that ships with Qiskit:</p>
+<pre class="code">from qiskit import QuantumCircuit
+from qiskit.quantum_info import SparsePauliOp
+from qiskit.primitives import StatevectorSampler, StatevectorEstimator
+
+qc = QuantumCircuit(2)
+qc.h(0)
+qc.cx(0, 1)
+
+# Estimator: the average value of Z on both qubits
+est = StatevectorEstimator()
+ev = est.run([(qc, SparsePauliOp("ZZ"))]).result()[0].data.evs
+print(ev)  # 1.0: the two qubits always agree
+
+# Sampler: counts of bit strings
+qc_m = qc.copy()
+qc_m.measure_all()
+res = StatevectorSampler().run([qc_m], shots=1000).result()
+print(res[0].data.meas.get_counts())  # about {'00': 500, '11': 500}</pre>
+<p>To use real hardware, you pick a backend, transpile for it and hand the result to the runtime version of the primitive:</p>
+<pre class="code">from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2 as Sampler
+from qiskit.transpiler import generate_preset_pass_manager
+
+service = QiskitRuntimeService()
+backend = service.least_busy(operational=True, simulator=False)
+pm = generate_preset_pass_manager(optimization_level=1, backend=backend)
+isa = pm.run(qc_m)  # rewritten into the backend's native gates
+job = Sampler(mode=backend).run([isa], shots=1000)
+print(job.result()[0].data.meas.get_counts())</pre>
+<aside class="query"><b class="label">Doubt</b><p class="q">Sampler or Estimator?</p><p>Sampler when the answer is a bit string or a distribution of them. Estimator when the answer is an average quantity, which is what most chemistry and optimization methods need.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why must I transpile before sending the circuit?</p><p>IBM's hardware primitives accept only circuits already written in the machine's native gates and laid out on its qubits. Transpiling yourself also lets you see and control the result.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Will hardware give the same numbers as the simulator?</p><p>No. The simulator here is exact, apart from shot noise; hardware adds real noise. Expect a few 01s and 10s in the Bell counts, and an Estimator value somewhat below 1 (<a href="concepts-43.html">step 49</a>).</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>For 0.6|0⟩ + 0.8|1⟩, the Estimator's value of Z is 0.36 − 0.64 = −0.28. A Sampler with 1,000 shots gives about 360 zeros and 640 ones, and (360 − 640) ÷ 1,000 gives the same −0.28.</p></aside>
+<figure data-drawing="fig-48" data-scene="room" id="fig-48"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="view" data-label="A 3D pipeline: a circuit panel, a transpiler box, a backend chip, and two kinds of output: a histogram of counts for the Sampler and a single gauge for the Estimator." id="f48-s"></div></div></div></div></div><div class="ctrl">
+
+<button data-act="s" type="button">Run with Sampler</button><button data-act="e" type="button">Run with Estimator</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>A 3D pipeline: a circuit panel, a transpiler box, a backend chip, and two kinds of output: a histogram of counts for the Sampler and a single gauge for the Estimator.</li><li>Map: the circuit prepares 0.6|0⟩ + 0.8|1⟩ with an RY gate.</li><li>Optimize: the transpiler rewrites it into the backend’s native gates.</li><li>Execute: the backend runs it with the Sampler.</li><li>Post-process: the Sampler returns counts of each bit string. 1,000 shots: 365 zeros and 635 ones, close to 36% and 64%.</li><li>Map: the circuit prepares 0.6|0⟩ + 0.8|1⟩ with an RY gate.</li><li>Optimize: the transpiler rewrites it into the backend’s native gates.</li><li>Execute: the backend runs it with the Estimator.</li><li>Post-process: the Estimator returns the average of Z. ⟨Z⟩ = 0.36 − 0.64 = −0.28.</li><li>Worked example: 0.6|0⟩ + 0.8|1⟩ through both primitives.</li><li>Map: the circuit prepares 0.6|0⟩ + 0.8|1⟩ with an RY gate.</li><li>Optimize: the transpiler rewrites it into the backend’s native gates.</li><li>Execute: the backend runs it with the Estimator.</li><li>Post-process: the Estimator returns the average of Z. ⟨Z⟩ = 0.36 − 0.64 = −0.28.</li><li>Map: the circuit prepares 0.6|0⟩ + 0.8|1⟩ with an RY gate.</li><li>Optimize: the transpiler rewrites it into the backend’s native gates.</li><li>Execute: the backend runs it with the Sampler.</li><li>Post-process: the Sampler returns counts of each bit string. 1,000 shots: 345 zeros and 655 ones, close to 36% and 64%.</li><li>From the counts: (345 − 655) ÷ 1,000 = −0.31, close to the Estimator’s −0.28.</li></ol><p class="drag-hint">Drag the scene to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> The packet carries the circuit through the four steps: drawn as a circuit, rewritten by the transpiler, run on the backend, and returned. With the Sampler, the result is a histogram of bit strings filling up shot by shot. With the Estimator, it's a single gauge settling on the average value.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>The circuit prepares 0.6|0⟩ + 0.8|1⟩ on one qubit (an RY of about 106° on |0⟩).</p>
+<ol>
+<li>Estimator with the observable Z: <span class="eq">0.36 × (+1) + 0.64 × (−1) = −0.28</span></li>
+<li>Sampler with 1,000 shots: about 360 zeros and 640 ones.</li>
+<li>From those counts: <span class="eq">(360 − 640) ÷ 1,000 = −0.28</span> The two primitives agree, as they should.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>Which primitive would you use to find the most likely answer of a search?</p><details><summary class="tag">Show answer</summary><p>The Sampler: you need the bit strings and how often each appears.</p></details></li>
+<li><p>The Estimator returns −1 for Z on a qubit. Which state is it?</p><details><summary class="tag">Show answer</summary><p>|1⟩: Z reads −1 for |1⟩ every time.</p></details></li>
+</ol>
+</div>

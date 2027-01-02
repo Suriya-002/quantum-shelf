@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked examples, part 7 · The Bloch sphere · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+</head>
+<body data-root="../../">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Basics</a><span aria-hidden="true">›</span><a href="index.html">The Bloch sphere</a><span aria-hidden="true">›</span><span>Worked examples</span></nav><p class="title">The Bloch sphere</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Examples in part 7</p><ol><li><a href="#example-1"><i>1</i>The averages of |+i⟩</a></li><li><a href="#example-2"><i>2</i>The averages of 0.866|0⟩ + 0.5i|1⟩</a></li><li><a href="#example-3"><i>3</i>Chances along X and Y for 0.6|0⟩ + 0.8|1⟩</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="maths-1.html"><i>3</i>The maths</a><a href="examples-1.html" aria-current="page"><i>4</i>Worked examples</a><a href="practice-1.html"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Part 7 of 13</span>
+<p class="kicker">Worked examples</p>
+<h1>What X, Y and Z mean: each coordinate is an average of readings</h1>
+<h2 id="example-1"><i>Worked example 1</i><span>The averages of |+i⟩</span></h2>
+<p class="given"><span class="gk">Given</span> |+<i>i</i>⟩ = 0.7071|0⟩ + 0.7071<i>i</i>|1⟩. <span class="gk">Find</span> its three averages and its point.</p>
+<figure data-scene="drawing" data-drawing="fig-t7e1" id="fig-t7e1"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg aria-label="The state plus i points along Y. Its averages are 0 along X, 1 along Y and 0 along Z, so its point is 0, 1, 0." role="img" viewbox="0 0 680 290"><g id="t7e1-g"></g></svg></div></div></div></div><div class="live"><b id="t7e1-r1">The state |+i⟩.</b> <span id="t7e1-r2">Follow the working below, one line at a time.</span> </div>
+<ol class="script" hidden><li><b id="t7e1-r1" data-words="The state |+i⟩.">The state |+i⟩.</b> <span id="t7e1-r2" data-words="Follow the working below, one line at a time.">Follow the working below, one line at a time.</span></li><li><b id="t7e1-r1" data-words="α*β = 0.5i.">α*β = 0.5i.</b> <span id="t7e1-r2" data-words="α is real, so its flip is itself.">α is real, so its flip is itself.</span></li><li><b id="t7e1-r1" data-words="⟨X⟩ = 0 and ⟨Y⟩ = 1.">⟨X⟩ = 0 and ⟨Y⟩ = 1.</b> <span id="t7e1-r2" data-words="Re(0.5i) = 0 and Im(0.5i) = 0.5.">Re(0.5i) = 0 and Im(0.5i) = 0.5.</span></li><li><b id="t7e1-r1" data-words="⟨Z⟩ = 0.">⟨Z⟩ = 0.</b> <span id="t7e1-r2" data-words="The two sizes are equal.">The two sizes are equal.</span></li><li><b id="t7e1-r1" data-words="The point is (0, 1, 0).">The point is (0, 1, 0).</b> <span id="t7e1-r2" data-words="The end of the Y axis, on the sphere.">The end of the Y axis, on the sphere.</span></li></ol>
+</figure>
+<ol class="work" id="t7e1-w"><li>α*β = 0.7071 × 0.7071i = 0.5i.</li><li>By (4), ⟨X⟩ = 2 Re(0.5i) = 0. By (6), ⟨Y⟩ = 2 Im(0.5i) = 1.</li><li>⟨Z⟩ = 0.5 − 0.5 = 0.</li><li>So the point is (0, 1, 0), the end of the Y axis. Check (8): 0 + 1 + 0 = 1 ✔</li></ol>
+<p class="answer"><b>Answer</b> (0, 1, 0). |+i⟩ reads +1 along Y every time, and is even along X and along Z.</p>
+<h2 id="example-2"><i>Worked example 2</i><span>The averages of 0.866|0⟩ + 0.5i|1⟩</span></h2>
+<p class="given"><span class="gk">Given</span> 0.866|0⟩ + 0.5<i>i</i>|1⟩. <span class="gk">Find</span> its averages along X, Y and Z.</p>
+<figure data-scene="drawing" data-drawing="fig-t7e2" id="fig-t7e2"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg aria-label="The state at theta 60 degrees and phi 90 degrees. Its averages are 0 along X, 0.866 along Y and 0.5 along Z, the coordinates of its point." role="img" viewbox="0 0 680 290"><g id="t7e2-g"></g></svg></div></div></div></div><div class="live"><b id="t7e2-r1">The state 0.866|0⟩ + 0.5i|1⟩.</b> <span id="t7e2-r2">Follow the working below, one line at a time.</span> </div>
+<ol class="script" hidden><li><b id="t7e2-r1" data-words="The state 0.866|0⟩ + 0.5i|1⟩.">The state 0.866|0⟩ + 0.5i|1⟩.</b> <span id="t7e2-r2" data-words="Follow the working below, one line at a time.">Follow the working below, one line at a time.</span></li><li><b id="t7e2-r1" data-words="α*β = 0.433i.">α*β = 0.433i.</b> <span id="t7e2-r2" data-words="The product is purely imaginary.">The product is purely imaginary.</span></li><li><b id="t7e2-r1" data-words="⟨X⟩ = 0 and ⟨Y⟩ = 0.866.">⟨X⟩ = 0 and ⟨Y⟩ = 0.866.</b> <span id="t7e2-r2" data-words="The shadow on the floor points along Y, 0.866 long.">The shadow on the floor points along Y, 0.866 long.</span></li><li><b id="t7e2-r1" data-words="⟨Z⟩ = 0.5.">⟨Z⟩ = 0.5.</b> <span id="t7e2-r2" data-words="The height, carried across to the Z axis.">The height, carried across to the Z axis.</span></li><li><b id="t7e2-r1" data-words="The point is (0, 0.866, 0.5) ✔">The point is (0, 0.866, 0.5) ✔</b> <span id="t7e2-r2" data-words="The same point the sphere topic found from θ = 60° and φ = 90°.">The same point the sphere topic found from θ = 60° and φ = 90°.</span></li></ol>
+</figure>
+<ol class="work" id="t7e2-w"><li>α*β = 0.866 × 0.5i = 0.433i.</li><li>⟨X⟩ = 2 Re(0.433i) = 0 and ⟨Y⟩ = 2 Im(0.433i) = 0.866.</li><li>⟨Z⟩ = 0.866² − 0.5² = 0.75 − 0.25 = 0.5.</li><li>The point is (0, 0.866, 0.5), as the sphere topic found from θ = 60° and φ = 90° ✔</li></ol>
+<p class="answer"><b>Answer</b> ⟨X⟩ = 0, ⟨Y⟩ = 0.866 and ⟨Z⟩ = 0.5.</p>
+<h2 id="example-3"><i>Worked example 3</i><span>Chances along X and Y for 0.6|0⟩ + 0.8|1⟩</span></h2>
+<p class="given"><span class="gk">Given</span> 0.6|0⟩ + 0.8|1⟩, at (0.96, 0, −0.28). <span class="gk">Find</span> the chances of +1 along X, along Y and along Z.</p>
+<figure data-scene="drawing" data-drawing="fig-t7e3" id="fig-t7e3"><p class="fig-tag">Animation · this example, step by step</p><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="drawn"><svg aria-label="The state 0.6, 0.8 has x 0.96, so a reading along X gives plus 1 98 percent of the time. It has y 0, so a reading along Y is even. Bars show each chance." role="img" viewbox="0 0 680 290"><g id="t7e3-g"></g></svg></div></div></div></div><div class="live"><b id="t7e3-r1">The state 0.6|0⟩ + 0.8|1⟩ at (0.96, 0, −0.28).</b> <span id="t7e3-r2">Follow the working below, one line at a time.</span> </div>
+<ol class="script" hidden><li><b id="t7e3-r1" data-words="The state 0.6|0⟩ + 0.8|1⟩ at (0.96, 0, −0.28).">The state 0.6|0⟩ + 0.8|1⟩ at (0.96, 0, −0.28).</b> <span id="t7e3-r2" data-words="Follow the working below, one line at a time.">Follow the working below, one line at a time.</span></li><li><b id="t7e3-r1" data-words="Along X: P(+) = 0.98.">Along X: P(+) = 0.98.</b> <span id="t7e3-r2" data-words="The point leans far toward +X.">The point leans far toward +X.</span></li><li><b id="t7e3-r1" data-words="Along Y: P(+) = 0.5.">Along Y: P(+) = 0.5.</b> <span id="t7e3-r2" data-words="y = 0, so a reading along Y is even.">y = 0, so a reading along Y is even.</span></li><li><b id="t7e3-r1" data-words="Along Z: P(+) = 0.36.">Along Z: P(+) = 0.36.</b> <span id="t7e3-r2" data-words="This is the chance of reading 0, as before.">This is the chance of reading 0, as before.</span></li></ol>
+</figure>
+<ol class="work" id="t7e3-w"><li>Along X, by (7): P(+) = (1 + 0.96) ÷ 2 = 0.98.</li><li>Along Y: P(+) = (1 + 0) ÷ 2 = 0.5.</li><li>Along Z: P(+) = (1 − 0.28) ÷ 2 = 0.36, the chance of reading 0.</li></ol>
+<p class="answer"><b>Answer</b> 98% along X, 50% along Y and 36% along Z. The point leans far toward +X, so a reading along X is almost certain.</p>
+<div class="pager"><a class="btn slab" href="maths-7.html">The maths</a><a class="btn go slab" href="practice-7.html">Practice <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+<aside class="side results"><p>Keep these in view</p><p>Results of part 7</p><ul><li><a href="maths-7.html#r-1"><span>average = <i>P</i>(+) − <i>P</i>(−),&nbsp;&nbsp;&nbsp; ⟨Z⟩ = <i>P</i>(0) − <i>P</i>(1) = |<i>α</i>|<sup>2</sup> − |<i>β</i>|<sup>2</sup> = <i>z</i></span><i>(1)</i></a></li><li><a href="maths-7.html#r-2"><span><i>P</i>(+ along X) = <span class="fr"><span>|<i>α</i> + <i>β</i>|<sup>2</sup></span><span>2</span></span>,&nbsp;&nbsp; <i>P</i>(− along X) = <span class="fr"><span>|<i>α</i> − <i>β</i>|<sup>2</sup></span><span>2</span></span></span><i>(2)</i></a></li><li><a href="maths-7.html#r-3"><span>|<i>α</i> + <i>β</i>|<sup>2</sup> = 1 + 2 Re(<i>α</i>*<i>β</i>),&nbsp;&nbsp; |<i>α</i> − <i>β</i>|<sup>2</sup> = 1 − 2 Re(<i>α</i>*<i>β</i>)</span><i>(3)</i></a></li><li><a href="maths-7.html#r-4"><span>⟨X⟩ = <span class="fr"><span>1 + 2 Re(<i>α</i>*<i>β</i>)</span><span>2</span></span> − <span class="fr"><span>1 − 2 Re(<i>α</i>*<i>β</i>)</span><span>2</span></span> = 2 Re(<i>α</i>*<i>β</i>)</span><i>(4)</i></a></li><li><a href="maths-7.html#r-5"><span>⟨X⟩ = 2 Re(<i>α</i>*<i>β</i>) = sin <i>θ</i> cos <i>φ</i> = <i>x</i></span><i>(5)</i></a></li><li><a href="maths-7.html#r-6"><span>⟨Y⟩ = 2 Im(<i>α</i>*<i>β</i>) = sin <i>θ</i> sin <i>φ</i> = <i>y</i></span><i>(6)</i></a></li><li><a href="maths-7.html#r-7"><span><i>P</i>(+ along X) = <span class="fr"><span>1 + <i>x</i></span><span>2</span></span>,&nbsp;&nbsp; <i>P</i>(+ along Y) = <span class="fr"><span>1 + <i>y</i></span><span>2</span></span>,&nbsp;&nbsp; <i>P</i>(+ along Z) = <span class="fr"><span>1 + <i>z</i></span><span>2</span></span></span><i>(7)</i></a></li><li><a href="maths-7.html#r-8"><span>⟨X⟩<sup>2</sup> + ⟨Y⟩<sup>2</sup> + ⟨Z⟩<sup>2</sup> = (|<i>α</i>|<sup>2</sup> + |<i>β</i>|<sup>2</sup>)<sup>2</sup> = 1</span><i>(8)</i></a></li><li><a href="maths-7.html#r-9"><span>Z: |0⟩ → +1, |1⟩ → −1;&nbsp;&nbsp; X: |+⟩ → +1, |−⟩ → −1;&nbsp;&nbsp; Y: |+<i>i</i>⟩ → +1, |−<i>i</i>⟩ → −1</span><i>(9)</i></a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+<script src="../../theme/scenes/drawing.js?v=79687939"></script>
+<script src="../../theme/drawings/bloch.js?v=60382144"></script>
+</body>
+</html>

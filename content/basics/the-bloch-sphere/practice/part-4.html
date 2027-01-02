@@ -1,0 +1,32 @@
+---
+title: Why two numbers describe any qubit
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Write the state with θ = 90° and φ = 180°.</p>
+<details><summary class="tag">Show solution</summary><ol><li>cos 45° = 0.7071 and sin 45° = 0.7071.</li><li>e<sup>i180°</sup> = −1.</li></ol><p><span class="gk">Answer</span> 0.7071|0⟩ − 0.7071|1⟩, which is |−⟩.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Find θ and φ for 0.8e<sup>i30°</sup>|0⟩ + 0.6e<sup>i120°</sup>|1⟩.</p>
+<details><summary class="tag">Show solution</summary><ol><li>θ = 2 × arccos 0.8 = 2 × 36.87° = 73.74°.</li><li>φ = 120° − 30° = 90°.</li></ol><p><span class="gk">Answer</span> θ = 73.74° and φ = 90°.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Find θ and φ for (|0⟩ − i|1⟩) ÷ √2.</p>
+<details><summary class="tag">Show solution</summary><ol><li>|α| = 0.7071, so θ = 2 × arccos 0.7071 = 2 × 45° = 90°.</li><li>The number for 1 is −0.7071i, which points straight down, at 270°. The number for 0 is at 0°.</li><li>φ = 270° − 0° = 270°.</li></ol><p><span class="gk">Answer</span> θ = 90° and φ = 270°. This is |−i⟩.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>Could a clever turn also take out the relative phase, leaving one number?</p>
+<details><summary class="tag">Show solution</summary><p>No. A turn that keeps the state turns both numbers by the same angle, so it keeps the gap between them. The only turns that keep the state are global phases, and they never change φ. So φ is a real property of the state and has to be kept, along with θ.</p>
+</details></li>
+</ol>
+<aside class="remember"><p class="label">Remember</p>
+<ul>
+<li>A state has four ordinary numbers. The chance rule ties them together and a global phase can be removed, so two are left.</li>
+<li>Standard form: cos(θ/2)|0⟩ + e<sup>iφ</sup> sin(θ/2)|1⟩, with θ from 0° to 180° and φ from 0° to 360°.</li>
+<li>Recipe: turn both numbers so the number for 0 is real, then θ = 2 arccos|α| and φ = angle of β − angle of α.</li>
+<li>At θ = 0 and θ = 180°, φ makes no difference.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Forgetting the 2 in θ = 2 arccos|α|. For |+⟩, arccos 0.7071 is 45°, but θ is 90°.</li>
+<li>Taking out the global phase from only one number. Both numbers must turn by the same angle.</li>
+</ul></aside>

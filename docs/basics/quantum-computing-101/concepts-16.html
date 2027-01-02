@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n qubits need 2ⁿ numbers · Quantum Computing 101 · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+<link rel="stylesheet" href="../../theme/room.css?v=02fbff07">
+</head>
+<body data-root="../../" data-lesson="Quantum Computing 101, Step 22: n qubits need 2ⁿ numbers" data-path="basics/quantum-computing-101/concepts-16.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Basics</a><span aria-hidden="true">›</span><a href="index.html">Quantum Computing 101</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Quantum Computing 101</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · The big picture</li><li><a href="concepts-1.html"><i>0</i>The whole machine at a glance</a></li><li><a href="concepts-2.html"><i>1</i>Bits, and problems too big for them</a></li><li><a href="concepts-3.html"><i>2</i>Where quantum computers help, and the myths</a></li><li><a href="concepts-4.html"><i>3</i>A short history</a></li><li class="heads">Part 2 · <a href="tools.html">The maths you need, gently</a></li><li class="heads">Part 3 · One qubit</li><li><a href="concepts-5.html"><i>11</i>What a qubit is</a></li><li><a href="concepts-6.html"><i>12</i>Measurement and the Born rule</a></li><li><a href="concepts-7.html"><i>13</i>Global phase and relative phase</a></li><li><a href="concepts-8.html"><i>14</i>The Bloch sphere</a></li><li><a href="concepts-9.html"><i>15</i>Measuring in other bases</a></li><li class="heads">Part 4 · Gates on one qubit</li><li><a href="concepts-10.html"><i>16</i>What a gate is</a></li><li><a href="concepts-11.html"><i>17</i>The Pauli gates X, Y and Z</a></li><li><a href="concepts-12.html"><i>18</i>The Hadamard gate</a></li><li><a href="concepts-13.html"><i>19</i>The S and T gates</a></li><li><a href="concepts-14.html"><i>20</i>Rotations by any angle: RX, RY, RZ and U</a></li><li><a href="concepts-15.html"><i>21</i>Chaining gates</a></li><li class="heads">Part 5 · Many qubits</li><li><a href="concepts-16.html" aria-current="true"><i>22</i>n qubits need 2ⁿ numbers</a></li><li><a href="concepts-17.html"><i>23</i>Writing multi-qubit states, and qubit order</a></li><li><a href="concepts-18.html"><i>24</i>Product states and entangled states</a></li><li><a href="concepts-19.html"><i>25</i>Two-qubit gates: CNOT, CZ, SWAP and controlled-U</a></li><li><a href="concepts-20.html"><i>26</i>Three-qubit gates: Toffoli, Fredkin and a reversible AND</a></li><li><a href="concepts-21.html"><i>27</i>The Bell states</a></li><li><a href="concepts-22.html"><i>28</i>What entanglement can and can't do</a></li><li class="heads">Part 6 · The rules that make it work</li><li><a href="concepts-23.html"><i>29</i>Interference</a></li><li><a href="concepts-24.html"><i>30</i>Phase kickback</a></li><li><a href="concepts-25.html"><i>31</i>No-cloning</a></li><li><a href="concepts-26.html"><i>32</i>Why superposition alone isn't a speedup</a></li><li><a href="concepts-27.html"><i>33</i>Reversibility, ancillas and uncomputing</a></li><li class="heads">Part 7 · Circuits</li><li><a href="concepts-28.html"><i>34</i>Reading a circuit diagram</a></li><li><a href="concepts-29.html"><i>35</i>Universal gate sets</a></li><li><a href="concepts-30.html"><i>36</i>Width, depth, native gates and transpiling</a></li><li><a href="concepts-31.html"><i>37</i>Mid-circuit measurement, reset and feed-forward</a></li><li class="heads">Part 8 · First protocols</li><li><a href="concepts-32.html"><i>38</i>Superdense coding</a></li><li><a href="concepts-33.html"><i>39</i>Teleportation</a></li><li><a href="concepts-34.html"><i>40</i>BB84 quantum key distribution</a></li><li class="heads">Part 9 · First algorithms</li><li><a href="concepts-35.html"><i>41</i>Oracles</a></li><li><a href="concepts-36.html"><i>42</i>Deutsch's algorithm</a></li><li><a href="concepts-37.html"><i>43</i>The Deutsch–Jozsa algorithm</a></li><li><a href="concepts-38.html"><i>44</i>The Bernstein–Vazirani algorithm</a></li><li class="heads">Part 10 · Real machines</li><li><a href="concepts-39.html"><i>45</i>The kinds of hardware</a></li><li><a href="concepts-40.html"><i>46</i>Noise: T1, T2 and gate errors</a></li><li><a href="concepts-41.html"><i>47</i>NISQ and fault tolerance</a></li><li><a href="concepts-42.html"><i>48</i>The Qiskit workflow: Sampler and Estimator</a></li><li><a href="concepts-43.html"><i>49</i>Reading results</a></li><li class="heads">After the steps</li><li><a href="concepts-44.html"><i>→</i>Where this leads</a></li><li><a href="concepts-45.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-46.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-47.html"><i>↗</i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 22 of 49</span>
+<p class="kicker">Concepts</p>
+<h1>n qubits need 2ⁿ numbers</h1>
+<div class="partline" id="part-5">
+<p class="eyebrow">Part 5 · Many qubits</p>
+<h2>From one qubit to many, and the thing called entanglement</h2>
+<p class="lede">Put qubits together and two things happen: the number of amplitudes doubles with every qubit, and states appear that can't be described one qubit at a time. Each qubit still gets its own sphere here, and when it's entangled, you'll see its arrow shrink.</p>
+</div>
+<p class="core"><b class="label">Core idea</b>Describing n qubits takes 2<sup>n</sup> amplitudes, one for every possible string of bits. Each extra qubit doubles the count. Around 50 qubits, writing the state down outgrows the memory of the biggest supercomputers, even though reading it out only ever gives n bits.</p>
+<div class="prose">
+<p>One qubit needs 2 amplitudes. Two qubits need 4, for 00, 01, 10 and 11 (<a href="toolkit-6.html">step 9</a>). Three need 8. In general, n qubits need 2<sup>n</sup>: 10 qubits need 1,024 amplitudes, 20 need about a million and 30 need about a billion.</p>
+<p>A computer stores each amplitude as two numbers, its real and imaginary parts, taking 16 bytes in all. So 30 qubits need about 17 gigabytes, which a big laptop can hold. 40 qubits need about 17.6 terabytes, and 50 qubits need about 18 petabytes, more than the total memory of the largest supercomputers. That's why exact simulation of a general quantum computer runs out of road at around 50 qubits.</p>
+<p>This is the root of the hope for quantum computers: nature keeps track of all those amplitudes for free. But it's also easy to overstate. You can't read the amplitudes out. A measurement of n qubits gives n bits, and the state is gone. The power comes from making the amplitudes interfere so that the answer you want ends up likely (<a href="concepts-23.html">step 29</a>).</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">So a 50-qubit machine stores 18 petabytes?</p><p>No. The amplitudes describe its state, but only 50 bits can ever be read out of it (Holevo's theorem, <a href="concepts-5.html">step 11</a>). It's more accurate to say that an ordinary computer would need 18 petabytes to imitate it exactly.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Do simulators really stop at 50 qubits?</p><p>For exact, general simulation, roughly. Special methods go much further when the qubits aren't very entangled or the circuit is shallow, which is why claims of quantum advantage are carefully tested against them.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Does a product state need all 2<sup>n</sup> numbers too?</p><p>No. If no qubits are entangled, two amplitudes per qubit are enough: 2n numbers instead of 2<sup>n</sup>. The explosion only bites for entangled states.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>2<sup>50</sup> ≈ 1.1 million billion amplitudes. At 16 bytes each, that's about 18 petabytes. Every extra qubit doubles it: 51 qubits need 36 petabytes.</p></aside>
+<figure data-drawing="fig-22" data-scene="room" id="fig-22"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="view" data-label="A 3D block of small cubes, one cube per amplitude. Each added qubit splits every cube in two, doubling the block." id="f22-s"></div></div></div></div></div><div class="ctrl">
+
+<button data-act="add" type="button">Add a qubit</button><button data-act="rem" type="button">Remove a qubit</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>A 3D block of small cubes, one cube per amplitude.</li><li>1 qubit: 2 amplitudes, 32 bytes of memory.</li><li>2 qubits: 4 amplitudes, 64 bytes of memory.</li><li>3 qubits: 8 amplitudes, 128 bytes of memory.</li><li>4 qubits: 16 amplitudes, 256 bytes of memory.</li><li>5 qubits: 32 amplitudes, 512 bytes of memory.</li><li>6 qubits: 64 amplitudes, 1 KB of memory.</li><li>7 qubits: 128 amplitudes, 2 KB of memory.</li><li>8 qubits: 256 amplitudes, 4.1 KB of memory.</li><li>9 qubits: 512 amplitudes, 8.2 KB of memory.</li><li>20 qubits: about a million amplitudes, needing 16.8 MB.</li><li>30 qubits: about a billion, needing 17.2 GB.</li><li>40 qubits: about a trillion, needing 17.6 TB.</li><li>50 qubits: about a million billion, needing 18 PB.</li><li>At 50 qubits that is more memory than the biggest supercomputers have. Starting again.</li><li>Worked example: how many amplitudes do 3 qubits need?</li><li>One for every bit string: 000, 001, 010, 011, 100, 101, 110, 111. That is 2 × 2 × 2 = 8.</li><li>Fifty qubits need 2 to the power 50 ≈ 1.126 × 10<sup>15</sup> amplitudes.</li><li>At 16 bytes each: about 1.8 × 10<sup>16</sup> bytes, or 18 petabytes.</li></ol><p class="drag-hint">Drag the block to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> Every small cube is one amplitude. Each time a qubit is added, every cube splits into two and the block doubles: 2, 4, 8, up to 512 cubes for 9 qubits. The label shows how much memory an ordinary computer would need for each size, all the way to 50 qubits.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>How many amplitudes do 3 qubits need, and how much memory do 50 qubits need?</p>
+<ol>
+<li>Three qubits: one amplitude for each bit string, <span class="eq">000, 001, 010, 011, 100, 101, 110, 111 → 2 × 2 × 2 = 8</span></li>
+<li>Fifty qubits: <span class="eq">2<sup>50</sup> ≈ 1,126,000,000,000,000 amplitudes</span></li>
+<li>At 16 bytes each: <span class="eq">1.126 × 10<sup>15</sup> × 16 ≈ 1.8 × 10<sup>16</sup> bytes ≈ 18 petabytes</span></li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>How many amplitudes do 5 qubits need?</p><details><summary class="tag">Show answer</summary><p>2<sup>5</sup> = 32.</p></details></li>
+<li><p>30 qubits need about 17 GB. About how much do 31 qubits need?</p><details><summary class="tag">Show answer</summary><p>Twice as much, about 34 GB.</p></details></li>
+</ol>
+</div>
+<div class="pager"><a class="btn slab" href="concepts-15.html">Step 21: Chaining gates</a><a class="btn go slab" href="concepts-17.html">Step 23: Writing multi-qubit states <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+<script src="../../theme/scenes/room.js?v=e849ef6f"></script>
+<script src="../../theme/drawings/qc101/kit.js?v=f339a227"></script>
+<script src="../../theme/drawings/qc101/fig-22.js?v=8bd63261"></script>
+</body>
+</html>

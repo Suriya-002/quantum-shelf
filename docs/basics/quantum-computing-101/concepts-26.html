@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why superposition alone isn't a speedup · Quantum Computing 101 · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+<link rel="stylesheet" href="../../theme/room.css?v=02fbff07">
+</head>
+<body data-root="../../" data-lesson="Quantum Computing 101, Step 32: Why superposition alone isn't a speedup" data-path="basics/quantum-computing-101/concepts-26.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Basics</a><span aria-hidden="true">›</span><a href="index.html">Quantum Computing 101</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Quantum Computing 101</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · The big picture</li><li><a href="concepts-1.html"><i>0</i>The whole machine at a glance</a></li><li><a href="concepts-2.html"><i>1</i>Bits, and problems too big for them</a></li><li><a href="concepts-3.html"><i>2</i>Where quantum computers help, and the myths</a></li><li><a href="concepts-4.html"><i>3</i>A short history</a></li><li class="heads">Part 2 · <a href="tools.html">The maths you need, gently</a></li><li class="heads">Part 3 · One qubit</li><li><a href="concepts-5.html"><i>11</i>What a qubit is</a></li><li><a href="concepts-6.html"><i>12</i>Measurement and the Born rule</a></li><li><a href="concepts-7.html"><i>13</i>Global phase and relative phase</a></li><li><a href="concepts-8.html"><i>14</i>The Bloch sphere</a></li><li><a href="concepts-9.html"><i>15</i>Measuring in other bases</a></li><li class="heads">Part 4 · Gates on one qubit</li><li><a href="concepts-10.html"><i>16</i>What a gate is</a></li><li><a href="concepts-11.html"><i>17</i>The Pauli gates X, Y and Z</a></li><li><a href="concepts-12.html"><i>18</i>The Hadamard gate</a></li><li><a href="concepts-13.html"><i>19</i>The S and T gates</a></li><li><a href="concepts-14.html"><i>20</i>Rotations by any angle: RX, RY, RZ and U</a></li><li><a href="concepts-15.html"><i>21</i>Chaining gates</a></li><li class="heads">Part 5 · Many qubits</li><li><a href="concepts-16.html"><i>22</i>n qubits need 2ⁿ numbers</a></li><li><a href="concepts-17.html"><i>23</i>Writing multi-qubit states, and qubit order</a></li><li><a href="concepts-18.html"><i>24</i>Product states and entangled states</a></li><li><a href="concepts-19.html"><i>25</i>Two-qubit gates: CNOT, CZ, SWAP and controlled-U</a></li><li><a href="concepts-20.html"><i>26</i>Three-qubit gates: Toffoli, Fredkin and a reversible AND</a></li><li><a href="concepts-21.html"><i>27</i>The Bell states</a></li><li><a href="concepts-22.html"><i>28</i>What entanglement can and can't do</a></li><li class="heads">Part 6 · The rules that make it work</li><li><a href="concepts-23.html"><i>29</i>Interference</a></li><li><a href="concepts-24.html"><i>30</i>Phase kickback</a></li><li><a href="concepts-25.html"><i>31</i>No-cloning</a></li><li><a href="concepts-26.html" aria-current="true"><i>32</i>Why superposition alone isn't a speedup</a></li><li><a href="concepts-27.html"><i>33</i>Reversibility, ancillas and uncomputing</a></li><li class="heads">Part 7 · Circuits</li><li><a href="concepts-28.html"><i>34</i>Reading a circuit diagram</a></li><li><a href="concepts-29.html"><i>35</i>Universal gate sets</a></li><li><a href="concepts-30.html"><i>36</i>Width, depth, native gates and transpiling</a></li><li><a href="concepts-31.html"><i>37</i>Mid-circuit measurement, reset and feed-forward</a></li><li class="heads">Part 8 · First protocols</li><li><a href="concepts-32.html"><i>38</i>Superdense coding</a></li><li><a href="concepts-33.html"><i>39</i>Teleportation</a></li><li><a href="concepts-34.html"><i>40</i>BB84 quantum key distribution</a></li><li class="heads">Part 9 · First algorithms</li><li><a href="concepts-35.html"><i>41</i>Oracles</a></li><li><a href="concepts-36.html"><i>42</i>Deutsch's algorithm</a></li><li><a href="concepts-37.html"><i>43</i>The Deutsch–Jozsa algorithm</a></li><li><a href="concepts-38.html"><i>44</i>The Bernstein–Vazirani algorithm</a></li><li class="heads">Part 10 · Real machines</li><li><a href="concepts-39.html"><i>45</i>The kinds of hardware</a></li><li><a href="concepts-40.html"><i>46</i>Noise: T1, T2 and gate errors</a></li><li><a href="concepts-41.html"><i>47</i>NISQ and fault tolerance</a></li><li><a href="concepts-42.html"><i>48</i>The Qiskit workflow: Sampler and Estimator</a></li><li><a href="concepts-43.html"><i>49</i>Reading results</a></li><li class="heads">After the steps</li><li><a href="concepts-44.html"><i>→</i>Where this leads</a></li><li><a href="concepts-45.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-46.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-47.html"><i>↗</i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 32 of 49</span>
+<p class="kicker">Concepts</p>
+<h1>Why superposition alone isn't a speedup</h1>
+<p class="core"><b class="label">Core idea</b>Hadamards on n qubits make an even mix of all 2<sup>n</sup> inputs, and a function can then be applied to all of them in one go. But a measurement returns one random input, which you could have got by picking at random. Speedups only come when interference makes a useful answer likely.</p>
+<div class="prose">
+<p>Apply H to each of three qubits that start at 0, and every one of the 8 bit strings gets the same amplitude, 1 ÷ √8 ≈ 0.354, a chance of 12.5% each. With n qubits it's 2<sup>n</sup> strings at once. Feed that into a circuit that computes a function f, and the result holds f(x) for every x together. This is sometimes called <strong>quantum parallelism</strong>.</p>
+<p>Then comes the catch. Measuring gives one x, chosen at random, and its f(x). Everything else is gone. That's exactly what you'd get by picking one input at random and computing f on an ordinary computer. Measuring again gives another random x, so seeing all the answers takes about as many runs as trying them one by one.</p>
+<p>What works is asking a question about f as a whole, such as "is f constant or balanced?" or "what is f's hidden pattern?", whose answer interference can pile onto a few outcomes. Steps <a href="concepts-36.html">42</a> to <a href="concepts-38.html">44</a> show this, and so do the famous algorithms of Shor and Grover.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">So is "a quantum computer tries everything at once" wrong?</p><p>It's half right. The state does involve every input, but you can't read them all out. The real skill is getting the amplitudes to interfere so the answer you want is the one you measure.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why not measure many times and collect all the answers?</p><p>Each run gives a fresh random input, so collecting all 2<sup>n</sup> of them takes at least 2<sup>n</sup> runs, which is no better than an ordinary computer.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Is the even mix useless, then?</p><p>No. It's the usual starting point of algorithms. It's useless only if you measure it straight away.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>With 20 qubits, the even mix spreads over 1,048,576 strings, each with a chance of less than one in a million. One shot gives one of them.</p></aside>
+<figure data-drawing="fig-32" data-scene="room" id="fig-32"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="view" data-label="A Hadamard on each of three qubits, then a measurement." id="f32-c"></div><div class="fig-row three">
+<div class="view" data-label="Bloch sphere for q2." id="f32-q2"></div>
+<div class="view" data-label="Bloch sphere for q1." id="f32-q1"></div>
+<div class="view" data-label="Bloch sphere for q0." id="f32-q0"></div>
+</div><div class="fig-row two bars">
+<div class="view" data-label="3D probability bars for the eight strings." id="f32-bars"></div>
+<div class="view" data-label="3D histogram of measured results." id="f32-h"></div>
+</div></div></div></div></div><div class="ctrl">
+
+<button data-act="one" type="button">Run once</button><button data-act="many" type="button">Run 200 shots</button><button data-act="clear" type="button">Clear</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>A Hadamard on each of three qubits, then a measurement.</li><li>A Hadamard on each qubit… All eight strings now have the same chance, 12.5%.</li><li>Measured: 011, one string picked at random.</li><li>A Hadamard on each qubit… All eight strings now have the same chance, 12.5%.</li><li>Measured: 001, one string picked at random.</li><li>Now 200 more shots. After 202 shots the counts are roughly even: no better than random guessing.</li><li>Clearing the counts.</li><li>Worked example: H on three qubits, then measure.</li><li>A Hadamard on each qubit…</li><li>All eight strings now have the same chance, 12.5%.</li><li>Measured: 011, one string picked at random.</li><li>Each string had amplitude 0.707 × 0.707 × 0.707 ≈ 0.354, a chance of 1 ÷ 8 = 12.5%. One shot gives one of them.</li></ol><p class="drag-hint">Drag any panel to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> After the three Hadamards, all eight bars stand at 12.5%: every input at once. Measuring picks one string at random and every arrow snaps to a pole. Over many shots the histogram fills evenly, which is exactly what random guessing would give.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Apply H to three qubits and measure.</p>
+<ol>
+<li>Each of the 8 strings gets amplitude <span class="eq">0.707 × 0.707 × 0.707 = 1 ÷ √8 ≈ 0.354</span></li>
+<li>Its chance: <span class="eq">0.354² = 1 ÷ 8 = 12.5%</span></li>
+<li>One shot gives one string, such as 101. That's no more than an ordinary random number generator could do.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>With 4 qubits in an even mix, what's the chance of each string?</p><details><summary class="tag">Show answer</summary><p>1 ÷ 16 = 6.25%.</p></details></li>
+<li><p>What extra ingredient turns superposition into a speedup?</p><details><summary class="tag">Show answer</summary><p>Interference: gates that make the amplitudes of wrong answers cancel and those of the right answer add up before you measure.</p></details></li>
+</ol>
+</div>
+<div class="pager"><a class="btn slab" href="concepts-25.html">Step 31: No-cloning</a><a class="btn go slab" href="concepts-27.html">Step 33: Reversibility <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+<script src="../../theme/scenes/room.js?v=e849ef6f"></script>
+<script src="../../theme/drawings/qc101/kit.js?v=f339a227"></script>
+<script src="../../theme/drawings/qc101/fig-32.js?v=c6b77c46"></script>
+</body>
+</html>

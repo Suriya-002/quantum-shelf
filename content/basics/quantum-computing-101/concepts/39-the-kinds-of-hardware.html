@@ -1,0 +1,44 @@
+---
+title: The kinds of hardware
+mark: 45
+stamp: Step 45 of 49
+group: Part 10 · Real machines
+room: qc101/fig-45
+---
+
+<div class="partline" id="part-10">
+<p class="eyebrow">Part 10 · Real machines</p>
+<h2>From the idea to a run on real hardware</h2>
+<p class="lede">Everything so far assumed perfect qubits. Real ones come in several kinds, all of them noisy. This part covers the main kinds of hardware, how noise works, how error correction plans to beat it, and how to run a circuit and read what comes back.</p>
+</div>
+<p class="core"><b class="label">Core idea</b>Qubits can be built in many ways. The leading kinds are superconducting circuits, trapped ions, neutral atoms, photons and electron spins in silicon. Each makes a different trade between speed, accuracy, how long the qubits last and how easily the machine can grow.</p>
+<div class="prose">
+<p><strong>Superconducting circuits</strong> are tiny electrical circuits on a chip, cooled to about a hundredth of a degree above absolute zero in a dilution refrigerator, so that they carry current with no resistance. Microwave pulses control them. Their gates are fast, tens of nanoseconds, but each qubit only talks to its neighbours and the qubits last a short time. IBM and Google build these.</p>
+<p><strong>Trapped ions</strong> are single charged atoms held in place by electric fields inside a vacuum chamber and controlled with lasers or microwaves. Their gates are slower, microseconds or more, but very accurate, any two ions in a chain can interact, and the qubits can last for seconds. Quantinuum and IonQ build these.</p>
+<p><strong>Neutral atoms</strong> are uncharged atoms held by focused laser beams called optical tweezers, in arrays of hundreds to thousands. They're entangled by briefly exciting them into large "Rydberg" states, and they can be moved around mid-computation to change who talks to whom. QuEra, Pasqal and Atom Computing build these.</p>
+<p><strong>Photonic</strong> machines use single photons travelling through channels on a chip. Photons barely notice their surroundings and the chips can run warm, though the detectors need cooling, but photons also barely notice each other, so two-qubit gates have to be made indirectly with measurements. PsiQuantum, Xanadu and Quandela work on these. <strong>Spin qubits</strong> use single electrons trapped in structures much like the transistors in ordinary chips, which could make them easy to mass-produce; they're at an earlier stage.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Which kind will win?</p><p>Nobody knows. Each leads on something different: speed, accuracy, connectivity or ease of manufacturing. Different kinds may end up suited to different jobs.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why do some need to be so cold?</p><p>Heat jiggles things, and a jiggle can flip a qubit. Superconducting circuits also need the cold to superconduct at all. Atoms and ions are cooled with lasers instead, and their vacuum chambers can sit in an ordinary room.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What about quantum annealers?</p><p>Machines such as D-Wave's don't run gate circuits. They solve optimization problems by slowly changing a large set of qubits so they settle into a low-energy answer. They're a different model, covered in 102.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>A rough rule of thumb is how many gates fit inside a qubit's lifetime. If a qubit lasts 100 µs and a gate takes 50 ns, about 100 µs ÷ 50 ns = 2,000 gates fit. If it lasts 1 s and a gate takes 100 µs, about 10,000 fit.</p></aside>
+<figure data-drawing="fig-45" data-scene="room" id="fig-45"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="view" data-label="A 3D model that changes between five kinds of quantum hardware: a superconducting chip, a chain of trapped ions, an array of neutral atoms in tweezers, a photonic chip and spin qubits in silicon." id="f45-s"></div></div></div></div></div><div class="ctrl">
+
+<button data-hw="0" type="button">Superconducting</button><button data-hw="1" type="button">Trapped ions</button><button data-hw="2" type="button">Neutral atoms</button><button data-hw="3" type="button">Photonic</button><button data-hw="4" type="button">Spins in silicon</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>A 3D model that changes between five kinds of quantum hardware: a superconducting chip, a chain of trapped ions, an array of neutral atoms in tweezers, a photonic chip and spin qubits in silicon.</li><li>Superconducting: tiny circuits on a chip, cooled to about 0.01 degrees above absolute zero. Microwave pulses run along the lines to each qubit.</li><li>Trapped ions: single charged atoms held in a line by electric fields in a vacuum. Laser beams drive the gates, and any two ions in the chain can interact.</li><li>Neutral atoms: atoms held by focused laser beams called tweezers. An atom can be carried to a new spot mid-computation, so who talks to whom can change.</li><li>Photonic: single photons run through channels on a chip. Where two channels come close, a beam splitter mixes them.</li><li>Spins in silicon: single electrons held under tiny metal gates, like the transistors in ordinary chips. Voltage pulses move them and turn their spins.</li><li>Worked example: machine A, with 100 µs qubits and 50 ns gates.</li><li>100 µs ÷ 50 ns = 100,000 ns ÷ 50 ns = 2,000 gates fit in a lifetime.</li><li>Machine B: 1 s qubits and 100 µs gates.</li><li>1 s ÷ 100 µs = 1,000,000 µs ÷ 100 µs = 10,000 gates. Slower gates, yet more of them fit.</li></ol><p class="drag-hint">Drag the model to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> Each model shows where the qubits live and how they're driven: microwave pulses rippling along a superconducting chip, laser beams on a line of ions, an atom carried across an array by its tweezer, photons running through channels and beam splitters, and electrons hopping between dots under the gates of a silicon chip.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>How many gates fit in a qubit's lifetime, for two made-up machines?</p>
+<ol>
+<li>Machine A: qubits last 100 µs and gates take 50 ns. <span class="eq">100 µs ÷ 50 ns = 100,000 ns ÷ 50 ns = 2,000 gates</span></li>
+<li>Machine B: qubits last 1 s and gates take 100 µs. <span class="eq">1 s ÷ 100 µs = 1,000,000 µs ÷ 100 µs = 10,000 gates</span></li>
+<li>B's gates are 2,000 times slower, yet more of them fit in a lifetime. Speed alone doesn't decide which machine is better.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>A qubit lasts 200 µs and a gate takes 40 ns. How many gates fit?</p><details><summary class="tag">Show answer</summary><p>200,000 ns ÷ 40 ns = 5,000.</p></details></li>
+<li><p>Which kinds of hardware let any two qubits interact directly?</p><details><summary class="tag">Show answer</summary><p>Trapped ions, within one chain. Neutral atoms get close by moving atoms next to each other.</p></details></li>
+</ol>
+</div>

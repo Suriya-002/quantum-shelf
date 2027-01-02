@@ -1,0 +1,38 @@
+---
+title: Vectors and Dirac notation
+mark: 5
+stamp: Step 5 of 49
+room: qc101/fig-5
+---
+
+<p class="core"><b class="label">Core idea</b>A qubit's state is a list of two amplitudes, written as a column. The symbols |0⟩ and |1⟩ name the two basic columns, and every state can be written as a|0⟩ + b|1⟩, where a and b are amplitudes whose squared sizes add up to 1.</p>
+<div class="prose">
+<p>A <strong>vector</strong> here is a short list of numbers written in a column. The state "zero" is the column (1, 0) and the state "one" is (0, 1). Physicists write them as <span class="ket">|0⟩</span> and <span class="ket">|1⟩</span>, read "ket zero" and "ket one". This bracket style is called Dirac notation.</p>
+<p>Any state of one qubit is a mix of the two: <span class="ket">|ψ⟩ = a|0⟩ + b|1⟩</span>, which is the column (a, b). ψ, the Greek letter psi, is the usual name for "some state". The numbers a and b are the <strong>amplitudes</strong>. Their squared sizes are the chances of reading 0 and 1, so they must add up to 1: |a|² + |b|² = 1. A state that obeys this is called <strong>normalized</strong>.</p>
+<p>When a and b are ordinary numbers, you can draw the state as an arrow on a plane with |0⟩ along one axis and |1⟩ along the other. Normalized means the arrow's tip sits on a circle of radius 1. Vectors add entry by entry and scale by multiplying every entry, so a|0⟩ + b|1⟩ means "go a along the |0⟩ axis, then b along the |1⟩ axis".</p>
+<p>The mirror image of a ket is a <strong>bra</strong>, written ⟨ψ|. It's the same numbers laid out as a row, each replaced by its conjugate. Bras and kets snap together into the inner product of <a href="toolkit-3.html">step 6</a>.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is |0⟩ the zero vector?</p><p>No, and this trips everyone up. |0⟩ is the state "zero", the column (1, 0), which has length 1. The all-zero column (0, 0) isn't a state at all.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why use these odd brackets?</p><p>Paul Dirac introduced them in 1939. They're short, they show at a glance which things are states, and a bra next to a ket, ⟨φ|ψ⟩, reads naturally as "how much φ is in ψ".</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if the squared sizes don't add up to 1?</p><p>Then divide both amplitudes by the square root of their total. For |0⟩ + |1⟩ the total is 1 + 1 = 2, so the normalized state is (|0⟩ + |1⟩) ÷ √2, with both amplitudes about 0.707.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>1 ÷ √2 ≈ 0.7071, and 0.7071 × 0.7071 ≈ 0.5. That's why the even mix of 0 and 1 has amplitudes of about 0.707: each squares to a 50% chance.</p></aside>
+<figure data-drawing="fig-5" data-scene="room" id="fig-5"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="view" data-label="A plane drawn in 3D with the |0⟩ direction across and the |1⟩ direction up, and a dashed circle of radius 1. A gold arrow for the state is built from a steps along |0⟩ and b steps along |1⟩." id="f5-s"></div></div></div></div></div><div class="ctrl">
+
+<button data-act="a" type="button">State (0.6, 0.8)</button><button data-act="b" type="button">State (0.8, −0.6)</button><button data-act="norm" type="button">Normalize |0⟩ + |1⟩</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>A plane drawn in 3D with the |0⟩ direction across and the |1⟩ direction up, and a dashed circle of radius 1.</li><li>Build 0.6|0⟩ + 0.8|1⟩: go 0.6 along |0⟩, then 0.8 along |1⟩.</li><li>The gold arrow ends on the circle: 0.36 + 0.64 = 1, a valid state.</li><li>Now 0.8|0⟩ − 0.6|1⟩: a negative amplitude points the other way.</li><li>|0⟩ + |1⟩ lands outside the circle: 1 + 1 = 2, too long.</li><li>Divide both by √2 and it shrinks onto the circle: 0.707|0⟩ + 0.707|1⟩.</li><li>Worked example: 0.6|0⟩ + 0.8|1⟩.</li><li>The amplitudes are 0.6 and 0.8, so the column is (0.6, 0.8).</li><li>Check: 0.6 × 0.6 + 0.8 × 0.8 = 0.36 + 0.64 = 1. It ends on the circle, so it is valid.</li><li>Reading it gives 0 with a chance of 36% and 1 with a chance of 64%.</li></ol><p class="drag-hint">Drag the plane to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> The blue arrows are a times |0⟩ and b times |1⟩, placed tip to tail. The gold arrow from the centre to the end is their sum, the state a|0⟩ + b|1⟩. A valid state always ends on the dashed circle of radius 1; |0⟩ + |1⟩ starts outside it and shrinks back onto it when normalized.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Write the state 0.6|0⟩ + 0.8|1⟩ as a column and check that it's valid.</p>
+<ol>
+<li>The amplitudes are a = 0.6 and b = 0.8, so the column is <span class="eq">(0.6, 0.8)</span></li>
+<li>Check the squared sizes: <span class="eq">0.6 × 0.6 + 0.8 × 0.8 = 0.36 + 0.64 = 1</span> It's normalized: a valid state.</li>
+<li>Reading it gives 0 with a chance of 36% and 1 with a chance of 64%.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>Is 0.5|0⟩ + 0.5|1⟩ a valid state?</p><details><summary class="tag">Show answer</summary><p>No. 0.25 + 0.25 = 0.5, not 1. Dividing both amplitudes by √0.5 gives 0.707|0⟩ + 0.707|1⟩, which is valid.</p></details></li>
+<li><p>Which column is the state |1⟩?</p><details><summary class="tag">Show answer</summary><p>(0, 1): no amount of |0⟩ and all of |1⟩.</p></details></li>
+</ol>
+</div>

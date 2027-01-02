@@ -1,0 +1,31 @@
+---
+title: Turning Ising into QUBO, and back
+mark: Q2
+stamp: Lesson Q2
+group: Chapter 2 · QUBO
+drawings: ising/kit ising/q2
+---
+
+<p class="lede">You will often have a problem written one way and a solver that wants the other. This lesson derives the exact recipe in both directions, with every minus sign on the board, so you can convert by hand and check what a program gives you. It ends with the plus-sign version that D-Wave's software uses.</p>
+<p class="label">The idea in plain words</p>
+<p>A thermometer can show the same warmth in Celsius or in Fahrenheit. The numbers are different, but there is a recipe to go from one to the other, F = 1.8 × (the Celsius reading) + 32. The +32 at the end is a plain number that shifts every reading by the same amount.</p>
+<p>Spins and bits are two codes for the same switch. A spin says up or down with +1 or −1, and a bit says the same thing with 1 or 0. The recipe between them is s = 2x − 1. Put it into the Ising energy and multiply out the brackets. A QUBO energy comes out, plus a plain number C left over. That plain number moves every energy by the same amount, like the +32, so it never changes which arrangement is the lowest.</p>
+<p>Set any couplings and fields in the converter below. It works out the QUBO table and C, and checks every arrangement.</p>
+<figure data-drawing="fig-Q2-m" id="fig-Q2-m"><p class="fig-tag">Animation · the main idea</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="A converter. On the left are two or three spins with their couplings and fields. In the middle is the QUBO table worked out from them, with the plain number C. On the right is a table of every arrangement, showing that the Ising energy equals the QUBO energy plus C in every row.">
+        <g id="Q2m-g"></g>
+      </svg><div class="ctrl">
+<span class="grp"><button aria-pressed="true" id="Q2m-n2" type="button">2 spins</button><button aria-pressed="false" id="Q2m-n3" type="button">3 spins</button></span>
+<span class="opt"><label for="Q2m-j12">J₁₂</label><input id="Q2m-j12" max="2" min="-2" step="0.5" type="range" value="1"/><output for="Q2m-j12" id="Q2m-j12o">1</output></span>
+<span class="opt"><label for="Q2m-h1">h₁</label><input id="Q2m-h1" max="2" min="-2" step="0.5" type="range" value="0.5"/><output for="Q2m-h1" id="Q2m-h1o">0.5</output></span>
+<span class="opt"><label for="Q2m-h2">h₂</label><input id="Q2m-h2" max="2" min="-2" step="0.5" type="range" value="-1"/><output for="Q2m-h2" id="Q2m-h2o">−1</output></span>
+<span class="opt" hidden="" id="Q2m-o13"><label for="Q2m-j13">J₁₃</label><input id="Q2m-j13" max="2" min="-2" step="0.5" type="range" value="-1"/><output for="Q2m-j13" id="Q2m-j13o">−1</output></span>
+<span class="opt" hidden="" id="Q2m-o23"><label for="Q2m-j23">J₂₃</label><input id="Q2m-j23" max="2" min="-2" step="0.5" type="range" value="2"/><output for="Q2m-j23" id="Q2m-j23o">2</output></span>
+<span class="opt" hidden="" id="Q2m-o3"><label for="Q2m-h3">h₃</label><input id="Q2m-h3" max="2" min="-2" step="0.5" type="range" value="0"/><output for="Q2m-h3" id="Q2m-h3o">0</output></span>
+</div><div class="live"><b id="Q2m-r1"></b> <span id="Q2m-r2"></span> </div>
+<ol class="script" hidden><li>A converter. On the left are two or three spins with their couplings and fields. In the middle is the QUBO table worked out from them, with the plain number C. <b>Q₁₂ = −4J₁₂ = −4, Q₁₁ = 1, Q₂₂ = 4, and C = −1.5.</b> Row ↑↑ ↔ 11 has E Ising = −0.5, and E QUBO + C = 1 + (−1.5) = −0.5 ✔</li><li>Row ↑↓ ↔ 10 has E Ising = −0.5, and E QUBO + C = 1 + (−1.5) = −0.5 ✔</li><li>Row ↓↑ ↔ 01 has E Ising = 2.5, and E QUBO + C = 4 + (−1.5) = 2.5 ✔</li><li>Row ↓↓ ↔ 00 has E Ising = −1.5, and E QUBO + C = 0 + (−1.5) = −1.5 ✔</li><li><b>Q₁₂ = −4J₁₂ = 8, Q₁₁ = −5, Q₂₂ = −2, and C = 1.5.</b> Row ↑↑ ↔ 11 has E Ising = 2.5, and E QUBO + C = 1 + 1.5 = 2.5 ✔</li><li><b>Q₁₂ = 8, Q₁₃ = 4, Q₂₃ = −8, Q₁₁ = −7, Q₂₂ = 2, Q₃₃ = 2, and C = 0.5.</b> Row ↑↑↓ ↔ 110 has E Ising = 3.5, and E QUBO + C = 3 + 0.5 = 3.5 ✔</li></ol>
+<figcaption><strong>What to watch.</strong> The gold row walks down the table, and the spins on the left show that row's arrangement. The boxes of Q that light up are the ones whose row and column bits are both 1, as in Lesson Q1. The last column always equals the Ising column, whatever numbers you set.</figcaption></figure>
+<aside class="query"><p class="label">Doubt</p>
+<p class="q">If C never changes the best arrangement, can I just drop it?</p>
+<p>To find the best arrangement, yes. But keep it whenever you want the real energy, for example to compare a solver's report with your own sum, or to check that a penalty came out as 0 in Lesson Q3. D-Wave's dimod library carries it along for you and calls it the offset.</p>
+</aside>

@@ -1,0 +1,48 @@
+---
+title: Reading a circuit diagram
+mark: 34
+stamp: Step 34 of 49
+group: Part 7 · Circuits
+room: qc101/fig-34
+---
+
+<div class="partline" id="part-7">
+<p class="eyebrow">Part 7 · Circuits</p>
+<h2>How quantum programs are written, and rewritten for real chips</h2>
+<p class="lede">A quantum program is a circuit: qubits as lines, gates as boxes, time running left to right. This part covers how to read one, which small sets of gates can build everything, how a circuit is rewritten to fit a real chip, and what changes when results can steer the rest of the circuit.</p>
+</div>
+<p class="core"><b class="label">Core idea</b>A circuit diagram is like sheet music for qubits. Each horizontal line is one qubit, time runs from left to right, boxes are gates, dots joined to a ⊕ are CNOTs, and meter symbols are measurements whose results go into ordinary bits.</p>
+<div class="prose">
+<p>Every qubit gets a horizontal line, called a <strong>wire</strong>, labelled on the left. In Qiskit's drawings q0 is the top wire. Each qubit starts at |0⟩ unless something says otherwise. Ordinary bits that hold measurement results are drawn as a double line at the bottom.</p>
+<p>Read from left to right. A box with a letter is a one-qubit gate on that wire. A dot on one wire joined by a vertical line to a ⊕ on another is a CNOT: the dot is the control, the ⊕ is the target. Two dots joined together are a CZ, and two × marks joined together are a SWAP. A box with a little meter is a measurement. A dashed vertical line is a <strong>barrier</strong>: it does nothing to the qubits, but it stops the compiler from moving gates across it.</p>
+<p>Gates stacked in the same column act on different qubits at the same time; together they form one <strong>layer</strong>. To understand a circuit, follow the state layer by layer, exactly as the animation below does. In Qiskit code this circuit is three lines: <span class="ket">qc.h(0)</span>, <span class="ket">qc.cx(0, 1)</span>, <span class="ket">qc.cx(1, 2)</span>, followed by <span class="ket">qc.measure_all()</span>.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does the order of the wires match where the qubits sit on the chip?</p><p>No. The drawing order is only a labelling. On the chip, the qubits sit in some fixed pattern, and the compiler decides which physical qubit plays each wire (<a href="concepts-30.html">step 36</a>).</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why do some gates line up in a column?</p><p>Because they act on different qubits and can happen at the same moment. The number of columns needed, once everything that can be parallel is, is the circuit's depth (<a href="concepts-30.html">step 36</a>).</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">What if a gate acts on wires that aren't next to each other in the drawing?</p><p>It's drawn across the wires in between, but it doesn't touch them. The vertical line only shows which qubits are involved.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>This circuit uses 3 qubits and 3 gates in 3 layers, plus a measurement, and creates the GHZ state (|000⟩ + |111⟩) ÷ √2 from <a href="concepts-22.html">step 28</a>.</p></aside>
+<figure data-drawing="fig-34" data-scene="room" id="fig-34"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="view" data-label="A three-qubit circuit: H on q0, CNOT from q0 to q1, CNOT from q1 to q2, a barrier, then measurements. A purple playhead marks the current step." id="f34-c"></div><div class="fig-row three">
+<div class="view" data-label="Bloch sphere for q0." id="f34-q0"></div>
+<div class="view" data-label="Bloch sphere for q1." id="f34-q1"></div>
+<div class="view" data-label="Bloch sphere for q2." id="f34-q2"></div>
+</div><div class="view" data-label="3D amplitude bars for the eight strings." id="f34-bars"></div></div></div></div></div><div class="ctrl">
+
+
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>Start: every qubit at 0, the state |000⟩.</li><li>Column 1, H on q0: 0.707|000⟩ + 0.707|001⟩.</li><li>Column 2, CNOT from q0 to q1: 0.707|000⟩ + 0.707|011⟩.</li><li>Column 3, CNOT from q1 to q2: 0.707|000⟩ + 0.707|111⟩. All three are entangled.</li><li>The barrier changes nothing; it only keeps the compiler from moving gates across it.</li><li>Measured all three: 111. It is always 000 or 111.</li><li>Worked example: read the circuit column by column. Start: every qubit at 0, the state |000⟩.</li><li>Column 1, H on q0: 0.707|000⟩ + 0.707|001⟩.</li><li>Column 2, CNOT from q0 to q1: 0.707|000⟩ + 0.707|011⟩.</li><li>Column 3, CNOT from q1 to q2: 0.707|000⟩ + 0.707|111⟩. All three are entangled.</li><li>Measuring gives 000 or 111, at 50% each.</li></ol><p class="drag-hint">Drag any panel to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> The purple dashed playhead moves through the circuit one column at a time, and the spheres and bars show the state after each step. After the H, q0 is an even mix; each CNOT spreads the entanglement one qubit further, until all three arrows have shrunk and the bars stand only on 000 and 111. Use the step buttons to move through it at your own pace.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Read the circuit column by column, in Qiskit's order |q2 q1 q0⟩.</p>
+<ol>
+<li>Start: <span class="eq">|000⟩</span></li>
+<li>H on q0: <span class="eq">0.707|000⟩ + 0.707|001⟩</span></li>
+<li>CNOT from q0 to q1 flips q1 where q0 is 1: <span class="eq">0.707|000⟩ + 0.707|011⟩</span></li>
+<li>CNOT from q1 to q2 flips q2 where q1 is 1: <span class="eq">0.707|000⟩ + 0.707|111⟩</span> Measuring gives 000 or 111, at 50% each.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>A circuit shows H on q0 and X on q1 in the same column. Do they happen one after the other?</p><details><summary class="tag">Show answer</summary><p>They happen at the same time, in one layer. They act on different qubits, so the order between them doesn't matter.</p></details></li>
+<li><p>In the drawing, a dot on q1 is joined to a ⊕ on q0. Which qubit is the control?</p><details><summary class="tag">Show answer</summary><p>q1, the one with the dot. q0 is the target.</p></details></li>
+</ol>
+</div>

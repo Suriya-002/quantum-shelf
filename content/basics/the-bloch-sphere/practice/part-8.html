@@ -1,0 +1,32 @@
+---
+title: The circles: what slicing the sphere means
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Every point of a circle of constant height has z = −0.6. Find P(0) and P(1) for each of them.</p>
+<details><summary class="tag">Show solution</summary><ol><li>P(0) = (1 − 0.6) ÷ 2 = 0.2.</li><li>P(1) = (1 + 0.6) ÷ 2 = 0.8.</li></ol><p><span class="gk">Answer</span> 20% and 80%, for every point of that circle.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>On the circle where θ = 120°, find P(+ along X) at φ = 0° and at φ = 180°.</p>
+<details><summary class="tag">Show solution</summary><ol><li>sin 120° = 0.866.</li><li>φ = 0°: (1 + 0.866) ÷ 2 = 0.933. φ = 180°: (1 − 0.866) ÷ 2 = 0.067.</li></ol><p><span class="gk">Answer</span> 93.3% and 6.7%.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Show that |0⟩ and |+i⟩ lie on the same cut across X, and find its P(+ along X).</p>
+<details><summary class="tag">Show solution</summary><ol><li>|0⟩ is (0, 0, 1) and |+i⟩ is (0, 1, 0). Both have x = 0.</li><li>So both lie on the cut across X at c = 0, the circle through ±Y and ±Z.</li><li>By (7), P(+ along X) = (1 + 0) ÷ 2 = 0.5 for both.</li></ol><p><span class="gk">Answer</span> Both are on the cut at c = 0, and both read +1 along X half the time.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>A state is multiplied by e<sup>i30°</sup>. Then only its number for 1 is multiplied by e<sup>i30°</sup>. Which of the two moves the point, and how?</p>
+<details><summary class="tag">Show solution</summary><p>The first multiplies both numbers, a global phase, so by (9) it moves nothing. The second turns only the number for 1, so φ grows by 30°, and the point moves 30° around its circle of constant height, toward Y if it started on the +X side.</p>
+</details></li>
+</ol>
+<aside class="remember"><p class="label">Remember</p>
+<ul>
+<li>A flat cut across a direction n is a circle, and every point on it has the same chances for a reading along n.</li>
+<li>On a circle of constant height, every state has the same P(0) and P(1). Going around changes only the relative phase φ, which shows in the X and Y readings.</li>
+<li>The equator holds every 50/50 state. The half circles from top to bottom keep φ and change the split.</li>
+<li>Spinning in place, both numbers turned together, is a global phase and moves nothing.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Thinking every point of one circle is the same state. They share one reading's chances and differ in the others.</li>
+<li>Mixing up the two circles: going around the Z axis moves the point; spinning in place does not.</li>
+</ul></aside>

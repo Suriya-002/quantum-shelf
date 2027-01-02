@@ -1,0 +1,91 @@
+---
+title: Complex numbers and the chance rule
+lesson: What a qubit's state is
+drawings: bloch
+---
+
+<p class="label">By the end you can show</p>
+<div class="slip odd big"><span>|<i>ψ</i>⟩ = <i>α</i>|0⟩ + <i>β</i>|1⟩&nbsp;&nbsp;&nbsp; <i>P</i>(0) = |<i>α</i>|<sup>2</sup>,&nbsp; <i>P</i>(1) = |<i>β</i>|<sup>2</sup></span></div>
+<div class="slip"><span>|<i>α</i>|<sup>2</sup> + |<i>β</i>|<sup>2</sup> = 1&nbsp;&nbsp;&nbsp;&nbsp; <i>z</i> = <i>r</i> e<sup><i>iφ</i></sup></span></div>
+<p class="label">On the board</p>
+<p>We start from the number i and build every rule we need for the rest of the page. Every step makes one small move and is checked with numbers.</p>
+<h2>Step 1 · The number i</h2>
+<p>No ordinary number gives a negative answer when you square it, since 2 × 2 = 4 and (−2) × (−2) = 4 too. So we define a new number, i, by one rule: its square is −1.</p>
+<div class="slip" id="r-1"><span><i>i</i> × <i>i</i> = <i>i</i><sup>2</sup> = −1</span><b>(1)</b></div>
+<p class="chk"><b>Check with numbers.</b> (2<i>i</i>)² = 2 × 2 × <i>i</i> × <i>i</i> = 4 × (−1) = −4, and <i>i</i>³ = <i>i</i>² × <i>i</i> = −<i>i</i> ✔</p>
+<h2>Step 2 · A complex number has two parts</h2>
+<p>A complex number is an ordinary number a plus an ordinary number b times i. We call a the real part and b the imaginary part. On a flat grid, a is measured across and b is measured up.</p>
+<div class="slip odd" id="r-2"><span><i>z</i> = <i>a</i> + <i>bi</i></span><b>(2)</b></div>
+<p class="chk"><b>Check with numbers.</b> 0.8<i>i</i> has a = 0 and b = 0.8, so it sits 0.8 straight up. −1 has a = −1 and b = 0, so it sits 1 to the left ✔</p>
+<h2>Step 3 · Adding and multiplying</h2>
+<p>To add, add the real parts and add the imaginary parts. To multiply, multiply out the brackets, each part by each part, and then use rule (1) to turn i² into −1.</p>
+<div class="slip"><span>(<i>a</i> + <i>bi</i>) + (<i>c</i> + <i>di</i>) = (<i>a</i> + <i>c</i>) + (<i>b</i> + <i>d</i>)<i>i</i></span></div>
+<div class="slip odd"><span>(<i>a</i> + <i>bi</i>)(<i>c</i> + <i>di</i>) = <i>ac</i> + <i>adi</i> + <i>bci</i> + <i>bdi</i><sup>2</sup></span></div>
+<div class="slip" id="r-3"><span>(<i>a</i> + <i>bi</i>)(<i>c</i> + <i>di</i>) = (<i>ac</i> − <i>bd</i>) + (<i>ad</i> + <i>bc</i>)<i>i</i></span><b>(3)</b></div>
+<p class="chk"><b>Check with numbers.</b> (0.6 + 0.2<i>i</i>) + (0.1 + 0.5<i>i</i>) = 0.7 + 0.7<i>i</i>. And (1 + <i>i</i>)(1 + <i>i</i>) = (1 − 1) + (1 + 1)<i>i</i> = 2<i>i</i> ✔</p>
+<h2>Step 4 · The size of a complex number</h2>
+<p>The point a + bi, the point a on the across line, and the center make a right triangle. Its two short sides are a and b, and its long side is the arrow. Pythagoras gives the arrow's length, which we call the size and write with two bars, |z|.</p>
+<div class="slip odd" id="r-4"><span>|<i>z</i>| = <span class="sq"><span><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup></span></span></span><b>(4)</b></div>
+<p class="chk"><b>Check with numbers.</b> |0.6 + 0.8<i>i</i>| = √(0.36 + 0.64) = √1 = 1. |0.5 + 0.5<i>i</i>| = √(0.25 + 0.25) = √0.5 = 0.7071 ✔</p>
+<figure data-drawing="fig-t1s4" id="fig-t1s4"><p class="fig-tag">Picture for steps 4 to 8</p>
+<svg aria-label="A grid for complex numbers. The point 0.5 plus 0.5i is drawn with its across and up parts. Its size 0.7071 is the long side of a right triangle and its angle is 45 degrees. Then the number of size 1 at 45 degrees is multiplied by itself, and the arrow turns to 90 degrees, which is i, and then to 180 degrees, which is minus 1." role="img" viewbox="0 0 680 280"><g id="t1s4-g"></g></svg><div class="live"><b id="t1s4-r1"></b> <span id="t1s4-r2"></span> </div>
+<ol class="script" hidden><li><b id="t1s4-r1" data-words="The number 0.5 + 0.5i is the point 0.5 across and 0.5 up.">The number 0.5 + 0.5i is the point 0.5 across and 0.5 up.</b> <span id="t1s4-r2" data-words="The dashed lines are its real part, 0.5, and its imaginary part, 0.5.">The dashed lines are its real part, 0.5, and its imaginary part, 0.5.</span></li><li><b id="t1s4-r1" data-words="Its size is the long side of the right triangle.">Its size is the long side of the right triangle.</b> <span id="t1s4-r2" data-words="By Pythagoras, |z| = √(0.25 + 0.25) = √0.5 = 0.7071.">By Pythagoras, |z| = √(0.25 + 0.25) = √0.5 = 0.7071.</span></li><li><b id="t1s4-r1" data-words="Its angle, measured from the across direction, is 45°.">Its angle, measured from the across direction, is 45°.</b> <span id="t1s4-r2" data-words="cos φ = 0.5 ÷ 0.7071 = 0.7071 and sin φ = 0.7071, the values at 45°.">cos φ = 0.5 ÷ 0.7071 = 0.7071 and sin φ = 0.7071, the values at 45°.</span></li><li><b id="t1s4-r1" data-words="The number of size 1 at 45° is e^(i45°)."><span>The number of size 1 at 45° is e</span><sup>i45°</sup><span>.</span></b> <span id="t1s4-r2" data-words="Stretch the arrow to size 1 and keep the angle: 0.7071 + 0.7071i.">Stretch the arrow to size 1 and keep the angle: 0.7071 + 0.7071i.</span></li><li><b id="t1s4-r1" data-words="Multiply e^(i45°) by itself: the angles add to 90°."><span>Multiply e</span><sup>i45°</sup><span> by itself: the angles add to 90°.</span></b> <span id="t1s4-r2" data-words="The size stays 1 and the arrow turns 45° more, to i, straight up.">The size stays 1 and the arrow turns 45° more, to i, straight up.</span></li><li><b id="t1s4-r1" data-words="Multiply i by i: the angles add to 180°.">Multiply i by i: the angles add to 180°.</b> <span id="t1s4-r2" data-words="The arrow turns 90° more and lands on −1. This is i² = −1, seen as angles.">The arrow turns 90° more and lands on −1. This is i² = −1, seen as angles.</span></li></ol>
+</figure>
+<h2>Step 5 · The angle of a complex number</h2>
+<p>The angle φ (phi) of the arrow is measured from the across direction, turning toward up. In the right triangle of step 4, the side next to φ is a and the long side is |z|, so cos φ = a ÷ |z|. The side across from φ is b, so sin φ = b ÷ |z|. This angle is the number's phase.</p>
+<div class="slip" id="r-5"><span>cos <i>φ</i> = <span class="fr"><span><i>a</i></span><span><i>|z|</i></span></span>,&nbsp;&nbsp; sin <i>φ</i> = <span class="fr"><span><i>b</i></span><span><i>|z|</i></span></span></span><b>(5)</b></div>
+<p class="chk"><b>Check with numbers.</b> For 0.5 + 0.5<i>i</i>, cos φ = 0.5 ÷ 0.7071 = 0.7071 and sin φ = 0.7071. Both are the values at 45°, so φ = 45° ✔</p>
+<h2>Step 6 · Size-and-angle form</h2>
+<p>Multiply both sides of (5) by |z|. Then a = |z| cos φ and b = |z| sin φ. Put these into (2), and take |z| out as a common factor. We write r for the size |z|.</p>
+<div class="slip odd" id="r-6"><span><i>z</i> = <i>r</i> cos <i>φ</i> + <i>i r</i> sin <i>φ</i> = <i>r</i>(cos <i>φ</i> + <i>i</i> sin <i>φ</i>)</span><b>(6)</b></div>
+<p class="chk"><b>Check with numbers.</b> r = 0.7071 and φ = 45° give 0.7071 × (0.7071 + 0.7071<i>i</i>) = 0.5 + 0.5<i>i</i>, the number we started from ✔</p>
+<h2>Step 7 · The short name e<sup>iφ</sup></h2>
+<p>The bracket cos φ + i sin φ is the complex number of size 1 at angle φ. It is used so often that it has a short name, e<sup>iφ</sup>. The fact that this short name matches the number e = 2.718 raised to the power iφ is called Euler's formula. On this page we only use two things about e<sup>iφ</sup>: its size is 1, and its angle is φ.</p>
+<div class="slip" id="r-7"><span>e<sup><i>iφ</i></sup> = cos <i>φ</i> + <i>i</i> sin <i>φ</i>,&nbsp;&nbsp;&nbsp; so&nbsp;&nbsp; <i>z</i> = <i>r</i> e<sup><i>iφ</i></sup></span><b>(7)</b></div>
+<p class="chk"><b>Check with numbers.</b> e<sup>i90°</sup> = cos 90° + <i>i</i> sin 90° = 0 + <i>i</i> = <i>i</i>. e<sup>i180°</sup> = −1 + 0<i>i</i> = −1. Its size is √(cos² φ + sin² φ) = 1 for every φ ✔</p>
+<h2>Step 8 · Multiplying adds the angles</h2>
+<p>Multiply two numbers of size 1 with rule (3), taking a = cos A, b = sin A, c = cos B and d = sin B.</p>
+<div class="slip odd"><span>e<sup><i>iA</i></sup> e<sup><i>iB</i></sup> = (cos <i>A</i> cos <i>B</i> − sin <i>A</i> sin <i>B</i>) + <i>i</i>(sin <i>A</i> cos <i>B</i> + cos <i>A</i> sin <i>B</i>)</span></div>
+<p>School trigonometry has two angle-addition rules: cos(A + B) = cos A cos B − sin A sin B, and sin(A + B) = sin A cos B + cos A sin B. The first bracket is cos(A + B) and the second is sin(A + B).</p>
+<div class="slip" id="r-8"><span>e<sup><i>iA</i></sup> e<sup><i>iB</i></sup> = cos(<i>A</i> + <i>B</i>) + <i>i</i> sin(<i>A</i> + <i>B</i>) = e<sup><i>i</i>(<i>A</i> + <i>B</i>)</sup></span><b>(8)</b></div>
+<p>So multiplying by e<sup>iB</sup> keeps the size and turns the angle by B. With sizes, r e<sup>iA</sup> × s e<sup>iB</sup> = rs e<sup>i(A + B)</sup>: sizes multiply and angles add.</p>
+<p class="chk"><b>Check with numbers.</b> A = B = 45°: (0.7071 + 0.7071<i>i</i>)² = (0.5 − 0.5) + (0.5 + 0.5)<i>i</i> = <i>i</i>, which is e<sup>i90°</sup> ✔ And A = 30°, B = 60°: cos 90° = 0.866 × 0.5 − 0.5 × 0.866 = 0 ✔</p>
+<h2>Step 9 · The size squared, with the flipped number</h2>
+<p>Flip the sign of the imaginary part of z and you get a number called z star, z*, the conjugate of z. Multiply z* by z with rule (3). The two middle parts cancel and i² = −1 turns the last part positive.</p>
+<div class="slip odd"><span>(<i>a</i> − <i>bi</i>)(<i>a</i> + <i>bi</i>) = <i>a</i><sup>2</sup> + <i>abi</i> − <i>abi</i> − <i>b</i><sup>2</sup><i>i</i><sup>2</sup></span></div>
+<div class="slip" id="r-9"><span><i>z</i>* <i>z</i> = <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = |<i>z</i>|<sup>2</sup></span><b>(9)</b></div>
+<p class="chk"><b>Check with numbers.</b> z = 0.6 + 0.8<i>i</i>: (0.6 − 0.8<i>i</i>)(0.6 + 0.8<i>i</i>) = 0.36 + 0.64 = 1 = |z|² ✔</p>
+<h2>Step 10 · The chance rule</h2>
+<p>Quantum physics gives one rule that this page takes as given, the Born rule. The chance of a reading is the size of its number, squared. One of the two readings always comes out, so the two chances add up to 1. A pair of numbers that obeys this is called normalized.</p>
+<div class="slip odd" id="r-10"><span><i>P</i>(0) = |<i>α</i>|<sup>2</sup>,&nbsp;&nbsp; <i>P</i>(1) = |<i>β</i>|<sup>2</sup>,&nbsp;&nbsp; |<i>α</i>|<sup>2</sup> + |<i>β</i>|<sup>2</sup> = 1</span><b>(10)</b></div>
+<p class="chk"><b>Check with numbers.</b> α = 0.6 and β = 0.8<i>i</i> give 0.36 and 0.64, and 0.36 + 0.64 = 1 ✔</p>
+<h2>Step 11 · The state as a column</h2>
+<p>Gates act on states by matrix multiplication, so we also write a state as a column of its two numbers, the number for 0 on top. The labels |0⟩ and |1⟩ are the columns with a 1 in one place.</p>
+<div class="slip" id="r-11"><span>|0⟩ = <span class="br">[</span>1, 0<span class="br">]</span><sup>T</sup>,&nbsp; |1⟩ = <span class="br">[</span>0, 1<span class="br">]</span><sup>T</sup>,&nbsp; <i>α</i>|0⟩ + <i>β</i>|1⟩ = <span class="br">[</span><i>α</i>, <i>β</i><span class="br">]</span><sup>T</sup></span><b>(11)</b></div>
+<p>The small T means the row is stood up as a column.</p>
+<p class="chk"><b>Check with numbers.</b> 0.6|0⟩ + 0.8<i>i</i>|1⟩ = 0.6 × [1, 0]<sup>T</sup> + 0.8<i>i</i> × [0, 1]<sup>T</sup> = [0.6, 0.8<i>i</i>]<sup>T</sup> ✔</p>
+<p class="hence">Hence derived ✔</p>
+<aside class="result"><p class="label">Result</p>
+<div class="slip odd big"><span><i>P</i>(0) = |<i>α</i>|<sup>2</sup>,&nbsp; <i>P</i>(1) = |<i>β</i>|<sup>2</sup>,&nbsp; |<i>α</i>|<sup>2</sup> + |<i>β</i>|<sup>2</sup> = 1</span></div>
+<p>A qubit's state is two complex numbers, α for the reading 0 and β for the reading 1. Each has a size and an angle. The chances come from the sizes alone. Multiplying complex numbers multiplies their sizes and adds their angles.</p>
+<p class="label">Rules to cite</p>
+<ul>
+<li>(1) The number i · <span class="m"><i>i</i><sup>2</sup> = −1</span></li>
+<li>(3) Multiplying · <span class="m">(<i>a</i> + <i>bi</i>)(<i>c</i> + <i>di</i>) = (<i>ac</i> − <i>bd</i>) + (<i>ad</i> + <i>bc</i>)<i>i</i></span></li>
+<li>(4) Size · <span class="m">|<i>z</i>| = √(<i>a</i>² + <i>b</i>²)</span></li>
+<li>(7) Size-and-angle form · <span class="m"><i>z</i> = <i>r</i> e<sup><i>iφ</i></sup>, e<sup><i>iφ</i></sup> = cos <i>φ</i> + <i>i</i> sin <i>φ</i></span></li>
+<li>(8) Angles add · <span class="m">e<sup><i>iA</i></sup> e<sup><i>iB</i></sup> = e<sup><i>i</i>(<i>A</i> + <i>B</i>)</sup></span></li>
+<li>(9) Size squared · <span class="m"><i>z</i>* <i>z</i> = |<i>z</i>|²</span></li>
+<li>(10) Chance rule · <span class="m"><i>P</i>(0) = |<i>α</i>|², <i>P</i>(1) = |<i>β</i>|², sum 1</span></li>
+</ul>
+<div class="table-box"><table class="sym">
+<thead><tr><th>Symbol</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td><i>α</i>, <i>β</i></td><td>the number for the reading 0 and the number for the reading 1</td></tr>
+<tr><td>|<i>z</i>|, <i>r</i></td><td>the size of the complex number z</td></tr>
+<tr><td><i>φ</i></td><td>the angle of a complex number, its phase</td></tr>
+<tr><td><i>z</i>*</td><td>z with the sign of its imaginary part flipped</td></tr>
+<tr><td><i>P</i>(0), <i>P</i>(1)</td><td>the chance of reading 0, the chance of reading 1</td></tr>
+</tbody>
+</table></div>
+</aside>

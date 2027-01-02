@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal gate sets · Quantum Computing 101 · The Quantum Shelf</title>
+<meta name="description" content="Quantum, from the ground up. Ten shelves, from the basics to error correction and hardware.">
+<link rel="icon" href="../../theme/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../theme/fonts.css?v=08da3554">
+<link rel="stylesheet" href="../../theme/site.css?v=ff1bd980">
+<link rel="stylesheet" href="../../theme/machines.css?v=475a7442">
+<link rel="stylesheet" href="../../theme/room.css?v=02fbff07">
+</head>
+<body data-root="../../" data-lesson="Quantum Computing 101, Step 35: Universal gate sets" data-path="basics/quantum-computing-101/concepts-29.html">
+<div class="page">
+<header class="top wrap">
+<a class="sign slab" href="../../index.html">The Quantum Shelf</a>
+<nav aria-label="Main">
+<a class="tag" href="../../index.html#shelves">Shelves</a>
+<a class="tag" href="../../reference/glossary/index.html">Glossary</a>
+<a class="tag" href="../../reference/stories-from-history/index.html">Stories from history</a>
+<a class="tag" href="../../reference/sources/index.html">Sources</a>
+</nav>
+<a class="btn slab resume" data-resume hidden><span>Continue</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+</header>
+<main>
+<div class="where wrap"><nav class="crumbs" aria-label="Where you are"><a href="../index.html">Basics</a><span aria-hidden="true">›</span><a href="index.html">Quantum Computing 101</a><span aria-hidden="true">›</span><span>Concepts</span></nav><p class="title">Quantum Computing 101</p></div>
+<div class="cols wrap">
+<aside class="rail"><div class="rail-box slab"><p>Lessons in Concepts</p><ol><li class="heads">Part 1 · The big picture</li><li><a href="concepts-1.html"><i>0</i>The whole machine at a glance</a></li><li><a href="concepts-2.html"><i>1</i>Bits, and problems too big for them</a></li><li><a href="concepts-3.html"><i>2</i>Where quantum computers help, and the myths</a></li><li><a href="concepts-4.html"><i>3</i>A short history</a></li><li class="heads">Part 2 · <a href="tools.html">The maths you need, gently</a></li><li class="heads">Part 3 · One qubit</li><li><a href="concepts-5.html"><i>11</i>What a qubit is</a></li><li><a href="concepts-6.html"><i>12</i>Measurement and the Born rule</a></li><li><a href="concepts-7.html"><i>13</i>Global phase and relative phase</a></li><li><a href="concepts-8.html"><i>14</i>The Bloch sphere</a></li><li><a href="concepts-9.html"><i>15</i>Measuring in other bases</a></li><li class="heads">Part 4 · Gates on one qubit</li><li><a href="concepts-10.html"><i>16</i>What a gate is</a></li><li><a href="concepts-11.html"><i>17</i>The Pauli gates X, Y and Z</a></li><li><a href="concepts-12.html"><i>18</i>The Hadamard gate</a></li><li><a href="concepts-13.html"><i>19</i>The S and T gates</a></li><li><a href="concepts-14.html"><i>20</i>Rotations by any angle: RX, RY, RZ and U</a></li><li><a href="concepts-15.html"><i>21</i>Chaining gates</a></li><li class="heads">Part 5 · Many qubits</li><li><a href="concepts-16.html"><i>22</i>n qubits need 2ⁿ numbers</a></li><li><a href="concepts-17.html"><i>23</i>Writing multi-qubit states, and qubit order</a></li><li><a href="concepts-18.html"><i>24</i>Product states and entangled states</a></li><li><a href="concepts-19.html"><i>25</i>Two-qubit gates: CNOT, CZ, SWAP and controlled-U</a></li><li><a href="concepts-20.html"><i>26</i>Three-qubit gates: Toffoli, Fredkin and a reversible AND</a></li><li><a href="concepts-21.html"><i>27</i>The Bell states</a></li><li><a href="concepts-22.html"><i>28</i>What entanglement can and can't do</a></li><li class="heads">Part 6 · The rules that make it work</li><li><a href="concepts-23.html"><i>29</i>Interference</a></li><li><a href="concepts-24.html"><i>30</i>Phase kickback</a></li><li><a href="concepts-25.html"><i>31</i>No-cloning</a></li><li><a href="concepts-26.html"><i>32</i>Why superposition alone isn't a speedup</a></li><li><a href="concepts-27.html"><i>33</i>Reversibility, ancillas and uncomputing</a></li><li class="heads">Part 7 · Circuits</li><li><a href="concepts-28.html"><i>34</i>Reading a circuit diagram</a></li><li><a href="concepts-29.html" aria-current="true"><i>35</i>Universal gate sets</a></li><li><a href="concepts-30.html"><i>36</i>Width, depth, native gates and transpiling</a></li><li><a href="concepts-31.html"><i>37</i>Mid-circuit measurement, reset and feed-forward</a></li><li class="heads">Part 8 · First protocols</li><li><a href="concepts-32.html"><i>38</i>Superdense coding</a></li><li><a href="concepts-33.html"><i>39</i>Teleportation</a></li><li><a href="concepts-34.html"><i>40</i>BB84 quantum key distribution</a></li><li class="heads">Part 9 · First algorithms</li><li><a href="concepts-35.html"><i>41</i>Oracles</a></li><li><a href="concepts-36.html"><i>42</i>Deutsch's algorithm</a></li><li><a href="concepts-37.html"><i>43</i>The Deutsch–Jozsa algorithm</a></li><li><a href="concepts-38.html"><i>44</i>The Bernstein–Vazirani algorithm</a></li><li class="heads">Part 10 · Real machines</li><li><a href="concepts-39.html"><i>45</i>The kinds of hardware</a></li><li><a href="concepts-40.html"><i>46</i>Noise: T1, T2 and gate errors</a></li><li><a href="concepts-41.html"><i>47</i>NISQ and fault tolerance</a></li><li><a href="concepts-42.html"><i>48</i>The Qiskit workflow: Sampler and Estimator</a></li><li><a href="concepts-43.html"><i>49</i>Reading results</a></li><li class="heads">After the steps</li><li><a href="concepts-44.html"><i>→</i>Where this leads</a></li><li><a href="concepts-45.html"><i>?</i>What nobody knows yet</a></li><li><a href="concepts-46.html"><i>A–Z</i>Glossary</a></li><li><a href="concepts-47.html"><i>↗</i>Sources</a></li></ol></div></aside>
+<div class="mid"><nav class="tabs" aria-label="Sections of this page"><a href="concepts-1.html" aria-current="page"><i>1</i>Concepts</a><a href="tools.html"><i>2</i>Maths you need first</a><a href="index.html#maths"><i>3</i>The maths</a><a href="index.html#examples"><i>4</i>Worked examples</a><a href="index.html#practice"><i>5</i>Practice</a></nav><div class="sheet"><article class="paper"><span class="stamp">Step 35 of 49</span>
+<p class="kicker">Concepts</p>
+<h1>Universal gate sets</h1>
+<p class="core"><b class="label">Core idea</b>A small set of gates is enough to build any quantum computation as accurately as you like. All one-qubit gates plus CNOT build everything exactly. The finite set H, T and CNOT builds everything approximately, with the error shrinking fast as you add gates.</p>
+<div class="prose">
+<p>A set of gates is <strong>universal</strong> if chains of them can make any quantum operation on any number of qubits. A classic result says that one-qubit gates plus the CNOT are enough to make any operation exactly. But "all one-qubit gates" is an infinite menu, and hardware can only calibrate a few.</p>
+<p>A finite set works too, if you accept a tiny error. H and T together can reach any point on the Bloch sphere as closely as you like, because chains of H and T include turns by angles that never repeat, and their paths fill in the sphere. Adding CNOT makes the set universal for many qubits. This set, often called Clifford + T, is the standard one for machines that correct their own errors. A result called the Solovay–Kitaev theorem guarantees that the number of gates grows only slowly as you ask for more accuracy.</p>
+<p>Leave out T and the set is not universal. H, S and CNOT, called the Clifford gates, only ever move a qubit between the six landmark points of the sphere. Circuits made only of them can be simulated efficiently on an ordinary computer, a result known as the Gottesman–Knill theorem. T is the ingredient that takes a quantum computer beyond that.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why not offer every gate directly?</p><p>Each gate has to be tuned and checked on the real hardware. It's far easier to make a few gates excellent and build the rest from them.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">How many gates does "approximately" cost?</p><p>Fewer than you might fear. With the best methods, getting a one-qubit rotation right to an error of ε takes about 3 × log<sub>2</sub>(1 ÷ ε) T gates: around 100 T gates for an error of one in ten billion.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">So are Clifford-only circuits useless?</p><p>Not at all. They make entanglement, run teleportation and form the backbone of error correction. On their own, though, they can't do anything an ordinary computer couldn't simulate efficiently.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>T × T = S, S × S = Z, and H Z H = X. So even X can be written using only H and T: H T T T T H, six gates.</p></aside>
+<figure data-drawing="fig-35" data-scene="room" id="fig-35"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="fig-row">
+<div class="view" data-label="A Bloch sphere with a faint blue target arrow. Chains of H and T gates walk the gold arrow towards the target, leaving a trail." id="f35-s"></div>
+<div class="readout" id="f35-ro"></div>
+</div></div></div></div></div><div class="ctrl">
+
+<button data-act="ht" type="button">Reach the target with H and T</button><button data-act="cl" type="button">Try with only H and S</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>Searching chains of H and T… found one with 19 gates.</li><li>After 19 gates of only H and T, the arrow is 99.9% of the way onto the target. Longer chains get closer still.</li><li>Now only H and S, chosen at random… With only H and S the arrow keeps landing on the same six landmark points. It can never reach the target.</li><li>Worked example: X built from H and T only.</li><li>H: |0⟩ → |+⟩.</li><li>Four T gates: 4 × 45° = 180° around the equator, so |+⟩ → |−⟩. (T T T T = Z.)</li><li>H: |−⟩ → |1⟩. So H T T T T H = X.</li></ol><p class="drag-hint">Drag the sphere to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> The faint blue arrow is a target state off all the landmark points. A chain of H and T gates, found by a quick search, walks the gold arrow towards it, and the panel shows how close it gets. With only H and S, the arrow can only ever hop between the six landmark points, however long the chain.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Build X out of H and T only.</p>
+<ol>
+<li>Two T gates make S, and two S gates make Z: <span class="eq">T T T T = Z</span></li>
+<li>Sandwich Z between Hadamards: <span class="eq">H Z H = X</span></li>
+<li>So X = H T T T T H. The animation runs it on |0⟩: H takes it to |+⟩, four T gates swing it halfway round the equator to |−⟩, and H takes it to |1⟩.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>Write S† using only T gates.</p><details><summary class="tag">Show answer</summary><p>T T T T T T: six T gates turn by 270°, which is the same as turning back by 90°.</p></details></li>
+<li><p>Is the set H, S, CNOT universal?</p><details><summary class="tag">Show answer</summary><p>No. Those are the Clifford gates; an ordinary computer can simulate them efficiently. Adding T makes the set universal.</p></details></li>
+</ol>
+</div>
+<div class="pager"><a class="btn slab" href="concepts-28.html">Step 34: Reading a circuit diagram</a><a class="btn go slab" href="concepts-30.html">Step 36: Width <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div></article></div></div>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap"><b>Reference shelf</b><a href="../../reference/glossary/index.html">Glossary</a><a href="../../reference/stories-from-history/index.html">Stories from history</a><a href="../../reference/sources/index.html">Sources</a><a href="../../reference/books-and-courses/index.html">Books and courses</a><a href="../../reference/downloads/index.html">Downloads</a></div>
+</footer>
+</div>
+<script src="../../theme/site.js?v=81df8e69"></script>
+<script src="../../theme/scenes/room.js?v=e849ef6f"></script>
+<script src="../../theme/drawings/qc101/kit.js?v=f339a227"></script>
+<script src="../../theme/drawings/qc101/fig-35.js?v=88c2bb65"></script>
+</body>
+</html>

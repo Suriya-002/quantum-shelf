@@ -1,0 +1,53 @@
+---
+title: Chaining gates
+mark: 21
+stamp: Step 21 of 49
+group: Part 4 · Gates on one qubit
+room: qc101/fig-21
+---
+
+<p class="core"><b class="label">Core idea</b>Gates applied one after another multiply, and the order usually matters. Some chains equal a single gate: H X H = Z and H Z H = X, because H swaps the X and Z axes. Compilers use identities like these to shorten circuits.</p>
+<div class="prose">
+<p>A circuit applies gates left to right. In maths, the matrices multiply right to left, because each new gate acts on the result of the previous ones: "H, then X, then H" is written H · X · H, and the rightmost H acts first.</p>
+<p>Order matters. Starting from |0⟩, H then Z gives |−⟩, but Z then H gives |+⟩. Turning a sphere about two different axes in two different orders generally lands it in different places.</p>
+<p>Some chains collapse into one gate. Sandwiching X between two H's gives Z: H X H = Z. Likewise H Z H = X. The reason is that H swaps the X and Z axes, so a half-turn about X, seen through a pair of H's, becomes a half-turn about Z. Other useful identities: X X = H H = I (they cancel), S S = Z, T T = S, and turns about the same axis add, so RZ(a) followed by RZ(b) is RZ(a + b).</p>
+<p>Compilers (<a href="concepts-30.html">step 36</a>) use exactly these identities to delete gates that cancel and merge rotations, because every gate costs time and adds a little noise.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does X then Z differ from Z then X?</p><p>Only by a global phase: X Z = −Z X. On one qubit the end states are physically the same. Pairs like H and Z are different: there, the order changes the state.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Is there a quick way to see why H Z H = X?</p><p>Follow |0⟩: H takes it to |+⟩, Z flips |+⟩ to |−⟩, and H takes |−⟩ to |1⟩. Follow |1⟩ the same way and you end at |0⟩. A gate that swaps |0⟩ and |1⟩ like that is X.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Can two different chains give the same gate?</p><p>Yes, many. That freedom is what lets a compiler swap a chain of gates the hardware can't do for an equal chain it can.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>Three gates, H X H, do the same job as one Z. On hardware where Z is a free virtual gate (<a href="concepts-11.html">step 17</a>), replacing H X H with Z saves two real pulses.</p></aside>
+<figure data-drawing="fig-21" data-scene="room" id="fig-21"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="fig-row two">
+<div class="view" data-label="Left Bloch sphere, running a chain of gates." id="f21-a"></div>
+<div class="view" data-label="Right Bloch sphere, running a single gate or a chain in a different order." id="f21-b"></div>
+</div></div></div></div></div><div class="ctrl">
+
+<button data-act="hxh" type="button">H X H vs Z</button><button data-act="hzh" type="button">H Z H vs X</button><button data-act="ord" type="button">H then Z vs Z then H</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>Left Bloch sphere, running a chain of gates. Right Bloch sphere, running a single gate or a chain in a different order.</li><li>Left: H, then X, then H. Right: a single Z. Both start from 0.6|0⟩ + 0.8|1⟩.</li><li>Left: H, then X, then H. Right: a single Z. Both start from 0.6|0⟩ + 0.8|1⟩.</li><li>Left: H, then X, then H. Right: a single Z. Both start from 0.6|0⟩ + 0.8|1⟩.</li><li>Left: H, then X, then H. Right: a single Z. Both start from 0.6|0⟩ + 0.8|1⟩.</li><li>Both arrows end in the same place: H X H = Z.</li><li>Left: H, Z, H. Right: X.</li><li>Left: H, Z, H. Right: X.</li><li>Left: H, Z, H. Right: X.</li><li>Left: H, Z, H. Right: X.</li><li>Same place again: H Z H = X.</li><li>Now the same two gates in opposite orders, starting from |0⟩.</li><li>Now the same two gates in opposite orders, starting from |0⟩.</li><li>Now the same two gates in opposite orders, starting from |0⟩.</li><li>Now the same two gates in opposite orders, starting from |0⟩.</li><li>Different places: H then Z gives |−⟩, but Z then H gives |+⟩. Order matters.</li><li>Worked example: H Z H on |0⟩ (left) against X on |0⟩ (right).</li><li>H|0⟩ = |+⟩.</li><li>Z|+⟩ = |−⟩: the arrow swings from +X to −X.</li><li>H|−⟩ = |1⟩.</li><li>And X|0⟩ = |1⟩ on the right: the same state.</li></ol><p class="drag-hint">Drag either sphere to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> Both spheres start from the same state, 0.6|0⟩ + 0.8|1⟩. The left one runs a chain of three gates while the right one runs a single gate, and both arrows end in the same place. In the last comparison both run the same two gates in opposite orders, and the arrows end in different places.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Check that H Z H turns |0⟩ into the same state X does.</p>
+<ol>
+<li><span class="eq">H|0⟩ = |+⟩</span></li>
+<li><span class="eq">Z|+⟩ = |−⟩</span> The arrow swings from +X to −X.</li>
+<li><span class="eq">H|−⟩ = |1⟩</span> That's exactly X|0⟩.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>Simplify T T T T.</p><details><summary class="tag">Show answer</summary><p>T T = S, so T T T T = S S = Z.</p></details></li>
+<li><p>Simplify H X X H.</p><details><summary class="tag">Show answer</summary><p>X X = I, which leaves H H = I. The whole chain does nothing.</p></details></li>
+</ol>
+</div>
+<div class="recap">
+<p class="label">Let me get this straight</p>
+<ol>
+<li>A one-qubit gate is a rotation of the Bloch sphere: an axis and an angle. Every gate can be undone.</li>
+<li>X, Y and Z are half-turns about their axes. X swaps the amplitudes; Z flips the sign of the 1 part.</li>
+<li>H is a half-turn about the axis between X and Z. It swaps |0⟩ ↔ |+⟩ and |1⟩ ↔ |−⟩.</li>
+<li>S and T are quarter and eighth turns about Z. They change only the phase.</li>
+<li>RX, RY and RZ turn by any angle, and U(θ, φ, λ) reaches every one-qubit gate.</li>
+<li>Gates chain by multiplying; order matters; identities like H X H = Z let compilers shorten circuits.</li>
+</ol>
+</div>

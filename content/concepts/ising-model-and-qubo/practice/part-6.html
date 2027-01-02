@@ -1,0 +1,47 @@
+---
+title: Bits, and the QUBO energy
+---
+
+<h2>Practice sums</h2>
+<p>Try each one on paper first, then open the solution.</p>
+<ol class="asks">
+<li><p><span class="lvl e">Easy</span>Two bits have the table Q₁₁ = 3, Q₁₂ = −4, Q₂₂ = 2, with 0 below the diagonal. Find E(11).
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>Both bits are on, so all four boxes count.</li><li>E = 3 + (−4) + 0 + 2 = 1.</li><li>Check with (6), E = Q₁₁ + Q₂₂ + Q₁₂ = 3 + 2 − 4 = 1 ✔</li></ol><p><span class="gk">Answer</span> E(11) = 1.</p>
+</details></li>
+<li><p><span class="lvl e">Easy</span>Use the table of <a href="examples-6.html#example-2">worked example 2</a>. Which boxes count for x = 011, and what is E(011)?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>x₁ = 0, so cross out row 1 and column 1.</li><li>The boxes left are (2, 2), (2, 3), (3, 2), (3, 3), holding −1, 2, 0, −3.</li><li>E = −1 + 2 + 0 − 3 = −2, the same as <a href="examples-6.html#example-2">worked example 2</a> ✔</li></ol><p><span class="gk">Answer</span> The four boxes in rows 2 and 3 and columns 2 and 3 count, and E(011) = −2.</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Write the Q table for E = 5x₁ − 2x₂ + x₃ − 4x₁x₃ + 3x₂x₃.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>The single costs go on the diagonal, Q₁₁ = 5, Q₂₂ = −2, Q₃₃ = 1.</li><li>The pair costs go above it. There is no x₁x₂ term, so Q₁₂ = 0. Then Q₁₃ = −4 and Q₂₃ = 3.</li><li>Below the diagonal every box is 0.</li></ol><p><span class="gk">Answer</span> The rows are (5, 0, −4), (0, −2, 3) and (0, 0, 1).</p>
+</details></li>
+<li><p><span class="lvl m">Medium</span>Someone writes E = 2x₁² − 4x₁x₂ + x₂² for two bits. Simplify it with x² = x, write its Q table, and find the best pattern.
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>For bits x₁² = x₁ and x₂² = x₂, so E = 2x₁ + x₂ − 4x₁x₂.</li><li>So Q₁₁ = 2, Q₂₂ = 1 and Q₁₂ = −4.</li><li>00 → 0, 10 → 2, 01 → 1, 11 → 2 + 1 − 4 = −1.</li></ol><p><span class="gk">Answer</span> Q₁₁ = 2, Q₂₂ = 1, Q₁₂ = −4, and the best pattern is 11, at −1.</p>
+</details></li>
+<li><p><span class="lvl h">Hard</span>Three bits have Q₁₁ = Q₂₂ = Q₃₃ = −1 and Q₁₂ = Q₁₃ = Q₂₃ = 2. Find the energy of every pattern and the best patterns. What rule does this table seem to reward?
+        </p>
+<details><summary class="tag">Show solution</summary><ol><li>000 → 0.</li><li>One bit on gives only its own cost, so 100, 010 and 001 each give −1.</li><li>Two bits on give −1 − 1 + 2 = 0, for 110, 101 and 011.</li><li>All three on give −1 − 1 − 1 + 2 + 2 + 2 = 3.</li></ol><p><span class="gk">Answer</span> The best energy is −1, at 100, 010 and 001. The table rewards "exactly one bit on", the kind of rule <a href="maths-8.html">Lesson Q3</a> builds on purpose.</p>
+</details></li>
+<li><p><span class="lvl t">Think</span>A friend fills a 2-bit table with Q₁₂ = 3 and also Q₂₁ = 3. What does the pattern 11 pay for the pair in x<sup>T</sup>Qx, and why do we keep zeros below the diagonal?
+        </p>
+<details><summary class="tag">Show solution</summary><p>In x<sup>T</sup>Qx every box whose row bit and column bit are both 1 counts. For 11 both pair boxes count, so the pair pays 3 + 3 = 6. This is the counting-twice trap of <a href="maths-5.html">Lesson I5</a>. D-Wave's dimod library adds the two boxes in the same way. Writing each pair once, above the diagonal, keeps the pair cost at what you meant. If you mean a pair cost of 3, put 3 above the diagonal and 0 below.</p>
+</details></li>
+</ol>
+<aside class="remember">
+<p class="label">Remember</p>
+<ul>
+<li>A bit is 0 or 1, and x² = x.</li>
+<li>x<sub>i</sub>x<sub>j</sub> is 1 only when both bits are 1.</li>
+<li>E(x) = Σ<sub>i</sub> Q<sub>ii</sub>x<sub>i</sub> + Σ<sub>i&lt;j</sub> Q<sub>ij</sub>x<sub>i</sub>x<sub>j</sub> has plus signs in front, so a negative Q lowers the energy when it counts.</li>
+<li>In the Q table the diagonal holds the single costs and the boxes above it hold the pair costs. x<sup>T</sup>Qx adds the boxes whose row bit and column bit are both 1.</li>
+</ul>
+<p class="label bad">Common mistakes</p>
+<ul>
+<li>Treating x² as a new kind of term. For bits it is just x, so it joins the diagonal.</li>
+<li>Filling both Q<sub>ij</sub> and Q<sub>ji</sub> with the full pair cost, which counts the pair twice.</li>
+<li>Mixing up bits and spins. A bit that is off adds nothing, while a spin that is down still adds its term with a −1.</li>
+</ul>
+</aside>

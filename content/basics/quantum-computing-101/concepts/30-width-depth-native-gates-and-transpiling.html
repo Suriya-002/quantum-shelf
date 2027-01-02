@@ -1,0 +1,41 @@
+---
+title: Width, depth, native gates and transpiling
+mark: 36
+stamp: Step 36 of 49
+group: Part 7 · Circuits
+room: qc101/fig-36
+---
+
+<p class="core"><b class="label">Core idea</b>Width is how many qubits a circuit uses; depth is how many layers of gates it needs. Real chips offer only a few native gates, and only between neighbouring qubits, so a transpiler rewrites every circuit into native gates and adds swaps where qubits aren't connected. Shallower is better, because qubits decay as time passes.</p>
+<div class="prose">
+<p>Three numbers describe a circuit's size. Its <strong>width</strong> is the number of qubits. Its <strong>size</strong> is the number of gates. Its <strong>depth</strong> is the number of layers when every gate runs as early as it can. Depth matters most, because qubits lose their state over time (<a href="concepts-40.html">step 46</a>): a deep circuit gives noise more time to creep in.</p>
+<p>Chips only offer a few <strong>native gates</strong>. IBM's current chips, for example, use RZ, SX (a quarter-turn about X), X and a two-qubit CZ. Everything else is rewritten: a Hadamard becomes RZ(90°), then SX, then RZ(90°). Chips also have limited <strong>connectivity</strong>: a two-qubit gate only works between qubits that are wired together. If two qubits that need a CNOT aren't neighbours, their states are moved closer with SWAP gates, each costing three CNOTs.</p>
+<p>The program that does all this is the <strong>transpiler</strong>. It picks which physical qubits to use (layout), adds swaps (routing), translates to native gates, removes and merges what it can (optimization), and schedules the pulses. In Qiskit, a preset pass manager runs these stages for a given machine.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why not wire every qubit to every other?</p><p>On a superconducting chip, every connection takes space and adds unwanted cross-talk. Trapped ions are different: any two ions in a chain can interact, and neutral atoms can be moved next to each other, so those machines need fewer swaps.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">Does transpiling change the answer?</p><p>It shouldn't change the ideal result: the rewritten circuit does the same thing, up to a global phase. It does change how much noise the circuit picks up, which is why a good transpiler matters.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">Why does H = RZ · SX · RZ cost almost nothing extra?</p><p>Because on IBM hardware RZ is a virtual gate that takes no time (<a href="concepts-11.html">step 17</a>). Only the SX is a real pulse, so depth counts usually focus on the real pulses, especially the two-qubit ones.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>One SWAP costs three CNOTs. A CNOT between the two ends of a line of five qubits needs the states moved across three links, which can triple the number of two-qubit gates.</p></aside>
+<figure data-drawing="fig-36" data-scene="room" id="fig-36"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="fig-row two">
+<div class="view" data-label="Bloch sphere running a Hadamard." id="f36-a"></div>
+<div class="view" data-label="Bloch sphere running the native version: RZ, SX, RZ." id="f36-b"></div>
+</div><div class="view" data-label="A 3D chip with five qubits in a line. A CNOT between two qubits that aren't neighbours needs SWAPs to bring them together." id="f36-chip"></div></div></div></div></div><div class="ctrl">
+
+<button data-act="h" type="button">H vs RZ, SX, RZ</button><button data-act="route" type="button">Route a far CNOT</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>Bloch sphere running a Hadamard. Bloch sphere running the native version: RZ, SX, RZ. A 3D chip with five qubits in a line.</li><li>Left: one Hadamard. Right: the native gates RZ(90°), SX, RZ(90°).</li><li>Left: one Hadamard. Right: the native gates RZ(90°), SX, RZ(90°).</li><li>Left: one Hadamard. Right: the native gates RZ(90°), SX, RZ(90°).</li><li>Left: one Hadamard. Right: the native gates RZ(90°), SX, RZ(90°).</li><li>Both arrows end at |+⟩: the same gate, written in the chip’s own gates.</li><li>Goal: a CNOT from L0 (on q0) to L2 (on q2). They are not neighbours.</li><li>Swap L0 one step along, onto q1.</li><li>Now L0 and L2 are neighbours: do the CNOT.</li><li>Swap L0 back home. One logical CNOT cost 7 two-qubit gates.</li><li>Worked example: RZ(90°), SX, RZ(90°) on |0⟩.</li><li>RZ(90°) on |0⟩: the arrow sits on the Z axis, so nothing visible happens.</li><li>SX, a quarter-turn about X: |0⟩ → |−i⟩.</li><li>RZ(90°): a quarter-turn about Z, from −Y round to +X. That is |+⟩, exactly H|0⟩.</li><li>The H on the left lands in the same place.</li></ol><p class="drag-hint">Drag any panel to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> Top: the left sphere does one H; the right does RZ(90°), SX and RZ(90°), the native gates, and lands in the same place. Bottom: qubits sit in a line and can only interact with their neighbours. To run a CNOT between q0 and q2, the transpiler swaps q0's state next door first, does the CNOT, then swaps it back; the counter shows how the gate count grows.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Check that RZ(90°), then SX, then RZ(90°) turns |0⟩ into |+⟩, like H.</p>
+<ol>
+<li>RZ(90°) on |0⟩: |0⟩ sits on the Z axis, so nothing visible happens.</li>
+<li>SX is a quarter-turn about X: <span class="eq">|0⟩ → 0.707|0⟩ − 0.707i|1⟩ = |−i⟩</span> (up to a global phase).</li>
+<li>RZ(90°) turns the arrow a quarter-turn about Z, from −Y round to +X: <span class="eq">|−i⟩ → |+⟩</span> That's exactly H|0⟩.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>A circuit has H on q0 and H on q1 in one column, then a CNOT between them. What are its width and depth?</p><details><summary class="tag">Show answer</summary><p>Width 2 and depth 2: one layer of Hadamards, then one layer with the CNOT.</p></details></li>
+<li><p>How many CNOTs does a SWAP cost?</p><details><summary class="tag">Show answer</summary><p>Three.</p></details></li>
+</ol>
+</div>

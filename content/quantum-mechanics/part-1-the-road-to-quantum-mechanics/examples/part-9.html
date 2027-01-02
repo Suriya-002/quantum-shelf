@@ -1,0 +1,44 @@
+---
+title: Boltzmann's rule
+drawings: blackbody/kit blackbody/l9
+---
+
+<h2>Worked example 1 · How thin is the air on Everest?</h2>
+<p class="given"><span class="gk">Given</span> air treated as nitrogen, with one molecule of mass m = 4.65 × 10⁻²⁶ kg, g = 9.81 m/s², and the whole column at 288 K (15 °C). The top of Everest is 8.85 km up. <span class="gk">Find</span> the height over which the air thins by a factor e, and the fraction of the sea-level crowd left at the top.</p>
+<figure data-drawing="fig-L9-e1" id="fig-L9-e1"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 290" role="img" aria-label="A mountain 8.85 kilometers tall under air that fades with height. A graph beside it shows the crowd of molecules falling as e to the minus h over 8.72 kilometers, reaching 36 percent at the summit, next to the real air's 39 percent."><g id="L9e1-g"></g></svg><div class="live"><b id="L9e1-r1"></b> <span id="L9e1-r2"></span> </div>
+<ol class="script" hidden><li><b>The top of Everest is 8.85 km up. How thin is the air there?</b> The model treats air as nitrogen, all at 288 K (15 °C).</li><li><b>One molecule weighs mg = 4.65 × 10⁻²⁶ × 9.81 = 4.562 × 10⁻²⁵ N.</b> That is the pull of gravity on one nitrogen molecule.</li><li><b>kT = 1.381 × 10⁻²³ × 288 = 3.977 × 10⁻²¹ J.</b> That is the energy scale of the heat kicks.</li><li><b>kT ÷ mg = 8,720 m. Every 8.72 km, the air thins by a factor e.</b> The curve shows the crowd falling by the same fraction for each step up.</li><li><b>At 8.85 km, n ÷ n(0) = e to the power −1.015, which is 0.362.</b> The model leaves about 36% of the sea-level crowd at the summit.</li><li><b>Real average air, the standard atmosphere, has about 39% there.</b> Real air gets colder as you climb, so the one-temperature model is a little off, but close.</li></ol>
+</figure>
+<ol class="work" id="L9-ex1-w">
+<li>One molecule weighs m g = 4.65 × 10⁻²⁶ × 9.81 = 4.562 × 10⁻²⁵ N.</li>
+<li>kT = 1.381 × 10⁻²³ × 288 = 3.977 × 10⁻²¹ J.</li>
+<li>kT ÷ mg = 3.977 × 10⁻²¹ ÷ (4.562 × 10⁻²⁵) = 8,720 m. Every 8.72 km up, the air thins by a factor e.</li>
+<li>At the top, n ÷ n(0) = e<sup>−8.85/8.72</sup> = e<sup>−1.015</sup> = 0.362, about 36% of the sea-level crowd.</li>
+<li>Compare with the standard atmosphere, a table of real average air, which has about 39% at that height. Real air gets colder as you climb, so the one-temperature model is a little off, but close.</li>
+</ol>
+<p class="answer"><b>Answer</b> The air thins by a factor e every 8.72 km. At the top of Everest the model leaves 36% of the sea-level crowd, close to the real 39%.</p>
+<h2>Worked example 2 · How unlikely is a big energy?</h2>
+<p class="given"><span class="gk">Given</span> two states, one with energy E and one with energy 0. <span class="gk">Find</span> how likely the first is compared with the second, for E = kT and for E = 10kT.</p>
+<figure data-drawing="fig-L9-e2" id="fig-L9-e2"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="Bars for energies from 0 to 10 kT, each e to the minus E over kT tall. The bar at 1 kT is 0.368 tall. The bar at 10 kT is too small to see, so a box zooms in 10,000 times to show it, about 1 in 22,000."><g id="L9e2-g"></g></svg><div class="live"><b id="L9e2-r1"></b> <span id="L9e2-r2"></span> </div>
+<ol class="script" hidden><li><b>The chance of each energy, compared with energy 0.</b> Each bar shows how likely that energy is, compared with energy 0. Each step to the right costs one more kT.</li><li><b>The ratio is e to the power (−E ÷ kT), because C cancels.</b> Both chances have the same fixed number C in front, so dividing one by the other removes it.</li><li><b>E = kT gives e⁻¹ = 0.368.</b> One kT of extra energy makes a state 2.718 times less likely.</li><li><b>E = 10kT gives e⁻¹⁰ = 0.0000454, about 1 in 22,000.</b> Far too small to see, so the box on the right zooms in 10,000 times.</li></ol>
+</figure>
+<ol class="work" id="L9-ex2-w">
+<li>The ratio of chances is C e<sup>−E/kT</sup> ÷ C e⁰ = e<sup>−E/kT</sup>. The fixed number C cancels.</li>
+<li>For E = kT, the ratio is e⁻¹ = 0.368.</li>
+<li>For E = 10kT, the ratio is e⁻¹⁰ = 0.0000454, about 1 in 22,000.</li>
+</ol>
+<p class="answer"><b>Answer</b> 0.368 for E = kT, and about 1 in 22,000 for E = 10kT. Energies of a few kT turn up often. Energies of many kT are very rare.</p>
+<h2>Worked example 3 · Two shelves at two temperatures</h2>
+<p class="given"><span class="gk">Given</span> a molecule can sit on a low shelf with energy 0, or on a high shelf with energy 1 × 10⁻²⁰ J. <span class="gk">Find</span> how likely the high shelf is compared with the low one, at 300 K and at 600 K.</p>
+<figure data-drawing="fig-L9-e3" id="fig-L9-e3"><p class="fig-tag">Animation · this example, step by step</p>
+<svg viewBox="0 0 680 270" role="img" aria-label="Two hundred molecules hop between a low shelf and a high shelf. At 300 kelvin about 16 sit on the high shelf and 184 on the low one. At 600 kelvin about 46 sit high."><g id="L9e3-g"></g></svg><div class="live"><b id="L9e3-r1"></b> <span id="L9e3-r2"></span> </div>
+<ol class="script" hidden><li><b>A low shelf, and a high shelf 1 × 10⁻²⁰ J higher.</b> Heat kicks molecules up and down between them. Which shelf is more crowded?</li><li><b>At 300 K, kT = 4.14 × 10⁻²¹ J.</b> Compare the shelf gap with this energy.</li><li><b>E ÷ kT = 1 × 10⁻²⁰ ÷ (4.14 × 10⁻²¹) = 2.415.</b> The high shelf costs 2.415 kT of extra energy.</li><li><b>Chance ratio = e to the power −2.415 = 0.0894, about 1 in 11.</b> Out of 200 molecules, 200 × 0.0894 ÷ 1.0894 = 16.4 sit high, so about 16 high and 184 low. The live counts wobble around these.</li><li><b>At 600 K, E ÷ kT = 1.21, and the ratio is e to the power −1.21 = 0.30.</b> Now 200 × 0.30 ÷ 1.30 = 46 sit high. Doubling T makes the high shelf more than 3 times as likely.</li></ol>
+</figure>
+<ol class="work" id="L9-ex3-w">
+<li>At 300 K, kT = 4.14 × 10⁻²¹ J.</li>
+<li>E ÷ kT = 1 × 10⁻²⁰ ÷ (4.14 × 10⁻²¹) = 2.415.</li>
+<li>The chance ratio is e<sup>−2.415</sup> = 0.0894, about 1 in 11. Out of 200 molecules, the high shelf holds 200 × 0.0894 ÷ 1.0894 = 16.4, so about 16 sit high and 184 sit low.</li>
+<li>At 600 K, kT = 8.29 × 10⁻²¹ J, so E ÷ kT = 1.21 and the ratio is e<sup>−1.21</sup> = 0.30. Now 200 × 0.30 ÷ 1.30 = 46 of the 200 sit high.</li>
+</ol>
+<p class="answer"><b>Answer</b> 0.0894 at 300 K, and 0.30 at 600 K. Doubling the temperature makes the high shelf more than 3 times as likely.</p>

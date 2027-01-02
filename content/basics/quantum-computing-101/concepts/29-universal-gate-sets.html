@@ -1,0 +1,41 @@
+---
+title: Universal gate sets
+mark: 35
+stamp: Step 35 of 49
+group: Part 7 · Circuits
+room: qc101/fig-35
+---
+
+<p class="core"><b class="label">Core idea</b>A small set of gates is enough to build any quantum computation as accurately as you like. All one-qubit gates plus CNOT build everything exactly. The finite set H, T and CNOT builds everything approximately, with the error shrinking fast as you add gates.</p>
+<div class="prose">
+<p>A set of gates is <strong>universal</strong> if chains of them can make any quantum operation on any number of qubits. A classic result says that one-qubit gates plus the CNOT are enough to make any operation exactly. But "all one-qubit gates" is an infinite menu, and hardware can only calibrate a few.</p>
+<p>A finite set works too, if you accept a tiny error. H and T together can reach any point on the Bloch sphere as closely as you like, because chains of H and T include turns by angles that never repeat, and their paths fill in the sphere. Adding CNOT makes the set universal for many qubits. This set, often called Clifford + T, is the standard one for machines that correct their own errors. A result called the Solovay–Kitaev theorem guarantees that the number of gates grows only slowly as you ask for more accuracy.</p>
+<p>Leave out T and the set is not universal. H, S and CNOT, called the Clifford gates, only ever move a qubit between the six landmark points of the sphere. Circuits made only of them can be simulated efficiently on an ordinary computer, a result known as the Gottesman–Knill theorem. T is the ingredient that takes a quantum computer beyond that.</p>
+<aside class="query"><b class="label">Doubt</b><p class="q">Why not offer every gate directly?</p><p>Each gate has to be tuned and checked on the real hardware. It's far easier to make a few gates excellent and build the rest from them.</p></aside>
+<aside class="query"><b class="label">Doubt</b><p class="q">How many gates does "approximately" cost?</p><p>Fewer than you might fear. With the best methods, getting a one-qubit rotation right to an error of ε takes about 3 × log<sub>2</sub>(1 ÷ ε) T gates: around 100 T gates for an error of one in ten billion.</p></aside>
+<aside class="edge"><b class="label">Edge case</b><p class="q">So are Clifford-only circuits useless?</p><p>Not at all. They make entanglement, run teleportation and form the backbone of error correction. On their own, though, they can't do anything an ordinary computer couldn't simulate efficiently.</p></aside>
+</div>
+<aside class="numbers"><b class="label">In numbers</b><p>T × T = S, S × S = Z, and H Z H = X. So even X can be written using only H and T: H T T T T H, six gates.</p></aside>
+<figure data-drawing="fig-35" data-scene="room" id="fig-35"><div class="scene"><div class="scene-box slab"><div class="stage board"><div class="room"><div class="fig-row">
+<div class="view" data-label="A Bloch sphere with a faint blue target arrow. Chains of H and T gates walk the gold arrow towards the target, leaving a trail." id="f35-s"></div>
+<div class="readout" id="f35-ro"></div>
+</div></div></div></div></div><div class="ctrl">
+
+<button data-act="ht" type="button">Reach the target with H and T</button><button data-act="cl" type="button">Try with only H and S</button>
+<button data-ex="" type="button">Run the worked example</button>
+</div><ol class="script" hidden=""><li>Searching chains of H and T… found one with 19 gates.</li><li>After 19 gates of only H and T, the arrow is 99.9% of the way onto the target. Longer chains get closer still.</li><li>Now only H and S, chosen at random… With only H and S the arrow keeps landing on the same six landmark points. It can never reach the target.</li><li>Worked example: X built from H and T only.</li><li>H: |0⟩ → |+⟩.</li><li>Four T gates: 4 × 45° = 180° around the equator, so |+⟩ → |−⟩. (T T T T = Z.)</li><li>H: |−⟩ → |1⟩. So H T T T T H = X.</li></ol><p class="drag-hint">Drag the sphere to turn it in 3D. Double-click to reset the view.</p><figcaption><strong>What to watch.</strong> The faint blue arrow is a target state off all the landmark points. A chain of H and T gates, found by a quick search, walks the gold arrow towards it, and the panel shows how close it gets. With only H and S, the arrow can only ever hop between the six landmark points, however long the chain.</figcaption></figure>
+<div class="example"><b class="label">Worked example</b>
+<p>Build X out of H and T only.</p>
+<ol>
+<li>Two T gates make S, and two S gates make Z: <span class="eq">T T T T = Z</span></li>
+<li>Sandwich Z between Hadamards: <span class="eq">H Z H = X</span></li>
+<li>So X = H T T T T H. The animation runs it on |0⟩: H takes it to |+⟩, four T gates swing it halfway round the equator to |−⟩, and H takes it to |1⟩.</li>
+</ol>
+<button class="ex-play" type="button">Watch this example in the figure</button>
+</div>
+<div class="try"><b class="label">Try it</b>
+<ol class="asks">
+<li><p>Write S† using only T gates.</p><details><summary class="tag">Show answer</summary><p>T T T T T T: six T gates turn by 270°, which is the same as turning back by 90°.</p></details></li>
+<li><p>Is the set H, S, CNOT universal?</p><details><summary class="tag">Show answer</summary><p>No. Those are the Clifford gates; an ordinary computer can simulate them efficiently. Adding T makes the set universal.</p></details></li>
+</ol>
+</div>
